@@ -400,7 +400,16 @@ function composite(t, info) {
   }
   const title = S.sb.title;
   if (title) drawTitle(ctx, W, H, t, title.t0, title.t1, S.layout);
-  drawTag(ctx, W, H, at(S.sb.tags || [], t), t, S.layout);
+  if (!(port && ia > 0.05)) drawTag(ctx, W, H, at(S.sb.tags || [], t), t, S.layout);
+  if (S.cfg.short) {  // shorts header in the top safe area
+    const sc = W / 1080;
+    ctx.save(); ctx.textAlign = 'center'; ctx.font = `800 ${Math.round(30 * sc)}px ${FONT}`; ctx.letterSpacing = `${6 * sc}px`;
+    ctx.shadowColor = 'rgba(0,0,0,0.6)'; ctx.shadowBlur = 10 * sc; ctx.fillStyle = '#ffffff';
+    ctx.fillText('STEM POP  ·  BACKPROPAGATION', W / 2, 150 * sc);
+    ctx.font = `600 ${Math.round(24 * sc)}px ${FONT}`; ctx.letterSpacing = '0px'; ctx.fillStyle = 'rgba(230,225,255,0.75)';
+    ctx.fillText(S.cfg.short, W / 2, 190 * sc);
+    ctx.restore();
+  }
   const cue = cueAt(t);
   const place = (ins && ia > 0.3) ? (teach && !port ? 'br' : 'bc') : (shot.sub || 'bl');
   drawSubtitle(ctx, W, H, cue, t, place, S.layout);

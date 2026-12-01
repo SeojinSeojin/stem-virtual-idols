@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>STEM POP · alignment review</title>
+<style>
+body{font:14px/1.4 system-ui,'Noto Sans KR',sans-serif;background:#0f0d1c;color:#ece9ff;margin:0;padding:16px}
+h1{font-size:18px;margin:0 0 8px} .bar{position:sticky;top:0;background:#0f0d1c;padding:8px 0;z-index:2;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input,select,button{font:inherit;background:#1d1a33;color:#ece9ff;border:1px solid #3a3560;border-radius:6px;padding:4px 8px}
+button{cursor:pointer} button:hover{background:#2a2550}
+table{border-collapse:collapse;width:100%;margin-top:8px} td,th{border-bottom:1px solid #26223f;padding:4px 6px;text-align:left;vertical-align:middle}
+tr.flag{background:#3a1530} tr.playing{outline:2px solid #5fe3ff} input.t{width:76px}
+.sec{color:#9b85ff;font-size:12px} .conf{font-variant-numeric:tabular-nums}
+</style></head><body>
+<h1>STEM POP · lyric alignment review</h1>
+<p>Serve the repo root with <code>python3 -m http.server</code> and open <code>/tools/alignment_review.html?song=01-backpropagation</code>. Click a row to play that line. <b>[</b>/<b>]</b> set start/end from the playhead, ±50 ms nudges, then <b>Export</b> downloads the corrected alignment.json; place it in <code>songs/&lt;id&gt;/</code> and re-run <code>src/audio/qc_alignment.py</code> and <code>src/captions/build.py</code>.</p>
+<div class="bar"><audio id="au" controls preload="auto"></audio>
+<button id="exp">Export alignment.json</button><label><input type="checkbox" id="only"> flagged only</label><span id="info"></span></div>
+<table><thead><tr><th>#</th><th>section</th><th>lyric</th><th>start</th><th>end</th><th>conf</th><th>flags</th><th></th></tr></thead><tbody id="tb"></tbody></table>
+<script>
+const song = new URLSearchParams(location.search).get('song') || '01-backpropagation';
+const au = document.getElementById('au'); let data, stopAt = null, sel = -1;
+au.src = `/songs/${song}/audio.mp3`; au.onerror = () => { au.src = `/songs/${song}/audio.wav`; };
+fetch(`/songs/${song}/alignment.json`).then(r => r.json()).then(d => { data = d; render(); });
+function render() {
+  const tb = document.getElementById('tb'); tb.innerHTML = '';
+  const only = document.getElementById('only').checked;
+  data.lines.forEach((l, i) => {
+    if (only && !l.needs_review && !(l.review_reasons || []).length) return;
+    const tr = document.createElement('tr'); tr.id = 'r' + i;
+    if (l.needs_review || (l.review_reasons || []).length) tr.className = 'flag';
+    tr.innerHTML = `<td>${l.line_id}</td><td class=sec>${l.section}</td><td>${l.original}</td>
+      <td><input class=t data-k=start value="${(+l.start).toFixed(2)}"> <button data-n="start,-0.05">−</button><button data-n="start,0.05">+</button><button data-set=start>[</button></td>
+      <td><input class=t data-k=end value="${(+l.end).toFixed(2)}"> <button data-n="end,-0.05">−</button><button data-n="end,0.05">+</button><button data-set=end>]</button></td>
+      <td class=conf>${(+l.confidence).toFixed(2)}</td><td>${(l.review_reasons || []).join(', ')}</td><td><button data-play>▶</button></td>`;
+    tr.querySelectorAll('input').forEach(inp => inp.onchange = () => { l[inp.dataset.k] = +inp.value; l.manually_edited = true; });
+    tr.querySelectorAll('[data-n]').forEach(b => b.onclick = (e) => { e.stopPropagation(); const [k, d] = b.dataset.n.split(','); l[k] = +(+l[k] + +d).toFixed(3); l.manually_edited = true; render(); });
+    tr.querySelectorAll('[data-set]').forEach(b => b.onclick = (e) => { e.stopPropagation(); l[b.dataset.set] = +au.currentTime.toFixed(3); l.manually_edited = true; render(); });
+    tr.querySelector('[data-play]').onclick = (e) => { e.stopPropagation(); play(i); };
+    tr.onclick = () => play(i);
+    tb.appendChild(tr);
+  });
+}
+function play(i) { const l = data.lines[i]; sel = i; au.currentTime = Math.max(0, l.start - 0.3); stopAt = l.end + 0.3; au.play(); }
+au.ontimeupdate = () => {
+  document.getElementById('info').textContent = au.currentTime.toFixed(2) + ' s';
+  if (stopAt !== null && au.currentTime >= stopAt) { au.pause(); stopAt = null; }
+  document.querySelectorAll('tr.playing').forEach(r => r.classList.remove('playing'));
+  const i = data ? data.lines.findIndex(l => au.currentTime >= l.start && au.currentTime < l.end) : -1;
+  if (i >= 0) document.getElementById('r' + i)?.classList.add('playing');
+};
+document.getElementById('only').onchange = render;
+document.getElementById('exp').onclick = () => {
+  data.lines.forEach(l => { if (l.manually_edited) { l.aligned_start = l.start; l.aligned_end = l.end; l.confidence_method += ' (manually reviewed)'; l.needs_review = false; } });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
+  a.download = 'alignment.json'; a.click();
+};
+document.addEventListener('keydown', (e) => {
+  if (sel < 0 || e.target.tagName === 'INPUT') return;
+  if (e.key === '[') { data.lines[sel].start = +au.currentTime.toFixed(3); data.lines[sel].manually_edited = true; render(); }
+  if (e.key === ']') { data.lines[sel].end = +au.currentTime.toFixed(3); data.lines[sel].manually_edited = true; render(); }
+});
+</script></body></html>

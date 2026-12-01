@@ -48,7 +48,7 @@ page.on('pageerror', (e) => console.error('[pageerror]', e.message));
 await page.setViewport({ width: Math.min(W, 1920), height: Math.min(H, 1920) });
 await page.goto(`http://127.0.0.1:${port}/src/web/index.html`, { waitUntil: 'load' });
 const stills = args.frames ? String(args.frames).split(',').map(Number) : null;
-const info = await page.evaluate((cfg) => window.STEM.init(cfg), { song, width: W, height: H, ws: stills ? null : `ws://127.0.0.1:${wsPort}` });
+const info = await page.evaluate((cfg) => window.STEM.init(cfg), { song, width: W, height: H, short: args.short || null, ws: stills ? null : `ws://127.0.0.1:${wsPort}` });
 console.log('renderer:', JSON.stringify(info));
 if (/SwiftShader|llvmpipe|software/i.test(info.gpu)) console.warn('WARNING: software rendering in use!');
 
