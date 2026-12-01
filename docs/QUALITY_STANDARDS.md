@@ -123,3 +123,17 @@ At most a few per section, motivated by the story.
 3. Produce before/after strips (`output/<song>/qa/compare_*.jpg`).
 4. For Q1: run the coverage scan. For Q2: check the QA counters.
 5. Apply the fix globally (shared routines, camera logic) and re-check the other occurrences.
+
+
+## V2 review gate (supplement to Q1–Q13)
+
+Follow PRODUCTION_BIBLE §§26–36. The following clarifications strengthen the existing release criteria; they do not mark any implementation complete.
+
+- Q1: zero visible underwear AND zero inappropriate upskirt/intimate-focus framing, even if opaque dance shorts are present. A diagnostic scan of repainted texture zones or every second frame cannot establish the latter. Inspect all final output, including transitions, in both aspect ratios. Replace an unsuitable costume or shot rather than accepting recurring exposure.
+- Q2: residual shoulder flags and frequent clamp activations require investigation. Inspect the offending moves (including non-signature routines), their blends, and the rendered final pose. Reauthor a movement that depends on frequent clamping. An anatomically plausible simpler gesture is preferred to a broken complex gesture.
+- Q3/Q4/Q7: still frames alone cannot verify motion quality, sliding, weight transfer, eye-contact timing, partner response, or choreography. Inspect consecutive frames and normal-speed video; use slow motion for defects.
+- Q5/Q8/Q9: assess actual shot coverage over motion extrema, not only midpoint stills. Check required landmarks, occlusion, board readability, pointing targets, and subtitles in landscape and portrait.
+- Q6/Q10/Q11: review scene changes, title exit and effect lifecycles in motion. A set must differ in composition/material/light, not merely hue. Effects must originate from the relevant contact/action and not obscure the main subject.
+- Q12/Q13: verify mathematical values and phase order, original audio content/timing, and actual audiovisual sync. A duration match alone does not establish audio integrity.
+- For any final release, record commit, source audio hash, asset/config hashes, aspect ratio, frame rate, reviewed ranges, review method, known limitations and evidence paths. The previous full_v2.mp4 is not a passing release. Never label unreviewed footage as verified.
+- Owner feedback determines creative approval. The director's proposed defaults and shot durations are guidelines, not universal numerical acceptance thresholds.
