@@ -45,7 +45,7 @@ MOODS = {
     "breakdown": dict(skyTop="#05030f", skyHorizon="#200c36", glow="#ff4f9a", glowAmt=0.2, fog="#0a0618", fogDensity=0.03, key=1.4, hemi=0.6, rim=2.2, rimA="#ff4f9a", rimB="#5fe3ff", gridAmt=0.4, particles=0.5, bloom=1.0, netAmt=0.45, beatAmt=0.3),
     "final": dict(skyTop="#0c0626", skyHorizon="#6a2a7a", glow="#ffc864", glowAmt=0.6, fog="#1c0e32", fogDensity=0.015, key=2.7, hemi=1.45, rim=2.1, rimA="#ff4f9a", rimB="#ffc864", gridAmt=1.4, particles=1.4, bloom=1.0, netAmt=1.15, beatAmt=1.0),
     "white": dict(skyTop="#f3f1f9", skyHorizon="#ffffff", glow="#ffd6ea", glowAmt=0.12, fog="#f2eff7", fogDensity=0.03, key=3.0, hemi=2.6, rim=1.1, rimA="#ffc4dd", rimB="#c4e8ff", gridAmt=0.0, particles=0.25, bloom=0.3, netAmt=0.0, beatAmt=0.3),
-    "pink": dict(skyTop="#ff9fca", skyHorizon="#ffe4f1", glow="#ffffff", glowAmt=0.3, fog="#ffc6de", fogDensity=0.022, key=2.6, hemi=2.1, rim=1.4, rimA="#ffffff", rimB="#ff7ab8", gridAmt=0.0, particles=1.0, bloom=0.55, netAmt=0.9, beatAmt=0.7),
+    "pink": dict(skyTop="#f98dbd", skyHorizon="#ffe4f1", glow="#ffffff", glowAmt=0.3, fog="#ffc6de", fogDensity=0.011, key=2.6, hemi=2.1, rim=1.4, rimA="#ffffff", rimB="#ff7ab8", gridAmt=0.0, particles=1.0, bloom=0.55, netAmt=0.9, beatAmt=0.7),
     "black": dict(skyTop="#000000", skyHorizon="#05040b", glow="#ff4f9a", glowAmt=0.04, fog="#000000", fogDensity=0.06, key=1.7, hemi=0.35, rim=2.6, rimA="#ff4f9a", rimB="#a0c8ff", gridAmt=0.05, particles=0.3, bloom=1.0, netAmt=0.0, beatAmt=0.2),
     "holo": dict(skyTop="#020a18", skyHorizon="#06304a", glow="#5fe3ff", glowAmt=0.5, fog="#031424", fogDensity=0.03, key=2.4, hemi=1.1, rim=1.8, rimA="#5fe3ff", rimB="#9b85ff", gridAmt=1.6, particles=0.6, bloom=0.8, netAmt=0.6, beatAmt=1.0),
     "end": dict(skyTop="#020208", skyHorizon="#140a28", glow="#ff4f9a", glowAmt=0.15, fog="#06040f", fogDensity=0.03, key=1.2, hemi=0.6, rim=2.0, rimA="#ff4f9a", rimB="#ffc864", gridAmt=0.3, particles=0.4, bloom=1.0, netAmt=0.4, beatAmt=0.0),
@@ -64,12 +64,12 @@ def cam(target, az=0, el=5, dist=4, fov=35, to=None, p=None, **kw):
     return c
 
 
-def CU(who, az=12, el=2, dist=0.7, fov=30, **kw): return cam(f"{who}:face", az, el, dist, fov, shake=0.25, **kw)
-def MCU(who, az=15, el=4, dist=1.1, fov=32, **kw): return cam(f"{who}:head", az, el, dist, fov, offset=[0, -0.12, 0], shake=0.3, **kw)
-def MED(who, az=20, el=5, dist=1.9, fov=33, **kw): return cam(f"{who}:chest", az, el, dist, fov, shake=0.4, **kw)
-def FULL(who, az=20, el=6, dist=3.7, fov=35, **kw): return cam(f"{who}:full", az, el, dist, fov, shake=0.45, **kw)
-def WIDE(target="group:1.1", az=0, el=10, dist=8.5, fov=40, **kw): return cam(target, az, el, dist, fov, shake=0.5, **kw)
-def TWO(az=90, el=4, dist=3.2, fov=36, **kw): return cam("group:1.25", az, el, dist, fov, shake=0.35, **kw)
+def CU(who, az=12, el=2, dist=0.7, fov=30, **kw): return cam(f"{who}:face", az, el, dist, fov, **{"shake": 0.25, **kw})
+def MCU(who, az=15, el=4, dist=1.1, fov=32, **kw): return cam(f"{who}:head", az, el, dist, fov, **{"offset": [0, -0.12, 0], "shake": 0.3, **kw})
+def MED(who, az=20, el=5, dist=1.9, fov=33, **kw): return cam(f"{who}:chest", az, el, dist, fov, **{"shake": 0.4, **kw})
+def FULL(who, az=20, el=6, dist=3.7, fov=35, **kw): return cam(f"{who}:full", az, el, dist, fov, **{"shake": 0.45, **kw})
+def WIDE(target="group:1.1", az=0, el=10, dist=8.5, fov=40, **kw): return cam(target, az, el, dist, fov, **{"shake": 0.5, **kw})
+def TWO(az=90, el=4, dist=3.2, fov=36, **kw): return cam("group:1.25", az, el, dist, fov, **{"shake": 0.35, **kw})
 def TEACH(who):  # idol on the left third, board on the right (portrait: idol low, board on top)
     return cam(f"{who}:chest", 8, 4, 2.7, 34, offset=[0.95, 0.12, 0], shake=0.2, to={"az": -4}, p={"offset": [0, 0.75, 0], "dist": 3.0, "fov": 52})
 
@@ -120,7 +120,6 @@ sci(11.75, 13.6, "forward")
 pair(11.75, 15.5, "groove8", expr={"happy": 0.55})
 shot(11.75, 13.65, "city", WIDE("group:1.2", az=-25, el=3, dist=12, fov=40, to={"dist": 5.5, "az": 10}))
 shot(13.65, 15.5, "city", FULL("shino", az=60, el=-8, dist=3.4, roll=5, to={"az": -20, "roll": -3}))
-whips.append(r(15.5))
 
 # ====================== VERSE: forward journey ======================
 sing([3, 5, 7, 8, 9, 10], "hana"); sing([4, 6], "shino")
@@ -156,7 +155,6 @@ shot(L(8), mid8, "city", cam("hana:full", az=180, el=-14, dist=3.2, fov=44, offs
 shot(mid8, L(9), "city", MCU("hana", az=20, el=12, to={"az": 5}))
 # ERROR: the answer is wrong
 mood(L(9) - 0.05, "error", 0.15)
-flashes.append({"t": r(L(9)), "color": "#ff2a4a", "amt": 0.45, "decay": 6})
 mv("hana", L(9), L(9) + 0.45, "stumble", expr={"surprised": 0.9})
 mv("hana", L(9) + 0.45, L(9) + 1.5, "wobble")
 mv("shino", L(9), L(10), "goto", to=[[-0.1, -2.6]], endYaw=-PI / 2, look="hana", expr={"sad": 0.4, "surprised": 0.3})
@@ -187,12 +185,13 @@ shot(L(13), 43.7, "city", TEACH("hana"), sub="br")
 tag(L(13), 43.7, "CHAIN RULE", "연쇄 법칙", "magenta", "∂L/∂w = ∂L/∂ŷ · ∂ŷ/∂h · ∂h/∂w")
 # PAUSE: the band stops — HANA holds the gradient
 mood(43.7, "pause", 0.15)
-mv("hana", 43.7, 45.45, "freeze", pose="hold", expr={"surprised": 0.25, "relaxed": 0.3})
+# one flattering beauty close-up held through the silence (no orbit), then the pickup: glance to partner
+mv("hana", 43.7, 44.85, "freeze", pose="hold", expr={"surprised": 0.2, "relaxed": 0.35})
+mv("hana", 44.85, 45.45, "freeze", pose="hold", look="shino", expr={"happy": 0.3, "surprised": 0.2})
 mv("shino", 43.7, 45.45, "freeze", pose="hold", look="hana", expr={"surprised": 0.3})
 orbs.append({"t0": 43.75, "t1": 45.45, "who": "hana"})
-shot(43.7, 44.3, "city", cam("hana:eyes", az=8, el=2, dist=0.42, fov=22, to={"dist": 0.37}, shake=0.1))
-shot(44.3, 44.6, "city", CU("hana", az=18, el=-12, dist=0.8, fov=28, to={"dist": 0.7}))
-shot(44.6, 45.45, "city", TWO(az=25, el=-8, dist=2.0, fov=30, to={"dist": 1.7}))
+shot(43.7, 44.85, "city", CU("hana", az=22, el=3, dist=0.85, fov=26, to={"dist": 0.74}, shake=0.08))
+shot(44.85, 45.45, "city", TWO(az=18, el=5, dist=2.2, fov=30, to={"dist": 2.0}, shake=0.1))
 tag(43.75, 45.45, "GRADIENT", "기울기", "magenta", "∂L/∂w : which way, how much")
 sci(43.7, 45.45, "dim", amt=0.25)
 
@@ -214,12 +213,11 @@ def backprop_pass(t0, front, back, epoch_note, cam_variant):
     orbs.append({"t0": r(s + 5.5 * BL), "t1": r(s + 7.5 * BL), "from": back, "to": IN_NODE, "arc": 1.2})
     sci(s, s + 8 * BL, "backward")
     rings.append({"t0": r(s), "t1": r(s + 3)})
-    if cam_variant == 0:
-        shot(t0, s + 4 * BL, "city", cam([0, 1.1, 1.6], az=8, el=6, dist=7.0, fov=40, to={"az": -6, "dist": 7.6}, shake=0.35))
-        shot(s + 4 * BL, s + 8 * BL, "city", cam([0, 1.2, 0.4], az=88, el=8, dist=6.2, fov=42, to={"az": 75}, shake=0.3))
-    elif cam_variant == 1:
-        shot(t0, s + 4 * BL, "city", cam([0, 1.0, 1.4], az=-10, el=38, dist=8.5, fov=40, to={"az": 8, "el": 30}, shake=0.25))
-        shot(s + 4 * BL, s + 8 * BL, "city", cam([0, 1.3, 0.6], az=-92, el=6, dist=5.6, fov=42, roll=-4, to={"az": -70, "roll": 2}))
+    if cam_variant == 0:  # one uninterrupted diagonal master for the complete hook (bible §27/§28)
+        shot(t0, s + 8 * BL, "city", cam([0, 1.05, 1.5], az=34, el=8, dist=6.8, fov=40, to={"az": 28, "dist": 6.4}, shake=0.2))
+    elif cam_variant == 1:  # diagonal master, then a medium two-shot that holds sender, receiver and orb
+        shot(t0, s + 2 * BL, "city", cam([0, 1.05, 1.5], az=-34, el=9, dist=6.6, fov=40, to={"az": -30}, shake=0.2))
+        shot(s + 2 * BL, s + 8 * BL, "city", cam("group:1.45", az=-36, el=12, dist=2.7, fov=34, to={"az": -30, "dist": 2.5}, shake=0.2))  # waist-up hand-off
     else:
         shot(t0, s + 4 * BL, "city", cam([0, 1.1, 1.6], az=30, el=4, dist=7.0, fov=40, to={"az": -20}, shake=0.4))
         shot(s + 4 * BL, s + 8 * BL, "city", cam([0, 1.4, 0.4], az=110, el=14, dist=6.5, fov=42, to={"az": 70}))
@@ -229,14 +227,18 @@ def backprop_pass(t0, front, back, epoch_note, cam_variant):
 
 # ====================== CHORUS 1 ======================
 mood(45.45, "chorus", 0.25)
-flashes.append({"t": 45.45, "color": "#ffd0e8", "amt": 0.5, "decay": 10})
+flashes.append({"t": 45.45, "color": "#ffd0e8", "amt": 0.28, "decay": 9})
 sing(15, "hana"); sing(16, "shino"); sing(17, ["hana", "shino"]); sing(18, "hana")
 sing(19, "shino"); sing(20, "hana"); sing([21, 22], ["hana", "shino"])
 tEnd = backprop_pass(45.45, "hana", "shino", "", 0)
 # call & response on 'direction': SHINO points the way back, HANA answers
-mv("shino", tEnd, LE(16) + 0.3, "point", target=[-5.0, 1.8, 0.0], look=None, expr={"happy": 0.5})
-mv("hana", tEnd, LE(16) + 0.3, "eureka", look="shino")
-shot(tEnd, LE(16) + 0.3, "city", MED("shino", az=-35, to={"az": -10}))
+# shared discovery (bible §30): SHINO points toward the earlier layers, HANA's eyes follow, she realizes, they smile
+DIR_TGT = [-4.2, 2.8, 2.2]  # side-forward: reachable with a torso turn, no shoulder clamping
+mv("shino", tEnd, LE(16) + 0.3, "point", target=DIR_TGT, lookAt=DIR_TGT, expr={"happy": 0.35})
+mv("hana", tEnd, tEnd + 1.0, "groove8", amp=0.35, groove=0.3, lookAt=DIR_TGT, expr={"surprised": 0.25})
+mv("hana", tEnd + 1.0, tEnd + 2.0, "eureka", lookAt=DIR_TGT)
+mv("hana", tEnd + 2.0, LE(16) + 0.3, "groove8", amp=0.5, look="shino", expr={"happy": 0.7})
+shot(tEnd, LE(16) + 0.3, "city", cam("group:1.35", az=-28, el=5, dist=3.0, fov=34, to={"az": -18}, shake=0.15))
 whips.append(r(L(17) - 0.05))
 # DOWN DOWN GRADIENT DESCENT: slide down the loss surface along the real GD path
 gd0 = L(17) - 0.05
@@ -250,42 +252,45 @@ mv("hana", pk, slide_end, "slide", ground=V, k0=0, k1=9, lane=-0.75, endYaw=0.4)
 mv("shino", pk, slide_end, "slide", ground=V, k0=0, k1=9, lane=0.75, endYaw=-0.4, flip=True)
 gd.append({"t0": r(pk), "t1": r(slide_end), "k0": 0, "k1": 9, "mode": "slide"})
 mood(gd0, "valley", 0.2)
-shot(gd0, pk, V, MCU("hana", az=-40, el=8, to={"az": -20}))
-shot(pk, pk + 3.4, V, cam([-6.0, -8.0, -67.0], az=-140, el=34, dist=13, fov=42, to={"az": -128, "dist": 11.5}, shake=0.25))
-shot(pk + 3.4, slide_end, V, cam("hana:full", az=60, el=10, dist=4.6, fov=40, to={"az": 35, "dist": 4.0}, shake=0.4))
+shot(gd0, pk, V, cam("group:0.9", az=-140, el=20, dist=6.0, fov=40, rel=False, to={"az": -128}, shake=0.15))
+shot(pk, pk + 3.4, V, cam([-6.0, -8.0, -67.0], az=-140, el=44, dist=13, fov=42, to={"az": -128, "dist": 11.5}, shake=0.25))
+shot(pk + 3.4, slide_end, V, cam("hana:full", az=60, el=24, dist=4.8, fov=40, to={"az": 35, "dist": 4.3}, shake=0.3))
 tag(gd0, LE(17) + 0.3, "GRADIENT DESCENT", "경사 하강법", "gold", "slide downhill along −∇L")
 tag(L(18), LE(18), "LOSS ↓", "손실 감소", "gold", "every step: smaller loss")
 mv("hana", slide_end, slide_end + 0.7, "wobble", ground=V)
 mv("hana", slide_end + 0.7, L(19) - 0.1, "fistpump", ground=V, look="shino")
 mv("shino", slide_end, L(19) - 0.1, "victory4", ground=V, mirror=True, look="hana", expr={"happy": 0.85})
 shot(slide_end, L(19) - 0.1, V, TWO(az=180, el=10, dist=3.6, fov=38, to={"az": 150}))
-whips.append(r(L(19) - 0.1))
 mood(L(19) - 0.1, "chorus", 0.2)
 tEnd = backprop_pass(L(19) - 0.1, "shino", "hana", "  (epoch 2)", 1)
 # UPDATE: reverse sequential wave across the members
 mv("shino", tEnd, LE(20) + 0.5, "wave8", yaw=0, look=None, expr={"happy": 0.5})
 mv("hana", tEnd, LE(20) + 0.5, "wave8", yaw=0, delay=1, expr={"happy": 0.5})
 sci(L(20), LE(20), "update")
-shot(tEnd, LE(20) + 0.5, "city", cam("group:1.5", az=-50, el=8, dist=5.0, fov=40, to={"az": 50, "dist": 4.4}))
+shot(tEnd, LE(20) + 0.5, "city", cam("group:1.4", az=-20, el=7, dist=4.8, fov=38, to={"az": 10, "dist": 4.4}, shake=0.2))
 tag(L(20), LE(20) + 0.5, "UPDATE", "파라미터 업데이트", "gold", "w ← w − η·∂L/∂w  (after backprop)")
 # going backward to move forward: back 4 beats, forward 4 beats (static side camera)
 gb = B(L(21))
-both(LE(20) + 0.5, gb, "groove8", amp=0.5)
-both(gb, gb + 3 * BL, "backwalk", stride=0.42, yaw=0)
-mv("hana", gb + 3 * BL, gb + 4.6 * BL, "wobble")
-mv("shino", gb + 3 * BL, gb + 4.6 * BL, "reach", target=[-0.4, 1.2, -1.2], look="hana", expr={"surprised": 0.5})
-mv("hana", gb + 4.6 * BL, L(22), "walk", stride=0.42, expr={"happy": 0.7}, look="shino")
-mv("shino", gb + 4.6 * BL, L(22), "walk", stride=0.42, expr={"happy": 0.6})
-shot(LE(20) + 0.5, L(22), "city", cam([0, 1.1, 0.0], az=90, el=6, dist=7.5, fov=40, to={"az": 80}, shake=0.25))
+# back-to-back convergence (bible §29): facing outward, both step BACK toward the centre, glance over the
+# shoulder, turn to each other with a surprised smile, finish in mirrored open palms (safe gap, no contact)
+mv("hana", LE(20) + 0.5, gb, "groove8", at=[-1.75, 1.0], yaw=-PI / 2, amp=0.45)
+mv("shino", LE(20) + 0.5, gb, "groove8", at=[1.75, 1.0], yaw=PI / 2, amp=0.45, mirror=True)
+both(gb, gb + 4 * BL, "backwalk", stride=0.32)
+mv("hana", gb + 4 * BL, gb + 5 * BL, "lookback", expr={"surprised": 0.35})
+mv("shino", gb + 4 * BL, gb + 5 * BL, "lookback", expr={"surprised": 0.3})
+mv("hana", gb + 5 * BL, L(22), "freeze", pose="palm", yaw=PI / 2, side="R", look="shino", expr={"surprised": 0.45, "happy": 0.55})
+mv("shino", gb + 5 * BL, L(22), "freeze", pose="palm", yaw=-PI / 2, side="L", look="hana", expr={"surprised": 0.35, "happy": 0.6})
+shot(LE(20) + 0.5, gb + 4.6 * BL, "city", cam([0, 1.1, 1.0], az=22, el=10, dist=6.6, fov=40, to={"az": 16}, shake=0.15))
+shot(gb + 4.6 * BL, L(22), "city", cam("group:1.3", az=0, el=4, dist=2.6, fov=34, to={"dist": 2.4}, shake=0.12))
 sci(gb, gb + 2.2, "backward"); sci(gb + 4 * BL, L(22) + 0.8, "forward")
 # reborn: spin + victory
 both(L(22), L(22) + 2 * BL, "spin", yaw=0)
 pair(L(22) + 2 * BL, 73.8, "victory4", expr={"happy": 0.85})
-shot(L(22), 73.8, "city", cam("group:1.3", az=-30, el=-12, dist=4.5, fov=40, to={"az": 40, "el": 30, "dist": 6}))
+shot(L(22), 73.8, "city", cam("group:1.3", az=-25, el=16, dist=5.6, fov=40, to={"az": 30, "el": 26, "dist": 6.4}))
 mood(73.8, "pause", 0.15)
 mv("hana", 73.8, 75.35, "freeze", pose="heart", yaw=0.6, look="shino")
 mv("shino", 73.8, 75.35, "freeze", pose="reachUp", yaw=-0.3, expr={"happy": 0.5, "blinkLeft": 1.0})
-shot(73.8, 75.35, "city", CU("shino", az=-15, dist=0.75, fov=28, to={"dist": 0.62}))
+shot(73.8, 75.35, "city", cam("group:1.3", az=8, el=4, dist=2.0, fov=30, to={"dist": 1.85}, shake=0.08))
 
 # ====================== RAP: SHINO's training arena ======================
 sing(list(range(23, 31)), "shino")
@@ -456,8 +461,8 @@ moods[:] = sorted(kept, key=lambda m: m["t"])
 for sh in shots:  # respectful framing: body/group shots never look up from below
     c = sh["cam"]
     if not (isinstance(c["target"], str) and c["target"].split(":")[-1] in ("face", "eyes", "head")):
-        if c.get("el", 5) < 6: c["el"] = 6
-        if "to" in c and c["to"].get("el", 6) < 6: c["to"]["el"] = 6
+        if c.get("el", 5) < 10: c["el"] = 10
+        if "to" in c and c["to"].get("el", 10) < 10: c["to"]["el"] = 10
 for who, segs in CHO.items():
     segs.sort(key=lambda s: s["t0"])
     out = []

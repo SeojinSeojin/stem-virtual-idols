@@ -323,7 +323,7 @@ export class LossValley {
     this.trail.geometry.dispose();
     this.trail.geometry = new THREE.BufferGeometry().setFromPoints(pts);
     while (this.dots.children.length < pts.length - 1) {
-      const d = new THREE.Mesh(new THREE.SphereGeometry(0.2, 12, 8), new THREE.MeshBasicMaterial({ color: new THREE.Color('#ffd27a').multiplyScalar(1.4), toneMapped: false }));
+      const d = new THREE.Mesh(new THREE.SphereGeometry(0.12, 12, 8), new THREE.MeshBasicMaterial({ color: new THREE.Color('#ffd27a').multiplyScalar(0.95), toneMapped: false }));
       this.dots.add(d);
     }
     this.dots.children.forEach((d, i) => { d.visible = i < pts.length - 1; if (d.visible) d.position.copy(pts[i]); });

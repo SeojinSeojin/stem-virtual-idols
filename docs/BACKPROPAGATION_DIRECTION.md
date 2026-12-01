@@ -2,6 +2,30 @@
 
 Inputs: `songs/01-backpropagation/audio.mp3` (141.16 s, 48 kHz stereo, Suno) and `lyrics.txt`. All times below are **measured** (alignment.json / beats.json / events.json). BPM 129.2 (beat ≈ 0.464 s).
 
+## Treatment (PRODUCTION_BIBLE §26)
+1. **Premise / conflict:** two idols travel forward through a living neural network, give a wrong answer, and must go *backward*, passing the error signal upstream, to learn. Conflict: the urge to keep moving forward vs the need to look back at mistakes.
+2. **Motif (prop):** the magenta *gradient orb*. Beginning: HANA cradles it in the 43.7 s silence. Development: relayed upstream between members in every chorus. Payoff: in the final chorus it reaches the input layer, the network turns gold (trained), and the duo faces forward together.
+3. **Sets with roles:**
+   - black velvet stage: suspense, pauses, breakdown
+   - neural city: forward/backward flow, choruses
+   - rose candy room: playful partner interaction, the update
+   - porcelain white studio: "going backward to move forward", the clean reset, outro chant
+   - holographic lab: rap teaching
+   - loss valley: descent and dawn reflection
+4. **Hook (`backprop8`, reverse hook):** 1 R back, 2 L back, 3 hands gather at chest, 4 hips and torso turn toward the earlier layers, 5 open palm toward them (no forced shoulder), 6 eyes follow, 7 return to front, 8 confident front hit. The first two counts are the recognizable motif and return in every chorus. Variation: `backwave8`.
+5. **Member roles:**
+   - HANA (center, openly curious; gestures: reaching, eureka finger)
+   - SHINO (composed, secretly amused; rap lead and teacher; gestures: precise pointing, wink)
+   - Relationship: SHINO steadies and teaches; HANA discovers and shares.
+6. **Concept map:** see the science requirements below (neuron board → forward pulse → pred/target board → chain-rule board → magenta relay → valley descent with discrete GD markers → gold update → LR triptych → overfit board).
+7. **Timeline:** the measured events table below. Unlisted sung regions are flagged.
+8. **Key images:**
+   - opening: HANA's face in the black void with a small cyan signal
+   - first reveal: the 11.75 s drop into the network
+   - contrast: the white studio back-to-back convergence and the dawn valley
+   - climax: the 108.74 s drop with the relay reaching the input layer
+   - ending: a shared smile and heart pose as the lights settle
+
 ## Scientific concepts (as sung)
 neuron, weights and bias, activation, layers, forward propagation, prediction, loss function, chain rule, gradient, backpropagation, gradient descent, loss decrease, parameter update ("information"), learning rate (too fast / too slow), epochs, training data, overfitting, unseen data, generalization.
 

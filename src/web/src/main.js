@@ -271,7 +271,8 @@ function poseAll(t, dt) {
     pose.expr = { ...(pose.expr || {}), ...mouth(idol, t, cue, sing.includes(id)), blink };
     const cs = idol.choreo.segs[idol.choreo.segAt(t)];
     pose.look = cs.look && S.idols[cs.look] ? S.idols[cs.look].b('head') : S.camera;
-    if (!cs.look && !sing.includes(id) && sing.length === 1 && S.idols[sing[0]] && sing[0] !== id) pose.look = S.idols[sing[0]].b('head');
+    if (!cs.look && !cs.lookAt && !sing.includes(id) && sing.length === 1 && S.idols[sing[0]] && sing[0] !== id) pose.look = S.idols[sing[0]].b('head');
+    if (cs.lookAt) { idol._lookObj = idol._lookObj || new THREE.Object3D(); idol._lookObj.position.set(...cs.lookAt); idol._lookObj.updateMatrixWorld(); pose.look = idol._lookObj; }
     const shot = at(S.sb.shots, t);
     if (shot && shot.lookAway && shot.lookAway.includes(id)) pose.look = null;
     const prevSh = idol.qaShoulder || 0;

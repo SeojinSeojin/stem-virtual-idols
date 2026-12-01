@@ -256,7 +256,11 @@ export class Idol {
         }
       }
       const tgt = sh.clone().add(this.dirWorld([rel[0] * this.mirror ** 0, rel[1], rel[2]]).multiplyScalar(Math.hypot(...rel) * this.armLen));
-      const pole = this.dirWorld(side === 'L' ? pose.pl : pose.pr);
+      // elbow guide vectors follow the torso's yaw (they are authored relative to the torso, not the root)
+      const thP = (pose.hipRot[1] || 0) + (pose.spine[1] || 0) + (pose.chest[1] || 0);
+      const pv = side === 'L' ? pose.pl : pose.pr;
+      const cP = Math.cos(thP), sP = Math.sin(thP);
+      const pole = this.dirWorld([pv[0] * cP + pv[2] * sP, pv[1], -pv[0] * sP + pv[2] * cP]);
       this.solve2(S + 'UpperArm', S + 'LowerArm', S + 'Hand', tgt, pole, new THREE.Vector3(0, 0, 1));
       {
         const e = this.b(S + 'LowerArm').getWorldPosition(V()).sub(this.b(S + 'UpperArm').getWorldPosition(V())).normalize();

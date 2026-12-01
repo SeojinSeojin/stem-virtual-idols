@@ -57,24 +57,22 @@ export const ROUTINES = {
       k(7, { l: A.HIP, r: M(A.HIP), ls: 'relax', rs: 'relax', lp: POLE.out, rp: M(POLE.out), hr: [0, 0, 0.1], hd: [0, 0.1, 0.18], hx: 0.05 }),
     ],
   },
-  // SIGNATURE: "Back, back, backpropagation" — pull the error back twice, sweep it overhead to the past,
-  // point back at the earlier layers, body-roll, reset.
+  // SIGNATURE reverse hook (PRODUCTION_BIBLE §29): 1 R back, 2 L back, 3 hands gather at chest,
+  // 4 hips+torso turn toward the earlier layers, 5 open palm toward them (arm side-forward in the torso
+  // frame, no forced shoulder), 6 eyes follow, 7 return to front, 8 confident front-facing hit.
   backprop8: {
     n: 8, travel: [0, -0.72],
-    steps: [[0, 'R', [-0.13, -0.36], 0.1], [1, 'L', [0.13, -0.72], 0.1], [2, 'R', [-0.2, -0.72], 0.05], [4, 'R', [-0.3, -0.62], 0.05], [6, 'R', [-0.13, -0.72], 0.04]],
+    steps: [[0, 'R', [-0.13, -0.36], 0.09], [1, 'L', [0.13, -0.72], 0.09], [3, 'R', [-0.2, -0.76], 0.04], [6, 'R', [-0.13, -0.72], 0.04]],
     keys: [
-      k(-0.5, { l: A.FWD, r: M(A.FWD), ls: 'open', rs: 'open', ch: [0.12, 0, 0] }),
-      k(0, { l: A.BACK, r: M(A.BACK), ls: 'fist', rs: 'fist', ch: [-0.14, 0, 0], sp: [-0.06, 0, 0], hd: [-0.1, 0, 0], hy: -0.06 }),
-      k(0.5, { l: A.FWD, r: M(A.FWD), ls: 'open', rs: 'open', ch: [0.1, 0, 0], e: 'flow' }),
-      k(1, { l: A.BACK, r: M(A.BACK), ls: 'fist', rs: 'fist', ch: [-0.14, 0, 0], sp: [-0.06, 0, 0], hd: [-0.1, 0, 0], hy: -0.06 }),
-      k(2, { l: A.DOWN, r: M(A.HIGHFWD), ls: 'relax', rs: 'open', ch: [0, -0.1, 0], hd: [-0.1, -0.1, 0] }),
-      k(3, { l: A.CHEST, r: M(A.OVER), ls: 'soft', rs: 'open', ch: [-0.12, -0.25, 0.04], sp: [-0.05, -0.12, 0], hd: [-0.25, -0.25, 0], e: 'flow' }),
-      // over-the-shoulder: torso + head turn toward the earlier layers, weight on the rear foot,
-      // arm points diagonally back-and-out (never behind the shoulder line)
-      k(4, { l: A.CHEST, r: M([0.85, 0.32, -0.12]), ls: 'soft', rs: 'point', rp: M([0.3, -0.9, -0.3]), ch: [-0.03, -0.3, 0.03], sp: [0, -0.15, 0], hr: [0, -0.15, 0], hd: [0.02, -0.5, 0.05], hx: -0.05 }),
-      k(5, { l: A.DOWN, r: M(A.DOWN), ls: 'relax', rs: 'relax', ch: [0.22, 0, 0], sp: [0.16, 0, 0], hd: [0.2, 0, 0], hy: -0.1 }),
-      k(6, { l: A.CHEST, r: M(A.CHEST), ls: 'fist', rs: 'fist', ch: [-0.12, 0, 0], sp: [-0.05, 0, 0], hd: [-0.08, 0, 0] }),
-      k(7, { l: A.FWD, r: M(A.FWD), ls: 'open', rs: 'open', ch: [0.12, 0, 0], hd: [0.05, 0, 0], hy: -0.04 }),
+      k(-0.5, { l: [0.25, -0.35, 0.85], r: M([0.25, -0.35, 0.85]), ls: 'open', rs: 'open', ch: [0.08, 0, 0] }),
+      k(0, { l: [0.3, -0.62, 0.55], r: M([0.3, -0.62, 0.55]), ls: 'soft', rs: 'soft', ch: [-0.06, 0, 0], sp: [-0.04, 0, 0], hy: -0.05, hd: [-0.05, 0, 0] }),
+      k(1, { l: [0.12, -0.5, 0.55], r: M([0.12, -0.5, 0.55]), ls: 'soft', rs: 'soft', ch: [-0.08, 0, 0], hy: -0.06, hd: [-0.06, 0, 0] }),
+      k(2, { l: A.CHEST, r: M(A.CHEST), ls: 'fist', rs: 'fist', ch: [0.08, 0, 0], sp: [0.05, 0, 0], hy: -0.08, hd: [0.06, 0, 0] }),
+      k(3, { l: A.CHEST, r: M([0.8, 0.12, 0.25]), ls: 'soft', rs: 'open', rp: M([0.3, -0.9, -0.2]), hr: [0, -0.16, 0], sp: [0, -0.16, 0], ch: [-0.04, -0.26, 0.02], hd: [0, -0.35, 0.04], hx: -0.04 }),
+      k(4, { l: A.CHEST, r: M([0.86, 0.3, 0.12]), ls: 'soft', rs: 'open', rp: M([0.3, -0.9, -0.2]), hr: [0, -0.18, 0], sp: [0, -0.18, 0], ch: [-0.05, -0.3, 0.03], hd: [0, -0.5, 0.05], hx: -0.05, e: 'flow' }),
+      k(5, { l: A.CHEST, r: M([0.86, 0.34, 0.1]), ls: 'soft', rs: 'open', rp: M([0.3, -0.9, -0.2]), hr: [0, -0.18, 0], sp: [0, -0.18, 0], ch: [-0.05, -0.3, 0.03], hd: [-0.05, -0.55, 0.05], hx: -0.05, e: 'flow' }),
+      k(6, { l: A.CHEST, r: M(A.CHEST), ls: 'soft', rs: 'soft', ch: [0.04, 0, 0], hd: [0, 0, 0], e: 'flow' }),
+      k(7, { l: [0.55, -0.55, 0.45], r: M([0.55, -0.55, 0.45]), ls: 'open', rs: 'open', lp: POLE.down, rp: M(POLE.down), ch: [-0.1, 0, 0], sp: [-0.04, 0, 0], hd: [-0.1, 0, 0], hy: -0.04 }),
     ],
   },
   // Variation B: reverse body wave (fingertips -> wrist -> elbow -> shoulder -> torso) finishing on a back step
@@ -596,6 +594,11 @@ export const MOVES = {
     const kind = c.seg.pose || 'reachUp';
     if (kind === 'lookBack') return P({ hipRot: [0, -0.12, 0], spine: [br, -0.15, 0], chest: [0, -0.22, 0], neck: [0, -0.2, 0], head: [0.08, -0.4, 0.06], hr: [-0.8, -0.35, -0.12], pr: [-0.3, -0.9, -0.3], hl: A.CHEST, hsR: HS.soft, hsL: HS.soft, expr: c.seg.expr || { sad: 0.3 } });
     if (kind === 'heart') return P({ spine: [br, 0, 0], hl: [-0.25, -0.15, 0.75], hr: [0.25, -0.15, 0.75], pl: [0.8, -0.5, 0], pr: [-0.8, -0.5, 0], hsL: HS.claw, hsR: HS.claw, head: [0, 0, 0.14], expr: c.seg.expr || { happy: 0.9 } });
+    if (kind === 'palm') { // open palm offered toward the partner (side 'L' mirrors)
+      const L = c.seg.side === 'L';
+      const fwdHand = [0.12, -0.02, 0.92], chest = [-0.28, -0.42, 0.45];
+      return P({ spine: [br, 0, 0], hl: L ? fwdHand : chest, hr: L ? M(chest) : M(fwdHand), pl: POLE.down, pr: M(POLE.down), hsL: L ? HS.open : HS.soft, hsR: L ? HS.soft : HS.open, head: [0.02, 0, L ? -0.08 : 0.08], chest: [-0.03, 0, 0], expr: c.seg.expr || { happy: 0.7, surprised: 0.2 } });
+    }
     if (kind === 'wake') return P({ spine: [0.22 + br, 0, 0], chest: [0.08, 0, 0], head: [-0.12, 0.1, 0.12], hl: [-0.3, -0.4, 0.5], hr: [0.2, -0.1, 0.62], hsL: HS.soft, hsR: HS.open, hipY: -0.22, expr: c.seg.expr || { relaxed: 0.5, surprised: 0.15 } });
     if (kind === 'curl') return P({ spine: [0.35 + br, 0, 0], chest: [0.2, 0, 0], head: [0.4, 0, 0], hl: [-0.3, -0.35, 0.5], hr: [0.3, -0.35, 0.5], hsL: HS.fist, hsR: HS.fist, hipY: -0.25, expr: { sad: 0.4, relaxed: 0.3 } });
     if (kind === 'hold') return P({ spine: [br, 0, 0], hl: [-0.1, -0.25, 0.7], hr: [0.1, -0.2, 0.72], pl: POLE.down, pr: M(POLE.down), hsL: HS.open, hsR: HS.open, head: [0.1, 0, 0], expr: c.seg.expr || { surprised: 0.4 } });
