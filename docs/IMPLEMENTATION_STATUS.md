@@ -39,3 +39,13 @@ Evidence paths are under `output/01-backpropagation/` (not in git; see backup).
 - `full_v2.mp4`: an old build containing the P0 issues. It must be re-rendered.
 - The coverage scan still finds frames where the (opaque) shorts crotch zone is visible, mostly from SHINO's short skirt in wide stances. No underwear is visible since it was removed from the texture. Further reduction would need longer skirt geometry or less wide stances.
 - `armLimited` counts are high (the limiter actively clamps). Poses are clamped, not authored to be in range.
+
+## Evidence log
+### full_v3.mp4 (commit 7f… "Director's cut pass per bible v2", rendered 21:20 UTC)
+- video-director `qa_video.py` (output/01-backpropagation/qa/vd_qa_v3/): 1920x1080 @ 30 fps, 141.16 s, audio present. **No single-frame flashes.** One small pop at 48.8 s (inside the uninterrupted hook master; not yet explained). Frame 0 black = designed fade-in from black stage (flagged FAIL by the tool's thumbnail rule; owner decision). Loudness -16.1 LUFS / -4.9 dBTP = **original Suno audio, intentionally not normalized** (audio is immutable). Flat frames 140.93–141.1 s = designed fade-out.
+- Multi-frame "cut clusters" found at 5.8 s and 136.3 s: visual inspection showed a top-of-head close-up and a pose pop / hand-trail smear across faces at shot starts. Root cause: held poses beginning exactly on a cut. Fixed in v4 (poses led 0.3 s before cuts; trails suppressed near the lens; eyes-anchored close-up) and verified in stills `stills/sheet_v4b.jpg`.
+- Director's cut range 43.4–75.4 s: full-frame-rate coverage scan 149 frames with shorts-zone pixels, max 72 px at 640x360 (no underwear: removed at source); shoulder-behind flags 15 arm-frames (was 70).
+- Motion, timing and audio sync at normal playback: **not verified by the agent** (cannot play video/audio). Pending owner review.
+
+### v4 build (selective bloom + DOF)
+- Stills `stills/sheet_v4.jpg`: performers no longer bloom; close shots have soft background bokeh. Full v4 render: in progress.
