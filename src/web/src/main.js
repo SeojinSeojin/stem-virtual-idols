@@ -46,6 +46,19 @@ async function init(cfg) {
   S.scene.add(S.camera);
   S.world = buildWorld(S.scene);
   S.env = new Environment(S.scene);
+  // set pieces for the rotating sets
+  S.setP = {};
+  S.setP.cove = new THREE.Mesh(new THREE.CircleGeometry(70, 96), new THREE.MeshStandardMaterial({ color: '#f4f1f8', roughness: 0.42, metalness: 0.0 }));
+  S.setP.cove.rotation.x = -Math.PI / 2; S.setP.cove.position.y = 0.002; S.scene.add(S.setP.cove);
+  const radial = (() => { const cv = document.createElement('canvas'); cv.width = cv.height = 128; const g = cv.getContext('2d'); const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(cv); })();
+  S.setP.shadows = {};
+  S.setP.pool = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: radial, color: new THREE.Color('#ffd6ea').multiplyScalar(0.9), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false }));
+  S.setP.pool.rotation.x = -Math.PI / 2; S.setP.pool.position.y = 0.01; S.setP.pool.scale.setScalar(5); S.scene.add(S.setP.pool);
+  S.setP.cone = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 2.6, 16, 32, 1, true), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, toneMapped: false,
+    uniforms: { col: { value: new THREE.Color('#ffe2f0') } }, vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
+    fragmentShader: 'varying vec2 vUv; uniform vec3 col; void main(){ float a = pow(clamp(1.0 - vUv.y, 0.0, 1.0), 2.2) * 0.07; gl_FragColor = vec4(col*a, 1.0);}' }));
+  S.scene.add(S.setP.cone);
+  S.setP.walls = [0, 1, 2].map((i) => { const h = new Holo(1024, 640, 5.2); h.mesh.position.set(-6.5 + i * 6.5, 3.2, -6 + Math.abs(i - 1) * 1.6); h.mesh.rotation.y = (1 - i) * 0.45; S.scene.add(h.mesh); return h; });
   S.fx = new FX(S.scene);
   const rt = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, samples: 4 });
   S.composer = new EffectComposer(S.renderer, rt);
@@ -293,7 +306,22 @@ function update(t, dt) {
   // zones: only the active one is visible (lets zones share coordinates)
   const w = S.world;
   const valley = shot.zone === 'valley';
-  w.floor.visible = !valley; w.net.group.visible = !valley;
+  const setName = valley ? 'valley' : (shot.set || 'neon');
+  S.setName = setName;
+  const lightFloor = setName === 'white' || setName === 'pink';
+  w.floor.visible = !valley && !lightFloor; w.net.group.visible = !valley && !['black', 'white'].includes(setName);
+  S.setP.cove.visible = lightFloor; S.setP.cove.material.color.set(setName === 'pink' ? '#ffd3e6' : '#f4f1f8');
+  const gc = V(); Object.values(S.idols).forEach((i) => gc.add(i.root.position)); gc.multiplyScalar(1 / Object.keys(S.idols).length);
+  S.setP.pool.visible = S.setP.cone.visible = setName === 'black';
+  S.setP.pool.position.set(gc.x, 0.01, gc.z); S.setP.cone.position.set(gc.x, 8.2, gc.z);
+  if (S.setP.cone.visible && Math.hypot(S.camera.position.x - gc.x, S.camera.position.z - gc.z) < 3.4) S.setP.cone.visible = false; // camera inside the beam
+  S.setP.walls.forEach((h, i) => { h.mesh.visible = setName === 'holo'; if (h.mesh.visible) h.draw((ctx, cw, ch) => PANELS[['trainval', 'lr', 'overfit'][i]](ctx, 0, 0, cw, ch, cw / 1280, ((t * 0.12 + i * 0.33) % 1.2) / 1.1, i === 1 ? -1 : null)); });
+  for (const [id, idol] of Object.entries(S.idols)) {
+    let sh = S.setP.shadows[id];
+    if (!sh) { sh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: S.setP.pool.material.map, color: '#2a1f3a', transparent: true, opacity: 0.55, depthWrite: false })); sh.rotation.x = -Math.PI / 2; S.scene.add(sh); S.setP.shadows[id] = sh; }
+    sh.visible = lightFloor; sh.position.set(idol.root.position.x, 0.006, idol.root.position.z); sh.scale.set(0.9, 0.9, 0.9);
+  }
+  S.bloom.threshold = setName === 'white' ? 1.4 : setName === 'pink' ? 1.05 : 0.92;
   w.valley.group.visible = valley; w.plat.visible = valley; w.platRing.visible = valley;
   for (const h of Object.values(S.holos || {})) h.holo.mesh.visible = !valley;
   w.sky.material.uniforms.top.value.copy(mood.skyTop); w.sky.material.uniforms.horizon.value.copy(mood.skyHorizon);
@@ -360,7 +388,7 @@ function update(t, dt) {
   }
   // camera then pose (pose uses camera for lookAt; camera uses performers -> use previous pose positions)
   shotCamera(S.cfg.camOverride ? { ...shot, t0: shot.t0, t1: shot.t1, cam: { shake: 0, ...S.cfg.camOverride } } : shot, t);
-  S.env.update(envT, { zone: shot.zone, bp, burst, H: S.H, fog: S.scene.fog.color, glow: mood.rimB, camera: S.camera });
+  S.env.update(envT, { zone: shot.zone, setName: S.setName, bp, burst, H: S.H, fog: S.scene.fog.color, glow: mood.rimB, camera: S.camera });
   return { shot, mood, bp };
 }
 
@@ -433,7 +461,7 @@ function composite(t, info) {
     const sc = W / 1080;
     ctx.save(); ctx.textAlign = 'center'; ctx.font = `800 ${Math.round(30 * sc)}px ${FONT}`; ctx.letterSpacing = `${6 * sc}px`;
     ctx.shadowColor = 'rgba(0,0,0,0.6)'; ctx.shadowBlur = 10 * sc; ctx.fillStyle = '#ffffff';
-    ctx.fillText('STEM POP  ·  BACKPROPAGATION', W / 2, 150 * sc);
+    ctx.fillText('BACKPROPAGATION', W / 2, 150 * sc);
     ctx.font = `600 ${Math.round(24 * sc)}px ${FONT}`; ctx.letterSpacing = '0px'; ctx.fillStyle = 'rgba(230,225,255,0.75)';
     ctx.fillText(S.cfg.short, W / 2, 190 * sc);
     ctx.restore();

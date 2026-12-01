@@ -93,7 +93,7 @@ export class Environment {
     this.anim = []; // {obj, fn(t)}
     const r = rng(101);
     // ---------- shared: foreground/midground bokeh around both zones ----------
-    this.bokehCity = bokeh(380, 5, V(40, 14, 40), V(0, 0, -4)); this.city.add(this.bokehCity);
+    this.bokehCity = bokeh(380, 5, V(40, 14, 40), V(0, 0, -4)); this.city.add(this.bokehCity); this.bokehCity.userData.kind = 'bokeh';
     this.bokehValley = bokeh(380, 6, V(46, 20, 40), V(-3, -12, -68)); this.valley.add(this.bokehValley);
     // ---------- midground: iridescent glass shards with orbiting satellites ----------
     const shapes = [new THREE.OctahedronGeometry(1, 0), new THREE.IcosahedronGeometry(1, 0), new THREE.TetrahedronGeometry(1, 0), new THREE.TorusGeometry(1, 0.08, 8, 48), new THREE.BoxGeometry(1.6, 0.06, 1.0), new THREE.DodecahedronGeometry(1, 0)];
@@ -114,7 +114,7 @@ export class Environment {
         const base = V(center.x + x, center.y + y, center.z + z);
         const size = 0.15 + Math.pow(rr(), 2.2) * 1.6;
         m.scale.setScalar(size);
-        group.add(m); (this.near = this.near || []).push(m);
+        group.add(m); (this.near = this.near || []).push(m); m.userData.kind = 'shard';
         const f = [0.05 + rr() * 0.25, 0.03 + rr() * 0.2, 0.1 + rr() * 0.5], ph = [rr() * TAU, rr() * TAU, rr() * TAU];
         const amp = 0.2 + rr() * 0.9, rot = V((rr() - 0.5) * 0.6, (rr() - 0.5) * 0.6, (rr() - 0.5) * 0.4);
         this.anim.push((t) => {
@@ -127,7 +127,7 @@ export class Environment {
           const ns = 2 + Math.floor(rr() * 3);
           for (let k = 0; k < ns; k++) {
             const sat = new THREE.Mesh(new THREE.SphereGeometry(0.06 + rr() * 0.06, 12, 8), new THREE.MeshBasicMaterial({ color: new THREE.Color().setHSL(hue, 0.9, 0.7).multiplyScalar(1.6), toneMapped: false }));
-            group.add(sat); this.near.push(sat);
+            group.add(sat); this.near.push(sat); sat.userData.kind = 'shard';
             const rad = size * (1.6 + rr()), sp = (0.25 + rr() * 0.5) * (rr() < 0.5 ? -1 : 1), tilt = (rr() - 0.5) * 1.2, p0 = rr() * TAU;
             this.anim.push((t) => {
               const a = t * sp + p0;
@@ -146,7 +146,7 @@ export class Environment {
       const rim = new THREE.Mesh(new THREE.TorusGeometry(s, s * 0.025, 6, 6), new THREE.MeshBasicMaterial({ color: new THREE.Color().setHSL(hue, 0.9, 0.6).multiplyScalar(1.3), toneMapped: false }));
       rim.rotation.x = Math.PI / 2; rim.position.y = s * 0.06;
       const under = new THREE.Mesh(new THREE.ConeGeometry(s * 0.6, s * 0.9, 6), matte(hue)); under.rotation.x = Math.PI; under.position.y = -s * 0.5;
-      g.add(disc, rim, under); g.position.copy(p); group.add(g);
+      g.add(disc, rim, under); g.position.copy(p); group.add(g); g.userData.kind = 'platform';
       const rr = rng(seed), f = 0.06 + rr() * 0.1, ph = rr() * TAU;
       this.anim.push((t) => { g.position.y = p.y + Math.sin(t * f + ph) * 0.35; g.rotation.y = t * 0.02 * (rr() < 2 ? 1 : -1) + ph; });
     };
@@ -154,7 +154,7 @@ export class Environment {
     [[-20, -6, -60, 2.4], [16, -3, -62, 2.0], [10, 2, -84, 3.0], [-14, 0, -86, 2.6]].forEach(([x, y, z, s], i) => plat(this.valley, V(x, y, z), s, [0.12, 0.55, 0.85, 0.62][i], 500 + i));
     // ---------- light ribbons / streams ----------
     const ribbons = (group, pts, color, w, sp, seed) => {
-      const rb = ribbon(new THREE.CatmullRomCurve3(pts.map((p) => V(...p))), color, w, sp, seed); group.add(rb); this.ribbons = (this.ribbons || []).concat(rb);
+      const rb = ribbon(new THREE.CatmullRomCurve3(pts.map((p) => V(...p))), color, w, sp, seed); group.add(rb); rb.userData.kind = 'ribbon'; this.ribbons = (this.ribbons || []).concat(rb);
     };
     ribbons(this.city, [[-30, 6, -40], [-12, 9, -18], [-6, 4, 0], [-18, 2, 14], [-34, 5, 20]], '#5fe3ff', 0.06, 0.05, 0.1);
     ribbons(this.city, [[30, 3, -38], [14, 7, -22], [9, 11, -4], [22, 6, 12], [36, 9, 18]], '#ff7ab8', 0.05, 0.04, 0.4);
@@ -172,7 +172,7 @@ export class Environment {
         const m = new THREE.Mesh(geo, towerMat(rr() * 10));
         m.position.set(center.x + Math.cos(a) * rad, center.y + h / 2 - 6, center.z + Math.sin(a) * rad);
         m.rotation.y = rr() * TAU;
-        group.add(m); this.towers = (this.towers || []).concat(m);
+        group.add(m); this.towers = (this.towers || []).concat(m); m.userData.kind = 'tower';
       }
     };
     towers(this.city, V(0, 0, -4), 55, 120, 46, 606);
@@ -186,12 +186,12 @@ export class Environment {
       }
       const pg = new THREE.BufferGeometry().setFromPoints(pts);
       const pm = new THREE.PointsMaterial({ color, size: 1.6, map: softDot(), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false, sizeAttenuation: true });
-      group.add(new THREE.Points(pg, pm));
+      const cp = new THREE.Points(pg, pm); cp.userData.kind = 'cons'; group.add(cp);
       const seg = [];
       pts.forEach((p, i) => { let best = -1, bd = 1e9; pts.forEach((q, j) => { const d = p.distanceTo(q); if (j !== i && d < bd) { bd = d; best = j; } }); seg.push(p, pts[best]); if (rr() < 0.5) seg.push(p, pts[Math.floor(rr() * n)]); });
       const lg = new THREE.BufferGeometry().setFromPoints(seg);
       const lm = new THREE.LineBasicMaterial({ color, transparent: true, opacity: 0.12, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false });
-      group.add(new THREE.LineSegments(lg, lm));
+      const cl = new THREE.LineSegments(lg, lm); cl.userData.kind = 'cons'; group.add(cl);
     };
     cons(this.city, V(0, 0, -4), 150, 90, 808, new THREE.Color('#7fb8ff'));
     cons(this.valley, V(-3, -12, -68), 150, 90, 909, new THREE.Color('#ffc8a0'));
@@ -206,7 +206,7 @@ export class Environment {
     this.shafts = [];
     [[-6, -10, '#a48bff', 0.2], [5, -14, '#5fe3ff', -0.15], [0, -6, '#ff9ccd', 0.05]].forEach(([x, z, c, tilt]) => {
       const m = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 3.2, 30, 24, 1, true), shaftMat(c));
-      m.position.set(x, 13, z); m.rotation.z = tilt; this.city.add(m); this.shafts.push(m);
+      m.position.set(x, 13, z); m.rotation.z = tilt; this.city.add(m); this.shafts.push(m); m.userData.kind = 'shaft';
     });
     [[-4, -66, '#ffd8a0', 0.1], [3, -74, '#ffb0c8', -0.12]].forEach(([x, z, c, tilt]) => {
       const m = new THREE.Mesh(new THREE.CylinderGeometry(0.8, 4.0, 34, 24, 1, true), shaftMat(c));
@@ -214,11 +214,16 @@ export class Environment {
     });
   }
 
-  update(t, { zone, bp = 0, burst = 0, H = 1080, fog, glow, camera }) {
+  update(t, { zone, setName = 'neon', bp = 0, burst = 0, H = 1080, fog, glow, camera }) {
     this.city.visible = zone !== 'valley'; this.valley.visible = zone === 'valley';
     for (const f of this.anim) f(t);
+    // which layers each set shows (city zone)
+    const SETS = { neon: ['platform', 'shard', 'ribbon', 'tower', 'cons', 'shaft', 'bokeh'], pink: ['shard', 'ribbon', 'bokeh', 'platform'],
+      holo: ['cons', 'bokeh', 'ribbon'], black: ['bokeh'], white: ['shard'] };
+    const show = new Set(SETS[setName] || SETS.neon);
+    for (const o of this.city.children) if (o.userData.kind) o.visible = show.has(o.userData.kind);
     // never let dressing sit in front of the lens
-    if (camera) for (const m of this.near) m.visible = m.position.distanceTo(camera.position) > 3.0 + m.scale.x;
+    if (camera) for (const m of this.near) if (m.parent === this.city ? show.has('shard') : true) m.visible = m.position.distanceTo(camera.position) > 3.0 + m.scale.x;
     for (const b of [this.bokehCity, this.bokehValley]) { b.material.uniforms.time.value = t; b.material.uniforms.px.value = H / 1080; b.material.uniforms.burst.value = burst; }
     for (const rb of this.ribbons) rb.material.uniforms.time.value = t;
     for (const s of this.shafts) s.material.uniforms.time.value = t;

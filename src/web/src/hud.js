@@ -70,38 +70,55 @@ export function drawSubtitle(ctx, W, H, cue, t, place = 'bl', layout = 'landscap
   ctx.restore();
 }
 
-// ---------- Concept tag (top-left), e.g. "BACKWARD PASS · 역전파" ----------
+// ---------- Concept tag (top-left), e.g. "BACKWARD PASS  역전파" ----------
 export function drawTag(ctx, W, H, tag, t, layout) {
   if (!tag) return;
   const s = layout === 'portrait' ? W / 1080 : H / 1080;
-  const a = Math.min(clamp((t - tag.t0) / 0.3), clamp((tag.t1 - t) / 0.3));
-  if (a <= 0) return;
-  const x = (layout === 'portrait' ? 70 : 96) * s, y = (layout === 'portrait' ? 250 : 92) * s;
+  const ui = clamp((t - tag.t0) / 0.45), uo = clamp((t - (tag.t1 - 0.4)) / 0.4);
+  const a = (1 - Math.pow(1 - ui, 3)) * (1 - uo * uo);
+  if (a <= 0.001) return;
+  const x = (layout === 'portrait' ? 70 : 96) * s + (1 - ui) * -14 * s - uo * 10 * s, y = (layout === 'portrait' ? 250 : 92) * s;
   ctx.save(); ctx.globalAlpha = a;
+  if (ui < 1 || uo > 0) ctx.filter = `blur(${(((1 - ui) * 4 + uo * 5) * s).toFixed(1)}px)`;
   const col = COL[tag.color] || tag.color || COL.cyan;
-  ctx.fillStyle = col; ctx.fillRect(x, y - 30 * s, 6 * s, 74 * s);
+  ctx.fillStyle = col; ctx.fillRect(x, y - 30 * s, 4 * s, 76 * s * ui);
   ctx.shadowColor = 'rgba(0,0,0,0.6)'; ctx.shadowBlur = 8 * s;
-  f(ctx, 800, s, 30); ctx.fillStyle = col; ctx.fillText(tag.en, x + 22 * s, y);
-  f(ctx, 600, s, 26); ctx.fillStyle = COL.white; ctx.fillText(tag.ko, x + 22 * s, y + 36 * s);
-  if (tag.formula) { f(ctx, 600, s, 26); ctx.fillStyle = COL.dim; ctx.fillText(tag.formula, x + 22 * s, y + 72 * s); }
+  ctx.letterSpacing = `${3 * s}px`; f(ctx, 800, s, 28); ctx.fillStyle = col; ctx.fillText(tag.en, x + 20 * s, y);
+  ctx.letterSpacing = '0px'; f(ctx, 600, s, 26); ctx.fillStyle = COL.white; ctx.fillText(tag.ko, x + 20 * s, y + 36 * s);
+  if (tag.formula) { f(ctx, 500, s, 24); ctx.fillStyle = COL.dim; ctx.fillText(tag.formula, x + 20 * s, y + 70 * s); }
   ctx.restore();
 }
 
+// Opening title: stacked, letter-spaced; sharpens in from a soft blur, holds, then leaves with a gentle
+// scale-up + blur dissolve while the scene emerges.
 export function drawTitle(ctx, W, H, t, t0, t1, layout) {
-  const a = Math.min(clamp((t - t0) / 1.2), clamp((t1 - t) / 0.8));
-  if (a <= 0) return;
+  if (t < t0 || t > t1) return;
   const s = layout === 'portrait' ? W / 1080 : H / 1080;
-  ctx.save(); ctx.globalAlpha = a; ctx.textAlign = 'center';
-  ctx.shadowColor = COL.mag; ctx.shadowBlur = 30 * s;
-  f(ctx, 800, s, 30); ctx.fillStyle = COL.cyan;
-  ctx.letterSpacing = `${12 * s}px`;
-  ctx.fillText('STEM POP  ·  NO. 01', W / 2, H * 0.40);
-  ctx.letterSpacing = `${4 * s}px`;
-  f(ctx, 800, s, 104); ctx.fillStyle = COL.white;
-  ctx.fillText('BACKPROPAGATION', W / 2, H * 0.40 + 120 * s);
-  ctx.letterSpacing = '0px';
-  f(ctx, 600, s, 36); ctx.fillStyle = COL.dim; ctx.shadowBlur = 0;
-  ctx.fillText('역전파  —  going backward to move forward', W / 2, H * 0.40 + 185 * s);
+  const inD = 1.0, outD = 1.1;
+  const ui = clamp((t - t0) / inD), uo = clamp((t - (t1 - outD)) / outD);
+  const eIn = 1 - Math.pow(1 - ui, 3), eOut = uo * uo;
+  const a = eIn * (1 - eOut);
+  if (a <= 0.001) return;
+  const scale = 1.04 - 0.04 * eIn + 0.07 * eOut;
+  const blur = (1 - eIn) * 10 + eOut * 14;
+  const cy = layout === 'portrait' ? H * 0.42 : H * 0.44;
+  ctx.save();
+  ctx.globalAlpha = a;
+  ctx.translate(W / 2, cy); ctx.scale(scale, scale); ctx.translate(-W / 2, -cy);
+  if (blur > 0.3) ctx.filter = `blur(${(blur * s).toFixed(1)}px)`;
+  ctx.textAlign = 'center';
+  // thin light rule that draws outward
+  const rw = 420 * s * eIn;
+  const g = ctx.createLinearGradient(W / 2 - rw, 0, W / 2 + rw, 0);
+  g.addColorStop(0, 'rgba(255,95,162,0)'); g.addColorStop(0.5, 'rgba(255,255,255,0.9)'); g.addColorStop(1, 'rgba(95,227,255,0)');
+  ctx.fillStyle = g; ctx.fillRect(W / 2 - rw, cy - 96 * s, rw * 2, 2 * s);
+  ctx.shadowColor = 'rgba(160,120,255,0.55)'; ctx.shadowBlur = 26 * s;
+  ctx.letterSpacing = `${14 * s}px`; f(ctx, 700, s, 26); ctx.fillStyle = 'rgba(200,236,255,0.92)';
+  ctx.fillText('STEM POP', W / 2 + 7 * s, cy - 118 * s);
+  ctx.letterSpacing = `${6 * s}px`; f(ctx, 800, s, layout === 'portrait' ? 92 : 108); ctx.fillStyle = '#ffffff';
+  ctx.fillText('BACKPROPAGATION', W / 2 + 3 * s, cy + 6 * s);
+  ctx.letterSpacing = `${18 * s}px`; f(ctx, 600, s, 40); ctx.fillStyle = 'rgba(255,214,236,0.95)'; ctx.shadowBlur = 14 * s;
+  ctx.fillText('역전파', W / 2 + 9 * s, cy + 74 * s);
   ctx.restore();
 }
 
@@ -124,7 +141,7 @@ function arrow(ctx, x1, y1, x2, y2, col, s, w = 4) {
 
 // Chain rule along one path w -> h -> ŷ -> L, gradient revealed right-to-left by p (0..1).
 export function panelChainRule(ctx, x, y, w, h, s, p, vals) {
-  card(ctx, x, y, w, h, s, 'Chain rule  ·  연쇄 법칙', 'one path through the network: weight w → hidden h → prediction ŷ → loss L');
+  card(ctx, x, y, w, h, s, 'Chain rule   연쇄 법칙', 'one path through the network: weight w → hidden h → prediction ŷ → loss L');
   const nodes = [['w', COL.white], ['h', COL.cyan], ['ŷ', COL.gold], ['L', COL.mag]];
   const cy = y + h * 0.47, x0 = x + w * 0.14, dx = w * 0.24;
   // forward arrows
@@ -154,14 +171,14 @@ export function panelChainRule(ctx, x, y, w, h, s, p, vals) {
     ctx.save(); ctx.globalAlpha = a; ctx.textAlign = 'center';
     f(ctx, 800, s, 40); ctx.fillStyle = COL.white;
     const prod = vals ? `  =  ${(vals.dLdy * vals.dydh * vals.dhdw).toFixed(4)}` : '';
-    ctx.fillText(`∂L/∂w  =  ∂L/∂ŷ · ∂ŷ/∂h · ∂h/∂w${prod}`, x + w / 2, y + h - 52 * s);
+    ctx.fillText(`∂L/∂w  =  ∂L/∂ŷ  ∂ŷ/∂h  ∂h/∂w${prod}`, x + w / 2, y + h - 52 * s);
     ctx.textAlign = 'left'; ctx.restore();
   }
 }
 
 // Prediction vs target on a 0..1 number line; loss = squared error.
 export function panelPredTarget(ctx, x, y, w, h, s, p, v) {
-  card(ctx, x, y, w, h, s, 'Prediction vs target  ·  예측과 정답', 'squared-error loss for one training example');
+  card(ctx, x, y, w, h, s, 'Prediction vs target   예측과 정답', 'squared-error loss for one training example');
   const lx = x + 80 * s, rx = x + w - 80 * s, ly = y + h * 0.56;
   ctx.strokeStyle = COL.dim; ctx.lineWidth = 3 * s; ctx.beginPath(); ctx.moveTo(lx, ly); ctx.lineTo(rx, ly); ctx.stroke();
   f(ctx, 600, s, 22); ctx.fillStyle = COL.dim; ctx.textAlign = 'center';
@@ -188,11 +205,11 @@ export function panelPredTarget(ctx, x, y, w, h, s, p, v) {
 
 // Learning rate comparison on L(w)=w², p in [0,1] => number of steps shown.
 export function panelLR(ctx, x, y, w, h, s, p, focus = -1) {
-  card(ctx, x, y, w, h, s, 'Learning rate η  ·  학습률', 'gradient descent on L(w) = w²  —  each dot is one update  w ← w − η·∂L/∂w');
+  card(ctx, x, y, w, h, s, 'Learning rate η   학습률', 'gradient descent on L(w) = w²  —  each dot is one update  w ← w − η·∂L/∂w');
   const cfg = [
     { lr: 0.04, en: 'too small  η = 0.04', ko: '너무 작음 → 느림', col: COL.cyan },
     { lr: 0.3, en: 'good  η = 0.3', ko: '적당함 → 수렴', col: COL.gold },
-    { lr: 1.05, en: 'too large  η = 1.05', ko: '너무 큼 → 지나침·발산', col: COL.mag },
+    { lr: 1.05, en: 'too large  η = 1.05', ko: '너무 큼 → 지나침, 발산', col: COL.mag },
   ];
   const pw = (w - 100 * s) / 3, ph = h - 190 * s;
   cfg.forEach((c, i) => {
@@ -222,7 +239,7 @@ export function panelLR(ctx, x, y, w, h, s, p, focus = -1) {
 // Overfitting vs generalization; stage: 0 train points, 1 +overfit curve, 2 +good curve, 3 +unseen data & errors
 const OF = overfitData();
 export function panelOverfit(ctx, x, y, w, h, s, p) {
-  card(ctx, x, y, w, h, s, 'Overfitting vs generalization  ·  과적합과 일반화', 'polynomial fits to the same 10 training points (illustrative data)');
+  card(ctx, x, y, w, h, s, 'Overfitting vs generalization   과적합과 일반화', 'polynomial fits to the same 10 training points (illustrative data)');
   const px = x + 70 * s, py = y + 120 * s, pw = w - 140 * s, ph = h - 230 * s;
   const X = (v) => px + ((v + 1.05) / 2.1) * pw, Y = (v) => py + ph / 2 - (v / 2.0) * ph;
   ctx.strokeStyle = COL.grid; ctx.lineWidth = 2 * s; ctx.beginPath(); ctx.moveTo(px, Y(0)); ctx.lineTo(px + pw, Y(0)); ctx.moveTo(X(-1.05), py); ctx.lineTo(X(-1.05), py + ph); ctx.stroke();
@@ -260,7 +277,7 @@ export function panelOverfit(ctx, x, y, w, h, s, p) {
 
 // Illustrative train vs validation loss over epochs.
 export function panelTrainVal(ctx, x, y, w, h, s, p) {
-  card(ctx, x, y, w, h, s, 'Training vs validation loss  ·  훈련/검증 손실', 'illustrative curves (not measured)');
+  card(ctx, x, y, w, h, s, 'Training vs validation loss   훈련/검증 손실', 'illustrative curves (not measured)');
   const px = x + 80 * s, py = y + 120 * s, pw = w - 150 * s, ph = h - 220 * s;
   const X = (e) => px + e * pw, Y = (l) => py + ph - l * ph;
   ctx.strokeStyle = COL.dim; ctx.lineWidth = 2 * s;
@@ -281,19 +298,19 @@ export function panelTrainVal(ctx, x, y, w, h, s, p) {
 }
 
 export function panelUpdate(ctx, x, y, w, h, s, p, v) {
-  card(ctx, x, y, w, h, s, 'Gradient descent update  ·  경사 하강 업데이트', 'backprop computes ∂L/∂w; the optimizer then moves every weight a small step');
+  card(ctx, x, y, w, h, s, 'Gradient descent update   경사 하강 업데이트', 'backprop computes ∂L/∂w; the optimizer then moves every weight a small step');
   ctx.textAlign = 'center';
   f(ctx, 800, s, 64); ctx.fillStyle = COL.white;
   const cx = x + w / 2, cy = y + h * 0.58;
-  ctx.fillStyle = COL.gold; ctx.fillText('w  ←  w  −  η · ', cx - 90 * s, cy);
+  ctx.fillStyle = COL.gold; ctx.fillText('w  ←  w  −  η  ', cx - 90 * s, cy);
   ctx.fillStyle = COL.mag; ctx.fillText('∂L/∂w', cx + 230 * s, cy);
-  if (v) { f(ctx, 600, s, 28); ctx.fillStyle = COL.dim; ctx.fillText(`epoch ${v.epoch}   ·   loss ${v.loss.toFixed(3)}   ·   η = ${v.lr}`, cx, cy + 80 * s); }
+  if (v) { f(ctx, 600, s, 28); ctx.fillStyle = COL.dim; ctx.fillText(`epoch ${v.epoch}     loss ${v.loss.toFixed(3)}     η = ${v.lr}`, cx, cy + 80 * s); }
   ctx.textAlign = 'left';
 }
 
 // One artificial neuron with the real numbers of hidden unit h¹₁: z = Σ wᵢxᵢ + b, a = tanh(z)
 export function panelNeuron(ctx, x, y, w, h, s, p, v) {
-  card(ctx, x, y, w, h, s, 'One neuron  ·  뉴런 하나', 'weighted sum of inputs plus bias, then an activation function');
+  card(ctx, x, y, w, h, s, 'One neuron   뉴런 하나', 'weighted sum of inputs plus bias, then an activation function');
   const cy = y + h * 0.52, xi = x + w * 0.12, xs = x + w * 0.5, xa = x + w * 0.72, xo = x + w * 0.9;
   const ys = [-1, 0, 1].map((k) => cy + k * h * 0.2);
   const rev = (k) => ease((p - k) / 0.15);

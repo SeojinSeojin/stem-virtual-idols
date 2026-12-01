@@ -44,6 +44,10 @@ MOODS = {
     "bridge": dict(skyTop="#1a1040", skyHorizon="#ff8fb0", glow="#ffc8a0", glowAmt=0.6, fog="#2a1a40", fogDensity=0.011, key=2.0, hemi=1.5, rim=1.3, rimA="#ffb0c8", rimB="#ffd8a0", gridAmt=0.0, particles=0.8, bloom=0.9, netAmt=0.6, beatAmt=0.2),
     "breakdown": dict(skyTop="#05030f", skyHorizon="#200c36", glow="#ff4f9a", glowAmt=0.2, fog="#0a0618", fogDensity=0.03, key=1.4, hemi=0.6, rim=2.2, rimA="#ff4f9a", rimB="#5fe3ff", gridAmt=0.4, particles=0.5, bloom=1.0, netAmt=0.45, beatAmt=0.3),
     "final": dict(skyTop="#0c0626", skyHorizon="#6a2a7a", glow="#ffc864", glowAmt=0.6, fog="#1c0e32", fogDensity=0.015, key=2.7, hemi=1.45, rim=2.1, rimA="#ff4f9a", rimB="#ffc864", gridAmt=1.4, particles=1.4, bloom=1.0, netAmt=1.15, beatAmt=1.0),
+    "white": dict(skyTop="#f3f1f9", skyHorizon="#ffffff", glow="#ffd6ea", glowAmt=0.12, fog="#f2eff7", fogDensity=0.03, key=3.0, hemi=2.6, rim=1.1, rimA="#ffc4dd", rimB="#c4e8ff", gridAmt=0.0, particles=0.25, bloom=0.3, netAmt=0.0, beatAmt=0.3),
+    "pink": dict(skyTop="#ff9fca", skyHorizon="#ffe4f1", glow="#ffffff", glowAmt=0.3, fog="#ffc6de", fogDensity=0.022, key=2.6, hemi=2.1, rim=1.4, rimA="#ffffff", rimB="#ff7ab8", gridAmt=0.0, particles=1.0, bloom=0.55, netAmt=0.9, beatAmt=0.7),
+    "black": dict(skyTop="#000000", skyHorizon="#05040b", glow="#ff4f9a", glowAmt=0.04, fog="#000000", fogDensity=0.06, key=1.7, hemi=0.35, rim=2.6, rimA="#ff4f9a", rimB="#a0c8ff", gridAmt=0.05, particles=0.3, bloom=1.0, netAmt=0.0, beatAmt=0.2),
+    "holo": dict(skyTop="#020a18", skyHorizon="#06304a", glow="#5fe3ff", glowAmt=0.5, fog="#031424", fogDensity=0.03, key=2.4, hemi=1.1, rim=1.8, rimA="#5fe3ff", rimB="#9b85ff", gridAmt=1.6, particles=0.6, bloom=0.8, netAmt=0.6, beatAmt=1.0),
     "end": dict(skyTop="#020208", skyHorizon="#140a28", glow="#ff4f9a", glowAmt=0.15, fog="#06040f", fogDensity=0.03, key=1.2, hemi=0.6, rim=2.0, rimA="#ff4f9a", rimB="#ffc864", gridAmt=0.3, particles=0.4, bloom=1.0, netAmt=0.4, beatAmt=0.0),
 }
 moods, shots, inserts, tags, science, gd, flashes, fades, rings, letterbox, holos, orbs, whips = ([] for _ in range(13))
@@ -413,6 +417,40 @@ mv("hana", 136.35, DUR + 1, "freeze", pose="heart", yaw=0.7, look="shino")
 mv("shino", 136.35, DUR + 1, "freeze", pose="heart", yaw=-0.7, look="hana")
 shot(136.35, DUR + 1, "city", TWO(az=0, el=2, dist=2.2, fov=34, to={"dist": 3.2}))
 fades.append({"t0": DUR - 2.2, "t1": DUR + 0.05, "dir": "out"})
+
+# ---------------- set rotation (multiple MV "sets"; latest direction) ----------------
+SETS = [  # (t0, t1, set) — everything else in the city zone is the neon network stage
+    (0.0, 11.75, "black"),          # whispered intro: black void, spotlight
+    (L(11), L(12), "black"),        # "틀려버린 답의 끝에서": alone in the dark, thinking
+    (L(13) - 0.1, 45.45, "black"),  # chain rule board + the full instrumental stop
+    (L(19) - 0.1, LE(20) + 0.5, "pink"),   # chorus part 2: charming pink set, update
+    (LE(20) + 0.5, 73.8, "white"),  # "going backward to move forward" / reborn: clean white studio
+    (73.8, 75.35, "black"),         # a cappella hold
+    (75.35, L(31), "holo"),         # rap: hologram graph lab
+    (105.05, 108.74, "black"),      # breakdown
+    (LE(38) + 0.6, 130.82, "white"),  # outro chant in the white studio
+    (136.35, DUR + 1, "black"),     # ending
+]
+def set_at(t):
+    for a_, b_, n_ in SETS:
+        if a_ - 1e-3 <= t < b_ - 1e-3: return n_
+    return "neon"
+for sh in shots:
+    if sh["zone"] == "city": sh["set"] = set_at(sh["t0"] + 0.01)
+orig_moods = list(moods)
+kept = []
+for m in moods:
+    sn = set_at(m["t"] + 0.001)
+    if sn != "neon": continue  # moods inside non-neon sets are replaced by the set palette
+    kept.append(m)
+for a_, b_, n_ in SETS:
+    kept.append({"t": r(a_), "fade": 0.12, "name": n_, **MOODS[n_]})
+    nxt = set_at(b_ + 0.001)
+    if nxt == "neon":  # restore the mood that would be active after the set
+        prev = [m for m in orig_moods if m["t"] <= b_]
+        base = prev[-1] if prev else {"name": "verse", **MOODS["verse"]}
+        kept.append({**base, "t": r(b_), "fade": 0.12})
+moods[:] = sorted(kept, key=lambda m: m["t"])
 
 # ---------------- finalize ----------------
 for sh in shots:  # respectful framing: body/group shots never look up from below

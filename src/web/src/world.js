@@ -188,7 +188,7 @@ export class NetCorridor {
     // layer labels
     const names = [['INPUT  x', '입력'], ['HIDDEN  h¹', '은닉층 1'], ['HIDDEN  h²', '은닉층 2'], ['OUTPUT  ŷ', '출력']];
     this.labels = names.map(([en, ko], l) => {
-      const s = makeLabel(`${en}  ·  ${ko}`, { size: 56, weight: 700 });
+      const s = makeLabel(`${en}    ${ko}`, { size: 56, weight: 700 });
       const y = LAYERS[l] === 1 ? 5.6 : (l === 0 ? 4.5 : 5.25);
       s.position.set(0, y + 0.15, this.layerZ[l]);
       s.scale.set(s.userData.aspect * 0.32, 0.32, 1);
@@ -302,7 +302,7 @@ export class LossValley {
     // axis labels
     const lw1 = makeLabel('w₁', { size: 72 }); lw1.position.set(4.5 * this.S + 1, 0.5, 0); lw1.scale.multiplyScalar(3);
     const lw2 = makeLabel('w₂', { size: 72 }); lw2.position.set(0, 0.5, 3.5 * this.S + 1); lw2.scale.multiplyScalar(3);
-    const lL = makeLabel('Loss  L(w₁, w₂)  ·  손실', { size: 64 }); lL.position.set(-4.5 * this.S, 9, -3.5 * this.S); lL.scale.multiplyScalar(4);
+    const lL = makeLabel('Loss  L(w₁, w₂)   손실', { size: 64 }); lL.position.set(-4.5 * this.S, 9, -3.5 * this.S); lL.scale.multiplyScalar(4);
     this.group.add(lw1, lw2, lL);
   }
   worldOf(w1, w2, lift = 0) { return V(w1 * this.S, surf(w1, w2) * this.H + lift, w2 * this.S).add(this.group.position); }

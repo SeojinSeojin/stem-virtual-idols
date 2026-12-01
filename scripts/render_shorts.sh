@@ -13,7 +13,7 @@ PY
 while read -r ID S E KIND; do
   OUT="output/$SONG/$ID.mp4"; V="output/$SONG/${ID}_video_${W}x${H}.mp4"
   [ -f "$OUT" ] && { log "skip $ID (done)"; continue; }
-  LABEL=$([ "$KIND" = chorus ] && echo "chorus · 역전파" || echo "learning rate · overfitting · 학습률 · 과적합")
+  LABEL=$([ "$KIND" = chorus ] && echo "chorus  역전파" || echo "learning rate  overfitting  학습률  과적합")
   [ -f "$V" ] || node scripts/render.mjs --song "$SONG" --w "$W" --h "$H" --start "$S" --end "$E" --out "$V" --short "$LABEL" | grep -E "done|WARN|error"
   DUR=$("$PY" -c "print(round($E-$S,3))")
   ffmpeg -v error -y -i "$V" -ss "$S" -t "$DUR" -i "$WAV" -map 0:v -map 1:a -c:v copy -c:a aac -b:a 320k -shortest -movflags +faststart "$OUT.part.mp4" && mv "$OUT.part.mp4" "$OUT"
