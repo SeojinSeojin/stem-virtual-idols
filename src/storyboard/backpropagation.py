@@ -104,7 +104,7 @@ mv("hana", 0, 5.8, "freeze", pose="curl", at=[-0.7, 2.6], yaw=0.25)
 mv("hana", 5.8, L(2), "freeze", pose="wake", expr={"relaxed": 0.6})
 mv("shino", 0, 10.9, "freeze", pose="curl", at=[0.7, 2.6], yaw=-0.25)
 shot(0, 5.8, "city", WIDE("group:0.6", az=10, el=62, dist=16, fov=36, to={"el": 14, "dist": 6.5, "az": -10}))
-shot(5.8, L(2), "city", CU("hana", az=-15, el=-6, dist=0.75, roll=-6, to={"dist": 0.62, "roll": 0}))
+shot(5.8, L(2), "city", cam("hana:eyes", az=-15, el=2, dist=0.8, fov=28, offset=[0, -0.05, 0], roll=-5, to={"dist": 0.68, "roll": 0}, shake=0.1))
 mv("hana", L(2), 10.9, "reach", target=[-2.0, 4.0, 7.0], expr={"surprised": 0.25, "relaxed": 0.3})
 shot(L(2), 10.9, "city", MED("hana", az=-70, el=-6, to={"az": 25, "dist": 2.4}))
 sci(L(2), 10.9, "backward")
@@ -463,6 +463,13 @@ for sh in shots:  # respectful framing: body/group shots never look up from belo
     if not (isinstance(c["target"], str) and c["target"].split(":")[-1] in ("face", "eyes", "head")):
         if c.get("el", 5) < 10: c["el"] = 10
         if "to" in c and c["to"].get("el", 10) < 10: c["to"]["el"] = 10
+# no pose pop on a cut: a held pose that starts exactly on a shot cut is led in 0.3 s earlier, so it
+# has settled when the new shot begins (found by qa_video cut clusters at 5.8 s and 136.3 s in v3)
+cut_times = [sh["t0"] for sh in shots]
+for who, segs in CHO.items():
+    for sg in segs:
+        if sg["move"] == "freeze" and not sg.get("at") and any(abs(sg["t0"] - ct) < 0.03 for ct in cut_times) and sg["t0"] > 0.5:
+            sg["t0"] = r(sg["t0"] - 0.3)
 for who, segs in CHO.items():
     segs.sort(key=lambda s: s["t0"])
     out = []

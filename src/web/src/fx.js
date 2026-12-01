@@ -116,7 +116,9 @@ export class FX {
         if (prev > 2.6 && v < prev * 0.45 && !k.startsWith('F')) this.hits.push({ t, p: p.clone(), col: seg.move === 'teach' || seg.move === 'point' ? gold : white });
         this.speedPrev[key] = v;
         const col = k.startsWith('F') ? gold : (/backprop|backwave/.test(seg.move) ? mag : seg.move === 'spin' ? gold : cyan);
-        strips.push({ h, col, amp: k.startsWith('F') ? clamp(v / 4) : clamp((v - 1.0) / 3), w: k.startsWith('F') ? 0.05 : 0.035 });
+        // never smear light across faces in close shots: hand trails fade out when the hand is near the lens
+        const near = ctx.camera ? clamp((p.distanceTo(ctx.camera.position) - 1.6) / 1.2) : 1;
+        strips.push({ h, col, amp: (k.startsWith('F') ? clamp(v / 4) : clamp((v - 1.0) / 3)) * (k.startsWith('F') ? 1 : near), w: k.startsWith('F') ? 0.05 : 0.035 });
       }
       // expression accents
       const lt = t - seg.t0;
