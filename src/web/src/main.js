@@ -4,6 +4,8 @@ import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
+import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
+import { BokehPass } from 'three/examples/jsm/postprocessing/BokehPass.js';
 import { loadIdol } from './character.js';
 import { Choreo } from './choreo.js';
 import { buildWorld, Holo } from './world.js';
@@ -60,12 +62,26 @@ async function init(cfg) {
   S.scene.add(S.setP.cone);
   S.setP.walls = [0, 1, 2].map((i) => { const h = new Holo(1024, 640, 5.2); h.mesh.position.set(-6.5 + i * 6.5, 3.2, -6 + Math.abs(i - 1) * 1.6); h.mesh.rotation.y = (1 - i) * 0.45; S.scene.add(h.mesh); return h; });
   S.fx = new FX(S.scene);
+  // Selective bloom (threejs-postprocessing skill): performers are painted black in a bloom-only pass,
+  // so skin/costumes never glow and their silhouettes occlude glow behind them; the clean scene is then
+  // mixed with the bloom texture. Shallow depth of field (BokehPass) is enabled on close shots only.
+  S.bloomComposer = new EffectComposer(S.renderer, new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType }));
+  S.bloomComposer.renderToScreen = false;
+  S.bloomComposer.addPass(new RenderPass(S.scene, S.camera));
+  S.bloom = new UnrealBloomPass(new THREE.Vector2(W, H), 0.75, 0.5, 0.92);
+  S.bloomComposer.addPass(S.bloom);
   const rt = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, samples: 4 });
   S.composer = new EffectComposer(S.renderer, rt);
   S.composer.addPass(new RenderPass(S.scene, S.camera));
-  S.bloom = new UnrealBloomPass(new THREE.Vector2(W, H), 0.75, 0.5, 0.92);
-  S.composer.addPass(S.bloom);
+  S.composer.addPass(new ShaderPass(new THREE.ShaderMaterial({
+    uniforms: { baseTexture: { value: null }, bloomTexture: { value: S.bloomComposer.renderTarget2.texture } },
+    vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
+    fragmentShader: 'uniform sampler2D baseTexture; uniform sampler2D bloomTexture; varying vec2 vUv; void main(){ gl_FragColor = texture2D(baseTexture, vUv) + vec4(texture2D(bloomTexture, vUv).rgb, 0.0); }',
+  }), 'baseTexture'));
+  S.bokeh = new BokehPass(S.scene, S.camera, { focus: 3.0, aperture: 0.002, maxblur: 0.006 });
+  S.composer.addPass(S.bokeh);
   S.composer.addPass(new OutputPass());
+  S.darkMat = new THREE.MeshBasicMaterial({ color: 0x000000 });
   // overlay compositor
   S.out = document.createElement('canvas'); S.out.width = W; S.out.height = H;
   S.ctx = S.out.getContext('2d', { willReadFrequently: true });
@@ -487,6 +503,27 @@ function composite(t, info) {
   }
 }
 
+function renderSelective(info) {
+  // 1) bloom-only pass with performers painted black
+  if (!S.idolMeshes) { S.idolMeshes = []; Object.values(S.idols).forEach((i) => i.vrm.scene.traverse((o) => { if (o.isMesh) S.idolMeshes.push(o); })); }
+  const saved = S.idolMeshes.map((m) => m.material);
+  S.idolMeshes.forEach((m) => { m.material = Array.isArray(m.material) ? m.material.map(() => S.darkMat) : S.darkMat; });
+  S.bloomComposer.render();
+  S.idolMeshes.forEach((m, i) => { m.material = saved[i]; });
+  // 2) shallow depth of field on close/medium shots aimed at performers (focus on the subject)
+  const c = info.shot.cam;
+  const close = typeof c.target === 'string' && !c.target.startsWith('valley') && (c.dist ?? 4) <= 3.2 && !S.cfg.camOverride;
+  S.bokeh.enabled = close;
+  if (close) {
+    const a = anchor(c.target);
+    S.bokeh.uniforms.focus.value = S.camera.position.distanceTo(a);
+    S.bokeh.uniforms.aperture.value = (c.dist ?? 2) < 1.2 ? 0.0035 : 0.0022;
+    S.bokeh.uniforms.maxblur.value = 0.006;
+  }
+  // 3) clean scene + bloom (+ DOF) to the canvas
+  S.composer.render();
+}
+
 // render one frame at time t (seconds). Sequential calls with dt = 1/fps keep springs deterministic.
 async function frame(t, opts = {}) {
   const dt = S.lastT === null ? 1 / 30 : clamp(t - S.lastT, 0, 0.1) || 1 / 30;
@@ -496,7 +533,7 @@ async function frame(t, opts = {}) {
   S.fx.update(t, S.idols, { orbs: S.sb.orbs, camera: S.camera });
   S.qa.frames++;
   if (opts.warm) return;
-  S.composer.render();
+  renderSelective(info);
   composite(t, info);
   if (S.ws) {
     const img = S.ctx.getImageData(0, 0, S.W, S.H);

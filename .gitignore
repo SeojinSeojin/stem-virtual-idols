@@ -53,3 +53,5 @@ dist/
 .cache/
 backups/
 output/**/chunks_*/
+.claude/skills/
+.agents/
