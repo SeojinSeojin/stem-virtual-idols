@@ -1,0 +1,11 @@
+{
+  "note": "Manual subtitle additions for vocals detected by qc_alignment.py that are not in lyrics.txt. Timing estimated from free transcription of the vocal stem; flagged for review.",
+  "extend_display": [
+    {"line_id": 35, "display_end": 110.8, "reason": "extended 'back, back, back...' stutter 109.0-110.9 s"}
+  ],
+  "extra_lines": [
+    {"start": 126.9, "end": 128.5, "repeat_of": 39, "needs_review": true},
+    {"start": 128.5, "end": 130.0, "repeat_of": 40, "needs_review": true},
+    {"start": 130.0, "end": 131.6, "repeat_of": 39, "needs_review": true}
+  ]
+}

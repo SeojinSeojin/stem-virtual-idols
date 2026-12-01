@@ -1,0 +1,1752 @@
+[
+ {
+  "line_id": 0,
+  "section": "intro",
+  "start": 1.9,
+  "end": 4.18,
+  "sung_end": 3.58,
+  "original": "Forward, backward",
+  "korean": "앞으로, 뒤로",
+  "english": "Forward, backward",
+  "highlight_terms": [],
+  "needs_review": false,
+  "words": [
+   {
+    "word": "Forward,",
+    "start": 0.0,
+    "end": 0.1,
+    "probability": 0.0
+   },
+   {
+    "word": "backward",
+    "start": 2.86,
+    "end": 3.58,
+    "probability": 0.841
+   }
+  ]
+ },
+ {
+  "line_id": 1,
+  "section": "intro",
+  "start": 5.8,
+  "end": 7.63,
+  "sung_end": 7.5,
+  "original": "Make a little change",
+  "korean": "아주 작은 변화를 만들어",
+  "english": "Make a little change",
+  "highlight_terms": [],
+  "needs_review": false,
+  "words": [
+   {
+    "word": "Make",
+    "start": 5.8,
+    "end": 5.9,
+    "probability": 0.573
+   },
+   {
+    "word": "a",
+    "start": 5.9,
+    "end": 6.34,
+    "probability": 0.99
+   },
+   {
+    "word": "little",
+    "start": 6.34,
+    "end": 6.64,
+    "probability": 0.978
+   },
+   {
+    "word": "change",
+    "start": 6.64,
+    "end": 7.5,
+    "probability": 0.991
+   }
+  ]
+ },
+ {
+  "line_id": 2,
+  "section": "intro",
+  "start": 7.68,
+  "end": 12.12,
+  "sung_end": 11.52,
+  "original": "Back, back, backpropagation",
+  "korean": "뒤로, 뒤로, 역전파",
+  "english": "Back, back, backpropagation",
+  "highlight_terms": [
+   "역전파",
+   "backpropagation"
+  ],
+  "needs_review": false,
+  "words": [
+   {
+    "word": "Back,",
+    "start": 7.68,
+    "end": 8.14,
+    "probability": 0.631
+   },
+   {
+    "word": "back,",
+    "start": 8.24,
+    "end": 8.62,
+    "probability": 0.958
+   },
+   {
+    "word": "backpropagation",
+    "start": 8.64,
+    "end": 11.52,
+    "probability": 0.787
+   }
+  ]
+ },
+ {
+  "line_id": 3,
+  "section": "verse_1",
+  "start": 15.6,
+  "end": 17.51,
+  "sung_end": 17.54,
+  "original": "작은 neuron 하나에서 시작해",
+  "korean": "작은 뉴런 하나에서 시작해",
+  "english": "It all starts from one tiny neuron",
+  "highlight_terms": [
+   "뉴런",
+   "neuron"
+  ],
+  "needs_review": false,
+  "words": [
+   {
+    "word": "작은",
+    "start": 15.6,
+    "end": 15.6,
+    "probability": 0.0
+   },
+   {
+    "word": "neuron",
+    "start": 15.6,
+    "end": 16.16,
+    "probability": 0.137
+   },
+   {
+    "word": "하나에서",
+    "start": 16.16,
+    "end": 16.7,
+    "probability": 0.822
+   },
+   {
+    "word": "시작해",
+    "start": 16.7,
+    "end": 17.54,
+    "probability": 0.985
+   }
+  ]
+ },
+ {
+  "line_id": 4,
+  "section": "verse_1",
+  "start": 17.56,
+  "end": 20.07,
+  "sung_end": 19.96,
+  "original": "Weight and bias, 나를 만들어",
+  "korean": "가중치와 편향이 나를 만들어",
+  "english": "Weights and biases make me who I am",
+  "highlight_terms": [
+   "가중치",
+   "편향",
+   "Weights",
+   "biases"
+  ],
+  "needs_review": false,
+  "words": [
+   {
+    "word": "Weight",
+    "start": 17.56,
+    "end": 18.28,
+    "probability": 0.003
+   },
+   {
+    "word": "and",
+    "start": 18.28,
+    "end": 18.58,
+    "probability": 0.646
+   },
+   {
+    "word": "bias,",
+    "start": 18.58,
+    "end": 19.22,
+    "probability": 0.443
+   },
+   {
+    "word": "나를",
+    "start": 19.22,
+    "end": 19.6,
+    "probability": 0.983
+   },
+   {
+    "word": "만들어",
+    "start": 19.6,
+    "end": 19.96,
+    "probability": 0.791
+   }
+  ]
+ },
+ {
+  "line_id": 5,
+  "section": "verse_1",
+  "start": 20.12,
+  "end": 22.79,
+  "sung_end": 22.62,
+  "original": "Activation, 깨어나는 light",
+  "korean": "활성화, 깨어나는 빛",
+  "english": "Activation, a light that wakes",
+  "highlight_terms": [
+   "활성화",
+   "Activation"
+  ],
+  "needs_review": false,
+  "words": [
+   {
+    "word": "Activation,",
+    "start": 20.12,
+    "end": 20.92,
+    "probability": 0.751
+   },
+   {
+    "word": "깨어나는",
+    "start": 20.92,
+    "end": 22.28,
+    "probability": 0.909
+   },
+   {
+    "word": "light",
+    "start": 22.28,
+    "end": 22.62,
+    "probability": 0.105
+   }
+  ]
+ },
+ {
+  "line_id": 6,
+  "section": "verse_1",
+  "start": 22.84,
+  "end": 26.09,
+  "sung_end": 26.0,
+  "original": "Layer by layer, into the night",
+  "korean": "층에서 층으로, 밤 속으로",
+  "english": "Layer by layer, into the night",
+  "highlight_terms": [
+   "층",
+   "Layer"
+  ],
+  "needs_review": false,
+  "words": [
+   {
+    "word": "Layer",
+    "start": 22.84,
+    "end": 23.1,
+    "probability": 0.87
+   },
+   {
+    "word": "by",
+    "start": 23.1,
+    "end": 23.66,
+    "probability": 0.923
+   },
+   {
+    "word": "layer,",
+    "start": 23.66,
+    "end": 24.3,
+    "probability": 0.72
+   },
+   {
+    "word": "into",
+    "start": 24.3,
+    "end": 24.96,
+    "probability": 0.825
+   },
+   {
+    "word": "the",
+    "start": 24.96,
+    "end": 25.52,
+    "probability": 0.991
+   },
+   {
+    "word": "night",
+    "start": 25.52,
+    "end": 26.0,
+    "probability": 0.998
+   }
+  ]
+ },
+ {
+  "line_id": 7,
+  "section": "verse_1",
+  "start": 26.14,
+  "end": 28.27,
+  "sung_end": 27.96,
+  "original": "Forward propagation",
+  "korean": "순전파",
+  "english": "Forward propagation",
+  "highlight_terms": [
+   "순전파",
+   "Forward propagation"
+  ],
+  "needs_review": false,
+  "words": [
+   {
+    "word": "Forward",
+    "start": 26.14,
+    "end": 26.94,
+    "probability": 0.959
+   },
+   {
+    "word": "propagation",
+    "start": 26.94,
+    "end": 27.96,
+    "probability": 0.701
+   }
+  ]
+ },
+ {
+  "line_id": 8,
+  "section": "verse_1",
+  "start": 28.32,
+  "end": 32.63,
+  "sung_end": 32.38,
+  "original": "세상에 내 답을 내밀어",
+  "korean": "세상에 내 답을 내밀어",
+  "english": "I hold out my answer to the world",
+  "highlight_terms": [],
+  "needs_review": false,
+  "words": [
+   {
+    "word": "세상에",
+    "start": 28.32,
+    "end": 29.8,
+    "probability": 0.701
+   },
+   {
+    "word": "내",
+    "start": 29.8,
+    "end": 30.0,
+    "probability": 0.936
+   },
+   {
+    "word": "답을",
+    "start": 30.0,
+    "end": 31.54,
+    "probability": 0.701
+   },
+   {
+    "word": "내밀어",
+    "start": 31.54,
+    "end": 32.38,
+    "probability": 0.995
+   }
+  ]
+ },
+ {
+  "line_id": 9,
+  "section": "verse_1",
+  "start": 32.68,
+  "end": 34.57,
+  "sung_end": 34.52,
+  "original": "But the loss function tells me",
+  "korean": "하지만 손실 함수가 말해",
+  "english": "But the loss function tells me",
+  "highlight_terms": [
+   "손실 함수",
+   "loss function"
+  ],
+  "needs_review": false,
+  "words": [
+   {
+    "word": "But",
+    "start": 32.68,
+    "end": 33.08,
+    "probability": 0.908
+   },
+   {
+    "word": "the",
+    "start": 33.08,
+    "end": 33.16,
+    "probability": 0.986
+   },
+   {
+    "word": "loss",
+    "start": 33.16,
+    "end": 33.36,
+    "probability": 0.396
+   },
+   {
+    "word": "function",
+    "start": 33.36,
+    "end": 33.7,
+    "probability": 0.965
+   },
+   {
+    "word": "tells",
+    "start": 33.7,
+    "end": 34.14,
+    "probability": 0.984
+   },
+   {
+    "word": "me",
+    "start": 34.14,
+    "end": 34.52,
+    "probability": 0.999
+   }
+  ]
+ },
+ {
+  "line_id": 10,
+  "section": "verse_1",
+  "start": 34.62,
+  "end": 37.23,
+  "sung_end": 36.9,
+  "original": "아직 정답과 멀리 있다고",
+  "korean": "아직 정답과 멀리 있다고",
+  "english": "I'm still far from the right answer",
+  "highlight_terms": [],
+  "needs_review": false,
+  "words": [
+   {
+    "word": "아직",
+    "start": 34.62,
+    "end": 34.88,
+    "probability": 0.986
+   },
+   {
+    "word": "정답과",
+    "start": 34.88,
+    "end": 35.64,
+    "probability": 0.995
+   },
+   {
+    "word": "멀리",
+    "start": 35.64,
+    "end": 36.32,
+    "probability": 0.988
+   },
+   {
+    "word": "있다고",
+    "start": 36.32,
+    "end": 36.9,
+    "probability": 0.975
+   }
+  ]
+ },
+ {
+  "line_id": 11,
+  "section": "pre",
+  "start": 37.28,
+  "end": 39.39,
+  "sung_end": 39.26,
+  "original": "틀려버린 답의 끝에서",
+  "korean": "틀려버린 답의 끝에서",
+  "english": "At the end of my wrong answer",
+  "highlight_terms": [],
+  "needs_review": false,
+  "words": [
+   {
+    "word": "틀려버린",
+    "start": 37.28,
+    "end": 38.38,
+    "probability": 0.842
+   },
+   {
+    "word": "답의",
+    "start": 38.38,
+    "end": 38.7,
+    "probability": 0.691
+   },
+   {
+    "word": "끝에서",
+    "start": 38.7,
+    "end": 39.26,
+    "probability": 0.997
+   }
+  ]
+ },
+ {
+  "line_id": 12,
+  "section": "pre",
+  "start": 39.44,
+  "end": 41.51,
+  "sung_end": 41.34,
+  "original": "내가 걸어온 길을 돌아봐",
+  "korean": "내가 걸어온 길을 돌아봐",
+  "english": "I look back on the path I walked",
+  "highlight_terms": [],
+  "needs_review": false,
+  "words": [
+   {
+    "word": "내가",
+    "start": 39.44,
+    "end": 39.64,
+    "probability": 0.983
+   },
+   {
+    "word": "걸어온",
+    "start": 39.64,
+    "end": 40.18,
+    "probability": 0.761
+   },
+   {
+    "word": "길을",
+    "start": 40.18,
+    "end": 40.66,
+    "probability": 0.998
+   },
+   {
+    "word": "돌아봐",
+    "start": 40.66,
+    "end": 41.34,
+    "probability": 0.925
+   }
+  ]
+ },
+ {
+  "line_id": 13,
+  "section": "pre",
+  "start": 41.56,
+  "end": 43.33,
+  "sung_end": 43.2,
+  "original": "Chain rule, 연결된 모든 길",
+  "korean": "연쇄 법칙, 연결된 모든 길",
+  "english": "Chain rule, every path connected",
+  "highlight_terms": [
+   "연쇄 법칙",
+   "Chain rule"
+  ],
+  "needs_review": false,
+  "words": [
+   {
+    "word": "Chain",
+    "start": 41.56,
+    "end": 41.8,
+    "probability": 0.016
+   },
+   {
+    "word": "rule,",
+    "start": 41.8,
+    "end": 42.2,
+    "probability": 0.752
+   },
+   {
+    "word": "연결된",
+    "start": 42.2,
+    "end": 42.66,
+    "probability": 0.697
+   },
+   {
+    "word": "모든",
+    "start": 42.66,
+    "end": 42.82,
+    "probability": 0.998
+   },
+   {
+    "word": "길",
+    "start": 42.82,
+    "end": 43.2,
+    "probability": 0.169
+   }
+  ]
+ },
+ {
+  "line_id": 14,
+  "section": "pre",
+  "start": 43.38,
+  "end": 45.33,
+  "sung_end": 45.24,
+  "original": "Gradient, 어디를 바꿔야 할지",
+  "korean": "기울기, 어디를 바꿔야 할지",
+  "english": "Gradient: where I need to change",
+  "highlight_terms": [
+   "기울기",
+   "Gradient"
+  ],
+  "needs_review": false,
+  "words": [
+   {
+    "word": "Gradient,",
+    "start": 43.38,
+    "end": 43.92,
+    "probability": 0.664
+   },
+   {
+    "word": "어디를",
+    "start": 43.92,
+    "end": 44.3,
+    "probability": 0.831
+   },
+   {
+    "word": "바꿔야",
+    "start": 44.3,
+    "end": 44.8,
+    "probability": 0.971
+   },
+   {
+    "word": "할지",
+    "start": 44.8,
+    "end": 45.24,
+    "probability": 0.944
+   }
+  ]
+ },
+ {
+  "line_id": 15,
+  "section": "chorus",
+  "start": 45.38,
+  "end": 47.55,
+  "sung_end": 47.54,
+  "original": "Back, back, backpropagation",
+  "korean": "뒤로, 뒤로, 역전파",
+  "english": "Back, back, backpropagation",
+  "highlight_terms": [
+   "역전파",
+   "backpropagation"
+  ],
+  "needs_review": false,
+  "words": [
+   {
+    "word": "Back,",
+    "start": 45.38,
+    "end": 45.5,
+    "probability": 0.459
+   },
+   {
+    "word": "back,",
+    "start": 45.7,
+    "end": 46.06,
+    "probability": 0.8
+   },
+   {
+    "word": "backpropagation",
+    "start": 46.08,
+    "end": 47.54,
+    "probability": 0.776
+   }
+  ]
+ },
+ {
+  "line_id": 16,
+  "section": "chorus",
+  "start": 47.6,
+  "end": 51.44,
+  "sung_end": 50.84,
+  "original": "뒷걸음질로 찾은 direction",
+  "korean": "뒷걸음질로 찾은 방향",
+  "english": "A direction found by stepping back",
+  "highlight_terms": [
+   "방향",
+   "direction"
+  ],
+  "needs_review": false,
+  "words": [
+   {
+    "word": "뒷걸음질로",
+    "start": 47.6,
+    "end": 49.26,
+    "probability": 0.967
+   },
+   {
+    "word": "찾은",
+    "start": 49.26,
+    "end": 50.26,
+    "probability": 0.83
+   },
+   {
+    "word": "direction",
+    "start": 50.26,
+    "end": 50.84,
+    "probability": 0.711
+   }
+  ]
+ },
+ {
+  "line_id": 17,
+  "section": "chorus",
+  "start": 51.58,
+  "end": 55.07,
+  "sung_end": 55.02,
+  "original": "Down, down, gradient descent",
+  "korean": "내려가, 내려가, 경사 하강법",
+  "english": "Down, down, gradient descent",
+  "highlight_terms": [
+   "경사 하강법",
+   "gradient descent"
+  ],
+  "needs_review": false,
+  "words": [
+   {
+    "word": "Down,",
+    "start": 51.58,
+    "end": 52.16,
+    "probability": 0.879
+   },
+   {
+    "word": "down,",
+    "start": 52.3,
+    "end": 52.68,
+    "probability": 0.983
+   },
+   {
+    "word": "gradient",
+    "start": 52.7,
+    "end": 53.58,
+    "probability": 0.96
+   },
+   {
+    "word": "descent",
+    "start": 53.58,
+    "end": 55.02,
+    "probability": 0.968
+   }
+  ]
+ },
+ {
+  "line_id": 18,
+  "section": "chorus",
+  "start": 55.12,
+  "end": 59.65,
+  "sung_end": 59.22,
+  "original": "어제보다 작은 loss again",
+  "korean": "어제보다 작은 손실, 다시 한번",
+  "english": "A smaller loss than yesterday, again",
+  "highlight_terms": [
+   "손실",
+   "loss"
+  ],
+  "needs_review": false,
+  "words": [
+   {
+    "word": "어제보다",
+    "start": 55.12,
+    "end": 57.32,
+    "probability": 0.919
+   },
+   {
+    "word": "작은",
+    "start": 57.32,
+    "end": 58.02,
+    "probability": 0.337
+   },
+   {
+    "word": "loss",
+    "start": 58.02,
+    "end": 58.5,
+    "probability": 0.417
+   },
+   {
+    "word": "again",
+    "start": 58.5,
+    "end": 59.22,
+    "probability": 0.773
+   }
+  ]
+ },
+ {
+  "line_id": 19,
+  "section": "chorus",
+  "start": 59.7,
+  "end": 62.75,
+  "sung_end": 62.5,
+  "original": "Back, back, backpropagation",
+  "korean": "뒤로, 뒤로, 역전파",
+  "english": "Back, back, backpropagation",
+  "highlight_terms": [
+   "역전파",
+   "backpropagation"
+  ],
+  "needs_review": false,
+  "words": [
+   {
+    "word": "Back,",
+    "start": 59.7,
+    "end": 60.54,
+    "probability": 0.918
+   },
+   {
+    "word": "back,",
+    "start": 60.64,
+    "end": 61.0,
+    "probability": 0.987
+   },
+   {
+    "word": "backpropagation",
+    "start": 61.06,
+    "end": 62.5,
+    "probability": 0.983
+   }
+  ]
+ },
+ {
+  "line_id": 20,
+  "section": "chorus",
+  "start": 62.8,
+  "end": 66.0,
+  "sung_end": 65.4,
+  "original": "실수마저 나의 information",
+  "korean": "실수마저 나의 정보가 돼",
+  "english": "Even my mistakes become information",
+  "highlight_terms": [
+   "정보",
+   "information"
+  ],
+  "needs_review": false,
+  "words": [
+   {
+    "word": "실수마저",
+    "start": 62.8,
+    "end": 63.9,
+    "probability": 0.841
+   },
+   {
+    "word": "나의",
+    "start": 63.9,
+    "end": 64.5,
+    "probability": 0.973
+   },
+   {
+    "word": "information",
+    "start": 64.5,
+    "end": 65.4,
+    "probability": 0.866
+   }
+  ]
+ },
+ {
+  "line_id": 21,
+  "section": "chorus",
+  "start": 66.62,
+  "end": 69.75,
+  "sung_end": 69.26,
+  "original": "Going backward to move forward",
+  "korean": "앞으로 가기 위해 뒤로 가",
+  "english": "Going backward to move forward",
+  "highlight_terms": [],
+  "needs_review": false,
+  "words": [
+   {
+    "word": "Going",
+    "start": 66.62,
+    "end": 66.82,
+    "probability": 0.58
+   },
+   {
+    "word": "backward",
+    "start": 66.82,
+    "end": 67.14,
+    "probability": 0.324
+   },
+   {
+    "word": "to",
+    "start": 67.14,
+    "end": 67.48,
+    "probability": 0.938
+   },
+   {
+    "word": "move",
+    "start": 67.48,
+    "end": 67.76,
+    "probability": 0.967
+   },
+   {
+    "word": "forward",
+    "start": 67.76,
+    "end": 69.26,
+    "probability": 0.954
+   }
+  ]
+ },
+ {
+  "line_id": 22,
+  "section": "chorus",
+  "start": 69.8,
+  "end": 74.89,
+  "sung_end": 74.42,
+  "original": "다시 태어나는 나의 answer",
+  "korean": "다시 태어나는 나의 답",
+  "english": "My answer, born again",
+  "highlight_terms": [],
+  "needs_review": false,
+  "words": [
+   {
+    "word": "다시",
+    "start": 69.8,
+    "end": 70.28,
+    "probability": 0.979
+   },
+   {
+    "word": "태어나는",
+    "start": 70.28,
+    "end": 71.5,
+    "probability": 0.91
+   },
+   {
+    "word": "나의",
+    "start": 74.32,
+    "end": 74.42,
+    "probability": 0.238
+   },
+   {
+    "word": "answer",
+    "start": 74.42,
+    "end": 74.42,
+    "probability": 0.002
+   }
+  ]
+ },
+ {
+  "line_id": 23,
+  "section": "rap",
+  "start": 74.94,
+  "end": 76.97,
+  "sung_end": 76.94,
+  "original": "Learning rate, 한 걸음의 크기",
+  "korean": "학습률, 한 걸음의 크기",
+  "english": "Learning rate: the size of a single step",
+  "highlight_terms": [
+   "학습률",
+   "Learning rate"
+  ],
+  "needs_review": false,
+  "words": [
+   {
+    "word": "Learning",
+    "start": 74.94,
+    "end": 75.48,
+    "probability": 0.398
+   },
+   {
+    "word": "rate,",
+    "start": 75.48,
+    "end": 75.96,
+    "probability": 0.506
+   },
+   {
+    "word": "한",
+    "start": 75.96,
+    "end": 76.1,
+    "probability": 0.971
+   },
+   {
+    "word": "걸음의",
+    "start": 76.1,
+    "end": 76.52,
+    "probability": 0.87
+   },
+   {
+    "word": "크기",
+    "start": 76.52,
+    "end": 76.94,
+    "probability": 0.997
+   }
+  ]
+ },
+ {
+  "line_id": 24,
+  "section": "rap",
+  "start": 77.02,
+  "end": 78.89,
+  "sung_end": 78.78,
+  "original": "Too fast, 지나쳐 버릴 수 있지",
+  "korean": "너무 빠르면, 지나쳐 버릴 수 있지",
+  "english": "Too fast, and you might overshoot",
+  "highlight_terms": [
+   "지나쳐",
+   "overshoot"
+  ],
+  "needs_review": false,
+  "words": [
+   {
+    "word": "Too",
+    "start": 77.02,
+    "end": 77.2,
+    "probability": 0.846
+   },
+   {
+    "word": "fast,",
+    "start": 77.2,
+    "end": 77.66,
+    "probability": 0.849
+   },
+   {
+    "word": "지나쳐",
+    "start": 77.7,
+    "end": 77.94,
+    "probability": 0.591
+   },
+   {
+    "word": "버릴",
+    "start": 77.94,
+    "end": 78.3,
+    "probability": 0.985
+   },
+   {
+    "word": "수",
+    "start": 78.3,
+    "end": 78.4,
+    "probability": 0.995
+   },
+   {
+    "word": "있지",
+    "start": 78.4,
+    "end": 78.78,
+    "probability": 0.981
+   }
+  ]
+ },
+ {
+  "line_id": 25,
+  "section": "rap",
+  "start": 78.94,
+  "end": 80.79,
+  "sung_end": 80.58,
+  "original": "Too slow, 오래 걸리는 journey",
+  "korean": "너무 느리면, 오래 걸리는 여정",
+  "english": "Too slow, and it's a long journey",
+  "highlight_terms": [],
+  "needs_review": false,
+  "words": [
+   {
+    "word": "Too",
+    "start": 78.94,
+    "end": 79.06,
+    "probability": 0.963
+   },
+   {
+    "word": "slow,",
+    "start": 79.06,
+    "end": 79.16,
+    "probability": 0.947
+   },
+   {
+    "word": "오래",
+    "start": 79.5,
+    "end": 79.64,
+    "probability": 0.996
+   },
+   {
+    "word": "걸리는",
+    "start": 79.64,
+    "end": 80.28,
+    "probability": 0.982
+   },
+   {
+    "word": "journey",
+    "start": 80.28,
+    "end": 80.58,
+    "probability": 0.739
+   }
+  ]
+ },
+ {
+  "line_id": 26,
+  "section": "rap",
+  "start": 80.84,
+  "end": 82.67,
+  "sung_end": 82.54,
+  "original": "Epoch after epoch, keep on learning",
+  "korean": "에포크를 거듭하며, 계속 배워",
+  "english": "Epoch after epoch, keep on learning",
+  "highlight_terms": [
+   "에포크",
+   "Epoch"
+  ],
+  "needs_review": false,
+  "words": [
+   {
+    "word": "Epoch",
+    "start": 80.84,
+    "end": 81.26,
+    "probability": 0.956
+   },
+   {
+    "word": "after",
+    "start": 81.26,
+    "end": 81.46,
+    "probability": 0.693
+   },
+   {
+    "word": "epoch,",
+    "start": 81.46,
+    "end": 81.8,
+    "probability": 0.966
+   },
+   {
+    "word": "keep",
+    "start": 81.8,
+    "end": 82.0,
+    "probability": 0.904
+   },
+   {
+    "word": "on",
+    "start": 82.0,
+    "end": 82.18,
+    "probability": 0.997
+   },
+   {
+    "word": "learning",
+    "start": 82.18,
+    "end": 82.54,
+    "probability": 0.977
+   }
+  ]
+ },
+ {
+  "line_id": 27,
+  "section": "rap",
+  "start": 82.72,
+  "end": 84.33,
+  "sung_end": 84.2,
+  "original": "Training data, 너무 사랑하지 마",
+  "korean": "훈련 데이터를 너무 사랑하지 마",
+  "english": "Don't love your training data too much",
+  "highlight_terms": [
+   "훈련 데이터",
+   "training data"
+  ],
+  "needs_review": false,
+  "words": [
+   {
+    "word": "Training",
+    "start": 82.72,
+    "end": 82.9,
+    "probability": 0.785
+   },
+   {
+    "word": "data,",
+    "start": 82.9,
+    "end": 83.3,
+    "probability": 0.887
+   },
+   {
+    "word": "너무",
+    "start": 83.36,
+    "end": 83.52,
+    "probability": 0.967
+   },
+   {
+    "word": "사랑하지",
+    "start": 83.52,
+    "end": 84.04,
+    "probability": 0.947
+   },
+   {
+    "word": "마",
+    "start": 84.04,
+    "end": 84.2,
+    "probability": 0.828
+   }
+  ]
+ },
+ {
+  "line_id": 28,
+  "section": "rap",
+  "start": 84.38,
+  "end": 86.21,
+  "sung_end": 85.98,
+  "original": "Overfitting, 세상은 더 넓잖아",
+  "korean": "과적합, 세상은 더 넓잖아",
+  "english": "Overfitting: the world is so much wider",
+  "highlight_terms": [
+   "과적합",
+   "Overfitting"
+  ],
+  "needs_review": false,
+  "words": [
+   {
+    "word": "Overfitting,",
+    "start": 84.38,
+    "end": 85.08,
+    "probability": 0.184
+   },
+   {
+    "word": "세상은",
+    "start": 85.14,
+    "end": 85.52,
+    "probability": 0.968
+   },
+   {
+    "word": "더",
+    "start": 85.52,
+    "end": 85.62,
+    "probability": 0.996
+   },
+   {
+    "word": "넓잖아",
+    "start": 85.62,
+    "end": 85.98,
+    "probability": 0.996
+   }
+  ]
+ },
+ {
+  "line_id": 29,
+  "section": "rap",
+  "start": 86.26,
+  "end": 88.13,
+  "sung_end": 88.14,
+  "original": "Unseen data, 새로운 시험",
+  "korean": "처음 보는 데이터, 새로운 시험",
+  "english": "Unseen data, a brand-new test",
+  "highlight_terms": [
+   "처음 보는 데이터",
+   "Unseen data"
+  ],
+  "needs_review": false,
+  "words": [
+   {
+    "word": "Unseen",
+    "start": 86.26,
+    "end": 86.78,
+    "probability": 0.968
+   },
+   {
+    "word": "data,",
+    "start": 86.78,
+    "end": 87.1,
+    "probability": 0.987
+   },
+   {
+    "word": "새로운",
+    "start": 87.24,
+    "end": 87.56,
+    "probability": 0.991
+   },
+   {
+    "word": "시험",
+    "start": 87.56,
+    "end": 88.14,
+    "probability": 0.789
+   }
+  ]
+ },
+ {
+  "line_id": 30,
+  "section": "rap",
+  "start": 88.18,
+  "end": 90.19,
+  "sung_end": 90.04,
+  "original": "Generalization, 그게 나의 성장",
+  "korean": "일반화, 그게 나의 성장",
+  "english": "Generalization: that's how I grow",
+  "highlight_terms": [
+   "일반화",
+   "Generalization"
+  ],
+  "needs_review": false,
+  "words": [
+   {
+    "word": "Generalization,",
+    "start": 88.18,
+    "end": 88.96,
+    "probability": 0.974
+   },
+   {
+    "word": "그게",
+    "start": 89.2,
+    "end": 89.36,
+    "probability": 0.901
+   },
+   {
+    "word": "나의",
+    "start": 89.36,
+    "end": 89.66,
+    "probability": 0.997
+   },
+   {
+    "word": "성장",
+    "start": 89.66,
+    "end": 90.04,
+    "probability": 0.959
+   }
+  ]
+ },
+ {
+  "line_id": 31,
+  "section": "bridge",
+  "start": 90.24,
+  "end": 94.02,
+  "sung_end": 93.42,
+  "original": "완벽하지 않아도 괜찮아",
+  "korean": "완벽하지 않아도 괜찮아",
+  "english": "It's okay not to be perfect",
+  "highlight_terms": [],
+  "needs_review": false,
+  "words": [
+   {
+    "word": "완벽하지",
+    "start": 90.24,
+    "end": 91.8,
+    "probability": 0.985
+   },
+   {
+    "word": "않아도",
+    "start": 91.8,
+    "end": 92.58,
+    "probability": 0.999
+   },
+   {
+    "word": "괜찮아",
+    "start": 92.58,
+    "end": 93.42,
+    "probability": 0.987
+   }
+  ]
+ },
+ {
+  "line_id": 32,
+  "section": "bridge",
+  "start": 94.34,
+  "end": 97.92,
+  "sung_end": 97.32,
+  "original": "틀린 만큼 배울 수 있잖아",
+  "korean": "틀린 만큼 배울 수 있잖아",
+  "english": "Every miss is something I can learn",
+  "highlight_terms": [],
+  "needs_review": false,
+  "words": [
+   {
+    "word": "틀린",
+    "start": 94.34,
+    "end": 95.1,
+    "probability": 0.625
+   },
+   {
+    "word": "만큼",
+    "start": 95.1,
+    "end": 95.48,
+    "probability": 0.993
+   },
+   {
+    "word": "배울",
+    "start": 95.48,
+    "end": 96.02,
+    "probability": 0.984
+   },
+   {
+    "word": "수",
+    "start": 96.02,
+    "end": 96.22,
+    "probability": 0.996
+   },
+   {
+    "word": "있잖아",
+    "start": 96.22,
+    "end": 97.32,
+    "probability": 0.996
+   }
+  ]
+ },
+ {
+  "line_id": 33,
+  "section": "bridge",
+  "start": 98.26,
+  "end": 100.77,
+  "sung_end": 100.4,
+  "original": "Every error shows a way",
+  "korean": "모든 오차가 길을 보여줘",
+  "english": "Every error shows a way",
+  "highlight_terms": [
+   "오차",
+   "error"
+  ],
+  "needs_review": false,
+  "words": [
+   {
+    "word": "Every",
+    "start": 98.26,
+    "end": 98.72,
+    "probability": 0.977
+   },
+   {
+    "word": "error",
+    "start": 98.72,
+    "end": 99.16,
+    "probability": 0.949
+   },
+   {
+    "word": "shows",
+    "start": 99.16,
+    "end": 99.54,
+    "probability": 0.961
+   },
+   {
+    "word": "a",
+    "start": 99.54,
+    "end": 99.88,
+    "probability": 0.003
+   },
+   {
+    "word": "way",
+    "start": 99.88,
+    "end": 100.4,
+    "probability": 0.036
+   }
+  ]
+ },
+ {
+  "line_id": 34,
+  "section": "bridge",
+  "start": 100.82,
+  "end": 105.37,
+  "sung_end": 104.92,
+  "original": "To a better me someday",
+  "korean": "언젠가 더 나은 나에게로",
+  "english": "To a better me someday",
+  "highlight_terms": [],
+  "needs_review": false,
+  "words": [
+   {
+    "word": "To",
+    "start": 100.82,
+    "end": 101.08,
+    "probability": 0.004
+   },
+   {
+    "word": "a",
+    "start": 101.08,
+    "end": 101.56,
+    "probability": 0.904
+   },
+   {
+    "word": "better",
+    "start": 101.56,
+    "end": 102.32,
+    "probability": 0.988
+   },
+   {
+    "word": "me",
+    "start": 102.32,
+    "end": 102.92,
+    "probability": 0.864
+   },
+   {
+    "word": "someday",
+    "start": 102.92,
+    "end": 104.92,
+    "probability": 0.329
+   }
+  ]
+ },
+ {
+  "line_id": 35,
+  "section": "final_chorus",
+  "start": 105.42,
+  "end": 110.8,
+  "sung_end": 108.9,
+  "original": "Back, back, backpropagation",
+  "korean": "뒤로, 뒤로, 역전파",
+  "english": "Back, back, backpropagation",
+  "highlight_terms": [
+   "역전파",
+   "backpropagation"
+  ],
+  "needs_review": false,
+  "words": [
+   {
+    "word": "Back,",
+    "start": 105.42,
+    "end": 106.94,
+    "probability": 0.755
+   },
+   {
+    "word": "back,",
+    "start": 107.02,
+    "end": 107.22,
+    "probability": 0.842
+   },
+   {
+    "word": "backpropagation",
+    "start": 107.4,
+    "end": 108.9,
+    "probability": 0.738
+   }
+  ]
+ },
+ {
+  "line_id": 36,
+  "section": "final_chorus",
+  "start": 110.96,
+  "end": 114.34,
+  "sung_end": 113.74,
+  "original": "뒷걸음질로 찾은 direction",
+  "korean": "뒷걸음질로 찾은 방향",
+  "english": "A direction found by stepping back",
+  "highlight_terms": [
+   "방향",
+   "direction"
+  ],
+  "needs_review": false,
+  "words": [
+   {
+    "word": "뒷걸음질로",
+    "start": 110.96,
+    "end": 112.16,
+    "probability": 0.828
+   },
+   {
+    "word": "찾은",
+    "start": 112.16,
+    "end": 113.16,
+    "probability": 0.082
+   },
+   {
+    "word": "direction",
+    "start": 113.16,
+    "end": 113.74,
+    "probability": 0.744
+   }
+  ]
+ },
+ {
+  "line_id": 37,
+  "section": "final_chorus",
+  "start": 114.66,
+  "end": 118.33,
+  "sung_end": 117.96,
+  "original": "Down, down, gradient descent",
+  "korean": "내려가, 내려가, 경사 하강법",
+  "english": "Down, down, gradient descent",
+  "highlight_terms": [
+   "경사 하강법",
+   "gradient descent"
+  ],
+  "needs_review": false,
+  "words": [
+   {
+    "word": "Down,",
+    "start": 114.66,
+    "end": 115.46,
+    "probability": 0.11
+   },
+   {
+    "word": "down,",
+    "start": 115.46,
+    "end": 115.84,
+    "probability": 0.594
+   },
+   {
+    "word": "gradient",
+    "start": 115.84,
+    "end": 116.38,
+    "probability": 0.0
+   },
+   {
+    "word": "descent",
+    "start": 116.38,
+    "end": 117.96,
+    "probability": 0.973
+   }
+  ]
+ },
+ {
+  "line_id": 38,
+  "section": "final_chorus",
+  "start": 118.38,
+  "end": 122.68,
+  "sung_end": 122.08,
+  "original": "I'm not who I was yesterday",
+  "korean": "나는 더 이상 어제의 내가 아니야",
+  "english": "I'm not who I was yesterday",
+  "highlight_terms": [],
+  "needs_review": false,
+  "words": [
+   {
+    "word": "I'm",
+    "start": 118.38,
+    "end": 119.58,
+    "probability": 0.93
+   },
+   {
+    "word": "not",
+    "start": 119.58,
+    "end": 119.92,
+    "probability": 0.993
+   },
+   {
+    "word": "who",
+    "start": 119.92,
+    "end": 120.26,
+    "probability": 0.984
+   },
+   {
+    "word": "I",
+    "start": 120.26,
+    "end": 120.7,
+    "probability": 0.978
+   },
+   {
+    "word": "was",
+    "start": 120.7,
+    "end": 121.28,
+    "probability": 0.997
+   },
+   {
+    "word": "yesterday",
+    "start": 121.28,
+    "end": 122.08,
+    "probability": 0.965
+   }
+  ]
+ },
+ {
+  "line_id": 39,
+  "section": "final_chorus",
+  "start": 123.38,
+  "end": 125.15,
+  "sung_end": 124.64,
+  "original": "Backward, forward",
+  "korean": "뒤로, 앞으로",
+  "english": "Backward, forward",
+  "highlight_terms": [],
+  "needs_review": false,
+  "words": [
+   {
+    "word": "Backward,",
+    "start": 123.38,
+    "end": 124.12,
+    "probability": 0.765
+   },
+   {
+    "word": "forward",
+    "start": 124.12,
+    "end": 124.64,
+    "probability": 0.913
+   }
+  ]
+ },
+ {
+  "line_id": 40,
+  "section": "final_chorus",
+  "start": 125.2,
+  "end": 126.86,
+  "sung_end": 126.78,
+  "original": "Find a better way",
+  "korean": "더 나은 길을 찾아",
+  "english": "Find a better way",
+  "highlight_terms": [],
+  "needs_review": false,
+  "words": [
+   {
+    "word": "Find",
+    "start": 125.2,
+    "end": 125.68,
+    "probability": 0.335
+   },
+   {
+    "word": "a",
+    "start": 125.68,
+    "end": 125.98,
+    "probability": 0.966
+   },
+   {
+    "word": "better",
+    "start": 125.98,
+    "end": 126.32,
+    "probability": 0.995
+   },
+   {
+    "word": "way",
+    "start": 126.32,
+    "end": 126.78,
+    "probability": 0.999
+   }
+  ]
+ },
+ {
+  "line_id": "39r126.9",
+  "section": "final_chorus",
+  "start": 126.9,
+  "end": 128.46,
+  "sung_end": 128.5,
+  "original": "Backward, forward",
+  "korean": "뒤로, 앞으로",
+  "english": "Backward, forward",
+  "highlight_terms": [],
+  "needs_review": true,
+  "words": []
+ },
+ {
+  "line_id": "40r128.5",
+  "section": "final_chorus",
+  "start": 128.5,
+  "end": 129.96,
+  "sung_end": 130.0,
+  "original": "Find a better way",
+  "korean": "더 나은 길을 찾아",
+  "english": "Find a better way",
+  "highlight_terms": [],
+  "needs_review": true,
+  "words": []
+ },
+ {
+  "line_id": "39r130.0",
+  "section": "final_chorus",
+  "start": 130.0,
+  "end": 131.6,
+  "sung_end": 131.6,
+  "original": "Backward, forward",
+  "korean": "뒤로, 앞으로",
+  "english": "Backward, forward",
+  "highlight_terms": [],
+  "needs_review": true,
+  "words": []
+ },
+ {
+  "line_id": 41,
+  "section": "final_chorus",
+  "start": 131.68,
+  "end": 134.29,
+  "sung_end": 134.28,
+  "original": "Backpropagation",
+  "korean": "역전파",
+  "english": "Backpropagation",
+  "highlight_terms": [
+   "역전파",
+   "Backpropagation"
+  ],
+  "needs_review": true,
+  "words": [
+   {
+    "word": "Backpropagation",
+    "start": 131.68,
+    "end": 134.28,
+    "probability": 0.151
+   }
+  ]
+ },
+ {
+  "line_id": 42,
+  "section": "final_chorus",
+  "start": 134.34,
+  "end": 138.4,
+  "sung_end": 137.8,
+  "original": "Learn another day",
+  "korean": "또 다른 날을 배워가",
+  "english": "Learn another day",
+  "highlight_terms": [],
+  "needs_review": false,
+  "words": [
+   {
+    "word": "Learn",
+    "start": 134.34,
+    "end": 135.62,
+    "probability": 0.032
+   },
+   {
+    "word": "another",
+    "start": 135.62,
+    "end": 137.26,
+    "probability": 0.846
+   },
+   {
+    "word": "day",
+    "start": 137.26,
+    "end": 137.8,
+    "probability": 0.98
+   }
+  ]
+ }
+]
