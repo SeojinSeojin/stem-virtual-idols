@@ -23,7 +23,8 @@
     "end": 3.58,
     "probability": 0.841
    }
-  ]
+  ],
+  "ko_display": "Forward, backward"
  },
  {
   "line_id": 1,
@@ -61,7 +62,8 @@
     "end": 7.5,
     "probability": 0.991
    }
-  ]
+  ],
+  "ko_display": "Make a little change"
  },
  {
   "line_id": 2,
@@ -96,7 +98,8 @@
     "end": 11.52,
     "probability": 0.787
    }
-  ]
+  ],
+  "ko_display": "Back, back, backpropagation"
  },
  {
   "line_id": 3,
@@ -137,7 +140,8 @@
     "end": 17.54,
     "probability": 0.985
    }
-  ]
+  ],
+  "ko_display": "작은 neuron 하나에서 시작해"
  },
  {
   "line_id": 4,
@@ -186,7 +190,8 @@
     "end": 19.96,
     "probability": 0.791
    }
-  ]
+  ],
+  "ko_display": "Weight and bias, 나를 만들어"
  },
  {
   "line_id": 5,
@@ -221,7 +226,8 @@
     "end": 22.62,
     "probability": 0.105
    }
-  ]
+  ],
+  "ko_display": "Activation, 깨어나는 light"
  },
  {
   "line_id": 6,
@@ -274,7 +280,8 @@
     "end": 26.0,
     "probability": 0.998
    }
-  ]
+  ],
+  "ko_display": "Layer by layer, into the night"
  },
  {
   "line_id": 7,
@@ -303,7 +310,8 @@
     "end": 27.96,
     "probability": 0.701
    }
-  ]
+  ],
+  "ko_display": "Forward propagation"
  },
  {
   "line_id": 8,
@@ -341,7 +349,8 @@
     "end": 32.38,
     "probability": 0.995
    }
-  ]
+  ],
+  "ko_display": "세상에 내 답을 내밀어"
  },
  {
   "line_id": 9,
@@ -394,7 +403,8 @@
     "end": 34.52,
     "probability": 0.999
    }
-  ]
+  ],
+  "ko_display": "But the loss function tells me"
  },
  {
   "line_id": 10,
@@ -432,7 +442,8 @@
     "end": 36.9,
     "probability": 0.975
    }
-  ]
+  ],
+  "ko_display": "아직 정답과 멀리 있다고"
  },
  {
   "line_id": 11,
@@ -464,7 +475,8 @@
     "end": 39.26,
     "probability": 0.997
    }
-  ]
+  ],
+  "ko_display": "틀려버린 답의 끝에서"
  },
  {
   "line_id": 12,
@@ -502,7 +514,8 @@
     "end": 41.34,
     "probability": 0.925
    }
-  ]
+  ],
+  "ko_display": "내가 걸어온 길을 돌아봐"
  },
  {
   "line_id": 13,
@@ -549,7 +562,8 @@
     "end": 43.2,
     "probability": 0.169
    }
-  ]
+  ],
+  "ko_display": "Chain rule, 연결된 모든 길"
  },
  {
   "line_id": 14,
@@ -590,7 +604,8 @@
     "end": 45.24,
     "probability": 0.944
    }
-  ]
+  ],
+  "ko_display": "Gradient, 어디를 바꿔야 할지"
  },
  {
   "line_id": 15,
@@ -625,7 +640,8 @@
     "end": 47.54,
     "probability": 0.776
    }
-  ]
+  ],
+  "ko_display": "Back, back, backpropagation"
  },
  {
   "line_id": 16,
@@ -660,7 +676,8 @@
     "end": 50.84,
     "probability": 0.711
    }
-  ]
+  ],
+  "ko_display": "뒷걸음질로 찾은 direction"
  },
  {
   "line_id": 17,
@@ -701,7 +718,8 @@
     "end": 55.02,
     "probability": 0.968
    }
-  ]
+  ],
+  "ko_display": "Down, down, gradient descent"
  },
  {
   "line_id": 18,
@@ -742,7 +760,8 @@
     "end": 59.22,
     "probability": 0.773
    }
-  ]
+  ],
+  "ko_display": "어제보다 작은 loss again"
  },
  {
   "line_id": 19,
@@ -777,7 +796,8 @@
     "end": 62.5,
     "probability": 0.983
    }
-  ]
+  ],
+  "ko_display": "Back, back, backpropagation"
  },
  {
   "line_id": 20,
@@ -812,7 +832,8 @@
     "end": 65.4,
     "probability": 0.866
    }
-  ]
+  ],
+  "ko_display": "실수마저 나의 information"
  },
  {
   "line_id": 21,
@@ -856,7 +877,8 @@
     "end": 69.26,
     "probability": 0.954
    }
-  ]
+  ],
+  "ko_display": "Going backward to move forward"
  },
  {
   "line_id": 22,
@@ -894,7 +916,8 @@
     "end": 74.42,
     "probability": 0.002
    }
-  ]
+  ],
+  "ko_display": "다시 태어나는 나의 answer"
  },
  {
   "line_id": 23,
@@ -941,7 +964,8 @@
     "end": 76.94,
     "probability": 0.997
    }
-  ]
+  ],
+  "ko_display": "Learning rate, 한 걸음의 크기"
  },
  {
   "line_id": 24,
@@ -994,7 +1018,8 @@
     "end": 78.78,
     "probability": 0.981
    }
-  ]
+  ],
+  "ko_display": "Too fast, 지나쳐 버릴 수 있지"
  },
  {
   "line_id": 25,
@@ -1038,7 +1063,8 @@
     "end": 80.58,
     "probability": 0.739
    }
-  ]
+  ],
+  "ko_display": "Too slow, 오래 걸리는 journey"
  },
  {
   "line_id": 26,
@@ -1091,7 +1117,8 @@
     "end": 82.54,
     "probability": 0.977
    }
-  ]
+  ],
+  "ko_display": "Epoch after epoch, keep on learning"
  },
  {
   "line_id": 27,
@@ -1138,7 +1165,8 @@
     "end": 84.2,
     "probability": 0.828
    }
-  ]
+  ],
+  "ko_display": "Training data, 너무 사랑하지 마"
  },
  {
   "line_id": 28,
@@ -1179,7 +1207,8 @@
     "end": 85.98,
     "probability": 0.996
    }
-  ]
+  ],
+  "ko_display": "Overfitting, 세상은 더 넓잖아"
  },
  {
   "line_id": 29,
@@ -1220,7 +1249,8 @@
     "end": 88.14,
     "probability": 0.789
    }
-  ]
+  ],
+  "ko_display": "Unseen data, 새로운 시험"
  },
  {
   "line_id": 30,
@@ -1261,7 +1291,8 @@
     "end": 90.04,
     "probability": 0.959
    }
-  ]
+  ],
+  "ko_display": "Generalization, 그게 나의 성장"
  },
  {
   "line_id": 31,
@@ -1293,7 +1324,8 @@
     "end": 93.42,
     "probability": 0.987
    }
-  ]
+  ],
+  "ko_display": "완벽하지 않아도 괜찮아"
  },
  {
   "line_id": 32,
@@ -1337,7 +1369,8 @@
     "end": 97.32,
     "probability": 0.996
    }
-  ]
+  ],
+  "ko_display": "틀린 만큼 배울 수 있잖아"
  },
  {
   "line_id": 33,
@@ -1384,7 +1417,8 @@
     "end": 100.4,
     "probability": 0.036
    }
-  ]
+  ],
+  "ko_display": "Every error shows a way"
  },
  {
   "line_id": 34,
@@ -1428,7 +1462,8 @@
     "end": 104.92,
     "probability": 0.329
    }
-  ]
+  ],
+  "ko_display": "To a better me someday"
  },
  {
   "line_id": 35,
@@ -1463,7 +1498,8 @@
     "end": 108.9,
     "probability": 0.738
    }
-  ]
+  ],
+  "ko_display": "Back, back, backpropagation"
  },
  {
   "line_id": 36,
@@ -1498,7 +1534,8 @@
     "end": 113.74,
     "probability": 0.744
    }
-  ]
+  ],
+  "ko_display": "뒷걸음질로 찾은 direction"
  },
  {
   "line_id": 37,
@@ -1539,7 +1576,8 @@
     "end": 117.96,
     "probability": 0.973
    }
-  ]
+  ],
+  "ko_display": "Down, down, gradient descent"
  },
  {
   "line_id": 38,
@@ -1589,7 +1627,8 @@
     "end": 122.08,
     "probability": 0.965
    }
-  ]
+  ],
+  "ko_display": "I'm not who I was yesterday"
  },
  {
   "line_id": 39,
@@ -1615,7 +1654,8 @@
     "end": 124.64,
     "probability": 0.913
    }
-  ]
+  ],
+  "ko_display": "Backward, forward"
  },
  {
   "line_id": 40,
@@ -1653,7 +1693,8 @@
     "end": 126.78,
     "probability": 0.999
    }
-  ]
+  ],
+  "ko_display": "Find a better way"
  },
  {
   "line_id": "39r126.9",
@@ -1666,7 +1707,8 @@
   "english": "Backward, forward",
   "highlight_terms": [],
   "needs_review": true,
-  "words": []
+  "words": [],
+  "ko_display": "Backward, forward"
  },
  {
   "line_id": "40r128.5",
@@ -1679,7 +1721,8 @@
   "english": "Find a better way",
   "highlight_terms": [],
   "needs_review": true,
-  "words": []
+  "words": [],
+  "ko_display": "Find a better way"
  },
  {
   "line_id": "39r130.0",
@@ -1692,7 +1735,8 @@
   "english": "Backward, forward",
   "highlight_terms": [],
   "needs_review": true,
-  "words": []
+  "words": [],
+  "ko_display": "Backward, forward"
  },
  {
   "line_id": 41,
@@ -1715,7 +1759,8 @@
     "end": 134.28,
     "probability": 0.151
    }
-  ]
+  ],
+  "ko_display": "Backpropagation"
  },
  {
   "line_id": 42,
@@ -1747,6 +1792,7 @@
     "end": 137.8,
     "probability": 0.98
    }
-  ]
+  ],
+  "ko_display": "Learn another day"
  }
 ]

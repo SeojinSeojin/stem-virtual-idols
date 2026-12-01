@@ -41,7 +41,9 @@ export function drawSubtitle(ctx, W, H, cue, t, place = 'bl', layout = 'landscap
   const fin = clamp((t - cue.start) / 0.18), fout = clamp((cue.end - t) / 0.18);
   const a = Math.min(fin, fout);
   if (a <= 0) return;
-  const ko = cue.korean, en = cue.english;
+  const ko = cue.original;
+  const norm = (x) => (x || '').toLowerCase().replace(/[^a-z]/g, '');
+  const en = norm(cue.english) === norm(cue.original) ? '' : cue.english;
   const kSize = layout === 'portrait' ? 54 : 50, eSize = layout === 'portrait' ? 36 : 33;
   f(ctx, 700, s, kSize); const kw = measureRich(ctx, ko);
   f(ctx, 500, s, eSize); const ew = measureRich(ctx, en);
@@ -51,7 +53,8 @@ export function drawSubtitle(ctx, W, H, cue, t, place = 'bl', layout = 'landscap
   const bottom = layout === 'portrait' ? H - 430 * s : H - 92 * s; // portrait: avoid platform UI
   yE = bottom; yK = bottom - eSize * s * 1.45;
   if (place === 'tc') { yK = (layout === 'portrait' ? 330 : 120) * s; yE = yK + eSize * s * 1.45; }
-  if (place === 'bc' || place === 'tc' || layout === 'portrait') x = (W - bw) / 2; else x = margin;
+  if (!en) yK = place === 'tc' ? yK : yE;
+  if (place === 'bc' || place === 'tc' || layout === 'portrait') x = (W - bw) / 2; else if (place === 'br') x = W - margin - bw; else x = margin;
   const dy = (1 - ease(fin)) * 10 * s;
   ctx.save();
   ctx.globalAlpha = a;
@@ -61,9 +64,9 @@ export function drawSubtitle(ctx, W, H, cue, t, place = 'bl', layout = 'landscap
   ctx.lineJoin = 'round'; ctx.strokeStyle = 'rgba(6,4,20,0.55)'; ctx.lineWidth = 5 * s;
   const terms = cue.highlight_terms || [];
   f(ctx, 700, s, kSize);
-  drawRich(ctx, ko, terms, place === 'bc' || place === 'tc' || layout === 'portrait' ? (W - kw) / 2 : x, yK + dy, COL.white, COL.gold);
+  drawRich(ctx, ko, terms, place === 'bc' || place === 'tc' || layout === 'portrait' ? (W - kw) / 2 : place === 'br' ? W - margin - kw : x, yK + dy, COL.white, COL.gold);
   f(ctx, 500, s, eSize);
-  drawRich(ctx, en, terms, place === 'bc' || place === 'tc' || layout === 'portrait' ? (W - ew) / 2 : x, yE + dy, 'rgba(235,232,255,0.92)', COL.gold);
+  drawRich(ctx, en, terms, place === 'bc' || place === 'tc' || layout === 'portrait' ? (W - ew) / 2 : place === 'br' ? W - margin - ew : x, yE + dy, 'rgba(235,232,255,0.92)', COL.gold);
   ctx.restore();
 }
 
@@ -288,4 +291,42 @@ export function panelUpdate(ctx, x, y, w, h, s, p, v) {
   ctx.textAlign = 'left';
 }
 
-export const PANELS = { chain: panelChainRule, pred: panelPredTarget, lr: panelLR, overfit: panelOverfit, trainval: panelTrainVal, update: panelUpdate };
+// One artificial neuron with the real numbers of hidden unit h¹₁: z = Σ wᵢxᵢ + b, a = tanh(z)
+export function panelNeuron(ctx, x, y, w, h, s, p, v) {
+  card(ctx, x, y, w, h, s, 'One neuron  ·  뉴런 하나', 'weighted sum of inputs plus bias, then an activation function');
+  const cy = y + h * 0.52, xi = x + w * 0.12, xs = x + w * 0.5, xa = x + w * 0.72, xo = x + w * 0.9;
+  const ys = [-1, 0, 1].map((k) => cy + k * h * 0.2);
+  const rev = (k) => ease((p - k) / 0.15);
+  ys.forEach((yy, i) => {
+    ctx.globalAlpha = 1;
+    arrow(ctx, xi + 40 * s, yy, xs - 60 * s, cy + (yy - cy) * 0.25, COL.cyan, s, 2 + 4 * Math.min(1, Math.abs(v.w[i])));
+    ctx.beginPath(); ctx.arc(xi, yy, 36 * s, 0, 7); ctx.fillStyle = 'rgba(20,16,50,1)'; ctx.fill(); ctx.strokeStyle = COL.white; ctx.lineWidth = 3 * s; ctx.stroke();
+    f(ctx, 700, s, 26); ctx.fillStyle = COL.white; ctx.textAlign = 'center'; ctx.fillText(`x${'₁₂₃'[i]}`, xi, yy + 9 * s);
+    f(ctx, 600, s, 20); ctx.fillStyle = COL.dim; ctx.fillText(v.x[i].toFixed(2), xi, yy + 62 * s);
+    ctx.save(); ctx.globalAlpha = rev(0.1 + i * 0.08);
+    f(ctx, 700, s, 24); ctx.fillStyle = COL.cyan; ctx.fillText(`w${'₁₂₃'[i]} = ${v.w[i].toFixed(2)}`, (xi + xs) / 2 - 10 * s, (yy + cy + (yy - cy) * 0.25) / 2 - 14 * s);
+    ctx.restore();
+  });
+  ctx.save(); ctx.globalAlpha = rev(0.35);
+  ctx.beginPath(); ctx.arc(xs, cy, 58 * s, 0, 7); ctx.fillStyle = 'rgba(20,16,50,1)'; ctx.fill(); ctx.strokeStyle = COL.cyan; ctx.lineWidth = 4 * s; ctx.stroke();
+  f(ctx, 800, s, 44); ctx.fillStyle = COL.white; ctx.textAlign = 'center'; ctx.fillText('Σ', xs, cy + 15 * s);
+  f(ctx, 700, s, 24); ctx.fillStyle = COL.gold; ctx.fillText(`+ b (${v.b.toFixed(2)})`, xs, cy - 78 * s);
+  arrow(ctx, xs + 62 * s, cy, xa - 66 * s, cy, COL.white, s, 3);
+  f(ctx, 600, s, 22); ctx.fillStyle = COL.dim; ctx.fillText(`z = ${v.z.toFixed(2)}`, (xs + xa) / 2, cy + 40 * s);
+  ctx.restore();
+  ctx.save(); ctx.globalAlpha = rev(0.55);
+  ctx.strokeStyle = COL.cyan; ctx.lineWidth = 4 * s; ctx.beginPath(); ctx.roundRect(xa - 62 * s, cy - 46 * s, 124 * s, 92 * s, 14 * s); ctx.stroke();
+  ctx.lineWidth = 3 * s; ctx.beginPath();
+  for (let k = 0; k <= 40; k++) { const zz = -2.5 + (5 * k) / 40, px = xa - 50 * s + (100 * s * k) / 40, py = cy - Math.tanh(zz) * 32 * s; k ? ctx.lineTo(px, py) : ctx.moveTo(px, py); }
+  ctx.stroke();
+  f(ctx, 700, s, 20); ctx.fillStyle = COL.white; ctx.textAlign = 'center'; ctx.fillText('tanh', xa, cy + 72 * s);
+  arrow(ctx, xa + 66 * s, cy, xo - 40 * s, cy, COL.white, s, 3);
+  ctx.beginPath(); ctx.arc(xo, cy, 36 * s, 0, 7); ctx.fillStyle = `rgba(95,227,255,${0.25 + 0.6 * Math.abs(v.a)})`; ctx.fill();
+  f(ctx, 800, s, 26); ctx.fillStyle = COL.white; ctx.fillText(v.a.toFixed(2), xo, cy + 9 * s);
+  ctx.restore();
+  ctx.save(); ctx.globalAlpha = rev(0.72); ctx.textAlign = 'center';
+  f(ctx, 800, s, 36); ctx.fillStyle = COL.white; ctx.fillText('a = tanh( w₁x₁ + w₂x₂ + w₃x₃ + b )', x + w / 2, y + h - 40 * s);
+  ctx.restore(); ctx.textAlign = 'left';
+}
+
+export const PANELS = { neuron: panelNeuron, chain: panelChainRule, pred: panelPredTarget, lr: panelLR, overfit: panelOverfit, trainval: panelTrainVal, update: panelUpdate };

@@ -113,7 +113,7 @@ export class Idol {
   //         expr:{...}, look: Vector3|null }
   apply(pose, dt) {
     const r = this.root;
-    r.position.set(pose.root[0], 0, pose.root[1]);
+    r.position.set(pose.root[0], pose.rootY || 0, pose.root[1]);
     r.rotation.set(0, pose.yaw, 0);
     r.updateMatrixWorld(true);
     // hips
@@ -141,7 +141,7 @@ export class Idol {
       this.solve2(S + 'UpperArm', S + 'LowerArm', S + 'Hand', tgt, pole);
       // wrist: slight natural bend
       this.setBoneEuler(S + 'Hand', [0, 0, (side === 'L' ? -1 : 1) * (pose.wrist || 0.1)]);
-      this.curlFingers(S, pose.fist ? pose.fist[side === 'L' ? 0 : 1] : 0.25);
+      this.handShape(S, side === 'L' ? pose.hsL : pose.hsR);
     }
     // legs IK to planted feet
     const yawQ = _q2.setFromEuler(new THREE.Euler(0, pose.yaw, 0));
@@ -160,7 +160,7 @@ export class Idol {
     // expressions
     const em = this.vrm.expressionManager;
     if (em) {
-      for (const k of ['happy', 'relaxed', 'surprised', 'sad', 'angry', 'aa', 'ih', 'ou', 'ee', 'oh', 'blink']) em.setValue(k, 0);
+      for (const k of ['happy', 'relaxed', 'surprised', 'sad', 'angry', 'aa', 'ih', 'ou', 'ee', 'oh', 'blink', 'blinkLeft', 'blinkRight']) em.setValue(k, 0);
       for (const [k, v] of Object.entries(pose.expr || {})) em.setValue(k, Math.min(1, Math.max(0, v)));
     }
     if (this.vrm.lookAt) {
@@ -168,6 +168,24 @@ export class Idol {
       else this.vrm.lookAt.target = null;
     }
     this.vrm.update(dt);
+  }
+
+  // hs: [thumb, index, middle, ring, little] curl 0..1
+  handShape(S, hs) {
+    hs = hs || [0.25, 0.25, 0.32, 0.38, 0.45];
+    const s = S === 'left' ? 1 : -1, v = this.v0 ? -1 : 1;
+    ['Index', 'Middle', 'Ring', 'Little'].forEach((f, i) => {
+      const c = hs[i + 1];
+      const spread = (i - 1.2) * 0.08 * (1 - c);
+      ['Proximal', 'Intermediate', 'Distal'].forEach((seg, j) => {
+        const n = this.b(S + f + seg);
+        if (n) n.rotation.set(0, j === 0 ? v * spread : 0, v * s * -c * (j === 0 ? 1.2 : 1.35));
+      });
+    });
+    for (const [seg, m] of [['Proximal', 0.6], ['Intermediate', 0.5], ['Distal', 0.6]]) {
+      const n = this.b(S + 'Thumb' + seg);
+      if (n) n.rotation.set(0, v * s * -hs[0] * m, 0);
+    }
   }
 
   curlFingers(S, amt) {

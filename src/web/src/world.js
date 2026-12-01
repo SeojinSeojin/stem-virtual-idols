@@ -126,7 +126,7 @@ export class NetCorridor {
         const mesh = new THREE.Mesh(nodeGeo, mat);
         mesh.scale.setScalar(r); mesh.position.copy(pos);
         const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: haloTex, color: C.cyan.clone(), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false }));
-        halo.scale.setScalar(r * 7); halo.position.copy(pos);
+        halo.scale.setScalar(n === 1 ? r * 4 : r * 7); halo.position.copy(pos);
         // gradient ring (backward pass)
         const ring = new THREE.Mesh(new THREE.TorusGeometry(r * 1.7, r * 0.12, 8, 48), new THREE.MeshBasicMaterial({ color: C.magenta.clone(), transparent: true, opacity: 0, toneMapped: false, depthWrite: false }));
         ring.position.copy(pos);
@@ -225,7 +225,7 @@ export class NetCorridor {
       const act = net.a[l][i];
       const lit = s.fwd < 0 ? 1 : smoothstepJS(l - 0.2, l + 0.1, s.fwd);
       const lvl = (0.25 + 0.75 * Math.abs(act) * lit) * (s.dim ?? 1) * (1 + 0.15 * (s.beat || 0));
-      const col = (l === 3 ? C.gold : act >= 0 ? C.cyan : C.violet).clone().multiplyScalar(0.6 + 1.6 * lvl);
+      const col = (l === 3 ? C.gold : act >= 0 ? C.cyan : C.violet).clone().multiplyScalar((l === 3 ? 0.5 : 0.6) + (l === 3 ? 0.9 : 1.6) * lvl);
       n.mesh.material.color.copy(col);
       n.halo.material.color.copy(col).multiplyScalar(0.5);
       n.halo.material.opacity = 0.35 + 0.4 * lvl;
@@ -257,7 +257,7 @@ export class LossValley {
   constructor(origin) {
     this.group = new THREE.Group();
     this.group.position.copy(origin);
-    this.S = 3.0; this.H = 2.6; // world units per parameter unit, height scale
+    this.S = 3.0; this.H = 1.25; // world units per parameter unit, height scale
     const geo = new THREE.PlaneGeometry(9 * this.S, 7 * this.S, 220, 170);
     geo.rotateX(-Math.PI / 2);
     const p = geo.attributes.position;
@@ -273,12 +273,12 @@ export class LossValley {
       fragmentShader: `varying vec3 vP; varying vec3 vN; uniform float H, S, time, amt, beat;
         void main(){
           float h = vP.y / H;
-          vec3 lo = vec3(0.10,0.75,1.0), mid = vec3(0.55,0.35,1.0), hi = vec3(1.0,0.32,0.62);
+          vec3 lo = vec3(0.10,0.75,1.0), mid = vec3(0.45,0.35,0.95), hi = vec3(0.75,0.28,0.55);
           vec3 c = mix(lo, mid, smoothstep(0.3, 2.2, h)); c = mix(c, hi, smoothstep(2.2, 5.0, h));
           float shade = 0.18 + 0.25*max(dot(normalize(vN), normalize(vec3(0.4,1.0,0.3))), 0.0);
           float cl = abs(fract(h*3.0) - 0.5) / fwidth(h*3.0); float contour = 1.0 - min(cl, 1.0);
           vec2 w = vP.xz / S; vec2 gg = abs(fract(w - 0.5) - 0.5) / fwidth(w); float grid = 1.0 - min(min(gg.x, gg.y), 1.0);
-          vec3 col = c*shade + c*contour*(0.55+0.2*beat) + vec3(0.8,0.9,1.0)*grid*0.12;
+          vec3 col = c*shade*0.8 + c*contour*(0.6+0.2*beat) + vec3(0.8,0.9,1.0)*grid*0.12;
           float edge = smoothstep(0.0, 1.5, min(min(13.5 - abs(vP.x), 10.5 - abs(vP.z)), 1.5));
           gl_FragColor = vec4(col*amt, edge*amt);
         }`,
@@ -286,9 +286,9 @@ export class LossValley {
     this.mesh = new THREE.Mesh(geo, this.mat);
     this.group.add(this.mesh);
     // marker
-    this.marker = new THREE.Mesh(new THREE.SphereGeometry(0.32, 32, 16), new THREE.MeshBasicMaterial({ color: new THREE.Color('#ffd27a').multiplyScalar(2.2), toneMapped: false }));
+    this.marker = new THREE.Mesh(new THREE.SphereGeometry(0.55, 32, 16), new THREE.MeshBasicMaterial({ color: new THREE.Color('#ffd27a').multiplyScalar(2.6), toneMapped: false }));
     this.markerHalo = new THREE.Sprite(new THREE.SpriteMaterial({ map: radialTex(), color: '#ffc864', transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }));
-    this.markerHalo.scale.setScalar(2.4);
+    this.markerHalo.scale.setScalar(4.5);
     this.group.add(this.marker, this.markerHalo);
     this.trail = new THREE.Line(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: new THREE.Color('#ffd27a').multiplyScalar(1.6), toneMapped: false }));
     this.group.add(this.trail);
@@ -306,21 +306,22 @@ export class LossValley {
   worldOf(w1, w2, lift = 0) { return V(w1 * this.S, surf(w1, w2) * this.H + lift, w2 * this.S).add(this.group.position); }
   localOf(w1, w2, lift = 0) { return V(w1 * this.S, surf(w1, w2) * this.H + lift, w2 * this.S); }
   // path: array of [w1,w2]; pos: fractional step index
-  update(path, pos, grad, beat = 0) {
+  update(path, pos, grad, beat = 0, continuous = false) {
     const k = Math.floor(pos), u = pos - k;
     const a = path[Math.min(k, path.length - 1)], b = path[Math.min(k + 1, path.length - 1)];
-    const ease = smoothstepJS(0, 0.45, u); // hop right on the beat, then rest
+    const ease = continuous ? u : smoothstepJS(0, 0.45, u); // hop right on the beat, then rest
     const w = [lerp(a[0], b[0], ease), lerp(a[1], b[1], ease)];
-    const hop = Math.sin(ease * Math.PI) * 0.6;
-    const mp = this.localOf(w[0], w[1], 0.32 + hop);
+    const hop = continuous ? 0 : Math.sin(ease * Math.PI) * 0.6;
+    const mp = this.localOf(w[0], w[1], (continuous ? 0.12 : 0.55) + hop);
     this.marker.position.copy(mp); this.markerHalo.position.copy(mp);
+    this.marker.scale.setScalar(continuous ? 0.35 : 0.7); this.markerHalo.scale.setScalar(continuous ? 1.0 : 1.5);
     const pts = [];
     for (let i = 0; i <= Math.min(k, path.length - 1); i++) pts.push(this.localOf(path[i][0], path[i][1], 0.08));
     pts.push(this.localOf(w[0], w[1], 0.08));
     this.trail.geometry.dispose();
     this.trail.geometry = new THREE.BufferGeometry().setFromPoints(pts);
     while (this.dots.children.length < pts.length - 1) {
-      const d = new THREE.Mesh(new THREE.SphereGeometry(0.11, 12, 8), new THREE.MeshBasicMaterial({ color: new THREE.Color('#ffd27a').multiplyScalar(1.4), toneMapped: false }));
+      const d = new THREE.Mesh(new THREE.SphereGeometry(0.2, 12, 8), new THREE.MeshBasicMaterial({ color: new THREE.Color('#ffd27a').multiplyScalar(1.4), toneMapped: false }));
       this.dots.add(d);
     }
     this.dots.children.forEach((d, i) => { d.visible = i < pts.length - 1; if (d.visible) d.position.copy(pts[i]); });
@@ -356,7 +357,7 @@ export function buildWorld(scene) {
   const floor = stageFloor(); scene.add(floor);
   const parts = particles(); scene.add(parts);
   const net = new NetCorridor(); scene.add(net.group);
-  const valley = new LossValley(V(0, -7, -70)); scene.add(valley.group);
+  const valley = new LossValley(V(0, -11.2, -70)); scene.add(valley.group);
   // valley viewing platform (glass disc)
   const plat = new THREE.Mesh(new THREE.CylinderGeometry(3.2, 3.0, 0.25, 64), new THREE.MeshPhysicalMaterial({ color: '#1b1d3a', roughness: 0.15, metalness: 0.6, emissive: '#2a1c5a', emissiveIntensity: 0.4, transparent: true, opacity: 0.92 }));
   plat.position.set(-9, -0.125, -56);

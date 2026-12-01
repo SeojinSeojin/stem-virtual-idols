@@ -7,7 +7,7 @@ import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import { loadIdol } from './character.js';
 import { Choreo } from './choreo.js';
 import { buildWorld, Holo } from './world.js';
-import { trainHistory, gdPath, surfGrad } from './nn.js';
+import { trainHistory, gdPath, surfGrad, surf } from './nn.js';
 import { drawSubtitle, drawTag, drawTitle, PANELS, FONT } from './hud.js';
 
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
@@ -49,6 +49,25 @@ async function init(cfg) {
   S.out = document.createElement('canvas'); S.out.width = W; S.out.height = H;
   S.ctx = S.out.getContext('2d', { willReadFrequently: true });
   document.body.appendChild(S.out);
+  // science (needed by choreography for the slide path)
+  S.hist = trainHistory(40, 0.6);
+  S.gd = gdPath([-3.4, 2.1], 0.55, 40);
+  const V0 = S.world.valley;
+  const vg = (x, z) => {
+    const w1 = Math.max(-4.4, Math.min(4.4, (x - V0.group.position.x) / V0.S));
+    const w2 = Math.max(-3.4, Math.min(3.4, (z - V0.group.position.z) / V0.S));
+    return V0.group.position.y + surf(w1, w2) * V0.H;
+  };
+  S.grounds = { valley: vg };
+  S.slidePath = (kf, lane) => {
+    const P = S.gd, i = Math.max(0, Math.min(P.length - 2, Math.floor(kf))), u = Math.max(0, Math.min(1, kf - i));
+    const a = P[i], b = P[i + 1];
+    const w1 = a[0] + (b[0] - a[0]) * u, w2 = a[1] + (b[1] - a[1]) * u;
+    let x = V0.group.position.x + w1 * V0.S, z = V0.group.position.z + w2 * V0.S;
+    if (lane) { const dx = (b[0] - a[0]), dz = (b[1] - a[1]), l = Math.hypot(dx, dz) || 1; x += (-dz / l) * lane; z += (dx / l) * lane; }
+    return [x, z];
+  };
+  S.grounds.__slide = S.slidePath;
   // cast
   S.idols = {};
   const beats = S.beats.beats;
@@ -57,18 +76,21 @@ async function init(cfg) {
     const idol = await loadIdol('/' + m.vrm, { id, seed: 11 + k * 17 });
     S.scene.add(idol.root);
     const segs = S.sb.choreo[id];
-    idol.choreo = new Choreo(idol, segs, beats, S.sb.start[id]);
+    idol.choreo = new Choreo(idol, segs, beats, S.sb.start[id], S.grounds);
+
     S.idols[id] = idol;
   }
-  // science
-  S.hist = trainHistory(40, 0.6);
-  S.gd = gdPath([-3.4, 2.1], 0.55, 40);
   S.holos = {};
   for (const h of S.sb.holos || []) {
     const holo = new Holo(1280, 800, h.width || 3.6);
     holo.mesh.position.set(...h.pos); holo.mesh.rotation.y = (h.rotY || 0) * DEG;
     S.scene.add(holo.mesh); S.holos[h.id] = { ...h, holo };
   }
+  // gradient orb prop (held between the hands)
+  S.orb = new THREE.Group();
+  const orbCore = new THREE.Mesh(new THREE.SphereGeometry(0.075, 24, 12), new THREE.MeshBasicMaterial({ color: new THREE.Color('#ff5fa2').multiplyScalar(3), toneMapped: false }));
+  const orbHalo = new THREE.Sprite(new THREE.SpriteMaterial({ map: S.world.net.nodes[0][0].halo.material.map, color: '#ff5fa2', transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }));
+  orbHalo.scale.setScalar(0.6); S.orb.add(orbCore, orbHalo); S.orb.visible = false; S.scene.add(S.orb);
   S.lastT = null;
   if (cfg.ws) {
     S.ws = new WebSocket(cfg.ws); S.ws.binaryType = 'arraybuffer';
@@ -113,6 +135,8 @@ function parseMood(m) {
 
 function singers(t, cue) {
   if (!cue) return [];
+  const ov = S.sb.singers && S.sb.singers[String(cue.line_id)];
+  if (ov) return ov;
   const parts = S.cast.parts;
   const p = parts[cue.section] ?? parts.default;
   return Array.isArray(p) ? p : [p];
@@ -142,25 +166,36 @@ function anchor(spec) {
   if (who === 'valley') return S.valleyMarker ? S.valleyMarker.clone() : S.world.valley.group.position.clone();
   if (who === 'group') {
     const ids = Object.keys(S.idols); const c = V();
-    ids.forEach((id) => c.add(S.idols[id].root.position)); c.multiplyScalar(1 / ids.length); c.y = +(part || 1.0); return c;
+    ids.forEach((id) => c.add(S.idols[id].root.position)); c.multiplyScalar(1 / ids.length); c.y += +(part || 1.0); return c;
   }
   const idol = S.idols[who];
   const r = idol.root.position;
+  if (part === 'eyes') {
+    const h = idol.b('head').getWorldPosition(V());
+    const yaw = idol.root.rotation.y;
+    return h.add(V(Math.sin(yaw) * 0.075, 0.075, Math.cos(yaw) * 0.075));
+  }
   if (part === 'head' || part === 'face') {
     const h = idol.b('head').getWorldPosition(V());
-    const rest = V(r.x, idol.rest.head.y, r.z);
+    const rest = V(r.x, r.y + idol.rest.head.y, r.z);
     return rest.lerp(h, 0.55).add(V(0, part === 'face' ? 0.06 : 0.04, 0));
   }
-  if (part === 'chest') return V(r.x, idol.rest.chest.y - 0.05, r.z);
-  if (part === 'full') return V(r.x, 0.82, r.z);
-  return V(r.x, +(part || 1.0), r.z);
+  if (part === 'chest') return V(r.x, r.y + idol.rest.chest.y - 0.05, r.z);
+  if (part === 'full') return V(r.x, r.y + 0.82, r.z);
+  return V(r.x, r.y + +(part || 1.0), r.z);
 }
 function shotCamera(shot, t) {
   const u = smooth((t - shot.t0) / (shot.t1 - shot.t0));
   const port = S.layout === 'portrait';
   const c = { ...shot.cam, ...(port && shot.cam.p ? shot.cam.p : {}) };
   const to = { ...c, ...(c.to || {}), ...(port && shot.cam.p && shot.cam.p.to ? shot.cam.p.to : {}) };
-  const az = lerp(c.az ?? 0, to.az ?? c.az ?? 0, u) * DEG, el = lerp(c.el ?? 5, to.el ?? c.el ?? 5, u) * DEG;
+  // shots aimed at one member orbit relative to that member's facing (az 0 = in front of her)
+  let azBase = 0;
+  if (typeof c.target === 'string' && c.target.includes(':') && !['group', 'net', 'valley'].includes(c.target.split(':')[0]) && c.rel !== false) {
+    const idol = S.idols[c.target.split(':')[0]];
+    if (idol) azBase = idol.root.rotation.y / DEG;
+  }
+  const az = (lerp(c.az ?? 0, to.az ?? c.az ?? 0, u) + azBase) * DEG, el = lerp(c.el ?? 5, to.el ?? c.el ?? 5, u) * DEG;
   let dist = lerp(c.dist ?? 4, to.dist ?? c.dist ?? 4, u);
   let fov = lerp(c.fov ?? 35, to.fov ?? c.fov ?? 35, u);
   if (port && !(shot.cam.p && shot.cam.p.fov)) fov = Math.min(80, fov * (dist > 2 ? 1.65 : 1.3));
@@ -201,15 +236,35 @@ function scienceState(t) {
 function poseAll(t, dt) {
   const cue = cueAt(t);
   const sing = singers(t, cue);
-  const ctx = { E: energy(t) };
+  const ctx = { E: energy(t), portrait: S.layout === 'portrait' };
   for (const [id, idol] of Object.entries(S.idols)) {
     const pose = idol.choreo.pose(t, ctx);
     const blink = idol.blinkAt(t);
     pose.expr = { ...(pose.expr || {}), ...mouth(idol, t, cue, sing.includes(id)), blink };
-    pose.look = S.camera;
+    const cs = idol.choreo.segs[idol.choreo.segAt(t)];
+    pose.look = cs.look && S.idols[cs.look] ? S.idols[cs.look].b('head') : S.camera;
+    if (!cs.look && !sing.includes(id) && sing.length === 1 && S.idols[sing[0]] && sing[0] !== id) pose.look = S.idols[sing[0]].b('head');
     const shot = at(S.sb.shots, t);
     if (shot && shot.lookAway && shot.lookAway.includes(id)) pose.look = null;
     idol.apply(pose, dt);
+  }
+  const ob = at(S.sb.orbs || [], t);
+  S.orb.visible = !!ob;
+  if (ob) {
+    const ep = (e) => {
+      if (Array.isArray(e)) return V(...e);
+      const idol = S.idols[e];
+      const a = idol.b('leftHand').getWorldPosition(V()), b = idol.b('rightHand').getWorldPosition(V());
+      return a.add(b).multiplyScalar(0.5).add(V(0, 0.05, 0));
+    };
+    const u = smooth((t - ob.t0) / (ob.t1 - ob.t0));
+    if (ob.from !== undefined) {
+      const p = ep(ob.from).lerp(ep(ob.to), u);
+      p.y += Math.sin(u * Math.PI) * (ob.arc ?? 0.6);
+      S.orb.position.copy(p);
+    } else S.orb.position.copy(ep(ob.who));
+    const pul = 1 + 0.15 * Math.sin(t * 9);
+    S.orb.scale.setScalar(pul * (ob.from !== undefined ? 1.2 : Math.min(1, (t - ob.t0) / 0.4)));
   }
 }
 
@@ -239,6 +294,7 @@ function update(t, dt) {
   w.parts.material.uniforms.time.value = t; w.parts.material.uniforms.amt.value = mood.particles;
   w.parts.material.uniforms.px.value = S.H / 1080;
   S.bloom.strength = mood.bloom * (1 + 0.15 * bp);
+  if (shot.cam.silhouette) { w.lights.key.intensity *= 0.08; w.lights.hemi.intensity *= 0.15; w.lights.rim.intensity *= 2.2; w.lights.rim2.intensity *= 2.2; }
   // science
   const sc = scienceState(t);
   sc.beat = bp; sc.camPos = S.camera.position; sc.dim = (sc.dim ?? 1) * (mood.netAmt ?? 1);
@@ -249,7 +305,10 @@ function update(t, dt) {
   const bl = 60 / S.beats.bpm;
   for (const g of S.sb.gd || []) {
     if (t >= g.t1) { gdPos = g.k1; continue; }
-    if (t >= g.t0) {
+    if (t >= g.t0 && g.mode === 'slide') {
+      const u = clamp((t - g.t0) / (g.t1 - g.t0));
+      gdPos = g.k0 + (g.k1 - g.k0) * (smooth(u) * 0.5 + 0.5 * u);
+    } else if (t >= g.t0) {
       const nb = S.beats.beats.filter((b) => b >= g.t0 && b <= t);
       if (nb.length) gdPos = Math.min(g.k1, g.k0 + nb.length - 1 + clamp((t - nb[nb.length - 1]) / bl));
       else gdPos = g.k0;
@@ -257,7 +316,8 @@ function update(t, dt) {
     break;
   }
   S.gdPos = gdPos;
-  const wcur = w.valley.update(S.gd, gdPos, surfGrad, bp);
+  const gseg = (S.sb.gd || []).find((g) => t >= g.t0 && t < g.t1);
+  const wcur = w.valley.update(S.gd, gdPos, surfGrad, bp, gseg && gseg.mode === 'slide');
   S.valleyMarker = w.valley.marker.getWorldPosition(V());
   S.gdW = wcur;
   // holograms
@@ -284,6 +344,7 @@ function panelVals(name, tr) {
     const yh = net.yhat, z = net.z[2][0];
     return { dLdy: 2 * (yh - net.y), dydh: yh * (1 - yh) * net.W[2][0][j0], dhdw: (1 - h2 * h2) * net.a[1][0] };
   }
+  if (name === 'neuron') return { x: net.a[0], w: net.W[0][0], b: net.b[0][0], z: net.z[0][0], a: net.a[1][0] };
   if (name === 'pred') return { yhat: net.yhat, y: net.y, loss: net.loss };
   if (name === 'update') return { epoch: S.sc.epoch, loss: S.sc.net.loss, lr: 0.6 };
   return null;
@@ -299,22 +360,35 @@ function composite(t, info) {
   const ins = at(S.sb.inserts || [], t);
   let ia = 0;
   if (ins) ia = Math.min(clamp((t - ins.t0) / 0.35), clamp((ins.t1 - t) / 0.35));
+  const port = S.layout === 'portrait';
+  const teach = ins && ins.teach !== false; // idol stands beside the board, panel shares the frame
+  // whip-pan: smear the frame horizontally around flagged cuts
+  const wh = (S.sb.whips || []).find((x) => Math.abs(t - x) < 0.1);
   ctx.save();
-  ctx.filter = ia > 0 ? `blur(${Math.round(14 * ia)}px) brightness(${1 - 0.55 * ia})` : 'none';
-  ctx.drawImage(S.renderer.domElement, 0, 0);
+  if (wh !== undefined) {
+    const a = 1 - Math.abs(t - wh) / 0.1;
+    ctx.filter = `blur(${Math.round(6 * a * (W / 1280))}px)`;
+    ctx.globalAlpha = 1; ctx.drawImage(S.renderer.domElement, 0, 0);
+    for (let i = 1; i <= 6; i++) { ctx.globalAlpha = 0.22; ctx.drawImage(S.renderer.domElement, (t < wh ? -1 : 1) * i * W * 0.018 * a, 0); }
+  } else {
+    ctx.filter = ia > 0 && !teach ? `blur(${Math.round(10 * ia)}px) brightness(${1 - 0.3 * ia})` : 'none';
+    ctx.drawImage(S.renderer.domElement, 0, 0);
+  }
   ctx.restore();
   // vignette
   const vg = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.35, W / 2, H / 2, Math.max(W, H) * 0.75);
   vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(4,2,14,0.55)');
   ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
-  const port = S.layout === 'portrait';
   if (ia > 0) {
     ctx.save(); ctx.globalAlpha = ia;
     const s = port ? W / 1080 : H / 1080;
-    const pw = port ? W * 0.94 : W * 0.72, ph = port ? pw * 0.82 : H * 0.62;
-    const px = (W - pw) / 2, py = port ? H * 0.2 : H * 0.11;
+    let pw, ph, px, py;
+    if (teach && !port) { pw = W * 0.6; ph = H * 0.66; px = W * 0.37; py = H * 0.09; }
+    else if (teach && port) { pw = W * 0.94; ph = pw * 0.8; px = W * 0.03; py = H * 0.13; }
+    else { pw = port ? W * 0.94 : W * 0.8; ph = port ? pw * 0.82 : H * 0.66; px = (W - pw) / 2; py = port ? H * 0.2 : H * 0.08; }
     const p = clamp((t - ins.t0) / (ins.t1 - ins.t0));
-    drawPanel(ctx, px, py + (1 - smooth(ia)) * 20 * s, pw, ph, s * (port ? 0.95 : 1.0), ins.panel, p, ins);
+    const sc = s * (port ? 0.95 : teach ? 0.98 : 1.25);
+    drawPanel(ctx, px + (1 - smooth(ia)) * 30 * s, py, pw, ph, sc, ins.panel, p, ins);
     ctx.restore();
   }
   // letterbox for cinematic moments
@@ -328,7 +402,7 @@ function composite(t, info) {
   if (title) drawTitle(ctx, W, H, t, title.t0, title.t1, S.layout);
   drawTag(ctx, W, H, at(S.sb.tags || [], t), t, S.layout);
   const cue = cueAt(t);
-  const place = (ins && ia > 0.3) ? 'bc' : (shot.sub || 'bl');
+  const place = (ins && ia > 0.3) ? (teach && !port ? 'br' : 'bc') : (shot.sub || 'bl');
   drawSubtitle(ctx, W, H, cue, t, place, S.layout);
   // transitions: flash / fade at shot boundaries
   for (const tr of S.sb.flashes || []) {

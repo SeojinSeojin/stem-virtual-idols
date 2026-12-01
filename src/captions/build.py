@@ -38,7 +38,10 @@ def build(song_dir, out_dir):
         a["end"] = round(min(a["end"], b["start"] - 0.04), 3)
 
     (out / "cues.json").write_text(json.dumps(cues, ensure_ascii=False, indent=1))
-    for lang in ("korean", "english"):
+    for c in cues:  # Korean track = the original lyric verbatim (never re-translated); English = translation
+        c["ko_display"] = c["original"]
+    (out / "cues.json").write_text(json.dumps(cues, ensure_ascii=False, indent=1))
+    for lang in ("ko_display", "english"):
         srt = [f"{i}\n{ts(c['start'])} --> {ts(c['end'])}\n{c[lang]}\n" for i, c in enumerate(cues, 1)]
         (out / f"subtitles-{lang[:2] if lang == 'english' else 'ko'}.srt").write_text("\n".join(srt), encoding="utf-8")
     print(f"{len(cues)} cues -> {out}")
