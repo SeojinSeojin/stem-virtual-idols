@@ -1,0 +1,51 @@
+# --- Environments / dependencies ---
+.venv/
+node_modules/
+__pycache__/
+*.pyc
+.cache/
+
+# --- Secrets ---
+.env
+.env.*
+*.pem
+*.key
+.claude/settings.local.json
+
+# --- Original song audio (immutable user assets; not redistributed) ---
+songs/**/audio.mp3
+songs/**/audio.wav
+
+# --- Intermediate working files (decoded audio, stems, frame caches) ---
+work/
+
+# --- Downloaded third-party binaries & model weights (re-fetched by scripts/setup) ---
+assets/characters/**/*.vrm
+assets/motions/**/*.bvh
+assets/motions/**/*.vrma
+assets/motions/**/*.fbx
+assets/generated/
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.bin
+*.gguf
+
+# --- Rendered outputs (large binaries); keep small text artifacts ---
+output/**/*.mp4
+output/**/*.mov
+output/**/*.wav
+output/**/*.png
+output/**/frames/
+output/**/chunks/
+dist/
+*.tar
+*.tar.gz
+*.zip
+
+# --- OS / editor ---
+.DS_Store
+*.swp
+.vscode/
+.idea/

@@ -1,0 +1,60 @@
+[Intro - Whisper]
+Forward, backward
+Make a little change
+Back, back, backpropagation
+
+[Verse 1]
+작은 neuron 하나에서 시작해
+Weight and bias, 나를 만들어
+Activation, 깨어나는 light
+Layer by layer, into the night
+
+Forward propagation
+세상에 내 답을 내밀어
+But the loss function tells me
+아직 정답과 멀리 있다고
+
+[Pre-Chorus]
+틀려버린 답의 끝에서
+내가 걸어온 길을 돌아봐
+Chain rule, 연결된 모든 길
+Gradient, 어디를 바꿔야 할지
+
+[Chorus]
+Back, back, backpropagation
+뒷걸음질로 찾은 direction
+Down, down, gradient descent
+어제보다 작은 loss again
+
+Back, back, backpropagation
+실수마저 나의 information
+Going backward to move forward
+다시 태어나는 나의 answer
+
+[Rap]
+Learning rate, 한 걸음의 크기
+Too fast, 지나쳐 버릴 수 있지
+Too slow, 오래 걸리는 journey
+Epoch after epoch, keep on learning
+
+Training data, 너무 사랑하지 마
+Overfitting, 세상은 더 넓잖아
+Unseen data, 새로운 시험
+Generalization, 그게 나의 성장
+
+[Bridge]
+완벽하지 않아도 괜찮아
+틀린 만큼 배울 수 있잖아
+Every error shows a way
+To a better me someday
+
+[Final Chorus]
+Back, back, backpropagation
+뒷걸음질로 찾은 direction
+Down, down, gradient descent
+I'm not who I was yesterday
+
+Backward, forward
+Find a better way
+Backpropagation
+Learn another day
