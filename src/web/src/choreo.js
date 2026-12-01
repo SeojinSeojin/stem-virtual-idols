@@ -12,6 +12,7 @@ const sstep = (a, b, x) => smooth((x - a) / (b - a));
 const lerp = (a, b, t) => a + (b - a) * t;
 const TAU = Math.PI * 2;
 const M = (v) => [-v[0], v[1], v[2]]; // mirror left-hand vector to right
+const L3 = (a, b, t) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)];
 
 // ---------------- vocabulary ----------------
 const A = {
@@ -58,11 +59,28 @@ export const ROUTINES = {
       k(0.5, { l: A.FWD, r: M(A.FWD), ls: 'open', rs: 'open', ch: [0.1, 0, 0], e: 'flow' }),
       k(1, { l: A.BACK, r: M(A.BACK), ls: 'fist', rs: 'fist', ch: [-0.14, 0, 0], sp: [-0.06, 0, 0], hd: [-0.1, 0, 0], hy: -0.06 }),
       k(2, { l: A.DOWN, r: M(A.HIGHFWD), ls: 'relax', rs: 'open', ch: [0, -0.1, 0], hd: [-0.1, -0.1, 0] }),
-      k(3, { l: A.SIDEDN, r: M(A.OVER), ls: 'open', rs: 'open', ch: [-0.18, -0.2, 0.05], sp: [-0.1, 0, 0], hd: [-0.35, -0.15, 0], e: 'flow' }),
-      k(4, { l: A.BACK, r: M(A.BACKUP), ls: 'point', rs: 'point', lp: POLE.back, rp: M(POLE.up), ch: [-0.08, -0.4, 0], sp: [0, -0.15, 0], hd: [0, -0.6, 0.1], hx: 0.04 }),
+      k(3, { l: A.CHEST, r: M(A.OVER), ls: 'soft', rs: 'open', ch: [-0.12, -0.25, 0.04], sp: [-0.05, -0.12, 0], hd: [-0.25, -0.25, 0], e: 'flow' }),
+      // over-the-shoulder: torso + head turn toward the earlier layers, weight on the rear foot,
+      // arm points diagonally back-and-out (never behind the shoulder line)
+      k(4, { l: A.CHEST, r: M([0.82, 0.3, -0.25]), ls: 'soft', rs: 'point', rp: M(POLE.down), ch: [-0.04, -0.5, 0.04], sp: [0, -0.22, 0], hr: [0, -0.18, 0], hd: [0.02, -0.55, 0.06], hx: -0.05 }),
       k(5, { l: A.DOWN, r: M(A.DOWN), ls: 'relax', rs: 'relax', ch: [0.22, 0, 0], sp: [0.16, 0, 0], hd: [0.2, 0, 0], hy: -0.1 }),
       k(6, { l: A.CHEST, r: M(A.CHEST), ls: 'fist', rs: 'fist', ch: [-0.12, 0, 0], sp: [-0.05, 0, 0], hd: [-0.08, 0, 0] }),
       k(7, { l: A.FWD, r: M(A.FWD), ls: 'open', rs: 'open', ch: [0.12, 0, 0], hd: [0.05, 0, 0], hy: -0.04 }),
+    ],
+  },
+  // Variation B: reverse body wave (fingertips -> wrist -> elbow -> shoulder -> torso) finishing on a back step
+  backwave8: {
+    n: 8, travel: [0, -0.6], flow: true,
+    steps: [[1, 'R', [-0.13, -0.3], 0.07], [3, 'L', [0.13, -0.6], 0.07], [5, 'R', [-0.18, -0.6], 0.04], [7, 'L', [0.13, -0.6], 0.04]],
+    keys: [
+      k(0, { l: [0.9, 0.25, 0.3], r: M([0.9, 0.25, 0.3]), ls: 'open', rs: 'open', lp: POLE.down, rp: M(POLE.down), ch: [0, 0, 0], hd: [0, 0.2, 0] }),
+      k(1, { l: [0.85, 0.05, 0.35], r: M([0.92, 0.38, 0.2]), ls: 'soft', rs: 'open', lp: POLE.down, rp: M(POLE.down), ch: [0, 0, 0.08], hd: [0, 0.1, 0.06], hx: 0.03 }),
+      k(2, { l: [0.75, -0.2, 0.4], r: M([0.85, 0.15, 0.3]), ls: 'soft', rs: 'soft', ch: [-0.12, 0, 0.1], sp: [-0.06, 0, 0], hd: [-0.1, 0, 0.08] }),
+      k(3, { l: [0.5, -0.5, 0.45], r: M([0.75, -0.15, 0.35]), ls: 'relax', rs: 'soft', ch: [0.16, 0, 0], sp: [0.1, 0, 0], hd: [0.12, 0, 0], hy: -0.08 }),
+      k(4, { l: [0.35, -0.75, 0.3], r: M([0.5, -0.5, 0.45]), ls: 'relax', rs: 'relax', ch: [-0.1, 0, -0.05], sp: [-0.05, 0, 0], hd: [-0.05, 0, -0.05] }),
+      k(5, { l: A.CHEST, r: M([0.35, -0.75, 0.3]), ls: 'soft', rs: 'relax', ch: [0.05, 0.2, 0], hd: [0, 0.35, 0.05], hx: 0.03 }),
+      k(6, { l: A.CHEST, r: M([0.8, 0.28, -0.2]), ls: 'soft', rs: 'point', ch: [-0.02, -0.45, 0], sp: [0, -0.18, 0], hr: [0, -0.15, 0], hd: [0, -0.5, 0.05], hx: -0.04 }),
+      k(7, { l: [0.9, 0.25, 0.3], r: M([0.9, 0.25, 0.3]), ls: 'open', rs: 'open', lp: POLE.down, rp: M(POLE.down), ch: [0.06, 0, 0], hy: -0.04 }),
     ],
   },
   // "Down, down, gradient descent" on stage: stair-step squats, palms push the loss down, draw the slope
@@ -246,6 +264,14 @@ export class Choreo {
         P.step(b - 0.05, 0.22, 'R', [c[0] - lf[0] * stc * 1.2, c[1] - lf[1] * stc * 1.2], 0.1);
         P.step(b + 0.15, 0.25, 'L', [c[0] + lf[0] * stc * 1.2, c[1] + lf[1] * stc * 1.2], 0.08);
         P.cur.pos = c;
+      } else if (s.move === 'peek' && this.grounds.__slide) {
+        // stand at the top of the slide in the same stance the slide starts with
+        const a = this.grounds.__slide(s.k0 ?? 0, s.lane || 0), b2 = this.grounds.__slide((s.k0 ?? 0) + 0.25, s.lane || 0);
+        const yawP = Math.atan2(b2[0] - a[0], b2[1] - a[1]) - Math.PI / 2 + (s.flip ? Math.PI : 0), l = P.left(yawP), w = stc * 1.9;
+        P.step(s.t0 - 0.002, 0.001, 'L', [a[0] + l[0] * w, a[1] + l[1] * w], 0);
+        P.step(s.t0 - 0.002, 0.001, 'R', [a[0] - l[0] * w, a[1] - l[1] * w], 0);
+        P.setYaw(s.t0 - 0.002, yawP, true);
+        P.cur.pos = a.slice();
       } else if (s.move === 'slide' && this.grounds.__slide) {
         // feet computed procedurally in lower(); afterwards stand at the end of the ride
         const e = this.grounds.__slide(s.k1, s.lane || 0), e2 = this.grounds.__slide(s.k1 - 0.3, s.lane || 0);
@@ -277,8 +303,15 @@ export class Choreo {
       this.slidePath = this.grounds.__slide;
       // ride the loss surface: continuous position along the GD path, snowboard stance
       const ul = Math.min(1, Math.max(0, (t - seg.t0) / (seg.t1 - seg.t0)));
-      const u = smooth(ul) * 0.5 + 0.5 * ul;
-      const kf = lerp(seg.k0, seg.k1, u);
+      const u = (1 - Math.cos(Math.PI * ul)) / 2; // accelerate, cruise, decelerate (by distance)
+      if (!seg._arc) {
+        const ks = [], ds = [0]; let prev = null;
+        for (let i = 0; i <= 240; i++) { const kk = seg.k0 + (seg.k1 - seg.k0) * i / 240; const q = this.slidePath(kk, seg.lane || 0); if (prev) ds.push(ds[ds.length - 1] + Math.hypot(q[0] - prev[0], q[1] - prev[1])); ks.push(kk); prev = q; }
+        seg._arc = { ks, ds };
+      }
+      const A2 = seg._arc, target = u * A2.ds[A2.ds.length - 1];
+      let ii = 0; while (ii < A2.ds.length - 2 && A2.ds[ii + 1] < target) ii++;
+      const kf = lerp(A2.ks[ii], A2.ks[ii + 1], (target - A2.ds[ii]) / Math.max(1e-6, A2.ds[ii + 1] - A2.ds[ii]));
       const p = this.slidePath(kf, seg.lane || 0), p2 = this.slidePath(kf + 0.25, seg.lane || 0);
       const hd = Math.atan2(p2[0] - p[0], p2[1] - p[1]);
       const yaw = hd - Math.PI / 2 + (seg.flip ? Math.PI : 0);
@@ -422,7 +455,56 @@ function walkArms(c, amt = 1) {
   return { hl: [0.18, -0.9, 0.08 + 0.42 * sw * amt], hr: [-0.18, -0.9, 0.08 - 0.42 * sw * amt], hsL: HS.soft, hsR: HS.soft };
 }
 
+// phase envelope over a segment: rise (anticipation), hold, settle
+function env3(c, rise = 0.35, settle = 0.3) {
+  const d = c.seg.t1 - c.seg.t0, lt = c.lt;
+  return Math.min(sstep(0, rise, lt), 1 - sstep(d - settle, d, lt));
+}
 export const MOVES = {
+  // thinking: fist to temple (or chin), head tilts, eyes look up; breathes while holding
+  think: (c) => {
+    const e = env3(c, 0.45, 0.35), chin = c.seg.chin;
+    const hand = chin ? [-0.3, -0.12, 0.5] : [-0.1, 0.18, 0.4];
+    return addG(P({ hr: L3(M(A.DOWN), M(hand), e), pr: M(POLE.down), hl: L3(A.DOWN, chin ? [-0.25, -0.45, 0.4] : A.HIP, e), pl: chin ? POLE.down : POLE.out,
+      hsR: HS.fist, hsL: chin ? HS.soft : HS.relax, head: [-0.12 * e, -0.12 * e, 0.16 * e], neck: [0, -0.05 * e, 0.05 * e], chest: [0, -0.06 * e, 0],
+      expr: c.seg.expr || { relaxed: 0.25 * e, sad: 0.1 } }), groove(c, 0.15));
+  },
+  // discovery: anticipation dip, then index finger up, eyes widen, smile, small lean toward the idea
+  eureka: (c) => {
+    const lt = c.lt, dip = Math.sin(Math.min(1, lt / 0.25) * Math.PI) * (lt < 0.25 ? 1 : 0);
+    const up = sstep(0.18, 0.45, lt) * (1 - sstep(c.seg.t1 - c.seg.t0 - 0.3, c.seg.t1 - c.seg.t0, lt));
+    return addG(P({ hr: L3(M(A.CHEST), M([0.18, 0.62, 0.55]), up), pr: M(POLE.down), hsR: HS.point, hl: L3(A.DOWN, A.CHEST, up * 0.6), hsL: HS.soft,
+      spine: [0.06 * up - 0.04 * dip, 0, 0], head: [-0.1 * up + 0.08 * dip, 0, -0.08 * up], hipY: -0.04 * dip,
+      expr: { surprised: 0.45 * up, happy: 0.55 * up } }), groove(c, 0.25));
+  },
+  confused: (c) => {
+    const e = env3(c, 0.3, 0.3), w = Math.sin(c.lt * 2.2);
+    return addG(P({ hl: L3(A.DOWN, [0.45, -0.35, 0.55], e), hr: L3(M(A.DOWN), M([0.45, -0.35, 0.55]), e), pl: POLE.down, pr: M(POLE.down), hsL: HS.open, hsR: HS.open,
+      head: [0.02, 0.18 * w * e, 0.2 * e], chest: [0, 0.06 * w * e, 0], hipY: 0.02 * e,
+      expr: { surprised: 0.3 * e, sad: 0.25 * e } }), groove(c, 0.15));
+  },
+  // determination: breath in, fist to chest, eyes close then open with confidence
+  determined: (c) => {
+    const e = env3(c, 0.5, 0.35), d = c.seg.t1 - c.seg.t0;
+    const shut = c.lt > 0.3 && c.lt < Math.min(1.1, d * 0.5) ? 1 : 0;
+    return addG(P({ hr: L3(M(A.DOWN), M([-0.3, -0.42, 0.42]), e), pr: M(POLE.down), hsR: HS.fist, hl: L3(A.DOWN, [0.2, -0.85, 0.15], e), hsL: HS.fist,
+      spine: [-0.05 * e, 0, 0], chest: [-0.08 * e, 0, 0], head: [-0.06 * e, 0, 0],
+      expr: shut ? { relaxed: 0.6, blink: 0.9 } : { happy: 0.35 * e, angry: 0.12 * e } }), groove(c, 0.2));
+  },
+  fistpump: (c) => {
+    const k2 = Math.floor(c.lb) % 2, u = sstep(0.25, 0.9, c.lb % 1);
+    const hi = k2 === 0 ? u : 1 - u;
+    return addG(P({ hr: L3(M([0.25, -0.45, 0.4]), M([0.15, 0.85, 0.3]), hi), pr: M(POLE.down), hsR: HS.fist, hl: A.HIP, pl: POLE.out, hsL: HS.relax,
+      head: [-0.1 * hi, 0, 0], expr: { happy: 0.85 } }), groove(c, 1.0));
+  },
+  // before the slide: look down the slope, hesitate, knees bend, arms out
+  peek: (c) => {
+    const u = sstep(0, c.seg.t1 - c.seg.t0, c.lt);
+    return P({ hl: [0.75, -0.2 + 0.1 * u, 0.4], hr: [-0.75, -0.2 + 0.1 * u, 0.0], pl: POLE.down, pr: M(POLE.down), hsL: HS.open, hsR: HS.open,
+      spine: [0.12 + 0.1 * u, 0, -0.06 * u], chest: [0.05, 0.25, 0], head: [0.35 - 0.15 * u, 0.55, 0], hipY: -0.06 - 0.12 * u, hipRot: [0, 0.15, 0],
+      expr: u < 0.5 ? { surprised: 0.55 } : { happy: 0.3, surprised: 0.3 } });
+  },
+
   // "whoa!" — losing balance while stepping back: scrambling windmill arms, torso tips back, wide eyes
   wobble: (c) => {
     const d = c.seg.t1 - c.seg.t0, u = Math.min(1, c.lt / d);
@@ -460,9 +542,14 @@ export const MOVES = {
     return P({ hl: [lerp(0.7, -0.25, tuck), lerp(0.3, -0.3, tuck), 0.45], hr: [lerp(-0.7, 0.25, tuck), lerp(0.3, -0.3, tuck), 0.45], hsL: HS.open, hsR: HS.open, head: [-0.1, 0, 0], hipY: -0.03, expr: { happy: 0.7 } });
   },
   slide: (c) => {
-    const s = Math.sin(c.t * 2.3), s2 = Math.sin(c.t * 1.7 + 1);
-    return P({ hl: [0.9, 0.05 + 0.15 * s, 0.35], hr: [-0.9, 0.12 - 0.15 * s, -0.2], hsL: HS.open, hsR: HS.open, pl: POLE.down, pr: M(POLE.down),
-      spine: [0.18, 0, 0.08 * s2], chest: [0.05, 0.35, 0], head: [0.05, 0.75, 0], hipY: -0.17 + 0.03 * s, hipRot: [0, 0.2, 0], expr: c.seg.expr || { happy: 0.8 } });
+    const d = c.seg.t1 - c.seg.t0, u = Math.min(1, c.lt / d);
+    const speed = Math.sin(u * Math.PI); // 0 at start/end, max mid-slope
+    const s1 = Math.sin(c.t * 2.3), s2 = Math.sin(c.t * 1.7 + 1);
+    const end = sstep(0.82, 1.0, u);
+    return P({ hl: [0.9, 0.05 + 0.12 * s1 + 0.15 * speed, 0.35], hr: [-0.9, 0.1 - 0.12 * s1 + 0.1 * speed, -0.15], hsL: HS.open, hsR: HS.open, pl: POLE.down, pr: M(POLE.down),
+      spine: [0.14 + 0.08 * speed, 0, -0.14 * speed + 0.04 * s2], chest: [0.04, 0.3, -0.04 * speed], head: [0.08, 0.7 - 0.3 * end, 0.05 * speed],
+      hipY: -0.13 - 0.08 * speed + 0.06 * end, hipRot: [0, 0.18, 0],
+      expr: c.seg.expr || { happy: 0.5 + 0.3 * speed, surprised: 0.4 * speed } });
   },
   stumble: (c) => {
     const u = smooth(c.lt / 0.35);

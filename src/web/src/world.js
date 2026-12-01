@@ -224,7 +224,9 @@ export class NetCorridor {
     this.nodes.forEach((arr, l) => arr.forEach((n, i) => {
       const act = net.a[l][i];
       const lit = s.fwd < 0 ? 1 : smoothstepJS(l - 0.2, l + 0.1, s.fwd);
-      const lvl = (0.25 + 0.75 * Math.abs(act) * lit) * (s.dim ?? 1) * (1 + 0.15 * (s.beat || 0));
+      let touch = 0;
+      for (const h of s.near || []) touch = Math.max(touch, 1 - h.distanceTo(n.pos) / 1.6);
+      const lvl = (0.25 + 0.75 * Math.abs(act) * lit) * (s.dim ?? 1) * (1 + 0.15 * (s.beat || 0)) + Math.max(0, touch) * 1.2;
       const col = (l === 3 ? C.gold : act >= 0 ? C.cyan : C.violet).clone().multiplyScalar((l === 3 ? 0.5 : 0.6) + (l === 3 ? 0.9 : 1.6) * lvl);
       n.mesh.material.color.copy(col);
       n.halo.material.color.copy(col).multiplyScalar(0.5);
@@ -314,7 +316,7 @@ export class LossValley {
     const hop = continuous ? 0 : Math.sin(ease * Math.PI) * 0.6;
     const mp = this.localOf(w[0], w[1], (continuous ? 0.12 : 0.55) + hop);
     this.marker.position.copy(mp); this.markerHalo.position.copy(mp);
-    this.marker.scale.setScalar(continuous ? 0.35 : 0.7); this.markerHalo.scale.setScalar(continuous ? 1.0 : 1.5);
+    this.marker.scale.setScalar(continuous ? 0.35 : 0.55); this.markerHalo.scale.setScalar(continuous ? 0.8 : 1.0);
     const pts = [];
     for (let i = 0; i <= Math.min(k, path.length - 1); i++) pts.push(this.localOf(path[i][0], path[i][1], 0.08));
     pts.push(this.localOf(w[0], w[1], 0.08));

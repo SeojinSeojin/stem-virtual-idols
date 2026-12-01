@@ -9,6 +9,8 @@ import { Choreo } from './choreo.js';
 import { buildWorld, Holo } from './world.js';
 import { trainHistory, gdPath, surfGrad, surf } from './nn.js';
 import { drawSubtitle, drawTag, drawTitle, PANELS, FONT } from './hud.js';
+import { Environment } from './env.js';
+import { FX } from './fx.js';
 
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
@@ -26,9 +28,13 @@ async function init(cfg) {
   S.W = W; S.H = H; S.layout = W > H ? 'landscape' : 'portrait';
   const song = cfg.song;
   await document.fonts.load(`700 40px Pretendard`); await document.fonts.load(`800 40px Pretendard`); await document.fonts.load(`500 40px Pretendard`); await document.fonts.load(`600 40px Pretendard`);
-  [S.beats, S.cues, S.sb, S.castAll, S.cast] = await Promise.all([
-    j(`/songs/${song}/beats.json`), j(`/output/${song}/cues.json`), j(`/songs/${song}/storyboard.json`), j('/assets/cast.json'), j(`/songs/${song}/cast.json`),
+  [S.beats, S.cues, S.sb, S.castAll, S.cast, S.events] = await Promise.all([
+    j(`/songs/${song}/beats.json`), j(`/output/${song}/cues.json`), j(`/songs/${song}/storyboard.json`), j('/assets/cast.json'), j(`/songs/${song}/cast.json`), j(`/songs/${song}/events.json`),
   ]);
+  S.qa = { camClamped: 0, armLimited: 0, frames: 0 };
+  // environment clock: almost freezes during musical pauses (suspended particles), normal otherwise
+  { const ev = S.events.events, N = Math.ceil((S.beats.duration + 2) * 100); S.envClock = new Float32Array(N + 1); let acc = 0;
+    for (let i = 0; i <= N; i++) { const tt = i / 100; const pz = ev.find((e) => (e.type === 'pause' || e.type === 'stop') && tt >= e.t && tt < (e.end ?? e.t + 1.5)); acc += (pz ? 0.1 : 1) / 100; S.envClock[i] = acc; } }
   // renderer
   const canvas = document.createElement('canvas');
   S.renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', preserveDrawingBuffer: true });
@@ -39,6 +45,8 @@ async function init(cfg) {
   S.camera = new THREE.PerspectiveCamera(35, W / H, 0.05, 900);
   S.scene.add(S.camera);
   S.world = buildWorld(S.scene);
+  S.env = new Environment(S.scene);
+  S.fx = new FX(S.scene);
   const rt = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, samples: 4 });
   S.composer = new EffectComposer(S.renderer, rt);
   S.composer.addPass(new RenderPass(S.scene, S.camera));
@@ -206,6 +214,11 @@ function shotCamera(shot, t) {
   const sh = (c.shake ?? 0.4) * (0.4 + energy(t));
   const n = (f, p) => Math.sin(t * f + p) * 0.6 + Math.sin(t * f * 2.3 + p * 1.7) * 0.4;
   pos.add(V(n(0.9, 1) * 0.02 * sh, n(1.1, 2) * 0.015 * sh, n(0.7, 3) * 0.02 * sh).multiplyScalar(Math.max(1, dist * 0.6)));
+  // respectful framing: never below hip height near a performer (no low upward angles)
+  for (const idol of Object.values(S.idols)) {
+    const r = idol.root.position;
+    if (Math.hypot(pos.x - r.x, pos.z - r.z) < 6 && pos.y < r.y + 0.95) { pos.y = r.y + 0.95; S.qa.camClamped++; }
+  }
   S.camera.fov = fov; S.camera.aspect = S.W / S.H; S.camera.updateProjectionMatrix();
   S.camera.position.copy(pos);
   S.camera.up.set(0, 1, 0);
@@ -291,13 +304,23 @@ function update(t, dt) {
   grid.beat.value = bp; grid.amt.value = mood.gridAmt;
   const ringEv = at(S.sb.rings || [], t);
   grid.ring.value = ringEv ? (t - ringEv.t0) * 9 : -1;
-  w.parts.material.uniforms.time.value = t; w.parts.material.uniforms.amt.value = mood.particles;
+  const envT = S.envClock[Math.min(S.envClock.length - 1, Math.max(0, Math.round(t * 100)))];
+  w.parts.material.uniforms.time.value = envT; w.parts.material.uniforms.amt.value = mood.particles;
+  // drops release a burst; build-ups accumulate light
+  let burst = 0, build = 0;
+  for (const e of S.events.events) {
+    if (e.type === 'drop' && t >= e.t) burst = Math.max(burst, Math.exp(-(t - e.t) * 2.2) * (e.intensity ?? 0.8));
+    if (e.type === 'build' && t >= e.t && t < e.end) build = (t - e.t) / (e.end - e.t);
+  }
+
+  for (const b of [S.env.bokehCity, S.env.bokehValley]) b.material.uniforms.amt.value = mood.particles * (0.8 + build * 0.9 + burst * 0.6);
   w.parts.material.uniforms.px.value = S.H / 1080;
   S.bloom.strength = mood.bloom * (1 + 0.15 * bp);
   if (shot.cam.silhouette) { w.lights.key.intensity *= 0.08; w.lights.hemi.intensity *= 0.15; w.lights.rim.intensity *= 2.2; w.lights.rim2.intensity *= 2.2; }
   // science
   const sc = scienceState(t);
   sc.beat = bp; sc.camPos = S.camera.position; sc.dim = (sc.dim ?? 1) * (mood.netAmt ?? 1);
+  sc.near = Object.values(S.idols).flatMap((idol) => [idol.b('leftHand').getWorldPosition(V()), idol.b('rightHand').getWorldPosition(V())]);
   w.net.update(sc);
   S.sc = sc;
   // gradient descent: one optimizer step per beat inside each gd segment (hop on the beat)
@@ -333,6 +356,7 @@ function update(t, dt) {
   }
   // camera then pose (pose uses camera for lookAt; camera uses performers -> use previous pose positions)
   shotCamera(shot, t);
+  S.env.update(envT, { zone: shot.zone, bp, burst, H: S.H, fog: S.scene.fog.color, glow: mood.rimB, camera: S.camera });
   return { shot, mood, bp };
 }
 
@@ -436,6 +460,8 @@ async function frame(t, opts = {}) {
   S.lastT = t;
   const info = update(t, dt);
   poseAll(t, dt);
+  S.fx.update(t, S.idols, { orbs: S.sb.orbs, camera: S.camera });
+  S.qa.frames++;
   if (opts.warm) return;
   S.composer.render();
   composite(t, info);
@@ -448,4 +474,5 @@ async function frame(t, opts = {}) {
 
 function snapshot(type = 'image/jpeg') { return S.out.toDataURL(type, 0.92); }
 
-window.STEM = { init, frame, snapshot, S };
+function qa() { const q = { ...S.qa }; for (const idol of Object.values(S.idols)) q.armLimited += idol.qaArm || 0; return q; }
+window.STEM = { init, frame, snapshot, qa, S };

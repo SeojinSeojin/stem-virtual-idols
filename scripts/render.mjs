@@ -81,4 +81,6 @@ if (stills) {
   fs.renameSync(tmp, out); // atomic: only complete files get the final name
   console.log(`done ${out}  frames=${n1 - n0}  render_fps=${((n1 - n0) / ((Date.now() - tStart) / 1000)).toFixed(2)}`);
 }
+const qa = await page.evaluate(() => window.STEM.qa());
+console.log('QA:', JSON.stringify(qa));
 await browser.close(); wss.close(); server.close();

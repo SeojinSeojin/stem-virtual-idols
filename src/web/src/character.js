@@ -18,6 +18,15 @@ export async function loadIdol(url, cfg) {
   const vrm = gltf.userData.vrm;
   VRMUtils.removeUnnecessaryVertices(gltf.scene);
   VRMUtils.rotateVRM0(vrm);
+  // coverage: stiffen skirt spring bones so spins/leaps/slides don't flip skirts up
+  const sbm = vrm.springBoneManager;
+  if (sbm) for (const jt of sbm.joints) {
+    if (/skirt/i.test(jt.bone.name)) {
+      jt.settings.stiffness = Math.max(jt.settings.stiffness * 3, 2.0);
+      jt.settings.dragForce = Math.max(jt.settings.dragForce, 0.75);
+      jt.settings.gravityPower = Math.max(jt.settings.gravityPower, 0.5);
+    }
+  }
   vrm.scene.traverse((o) => {
     if (o.isMesh) { o.frustumCulled = false; o.castShadow = true; o.receiveShadow = true; }
   });
@@ -135,7 +144,25 @@ export class Idol {
     for (const side of ['L', 'R']) {
       const S = side === 'L' ? 'left' : 'right';
       const sh = this.b(S + 'UpperArm').getWorldPosition(V());
-      const rel = side === 'L' ? pose.hl : pose.hr;
+      let rel = side === 'L' ? pose.hl : pose.hr;
+      // anatomical range: express the hand direction in the torso's (yawed) frame and keep it from
+      // going far behind the body or deep across it; backward pointing must come from torso rotation.
+      {
+        const th = (pose.hipRot[1] || 0) + (pose.spine[1] || 0) + (pose.chest[1] || 0);
+        const c = Math.cos(th), sn = Math.sin(th), m = Math.hypot(...rel);
+        let xt = rel[0] * c - rel[2] * sn, zt = rel[0] * sn + rel[2] * c;
+        const sgn = side === 'L' ? 1 : -1;
+        let lim = false;
+        const zlim = rel[1] < -0.6 * m ? -0.55 : -0.38; // low hands may sit a little behind the hips
+        if (zt < zlim * m) { zt = zlim * m; lim = true; }
+        if (xt * sgn < -0.5 * m) { xt = -0.5 * m * sgn; lim = true; }
+        if (lim) {
+          this.qaArm = (this.qaArm || 0) + 1;
+          const nx = xt * c + zt * sn, nz = -xt * sn + zt * c;
+          const k = m / Math.max(1e-6, Math.hypot(nx, rel[1], nz));
+          rel = [nx * k, rel[1] * k, nz * k];
+        }
+      }
       const tgt = sh.clone().add(this.dirWorld([rel[0] * this.mirror ** 0, rel[1], rel[2]]).multiplyScalar(Math.hypot(...rel) * this.armLen));
       const pole = this.dirWorld(side === 'L' ? pose.pl : pose.pr);
       this.solve2(S + 'UpperArm', S + 'LowerArm', S + 'Hand', tgt, pole);

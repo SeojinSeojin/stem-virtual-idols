@@ -125,7 +125,8 @@ mv("shino", 15.5, LE(3) + 0.2, "groove8", at=[0.9, -9.6], yaw=PI * 0.85, look="h
 shot(15.5, LE(3) + 0.2, "city", cam("hana:head", az=150, el=14, dist=1.7, fov=38, offset=[0, 0.35, 0], to={"az": 168, "dist": 1.4}))
 tag(L(3), LE(3) + 0.3, "NEURON", "뉴런", "cyan", "one unit: weighted sum + activation")
 # SHINO teaches the neuron
-mv("shino", LE(3) + 0.2, L(5), "teach", yaw=0, expr={"happy": 0.35})
+mv("shino", LE(3) + 0.2, LE(3) + 0.8, "eureka", yaw=0)
+mv("shino", LE(3) + 0.8, L(5), "teach", expr={"happy": 0.35})
 mv("hana", LE(3) + 0.2, L(5), "groove8", yaw=0, look="shino", amp=0.5, groove=0.5)
 insert(LE(3) + 0.25, L(5) - 0.05, "neuron")
 shot(LE(3) + 0.2, L(5), "city", TEACH("shino"), sub="br")
@@ -159,21 +160,23 @@ shot(L(9), B(L(9)) + 2 * BL, "city", CU("hana", az=25, dist=0.75, to={"dist": 0.
 shot(B(L(9)) + 2 * BL, L(10) - 0.2, "city", TWO(az=-60, dist=3.4, to={"az": -85}))
 tag(L(9), LE(10), "LOSS FUNCTION", "손실 함수", "magenta", "L = (ŷ − y)²")
 mv("shino", L(10) - 0.2, L(11), "teach", yaw=0, expr={"relaxed": 0.3})
-mv("hana", L(10) - 0.2, L(11), "freeze", pose="hold", yaw=0.3, look="shino", expr={"sad": 0.5})
+mv("hana", L(10) - 0.2, L(10) + 1.0, "confused", yaw=0.3)
+mv("hana", L(10) + 1.0, L(11), "think", look="shino")
 insert(L(10) - 0.15, L(11) - 0.05, "pred")
 shot(L(10) - 0.2, L(11), "city", TEACH("shino"), sub="br")
 
 # ====================== PRE-CHORUS: look back ======================
 sing([11, 12, 13, 14], "hana")
 mood(L(11), "pre", 1.0)
-mv("hana", L(11), L(12), "sing4", yaw=PI / 2, look="shino", expr={"sad": 0.55})
+mv("hana", L(11), L(12), "think", chin=True, yaw=PI / 2, look="shino", expr={"sad": 0.45})
 mv("shino", L(11), L(12), "goto", to=[[0.15, -2.2]], endYaw=-PI / 2, face=False, look="hana", expr={"relaxed": 0.4})
 shot(L(11), L(12), "city", TWO(az=0, el=3, dist=2.6, fov=34, to={"dist": 2.1}))
 both(L(12), L(13), "goto", to=[[-0.4, -4.4]], endYaw=PI, expr={"sad": 0.3})
 CHO["shino"][-1]["to"] = [[0.6, -4.0]]
 shot(L(12), L(13), "city", cam("group:1.5", az=8, el=24, dist=4.0, fov=44, to={"el": 12, "dist": 5.5}, shake=0.3), lookAway=["hana", "shino"])
 sci(L(12), L(13), "dim", amt=0.6)
-mv("hana", L(13), 43.7, "teach", yaw=0, expr={"relaxed": 0.2})
+mv("hana", L(13), L(13) + 0.6, "eureka", yaw=0)
+mv("hana", L(13) + 0.6, 43.7, "teach", expr={"happy": 0.3})
 mv("shino", L(13), 43.7, "groove8", yaw=0, look="hana", amp=0.4, groove=0.4)
 insert(L(13) - 0.1, 43.75, "chain")
 shot(L(13), 43.7, "city", TEACH("hana"), sub="br")
@@ -197,8 +200,9 @@ def backprop_pass(t0, front, back, epoch_note, cam_variant):
     s = B(t0)
     fpos = [-0.45, 3.1] if front == "hana" else [0.45, 3.1]
     bpos = [0.6, 1.3] if front == "hana" else [-0.6, 1.3]
-    mv(front, t0, s + 8 * BL, "backprop8", at=fpos, yaw=0, scale=1.3, expr={"happy": 0.55})
-    mv(back, t0, s + 8 * BL, "backprop8", at=bpos, yaw=0, scale=1.3, delay=1, mirror=True, expr={"happy": 0.5})
+    mvname = "backwave8" if cam_variant == 1 else "backprop8"
+    mv(front, t0, s + 8 * BL, mvname, at=fpos, yaw=0, scale=1.3, expr={"happy": 0.55})
+    mv(back, t0, s + 8 * BL, mvname, at=bpos, yaw=0, scale=1.3, delay=1, mirror=True, expr={"happy": 0.5})
     orbs.append({"t0": r(s - 0.3), "t1": r(s + 0.35), "from": OUT_NODE, "to": front, "arc": 0.3})
     orbs.append({"t0": r(s + 0.35), "t1": r(s + 2 * BL), "who": front})
     orbs.append({"t0": r(s + 2 * BL), "t1": r(s + 3.6 * BL), "from": front, "to": back, "arc": 0.9})
@@ -227,7 +231,7 @@ sing(19, "shino"); sing(20, "hana"); sing([21, 22], ["hana", "shino"])
 tEnd = backprop_pass(45.45, "hana", "shino", "", 0)
 # call & response on 'direction': SHINO points the way back, HANA answers
 mv("shino", tEnd, LE(16) + 0.3, "point", target=[-2, 1.6, -8], look=None, expr={"happy": 0.5})
-mv("hana", tEnd, LE(16) + 0.3, "groove8", look="shino", amp=0.6, expr={"happy": 0.5})
+mv("hana", tEnd, LE(16) + 0.3, "eureka", look="shino")
 shot(tEnd, LE(16) + 0.3, "city", MED("shino", az=-35, to={"az": -10}))
 whips.append(r(L(17) - 0.05))
 # DOWN DOWN GRADIENT DESCENT: slide down the loss surface along the real GD path
@@ -235,16 +239,20 @@ gd0 = L(17) - 0.05
 slide_end = B(L(18) + 2.6)
 mv("hana", LE(16) + 0.3, gd0, "groove8", amp=0.6)
 mv("shino", LE(16) + 0.3, gd0, "groove8", amp=0.6, mirror=True)
-mv("hana", gd0, slide_end, "slide", ground=V, k0=0, k1=9, lane=-0.75, endYaw=0.4, expr={"happy": 0.75, "surprised": 0.25})
-mv("shino", gd0, slide_end, "slide", ground=V, k0=0, k1=9, lane=0.75, endYaw=-0.4, flip=True, expr={"happy": 0.7})
-gd.append({"t0": r(gd0), "t1": r(slide_end), "k0": 0, "k1": 9, "mode": "slide"})
+pk = gd0 + 2 * BL  # peek (look down, hesitate) then slide
+mv("hana", gd0, pk, "peek", ground=V, k0=0, lane=-0.75)
+mv("shino", gd0, pk, "peek", ground=V, k0=0, lane=0.75, flip=True)
+mv("hana", pk, slide_end, "slide", ground=V, k0=0, k1=9, lane=-0.75, endYaw=0.4)
+mv("shino", pk, slide_end, "slide", ground=V, k0=0, k1=9, lane=0.75, endYaw=-0.4, flip=True)
+gd.append({"t0": r(pk), "t1": r(slide_end), "k0": 0, "k1": 9, "mode": "slide"})
 mood(gd0, "valley", 0.2)
-shot(gd0, gd0 + 2.6, V, cam("hana:full", az=115, el=14, dist=6.5, fov=40, to={"az": 140, "dist": 5.2}, shake=0.5))
-shot(gd0 + 2.6, gd0 + 4.8, V, cam("group:0.5", az=60, el=62, dist=12, fov=42, to={"az": 95, "dist": 10}, shake=0.3))
-shot(gd0 + 4.8, slide_end, V, MCU("hana", az=70, el=-4, to={"az": 40}))
+shot(gd0, pk, V, MCU("hana", az=-40, el=8, to={"az": -20}))
+shot(pk, pk + 3.4, V, cam([-6.0, -8.0, -67.0], az=-140, el=34, dist=13, fov=42, to={"az": -128, "dist": 11.5}, shake=0.25))
+shot(pk + 3.4, slide_end, V, cam("hana:full", az=60, el=10, dist=4.6, fov=40, to={"az": 35, "dist": 4.0}, shake=0.4))
 tag(gd0, LE(17) + 0.3, "GRADIENT DESCENT", "경사 하강법", "gold", "slide downhill along −∇L")
 tag(L(18), LE(18), "LOSS ↓", "손실 감소", "gold", "every step: smaller loss")
-mv("hana", slide_end, L(19) - 0.1, "victory4", ground=V, look="shino", expr={"happy": 0.9})
+mv("hana", slide_end, slide_end + 0.7, "wobble", ground=V)
+mv("hana", slide_end + 0.7, L(19) - 0.1, "fistpump", ground=V, look="shino")
 mv("shino", slide_end, L(19) - 0.1, "victory4", ground=V, mirror=True, look="hana", expr={"happy": 0.85})
 shot(slide_end, L(19) - 0.1, V, TWO(az=180, el=10, dist=3.6, fov=38, to={"az": 150}))
 whips.append(r(L(19) - 0.1))
@@ -302,7 +310,8 @@ sci(e0, e0 + 0.55, "forward"); sci(e0 + 0.55, e0 + 1.1, "backward"); sci(e0 + 1.
 shot(L(26), L(27), "city", TWO(az=0, el=10, dist=4.0, fov=40, to={"az": 180}))
 tag(L(26), LE(26) + 0.2, "EPOCH", "에포크", "cyan", "one full pass over the training data")
 mv("shino", L(27), L(30), "teach", yaw=0, expr={"happy": 0.25})
-mv("hana", L(27), L(30), "groove8", yaw=0.3, look="shino", amp=0.4, groove=0.4)
+mv("hana", L(27), L(28), "groove8", yaw=0.3, look="shino", amp=0.4, groove=0.4)
+mv("hana", L(28), L(30), "confused", look="shino")
 insert(L(27) - 0.1, LE(29) + 0.1, "overfit")
 shot(L(27), L(30), "city", TEACH("shino"), sub="br")
 tag(L(28), LE(28) + 0.2, "OVERFITTING", "과적합", "magenta", "memorizes training noise")
@@ -317,11 +326,12 @@ mood(L(31), "bridge", 1.5)
 letterbox.append({"t0": r(L(31)), "t1": 104.6})
 whips.append(r(L(31)))
 mv("hana", L(31), L(32), "goto", ground=V, at=[-5.6, -67.0], yaw=2.0, to=[[-4.2, -68.2], [-3.0, -69.2]], stride=0.34, expr={"relaxed": 0.5, "sad": 0.25})
-mv("shino", L(31), L(33), "freeze", ground=V, pose="wake", at=[-0.6, -70.6], yaw=-2.2, expr={"sad": 0.35, "relaxed": 0.3})
+mv("shino", L(31), (L(32) + L(33)) / 2, "freeze", ground=V, pose="wake", at=[-0.6, -70.6], yaw=-2.2, expr={"sad": 0.35, "relaxed": 0.3})
 # silhouette walk against the dawn glow, then a soft side track
 shot(L(31), (L(31) + L(32)) / 2, V, cam("hana:full", az=-35, el=-4, dist=3.6, fov=36, offset=[0, 0.3, 0], to={"az": -10}, shake=0.15, silhouette=True), sub="bc")
 shot((L(31) + L(32)) / 2, L(32), V, cam("hana:full", az=60, el=16, dist=4.0, fov=36, to={"az": 85}, shake=0.15), sub="bc")
 mv("hana", L(32), L(33), "goto", ground=V, to=[[-1.5, -70.1]], endYaw=1.7, stride=0.32, expr={"relaxed": 0.5})
+mv("shino", (L(32) + L(33)) / 2, L(33), "determined", ground=V)
 shot(L(32), (L(32) + L(33)) / 2, V, CU("shino", az=-35, el=-6, dist=0.85, to={"az": -15}), sub="bc")
 shot((L(32) + L(33)) / 2, L(33), V, cam("group:1.0", az=160, el=20, dist=4.5, fov=38, to={"az": 125}), sub="bc")
 gd.append({"t0": r(L(33)), "t1": r(104.9), "k0": 9, "k1": 14})
@@ -352,14 +362,18 @@ shot(tEnd, LE(36) + 0.4, "city", cam("group:1.2", az=-70, el=4, dist=5.0, roll=6
 whips.append(r(L(37) - 0.1))
 s2 = L(37) - 0.1
 s2e = LE(37) + 0.6
-mv("hana", s2, s2e, "slide", ground=V, k0=0, k1=9, lane=-0.75, endYaw=0.5, expr={"happy": 0.9})
-mv("shino", s2, s2e, "slide", ground=V, k0=0, k1=9, lane=0.75, endYaw=-0.5, flip=True, expr={"happy": 0.85, "surprised": 0.2})
-gd.append({"t0": r(s2), "t1": r(s2e), "k0": 0, "k1": 9, "mode": "slide"})
+pk2 = s2 + 1.2
+mv("hana", s2, pk2, "peek", ground=V, k0=0, lane=-0.75, expr={"happy": 0.4})
+mv("shino", s2, pk2, "peek", ground=V, k0=0, lane=0.75, flip=True, expr={"happy": 0.4})
+mv("hana", pk2, s2e, "slide", ground=V, k0=0, k1=9, lane=-0.75, endYaw=0.5, expr={"happy": 0.9})
+mv("shino", pk2, s2e, "slide", ground=V, k0=0, k1=9, lane=0.75, endYaw=-0.5, flip=True, expr={"happy": 0.85, "surprised": 0.2})
+gd.append({"t0": r(pk2), "t1": r(s2e), "k0": 0, "k1": 9, "mode": "slide"})
 mood(s2, "valley", 0.2)
-shot(s2, s2 + 1.7, V, cam("group:0.6", az=-70, el=20, dist=7, fov=40, to={"az": -100}))
-shot(s2 + 1.7, s2e, V, cam("hana:full", az=110, el=8, dist=5.0, fov=40, to={"az": 150, "dist": 4.2}, shake=0.5))
+shot(s2, pk2, V, cam("group:1.0", az=-150, el=18, dist=4.0, fov=40, to={"az": -170}))
+shot(pk2, s2e, V, cam([-6.0, -8.0, -67.0], az=-150, el=30, dist=13, fov=42, to={"az": -160, "dist": 11.5}, shake=0.25))
 tag(s2, LE(37), "GRADIENT DESCENT", "경사 하강법", "gold", "near the minimum, steps shrink")
-mv("hana", s2e, L(38) + 1.6, "victory4", ground=V, look="shino", expr={"happy": 0.9})
+mv("hana", s2e, L(38) + 1.4, "determined", ground=V)
+mv("hana", L(38) + 1.4, L(38) + 1.6, "victory4", ground=V, look="shino", expr={"happy": 0.9})
 mv("shino", s2e, L(38) + 1.6, "victory4", ground=V, mirror=True, look="hana", expr={"happy": 0.9})
 pair(L(38) + 1.6, LE(38) + 0.6, "sway8", ground=V, yaw=0, expr={"happy": 0.7})
 shot(s2e, L(38) + 1.6, V, CU("hana", az=-10, dist=0.75, to={"dist": 0.9}))
@@ -401,6 +415,11 @@ shot(136.35, DUR + 1, "city", TWO(az=0, el=2, dist=2.2, fov=34, to={"dist": 3.2}
 fades.append({"t0": DUR - 2.2, "t1": DUR + 0.05, "dir": "out"})
 
 # ---------------- finalize ----------------
+for sh in shots:  # respectful framing: body/group shots never look up from below
+    c = sh["cam"]
+    if not (isinstance(c["target"], str) and c["target"].split(":")[-1] in ("face", "eyes", "head")):
+        if c.get("el", 5) < 6: c["el"] = 6
+        if "to" in c and c["to"].get("el", 6) < 6: c["to"]["el"] = 6
 for who, segs in CHO.items():
     segs.sort(key=lambda s: s["t0"])
     out = []
