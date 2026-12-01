@@ -5,12 +5,15 @@
 source "$(dirname "$0")/_common.sh"
 SONG="${1:-01-backpropagation}"; W="${2:-1920}"; H="${3:-1080}"; TAG="${4:-full}"; CH="${CHUNK:-20}"
 cd "$ROOT"
-OUT="output/$SONG"; CDIR="$OUT/chunks_${TAG}_${W}x${H}"; mkdir -p "$CDIR"
+OUT="output/$SONG"
+(cd src/web && node build.mjs)
+# chunks are keyed by the exact build + storyboard + captions, so a changed build never reuses stale chunks
+KEY=$(cat src/web/dist/bundle.js "songs/$SONG/storyboard.json" "output/$SONG/cues.json" | sha256sum | cut -c1-10)
+CDIR="$OUT/chunks_${TAG}_${W}x${H}_${KEY}"; mkdir -p "$CDIR"; log "chunk dir $CDIR"
 WAV="work/$SONG/audio.wav"
 [ -f "$WAV" ] || { SRC="songs/$SONG/audio.wav"; [ -f "$SRC" ] || SRC="songs/$SONG/audio.mp3"; mkdir -p "work/$SONG"; ffmpeg -v error -y -i "$SRC" -map 0:a -c:a pcm_s16le "$WAV"; }
 DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$WAV")
 N=$(python3 -c "import math;print(math.ceil($DUR/$CH))")
-(cd src/web && node build.mjs)
 : > "$CDIR/list.txt"
 for i in $(seq 0 $((N-1))); do
   S=$(python3 -c "print(round($i*$CH,3))"); E=$(python3 -c "print(round(min(($i+1)*$CH,$DUR),3))")
