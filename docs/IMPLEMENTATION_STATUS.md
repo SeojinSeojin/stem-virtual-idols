@@ -10,7 +10,7 @@ Evidence paths are under `output/01-backpropagation/` (not in git; see backup).
 | Musical event timeline | V | `events.py`, `songs/.../events.json` | pause at 43.7 and drops at 45.45 / 108.74 drive the freeze and flash shots |
 | Alignment review tool | I | `tools/alignment_review.html` | not opened in a browser this session |
 | Bilingual subtitles (original + English, no box) | V | `hud.js drawSubtitle`, `captions/build.py` | stills t4–t8 show the original lyric on top; SRTs regenerated |
-| Typography / title (no `·`, elegant exit) | N | `hud.js drawTitle` | current title still uses `·` and a basic fade → next task |
+| Typography / title (no `·`, elegant exit) | V (still) | `hud.js drawTitle/drawTag` | stacked STEM POP / BACKPROPAGATION / 역전파, blur-sharpen in, scale+blur dissolve out; separators removed from panels/labels (math `·` kept) |
 | Character roster + per-song cast | I | `assets/cast.json`, `songs/.../cast.json` | only the female duo is exercised; male members untested |
 | Safety shorts (underwear removed at source) | V | `character.js addSafetyShorts` | debug render (green zone) confirms placement on both models; navy shorts visible in normal renders |
 | Camera floor / respectful framing | V | `main.js shotCamera`, storyboard finalizer | coverage scan: 285 frames out of 2118 scanned (every 2nd frame) show the shorts crotch zone, mostly 1–30 px at 640×360; **underwear texels = 0** |
@@ -24,7 +24,7 @@ Evidence paths are under `output/01-backpropagation/` (not in git; see backup).
 | Teacher/presenter scenes | V | `TEACH()`, `MOVES.teach`, insert teach layout | stills show SHINO/HANA pointing at the neuron, loss, chain-rule, lr and overfit boards |
 | Slide (peek, arc-length, lean, recover) | V | `choreo.js` slide/peek | stills t7/t8: performers on the surface along the GD path |
 | Layered environment | V | `env.js` | stills t6–t8; near-lens hiding; NaN shader fixes |
-| Multiple sets (white/black/pink/hologram) | N | n/a | **latest direction, not implemented** → next task |
+| Multiple sets (black/neon/pink/white/holo/valley) | V (stills) | storyboard `SETS`, `main.js` set system, `env.js` layer toggles | stills s9: each set rendered; black-stage beam haze fixed after review |
 | Action-driven FX (footsteps, trails, glints, signal transfer, accents) | V (footsteps, orb), I (trails/accents) | `fx.js` | ripples visible under steps |
 | Spin ribbons, landing shockwave, reach-attract particles | N | n/a | planned |
 | Pointing highlights a network layer | N | n/a | only hand-proximity node glow exists |
