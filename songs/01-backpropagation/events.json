@@ -1,0 +1,22 @@
+{
+  "note": "Curated musical event timeline (editable). Seeded from work/01-backpropagation/event_candidates.json (src/audio/events.py: per-bar instrumental RMS, <150 Hz energy, spectral flux, vocal RMS) and checked against lyric timing. Interpretations are the agent's creative judgment, not ground truth.",
+  "events": [
+    {"t": 0.0,   "end": 11.75, "type": "intro_whisper", "intensity": 0.2, "note": "sparse, whispered vocal; low end absent"},
+    {"t": 10.9,  "end": 11.75, "type": "pause", "note": "short instrumental gap before beat entrance"},
+    {"t": 11.75, "type": "drop", "intensity": 0.6, "note": "beat enters (bar 5, +0.50 energy)"},
+    {"t": 15.6,  "type": "vocal_in", "note": "Verse 1 starts"},
+    {"t": 37.28, "type": "section", "name": "pre_chorus", "note": "build towards chorus"},
+    {"t": 43.7,  "end": 45.45, "type": "pause", "intensity": 1.0, "note": "FULL instrumental stop under 'Gradient, 어디를 바꿔야 할지' (low-end 0.02)"},
+    {"t": 45.45, "type": "drop", "intensity": 1.0, "note": "Chorus 1 entrance"},
+    {"t": 73.8,  "end": 75.35, "type": "pause", "intensity": 0.8, "note": "a cappella hold on '나의 answer' before rap"},
+    {"t": 75.35, "type": "drop", "intensity": 0.7, "note": "rap enters; half-time bass pattern alternating bars"},
+    {"t": 90.26, "type": "section", "name": "bridge", "intensity": 0.45, "note": "calmer, emotional"},
+    {"t": 99.5,  "end": 105.05, "type": "build", "note": "energy rises bars 52-54"},
+    {"t": 105.05,"end": 108.74, "type": "breakdown", "intensity": 0.5, "note": "final chorus opens with low end removed (filtered)"},
+    {"t": 108.74,"type": "drop", "intensity": 1.0, "note": "biggest drop: final chorus full band (+0.49)"},
+    {"t": 123.4, "type": "section", "name": "outro_chant", "intensity": 0.7, "note": "'Backward, forward' chant + unlisted repeats"},
+    {"t": 130.82,"end": 136.35,"type": "climax", "intensity": 1.0, "note": "peak energy bars 69-71"},
+    {"t": 136.35,"type": "stop", "note": "band stops; 'learn another day' tail"},
+    {"t": 138.2, "type": "vocal_out"}
+  ]
+}

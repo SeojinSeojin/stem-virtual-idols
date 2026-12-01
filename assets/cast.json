@@ -1,0 +1,43 @@
+{
+  "note": "Reusable idol roster. Songs pick members in songs/<id>/cast.json.",
+  "members": {
+    "hana": {
+      "name": "HANA",
+      "gender": "female",
+      "vrm": "assets/characters/hana/model.vrm",
+      "personality": "bright center, warm and expressive",
+      "accent": "#ffb8d9",
+      "height_scale": 1.0
+    },
+    "shino": {
+      "name": "SHINO",
+      "gender": "female",
+      "vrm": "assets/characters/shino/model.vrm",
+      "personality": "cool, sharp rapper, precise moves",
+      "accent": "#7fd8ff",
+      "height_scale": 1.0
+    },
+    "ryu": {
+      "name": "RYU",
+      "gender": "male",
+      "vrm": "assets/characters/ryu/model.vrm",
+      "personality": "charismatic main vocal, playful",
+      "accent": "#ffcf7a",
+      "height_scale": 1.0
+    },
+    "kai": {
+      "name": "KAI",
+      "gender": "male",
+      "vrm": "assets/characters/kai/model.vrm",
+      "personality": "calm, strong dancer (placeholder look)",
+      "accent": "#9dffcb",
+      "height_scale": 1.0
+    }
+  },
+  "alternates": {
+    "vita": {
+      "gender": "female",
+      "vrm": "assets/characters/vita/model.vrm"
+    }
+  }
+}

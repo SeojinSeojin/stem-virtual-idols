@@ -1,0 +1,128 @@
+{
+  "assets": [
+    {
+      "asset": "hana",
+      "original_name": "AvatarSample_G (Victoria Rubin)",
+      "type": "character (VRM 0.x)",
+      "author": "VRoid Project (pixiv Inc.)",
+      "source_url": "https://opengameart.org/content/vroid-studio-cc0-models (file avatarsample_g.zip)",
+      "license": "VRoid Hub license embedded in VRM meta: https://hub.vroid.com/license?allowed_to_use_user=everyone&characterization_allowed_user=everyone&corporate_commercial_use=allow&credit=unnecessary&modification=allow&personal_commercial_use=profit&redistribution=allow&sexual_expression=allow&version=1&violent_expression=allow",
+      "commercial_use": "allowed (personal and corporate)",
+      "modification": "allowed",
+      "redistribution": "allowed",
+      "attribution_required": false,
+      "attribution_courtesy": "Character model: VRoid Project / pixiv Inc.",
+      "local_path": "assets/characters/hana/model.vrm",
+      "verified_by": "read embedded VRM meta (licenseName/otherLicenseUrl/commercialUssageName) on 2026-12-01"
+    },
+    {
+      "asset": "shino",
+      "original_name": "Sendagaya Shino",
+      "type": "character (VRM 0.x)",
+      "author": "VRoid Project (pixiv Inc.)",
+      "source_url": "https://opengameart.org/content/vroid-studio-cc0-models (file sendagaya_shino.zip)",
+      "license": "VRoid Hub license embedded in VRM meta: https://hub.vroid.com/license?allowed_to_use_user=everyone&characterization_allowed_user=everyone&corporate_commercial_use=allow&credit=unnecessary&modification=allow&personal_commercial_use=profit&redistribution=allow&sexual_expression=allow&version=1&violent_expression=allow",
+      "commercial_use": "allowed (personal and corporate)",
+      "modification": "allowed",
+      "redistribution": "allowed",
+      "attribution_required": false,
+      "attribution_courtesy": "Character model: VRoid Project / pixiv Inc.",
+      "local_path": "assets/characters/shino/model.vrm",
+      "verified_by": "read embedded VRM meta (licenseName/otherLicenseUrl/commercialUssageName) on 2026-12-01"
+    },
+    {
+      "asset": "ryu",
+      "original_name": "Sakurada Fumiriya",
+      "type": "character (VRM 0.x)",
+      "author": "VRoid Project (pixiv Inc.)",
+      "source_url": "https://opengameart.org/content/vroid-studio-cc0-models (file sakurada_fumiriya.zip)",
+      "license": "VRoid Hub license embedded in VRM meta: https://hub.vroid.com/license?allowed_to_use_user=everyone&characterization_allowed_user=everyone&corporate_commercial_use=allow&credit=unnecessary&modification=allow&personal_commercial_use=profit&redistribution=allow&sexual_expression=allow&version=1&violent_expression=allow",
+      "commercial_use": "allowed (personal and corporate)",
+      "modification": "allowed",
+      "redistribution": "allowed",
+      "attribution_required": false,
+      "attribution_courtesy": "Character model: VRoid Project / pixiv Inc.",
+      "local_path": "assets/characters/ryu/model.vrm",
+      "verified_by": "read embedded VRM meta (licenseName/otherLicenseUrl/commercialUssageName) on 2026-12-01"
+    },
+    {
+      "asset": "kai",
+      "original_name": "Base_Male",
+      "type": "character (VRM 0.x)",
+      "author": "VRoid Project (pixiv Inc.)",
+      "source_url": "https://opengameart.org/content/vroid-studio-cc0-models (file base_male.zip)",
+      "license": "CC0 (licenseName in VRM meta) + VRoid Hub license URL: https://hub.vroid.com/license?allowed_to_use_user=everyone&characterization_allowed_user=everyone&corporate_commercial_use=allow&credit=unnecessary&modification=allow&personal_commercial_use=profit&redistribution=allow&sexual_expression=allow&version=1&violent_expression=allow",
+      "commercial_use": "allowed (personal and corporate)",
+      "modification": "allowed",
+      "redistribution": "allowed",
+      "attribution_required": false,
+      "attribution_courtesy": "Character model: VRoid Project / pixiv Inc.",
+      "local_path": "assets/characters/kai/model.vrm",
+      "verified_by": "read embedded VRM meta (licenseName/otherLicenseUrl/commercialUssageName) on 2026-12-01"
+    },
+    {
+      "asset": "vita",
+      "original_name": "AvatarSample_F (Vita)",
+      "type": "character (VRM 0.x)",
+      "author": "VRoid Project (pixiv Inc.)",
+      "source_url": "https://opengameart.org/content/vroid-studio-cc0-models (file avatarsample_f.zip)",
+      "license": "VRoid Hub license embedded in VRM meta: https://hub.vroid.com/license?allowed_to_use_user=everyone&characterization_allowed_user=everyone&corporate_commercial_use=allow&credit=unnecessary&modification=allow&personal_commercial_use=profit&redistribution=allow&sexual_expression=allow&version=1&violent_expression=allow",
+      "commercial_use": "allowed (personal and corporate)",
+      "modification": "allowed",
+      "redistribution": "allowed",
+      "attribution_required": false,
+      "attribution_courtesy": "Character model: VRoid Project / pixiv Inc.",
+      "local_path": "assets/characters/vita/model.vrm",
+      "verified_by": "read embedded VRM meta (licenseName/otherLicenseUrl/commercialUssageName) on 2026-12-01"
+    },
+    {
+      "asset": "Pretendard font",
+      "type": "font",
+      "author": "Kil Hyung-jin",
+      "source_url": "https://github.com/orioncactus/pretendard/tree/v1.3.9",
+      "license": "SIL Open Font License 1.1",
+      "commercial_use": "allowed",
+      "modification": "allowed (Reserved Font Name)",
+      "redistribution": "allowed with license",
+      "attribution_required": false,
+      "local_path": "assets/fonts/Pretendard-*.otf",
+      "license_file": "assets/fonts/LICENSE-Pretendard.txt"
+    },
+    {
+      "asset": "three.js 0.170.0 / @pixiv/three-vrm 3.3.3",
+      "type": "library",
+      "license": "MIT",
+      "commercial_use": "allowed",
+      "source_url": "https://github.com/mrdoob/three.js, https://github.com/pixiv/three-vrm",
+      "attribution_required": false,
+      "local_path": "src/web/node_modules"
+    },
+    {
+      "asset": "Whisper large-v3 (via stable-ts) / Demucs htdemucs",
+      "type": "model (analysis only, not in output)",
+      "license": "MIT / MIT",
+      "commercial_use": "allowed",
+      "source_url": "https://github.com/openai/whisper, https://github.com/facebookresearch/demucs",
+      "attribution_required": false,
+      "local_path": "~/.cache (downloaded at runtime)"
+    }
+  ],
+  "rejected": [
+    {
+      "asset": "VRM1_Constraint_Twist_Sample (pixiv)",
+      "reason": "license OK (VRM Public License 1.0, corporate commercial) but plain T-shirt outfit; kept as fallback only, not used"
+    },
+    {
+      "asset": "Mixamo animations",
+      "reason": "requires Adobe login"
+    },
+    {
+      "asset": "Booth free VRChat dance packs",
+      "reason": "CC BY-NC style terms (non-commercial)"
+    },
+    {
+      "asset": "AIST++/Bandai-Namco motion datasets",
+      "reason": "non-commercial licenses"
+    }
+  ]
+}

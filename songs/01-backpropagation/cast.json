@@ -1,0 +1,22 @@
+{
+  "song": "01-backpropagation",
+  "mode": "female_duo",
+  "members": [
+    "hana",
+    "shino"
+  ],
+  "center": "hana",
+  "voice_analysis": "pYIN on Demucs vocal stem: median F0 309-391 Hz in every section, <1.5% frames below 165 Hz -> female vocals throughout (incl. rap). Number of singers not determinable from spectral features.",
+  "parts": {
+    "default": "hana",
+    "rap": "shino",
+    "chorus": [
+      "hana",
+      "shino"
+    ],
+    "final_chorus": [
+      "hana",
+      "shino"
+    ]
+  }
+}
