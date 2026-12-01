@@ -1,6 +1,6 @@
 # STEM POP: Production Bible
 
-Status: **draft v1, not final.** It consolidates every creative and technical direction the user gave in the first production session (2026-12-01). Another reviewer is expected to strengthen it. Song-specific decisions live in `docs/BACKPROPAGATION_DIRECTION.md`. Pass/fail rules live in `docs/QUALITY_STANDARDS.md`.
+Status: **v2 director's review proposal; pending owner approval and rendered validation.** It consolidates every creative and technical direction the user gave in the first production session (2026-12-01). Sections 26–36 are the director's operational supplement; they refine the earlier requirements without relaxing any mandatory user constraint. Song-specific decisions live in `docs/BACKPROPAGATION_DIRECTION.md`. Pass/fail rules live in `docs/QUALITY_STANDARDS.md`.
 
 Source of truth: the user's messages in the 2026-12-01 session. Each section ends with **Source** notes naming the user requests it comes from. When a later instruction replaced an earlier one, the earlier one is marked *superseded*.
 
@@ -16,7 +16,7 @@ Source of truth: the user's messages in the 2026-12-01 session. Each section end
 ## 2. K-pop music video conventions (what they mean concretely)
 
 - **Shot variety in every section.** Mix extreme facial close-ups, eye close-ups, individual close-ups, medium performance shots, full-body choreography shots, wide group shots, duet/pair shots, face-to-face shots, over-the-shoulder shots, crossing/pass shots, environmental establishing shots, presenter shots beside graphs, dramatic pause shots, silhouette shots and overhead shots.
-- **Never** keep the camera static for long or show every member all the time. Cut on musical phrases (downbeats/bars), not on every beat.
+- Do not default to a static camera or keep every member visible all the time. A deliberate locked-off shot is valuable for choreography, tension, or teaching. Cut on motivated musical and action events, not on every beat.
 - **Multiple "sets".** A real MV moves between distinct sets (white studio, dark stage, pink set, hologram lab, landscape). See §15.
 - **Center changes and line distribution.** The singer of a line gets the frame. Others react: they look at the singer, mirror them, or answer them.
 - **Signature hook move.** The main hook ("Back, back, backpropagation") gets one recognizable move. It repeats in every chorus with variations in framing and partner staging.
@@ -43,8 +43,8 @@ Beautiful anime faces, fashionable outfits, expressive eyes, good proportions, h
 
 ### 4.3 Configurations
 Support female solo, male solo, female duo/girl group, male duo/boy group, male-female duet and the four-member mixed group. A per-song `songs/<id>/cast.json` sets `mode`, `members`, `center` and `parts` (section → singer[s]). Per-line overrides go in `storyboard.singers`.
-- Choose members from the **actual voices**. Analyze the audio (pYIN F0 per section on the Demucs vocal stem). Never assign a clearly male part to a visibly female singer, or the reverse. Do **not** claim to detect singer identity or harmonies from spectral features.
-- Backpropagation: female vocals throughout (median F0 309–391 Hz), so the cast is a **female duo**.
+- Choose members from the actual audible vocal character and artistic intent. Use pYIN F0 per section on the Demucs vocal stem as a clue only; pitch cannot establish gender, singer identity or the number of voices. Use curated assignments when uncertain. Do **not** claim to detect singer identity or harmonies from spectral features.
+- Backpropagation: the existing artistic assignment is a female duo; median F0 of 309–391 Hz is a reported measurement, not proof of gender or singer count.
 
 ## 5. Natural anatomy and joint constraints (mandatory)
 - Joints must stay in believable human ranges. Forbidden: hyperextended elbows, arms bending the wrong way, shoulders rotating unnaturally, broken wrists, over-twisted necks, impossible hip rotations, backward knees, limbs through the torso, hands through the face, arms through hair or clothing, disturbing poses.
@@ -60,7 +60,7 @@ Support female solo, male solo, female duo/girl group, male duo/boy group, male-
   - learning rate = visibly different step sizes (giant overshooting leaps vs tiny steps)
   - overfitting = over-constrained, repetitive movement
   - generalization = stepping into a larger world, opening up
-- **Real dance.** 8-count phrases with arm hits on the beat, footwork on every beat, hip and chest isolations, hand shapes (point, peace, fist, open, soft, claw), weight shifts, anticipation before big moves and follow-through after.
+- **Real dance.** 8-count phrases with arm hits on the beat, purposeful footwork and grounded holds across each phrase, hip and chest isolations, hand shapes (point, peace, fist, open, soft, claw), weight shifts, anticipation before big moves and follow-through after.
 - **Natural, not robotic.** Idle breathing, small timing offsets between members, gaze targets, reactive non-center members. Synchronized moves should not look cloned.
 - **Locomotion grounded in the feet.** The root follows planted feet (foot plan). No floating, sinking, skating or walking in place. Backward steps must visibly change position, so use world-fixed or side cameras to show the travel.
 - Future-song examples to keep possible: group separation and reunion (Divide and Conquer), synchronized waves (Same Frequency), changing formations (Entropy).
@@ -76,10 +76,10 @@ Support female solo, male solo, female duo/girl group, male duo/boy group, male-
 Variant `backwave8` (chorus 2): a reverse body wave from the fingertips through the wrist, elbow, shoulder and torso, finishing on a back step. Partner staging: the front member catches the gradient orb from the output node and passes it **backward** to the member behind, who releases it into the earlier layers. That is backprop's actual direction of gradient flow.
 
 ## 7. Partner chemistry and interaction
-Eye contact (eyes track the partner's head), paired and mirrored choreography, call and response following the vocals, facing each other while dancing, moving toward and away from each other, crossing paths, passing energy or signals, reacting to each other's gestures, formation and center changes, staggered timing, and members looking at whoever sings or acts. Backprop-specific: pass glowing gradient signals backward, step back in pairs, step back while approaching each other, run a reverse-direction wave through the group, and face each other while stepping back in sync.
+Eye contact (eyes track the partner's head), paired and mirrored choreography, call and response following the vocals, facing each other while dancing, moving toward and away from each other, crossing paths, passing energy or signals, reacting to each other's gestures, formation and center changes, staggered timing, and members looking at whoever sings or acts. Backprop-specific: pass glowing gradient signals backward, step back in pairs, step back while approaching each other, run a reverse-direction wave through the group, and face each other during mirrored steps, or let one retreat while the other advances (two performers directly facing one another cannot both travel backward toward each other without turning).
 
 ## 8. Gaze
-Default gaze is the camera, since idols play to the lens. While another member sings, a non-singing member with no explicit gaze looks at the singer. Explicit `look: <member>` gives eye contact. `lookAway` is for over-the-shoulder and back-turned moments.
+Default gaze depends on shot intent; address the lens in performance shots, and look at partners or targets in narrative and teaching shots. While another member sings, a non-singing member with no explicit gaze looks at the singer. Explicit `look: <member>` gives eye contact. `lookAway` is for over-the-shoulder and back-turned moments.
 
 ## 9. Expressive acting (by lyric meaning, never random)
 - Thinking: fist to temple or chin, head tilt, eyes up, a breath, eyes closing before the answer.
@@ -200,7 +200,248 @@ No concept-only shots. Whenever a diagram is shown, at least one member is visib
 | Single neural-network world | Multiple sets and background palettes rotated by section |
 | "Optional" anime accents | Expressive acting and tasteful moe moments required |
 | Title "STEM POP · NO. 01 / BACKPROPAGATION / 역전파 — …" | Clean stacked title, no `·`, elegant exit |
-| "Stop adding features until P0 fixed" (P0 round) | P0 fixed and verified, then continue with sets and titles |
+| "Stop adding features until P0 fixed" (P0 round) | P0 fixes attempted; current full-length and portrait footage must pass regression review before release. See IMPLEMENTATION_STATUS. |
 
 ## 25. Missing context
-All instructions in this session were available. No earlier sessions exist. The original brief ("STEM POP — Automated Educational K-pop Music Video Production") and every follow-up message are reflected above.
+The v1 document reports having access to its production session. This review preserves its recorded user directions and adds proposed directing defaults; it does not independently verify the completeness of the coding agent's conversation history. Where a preference conflicts with a new suggestion, the latest explicit user preference wins.
+
+
+---
+
+# Director's operational supplement (v2)
+
+## 26. The actual creative target: a music video, not a rendered demo
+
+A viewer should want to replay the video even without studying STEM. The educational material should become more understandable because it is performed, not because it interrupts the performance.
+
+Three complementary modes, not three isolated products:
+- **Performance:** star-making beauty shots, memorable point choreography, center changes, controlled musical energy.
+- **Narrative:** characters want something, face an obstacle, react, help one another, discover something, and change.
+- **Discovery:** the idol demonstrates a real scientific mechanism with legible graphics and visible intent. A presenter is always present in scientific inserts.
+
+Build a continuous emotional arc across these modes. Do not force every mode into every line. A quiet portrait of an idol can be as effective as a complex stage. Do not confuse richness with constant activity.
+
+Creative hierarchy: user P0 constraints and scientific/audio integrity > readable acting and choreography > coherent musical edit > attractive set/light/camera > decorative effects. If a gesture cannot be made anatomically convincing, simplify or replace it; do not conceal a broken animation with a cut.
+
+### Song treatment before adding effects
+
+For each song, author a short treatment in its song-specific direction file:
+1. One-sentence visual premise and emotional conflict.
+2. A recurring prop or motif with a beginning, development and payoff.
+3. Three to six visually distinct sets, each with a role rather than merely a different hue.
+4. A signature 4–8-count hook, with the musical accents and physical steps identified.
+5. Individual members' performance roles, relationships and recurring gestures.
+6. A map from lyric concepts to accurate visual examples and presenter actions.
+7. A phrase/event timeline from the actual recording, including uncertainty.
+8. A planned opening image, first memorable reveal, contrast section, climax and ending image.
+
+Do not reuse the exact treatment on every track. The renderer is reusable; the direction is song-specific.
+
+## 27. Musical direction and editing: cut a performance, not a metronome
+
+Use actual audio and aligned lyrics. Beat, onset, RMS, chroma and vocal activity suggest events; they do not prove harmonic changes, singer identity or emotional intent. When audio cannot be auditioned, mark an event as inferred and keep it editable. Never fabricate observations.
+
+For each important phrase, annotate entry, anticipation, peak, release, and focal performer. In the existing storyboard/event files, add metadata only where useful, such as: event source, confidence, section, action accent, shot intent, focal member, eyeline target, set and FX envelope. Avoid building a new framework.
+
+| Musical cue | Performer and edit | Light and environment |
+|---|---|---|
+| Breath or whisper | quiet eye-level close-up; eyes lead head; slight inhale; hold | one soft key, small reflected catchlights |
+| Pickup into a chorus | weight settles onto support foot; hand gathers toward chest; look to partner | floor paths brighten inward; restrained camera push |
+| True pause | settle into a pose, hold gaze; tiny breathing/cloth settling allowed; no accidental frozen dead eyes | decrease ambient movement, narrow light, preserve continuity |
+| Drop | reveal full-body or duo formation on first strong hit; finish complete hook once | coordinated floor/architecture pulse then decay |
+| Syncopation | small shoulder/head accent or controlled change of direction; not a cut per hit | localized accent, not global flash |
+| Sustained vocal | reach or slow turn through the note; let the pose breathe; smooth dolly | prolonged ribbon or slow lighting change |
+| Alternating voices | shot/reverse-shot, center handoff, response from other member | handoff motif or individual accent color |
+| Audibly layered voices | depth-staggered pair/group portrait, complementary gestures | two light streams join; do not assert unverified vocalist identity |
+| Rap | confident medium performance shot intercut with held educational board and reaction | focused high contrast, labels remain stable |
+| Bridge | simpler movement, facial reaction, hand reaches toward meaningful target | quiet set, softer light, reduced clutter |
+| Final chorus | return to recognizable hook with changed formation or narrative payoff | broaden set scale, richer but controlled light |
+| Last note | complete gesture, settle into ending pose; allow expression to resolve | motif settles, title-free unless motivated |
+
+Editing defaults (not quotas): emotional shots 2–5 s; reaction inserts 0.5–1.5 s; a full hook phrase without interruption at least once; educational shots typically 3–8 s or enough to read. Do not cut just because a timer elapsed. A cut must reveal a new action, emotion, perspective, vocal focus or conceptual step.
+
+Prefer these transitions:
+- **Match on action:** cut during one continuous arm arc or step, preserving phase and screen direction.
+- **Graphic match:** a gradient orb becomes the circular marker on a loss curve; same screen position/scale at cut.
+- **Eyeline match:** idol looks toward a node, then cut to idol-plus-node composition revealing it.
+- **Gesture wipe:** actual hand passes near the edge of the lens; transition with a brief matching light trail; no face occlusion.
+- **Lighting reveal:** silhouette becomes illuminated on a real musical entrance.
+- **Set match:** identical dance pose and screen framing across white/pink/black sets; no false locomotion or pose pop.
+- **Hard cut to silence:** remove visual motion intentionally, not a random flash.
+Use whip/flash transitions sparingly and never as a default between shots. Avoid intense repetitive full-screen flashes.
+
+## 28. Camera blocking, coverage and the art of flattering faces
+
+For each shot, declare a primary subject, dramatic purpose, required landmarks and action extent. Compose against the full movement path. A single beautiful angle is better than an arbitrary orbit.
+
+Three.js camera starting ranges (vertical FOV, not universal lens standards): beauty 20–30°, medium 30–40°, full-body 35–45°, group wide 40–55°. Adjust distance to preserve proportions; do not put a wide lens extremely close to a face. Angles below are relative to actual animated performer facing, not world axes.
+
+| Intent | Blocking and camera | Reject when |
+|---|---|---|
+| Beauty/ending fairy | eye level, frontal or 15–30° three-quarter, shoulder or face crop; catchlights and clean facial lighting | only scalp/back of head, distorted nose, eyes hidden |
+| Reach toward light | 30–60° off front; medium or medium-full; hand, eyes and target on separate screen regions; leave action room | hand covers face or target disappears |
+| Backward dance | frontal/diagonal 30–60° full-body, stable floor references; hold complete phrase; tracking slower than character travel | feet cropped, camera cancels apparent displacement |
+| Turn/look back | frame the start and final face; partial orbit only if motivated; whole-body turn | lingering rear view, arm forced behind torso |
+| Stumble/slide | diagonal or side full-body at respectful height; reaction close-up only after establishing movement | fall hidden by cut, upskirt, terrain collision |
+| Pair chemistry | both faces visible in medium two-shot, clear separation; consistent interaction axis | both stare at lens during eye contact, bodies overlap |
+| Hand-off | medium two-shot including sender, receiver and prop; cut on handoff only when spatial direction clear | orb jumps, hand contact intersects |
+| Science presenter | roughly 1/3 character and 2/3 readable board; camera nearly normal to board; body 20–45° toward diagram | random pointing, unreadable axes, presenter cropped out |
+| Group hook | front or diagonal full body, floor and all selected members visible; intentional center | dancers hide each other or limbs cut at joints |
+| Formation reveal | mildly elevated wide shot; overhead only if formation is the subject and coverage safe | top-of-head beauty shot, voyeuristic angle |
+
+Maintain look room, action room and clear headroom. For pair continuity, keep cameras on one side of the interaction axis; change sides via a neutral establishing shot or clearly motivated continuous move. Leave adequate space for subtitles. In close-ups, cropping hair deliberately is fine; accidental face/joint crops are not. Never use an overhead or rear camera simply because a camera preset exists. Never use revealing low-angle shots.
+
+### Practical coverage workflow
+
+For a hero phrase, create a master shot, a beauty/two-shot and an optional detail/reaction shot from the same deterministic choreography. Choose in edit rather than improvising camera motion continuously. No need to render every alternative in full resolution: use cheap thumbnails and a brief clip first.
+
+Project animated landmarks and relevant object bounds into the frame throughout the shot, including motion extrema. Evaluate facing, hand-face overlap, inter-member occlusion, subtitle safe regions and near-plane collisions. Ray/visibility tests supplement projection; projection alone cannot prove visibility. Precompute smooth framing fixes or replace a shot; do not introduce per-frame camera jitter. Validate landscape and portrait separately.
+
+Lighting: use a soft key above/near the face, controlled fill and rim separation, with eye catchlights. Test the actual VRM material and skin tone on each background; do not blow out pale faces in white sets or crush eyes in black sets. Keep decorative particles behind the facial plane when possible.
+
+## 29. Choreography direction: musical phrases and physically readable dance
+
+Use the existing routines as raw material, not a mandate to keep every existing keyframe. A convincing 8-count contains a preparation, a recognizable rhythmic motif, a change in level/direction, and a recovery or transition. Count from the real audio grid; not every beat requires a new footstep.
+
+- Block lower body first. Declare support foot and swing foot per step, move pelvis/center of mass over support, then release the other foot. Add heel/toe roll when supported. A grounded hold is a valid dance beat.
+- Retarget licensed dance clips where useful, but inspect actual model proportions and contact. Procedural moves should have arcs, clear weight transfer, shoulder/hip counter-rotation, wrist follow-through, and varied dynamics. Avoid straight-line limb teleportation, locked elbows, constant oscillation or generic bounce.
+- Strong group hits should be intentionally synchronized. Personalize secondary motions, expressions, non-leading hands and transitional timing rather than randomly delaying every dancer. Offset only where a ripple/canon is intended.
+- Plan formations in floor coordinates. Assign roles and center position; reserve walking lanes and minimum body clearance. Use V/diamond/diagonal/side-by-side/staggered duet when appropriate. Change formation over enough steps; no teleportation within a continuous shot.
+- Make gestures comfortably inside rig-specific joint limits throughout animation blending. Clamping is a safety net, not evidence of good choreography. If clamps repeatedly activate, reauthor the pose.
+- Slides must show actual downhill travel and contact. A controlled standing slide needs flexed knees, balanced arms, plausible speed and recovery; if the model cannot do it safely, choose a seated slide in suitable clothing or a controlled downhill stepping metaphor. Keep discrete optimization markers distinct from continuous physical motion.
+
+### Ready-to-stage original 8-count phrases
+
+These are proposed building blocks, not copied choreography or verified existing moves. Adapt to song accents and each character's mobility.
+
+**Reverse hook:** 1 shift back onto right foot, 2 transfer back to left, 3 hands gather at chest, 4 rotate hips and torso toward earlier layer, 5 open palm toward target without forcing shoulder, 6 eyes follow target, 7 return torso and reset stance, 8 confident front-facing hit. Wide diagonal master; foot-contact glows only at plants; magenta gradient paths on the backward computation.
+
+**Back-to-back convergence:** 1–2 stand facing outward on separated marks, 3–4 both backstep toward center, 5 glance over shoulders before contact, 6 turn toward one another, 7 exchange surprised smiles, 8 mirrored open-palm pose. Stop with safe separation; no collision or arm contortion. Use diagonal wide then two-shot.
+
+**Retreat/follow duet:** A steps backward while B advances; both maintain a comfortable gap and eye contact, then swap leader at next phrase. Show the movement against a world-fixed grid. Do not have both facing each other and simultaneously moving backward toward each other.
+
+**Gradient relay:** output-side member receives a signal, looks to earlier-layer partner, turns torso, offers it with relaxed elbow; partner anticipates, reaches and receives, reacts, then directs it upstream. Use actual prop trajectory and hand positions. If contact would intersect, transfer across a small visible gap. For groups, ripple only in the intended computation order.
+
+**Learning-rate triptych:** small step and patient expression; large step overshoots with a brief safe wobble; appropriate steps reduce distance on the illustrative loss curve. Present in three panels or match cuts with identical scale and axes. Do not imply larger is always worse or a chosen learning rate universally optimal.
+
+**Signature return:** repeat the recognizable first two counts of the reverse hook, then reveal a new formation or costume/set context and finish facing forward. The recognizable motif matters more than a new routine on every repetition.
+
+## 30. Anime acting, member chemistry and micro-storytelling
+
+Every acting beat has an objective, target, anticipation, action, reaction and recovery. Give each member a distinct reaction style (e.g., HANA openly curious; SHINO composed but secretly amused) without stereotyped or constant cute poses. Keep non-lead members alive through purposeful listening, breathing and eye shifts.
+
+| Micro-scene | Precise acting and coverage | Optional accent |
+|---|---|---|
+| Thought to answer | eyes shift to chart; head tilts; raise relaxed fist near temple without penetration; hold; eyes widen; lower fist then raise index | tiny glint at realization |
+| Wrong answer | compare target/prediction; blink twice; brows lift; glance at partner; shoulders drop slightly | chart error marker, not random red flash |
+| Almost bump | outward-facing backsteps converge; glance over shoulder; startled stop; exchange amused smile; recover to hook | short foot skid spark |
+| Catch/reassure | A wobbles with knees bent and arms comfortably open; B notices, weight shifts, extends hand; A stabilizes and smiles | small warm shared light |
+| Shared discovery | A points at object; B eyes follow; B realizes and turns to A; both smile; A returns to teaching | object highlights precisely |
+| Reaching | eyes lead; shoulder and torso turn; hand opens toward prop; hold; slow release | fine particles converge toward palm |
+| Playful handoff | B initially misses floating orb by a small margin; reacts, reaches again, catches it; A grins | one small glimmer, no prolonged slapstick |
+| Quiet determination | exhale; lower gaze; fist at chest; eyes open with resolve; straighten and step | subtle rim light grows |
+| Ending fairy | finish dance, settle weight, look to lens, gentle smile or wink | restrained eye sparkle |
+
+Animate in layers: gaze/eyelids, expression, head, torso, supporting legs, arms/hands, hair/cloth. Let eyes lead a purposeful head turn by a small interval; do not roll eyes unnaturally or apply permanent smiles. Use supported VRM expression shapes, avoid clipping/multiple incompatible expressions. Lip motion follows real vocal intervals; if not phoneme-aligned, keep close-up mouth movement subtle and avoid claiming accurate lip sync. No invented audible reaction or SFX.
+
+Pair interactions should occupy actual shared space. A reaction must follow an observable cause. Give the partner time to see and respond; don't animate two unrelated solo loops with the same timestamp. Hair and cloth follow through and settle; reset springs on discontinuous teleports, not indiscriminately on ordinary cuts between views of continuous motion.
+
+## 31. Art direction: distinct sets with recurring visual identity
+
+A palette change alone is not a new set. Change material language, geometry, lighting, scale, silhouette, and staging while keeping motifs recognizable. Build a few excellent reusable environments, not dozens of shallow presets.
+
+| Set | Art direction | Best use |
+|---|---|---|
+| Porcelain white studio | matte ivory floor, soft contact shadow, curved white panels, clear colored graph accents, gentle reflections | crisp dance, definitions and visual explanations |
+| Black velvet stage | dark matte floor, isolated spotlights, distant star-like points, restrained rims; preserve facial exposure | pause, suspense, dramatic solo |
+| Rose candy room | dusty rose gradients, satin/glass shapes, suspended translucent petals or ribbons, warm soft light | playful partner interaction, eureka moments |
+| Neural city | layered luminous architecture, grounded pathways, glass nodes at different depths, selective cyan/magenta/gold | forward/backward flow, chorus |
+| Holographic lab | restrained neutral surfaces, readable flat board, meaningful pointer-linked objects, fewer particles | rap and teaching |
+| Loss valley | curved terrain with visible contours, axis/scale where scientifically needed, stable physical contact, distant horizon | descent and emotional change |
+
+Color motifs connect sets: cyan forward activation, magenta backward gradients, gold optimizer update. Avoid using these science colors in misleading ways; labels and directional symbols supplement color. Each set has foreground/midground/background, but density differs. Use a mix of matte and translucent shapes, varied sizes, purposeful asymmetry, parallax and soft lighting. Avoid repeating identical spheres, ubiquitous grids, neon soup, empty voids and full-screen decorative text. Keep a clean region for idols and graphics.
+
+For every new set, render one face shot, one full-body shot, and one educational layout if applicable. Check subject/background separation, contact shadows, material response, depth, subtitle contrast and mobile legibility. Do not judge solely from a wide establishing view.
+
+## 32. VFX as cause and effect, not decoration
+
+Author events on the actual action/contact timeline, with anchor, trigger, peak, decay, priority and color. Preserve deterministic positions across render chunks. Use existing FX code; add only missing high-value components.
+
+- Footstep: detect/author actual plant; glow at foot-floor intersection; expanding thin ripple then fade, not a glow attached to the moving root. Strong landing produces a larger but brief response.
+- Gesture: sample wrist/fingertip history over a short window; trail follows arc, then fades from oldest segment. Stop emitting when gesture ends; no constant hand orb.
+- Pointing: pointer endpoint is the specific board element; highlight corresponding node/curve/label; deactivate when focus changes.
+- Reach: particles drift toward palm; target must be spatially visible. Keep face and hands readable.
+- Handoff: orb follows continuous sender-to-receiver path, emits glint on arrival; receiving actor reacts at arrival, not before.
+- Slide: light/small particles originate near contact and move uphill relative to travel; intensity depends on speed; stop when motion stops.
+- Spin: a short ribbon follows actual torso/hand rotation; do not wrap face in bloom.
+- Pause/drop: ambient motion eases down, motif remains visible, then coordinated release at actual entrance. A single well-timed effect can outperform a screen full of flashes.
+
+Intensity budget: quiet = one small focus accent; verse = local contact/gesture effects; chorus = coordinated environmental response; climax = larger reveal reserved for a genuine payoff. Never obscure face, choreography, scientific data or captions. Decorative light must not be confused with mathematical variables.
+
+## 33. Educational scenes that play like discovery
+
+An idol is visible and meaningfully involved in every scientific insert, as explicitly requested by the owner. Presenters do not merely wave at a board. Use the sequence: pose a question through expression or lyric, show the current state, physically direct attention to the relevant element, animate the mechanism, reveal the result, react. Not every detail needs a separate diagram.
+
+- Neuron: presenter points to inputs/weights/bias, shows weighted sum, then activation.
+- Forward pass: reveal input → hidden → output; highlight actual ordered activations. Maintain network orientation across cuts.
+- Loss: display prediction and target and a named loss; show how discrepancy maps to it. If using numerical examples, derive them from the implemented model.
+- Chain rule/backprop: show a local derivative and upstream contribution; backward magenta flow represents gradients, not literal reversed forward data. Distinguish gradient sign and magnitude where taught.
+- Optimizer: separate gold phase with w_new = w_old − eta * gradient; update only after gradients computed in the example.
+- Loss landscape: name axes and the represented parameter slice or illustrative function. Mark discrete steps; continuous sliding is a metaphor, not a literal optimization algorithm.
+- Overfitting: compare training and unseen/validation points or curves with consistent axes; label illustrative data. Avoid implying all low training loss is overfitting.
+- Generalization: show a prediction on new examples, not merely a larger decorative world.
+
+Keep boards at readable orientation. Presenters stand to the side, target exact graph coordinates and look toward them. If labels cannot be read on a phone while the scene plays at speed, simplify/reframe or extend the hold. Do not solve information overload by shrinking type. Original audio is immutable; flag questionable lyrics and provide accurate visual context without rewriting them.
+
+## 34. Backpropagation director's cut proposal (first song only)
+
+These are proposed uses of the existing measured/curated event timeline in BACKPROPAGATION_DIRECTION, not independently verified audio observations. Adjust to actual playback, lyric timing and current cast. Preserve the current female duo for the prototype unless the owner chooses otherwise.
+
+| Existing event time | Proposed treatment and payoff |
+|---|---|
+| 0–11.75 | Black-stage close-up, HANA notices a small cyan signal; SHINO silhouette; hand reaches from diagonal; opening title stacked and gently scales/softens away. Build toward the first light reveal. |
+| 11.75–32.68 | Reveal white studio/network city via matched pose; duo groove and actual forward travel; switch center between lines; presenter activates input and follows it through layers. |
+| 32.68–43.7 | Loss mismatch shown beside idol; double take, partner glance, fist-to-temple thought, then local derivative/chain-rule discovery. Shift from white lab to darker stage as tension grows. |
+| 43.7–45.45 | Hold gradient orb and a flattering face close-up through the documented instrumental stop; retain small expressive motion, no camera orbit. |
+| 45.45–51.5 | Release to a diagonal full-body duo master; complete reverse hook, visible backsteps, actual gradient relay upstream. Avoid the old impossible backward arm pose. |
+| 51.5–59.7 | Reveal loss valley with visible slope; peek, knees bend, actual descent, hair follow-through, startled reaction and stable recovery. Presenter and discrete GD markers remain readable. |
+| 59.7–73.8 | Rose/pink or contrasting studio match cut; reverse wave duet, near-bump or retreat/follow interaction, gold parameter update as separate phase. Backward-to-forward payoff. |
+| 73.8–75.35 | Intimate two-shot or one beauty shot with partner reaction for the documented a cappella hold. No gratuitous effects. |
+| 75.35–90.26 | White/hologram rap set; SHINO points at LR and fitting graphs, HANA demonstrates differences in step size and reactions; stable board shots intercut with confident medium rap shots. |
+| 90.26–105.05 | Dawn valley or black/soft studio; quiet face, reach toward distant light, partner notices; gradually expand the environment. |
+| 105.05–108.74 | Tight close-up or pair shot; alternate expressions only on meaningful accents, save the wide reveal. |
+| 108.74–123.4 | Largest neural-city reveal; signature hook returns with new pair formation and upstream signal; second descent varies framing and reaction, not scientific meaning. |
+| 123.4–end | Backward/forward weaving, return to original motif, group victory pose then ending fairy or shared smile; settle lights. Preserve unlisted sung regions and verify final line timing. |
+
+Do not treat timestamps as automatic cut boundaries. Choose cuts on the actual phrase/action. Prefer improving the 43.7–74.92 excerpt first, then rap/bridge, then whole song. A complete first song remains the scope; no YouTube integration, no implementation of remaining songs yet.
+
+## 35. Production and approval gates (mandatory release constraints)
+
+The coding agent must not mark a fix verified from code changes, a counter, or a few stills alone. The older IMPLEMENTATION_STATUS is a report, not independent verification. Apply the following acceptance process to new output, not old previews.
+
+1. P0 wardrobe/framing and anatomy first. Use opaque appropriate dancewear; never show underwear or use upskirt/intimate-focus compositions even if safety shorts exist. If an outfit remains problematic, use appropriate trousers, leggings or a different licensed costume. Inspect all delivered frames for exposure via full playback and targeted frame inspection; full-frame-rate diagnostic scans where feasible. Sparse sampling and a texture-zone scan cannot prove absence of problematic angles.
+2. Inspect every reused routine and animation blend that showed abnormal arm rotation; require no visually unnatural joint poses. High clamp counts or residual shoulder flags trigger review, not a pass. Inspect at normal playback and slow/stepped playback; use side/front diagnostic renders. Do not hide defects by cutting away.
+3. Validate scientific data and subtitle timing; retain flagged low-confidence lyric intervals for review. No unauthorized audio modification. Confirm both landscape and portrait.
+4. Produce a 20–35 s director's cut with a full hook, an interpersonal moment, a facial shot, a science-presenter moment and a meaningful musical contrast where present. Review with sound at normal speed. Record issue timestamps and before/after evidence.
+5. Check every shot's composition, motion extrema and transitions. A contact sheet is useful for coverage, not for verifying weight transfer, slide motion, lip sync or editing rhythm.
+6. Review final full MV and portrait clips at normal playback; inspect difficult sequences slowly. If reviewer cannot play audio/video, say so and mark timing/motion verification pending. Do not claim subjective beauty automatically.
+7. Save final render provenance (git commit, source audio hash, asset/config hashes, dimensions, frame rate, actual inspected ranges, reviewer, unresolved issues). Update IMPLEMENTATION_STATUS with evidence paths; do not upgrade unrelated rows without proof.
+
+Suggested qualitative rubric (1–5, descriptive not a scientific metric): idol appeal, believable movement, partner chemistry, musical synchronization, shot composition, set design, emotional arc, educational clarity, typography/subtitles, overall replay appeal. A score of 3 means functional but obviously improvable; 5 means convincing and polished for this project. Do not average away a P0 failure. Owner review, rather than an agent's self-score, decides artistic acceptance. Prioritize weakest visible result over new infrastructure.
+
+## 36. Implementation order and references
+
+Keep the existing Three.js/VRM/Puppeteer pipeline and current assets where working. No paid API, no new broad architecture, no scope creep. Verify current scripts and scene files before changing them. Reproduce setup on other machines using the existing setup/download manifests; save generated assets separately. Keep original audio, private inputs, credentials and large renders out of public Git. No YouTube integration.
+
+Recommended next iteration: (a) regression fix P0 across full timeline, (b) make one chorus master dance/duet and its close-up coverage convincing, (c) improve 3–4 meaningful set changes and music-event edit, (d) improve science pointing and slope, (e) full MV/portrait renders. Implement optional polish only where it improves visible footage.
+
+Professional references used to inform this supplement (general principles; not instructions to replicate protected choreography, costumes, sets or any existing MV):
+- [Sam Son interview, Weverse Magazine](https://magazine.weverse.io/article/view/1061?lang=en) — tailor performance and framing to group identity and size.
+- [Director Shin Hee-won interview, Korea.net](https://www.korea.net/NewsFocus/HonoraryReporters/view?articleId=275389&pageIndex=1) — preproduction grounded in artist, song and choreography.
+- [Director team interview, Korea.net](https://www.korea.net/NewsFocus/HonoraryReporters/view?articleId=207348) — concept development and coordinated production/postproduction.
+- [YG Entertainment on performance production](https://ygfamily.com/en/news/report/7541) — performance and editing treated together.
+- [Animation Mentor: believable weight](https://www.animationmentor.com/blog/how-to-create-believable-weight-in-animation/) — weight, timing and motion arcs.
+- [Animation Mentor: staging](https://www.animationmentor.com/blog/tutorial-use-character-staging-to-guide-viewer-focus/) — direct attention through pose and composition.
+- [Learn About Film: continuity](https://learnaboutfilm.com/film-language/sequence/) and [eyeline/180-degree rule](https://learnaboutfilm.com/film-language/sequence/180-degree-rule/) — spatial continuity and motivated coverage.
+
+The numerical defaults, original choreography ideas, sets, event treatments and review rubric above are project-specific proposals, not claims about a universal K-pop standard. They require actual rendered validation and owner feedback.
