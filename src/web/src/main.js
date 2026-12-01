@@ -81,7 +81,7 @@ async function init(cfg) {
   const beats = S.beats.beats;
   for (const [k, id] of S.cast.members.entries()) {
     const m = S.castAll.members[id];
-    const idol = await loadIdol('/' + m.vrm, { id, seed: 11 + k * 17 });
+    const idol = await loadIdol('/' + m.vrm, { id, seed: 11 + k * 17, female: m.gender === 'female', debugShorts: !!cfg.debugShorts });
     S.scene.add(idol.root);
     const segs = S.sb.choreo[id];
     idol.choreo = new Choreo(idol, segs, beats, S.sb.start[id], S.grounds);
@@ -217,7 +217,9 @@ function shotCamera(shot, t) {
   // respectful framing: never below hip height near a performer (no low upward angles)
   for (const idol of Object.values(S.idols)) {
     const r = idol.root.position;
-    if (Math.hypot(pos.x - r.x, pos.z - r.z) < 6 && pos.y < r.y + 0.95) { pos.y = r.y + 0.95; S.qa.camClamped++; }
+    const hd = Math.hypot(pos.x - r.x, pos.z - r.z);
+    const floor = hd < 5 ? 1.15 : hd < 9 ? 0.95 : -99; // never below hip/waist height near a performer
+    if (pos.y < r.y + floor) { pos.y = r.y + floor; S.qa.camClamped++; }
   }
   S.camera.fov = fov; S.camera.aspect = S.W / S.H; S.camera.updateProjectionMatrix();
   S.camera.position.copy(pos);
@@ -259,7 +261,9 @@ function poseAll(t, dt) {
     if (!cs.look && !sing.includes(id) && sing.length === 1 && S.idols[sing[0]] && sing[0] !== id) pose.look = S.idols[sing[0]].b('head');
     const shot = at(S.sb.shots, t);
     if (shot && shot.lookAway && shot.lookAway.includes(id)) pose.look = null;
+    const prevSh = idol.qaShoulder || 0;
     idol.apply(pose, dt);
+    if ((idol.qaShoulder || 0) > prevSh) (S.qa.shoulderTimes = S.qa.shoulderTimes || []).push([+t.toFixed(2), id, idol.choreo.segs[idol.choreo.segAt(t)].move]);
   }
   const ob = at(S.sb.orbs || [], t);
   S.orb.visible = !!ob;
@@ -355,7 +359,7 @@ function update(t, dt) {
     }
   }
   // camera then pose (pose uses camera for lookAt; camera uses performers -> use previous pose positions)
-  shotCamera(shot, t);
+  shotCamera(S.cfg.camOverride ? { ...shot, t0: shot.t0, t1: shot.t1, cam: { shake: 0, ...S.cfg.camOverride } } : shot, t);
   S.env.update(envT, { zone: shot.zone, bp, burst, H: S.H, fog: S.scene.fog.color, glow: mood.rimB, camera: S.camera });
   return { shot, mood, bp };
 }
@@ -474,5 +478,7 @@ async function frame(t, opts = {}) {
 
 function snapshot(type = 'image/jpeg') { return S.out.toDataURL(type, 0.92); }
 
-function qa() { const q = { ...S.qa }; for (const idol of Object.values(S.idols)) q.armLimited += idol.qaArm || 0; return q; }
-window.STEM = { init, frame, snapshot, qa, S };
+function qa() { const st = S.qa.shoulderTimes || []; const byMove = {}; st.forEach(([t, id, m]) => { byMove[m] = (byMove[m] || 0) + 1; });
+  const q = { ...S.qa, shoulderTimes: undefined, shoulderByMove: byMove, shoulderSample: st.filter((_, i) => i % 15 === 0).slice(0, 40), shoulderBehind: 0, maxElbowFlexDeg: 0 }; for (const idol of Object.values(S.idols)) { q.armLimited += idol.qaArm || 0; q.shoulderBehind += idol.qaShoulder || 0; q.maxElbowFlexDeg = Math.max(q.maxElbowFlexDeg, Math.round((idol.qaFlexMax || 0) * 57.3)); q['shorts_' + idol.id] = idol.shorts; } return q; }
+function greenCount() { const d = S.ctx.getImageData(0, 0, S.W, S.H).data; let n = 0; for (let i = 0; i < d.length; i += 4) if (d[i + 1] > 140 && d[i] < 90 && d[i + 2] < 90) n++; return n; }
+window.STEM = { init, frame, snapshot, qa, greenCount, S };

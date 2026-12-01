@@ -13,16 +13,25 @@ const lerp = (a, b, t) => a + (b - a) * t;
 const TAU = Math.PI * 2;
 const M = (v) => [-v[0], v[1], v[2]]; // mirror left-hand vector to right
 const L3 = (a, b, t) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)];
+function H3(a, b, t) {
+  const la = Math.hypot(...a) || 1e-6, lb = Math.hypot(...b) || 1e-6;
+  const ua = a.map((v) => v / la), ub = b.map((v) => v / lb);
+  let dot = Math.max(-1, Math.min(1, ua[0] * ub[0] + ua[1] * ub[1] + ua[2] * ub[2]));
+  const om = Math.acos(dot), len = lerp(la, lb, t);
+  if (om < 1e-4) return L3(a, b, t);
+  const s0 = Math.sin((1 - t) * om) / Math.sin(om), s1 = Math.sin(t * om) / Math.sin(om);
+  return [0, 1, 2].map((i) => (ua[i] * s0 + ub[i] * s1) * len);
+}
 
 // ---------------- vocabulary ----------------
 const A = {
-  DOWN: [0.15, -0.95, 0.05], HIP: [0.36, -0.52, -0.06], CHEST: [-0.32, -0.38, 0.48], FWD: [0.06, -0.08, 0.97],
+  DOWN: [0.15, -0.95, 0.05], HIP: [0.36, -0.5, 0.06], CHEST: [-0.32, -0.38, 0.48], FWD: [0.06, -0.08, 0.97],
   FWDLOW: [0.12, -0.5, 0.82], UP: [0.12, 0.96, 0.1], SIDE: [0.96, 0.02, 0.12], SIDEUP: [0.66, 0.7, 0.12],
-  SIDEDN: [0.72, -0.6, 0.18], FACE: [-0.28, 0.08, 0.52], PUSHDN: [0.12, -0.62, 0.62], BACK: [0.3, -0.72, -0.52],
+  SIDEDN: [0.72, -0.6, 0.18], FACE: [-0.28, 0.08, 0.52], PUSHDN: [0.12, -0.62, 0.62], BACK: [0.34, -0.86, -0.2],
   OVER: [0.02, 0.92, 0.36], CROSS: [-0.5, -0.32, 0.58], TEMPLE: [-0.12, 0.22, 0.42], CHIN: [-0.28, -0.12, 0.5],
-  BACKUP: [0.25, 0.35, -0.85], CLAP: [-0.3, -0.25, 0.62], HIGHFWD: [0.1, 0.6, 0.78],
+  BACKUP: [0.75, 0.45, -0.1], CLAP: [-0.3, -0.25, 0.62], HIGHFWD: [0.1, 0.6, 0.78],
 };
-const POLE = { out: [0.8, -0.2, -0.6], down: [0.3, -0.9, -0.2], back: [0.4, -0.3, -0.9], up: [0.5, 0.5, -0.6], fwd: [0.4, -0.5, 0.6] };
+const POLE = { out: [0.92, -0.25, -0.22], down: [0.3, -0.9, -0.2], back: [0.4, -0.3, -0.9], up: [0.5, 0.5, -0.6], fwd: [0.4, -0.5, 0.6] };
 export const HS = { // finger curls [thumb, index, middle, ring, little]
   relax: [0.25, 0.25, 0.32, 0.38, 0.45], open: [0.0, 0.02, 0.02, 0.04, 0.06], fist: [0.8, 1, 1, 1, 1],
   point: [0.7, 0, 1, 1, 1], peace: [0.75, 0, 0, 1, 1], soft: [0.15, 0.12, 0.18, 0.24, 0.3], claw: [0.3, 0.55, 0.55, 0.55, 0.55],
@@ -62,7 +71,7 @@ export const ROUTINES = {
       k(3, { l: A.CHEST, r: M(A.OVER), ls: 'soft', rs: 'open', ch: [-0.12, -0.25, 0.04], sp: [-0.05, -0.12, 0], hd: [-0.25, -0.25, 0], e: 'flow' }),
       // over-the-shoulder: torso + head turn toward the earlier layers, weight on the rear foot,
       // arm points diagonally back-and-out (never behind the shoulder line)
-      k(4, { l: A.CHEST, r: M([0.82, 0.3, -0.25]), ls: 'soft', rs: 'point', rp: M(POLE.down), ch: [-0.04, -0.5, 0.04], sp: [0, -0.22, 0], hr: [0, -0.18, 0], hd: [0.02, -0.55, 0.06], hx: -0.05 }),
+      k(4, { l: A.CHEST, r: M([0.85, 0.32, -0.12]), ls: 'soft', rs: 'point', rp: M([0.3, -0.9, -0.3]), ch: [-0.03, -0.3, 0.03], sp: [0, -0.15, 0], hr: [0, -0.15, 0], hd: [0.02, -0.5, 0.05], hx: -0.05 }),
       k(5, { l: A.DOWN, r: M(A.DOWN), ls: 'relax', rs: 'relax', ch: [0.22, 0, 0], sp: [0.16, 0, 0], hd: [0.2, 0, 0], hy: -0.1 }),
       k(6, { l: A.CHEST, r: M(A.CHEST), ls: 'fist', rs: 'fist', ch: [-0.12, 0, 0], sp: [-0.05, 0, 0], hd: [-0.08, 0, 0] }),
       k(7, { l: A.FWD, r: M(A.FWD), ls: 'open', rs: 'open', ch: [0.12, 0, 0], hd: [0.05, 0, 0], hy: -0.04 }),
@@ -79,7 +88,7 @@ export const ROUTINES = {
       k(3, { l: [0.5, -0.5, 0.45], r: M([0.75, -0.15, 0.35]), ls: 'relax', rs: 'soft', ch: [0.16, 0, 0], sp: [0.1, 0, 0], hd: [0.12, 0, 0], hy: -0.08 }),
       k(4, { l: [0.35, -0.75, 0.3], r: M([0.5, -0.5, 0.45]), ls: 'relax', rs: 'relax', ch: [-0.1, 0, -0.05], sp: [-0.05, 0, 0], hd: [-0.05, 0, -0.05] }),
       k(5, { l: A.CHEST, r: M([0.35, -0.75, 0.3]), ls: 'soft', rs: 'relax', ch: [0.05, 0.2, 0], hd: [0, 0.35, 0.05], hx: 0.03 }),
-      k(6, { l: A.CHEST, r: M([0.8, 0.28, -0.2]), ls: 'soft', rs: 'point', ch: [-0.02, -0.45, 0], sp: [0, -0.18, 0], hr: [0, -0.15, 0], hd: [0, -0.5, 0.05], hx: -0.04 }),
+      k(6, { l: A.CHEST, r: M([0.85, 0.3, -0.1]), ls: 'soft', rs: 'point', rp: M([0.3, -0.9, -0.3]), ch: [-0.02, -0.3, 0], sp: [0, -0.14, 0], hr: [0, -0.14, 0], hd: [0, -0.48, 0.05], hx: -0.04 }),
       k(7, { l: [0.9, 0.25, 0.3], r: M([0.9, 0.25, 0.3]), ls: 'open', rs: 'open', lp: POLE.down, rp: M(POLE.down), ch: [0.06, 0, 0], hy: -0.04 }),
     ],
   },
@@ -384,7 +393,8 @@ export function blendPose(a, b, u) {
   const o = {};
   for (const key of Object.keys(DEF)) {
     const va = a[key] ?? DEF[key], vb = b[key] ?? DEF[key];
-    if (Array.isArray(va)) o[key] = va.map((x, i) => lerp(x, vb[i], u));
+    if (key === 'hl' || key === 'hr') o[key] = H3(va, vb, u);
+    else if (Array.isArray(va)) o[key] = va.map((x, i) => lerp(x, vb[i], u));
     else if (typeof va === 'number') o[key] = lerp(va, vb, u);
     else {
       o[key] = {};
@@ -425,9 +435,10 @@ function routinePose(R, s, c, ch) {
   const amp = s.amp ?? 1;
   const g = (o, key, d) => o[key] ?? d;
   const v3 = (key, d) => { const a = g(ka, key, d), b = g(kb, key, d); return a.map((q, i) => lerp(q, b[i], e)); };
+  const h3 = (key, d) => H3(g(ka, key, d), g(kb, key, d), e);
   const hs = (key) => { const a = HS[g(ka, key, 'relax')], b = HS[g(kb, key, 'relax')]; return a.map((q, i) => lerp(q, b[i], e)); };
   const dirL = s.mirror ? 'r' : 'l', dirR = s.mirror ? 'l' : 'r';
-  let hl = v3(dirL, A.DOWN), hr = v3(dirR, M(A.DOWN));
+  let hl = h3(dirL, A.DOWN), hr = h3(dirR, M(A.DOWN));
   if (s.mirror) { hl = M(hl); hr = M(hr); }
   const scaleArm = (v, d) => v.map((q, i) => lerp(d[i], q, amp));
   const sg = s.mirror ? -1 : 1;
@@ -449,6 +460,13 @@ function dirTo(c, target, side) {
   const d = target.clone().sub(sh);
   d.applyQuaternion(idol.root.quaternion.clone().invert()).normalize().multiplyScalar(0.97);
   return [d.x, d.y, d.z];
+}
+// turn hips/spine/chest/head toward a target instead of forcing the arm behind the body
+function turnToward(c, target, side) {
+  const v = dirTo(c, new THREE.Vector3(...target), side);
+  const ang = Math.atan2(v[0], v[2]); // +: toward char-left
+  const ty = Math.max(-0.9, Math.min(0.9, ang * 0.8));
+  return { v, rot: { hipRot: [0, ty * 0.3, 0], spine: [0, ty * 0.3, 0], chest: [0, ty * 0.4, 0], head: [0, Math.max(-0.6, Math.min(0.6, (ang - ty) * 0.6)), 0], hipX: -0.03 * Math.sign(ty) } };
 }
 function walkArms(c, amt = 1) {
   const sw = (c.low.swingR >= 0 ? Math.sin(c.low.swingR * Math.PI) : 0) - (c.low.swingL >= 0 ? Math.sin(c.low.swingL * Math.PI) : 0);
@@ -546,7 +564,7 @@ export const MOVES = {
     const speed = Math.sin(u * Math.PI); // 0 at start/end, max mid-slope
     const s1 = Math.sin(c.t * 2.3), s2 = Math.sin(c.t * 1.7 + 1);
     const end = sstep(0.82, 1.0, u);
-    return P({ hl: [0.9, 0.05 + 0.12 * s1 + 0.15 * speed, 0.35], hr: [-0.9, 0.1 - 0.12 * s1 + 0.1 * speed, -0.15], hsL: HS.open, hsR: HS.open, pl: POLE.down, pr: M(POLE.down),
+    return P({ hl: [0.9, 0.05 + 0.12 * s1 + 0.15 * speed, 0.35], hr: [-0.88, 0.1 - 0.12 * s1 + 0.1 * speed, 0.28], hsL: HS.open, hsR: HS.open, pl: POLE.down, pr: M(POLE.down),
       spine: [0.14 + 0.08 * speed, 0, -0.14 * speed + 0.04 * s2], chest: [0.04, 0.3, -0.04 * speed], head: [0.08, 0.7 - 0.3 * end, 0.05 * speed],
       hipY: -0.13 - 0.08 * speed + 0.06 * end, hipRot: [0, 0.18, 0],
       expr: c.seg.expr || { happy: 0.5 + 0.3 * speed, surprised: 0.4 * speed } });
@@ -557,24 +575,26 @@ export const MOVES = {
       spine: [-0.15 * u, 0, 0], chest: [-0.1 * u, 0, 0], head: [-0.12 * u, 0, 0.1 * u], hipY: -0.06 * u, expr: c.seg.expr || { surprised: 0.85 } });
   },
   point: (c) => {
-    const hr = c.seg.target ? dirTo(c, new THREE.Vector3(...c.seg.target), 'R') : [-0.3, 0.25, 0.9];
-    return addG(P({ hr, pr: [-0.4, -0.8, -0.2], hl: A.HIP, pl: POLE.out, hsR: HS.point, hsL: HS.relax, head: [0, -0.15, 0], expr: c.seg.expr || { happy: 0.4 } }), groove(c, 0.6));
+    const tw = c.seg.target ? turnToward(c, c.seg.target, 'R') : { v: [-0.3, 0.25, 0.9], rot: {} };
+    return addG(P({ hr: tw.v, pr: [-0.4, -0.85, -0.2], hl: A.HIP, pl: POLE.out, hsR: HS.point, hsL: HS.relax, ...tw.rot, expr: c.seg.expr || { happy: 0.4 } }), groove(c, 0.6));
   },
   reach: (c) => {
     const lift = smooth(c.lt / 0.8);
-    const tgt = c.seg.target ? dirTo(c, new THREE.Vector3(...c.seg.target), 'R') : null;
-    const hr = tgt || [-0.25, 0.1 + 0.6 * lift, 0.85 - 0.3 * lift];
-    return addG(P({ hl: [0.25, 0.1 + 0.5 * lift, 0.85 - 0.3 * lift], hr, pl: POLE.down, pr: M(POLE.down), hsL: HS.open, hsR: HS.open, head: [-0.2 * lift, 0, 0], spine: [-0.06 * lift, 0, 0], expr: c.seg.expr || { happy: 0.4 } }), groove(c, 0.3));
+    const tw = c.seg.target ? turnToward(c, c.seg.target, 'R') : null;
+    const hr = tw ? H3([-0.2, -0.6, 0.6], tw.v, lift) : [-0.25, 0.1 + 0.6 * lift, 0.85 - 0.3 * lift];
+    const rot = tw ? Object.fromEntries(Object.entries(tw.rot).map(([k2, v]) => [k2, Array.isArray(v) ? v.map((q) => q * lift) : v * lift])) : {};
+    return addG(P({ hl: [0.25, 0.1 + 0.5 * lift, 0.85 - 0.3 * lift], hr, pl: POLE.down, pr: M(POLE.down), hsL: HS.open, hsR: HS.open, head: [-0.2 * lift, 0, 0], spine: [-0.06 * lift, 0, 0], ...rot, expr: c.seg.expr || { happy: 0.4 } }), groove(c, 0.3));
   },
+  // look back over the right shoulder: hips/torso/head rotate toward the past, arm extends side-back
   lookback: (c) => {
     const u = smooth(c.lt / 0.9);
-    return addG(P({ spine: [0, 0.3 * u, 0], chest: [0, 0.35 * u, 0], neck: [0, 0.3 * u, 0], head: [0.05, 0.5 * u, 0.05],
-      hr: [lerp(-0.15, -0.55, u), lerp(-0.95, -0.15, u), lerp(0.05, -0.8, u)], pr: [-0.3, -0.9, 0.2], hl: A.CHEST, hsR: HS.point, hsL: HS.soft, expr: c.seg.expr || { sad: 0.45 } }), groove(c, 0.15));
+    return addG(P({ hipRot: [0, -0.15 * u, 0], spine: [0, -0.18 * u, 0], chest: [0, -0.25 * u, 0], neck: [0, -0.2 * u, 0], head: [0.05, -0.45 * u, 0.04],
+      hr: H3([-0.15, -0.95, 0.06], [-0.85, -0.12, -0.12], u), pr: [-0.3, -0.9, -0.3], hl: A.CHEST, hsR: HS.point, hsL: HS.soft, hipX: -0.03 * u, expr: c.seg.expr || { sad: 0.45 } }), groove(c, 0.15));
   },
   freeze: (c) => {
     const br = 0.012 * Math.sin(c.lt * 2.2);
     const kind = c.seg.pose || 'reachUp';
-    if (kind === 'lookBack') return P({ spine: [br, 0.3, 0], chest: [0, 0.3, 0], neck: [0, 0.35, 0], head: [0.1, 0.4, 0.08], hr: [-0.5, -0.4, -0.7], hl: [-0.2, -0.55, 0.45], hsR: HS.soft, hsL: HS.soft, expr: c.seg.expr || { sad: 0.3 } });
+    if (kind === 'lookBack') return P({ hipRot: [0, -0.12, 0], spine: [br, -0.15, 0], chest: [0, -0.22, 0], neck: [0, -0.2, 0], head: [0.08, -0.4, 0.06], hr: [-0.8, -0.35, -0.12], pr: [-0.3, -0.9, -0.3], hl: A.CHEST, hsR: HS.soft, hsL: HS.soft, expr: c.seg.expr || { sad: 0.3 } });
     if (kind === 'heart') return P({ spine: [br, 0, 0], hl: [-0.25, -0.15, 0.75], hr: [0.25, -0.15, 0.75], pl: [0.8, -0.5, 0], pr: [-0.8, -0.5, 0], hsL: HS.claw, hsR: HS.claw, head: [0, 0, 0.14], expr: c.seg.expr || { happy: 0.9 } });
     if (kind === 'wake') return P({ spine: [0.22 + br, 0, 0], chest: [0.08, 0, 0], head: [-0.12, 0.1, 0.12], hl: [-0.3, -0.4, 0.5], hr: [0.2, -0.1, 0.62], hsL: HS.soft, hsR: HS.open, hipY: -0.22, expr: c.seg.expr || { relaxed: 0.5, surprised: 0.15 } });
     if (kind === 'curl') return P({ spine: [0.35 + br, 0, 0], chest: [0.2, 0, 0], head: [0.4, 0, 0], hl: [-0.3, -0.35, 0.5], hr: [0.3, -0.35, 0.5], hsL: HS.fist, hsR: HS.fist, hipY: -0.25, expr: { sad: 0.4, relaxed: 0.3 } });

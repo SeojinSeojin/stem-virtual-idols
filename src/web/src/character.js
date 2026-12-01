@@ -11,6 +11,64 @@ const smooth = (x) => x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x);
 const lerp = (a, b, t) => a + (b - a) * t;
 const lerp3 = (a, b, t) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)];
 
+// Opaque dance safety shorts: VRoid bodies have underwear painted on the skin atlas, so we repaint every
+// body triangle between mid-thigh and the hips (from this model's own bone heights) in both the base and
+// the MToon shade texture. Generic for VRoid-style models; allowed by the asset license (modification OK).
+function addSafetyShorts(vrm, color = '#1d1a33', shade = '#121022', debugBand = false) {
+  const h = vrm.humanoid;
+  const wy = (n) => h.getNormalizedBoneNode(n).getWorldPosition(new THREE.Vector3()).y;
+  vrm.scene.updateMatrixWorld(true);
+  const hip = wy('hips'), ul = wy('leftUpperLeg'), knee = wy('leftLowerLeg');
+  const y0 = knee + 0.5 * (ul - knee), y1 = hip + 0.07;
+  const canv = new Map();
+  const paint = (tex, col, tris) => {
+    if (!tex || !tex.image) return;
+    let c = canv.get(tex.uuid);
+    if (!c) {
+      const img = tex.image, cv = document.createElement('canvas');
+      cv.width = img.width; cv.height = img.height;
+      const g = cv.getContext('2d'); g.drawImage(img, 0, 0);
+      c = { cv, g }; canv.set(tex.uuid, c);
+      tex.image = cv; tex.needsUpdate = true;
+    }
+    const { cv, g } = c;
+    g.fillStyle = col; g.strokeStyle = col; g.lineWidth = 3; g.lineJoin = 'round';
+    for (const t of tris) {
+      g.beginPath(); g.moveTo(t[0] * cv.width, t[1] * cv.height); g.lineTo(t[2] * cv.width, t[3] * cv.height); g.lineTo(t[4] * cv.width, t[5] * cv.height); g.closePath(); g.fill(); g.stroke();
+    }
+    tex.needsUpdate = true;
+  };
+  let n = 0;
+  vrm.scene.traverse((o) => {
+    if (!o.isMesh) return;
+    const mats = Array.isArray(o.material) ? o.material : [o.material];
+    const geo = o.geometry, pos = geo.attributes.position, uv = geo.attributes.uv, idx = geo.index;
+    if (!uv) return;
+    const groups = geo.groups.length ? geo.groups : [{ start: 0, count: idx ? idx.count : pos.count, materialIndex: 0 }];
+    for (const gr of groups) {
+      const m = mats[gr.materialIndex ?? 0];
+      if (!m || !/Body.*SKIN|underwear|inner|pants/i.test(m.name) || /Outline/.test(m.name)) continue;
+      const tris = [], bandFlags = [];
+      for (let i = gr.start; i < gr.start + gr.count; i += 3) {
+        const v = [0, 1, 2].map((k) => (idx ? idx.getX(i + k) : i + k));
+        const ys = v.map((q) => pos.getY(q));
+        const cy = (ys[0] + ys[1] + ys[2]) / 3;
+        if (cy < y0 || cy > y1) continue;
+        tris.push(v.flatMap((q) => [uv.getX(q), uv.getY(q)]));
+        bandFlags.push(cy > ul - 0.09 && cy < hip + 0.07);
+      }
+      n += tris.length;
+      paint(m.map, color, tris);
+      paint(m.shadeMultiplyTexture, shade, tris);
+      if (debugBand) { // coverage-scan mode: the former underwear zone in pure green
+        const band = tris.filter((t, i) => bandFlags[i]);
+        paint(m.map, '#00ff00', band); paint(m.shadeMultiplyTexture, '#00ff00', band);
+      }
+    }
+  });
+  return { y0, y1, triangles: n };
+}
+
 export async function loadIdol(url, cfg) {
   const loader = new GLTFLoader();
   loader.register((p) => new VRMLoaderPlugin(p));
@@ -30,7 +88,10 @@ export async function loadIdol(url, cfg) {
   vrm.scene.traverse((o) => {
     if (o.isMesh) { o.frustumCulled = false; o.castShadow = true; o.receiveShadow = true; }
   });
-  return new Idol(vrm, cfg);
+  const sh = cfg.female !== false ? addSafetyShorts(vrm, undefined, undefined, !!cfg.debugShorts) : null;
+  const idol = new Idol(vrm, cfg);
+  idol.shorts = sh;
+  return idol;
 }
 
 export class Idol {
@@ -65,6 +126,11 @@ export class Idol {
     let t = 0.5 + this.blinkR() * 2;
     while (t < 400) { this.blinks.push(t); t += 2.2 + this.blinkR() * 3.5; }
     this.lastPose = null;
+    // precompute anatomical hinge axes in the rest pose (root still identity here)
+    for (const S of ['left', 'right']) {
+      this.hingeData(S + 'UpperArm', S + 'LowerArm', new THREE.Vector3(0, 0, 1));
+      this.hingeData(S + 'UpperLeg', S + 'LowerLeg', new THREE.Vector3(0, 0, -1));
+    }
   }
 
   // char-local side: +x = character's left. Convert to root-local (root faces +Z).
@@ -78,29 +144,53 @@ export class Idol {
     n.rotation.set(e[0] * s, e[1], e[2] * s);
   }
 
-  solve2(upperN, lowerN, endN, target, pole) {
+  // Anatomical 2-bone IK: the elbow/knee is a HINGE. The upper bone is oriented so that its rest
+  // direction maps to the elbow direction AND its rest hinge axis maps to the current flex plane normal;
+  // the lower bone then only rotates about that hinge (no sideways / backward forearm bending).
+  hingeData(upperN, lowerN, flexDirWorld) {
+    const key = upperN;
+    if (this._hinge && this._hinge[key]) return this._hinge[key];
+    this._hinge = this._hinge || {};
+    const up = this.b(upperN), lo = this.b(lowerN);
+    const sceneQinv = this.vrm.scene.getWorldQuaternion(new THREE.Quaternion()).invert();
+    const dLoc = lo.position.clone().normalize();
+    const fLoc = flexDirWorld.clone().applyQuaternion(sceneQinv); // rest frame == scene frame for normalized bones
+    const hLoc = dLoc.clone().cross(fLoc).normalize();
+    return (this._hinge[key] = { dLoc, hLoc });
+  }
+  solve2(upperN, lowerN, endN, target, pole, flexRest) {
     const up = this.b(upperN), lo = this.b(lowerN), en = this.b(endN);
+    const hd = this.hingeData(upperN, lowerN, flexRest);
     up.quaternion.identity(); lo.quaternion.identity();
     up.updateMatrixWorld(true);
     const H = up.getWorldPosition(V());
     const a = lo.position.length(), bl = en.position.length();
-    const d = _v.copy(target).sub(H);
-    let L = d.length();
-    L = Math.min(Math.max(L, 0.05), (a + bl) * 0.999);
-    const dn = d.normalize().clone();
-    const pn = pole.clone().sub(dn.clone().multiplyScalar(pole.dot(dn))).normalize();
-    const cosA = (a * a + L * L - bl * bl) / (2 * a * L);
-    const sinA = Math.sqrt(Math.max(0, 1 - cosA * cosA));
-    const K = H.clone().add(dn.clone().multiplyScalar(a * cosA)).add(pn.clone().multiplyScalar(a * sinA));
-    const F = H.clone().add(dn.clone().multiplyScalar(L));
-    const parentQ = up.parent.getWorldQuaternion(_q).invert();
-    const thigh = K.clone().sub(H).normalize().applyQuaternion(parentQ);
-    up.quaternion.setFromUnitVectors(lo.position.clone().normalize(), thigh);
+    const d = target.clone().sub(H);
+    const Lmin = Math.sqrt(a * a + bl * bl - 2 * a * bl * Math.cos(Math.PI / 6)); // max 150 deg flexion
+    let L = Math.min(Math.max(d.length(), Lmin), (a + bl) * 0.995);
+    const dn = d.normalize();
+    let pn = pole.clone().sub(dn.clone().multiplyScalar(pole.dot(dn)));
+    if (pn.lengthSq() < 1e-8) pn = new THREE.Vector3(0, -1, 0).sub(dn.clone().multiplyScalar(-dn.y));
+    pn.normalize();
+    const cosA = Math.min(1, Math.max(-1, (a * a + L * L - bl * bl) / (2 * a * L)));
+    const sinA = Math.sqrt(1 - cosA * cosA);
+    const d1 = dn.clone().multiplyScalar(cosA).add(pn.clone().multiplyScalar(sinA)).normalize(); // upper bone dir
+    const K = H.clone().add(d1.clone().multiplyScalar(a));
+    const s1 = H.clone().add(dn.clone().multiplyScalar(L)).sub(K).normalize();                  // lower bone dir
+    let h1 = d1.clone().cross(s1);
+    if (h1.lengthSq() < 1e-6) h1 = d1.clone().cross(pn.clone().negate());
+    h1.normalize();
+    // world orientation mapping (dLoc,hLoc) -> (d1,h1)
+    const b0 = new THREE.Matrix4().makeBasis(hd.dLoc, hd.hLoc, hd.dLoc.clone().cross(hd.hLoc));
+    const b1 = new THREE.Matrix4().makeBasis(d1, h1, d1.clone().cross(h1));
+    const Qw = new THREE.Quaternion().setFromRotationMatrix(b1).multiply(new THREE.Quaternion().setFromRotationMatrix(b0).invert());
+    const parentQ = up.parent.getWorldQuaternion(new THREE.Quaternion()).invert();
+    up.quaternion.copy(parentQ.multiply(Qw));
     up.updateMatrixWorld(true);
-    const upQ = up.getWorldQuaternion(_q2).invert();
-    const shin = F.clone().sub(K).normalize().applyQuaternion(upQ);
-    lo.quaternion.setFromUnitVectors(en.position.clone().normalize(), shin);
+    const flex = Math.acos(Math.min(1, Math.max(-1, d1.dot(s1))));
+    lo.quaternion.setFromAxisAngle(hd.hLoc, flex);
     lo.updateMatrixWorld(true);
+    this.qaFlexMax = Math.max(this.qaFlexMax || 0, flex);
   }
 
   orientEnd(endN, worldQ) {
@@ -122,6 +212,8 @@ export class Idol {
   //         expr:{...}, look: Vector3|null }
   apply(pose, dt) {
     const r = this.root;
+    const jumped = this._lastRoot && Math.hypot(pose.root[0] - this._lastRoot[0], pose.root[1] - this._lastRoot[1]) > 0.5;
+    this._lastRoot = [pose.root[0], pose.root[1]];
     r.position.set(pose.root[0], pose.rootY || 0, pose.root[1]);
     r.rotation.set(0, pose.yaw, 0);
     r.updateMatrixWorld(true);
@@ -165,7 +257,16 @@ export class Idol {
       }
       const tgt = sh.clone().add(this.dirWorld([rel[0] * this.mirror ** 0, rel[1], rel[2]]).multiplyScalar(Math.hypot(...rel) * this.armLen));
       const pole = this.dirWorld(side === 'L' ? pose.pl : pose.pr);
-      this.solve2(S + 'UpperArm', S + 'LowerArm', S + 'Hand', tgt, pole);
+      this.solve2(S + 'UpperArm', S + 'LowerArm', S + 'Hand', tgt, pole, new THREE.Vector3(0, 0, 1));
+      {
+        const e = this.b(S + 'LowerArm').getWorldPosition(V()).sub(this.b(S + 'UpperArm').getWorldPosition(V())).normalize();
+        const chestQ = this.b('chest').getWorldQuaternion(new THREE.Quaternion());
+        const fwdC = new THREE.Vector3(0, 0, 1).applyQuaternion(this.root.quaternion);
+        const th = (pose.hipRot[1] || 0) + (pose.spine[1] || 0) + (pose.chest[1] || 0);
+        fwdC.applyAxisAngle(new THREE.Vector3(0, 1, 0), th);
+        const behind = -e.dot(fwdC); // >0 means elbow behind the torso plane
+        if (behind > 0.5) this.qaShoulder = (this.qaShoulder || 0) + 1;
+      }
       // wrist: slight natural bend
       this.setBoneEuler(S + 'Hand', [0, 0, (side === 'L' ? -1 : 1) * (pose.wrist || 0.1)]);
       this.handShape(S, side === 'L' ? pose.hsL : pose.hsR);
@@ -178,7 +279,7 @@ export class Idol {
       const f = pose.feet[side];
       const tgt = V(f[0], f[1] + this.ankleH, f[2]);
       const knee = this.dirWorld([side === 'L' ? 0.08 : -0.08, 0, 1]);
-      this.solve2(S + 'UpperLeg', S + 'LowerLeg', S + 'Foot', tgt, knee);
+      this.solve2(S + 'UpperLeg', S + 'LowerLeg', S + 'Foot', tgt, knee, new THREE.Vector3(0, 0, -1));
       const fq = sceneQ.clone();
       if (f[3]) fq.premultiply(new THREE.Quaternion().setFromAxisAngle(this.dirWorld([1, 0, 0]), -f[3]));
       if (f[4]) fq.premultiply(new THREE.Quaternion().setFromAxisAngle(V(0, 1, 0), f[4]));
@@ -194,6 +295,7 @@ export class Idol {
       if (pose.look) { this.vrm.lookAt.target = pose.look; this.vrm.lookAt.autoUpdate = true; }
       else this.vrm.lookAt.target = null;
     }
+    if (jumped && this.vrm.springBoneManager) { this.vrm.scene.updateMatrixWorld(true); this.vrm.springBoneManager.reset(); } // cut/teleport: no skirt whip
     this.vrm.update(dt);
   }
 

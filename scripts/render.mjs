@@ -48,12 +48,25 @@ page.on('pageerror', (e) => console.error('[pageerror]', e.message));
 await page.setViewport({ width: Math.min(W, 1920), height: Math.min(H, 1920) });
 await page.goto(`http://127.0.0.1:${port}/src/web/index.html`, { waitUntil: 'load' });
 const stills = args.frames ? String(args.frames).split(',').map(Number) : null;
-const info = await page.evaluate((cfg) => window.STEM.init(cfg), { song, width: W, height: H, short: args.short || null, ws: stills ? null : `ws://127.0.0.1:${wsPort}` });
+const info = await page.evaluate((cfg) => window.STEM.init(cfg), { song, width: W, height: H, short: args.short || null, debugShorts: !!args.debugShorts, camOverride: args.cam ? JSON.parse(args.cam) : null, ws: stills ? null : `ws://127.0.0.1:${wsPort}` });
 console.log('renderer:', JSON.stringify(info));
 if (/SwiftShader|llvmpipe|software/i.test(info.gpu)) console.warn('WARNING: software rendering in use!');
 
 const tStart = Date.now();
-if (stills) {
+if (args.scan) {
+  // coverage scan (use with --debugShorts): count shorts-colored pixels per frame -> JSON report
+  const step = +(args.step || 2), rows = [];
+  const n0 = Math.round(t0 * fps), n1 = Math.round(t1 * fps);
+  for (let n = n0 - Math.round(warm * fps); n < n1; n++) {
+    if (n < 0) continue;
+    const t = n / fps;
+    if (n < n0 || (n - n0) % step) { await page.evaluate((t) => window.STEM.frame(t, { warm: true }), t); continue; }
+    const c = await page.evaluate(async (t) => { await window.STEM.frame(t); return window.STEM.greenCount(); }, t);
+    if (c > 0) rows.push([+t.toFixed(3), c]);
+  }
+  fs.writeFileSync(args.scan, JSON.stringify({ range: [t0, t1], size: [W, H], step, frames_with_shorts_visible: rows }, null, 1));
+  console.log(`scan: ${rows.length} frames with visible shorts pixels -> ${args.scan}`);
+} else if (stills) {
   const dir = args.outdir || path.join(ROOT, 'output', song, 'stills');
   fs.mkdirSync(dir, { recursive: true });
   for (const ts of stills) {
