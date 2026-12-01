@@ -48,7 +48,7 @@ MOODS = {
     "pink": dict(skyTop="#f98dbd", skyHorizon="#ffe4f1", glow="#ffffff", glowAmt=0.3, fog="#ffc6de", fogDensity=0.011, key=2.6, hemi=2.1, rim=1.4, rimA="#ffffff", rimB="#ff7ab8", gridAmt=0.0, particles=1.0, bloom=0.55, netAmt=0.9, beatAmt=0.7),
     "black": dict(skyTop="#000000", skyHorizon="#05040b", glow="#ff4f9a", glowAmt=0.04, fog="#000000", fogDensity=0.06, key=1.7, hemi=0.35, rim=2.6, rimA="#ff4f9a", rimB="#a0c8ff", gridAmt=0.05, particles=0.3, bloom=1.0, netAmt=0.0, beatAmt=0.2),
     "holo": dict(skyTop="#020a18", skyHorizon="#06304a", glow="#5fe3ff", glowAmt=0.5, fog="#031424", fogDensity=0.03, key=2.4, hemi=1.1, rim=1.8, rimA="#5fe3ff", rimB="#9b85ff", gridAmt=1.6, particles=0.6, bloom=0.8, netAmt=0.6, beatAmt=1.0),
-    "end": dict(skyTop="#020208", skyHorizon="#140a28", glow="#ff4f9a", glowAmt=0.15, fog="#06040f", fogDensity=0.03, key=1.2, hemi=0.6, rim=2.0, rimA="#ff4f9a", rimB="#ffc864", gridAmt=0.3, particles=0.4, bloom=1.0, netAmt=0.4, beatAmt=0.0),
+    "end": dict(skyTop="#05030f", skyHorizon="#2a1238", glow="#ffc864", glowAmt=0.35, fog="#0a0614", fogDensity=0.02, key=1.9, hemi=0.9, rim=2.0, rimA="#ff8fc0", rimB="#ffc864", gridAmt=0.6, particles=0.7, bloom=1.0, netAmt=1.0, beatAmt=0.0),
 }
 moods, shots, inserts, tags, science, gd, flashes, fades, rings, letterbox, holos, orbs, whips = ([] for _ in range(13))
 singers = {}
@@ -98,12 +98,21 @@ V = "valley"
 
 # ====================== INTRO ======================
 mood(0, "intro", 0.1)
-fades.append({"t0": 0, "t1": 1.8, "dir": "in"})
-title = {"t0": 0.8, "t1": 5.6}
+fades.append({"t0": -0.45, "t1": 0.35, "dir": "in"})  # frame 0 is already a composed image (the lone signal)
+# OPENING IMAGE: one glowing signal alone in the void. "Forward" -> it races forward (cyan);
+# "backward" -> it snaps back (magenta). The motif is introduced before anything else.
+SIG_A, SIG_B = [-0.9, 1.75, 4.6], [0.9, 1.75, 4.6]
+orbs.append({"t0": 0.0, "t1": L(0) + 0.1, "from": SIG_A, "to": SIG_A, "arc": 0, "color": "cyan", "size": 0.45})
+orbs.append({"t0": L(0) + 0.1, "t1": L(0) + 0.9, "from": SIG_A, "to": SIG_B, "arc": 0.15, "color": "cyan", "size": 0.45})
+orbs.append({"t0": L(0) + 0.9, "t1": L(0) + 1.5, "from": SIG_B, "to": SIG_A, "arc": -0.1, "color": "magenta", "size": 0.45})
+orbs.append({"t0": L(0) + 1.5, "t1": 3.2, "from": SIG_A, "to": [-0.7, 1.2, 2.9], "arc": 0.2, "color": "magenta", "size": 0.45})
+shot(0, 3.2, "city", cam([0, 1.75, 4.6], az=0, el=4, dist=2.1, fov=30, to={"dist": 1.7}, shake=0.05))
+title = {"t0": 3.0, "t1": 5.75}
+titles = []  # extra title cards (end card)
 mv("hana", 0, 5.8, "freeze", pose="curl", at=[-0.7, 2.6], yaw=0.25)
 mv("hana", 5.8, L(2), "freeze", pose="wake", expr={"relaxed": 0.6})
 mv("shino", 0, 10.9, "freeze", pose="curl", at=[0.7, 2.6], yaw=-0.25)
-shot(0, 5.8, "city", WIDE("group:0.6", az=10, el=62, dist=16, fov=36, to={"el": 14, "dist": 6.5, "az": -10}))
+shot(3.2, 5.8, "city", WIDE("group:0.6", az=10, el=55, dist=12, fov=36, to={"el": 18, "dist": 6.0, "az": -6}))
 shot(5.8, L(2), "city", cam("hana:eyes", az=-15, el=2, dist=0.8, fov=28, offset=[0, -0.05, 0], roll=-5, to={"dist": 0.68, "roll": 0}, shake=0.1))
 mv("hana", L(2), 10.9, "reach", target=[-2.0, 4.0, 7.0], expr={"surprised": 0.25, "relaxed": 0.3})
 shot(L(2), 10.9, "city", MED("hana", az=-70, el=-6, to={"az": 25, "dist": 2.4}))
@@ -112,12 +121,14 @@ mood(10.9, "pause", 0.2)
 mv("shino", 10.9, 11.75, "freeze", pose="hold", expr={"surprised": 0.5})
 mv("hana", 10.9, 11.75, "freeze", pose="hold", expr={"surprised": 0.3})
 shot(10.9, 11.75, "city", cam("shino:eyes", az=6, el=2, dist=0.42, fov=22, to={"dist": 0.36}, shake=0.1))
-# DROP 11.75
-mood(11.75, "verse", 0.3)
-flashes.append({"t": 11.75, "color": "#c9f6ff", "amt": 0.45, "decay": 12})
+# DROP 11.75: lighting reveal. Both hit a sharp pose ON the downbeat while the black stage gives way to the
+# neon network; the forward pulse lights the layers in order; one floor shockwave; fast push-in.
+mood(11.75, "verse", 0.35)
+flashes.append({"t": 11.75, "color": "#c9f6ff", "amt": 0.22, "decay": 10})
 rings.append({"t0": 11.75, "t1": 14.5})
 sci(11.75, 13.6, "forward")
-pair(11.75, 15.5, "groove8", expr={"happy": 0.55})
+pair(11.75, B(11.75) + 2 * BL, "freeze", pose="hit", expr={"happy": 0.4})
+pair(B(11.75) + 2 * BL, 15.5, "groove8", expr={"happy": 0.55})
 shot(11.75, 13.65, "city", WIDE("group:1.2", az=-25, el=3, dist=12, fov=40, to={"dist": 5.5, "az": 10}))
 shot(13.65, 15.5, "city", FULL("shino", az=60, el=-8, dist=3.4, roll=5, to={"az": -20, "roll": -3}))
 
@@ -409,19 +420,27 @@ shot(L(39) - 0.5, L(40), "city", cam([0, 1.1, 2.0], az=90, el=8, dist=6.5, fov=4
 shot(L(40), 127.0, "city", TWO(az=-20, el=4, dist=3.6, to={"az": 20}))
 shot(127.0, 130.82, "city", cam("group:0.9", az=-30, el=48, dist=6.5, fov=42, to={"az": 60}, shake=0.2))
 mood(130.82, "final", 0.2)
-flashes.append({"t": 130.82, "color": "#ffd0e8", "amt": 0.4, "decay": 10})
+flashes.append({"t": 130.82, "color": "#ffd0e8", "amt": 0.25, "decay": 10})
 mv("shino", t, 133.6, "wave8", yaw=0)
 mv("hana", t, 133.6, "wave8", yaw=0, delay=1)
 pair(133.6, 136.35, "victory4", yaw=0, expr={"happy": 0.95})
 rings.append({"t0": 130.82, "t1": 133.5})
-sci(130.82, 132.6, "backward"); sci(132.6, 134.0, "update"); sci(134.0, 136.3, "forward")
-shot(130.82, 133.6, "city", WIDE("group:1.4", az=-80, el=10, dist=6, to={"az": 80}))
-shot(133.6, 136.35, "city", FULL("hana", az=-10, el=-10, dist=3.4, to={"dist": 5.0, "az": 15}))
+# CLIMAX PAYOFF: one last backward pass + update, then the whole network settles GOLD (trained) under a hero crane
+sci(130.82, 132.6, "backward"); sci(132.6, 133.6, "update"); sci(133.6, DUR + 1, "glow", amt=0.85)
+shot(130.82, 133.6, "city", WIDE("group:1.4", az=-60, el=10, dist=6, to={"az": 40}))
+shot(133.6, 136.35, "city", cam("group:1.2", az=-8, el=12, dist=5.0, fov=42, to={"el": 42, "dist": 15, "az": 8}, shake=0.15))
 mood(136.35, "end", 0.8)
-mv("hana", 136.35, DUR + 1, "freeze", pose="heart", yaw=0.7, look="shino")
-mv("shino", 136.35, DUR + 1, "freeze", pose="heart", yaw=-0.7, look="hana")
-shot(136.35, DUR + 1, "city", TWO(az=0, el=2, dist=2.2, fov=34, to={"dist": 3.2}))
-fades.append({"t0": DUR - 2.2, "t1": DUR + 0.05, "dir": "out"})
+# ENDING: face-to-face heart on the band stop, then the ending fairy (each member to the lens), then the end card
+mv("hana", 136.35, 137.75, "freeze", pose="heart", yaw=0.7, look="shino")
+mv("shino", 136.35, 138.95, "freeze", pose="heart", yaw=-0.7, look="hana")
+mv("hana", 137.75, DUR + 1, "freeze", pose="heart", yaw=0.15, expr={"happy": 0.8, "blinkLeft": 1.0})
+mv("shino", 138.95, DUR + 1, "freeze", pose="heart", yaw=-0.15, expr={"happy": 0.6, "relaxed": 0.3})
+shot(136.35, 137.75, "city", TWO(az=0, el=4, dist=2.3, fov=34, to={"dist": 2.6}))
+shot(137.75, 138.95, "city", CU("hana", az=8, el=3, dist=0.8, fov=27, to={"dist": 0.72}, shake=0.06))
+shot(138.95, 139.95, "city", CU("shino", az=-8, el=3, dist=0.8, fov=27, to={"dist": 0.72}, shake=0.06))
+shot(139.95, DUR + 1, "city", WIDE("group:1.6", az=0, el=16, dist=7.5, fov=42, to={"dist": 9.5, "el": 22}, shake=0.08))
+titles.append({"t0": 140.0, "t1": DUR + 1.3})
+fades.append({"t0": DUR - 0.7, "t1": DUR + 0.05, "dir": "out"})
 
 # ---------------- set rotation (multiple MV "sets"; latest direction) ----------------
 SETS = [  # (t0, t1, set) — everything else in the city zone is the neon network stage
@@ -434,7 +453,6 @@ SETS = [  # (t0, t1, set) — everything else in the city zone is the neon netwo
     (75.35, L(31), "holo"),         # rap: hologram graph lab
     (105.05, 108.74, "black"),      # breakdown
     (LE(38) + 0.6, 130.82, "white"),  # outro chant in the white studio
-    (136.35, DUR + 1, "black"),     # ending
 ]
 def set_at(t):
     for a_, b_, n_ in SETS:
@@ -489,7 +507,7 @@ sb = {
     "song": "01-backpropagation", "version": 2,
     "note": "Generated by src/storyboard/backpropagation.py (story in its docstring). Editable; re-running overwrites.",
     "duration": DUR, "start": {"hana": {"pos": [-0.7, 2.6], "yaw": 0}, "shino": {"pos": [0.7, 2.6], "yaw": 0}},
-    "title": title, "moods": moods, "shots": shots, "choreo": CHO, "science": sorted(science, key=lambda s: s["t0"]),
+    "title": title, "titles": titles, "moods": moods, "shots": shots, "choreo": CHO, "science": sorted(science, key=lambda s: s["t0"]),
     "gd": gd, "inserts": inserts, "tags": tags, "flashes": flashes, "fades": fades, "rings": rings, "letterbox": letterbox,
     "holos": holos, "orbs": orbs, "whips": whips, "singers": singers,
 }

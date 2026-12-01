@@ -594,6 +594,10 @@ export const MOVES = {
     const kind = c.seg.pose || 'reachUp';
     if (kind === 'lookBack') return P({ hipRot: [0, -0.12, 0], spine: [br, -0.15, 0], chest: [0, -0.22, 0], neck: [0, -0.2, 0], head: [0.08, -0.4, 0.06], hr: [-0.8, -0.35, -0.12], pr: [-0.3, -0.9, -0.3], hl: A.CHEST, hsR: HS.soft, hsL: HS.soft, expr: c.seg.expr || { sad: 0.3 } });
     if (kind === 'heart') return P({ spine: [br, 0, 0], hl: [-0.25, -0.15, 0.75], hr: [0.25, -0.15, 0.75], pl: [0.8, -0.5, 0], pr: [-0.8, -0.5, 0], hsL: HS.claw, hsR: HS.claw, head: [0, 0, 0.14], expr: c.seg.expr || { happy: 0.9 } });
+    if (kind === 'hit') { // drop hit: sharp low V with fists, chest up, chin lifted, weight down
+      return P({ spine: [-0.08 + br, 0, 0], chest: [-0.1, 0, 0], head: [-0.12, 0, 0], hipY: -0.07,
+        hl: [0.62, -0.7, 0.22], hr: M([0.62, -0.7, 0.22]), pl: POLE.down, pr: M(POLE.down), hsL: HS.fist, hsR: HS.fist, expr: c.seg.expr || { happy: 0.4 } });
+    }
     if (kind === 'palm') { // open palm offered toward the partner (side 'L' mirrors)
       const L = c.seg.side === 'L';
       const fwdHand = [0.12, -0.02, 0.92], chest = [-0.28, -0.42, 0.45];

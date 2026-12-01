@@ -227,7 +227,7 @@ export class NetCorridor {
       let touch = 0;
       for (const h of s.near || []) touch = Math.max(touch, 1 - h.distanceTo(n.pos) / 1.6);
       const lvl = (0.25 + 0.75 * Math.abs(act) * lit) * (s.dim ?? 1) * (1 + 0.15 * (s.beat || 0)) + Math.max(0, touch) * 1.2;
-      const col = (l === 3 ? C.gold : act >= 0 ? C.cyan : C.violet).clone().multiplyScalar((l === 3 ? 0.5 : 0.6) + (l === 3 ? 0.9 : 1.6) * lvl);
+      const col = (l === 3 ? C.gold : act >= 0 ? C.cyan : C.violet).clone().lerp(C.gold, s.gold || 0).multiplyScalar((l === 3 ? 0.5 : 0.6) + (l === 3 ? 0.9 : 1.6) * lvl);
       n.mesh.material.color.copy(col);
       n.halo.material.color.copy(col).multiplyScalar(0.5);
       n.halo.material.opacity = 0.35 + 0.4 * lvl;

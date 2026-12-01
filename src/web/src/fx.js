@@ -113,7 +113,7 @@ export class FX {
         const v = p.distanceTo(h[h.length - 2].p) / Math.max(1e-3, t - h[h.length - 2].t);
         // gesture climax: fast motion that stops sharply -> glint
         const prev = this.speedPrev[key] || 0;
-        if (prev > 2.6 && v < prev * 0.45 && !k.startsWith('F')) this.hits.push({ t, p: p.clone(), col: seg.move === 'teach' || seg.move === 'point' ? gold : white });
+        if (prev > 2.6 && v < prev * 0.45 && !k.startsWith('F')) this.hits.push({ t, p: p.clone().add(V(0, 0.13, 0)), col: seg.move === 'teach' || seg.move === 'point' ? gold : white });
         this.speedPrev[key] = v;
         const col = k.startsWith('F') ? gold : (/backprop|backwave/.test(seg.move) ? mag : seg.move === 'spin' ? gold : cyan);
         // never smear light across faces in close shots: hand trails fade out when the hand is near the lens
@@ -139,7 +139,7 @@ export class FX {
       if (age < 0 || age > 0.6) continue;
       const idol = idols[o.to];
       const p = idol.b('rightHand').getWorldPosition(V()).add(idol.b('leftHand').getWorldPosition(V())).multiplyScalar(0.5);
-      this.accent('star', p, age, 0.6, mag, 0.35);
+      this.accent('star', p.add(V(0, 0.14, 0)), age, 0.6, mag, 0.3); // floats just above the receiving palm
     }
     this.buildStrips(strips, ctx.camera);
     this.end();

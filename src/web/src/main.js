@@ -58,7 +58,7 @@ async function init(cfg) {
   S.setP.pool.rotation.x = -Math.PI / 2; S.setP.pool.position.y = 0.01; S.setP.pool.scale.setScalar(5); S.scene.add(S.setP.pool);
   S.setP.cone = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 2.6, 16, 32, 1, true), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, toneMapped: false,
     uniforms: { col: { value: new THREE.Color('#ffe2f0') } }, vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
-    fragmentShader: 'varying vec2 vUv; uniform vec3 col; void main(){ float a = pow(clamp(1.0 - vUv.y, 0.0, 1.0), 2.2) * 0.07; gl_FragColor = vec4(col*a, 1.0);}' }));
+    fragmentShader: 'varying vec2 vUv; uniform vec3 col; void main(){ float a = pow(clamp(1.0 - vUv.y, 0.0, 1.0), 2.4) * 0.045; gl_FragColor = vec4(col*a, 1.0);}' }));
   S.scene.add(S.setP.cone);
   S.setP.walls = [0, 1, 2].map((i) => { const h = new Holo(1024, 640, 5.2); h.mesh.position.set(-6.5 + i * 6.5, 3.2, -6 + Math.abs(i - 1) * 1.6); h.mesh.rotation.y = (1 - i) * 0.45; S.scene.add(h.mesh); return h; });
   S.fx = new FX(S.scene);
@@ -271,6 +271,7 @@ function scienceState(t) {
     if (cur.type === 'backward') { st.bwd = 3 - u * 3.6; }
     if (cur.type === 'update') { st.net = S.hist[epoch + 1]; st.wFrom = S.hist[epoch]; st.wU = smooth(u); st.upd = Math.sin(u * Math.PI); st.ringHold = 1 - u; }
     if (cur.type === 'dim') st.dim = cur.amt ?? 0.35;
+    if (cur.type === 'glow') { st.upd = (cur.amt ?? 0.8) * smooth((t - cur.t0) / 1.5); st.gold = smooth((t - cur.t0) / 1.5); } // trained network: gold payoff
   }
   st.cur = cur;
   return st;
@@ -302,7 +303,7 @@ function poseAll(t, dt) {
       if (Array.isArray(e)) return V(...e);
       const idol = S.idols[e];
       const a = idol.b('leftHand').getWorldPosition(V()), b = idol.b('rightHand').getWorldPosition(V());
-      return a.add(b).multiplyScalar(0.5).add(V(0, 0.05, 0));
+      return a.add(b).multiplyScalar(0.5).add(V(0, 0.12, 0)); // held orb floats above the palms, not inside
     };
     const u = smooth((t - ob.t0) / (ob.t1 - ob.t0));
     if (ob.from !== undefined) {
@@ -311,7 +312,11 @@ function poseAll(t, dt) {
       S.orb.position.copy(p);
     } else S.orb.position.copy(ep(ob.who));
     const pul = 1 + 0.15 * Math.sin(t * 9);
-    S.orb.scale.setScalar(pul * (ob.from !== undefined ? 1.2 : Math.min(1, (t - ob.t0) / 0.4)));
+    S.orb.scale.setScalar(pul * (ob.size ?? 1) * (ob.from !== undefined ? 1.2 : Math.min(1, (t - ob.t0) / 0.4)));
+    // colour: cyan = forward signal, magenta = gradient (default)
+    const col = new THREE.Color(ob.color === 'cyan' ? '#5fe3ff' : '#ff5fa2');
+    S.orb.children[0].material.color.copy(col).multiplyScalar(3);
+    S.orb.children[1].material.color.copy(col);
   }
 }
 
@@ -331,7 +336,7 @@ function update(t, dt) {
   const gc = V(); Object.values(S.idols).forEach((i) => gc.add(i.root.position)); gc.multiplyScalar(1 / Object.keys(S.idols).length);
   S.setP.pool.visible = S.setP.cone.visible = setName === 'black';
   S.setP.pool.position.set(gc.x, 0.01, gc.z); S.setP.cone.position.set(gc.x, 8.2, gc.z);
-  if (S.setP.cone.visible && Math.hypot(S.camera.position.x - gc.x, S.camera.position.z - gc.z) < 3.4) S.setP.cone.visible = false; // camera inside the beam
+  if (S.setP.cone.visible && Math.hypot(S.camera.position.x - gc.x, S.camera.position.z - gc.z) < 6.0) S.setP.cone.visible = false; // camera inside/near the beam: no haze
   S.setP.walls.forEach((h, i) => { h.mesh.visible = setName === 'holo'; if (h.mesh.visible) h.draw((ctx, cw, ch) => PANELS[['trainval', 'lr', 'overfit'][i]](ctx, 0, 0, cw, ch, cw / 1280, ((t * 0.12 + i * 0.33) % 1.2) / 1.1, i === 1 ? -1 : null)); });
   for (const [id, idol] of Object.entries(S.idols)) {
     let sh = S.setP.shadows[id];
@@ -471,8 +476,7 @@ function composite(t, info) {
     const bh = H * 0.11 * smooth(a);
     ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, bh); ctx.fillRect(0, H - bh, W, bh);
   }
-  const title = S.sb.title;
-  if (title) drawTitle(ctx, W, H, t, title.t0, title.t1, S.layout);
+  for (const ti of [S.sb.title, ...(S.sb.titles || [])]) if (ti) drawTitle(ctx, W, H, t, ti.t0, ti.t1, S.layout);
   if (!(port && ia > 0.05)) drawTag(ctx, W, H, at(S.sb.tags || [], t), t, S.layout);
   if (S.cfg.short) {  // shorts header in the top safe area
     const sc = W / 1080;
