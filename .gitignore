@@ -49,3 +49,6 @@ dist/
 *.swp
 .vscode/
 .idea/
+.tools/
+.cache/
+backups/

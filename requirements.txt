@@ -1,0 +1,12 @@
+# Python analysis stack (pinned). Torch is installed separately by scripts/setup.sh
+# (CUDA 12.4 wheels on Linux+NVIDIA, default wheels on macOS/CPU).
+setuptools==69.5.1
+wheel
+demucs==4.0.1
+stable-ts==2.17.5
+openai-whisper==20240930
+librosa==0.10.2.post1
+numpy==1.26.4
+scipy==1.17.1
+soundfile==0.14.0
+pillow==13.0.0

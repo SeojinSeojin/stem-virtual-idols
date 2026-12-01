@@ -1,0 +1,11 @@
+# local_path	url	sha256_of_download	extract_member(optional)	license
+assets/characters/hana/model.vrm	https://opengameart.org/sites/default/files/avatarsample_g.zip	3dc643aa55bf565512aa445775943b3ee93c71dc157b8ea8394863d494811b34	*.vrm	VRoid Hub license (corporate commercial OK, credit unnecessary) - see assets/licenses.json
+assets/characters/shino/model.vrm	https://opengameart.org/sites/default/files/sendagaya_shino.zip	ff85ff42c1d041fd66dabdb36761a98557d7b55199f635769f3698a41c0a3696	*.vrm	VRoid Hub license
+assets/characters/ryu/model.vrm	https://opengameart.org/sites/default/files/sakurada_fumiriya.zip	f3c53eea11398c7ed650d686a1e19e0823122068280ed4adc8105c9913e9fc66	*.vrm	VRoid Hub license
+assets/characters/kai/model.vrm	https://opengameart.org/sites/default/files/base_male.zip	8a6049236aae93a31392c56cf2606bd2d3a74711c156e34225616f1ab3cc91b8	*.vrm	CC0 / VRoid Hub license
+assets/characters/vita/model.vrm	https://opengameart.org/sites/default/files/avatarsample_f.zip	e187569ebb25b34800b28daf6d75680f8b8945811b368d8478660d8f2798ebd1	*.vrm	VRoid Hub license
+assets/fonts/Pretendard-Medium.otf	https://raw.githubusercontent.com/orioncactus/pretendard/v1.3.9/packages/pretendard/dist/public/static/Pretendard-Medium.otf	d39e50e4bb52b4993b6a4eeb821a171254745bd824446af01e1f616b89fface0		OFL-1.1
+assets/fonts/Pretendard-SemiBold.otf	https://raw.githubusercontent.com/orioncactus/pretendard/v1.3.9/packages/pretendard/dist/public/static/Pretendard-SemiBold.otf	c89bc43027dc7cde5726e96223376f8eec09302b2fc1f8147fd5b57cfc376118		OFL-1.1
+assets/fonts/Pretendard-Bold.otf	https://raw.githubusercontent.com/orioncactus/pretendard/v1.3.9/packages/pretendard/dist/public/static/Pretendard-Bold.otf	2e91915fab54df71cc9598ebf608b2bdb54c6fe3c066ac61dff0bc44fca71cc7		OFL-1.1
+assets/fonts/Pretendard-ExtraBold.otf	https://raw.githubusercontent.com/orioncactus/pretendard/v1.3.9/packages/pretendard/dist/public/static/Pretendard-ExtraBold.otf	c35fe941b7568d52a96010561540e47f9d3948dfde66ba25bc1908233e0a40cd		OFL-1.1
+assets/fonts/LICENSE-Pretendard.txt	https://raw.githubusercontent.com/orioncactus/pretendard/v1.3.9/LICENSE	d31ddd9f2bed32fd7e302a205cf2380ba0de6529152d239ef99cfb6f261bfc04		OFL-1.1

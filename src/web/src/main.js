@@ -1,0 +1,368 @@
+// STEM POP renderer: deterministic, frame-addressed. Driven by scripts/render.mjs via window.STEM.
+import * as THREE from 'three';
+import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
+import { loadIdol } from './character.js';
+import { Choreo } from './choreo.js';
+import { buildWorld, Holo } from './world.js';
+import { trainHistory, gdPath, surfGrad } from './nn.js';
+import { drawSubtitle, drawTag, drawTitle, PANELS, FONT } from './hud.js';
+
+const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const smooth = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
+const lerp = (a, b, t) => a + (b - a) * t;
+const DEG = Math.PI / 180;
+
+const S = {}; // global state
+
+async function j(url) { const r = await fetch(url); if (!r.ok) throw new Error(url + ' ' + r.status); return r.json(); }
+
+async function init(cfg) {
+  S.cfg = cfg;
+  const { width: W, height: H } = cfg;
+  S.W = W; S.H = H; S.layout = W > H ? 'landscape' : 'portrait';
+  const song = cfg.song;
+  await document.fonts.load(`700 40px Pretendard`); await document.fonts.load(`800 40px Pretendard`); await document.fonts.load(`500 40px Pretendard`); await document.fonts.load(`600 40px Pretendard`);
+  [S.beats, S.cues, S.sb, S.castAll, S.cast] = await Promise.all([
+    j(`/songs/${song}/beats.json`), j(`/output/${song}/cues.json`), j(`/songs/${song}/storyboard.json`), j('/assets/cast.json'), j(`/songs/${song}/cast.json`),
+  ]);
+  // renderer
+  const canvas = document.createElement('canvas');
+  S.renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', preserveDrawingBuffer: true });
+  S.renderer.setPixelRatio(1); S.renderer.setSize(W, H, false);
+  S.renderer.toneMapping = THREE.NeutralToneMapping; S.renderer.toneMappingExposure = 1.0;
+  S.renderer.outputColorSpace = THREE.SRGBColorSpace;
+  S.scene = new THREE.Scene();
+  S.camera = new THREE.PerspectiveCamera(35, W / H, 0.05, 900);
+  S.scene.add(S.camera);
+  S.world = buildWorld(S.scene);
+  const rt = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, samples: 4 });
+  S.composer = new EffectComposer(S.renderer, rt);
+  S.composer.addPass(new RenderPass(S.scene, S.camera));
+  S.bloom = new UnrealBloomPass(new THREE.Vector2(W, H), 0.75, 0.5, 0.92);
+  S.composer.addPass(S.bloom);
+  S.composer.addPass(new OutputPass());
+  // overlay compositor
+  S.out = document.createElement('canvas'); S.out.width = W; S.out.height = H;
+  S.ctx = S.out.getContext('2d', { willReadFrequently: true });
+  document.body.appendChild(S.out);
+  // cast
+  S.idols = {};
+  const beats = S.beats.beats;
+  for (const [k, id] of S.cast.members.entries()) {
+    const m = S.castAll.members[id];
+    const idol = await loadIdol('/' + m.vrm, { id, seed: 11 + k * 17 });
+    S.scene.add(idol.root);
+    const segs = S.sb.choreo[id];
+    idol.choreo = new Choreo(idol, segs, beats, S.sb.start[id]);
+    S.idols[id] = idol;
+  }
+  // science
+  S.hist = trainHistory(40, 0.6);
+  S.gd = gdPath([-3.4, 2.1], 0.55, 40);
+  S.holos = {};
+  for (const h of S.sb.holos || []) {
+    const holo = new Holo(1280, 800, h.width || 3.6);
+    holo.mesh.position.set(...h.pos); holo.mesh.rotation.y = (h.rotY || 0) * DEG;
+    S.scene.add(holo.mesh); S.holos[h.id] = { ...h, holo };
+  }
+  S.lastT = null;
+  if (cfg.ws) {
+    S.ws = new WebSocket(cfg.ws); S.ws.binaryType = 'arraybuffer';
+    await new Promise((res, rej) => { S.ws.onopen = res; S.ws.onerror = rej; });
+  }
+  const gl = S.renderer.getContext();
+  const dbg = gl.getExtension('WEBGL_debug_renderer_info');
+  return { gpu: dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : 'unknown', duration: S.beats.duration, members: Object.keys(S.idols) };
+}
+
+// ---------------- timeline helpers ----------------
+const at = (track, t) => (track || []).find((s) => t >= s.t0 && t < s.t1);
+function energy(t) { const e = S.beats.energy; return e[Math.min(e.length - 1, Math.max(0, Math.round(t * 10)))]; }
+function vocal(t) { const e = S.beats.vocal_level; return e[Math.min(e.length - 1, Math.max(0, Math.round(t * 10)))]; }
+function beatPulse(t) {
+  const B = S.beats.beats; let last = -9;
+  for (const b of B) { if (b > t) break; last = b; }
+  return Math.exp(-(t - last) * 7);
+}
+function cueAt(t) { return S.cues.find((c) => t >= c.start - 0.05 && t < c.end); }
+function mixMood(t) {
+  // keyframe b starts at b.t and is fully reached after b.fade seconds
+  const M = S.sb.moods;
+  let i = -1;
+  for (let k = 0; k < M.length; k++) if (M[k].t <= t) i = k;
+  if (i <= 0) return parseMood(M[0]);
+  const a = M[i - 1], b = M[i];
+  const u = smooth((t - b.t) / Math.max(0.01, b.fade ?? 1.0));
+  const o = {};
+  for (const k of Object.keys(a)) {
+    if (typeof a[k] === 'number') o[k] = lerp(a[k], b[k] ?? a[k], u);
+    else if (typeof a[k] === 'string' && a[k].startsWith('#')) o[k] = new THREE.Color(a[k]).lerp(new THREE.Color(b[k] ?? a[k]), u);
+    else o[k] = u < 0.5 ? a[k] : b[k];
+  }
+  return o;
+}
+function parseMood(m) {
+  const o = {};
+  for (const k of Object.keys(m)) o[k] = typeof m[k] === 'string' && m[k].startsWith('#') ? new THREE.Color(m[k]) : m[k];
+  return o;
+}
+
+function singers(t, cue) {
+  if (!cue) return [];
+  const parts = S.cast.parts;
+  const p = parts[cue.section] ?? parts.default;
+  return Array.isArray(p) ? p : [p];
+}
+function mouth(idol, t, cue, sing) {
+  if (!sing || !cue) return {};
+  const v = clamp(vocal(t) * 1.3);
+  let open = 0, vow = 'aa';
+  const words = cue.words || [];
+  const w = words.find((x) => t >= x.start && t < x.end);
+  if (w) {
+    const u = (t - w.start) / Math.max(0.05, w.end - w.start);
+    const syl = Math.max(1, Math.round((w.end - w.start) / 0.22));
+    open = 0.35 + 0.65 * Math.abs(Math.sin(u * Math.PI * syl));
+    const h = [...w.word].reduce((s, ch) => s + ch.charCodeAt(0), 0) + Math.floor(u * syl);
+    vow = ['aa', 'oh', 'ee', 'aa', 'ih', 'ou'][h % 6];
+  } else if (t < cue.sung_end && t > cue.start) open = 0.45 + 0.4 * Math.abs(Math.sin(t * 11));
+  open *= v;
+  return { [vow]: open * 0.75 };
+}
+
+// ---------------- camera ----------------
+function anchor(spec) {
+  if (Array.isArray(spec)) return V(...spec);
+  const [who, part] = spec.split(':');
+  if (who === 'net') return part === 'out' ? S.world.net.outputPos() : V(0, 2.6, part === 'mid' ? -5 : -12);
+  if (who === 'valley') return S.valleyMarker ? S.valleyMarker.clone() : S.world.valley.group.position.clone();
+  if (who === 'group') {
+    const ids = Object.keys(S.idols); const c = V();
+    ids.forEach((id) => c.add(S.idols[id].root.position)); c.multiplyScalar(1 / ids.length); c.y = +(part || 1.0); return c;
+  }
+  const idol = S.idols[who];
+  const r = idol.root.position;
+  if (part === 'head' || part === 'face') {
+    const h = idol.b('head').getWorldPosition(V());
+    const rest = V(r.x, idol.rest.head.y, r.z);
+    return rest.lerp(h, 0.55).add(V(0, part === 'face' ? 0.06 : 0.04, 0));
+  }
+  if (part === 'chest') return V(r.x, idol.rest.chest.y - 0.05, r.z);
+  if (part === 'full') return V(r.x, 0.82, r.z);
+  return V(r.x, +(part || 1.0), r.z);
+}
+function shotCamera(shot, t) {
+  const u = smooth((t - shot.t0) / (shot.t1 - shot.t0));
+  const port = S.layout === 'portrait';
+  const c = { ...shot.cam, ...(port && shot.cam.p ? shot.cam.p : {}) };
+  const to = { ...c, ...(c.to || {}), ...(port && shot.cam.p && shot.cam.p.to ? shot.cam.p.to : {}) };
+  const az = lerp(c.az ?? 0, to.az ?? c.az ?? 0, u) * DEG, el = lerp(c.el ?? 5, to.el ?? c.el ?? 5, u) * DEG;
+  let dist = lerp(c.dist ?? 4, to.dist ?? c.dist ?? 4, u);
+  let fov = lerp(c.fov ?? 35, to.fov ?? c.fov ?? 35, u);
+  if (port && !(shot.cam.p && shot.cam.p.fov)) fov = Math.min(80, fov * (dist > 2 ? 1.65 : 1.3));
+  const tgt = anchor(c.target).add(V(...(c.offset || [0, 0, 0])));
+  if (to.target && to.target !== c.target) tgt.lerp(anchor(to.target).add(V(...(to.offset || [0, 0, 0]))), u);
+  const pos = tgt.clone().add(V(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el)).multiplyScalar(dist));
+  // handheld / energy-driven drift (deterministic)
+  const sh = (c.shake ?? 0.4) * (0.4 + energy(t));
+  const n = (f, p) => Math.sin(t * f + p) * 0.6 + Math.sin(t * f * 2.3 + p * 1.7) * 0.4;
+  pos.add(V(n(0.9, 1) * 0.02 * sh, n(1.1, 2) * 0.015 * sh, n(0.7, 3) * 0.02 * sh).multiplyScalar(Math.max(1, dist * 0.6)));
+  S.camera.fov = fov; S.camera.aspect = S.W / S.H; S.camera.updateProjectionMatrix();
+  S.camera.position.copy(pos);
+  S.camera.up.set(0, 1, 0);
+  S.camera.lookAt(tgt);
+  if (c.roll || to.roll) S.camera.rotateZ(lerp(c.roll || 0, to.roll ?? c.roll ?? 0, u) * DEG);
+}
+
+// ---------------- science state ----------------
+function scienceState(t) {
+  const tr = S.sb.science || [];
+  let epoch = 0;
+  for (const s of tr) if (s.type === 'update' && t >= s.t1) epoch++;
+  epoch = Math.min(epoch, S.hist.length - 2);
+  const cur = at(tr, t);
+  const st = { net: S.hist[epoch], fwd: -1, bwd: -1, upd: 0, epoch, dim: 1 };
+  if (cur) {
+    const u = clamp((t - cur.t0) / (cur.t1 - cur.t0));
+    if (cur.type === 'forward') st.fwd = u * 3.6;
+    if (cur.type === 'backward') { st.bwd = 3 - u * 3.6; }
+    if (cur.type === 'update') { st.net = S.hist[epoch + 1]; st.wFrom = S.hist[epoch]; st.wU = smooth(u); st.upd = Math.sin(u * Math.PI); st.ringHold = 1 - u; }
+    if (cur.type === 'dim') st.dim = cur.amt ?? 0.35;
+  }
+  st.cur = cur;
+  return st;
+}
+
+// ---------------- frame ----------------
+function poseAll(t, dt) {
+  const cue = cueAt(t);
+  const sing = singers(t, cue);
+  const ctx = { E: energy(t) };
+  for (const [id, idol] of Object.entries(S.idols)) {
+    const pose = idol.choreo.pose(t, ctx);
+    const blink = idol.blinkAt(t);
+    pose.expr = { ...(pose.expr || {}), ...mouth(idol, t, cue, sing.includes(id)), blink };
+    pose.look = S.camera;
+    const shot = at(S.sb.shots, t);
+    if (shot && shot.lookAway && shot.lookAway.includes(id)) pose.look = null;
+    idol.apply(pose, dt);
+  }
+}
+
+function update(t, dt) {
+  const shot = at(S.sb.shots, t) || S.sb.shots[S.sb.shots.length - 1];
+  const mood = mixMood(t);
+  const bp = beatPulse(t) * (mood.beatAmt ?? 0.5);
+  const E = energy(t);
+  // zones: only the active one is visible (lets zones share coordinates)
+  const w = S.world;
+  const valley = shot.zone === 'valley';
+  w.floor.visible = !valley; w.net.group.visible = !valley;
+  w.valley.group.visible = valley; w.plat.visible = valley; w.platRing.visible = valley;
+  for (const h of Object.values(S.holos || {})) h.holo.mesh.visible = !valley;
+  w.sky.material.uniforms.top.value.copy(mood.skyTop); w.sky.material.uniforms.horizon.value.copy(mood.skyHorizon);
+  w.sky.material.uniforms.glow.value.copy(mood.glow); w.sky.material.uniforms.glowAmt.value = mood.glowAmt;
+  w.sky.material.uniforms.time.value = t;
+  S.scene.fog.color.copy(mood.fog); S.scene.fog.density = mood.fogDensity;
+  // MToon is lit directly by these: keep them modest so skin never blooms
+  w.lights.key.intensity = mood.key * 0.42 * (1 + 0.06 * bp); w.lights.hemi.intensity = mood.hemi * 0.42;
+  w.lights.rim.color.copy(mood.rimA); w.lights.rim.intensity = mood.rim * 0.38 * (1 + 0.25 * bp);
+  w.lights.rim2.color.copy(mood.rimB); w.lights.rim2.intensity = mood.rim * 0.3;
+  const grid = w.floor.userData.grid.material.uniforms;
+  grid.beat.value = bp; grid.amt.value = mood.gridAmt;
+  const ringEv = at(S.sb.rings || [], t);
+  grid.ring.value = ringEv ? (t - ringEv.t0) * 9 : -1;
+  w.parts.material.uniforms.time.value = t; w.parts.material.uniforms.amt.value = mood.particles;
+  w.parts.material.uniforms.px.value = S.H / 1080;
+  S.bloom.strength = mood.bloom * (1 + 0.15 * bp);
+  // science
+  const sc = scienceState(t);
+  sc.beat = bp; sc.camPos = S.camera.position; sc.dim = (sc.dim ?? 1) * (mood.netAmt ?? 1);
+  w.net.update(sc);
+  S.sc = sc;
+  // gradient descent: one optimizer step per beat inside each gd segment (hop on the beat)
+  let gdPos = 0;
+  const bl = 60 / S.beats.bpm;
+  for (const g of S.sb.gd || []) {
+    if (t >= g.t1) { gdPos = g.k1; continue; }
+    if (t >= g.t0) {
+      const nb = S.beats.beats.filter((b) => b >= g.t0 && b <= t);
+      if (nb.length) gdPos = Math.min(g.k1, g.k0 + nb.length - 1 + clamp((t - nb[nb.length - 1]) / bl));
+      else gdPos = g.k0;
+    }
+    break;
+  }
+  S.gdPos = gdPos;
+  const wcur = w.valley.update(S.gd, gdPos, surfGrad, bp);
+  S.valleyMarker = w.valley.marker.getWorldPosition(V());
+  S.gdW = wcur;
+  // holograms
+  for (const h of Object.values(S.holos)) {
+    const tr = at(h.track, t);
+    h.holo.mesh.visible = !!tr;
+    if (tr) {
+      const p = clamp((t - tr.t0) / (tr.t1 - tr.t0));
+      const a = Math.min(clamp((t - tr.t0) / 0.4), clamp((tr.t1 - t) / 0.4));
+      h.holo.mesh.material.opacity = a * 0.95;
+      h.holo.draw((ctx, cw, ch) => drawPanel(ctx, 0, 0, cw, ch, cw / 1280 * 1.15, tr.panel, p, tr));
+    }
+  }
+  // camera then pose (pose uses camera for lookAt; camera uses performers -> use previous pose positions)
+  shotCamera(shot, t);
+  return { shot, mood, bp };
+}
+
+function panelVals(name, tr) {
+  const net = S.sc ? S.sc.net : S.hist[0];
+  if (name === 'chain') {
+    // path: w = W[2][0][j*] (h2_j -> out), h = h2_j, yhat, L
+    const j0 = 1, h2 = net.a[2][j0];
+    const yh = net.yhat, z = net.z[2][0];
+    return { dLdy: 2 * (yh - net.y), dydh: yh * (1 - yh) * net.W[2][0][j0], dhdw: (1 - h2 * h2) * net.a[1][0] };
+  }
+  if (name === 'pred') return { yhat: net.yhat, y: net.y, loss: net.loss };
+  if (name === 'update') return { epoch: S.sc.epoch, loss: S.sc.net.loss, lr: 0.6 };
+  return null;
+}
+function drawPanel(ctx, x, y, w, h, s, name, p, tr) {
+  const fn = PANELS[name];
+  if (fn) fn(ctx, x, y, w, h, s, p, name === 'lr' ? (tr.focus ?? -1) : panelVals(name, tr));
+}
+
+function composite(t, info) {
+  const { ctx } = S; const W = S.W, H = S.H;
+  const shot = info.shot;
+  const ins = at(S.sb.inserts || [], t);
+  let ia = 0;
+  if (ins) ia = Math.min(clamp((t - ins.t0) / 0.35), clamp((ins.t1 - t) / 0.35));
+  ctx.save();
+  ctx.filter = ia > 0 ? `blur(${Math.round(14 * ia)}px) brightness(${1 - 0.55 * ia})` : 'none';
+  ctx.drawImage(S.renderer.domElement, 0, 0);
+  ctx.restore();
+  // vignette
+  const vg = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.35, W / 2, H / 2, Math.max(W, H) * 0.75);
+  vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(4,2,14,0.55)');
+  ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+  const port = S.layout === 'portrait';
+  if (ia > 0) {
+    ctx.save(); ctx.globalAlpha = ia;
+    const s = port ? W / 1080 : H / 1080;
+    const pw = port ? W * 0.94 : W * 0.72, ph = port ? pw * 0.82 : H * 0.62;
+    const px = (W - pw) / 2, py = port ? H * 0.2 : H * 0.11;
+    const p = clamp((t - ins.t0) / (ins.t1 - ins.t0));
+    drawPanel(ctx, px, py + (1 - smooth(ia)) * 20 * s, pw, ph, s * (port ? 0.95 : 1.0), ins.panel, p, ins);
+    ctx.restore();
+  }
+  // letterbox for cinematic moments
+  const lb = at(S.sb.letterbox || [], t);
+  if (lb && !port) {
+    const a = Math.min(clamp((t - lb.t0) / 0.6), clamp((lb.t1 - t) / 0.6));
+    const bh = H * 0.11 * smooth(a);
+    ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, bh); ctx.fillRect(0, H - bh, W, bh);
+  }
+  const title = S.sb.title;
+  if (title) drawTitle(ctx, W, H, t, title.t0, title.t1, S.layout);
+  drawTag(ctx, W, H, at(S.sb.tags || [], t), t, S.layout);
+  const cue = cueAt(t);
+  const place = (ins && ia > 0.3) ? 'bc' : (shot.sub || 'bl');
+  drawSubtitle(ctx, W, H, cue, t, place, S.layout);
+  // transitions: flash / fade at shot boundaries
+  for (const tr of S.sb.flashes || []) {
+    const d = t - tr.t;
+    if (d >= -0.02 && d < (tr.dur || 0.35)) {
+      const a = (tr.amt ?? 0.8) * Math.exp(-Math.max(0, d) * (tr.decay || 9));
+      ctx.fillStyle = tr.color || '#ffffff'; ctx.globalAlpha = a; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1;
+    }
+  }
+  for (const f of S.sb.fades || []) {
+    if (t >= f.t0 && t < f.t1) {
+      const u = (t - f.t0) / (f.t1 - f.t0);
+      const a = f.dir === 'in' ? 1 - u : f.dir === 'out' ? u : 1 - Math.abs(u * 2 - 1);
+      ctx.fillStyle = f.color || '#000'; ctx.globalAlpha = clamp(a); ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1;
+    }
+  }
+}
+
+// render one frame at time t (seconds). Sequential calls with dt = 1/fps keep springs deterministic.
+async function frame(t, opts = {}) {
+  const dt = S.lastT === null ? 1 / 30 : clamp(t - S.lastT, 0, 0.1) || 1 / 30;
+  S.lastT = t;
+  const info = update(t, dt);
+  poseAll(t, dt);
+  if (opts.warm) return;
+  S.composer.render();
+  composite(t, info);
+  if (S.ws) {
+    const img = S.ctx.getImageData(0, 0, S.W, S.H);
+    while (S.ws.bufferedAmount > 64 * 1024 * 1024) await new Promise((r) => setTimeout(r, 2));
+    S.ws.send(img.data.buffer);
+  }
+}
+
+function snapshot(type = 'image/jpeg') { return S.out.toDataURL(type, 0.92); }
+
+window.STEM = { init, frame, snapshot, S };
