@@ -1,0 +1,17 @@
+# Private artifacts (SeojinSeojin/stem-virtual-idols-artifacts). scripts/restore_release.sh reads this file.
+# tag	asset	sha256	kind	group	description
+# kind: tar = extract into the checkout (data filter); song = copy to songs/<id>/<file> (asset name "<id>.<file>"); file = download only
+# group: core (default restore), extra (--all), media (--media; large old videos/caches)
+render-inputs-6564d56	render-inputs-6564d56.tar	473341441e88f24f009df17a2c258a829ec5a787c6f3950a691c980a9f71f8b8	tar	core	original audio (01/02), 7 base VRMs, cues/SRTs
+render-inputs-6564d56	wardrobe-bomi-seol-bcf2044.tar	2fffe9cf3f231a32aae6281df23301086bd94fe7442dc89db7a34bb90dc3eb9d	tar	core	SEOL/BOMI stage_dress + cyber_suit outfits, wardrobe QA
+render-inputs-6564d56	men-haeon-yul-20261202.tar	9fec695a5f00f4073bcc41d17ed49c677ba1f65af646c57f7929b1706c217165	tar	core	HAEON/YUL models + stage/academy/casual outfits, hairsample_male source, men QA
+song-inputs-new	00-linearregression.audio.mp3	371356e2fb890511ff783b3d2122699ba231437c2c098612455061cbb93d063c	song	core	original upload (immutable)
+song-inputs-new	00-linearregression.lyrics.txt	b7ae215786cd6e0d50fb9b9c28cc66310fe04222cf14ee1b8d297d9ea5aad23d	song	core	original upload
+render-inputs-6564d56	latest-design.tar	caa4e39e07188692d17c1624af777400eacc1b007053698ded5e418463a32fd0	file	extra	older idolforge design snapshot (do not extract over newer files)
+render-inputs-6564d56	project-priority.tar	06f99d6cd1754f425209fffdff77cbde7974903d39928ed976206e2965ecb885	file	extra	recovery snapshot of an older source tree + QA stills
+render-inputs-6564d56	design-scratch.tar	37de5f033a2c3da323d6efbe45d225c7b43366bf850e4ed6c77810d9e7a577de	file	extra	scratchpad design experiments
+render-inputs-6564d56	lookbook-analysis.tar	b0a2ba7c5c47e4a83ec1da5fbc11abb642335689a848d550bce5b462a84013ad	file	extra	lookbook v3 + transcriptions
+render-inputs-6564d56	videos.tar	4eb5f52c035828d40eb628a232945c4a29ee99a86d99f35642145c3ca5b95911	file	media	previous completed videos
+render-inputs-6564d56	attention-full-v2.mp4	02cf0cf9c9b7058d9b7699165e9711a78a8287671862e72617c30e260926bd75	file	media	Attention v2 full render
+song-inputs-new	00-nexttoken.audio.mp3	28a61cacc0b336ad693481ea2c2abf0b336440f184fe7bfa2849f9f7f9f1cbb9	song	core	original upload (immutable)
+song-inputs-new	00-nexttoken.lyrics.txt	00a282ac5d3c40478e95fcc5e022de9080fcb435460e6c0c4f2fe6adb06f4f6f	song	core	original upload (immutable)
