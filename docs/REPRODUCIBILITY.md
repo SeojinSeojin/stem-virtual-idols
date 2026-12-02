@@ -78,3 +78,41 @@ directories. The script writes a private archive and SHA-256 sidecar in
 `backups/`. Keep source changes in Git and copy off-repo design experiments
 separately. For the emergency snapshot use the supplied priority, design,
 videos and intermediates archives.
+
+## Direct restore from the private GitHub Release
+
+For the render snapshot paired with source `6564d56`, use the pinned release
+restore script from this checkout. It checks that the repository is private
+and compares the downloaded archive against the SHA-256 recorded in the
+script before extraction. Run it in a fresh checkout to avoid replacing
+local changes to the archived paths.
+
+```bash
+# Ubuntu 24.04 with a working NVIDIA driver.
+sudo apt-get update
+sudo apt-get install -y git gh
+gh auth login --hostname github.com
+gh auth setup-git
+git clone https://github.com/SeojinSeojin/stem-virtual-idols.git
+cd stem-virtual-idols
+scripts/restore_release.sh
+scripts/setup.sh
+scripts/download_assets.sh
+scripts/render_full.sh 01-backpropagation 1920 1080 restored_full
+scripts/render_full.sh 02-attention 1920 1080 restored_full
+scripts/render_shorts.sh 01-backpropagation 1080 1920
+```
+
+The archive contains both original MP3s, the seven cast VRMs, the
+AvatarSample E generation source, and the saved cues and SRTs for both songs.
+Bomi and Seol's clothing, textures, hair and accessories are embedded in their
+VRMs. Git contains the character-generation code, cast and render configurations,
+alignment, beats, events, storyboards, lyrics and translations. The saved songs'
+cast files select Hana and Shino. Restoring Bomi and Seol makes them available
+for audition without changing those assignments. Attention has no saved
+Shorts windows.
+
+The release restore needs no package or model caches, decoded audio, stems,
+render chunks, earlier exports or scratchpad designs. Analysis model downloads
+are needed only to rerun analysis. `scripts/install_skills.sh` restores the
+pinned craft references when needed. A fresh GPU render has yet to be tested.
