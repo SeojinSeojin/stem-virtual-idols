@@ -307,7 +307,32 @@ changed.
 | Built by | `tools/idolforge/men.py` (identity) + `wardrobe_men.py` (outfits) from CC0 VRoid HairSample_Male / Base_Male | same |
 | Outfits | `stage` (embroidered satin blouson), `academy` (uniform, vest + tie), `casual` (hoodie) | same, burgundy accents |
 
-**Faces v2 (owner request, 2026-12-02): two different people, not one face with two hair colours.**
+**Faces v3 (owner, 2026-12-02, second request: "they still look almost identical").** v2's sculpt offsets were only a
+few millimetres on one shared base face, so the pair still read as twins. v3 changes the base head and pushes the
+geometry 3-5x further (`tools/idolforge/men.py` IDOLS[...]: `face_from`, `face`, `makeup`):
+
+| | HAEON (soft, youthful) | YUL (mature, cat-like) |
+|---|---|---|
+| Base head | Sakurada Fumiriya's face (`assets/characters/ryu`), transferred onto the base topology by UV (`face_transfer.py`): fuller, rounder lower face | CC0 HairSample_Male face (pointed chin) |
+| Face | shorter oval, wider soft jaw, fuller cheeks, small rounded chin | 10 mm longer, narrower jaw, high defined cheekbones with a hollow, sharp chin |
+| Eyes | 10% wider, 16% taller, outer corners down 6 deg (puppy eyes) | 12% longer, 22% narrower, outer corners up 11 deg + 3 mm lift |
+| Brows | straight, moderately thick | arched, defined |
+| Nose / lips | lower softer bridge, rounded tip; gentle lips, narrower mouth | higher bridge, defined narrow tip; cupid's bow, wider mouth |
+| Makeup (`face_sculpt.eye_makeup`) | brown tightline, no black wing; soft warm-brown lid; faint lower-lash definition | elongated black liner with upward wing; bronze/champagne lid; darker outer V (subtle smoke); refined lower lash line |
+| Smile | eye-curving (EYE_Joy x1.15) | asymmetric smirk |
+
+All 54 morphs survive: morphs Fumiriya also has (37) take her deltas, the rest keep the base's; the sculpt re-derives
+every one. Evidence: `output/qa_men/faces_v3/sheet_final.jpg` (columns neutral, smile, eyes closed, speaking,
+three-quarter, side; rows with hair, then hair hidden) vs `sheet_before.jpg`. The v2 models are preserved in release
+`characters-20261202/men-faces-v2-pre-v3-20261202.tar`.
+
+**HAEON hair v3 (same request).** v2's 13 wide (6 cm) bang clumps read as thick, greasy chunks. `groom.style_airy_front`:
+54 narrow locks (2-4.7 cm, thin lens profile, soft points) with gaps; a loose 6:4 part that opens into a soft inverted
+V; curtain bangs sweeping away from the part, layered brow to eye level and kept higher over the eyes; fine
+see-through strands; four face-framing temple pieces per side; three short flyaways; a soft satin black palette (no
+wet shine). The stock back is unchanged (still slightly spiky at the nape in profile).
+
+**Faces v2 (superseded by v3 above).**
 `tools/idolforge/face_sculpt.py` applies a per-idol face recipe (`men.py IDOLS[...]['face']`): smooth landmark-based
 deformations of the real face geometry (eye size/tilt/outer corners, face length, jaw, chin, cheekbones, nose bridge and
 tip, lips). The deformation fades to zero at the mesh boundary, so no seam opens, and **every one of the 54

@@ -21,6 +21,7 @@ from glb import GLB
 import ops
 import groom
 import face_sculpt
+import face_transfer
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 A = lambda p: os.path.join(ROOT, p)
@@ -36,19 +37,27 @@ IDOLS = {
         height=1.035,                                   # x the CC0 male base (~1.80 m to the top of the head)
         groom='curtain',                                # v2 (owner, 2026-12-02): long soft layered bangs to brow/eye level, soft off-centre
                                                         # part, face-framing strands (groom.style_curtain_front) on the stock back
-        hair=dict(hair=[(0, '#040405'), (0.35, '#0e0e12'), (0.65, '#202027'), (0.88, '#3c3d48'), (1, '#62646f')],
-                  shade='#a4a2b0', outline='#060608', rim='#2a2a32', scalp='#0d0d10', seed=7),
+        front_style='airy_front',                       # v3 (owner, 2026-12-02): airy, wispy, layered; replaces the heavy v2 clumps
+        hair=dict(hair=[(0, '#0a0a0e'), (0.3, '#17171d'), (0.58, '#2a2a33'), (0.82, '#454652'), (1, '#6c6e7c')],
+                  shade='#b2b0bf', outline='#08080b', rim='#2e2e38', scalp='#121216', seed=7),  # soft satin black (no wet shine)
         brow='#211b1c', brow_thicken=6, brow_tilt=0,            # natural, moderately thick, straight
         lash='#1e1718',
         iris='#5a3320', iris_val=0.82,                  # warm dark brown
         jaw=0.0, chin=0.0,
-        # v2 face (owner, 2026-12-02): soft classic heartthrob. Oval face, softly defined jaw, slightly rounded chin;
-        # larger almond eyes with gently lowered outer corners; straight refined nose, softly rounded tip; fuller
-        # lower lip, natural pink; subtle cheekbones; fair neutral skin; warm, eye-curving smile.
-        face=dict(face_len=0.002, jaw=-0.012, chin_narrow=-0.05, eye_w=1.06, eye_h=1.08, eye_tilt=-2.0, eye_outer_lift=-0.0007,
-                  nose_bridge=0.0012, nose_tip_w=0.06, lower_lip=0.0012, mouth_w=-0.02,
-                  skin_gain=(1.02, 1.01, 1.005), skin_sat=0.93, lip=('#e5939a', 0.16, 0.0), eye_smile=1.1,
-                  liner=dict(thicken=0, color='#3b2a24'), cheek_out=-0.001),
+        # v3 face (owner, 2026-12-02, second request: 'they still look like twins'): soft, youthful Korean idol.
+        # Different base head: Sakurada Fumiriya's face (rounder, fuller lower face) transferred onto the base topology,
+        # then: softer oval, fuller cheeks, rounded jaw, smaller rounded chin, larger almond eyes with lowered outer
+        # corners (puppy eyes), refined softer nose, gentle lips. Makeup: brown tightline (no black wing), soft
+        # warm-brown shadow, subtle lower-lash definition.
+        face_from='assets/characters/ryu/model.vrm',
+        face=dict(face_len=-0.004, jaw=0.025, chin_narrow=-0.20, chin_len=-0.003, chin_fwd=-0.001,
+                  eye_w=1.10, eye_h=1.16, eye_tilt=-6.0, eye_outer_lift=-0.0018,
+                  cheek_out=0.0025, cheek_fwd=0.0015, cheek_up=-0.001, cheek_hollow=-0.0025,
+                  nose_bridge=-0.001, nose_tip=-0.0012, nose_tip_w=0.08, lower_lip=0.0012, mouth_w=-0.04,
+                  skin_gain=(1.02, 1.01, 1.005), skin_sat=0.93, lip=('#e0959a', 0.16, 0.0), eye_smile=1.15,
+                  liner=dict(thicken=0, color='#4a3026'),
+                  makeup=dict(shadow='#b88068', alpha=0.20, height=0.7, outer=0.15, outer_color='#94604a',
+                              lower=0.10, lower_color='#9a6a58', lift=0)),
         accent='#2f5ea8',                               # sapphire
     ),
     'yul': dict(
@@ -62,16 +71,20 @@ IDOLS = {
         lash='#3a2a1c',
         iris='#b9822e', iris_val=1.05,                  # amber / hazel
         jaw=0.0, chin=0.0,
-        # v2 face (owner, 2026-12-02): mature, charismatic. Slightly longer, more angular face, defined jaw, sharper
-        # (not pointed) chin; narrower, upturned cat-like eyes; higher nose bridge, defined tip; cupid's bow, fuller
-        # lips; higher cheekbones; warm ivory skin; confident asymmetric smirk.
-        face=dict(face_len=0.0055, jaw=0.008, chin_narrow=0.10, chin_len=0.0025, chin_fwd=0.0022,
-                  eye_w=1.02, eye_h=0.9, eye_tilt=6.0, eye_outer_lift=0.0012,
-                  nose_bridge=0.0058, nose_tip=0.0026, nose_tip_w=-0.06,
-                  cheek_out=0.0028, cheek_up=0.002, cheek_fwd=0.002, cheek_hollow=0.0022,
-                  upper_lip=0.001, lower_lip=0.001, mouth_w=0.03,
-                  skin_gain=(1.012, 0.995, 0.955), skin_sat=1.0, lip=('#c97f76', 0.15, 1.0), smirk=0.45, eye_smile=0.8,
-                  liner=dict(thicken=2, color='#1a1210', wing=1)),
+        # v3 face (owner, 2026-12-02, second request): mature, alluring, cat-like. Stays on the CC0 base head (its
+        # pointed chin), pushed hard the other way: longer, narrower face, angular jaw, defined high cheekbones,
+        # sharper chin; narrow elongated eyes with clearly upturned outer corners; higher refined nose bridge;
+        # defined lips with a cupid's bow. Makeup: elongated liner with an upward wing, bronze/champagne lid,
+        # darker outer V (subtle smoke), refined lower lash line.
+        face=dict(face_len=0.010, jaw=-0.02, chin_narrow=0.15, chin_len=0.004, chin_fwd=0.003,
+                  eye_w=1.12, eye_h=0.78, eye_tilt=11.0, eye_outer_lift=0.003,
+                  nose_bridge=0.008, nose_tip=0.003, nose_tip_w=-0.10,
+                  cheek_out=0.0045, cheek_up=0.0015, cheek_fwd=0.0008, cheek_hollow=0.004,   # small fwd bump: no toon-shade band under the eyes
+                  upper_lip=0.0015, lower_lip=0.001, mouth_w=0.04,
+                  skin_gain=(1.012, 0.995, 0.955), skin_sat=1.0, lip=('#c97f76', 0.17, 1.0), smirk=0.45, eye_smile=0.8,
+                  liner=dict(thicken=2, color='#14100e', wing=2),
+                  makeup=dict(shadow='#c9a06a', alpha=0.32, height=0.8, outer=0.8, outer_color='#5a3626',
+                              lower=0.22, lower_color='#4a3024', lift=10)),
         accent='#8c1f3c',                               # burgundy
     ),
 }
@@ -87,6 +100,8 @@ CANDIDATES = {
 
 
 def mat_by_suffix(g, suffix):
+    for p in g.j['meshes'][g.mesh_index('Face.baked')]['primitives']:     # the face material actually in use
+        if g.j['materials'][p['material']]['name'].endswith(suffix): return p['material']
     for i, m in enumerate(g.j['materials']):
         if m['name'].endswith(suffix) and not m['name'].startswith('ID_'): return i
     raise KeyError(suffix)
@@ -153,7 +168,7 @@ def make_hair(g, c):
         groom.regroom(g, groom.front_bangs_drop(c.get('drop_az', 70), rear_spikes=True))
         groom.wave_comb(g, 'Hair001.baked', amp_az=2.5, amp_r=0.0015, seed=4)     # soften the stock back locks slightly
         groom.recolor_stock_hair(g, 'Hair001.baked', pal['hair'], pal['shade'])
-        groom.apply(g, 'curtain_front', pal); return
+        groom.apply(g, c.get('front_style', 'curtain_front'), pal); return
     if kind.startswith('hybrid'):                         # stock back/sides (waved) + generated quiff in front
         mesh = transplant_hair(g, c['hair_from']) if c.get('hair_from') else 'Hair001.baked'
         groom.regroom(g, groom.front_bangs_drop(), mesh=mesh)
@@ -201,6 +216,7 @@ def build_identity(cid, base=BASE, overrides=None, out=None):
     print(f'{c["name"]} <- {base}')
     g = GLB(A(base))
     ops.scale_model(g, c['height'])
+    if c.get('face_from'): face_transfer.transfer(g, A(c['face_from']))   # different base head (geometry, morphs, textures)
     if c.get('face'): face_sculpt.apply(g, c['face'])          # sculpt before the groom so the hair fits the new face
     make_hair(g, c)
     shape_face(g, c.get('jaw', 0.0), c.get('chin', 0.0))

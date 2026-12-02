@@ -72,10 +72,15 @@ class Face:
         d = np.full(len(P), 9.0)
         for k in range(0, len(Bp), 64):
             d = np.minimum(d, np.linalg.norm(P[:, None, :] - Bp[None, k:k + 64, :], axis=2).min(1))
+        self.bdist = d
         fade = _sstep(d / (0.022 * self.s))
         # the ear primitive and anything behind the face plane stays put
         fade *= _sstep((-P[:, 2] - 0.005 * self.s) / (0.03 * self.s))
         return fade
+
+    def _boundary_fade_soft(self, width=0.014):
+        """0 on the open face-skin boundary only (no face-plane cut), for whole-face transfer"""
+        return _sstep(self.bdist / (width * self.s))
 
     # ------------------------------------------------------------------ the deformation field
     def field(self, Q, R):
@@ -226,6 +231,55 @@ class Face:
                 return Image.alpha_composite(im.convert('RGBA'), o)
             ops.recolor_texture_of(g, mi, prop, comp, cache)
 
+    def eye_makeup(self, shadow, alpha=0.3, height=1.0, outer=0.0, outer_color=None, lower=0.0, lower_color=None,
+                   lift=0.0):
+        """eye makeup baked on the face skin atlas around each (sculpted) eye.
+        shadow: lid colour, alpha its strength, height its reach toward the brow (1 = lid crease);
+        outer: extra darkness toward the outer corner (smoky V, in outer_color); lift: the outer end sweeps up
+        (degrees-ish, cat eye); lower: soft lower-lash-line definition (in lower_color)."""
+        g = self.g; s = self.s
+        P = g.acc(self.p0['attributes']['POSITION']).astype(float) - self.H
+        ew = P[self.vids('EyeWhite')]
+        eyes = {sd: (ew[np.sign(ew[:, 0]) == sd].mean(0), np.ptp(ew[np.sign(ew[:, 0]) == sd][:, 0]),
+                     np.ptp(ew[np.sign(ew[:, 0]) == sd][:, 1])) for sd in (-1, 1)}
+        c1 = np.array(ops.hex_rgb(shadow)); c2 = np.array(ops.hex_rgb(outer_color or shadow))
+        c3 = np.array(ops.hex_rgb(lower_color or shadow))
+        def fn(tx):
+            Q = tx['p'] - self.H
+            rgb = np.zeros((len(Q), 3)); al = np.zeros(len(Q))
+            for sd, (c, w, h) in eyes.items():
+                u = sd * (Q[:, 0] - c[0]) / (0.5 * w)                    # -1 inner corner .. +1 outer corner
+                v = (Q[:, 1] - c[1]) / (0.5 * h)                         # -1 bottom .. +1 top of the eye white
+                v = v - np.radians(lift) * 2.2 * np.clip(u, 0, None) ** 1.5
+                front = _sstep((c[2] + 0.02 * s - Q[:, 2]) / (0.015 * s))
+                # lid: a soft ellipse hugging the upper lash line, fading toward the crease and both corners
+                lid = np.exp(-(u / 1.05) ** 4) * np.exp(-(np.clip(v - 0.85, 0, None) / (0.55 * height)) ** 2) * _sstep((v - 0.45) / 0.4)
+                # outer V: a soft wedge at the outer corner, upper and lower
+                vee = np.exp(-((u - 0.95) / 0.38) ** 2) * np.exp(-((v - 0.4) / (0.85 * height)) ** 2)
+                # lower lash line: thin band just under the eye, stronger outward
+                low = np.exp(-(u / 1.0) ** 4) * np.exp(-((v + 0.98) / 0.13) ** 2) * (0.3 + 0.7 * _sstep((u + 0.3) / 0.9))
+                a_l, a_o, a_w = alpha * lid, alpha * outer * vee, lower * low
+                tot = a_l + a_o + a_w
+                col = (a_l[:, None] * c1 + a_o[:, None] * c2 + a_w[:, None] * c3) / np.maximum(tot, 1e-6)[:, None]
+                a = np.clip(tot, 0, 0.85) * front
+                m = a > al
+                rgb[m] = col[m]; al[m] = a[m]
+            return np.concatenate([rgb, al[:, None]], 1)
+        ps = [p for p in self.me['primitives'] if 'Face_00_SKIN' in g.j['materials'][p['material']]['name']]
+        _, _, UV, *_ = prim_geometry(g, ps[0])
+        I = np.concatenate([g.acc(p['indices']).astype(np.int64).reshape(-1, 3) for p in ps])
+        mi = ps[0]['material']
+        tp = g.j['extensions']['VRM']['materialProperties'][mi]['textureProperties']
+        size = g.image(g.tex_image(tp['_MainTex'])).size[0]
+        over = garments.bake(UV, I, {'p': P + self.H}, fn, size=size, dilate=2)
+        cache = {}
+        for prop in ('_MainTex', '_ShadeTexture'):
+            if prop not in tp: continue
+            def comp(im, prop=prop):
+                o = over if im.size == over.size else over.resize(im.size)
+                return Image.alpha_composite(im.convert('RGBA'), o)
+            ops.recolor_texture_of(g, mi, prop, comp, cache)
+
 
 def eyeliner(g, thicken=0, color=None, wing=0):
     """eyeline texture weight: thicken (alpha dilation, px) and an outer-corner wing (+ extends the outer ends)"""
@@ -258,4 +312,5 @@ def apply(g, R, log=print):
     if R.get('skin_gain'): f.skin_tone(R['skin_gain'], R.get('skin_sat', 1.0))
     if R.get('lip'): f.lip_tint(*R['lip'])
     if R.get('liner'): eyeliner(g, **R['liner'])
+    if R.get('makeup'): f.eye_makeup(**R['makeup'])
     return f

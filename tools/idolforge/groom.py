@@ -345,7 +345,78 @@ def style_curtain_front(G, part_az=-14.0, eye_el=-9.0, length=1.0):
             G.add(a, e, o, width=0.062 - 0.008 * k, th=0.0055, cup=0.16, prof=soft)
 
 
-STYLES = {'curtain_front': style_curtain_front, 'side_part': style_side_part, 'pompadour': style_pompadour, 'quiff': lambda G: style_pompadour(G, quiff_only=True)}
+def style_airy_front(G, part_az=-9.0, eye_el=-9.0, length=1.0):
+    """HAEON v3 (owner, 2026-12-02, second hair request): airy, fluffy, layered black bangs instead of the heavy
+    clumps of v2. Many narrow wispy locks (2-4 cm, thin lens profile, soft pointed tips) with real gaps between them;
+    a loose 6:4 part; crown lift; bangs layered from brow to eye level, kept shorter over the eyes so they never
+    hide them; tips curl softly inward; finer see-through strands; face-framing temple pieces; a few delicate
+    flyaways standing off the surface. Deterministic (seeded jitter)."""
+    rng = G.rng; j = lambda a: a * (rng.random() * 2 - 1)
+    pa = part_az
+    wisp = lambda s: taper(s, root=0.7, tip_pow=1.1, belly=0.3)         # narrow root, belly, fine soft point
+    fine = lambda s: taper(s, root=0.6, tip_pow=1.3, belly=0.25)
+    n = 22; sn = np.linspace(0, 1, n)
+    tipcurl = lambda amp, to: to * amp * np.clip((sn - 0.72) / 0.28, 0, 1) ** 2     # azimuth hook at the tip
+    eyes = (-30.0, 30.0)                                                  # eye azimuths: bangs end higher over them
+    def tip_el(az, base):
+        over = max(np.exp(-((az - e) / 11.0) ** 2) for e in eyes)
+        return base + 6.5 * over
+    # --- crown: lifted, fanning from the part over the top (volume, no helmet: staggered, varied widths)
+    for k in range(14):
+        t = k / 13
+        side = 1 if t >= 0.4 else -1
+        az_r = pa + side * 2.5 + (t - 0.4) * 34 + j(1.5)
+        az_e = pa + side * 7 + (t - 0.4) * 160 + j(5)
+        lift = 0.032 + 0.006 * np.sin(k * 1.7)
+        G.add(*path([(az_r, 86, 0.024), (0.5 * (az_r + az_e), 72, lift * length), (az_e, 54, 0.027), (az_e * 1.02, 38, 0.016)], 16),
+              width=0.062 + j(0.008), th=0.0055, cup=0.14, prof=lambda s: taper(s, root=0.55, tip_pow=0.8, belly=0.35))
+    # --- long side of the part (toward the character's right): curtain bangs sweeping away from the part, layered
+    #     brow -> eye level; the locks next to the part end highest, so the part opens into a soft inverted V
+    for k in range(12):
+        t = k / 11
+        az_r = pa + 3 + t * 22 + j(1.5)
+        el_r = 77 - t * 12 + j(2)
+        az_e = pa + 9 + t * 74 + j(2.5)
+        el_e = tip_el(az_e, eye_el + 9 * (1 - t) ** 2 + 1.5 + 4 * abs(np.sin(k * 2.3)) + j(1.2))
+        a, e, o = path([(az_r, el_r, 0.024), (az_r + 4, el_r - 12, (0.037 + j(0.003)) * length), (0.6 * az_r + 0.4 * az_e, 36, 0.032),
+                        (az_e - 9, 16, 0.024), (az_e - 3, el_e + 7, 0.018), (az_e, el_e, 0.016)], n)
+        a = a + 4 * np.sin(np.pi * (sn * 1.2 + 0.13 * k)) * sn ** 0.9 + tipcurl(5 + j(1.5), 1)
+        G.add(a, e, o, width=0.047 - 0.012 * t + j(0.004), th=0.0045, cup=0.22, prof=wisp)
+    # --- short side (character's left): swept toward the temple, ending just above the eye
+    for k in range(8):
+        t = k / 7
+        az_r = pa - 3 - t * 14 + j(1.5)
+        az_e = pa - 10 - t * 48 + j(2.5)
+        el_e = tip_el(az_e, eye_el + 8 * (1 - t) ** 2 + 2.5 + 2.5 * abs(np.sin(k * 1.9)) + j(1.2))
+        a, e, o = path([(az_r, 74 - t * 6, 0.024), (az_r - 4, 59, 0.035 * length), (0.6 * az_r + 0.4 * az_e, 32, 0.034),
+                        (az_e + 6, 13, 0.022), (az_e, el_e, 0.016)], n)
+        a = a - 2.5 * np.sin(np.pi * (sn * 1.2 + 0.2 * k)) * sn ** 0.9 + tipcurl(4 + j(1.0), -1)
+        G.add(a, e, o, width=0.044 - 0.008 * t + j(0.004), th=0.0045, cup=0.22, prof=wisp)
+    # --- fine see-through strands laid between the bang locks (separation, texture); none across the part
+    for k in range(9):
+        side = 1 if k < 6 else -1
+        az_e = pa + side * (14 + (k % 6) * 12) + j(3)
+        az_r = pa + side * 3 + (az_e - pa) * 0.3 + j(2)
+        el_e = tip_el(az_e, eye_el + 3 + j(2.5))
+        a, e, o = path([(az_r, 68, 0.031), (az_r + 0.2 * (az_e - az_r), 52, 0.037 * length), (az_e - side * 5, 22, 0.029), (az_e, el_e, 0.017)], 18)
+        G.add(a, e, o, width=0.02 + j(0.003), th=0.003, cup=0.1, prof=fine)
+    # --- face-framing temple pieces: forward-curving, cheekbone length, separated into 4 per side
+    for sd in (-1, 1):
+        for k in range(4):
+            az_r = sd * (38 + k * 7) + j(1.5)
+            az_e = sd * (60 + k * 6) + j(2)
+            el_e = -18 - k * 6 + j(2)
+            a, e, o = path([(az_r * 0.7, 62, 0.027), (az_r, 38, 0.034), (az_e - sd * 4, 6, 0.025), (az_e, -8, 0.019), (az_e - sd * 6, el_e, 0.017)], n)
+            G.add(a, e, o, width=0.042 - 0.005 * k + j(0.004), th=0.0045, cup=0.18, prof=wisp)
+    # --- a few delicate flyaways: short, thin arcs lifting just off the crown (not wires)
+    for k in range(3):
+        az = pa + (-22, 8, 34)[k] + j(3)
+        el0 = (70, 64, 58)[k] + j(2)
+        a, e, o = path([(az, el0, 0.03), (az + 3, el0 - 7, 0.038), (az + 6, el0 - 14, 0.037)], 10)
+        G.add(a, e, o, width=0.012, th=0.002, cup=0.0, prof=fine, dmin=0.003)
+
+
+STYLES = {'airy_front': style_airy_front, 'curtain_front': style_curtain_front, 'side_part': style_side_part, 'pompadour': style_pompadour, 'quiff': lambda G: style_pompadour(G, quiff_only=True)}
 
 
 # ------------------------------------------------------------------ apply to a model
