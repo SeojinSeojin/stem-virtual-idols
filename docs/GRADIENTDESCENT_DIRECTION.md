@@ -510,3 +510,13 @@ update rules on that function (seeded noise for SGD).
 plus the additive tracks `words` (cards, labels) and `gdx` (ball, arrow, lanes, trail, streams, sphere states). New
 code: `src/web/src/props_gd.js` (terrain, puddle, staircase, lanes, summit stage), `src/web/src/hud_gd.js` (boards
 `gdRule`, `gdLr`, `sgd`, `momentum`, `adagrad`, `rmsprop`, `adam`), terrain ground function for foot contact.
+
+## 8. As implemented (deviations from the scene cards; v1, commit 8d356d2)
+The renders follow the scene cards above, except for these changes made after inspecting frames:
+- GD-01/02: SEOL is parked off-world until 2.14 s, so the camera floor isn't pushed up by a distant performer. The 1.34 s wide shot moved to a ¾ angle (az 50, el 30) so the seated BOMI isn't framed straight on.
+- GD-04 climb (6.76–9.74) and GD-18 (44.88–46.95) are shot from az 50, so the members are seen from the front-side rather than from behind.
+- GD-11: BOMI's overshoot leap has a 1.15 m stride, filmed from el 20 with the subject shifted out from under the `gdLr` board. The "just right" step (25.92–26.31) ends exactly on the cut, and the members hold for 0.3 s before the SGD zigzag.
+- Board scenes (25.8, 27.1, 30.29, 31.6, 40.61, 41.52, 43.79): `LEFT()` framing keeps the members out of the right 60% of the frame. In portrait the subjects are centred and lower under the board.
+- GD-17 Adam merge: particle and core glow reduced (the first pass washed the frame white). The plain-GD label in the momentum board reads "(stuck in the dip)".
+- Finale: the final freeze is a staged two-shot (±0.36 m, yaw ±0.12), and the title card moved to 54.6–55.85 so it no longer covers the faces.
+- Accuracy notes shown on screen: "zero gradient ≠ global minimum" (2.14–) and "gradient descent does not guarantee the global minimum; this path is one illustration" (the loss-rises board and the finale tag).

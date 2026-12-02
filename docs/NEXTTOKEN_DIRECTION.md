@@ -509,3 +509,13 @@ The scene cards are implemented by `src/storyboard/nexttoken.py` → `songs/00-n
 fades) plus two additive tracks: `words` (glowing token/card props with hand-to-hand paths) and `nt` (set state
 such as lamp ignition, maze path state, city unfold). New code: `src/web/src/props_nt.js` (sets),
 `src/web/src/hud_nt.js` (boards `ntPredict`, `ntLoss`, `ntStages`, `rlhf`, `reason`), and the `words` prop layer.
+
+## 8. As implemented (deviations from the scene cards; v1, commits bfbe158 / 8d356d2)
+The renders follow the scene cards above, except for these changes made after inspecting frames:
+- NT-06: the Token Relay starts on the measured downbeat 9.108 s, not 8.96.
+- NT-11: the over-the-shoulder desk insert (25.04–25.84) cropped BOMI's head and framed her lap. It's now a ¾ close-up (`bomi:eyes`, az 35, el 14) that keeps her face and typing hands in frame.
+- NT-12/14: stage-cheated yaws (±0.95 / ±1.05) for back-to-back and face-to-face, so neither member turns her back to the lens. The maze turns are 90° steps (a fast 180° turn whipped SEOL's hair across her face).
+- NT-10/11: the held cards sit to the side of the face (`card` arm preset), not in front of it.
+- Lighting: door glow, city bloom (1.05) and the maze floor were rebalanced after exposure checks.
+- Teach scenes: the teacher faces the camera (yaw 0) while the board is up.
+- Shorts: close group shots get a 1.5× distance override in portrait (`cam.p`).
