@@ -76,7 +76,8 @@ IDOLS = {
         # sharper chin; narrow elongated eyes with clearly upturned outer corners; higher refined nose bridge;
         # defined lips with a cupid's bow. Makeup: elongated liner with an upward wing, bronze/champagne lid,
         # darker outer V (subtle smoke), refined lower lash line.
-        face=dict(face_len=0.010, jaw=-0.02, chin_narrow=0.15, chin_len=0.004, chin_fwd=0.003,
+        # chin v3.1 (owner, 2026-12-02): wider, blunter tip, smoother jaw-to-chin line (was chin_narrow=0.15, chin_len=0.004, jaw=-0.02)
+        face=dict(face_len=0.010, jaw=-0.008, chin_narrow=-0.24, chin_len=0.0008, chin_fwd=0.0025,
                   eye_w=1.12, eye_h=0.78, eye_tilt=11.0, eye_outer_lift=0.003,
                   nose_bridge=0.008, nose_tip=0.003, nose_tip_w=-0.10,
                   cheek_out=0.0045, cheek_up=0.0015, cheek_fwd=0.0008, cheek_hollow=0.004,   # small fwd bump: no toon-shade band under the eyes

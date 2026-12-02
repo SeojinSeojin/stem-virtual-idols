@@ -314,7 +314,7 @@ geometry 3-5x further (`tools/idolforge/men.py` IDOLS[...]: `face_from`, `face`,
 | | HAEON (soft, youthful) | YUL (mature, cat-like) |
 |---|---|---|
 | Base head | Sakurada Fumiriya's face (`assets/characters/ryu`), transferred onto the base topology by UV (`face_transfer.py`): fuller, rounder lower face | CC0 HairSample_Male face (pointed chin) |
-| Face | shorter oval, wider soft jaw, fuller cheeks, small rounded chin | 10 mm longer, narrower jaw, high defined cheekbones with a hollow, sharp chin |
+| Face | shorter oval, wider soft jaw, fuller cheeks, small rounded chin | 10 mm longer, defined jaw, high cheekbones with a hollow; chin v3.1: defined but with a wider, blunter tip and a smooth jaw-to-chin line (v3 was knife-like) |
 | Eyes | 10% wider, 16% taller, outer corners down 6 deg (puppy eyes) | 12% longer, 22% narrower, outer corners up 11 deg + 3 mm lift |
 | Brows | straight, moderately thick | arched, defined |
 | Nose / lips | lower softer bridge, rounded tip; gentle lips, narrower mouth | higher bridge, defined narrow tip; cupid's bow, wider mouth |
