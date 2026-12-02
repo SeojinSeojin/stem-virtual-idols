@@ -186,6 +186,14 @@ export class SongWorld {
     else if (w.kind === 'stamp') { [tex, aspect] = stampTex(col); h = w.size || 0.3; additive = true; }
     else if (w.kind === 'cross') { [tex, aspect] = crossTex(col); h = w.size || 0.25; additive = true; }
     else { [tex, aspect] = tokenTex(w.text, col); }
+    if (w.kind === 'ball') { // the glowing parameter ball θ (champagne gold)
+      const g = new THREE.Group(); const r0 = w.size || 0.07;
+      const mat = new THREE.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: 1.3, roughness: 0.25, metalness: 0.3, transparent: true });
+      g.add(new THREE.Mesh(new THREE.SphereGeometry(r0, 24, 16), mat));
+      const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: col, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false }));
+      halo.scale.setScalar(r0 * 3.6); g.add(halo); g.userData.halo = halo; g.userData.mat = mat; g.userData.base = new THREE.Color(1, 1, 1); g.userData.ball = true;
+      this.wordRoot.add(g); return g;
+    }
     const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, toneMapped: false, side: THREE.DoubleSide, blending: additive ? THREE.AdditiveBlending : THREE.NormalBlending });
     const m = new THREE.Mesh(new THREE.PlaneGeometry(h * aspect, h), mat);
     const g = new THREE.Group(); g.add(m);
@@ -200,7 +208,8 @@ export class SongWorld {
   update(t, o) {
     const { setName, anchor, camera, bp = 0, idols, envT = t } = o;
     this.active = this.sets[setName] ? setName : null;
-    for (const [k, g] of Object.entries(this.sets)) g.visible = k === this.active;
+    // coverage scans (debugShorts): hide the song's sets like main.js hides props, so green terrain can't count
+    for (const [k, g] of Object.entries(this.sets)) g.visible = k === this.active && !o.hide;
     if (this.active && anchor) { const g = this.sets[this.active]; g.position.set(anchor[0], 0, anchor[1]); g.rotation.y = anchor[2] || 0; }
     for (const f of this.anim) f(envT, t);
     if (this.impl && this.impl.update) this.impl.update(this.active, t, { ...o, envT, bp, camera, idols, sw: this });
@@ -245,7 +254,7 @@ export class SongWorld {
       let boost = 1;
       if (w.hitAt !== undefined) boost += 0.9 * Math.exp(-Math.max(0, t - w.hitAt) * 5) * (t >= w.hitAt ? 1 : 0);
       if (w.dimAt !== undefined && t >= w.dimAt) boost *= 0.35 + 0.65 * Math.exp(-(t - w.dimAt) * 3);
-      mat.color.copy(col).multiplyScalar(boost);
+      if (g.userData.ball) mat.emissiveIntensity = 1.3 * boost; else mat.color.copy(col).multiplyScalar(boost);
       if (g.userData.halo) g.userData.halo.material.opacity = 0.45 * a * boost * (1 + 0.25 * bp);
     }
   }

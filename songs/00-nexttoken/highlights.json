@@ -1,0 +1,21 @@
+{
+ "method": "Curated by the director per docs/NEXTTOKEN_DIRECTION.md §6 (two windows that together cover the whole song; story first, then the payoff).",
+ "highlights": [
+  {
+   "id": "nt-opening",
+   "kind": "story",
+   "start": 0.0,
+   "end": 28.12,
+   "duration": 28.12,
+   "label": "Cursor, Token Relay hook, archive reveal, self-supervised, loss, fine-tuning"
+  },
+  {
+   "id": "nt-finale",
+   "kind": "chorus",
+   "start": 28.12,
+   "end": 59.16,
+   "duration": 31.04,
+   "label": "RLHF, the reasoning maze, the city of words, the last token"
+  }
+ ]
+}

@@ -70,7 +70,7 @@ def lesson(set_, t0, t1, panel, teacher, reactor, rmove="boardWow", tface="proud
     to the partner beside the same board reacting to its content."""
     tc = t0 + (t1 - t0) * split
     if pre: mv(teacher, t0, t0 + pre, "eureka", yaw=0)
-    mv(teacher, t0 + pre, t1, "teach", face=tface)
+    mv(teacher, t0 + pre, t1, "teach", yaw=0, face=tface)
     insert(t0 + 0.05, t1 - 0.05, panel, **ikw)
     shot(t0, tc, set_, TEACH(teacher), sub="br")
     mv(reactor, t0, tc, "curious", look=teacher)
@@ -245,7 +245,7 @@ tag(22.6, 25.0, "SUPERVISED FINE-TUNING", "질문 + 모범 답안", "violet")
 # NT-11 instruction tuning
 word("Summarize in one sentence.", 25.1, 28.12, CLS, kind="card", color="cyan", size=0.22, **{"from": [DA[0], 0.8, DA[1] + 0.42]}, to="bomi:R", tm=25.84, sub="INSTRUCTION", toOff=[0, 0.2, 0])
 word("It learns to follow instructions.", 26.8, 28.12, CLS, kind="card", color="cyan", size=0.26, **{"from": "seol:R"}, to=[0.0, 1.62, -1.45], tm=27.4, sub="RESPONSE")
-shot(25.04, 25.84, CLS, cam([DA[0] + 0.05, 0.82, DA[1] + 0.5], 25, 38, 1.1, 32, shake=0.05))
+shot(25.04, 25.84, CLS, cam("bomi:eyes", 35, 14, 1.6, 36, offset=[0.0, -0.22, 0], shake=0.05))  # face + typing hands (no headless desk crop)
 mv("bomi", 25.84, 26.2, "eureka", yaw=0)
 mv("bomi", 26.2, 28.12, "teach", face=[[0, "excited"], [0.8, "proud"]], arms=None)
 insert(25.9, 28.07, "ntStages", focus=2)
@@ -421,6 +421,10 @@ cl = [(55.24, -0.5, "peony", "gold"), (55.6, 0.55, "peony", "cyan"), (56.0, 0.0,
 for t_, sd_, kd_, col_ in cl: shell(t_, kd_, col_, "white" if col_ != "white" else "gold", side=sd_, size=0.85, amt=0.8)
 
 # ---------------- finalize ----------------
+for sh in shots:  # portrait (Shorts): close group shots need more distance (the frame is narrow)
+    c_ = sh["cam"]
+    if isinstance(c_["target"], str) and c_["target"].startswith("group") and c_.get("dist", 4) < 4 and "p" not in c_:
+        c_["p"] = {"dist": round(c_.get("dist", 4) * 1.5, 2), **({"to": {"dist": round(c_["to"]["dist"] * 1.5, 2)}} if "dist" in c_.get("to", {}) else {})}
 for sh in shots:  # respectful framing: body/group shots never look up from below
     c_ = sh["cam"]
     if not (isinstance(c_["target"], str) and c_["target"].split(":")[-1] in ("face", "eyes", "head")):

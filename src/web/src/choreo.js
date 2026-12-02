@@ -210,6 +210,7 @@ export class Choreo {
     for (const s of this.segs) {
       if (s.at) {
         const yaw = s.yaw ?? P.cur.yaw, l = P.left(yaw);
+        P.cutAt(s.t0 - 0.002);
         P.step(s.t0 - 0.002, 0.001, 'L', [s.at[0] + l[0] * stc, s.at[1] + l[1] * stc], 0);
         P.step(s.t0 - 0.002, 0.001, 'R', [s.at[0] - l[0] * stc, s.at[1] - l[1] * stc], 0);
         P.setYaw(s.t0 - 0.002, yaw, true);
@@ -449,6 +450,10 @@ const ARMS = {
   place: (c) => { const u = Math.min(1, c.lt / 0.3); return { hl: [0.25 + 0.45 * u, -0.1, 0.5], hsL: HS.open, hr: [-0.15, -0.6, 0.25], hsR: HS.soft }; },
   next: () => ({ hr: [-0.2, 0.45, 0.28], hsR: HS.point, hl: [0.16, -0.62, 0.22], hsL: HS.soft }),
   chin: () => ({ hr: [-0.05, 0.28, 0.3], hsR: HS.soft, hl: [0.1, -0.35, 0.32], hsL: HS.soft }),
+  brow: () => ({ hr: [-0.1, 0.4, 0.32], hsR: HS.open, hl: [0.16, -0.62, 0.2], hsL: HS.soft }),
+  globe: (c) => { const a = (c.lt / 0.395) * Math.PI * 2; return { hl: [0.2 + 0.06 * Math.cos(a), 0.02 + 0.08 * Math.sin(a), 0.55], hr: [-0.2 - 0.06 * Math.cos(a), 0.02 - 0.08 * Math.sin(a), 0.55], hsL: HS.claw, hsR: HS.claw }; },
+  pushup: () => ({ hl: [0.17, 0.38, 0.78], hr: [-0.17, 0.38, 0.78], hsL: HS.open, hsR: HS.open }),
+  palmup: () => ({ hr: [-0.18, -0.2, 0.55], hsR: HS.open }),
   wait: () => ({ hr: [-0.34, -0.16, 0.6], hsR: HS.open, hl: [0.16, -0.62, 0.2], hsL: HS.soft }),
   catch: () => ({ hl: [0.08, -0.05, 0.55], hr: [-0.08, -0.05, 0.55], hsL: HS.open, hsR: HS.open }),
 };

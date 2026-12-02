@@ -19,6 +19,8 @@ import { rng } from './nn.js';
 import * as G from './gdmath.js';
 
 const place = (o, p) => { o.position.copy(p); return o; };
+// three r170 setFromPoints reuses the buffer: rebuild when the point count changes
+const setLine = (line, pts) => { if ((line.geometry.attributes.position?.count ?? -1) !== pts.length) { line.geometry.dispose(); line.geometry = new THREE.BufferGeometry(); } line.geometry.setFromPoints(pts); line.geometry.attributes.position.needsUpdate = true; line.geometry.computeBoundingSphere(); };
 const smooth = (x) => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
 const sstep = (a, b, x) => smooth((x - a) / (b - a));
 const FONT = "Pretendard, 'Noto Sans CJK KR', 'DejaVu Sans', sans-serif";
@@ -99,14 +101,14 @@ export const summitXYZ = (t1, t2) => [SUM.cx + t1 * SUM.s, SUM.cy + G.L2(t1, t2)
 export function buildGD(W) {
   const r = rng(777), S = W.sets;
   Object.assign(W.envMap, { gd_hollow: 'garden', gd_atlas: 'dawn', gd_stairs: 'dawn', gd_high: 'garden', gd_slope: 'garden', gd_lanes: 'garden', gd_conf: 'dawn', gd_summit: 'dawn' });
-  Object.assign(W.bloomMap, { gd_hollow: 1.15, gd_atlas: 1.0, gd_stairs: 1.1, gd_high: 1.15, gd_slope: 1.1, gd_lanes: 1.05, gd_conf: 0.85, gd_summit: 0.95 });
+  Object.assign(W.bloomMap, { gd_hollow: 1.15, gd_atlas: 1.0, gd_stairs: 1.1, gd_high: 1.15, gd_slope: 1.1, gd_lanes: 1.05, gd_conf: 1.05, gd_summit: 0.95 });
   const sky = (g, seed, near = '#3a5f7a') => { g.add(mountains(r, 140, 26, '#1d2f4a', seed, 0.95)); g.add(mountains(r, 95, 16, near, seed + 9, 0.9)); };
 
   // ================= gd_hollow =================
   {
     const g = (S.gd_hollow = new THREE.Group());
-    const mat = terrainMat({ lines: 0.12, every: 0.45 }); W.gdHollowMat = mat;
-    g.add(terrain(110, 110, 220, hollowH, landCol(-1.2, 2.4), mat));
+    const mat = terrainMat({ lines: 0.05, every: 0.6 }); W.gdHollowMat = mat;
+    g.add(terrain(110, 110, 220, hollowH, landCol(-9, 2.6), mat));
     const far = terrain(160, 90, 120, (x, z) => -14 + 5 * Math.sin(x * 0.05) * Math.cos(z * 0.07) - 7 * Math.exp(-((x + 8) ** 2 + (z + 20) ** 2) / 500), landCol(-26, -8), terrainMat({ lines: 0.9, every: 1.2 }));
     far.position.set(0, 0, -90); g.add(far); W.gdFar = far;
     sky(g, 13);
@@ -182,7 +184,7 @@ export function buildGD(W) {
   // ================= gd_high (SGD) =================
   {
     const g = (S.gd_high = new THREE.Group());
-    g.add(terrain(120, 120, 200, highH, landCol(-2.5, 1.6), terrainMat({ lines: 0.2, every: 0.35 })));
+    g.add(terrain(120, 120, 200, highH, landCol(-5, 1.6), terrainMat({ lines: 0.06, every: 0.5 })));
     g.add(flowers(r, 1100, 40, highH, (x, z) => Math.abs(z - 0.6) < 1.6 && x > -6 && x < 14, ['#ff8f7a', '#ffd77a', '#ffffff', '#f6a05a', '#ffb0c8']));
     sky(g, 41, '#46705a');
     const tl = new THREE.Line(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: new THREE.Color('#ffd77a').multiplyScalar(1.7), toneMapped: false })); g.add(tl);
@@ -193,7 +195,7 @@ export function buildGD(W) {
   // ================= gd_slope (momentum) =================
   {
     const g = (S.gd_slope = new THREE.Group());
-    g.add(terrain(90, 60, 240, (x, z) => slopeH(x) - 0.002 * z * z * 0 + (Math.abs(z) > 5 ? 0.05 * (Math.abs(z) - 5) ** 1.5 : 0), landCol(-3.5, 0.5), terrainMat({ lines: 0.25, every: 0.25 })));
+    g.add(terrain(90, 60, 240, (x, z) => slopeH(x) - 0.002 * z * z * 0 + (Math.abs(z) > 5 ? 0.05 * (Math.abs(z) - 5) ** 1.5 : 0), landCol(-6, 0.8), terrainMat({ lines: 0.07, every: 0.4 })));
     g.add(flowers(r, 700, 34, (x, z) => slopeH(x), (x, z) => Math.abs(z) < 1.4, ['#ff8f7a', '#ffd77a', '#ffffff']));
     sky(g, 51, '#3f6a5a');
     const sph = new THREE.Mesh(new THREE.SphereGeometry(0.6, 48, 24), new THREE.MeshStandardMaterial({ color: '#ffe0a0', emissive: '#ffb050', emissiveIntensity: 1.1, roughness: 0.25, metalness: 0.3 }));
@@ -208,7 +210,7 @@ export function buildGD(W) {
   {
     const g = (S.gd_lanes = new THREE.Group());
     const flat = (x, z) => 0.3 * Math.sin(0.1 * x) * sstep(4, 10, Math.abs(z - 0.5)) + 0.02 * Math.sin(z * 2.0) * sstep(3, 6, Math.abs(z - 0.5));
-    g.add(terrain(120, 120, 160, flat, landCol(-1, 1.2), terrainMat({ lines: 0.1, every: 0.6 })));
+    g.add(terrain(120, 120, 160, flat, landCol(-4, 1.2), terrainMat({ lines: 0.05, every: 0.6 })));
     sky(g, 61, '#4a6a5a');
     const LZ = [-0.35, 0.75, 1.85], cols = [SWCOL.coral, SWCOL.teal, SWCOL.gold], names = ['θ₁', 'θ₂', 'θ₃'];
     const lanes = LZ.map((z, i) => { const st = box(26, 0.01, 0.42, new THREE.MeshBasicMaterial({ color: new THREE.Color(cols[i]).multiplyScalar(0.35), toneMapped: false, transparent: true, opacity: 0.7 }), 8, 0.01, z); g.add(st); const lb = label(names[i], cols[i], 0.45, 110); lb.position.set(-5.6, 0.6, z); g.add(lb); return st; });
@@ -227,9 +229,9 @@ export function buildGD(W) {
     g.add(mountains(r, 120, 24, '#0c1830', 71, 1));
     const n = 1400, sp = new Float32Array(n * 3); for (let i = 0; i < n; i++) { const a = r() * TAU, e = 0.05 + r() * 1.4, R2 = 200; sp.set([Math.cos(a) * Math.cos(e) * R2, Math.sin(e) * R2 * 0.6, Math.sin(a) * Math.cos(e) * R2], i * 3); }
     g.add(new THREE.Points(new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(sp, 3)), new THREE.PointsMaterial({ size: 1.1, color: '#cfe0ff', transparent: true, opacity: 0.85, depthWrite: false, toneMapped: false, sizeAttenuation: true })));
-    const N = 160, mk = (col) => { const pos = new Float32Array(N * 3); const pts = new THREE.Points(new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(pos, 3)), new THREE.PointsMaterial({ size: 0.07, color: new THREE.Color(col).multiplyScalar(2.2), transparent: true, opacity: 0.95, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false })); pts.frustumCulled = false; g.add(pts); return pts; };
+    const N = 160, mk = (col) => { const pos = new Float32Array(N * 3); const pts = new THREE.Points(new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(pos, 3)), new THREE.PointsMaterial({ size: 0.04, color: new THREE.Color(col).multiplyScalar(1.25), transparent: true, opacity: 0.95, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false })); pts.frustumCulled = false; g.add(pts); return pts; };
     const sA = mk(SWCOL.gold), sB = mk(SWCOL.teal), merged = mk('#ffffff');
-    const core = halo('#ffffff', 0.9, 0); g.add(core); const core2 = halo('#ffe8b0', 2.2, 0); g.add(core2);
+    const core = halo('#ffffff', 0.3, 0); g.add(core); const core2 = halo('#ffe8b0', 0.75, 0); g.add(core2);
     const path = new THREE.CatmullRomCurve3([V(0, 1.3, 1.2), V(1.5, 1.0, -2), V(-1, 0.8, -8), V(2, 0.6, -16), V(0, 0.4, -30)]);
     const tube = new THREE.Mesh(new THREE.TubeGeometry(path, 120, 0.05, 6), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false, uniforms: { prog: { value: 0 } },
       vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0);}', fragmentShader: 'varying vec2 vUv; uniform float prog; void main(){ float on = step(vUv.x, prog) * (0.4 + 0.6 * smoothstep(prog - 0.3, prog, vUv.x)); gl_FragColor = vec4(vec3(1.0, 0.92, 0.7) * on * 1.8, 1.0); }' }));
@@ -296,7 +298,7 @@ export function buildGD(W) {
       const th = [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u];
       const p = V(...atlasXYZ(...th)); p.y += 0.32 + Math.sin(u * Math.PI) * 0.45; A.ball.position.copy(p);
       A.rings.forEach((rg, k) => { rg.visible = k <= i && k < P.length; if (rg.visible) { const q = atlasXYZ(...P[k]); rg.position.set(q[0], q[1] + 0.04, q[2]); } });
-      const pts = P.slice(0, i + 1).map((q) => { const w = atlasXYZ(...q); return V(w[0], w[1] + 0.08, w[2]); }); pts.push(p.clone().setY(p.y - 0.25)); A.tl.geometry.setFromPoints(pts);
+      const pts = P.slice(0, i + 1).map((q) => { const w = atlasXYZ(...q); return V(w[0], w[1] + 0.08, w[2]); }); pts.push(p.clone().setY(p.y - 0.25)); setLine(A.tl, pts);
       const ar = sw.evAt('arrow', t), g2 = G.grad2(...th), gn = Math.hypot(...g2) || 1;
       const up = V(g2[0] / gn * ATL.sx, gn * ATL.sy * 0.35, -g2[1] / gn * ATL.sx).normalize();
       A.ga.visible = ar.some((x) => x.kind === 'grad'); A.sa.visible = ar.some((x) => x.kind === 'step');
@@ -307,7 +309,7 @@ export function buildGD(W) {
     if (name === 'gd_high') {
       const e = sw.evLast('trail', t), H = W.gdHigh;
       const pts = (e && e.pts) || []; const n = e ? Math.min(pts.length, Math.floor(evU(e, t) * pts.length) + 1) : 0;
-      H.tl.geometry.setFromPoints(pts.slice(0, n).map(([x, z]) => V(x, highH(x, z) + 0.05, z)));
+      setLine(H.tl, pts.slice(0, n).map(([x, z]) => V(x, highH(x, z) + 0.05, z)));
       H.dots.forEach((d, k) => { d.material.opacity = k < n ? 0.85 : 0; if (k < pts.length) d.position.set(pts[k][0], highH(...pts[k]) + 0.08, pts[k][1]); });
     }
     if (name === 'gd_slope') {
@@ -335,7 +337,7 @@ export function buildGD(W) {
       fill(C.sA, ha, M, ha.clone().lerp(M, 0.5).add(V(0, 0.45, 0.3)), t * 0.35, sOn * (1 - 0.6 * mOn) * toM);
       fill(C.sB, hb, M, hb.clone().lerp(M, 0.5).add(V(0, 0.45, 0.3)), t * 0.35 + 0.5, sOn * (1 - 0.6 * mOn) * toM);
       const fu = fl ? evU(fl, t) : 0; const head = fl ? C.path.getPointAt(Math.min(1, smooth(fu))) : M;
-      C.core.position.copy(fl ? head : M); C.core2.position.copy(C.core.position); C.core.material.opacity = mOn; C.core2.material.opacity = 0.55 * mOn * (1 + 0.3 * bp);
+      C.core.position.copy(fl ? head : M); C.core2.position.copy(C.core.position); C.core.material.opacity = mOn; C.core2.material.opacity = 0.3 * mOn * (1 + 0.3 * bp);
       fill(C.merged, M, head, M.clone().lerp(head, 0.5).add(V(0, 0.3, 0)), t * 0.6, fl ? mOn : 0);
       C.tube.material.uniforms.prog.value = fu;
     }

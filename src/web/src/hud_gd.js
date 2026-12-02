@@ -134,7 +134,7 @@ export const GD_PANELS = {
     ctx.globalAlpha = 1;
     const qg = ball(G.GD1_PATH, BLUE, 11 * s), qm = ball(G.MOM_PATH, GOLD, 13 * s);
     if (Math.abs(qm.v) > 0.01) arrow(ctx, mapX(qm.x), mapY(G.f1(qm.x)) - 40 * s, mapX(qm.x + qm.v * 2.2), mapY(G.f1(qm.x)) - 40 * s, CORAL, s, 4);
-    txt(ctx, s, 700, 22, BLUE, `plain GD: stops at θ = ${G.GD1_PATH[Math.min(n, G.MOM.n)].x.toFixed(2)}`, px + 10 * s, py + ph + 40 * s);
+    txt(ctx, s, 700, 22, BLUE, `plain GD: θ = ${G.GD1_PATH[Math.min(n, G.MOM.n)].x.toFixed(2)}${n >= G.MOM.n ? ' (stuck in the dip)' : ''}`, px + 10 * s, py + ph + 40 * s);
     txt(ctx, s, 800, 22, GOLD, `momentum: θ = ${qm.x.toFixed(2)},  v = ${fx(qm.v)}`, px + pw * 0.5, py + ph + 40 * s);
     txt(ctx, s, 600, 19, COL.dim, 'accumulated velocity can carry it past a shallow dip (not guaranteed; it can also overshoot)', px + 10 * s, py + ph + 74 * s);
   },

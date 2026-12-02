@@ -486,7 +486,7 @@ function update(t, dt) {
   const propSet = valley ? 'valley' : ({ holo: 'lab', stage: 'stage', classroom: 'classroom', garden: 'garden', pink: 'pink', white: 'white', library: 'library', theatre: 'theatre', prism: 'prism', layers: 'layers', dawn: 'dawn', iris: 'iris' })[setName];
   S.props.update(envT, S.cfg.debugShorts ? null : propSet, shot.anchor || [0, 0, 0], S.camera, { bloom: bloomV, bp, archAmt, spotQ: shot.spotQ, pick: (S.sb.pick && t > S.sb.pick.t0) ? Math.min(1, (t - S.sb.pick.t0) / 0.6) * Math.min(1, Math.max(0, (S.sb.pick.t1 - t) / 0.4)) : 0 }); // coverage scans: no green props (grass/trees) can count as shorts pixels
   S.spec.update(t, S.sb.spectacle, { H: S.H, camera: S.camera });
-  S.songWorld.update(t, { setName, anchor: shot.anchor, camera: S.camera, bp, idols: S.idols, envT });
+  S.songWorld.update(t, { setName, anchor: shot.anchor, camera: S.camera, bp, idols: S.idols, envT, hide: !!S.cfg.debugShorts });
   S.tokens.update(t, S.sb.tokens, S.camera, (who, tt) => { // feet centre from the deterministic foot plan
     const ids = who === 'group' ? Object.keys(S.idols) : [who]; let x = 0, z = 0;
     for (const id of ids) { const P = S.idols[id].choreo.plan, a = P.footAt('L', tt).pos, b = P.footAt('R', tt).pos; x += (a[0] + b[0]) / 2; z += (a[1] + b[1]) / 2; }
@@ -616,7 +616,7 @@ async function frame(t, opts = {}) {
   dressAt(t);
   const info = update(t, dt);
   poseAll(t, dt);
-  S.songWorld.post(t, { setName: S.setName, camera: S.camera, bp: info.bp, idols: S.idols });
+  S.songWorld.post(t, { setName: S.setName, camera: S.camera, bp: info.bp, idols: S.idols, hide: !!S.cfg.debugShorts });
   S.fx.update(t, S.idols, { orbs: S.sb.orbs, camera: S.camera });
   S.qa.frames++;
   if (opts.warm) return;
