@@ -425,6 +425,10 @@ for sh in shots:  # portrait (Shorts): close group shots need more distance (the
     c_ = sh["cam"]
     if isinstance(c_["target"], str) and c_["target"].startswith("group") and c_.get("dist", 4) < 5 and "p" not in c_:
         c_["p"] = {"dist": round(c_.get("dist", 4) * 1.6, 2), **({"to": {"dist": round(c_["to"]["dist"] * 1.6, 2)}} if "dist" in c_.get("to", {}) else {})}
+for sh in shots:  # portrait TEACH: keep the face clear of the board (shared TEACH() aims too high for these sets)
+    c_ = sh["cam"]
+    if sh.get("sub") == "br" and isinstance(c_["target"], str) and c_["target"].endswith(":chest") and "p" in c_ and c_["p"].get("fov") == 52:
+        c_["p"] = {"offset": [0, 0.36, 0], "dist": 3.3, "fov": 50}
 for sh in shots:  # respectful framing: body/group shots never look up from below
     c_ = sh["cam"]
     if not (isinstance(c_["target"], str) and c_["target"].split(":")[-1] in ("face", "eyes", "head")):

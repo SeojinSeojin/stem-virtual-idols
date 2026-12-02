@@ -1,0 +1,21 @@
+{
+ "method": "Curated by the director per docs/REINFORCEMENT_DIRECTION.md (two windows that together cover the whole song, split on the 26.958 Bellman hit cut).",
+ "highlights": [
+  {
+   "id": "rl-explore",
+   "kind": "story",
+   "start": 0.0,
+   "end": 26.958,
+   "duration": 26.958,
+   "label": "Station of routes, the failed door and the checkpoint, the lesson grid up to the Q card on the stairs"
+  },
+  {
+   "id": "rl-return",
+   "kind": "chorus",
+   "start": 26.958,
+   "end": 47.52,
+   "duration": 20.562,
+   "label": "Bellman hit, epsilon breakout, the delayed reward, the Reward Vault and fireworks"
+  }
+ ]
+}
