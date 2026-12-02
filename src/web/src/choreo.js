@@ -388,8 +388,21 @@ export class Choreo {
       const prev = evalMove(p, { ...c, seg: p, lt: t - p.t0, lb: c.b - this.beatF(p.t0) }, this);
       up = blendPose(prev, up, smooth(c.lt / blendT));
     }
-    return { ...up, root: low.root, rootY: low.rootY, yaw: low.yaw, feet: low.feet,
+    const out = { ...up, root: low.root, rootY: low.rootY, yaw: low.yaw, feet: low.feet,
       hipY: (up.hipY || 0) - 0.04 - low.drop, hipX: low.hipX + (up.hipX || 0) };
+    // seated segments (seg.sit = seat height above the ground): the plan root is the seat, the feet slide
+    // forward and the hips drop onto the seat; eased in/out unless the neighbouring segment also sits
+    if (s.sit !== undefined) {
+      const prevSit = i > 0 && this.segs[i - 1].sit !== undefined, nextSit = i < this.segs.length - 1 && this.segs[i + 1].sit !== undefined;
+      const k = (prevSit ? 1 : smooth(c.lt / 0.55)) * (nextSit ? 1 : smooth((s.t1 - t) / 0.55));
+      const fw = this.plan.fwd(low.yaw), d = (s.footFwd ?? 0.42) * k;
+      const feet = {};
+      for (const side of ['L', 'R']) { const f = low.feet[side].slice(); f[0] += fw[0] * d; f[2] += fw[1] * d; f[1] = this.ground(s, f[0], f[2]); f[3] = 0; feet[side] = f; }
+      const seatY = s.sit + 0.09 - this.idol.rest.hipsW.y; // hip joint ~9 cm above the seat surface
+      out.feet = feet; out.hipY = lerp(out.hipY, seatY + (up.hipY || 0) * 0.3, k); out.hipX *= 1 - k;
+      out.spine = out.spine.map((v, j) => v + (j === 0 ? -0.06 * k : 0));
+    }
+    return out;
   }
 }
 
@@ -406,6 +419,7 @@ function evalMove(s, c, ch) {
   const R = ROUTINES[s.move];
   const base = R ? routinePose(R, s, c, ch) : (MOVES[s.move] || MOVES.idle)(c);
   if (s.expr) base.expr = { ...base.expr, ...s.expr };
+  if (s.arms && ARMS[s.arms]) { const A = ARMS[s.arms](c); for (const k of Object.keys(A)) base[k] = A[k]; }
   // named face (or face timeline [[t, name], ...]) -> face-rig channels + a small head tilt
   const f = faceAt(s.face || (!s.expr && DEFAULT_FACE[s.move]) || null, c.lt);
   if (f) {
@@ -416,6 +430,18 @@ function evalMove(s, c, ch) {
   return base;
 }
 
+// arm overlays (seg.arms) for story props: replace only the hand targets/shapes, keep the move's body
+const ARMS = {
+  push: () => ({ hl: [0.2, 0.12, 0.72], hr: [-0.2, 0.12, 0.72], hsL: HS.open, hsR: HS.open }),
+  book: (c) => ({ hl: [0.13, -0.32, 0.5 + 0.01 * Math.sin(c.t * 1.3)], hr: [-0.13, -0.32, 0.5], hsL: HS.soft, hsR: HS.soft }),
+  hold: () => ({ hl: [0.1, -0.35, 0.45], hr: [-0.1, -0.35, 0.45], hsL: HS.soft, hsR: HS.soft }),
+  holdL: () => ({ hl: [0.5, -0.78, 0.18], hsL: HS.soft }),
+  holdR: () => ({ hr: [-0.5, -0.78, 0.18], hsR: HS.soft }),
+  card: () => ({ hr: [-0.22, 0.2, 0.62], hsR: HS.peace }),
+  stream: (c) => ({ hl: [0.3, 0.05 + 0.03 * Math.sin(c.t * 2), 0.66], hr: [-0.3, 0.05 + 0.03 * Math.sin(c.t * 2 + 1), 0.66], hsL: HS.open, hsR: HS.open }),
+  offer: () => ({ hr: [-0.18, -0.1, 0.62], hsR: HS.open }),
+  catch: () => ({ hl: [0.08, -0.05, 0.55], hr: [-0.08, -0.05, 0.55], hsL: HS.open, hsR: HS.open }),
+};
 const DEF = {
   hl: [0.15, -0.95, 0.05], hr: [-0.15, -0.95, 0.05], pl: [0.6, -0.3, -0.7], pr: [-0.6, -0.3, -0.7],
   spine: [0, 0, 0], chest: [0, 0, 0], neck: [0, 0, 0], head: [0, 0, 0], hipRot: [0, 0, 0], hipY: 0, hipX: 0,

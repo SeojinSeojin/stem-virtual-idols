@@ -269,7 +269,7 @@ Costume keys: `casual`, `academy` (school uniform), `stage_dress`. All carry opa
 | Lyrics | (line 8) "크면 발산, 작으면 수렴이 느려" |
 | Musical event | **breakdown**: bass and drums out |
 | Scene | In the near-silence: BOMI's huge leap overshoots the landing and wobbles (24.6–25.0); SEOL takes tiny, tiny steps and barely moves (25.06–25.8). They exchange a look. Then both take a medium step together, in rhythm, as the beat returns |
-| Environment | staircase; a small inset board `lr` on the right |
+| Environment | staircase; a small inset board `gdLr` on the right |
 | Characters | both |
 | Costume | academy |
 | Props | board panel `gdLr` (three iterate plots) |
