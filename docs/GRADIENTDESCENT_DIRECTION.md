@@ -514,7 +514,7 @@ code: `src/web/src/props_gd.js` (terrain, puddle, staircase, lanes, summit stage
 ## 8. As implemented (deviations from the scene cards; v1, commit 8d356d2)
 The renders follow the scene cards above, except for these changes made after inspecting frames:
 - GD-01/02: SEOL is parked off-world until 2.14 s, so the camera floor isn't pushed up by a distant performer. The 1.34 s wide shot moved to a ¾ angle (az 50, el 30) so the seated BOMI isn't framed straight on.
-- GD-04 climb (6.76–9.74) and GD-18 (44.88–46.95) are shot from az 50, so the members are seen from the front-side rather than from behind.
+- GD-04 climb (6.76–9.74) and GD-18 (44.88–46.95) were first shot from az 50. After the terrain pass both camera positions ended up inside the hillside, so both are now profile shots on BOMI (`bomi:eyes`, az 70; GD-04 el 12 with stride 0.3, GD-18 el 10 with stride 0.28). Final render: `full_v3.mp4`.
 - GD-11: BOMI's overshoot leap has a 1.15 m stride, filmed from el 20 with the subject shifted out from under the `gdLr` board. The "just right" step (25.92–26.31) ends exactly on the cut, and the members hold for 0.3 s before the SGD zigzag.
 - Board scenes (25.8, 27.1, 30.29, 31.6, 40.61, 41.52, 43.79): `LEFT()` framing keeps the members out of the right 60% of the frame. In portrait the subjects are centred and lower under the board.
 - GD-17 Adam merge: particle and core glow reduced (the first pass washed the frame white). The plain-GD label in the momentum board reads "(stuck in the dip)".

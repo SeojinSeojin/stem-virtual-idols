@@ -174,10 +174,10 @@ shot(4.6, 5.64, HOL, cam("bomi:eyes", -25, 4, 1.0, 30, shake=0.05))
 shot(5.64, 6.76, HOL, TWO(az=10, el=12, dist=2.6, fov=36, shake=0.1))
 tag(3.85, 6.6, "LOCAL MINIMUM", "얕은 웅덩이 = 지역 최솟값", "coral")
 # GD-04 climb out, hand in hand, uphill (+x)
-mv("bomi", 6.76, 9.74, "walk", at=[0.6, 0.3], yaw=PI / 2, stride=0.42, arms="holdL", face=[[0, "determined"], [1.6, "bright"]])
-mv("seol", 6.76, 9.74, "walk", at=[0.6, -0.3], yaw=PI / 2, stride=0.42, arms="holdR", face=[[0, "smile"], [1.2, "playful"]])
+mv("bomi", 6.76, 9.74, "walk", at=[0.6, 0.3], yaw=PI / 2, stride=0.3, arms="holdL", face=[[0, "determined"], [1.6, "bright"]])
+mv("seol", 6.76, 9.74, "walk", at=[0.6, -0.3], yaw=PI / 2, stride=0.3, arms="holdR", face=[[0, "smile"], [1.2, "playful"]])
 word("loss ↑ for a moment", 7.4, 9.6, HOL, kind="label", color="coral", size=0.17, at=[2.4, hollowH(2.4, -0.6) + 2.3, -0.6])
-shot(6.76, 9.74, HOL, cam([1.0, hollowH(1.0, 0) + 1.0, 0.0], 50, 10, 4.6, 36, to={"target": [3.6, hollowH(3.6, 0) + 1.0, 0.0]}, shake=0.1))
+shot(6.76, 9.74, HOL, cam("bomi:eyes", 70, 12, 2.6, 40, offset=[0.0, -0.12, 0], shake=0.08))  # climb in profile (a camera tracking ahead ended inside the ridge)
 # GD-05 go global: Descent 8 on the ridge crest, the far valley lights up
 CB, CS = [5.35, 0.75], [5.95, 0.05]
 mv("bomi", 9.74, 9.9, "idle", at=CB, yaw=0.0, face="bright")
