@@ -53,6 +53,13 @@ Evidence paths are under `output/01-backpropagation/` and `output/02-attention/`
 - `armLimited` counts are high (the limiter actively clamps). Poses are clamped, not authored to be in range.
 
 ## Evidence log
+### SEOL/BOMI cast with preset wardrobe (2026-12-02)
+- Restored and verified the private release archives (`render-inputs-6564d56`, `latest-design`, `design-scratch`, `project-priority`; all sha256 match). Identified SEOL (black ponytail, full bangs, blue eyes) and BOMI (light-brown C-curl bob, centre-parted bangs, brown eyes) in every saved variant (`output/characters/wardrobe/restored_variants.jpg`). The local v3 models are byte-identical to the backup and are the identity source.
+- Q1 full-song scans (`--scan --debugShorts`, every 2nd frame, 640×360; `output/<song>/qa/coverage_bomi_seol.json`): Backpropagation 944 flagged frames (dress sections 42, max 31 px; cyber 902, which is the painted bike shorts, see Known bugs). Attention 772 (dress 17, max 1 px; cyber 755). Shorts painted on all 4 outfit models.
+- Visual review in normal render of 30 flagged frames (one per 8 s of the cyber sections plus the top dress-section frames; `qa/wardrobe/flagged_frames_bomi_seol.jpg` in both songs): all eye-level or frontal, only opaque dark shorts, no underwear, no low or rear angles.
+- QA counters unchanged: Backpropagation shoulderBehind 59, max elbow 150°. Attention 32, max 141°.
+- Not verified: normal-speed playback of a full render, a full portrait render.
+
 ### Render scripts (2026-12-02)
 - `render_shorts.sh`: the 2nd short was parsed from the middle of a TSV row (`4.54_video.mp4`, frames=NaN) because ffmpeg/node read stdin while the loop read the list from stdin. Reproduced with a 2-row list (ffmpeg ate the start of row 2). Fixed: list on fd 3, every subprocess `</dev/null`, `ffmpeg -nostdin`, IDs/timestamps/durations validated, cached files reused only after a packet-count check (`media_ok` in `_common.sh`; a truncated faststart file was accepted before this check was added). Tested: two consecutive shorts (540×960) rendered and verified, a rerun reused both, a truncated short was discarded and re-rendered alone, a malformed list exited 1 before rendering.
 - `render_full.sh`: same stdin/verification rules, `START`/`END` for smoke tests, chunk names include the start time, and `grep` no longer aborts the script under `pipefail` when a chunk prints no matching line. Smoke test 44–48 s (2 chunks across the 45.45 s outfit change) passed twice (second run reused both chunks).
