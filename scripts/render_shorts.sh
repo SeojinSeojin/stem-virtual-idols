@@ -67,7 +67,7 @@ PY
         media_ok "$V" "$W" "$H" "$DUR" || { echo "render of $ID failed verification ($V)" >&2; rm -f "$V"; exit 1; }
       fi
       ffmpeg -nostdin -v error -y -i "$V" -ss "$S" -t "$DUR" -i "$WAV" -map 0:v -map 1:a -c:v copy -c:a aac -b:a 320k \
-        -shortest -movflags +faststart "$OUT.part.mp4" </dev/null
+        -movflags +faststart "$OUT.part.mp4" </dev/null
       media_ok "$OUT.part.mp4" "$W" "$H" "$DUR" audio || { echo "mux of $ID failed verification" >&2; rm -f "$OUT.part.mp4"; exit 1; }
       mv "$OUT.part.mp4" "$OUT"
     fi

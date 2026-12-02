@@ -10,6 +10,8 @@ Ubuntu 24.04.5, 16 vCPU, 88 GB RAM, NVIDIA L40S 46 GB, driver 580.178.04 (CUDA 1
 - `scripts/render.mjs`: **tested** (video, stills, `--scan`, `--cam` inspection override, `--debugShorts`).
 - Backup and restore include customized character assets. See the restore procedure below.
 - `scripts/face_sheet.mjs` (v6): **tested.** Renders every named face for both members as close-ups and builds a labelled contact sheet (`node scripts/face_sheet.mjs --t 70.5 --out output/01-backpropagation/qa/faces_v6.jpg`).
+- `render.mjs --noHud` hides subtitles, tags, titles and boards (for Q2 inspection with `--cam`).
+- `render_full.sh` / `render_shorts.sh` mux without `-shortest`: the audio is already trimmed with `-t`, and `-shortest` dropped the last video frames whenever the duration isn't a whole number of frames (NT 59.16 s: 1773 instead of 1775 frames, which failed verification).
 - `render.mjs --face '{"hana":"shy"}'` forces a face for QA; `noHud` (face sheet) hides subtitles/tags/titles.
 - Song #2 (Attention) pipeline: **tested** on this machine. Demucs → analyze → align (Whisper large-v3) → qc → events → curated `events.json` → `translations.json` → `alignment_overrides.json` (`retime` for mis-aligned lines, new in `captions/build.py`) → `src/storyboard/attention.py` → render.
 - `scripts/qa_video.sh`, `scripts/render_shorts.sh`: written. To be run on the final build.

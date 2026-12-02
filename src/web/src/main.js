@@ -547,7 +547,7 @@ function composite(t, info) {
     else { pw = port ? W * 0.94 : W * 0.8; ph = port ? pw * 0.82 : H * 0.66; px = (W - pw) / 2; py = port ? H * 0.2 : H * 0.08; }
     const p = clamp((t - ins.t0) / (ins.t1 - ins.t0));
     const sc = s * (port ? 0.95 : teach ? 0.98 : 1.25);
-    drawPanel(ctx, px + (1 - smooth(ia)) * 30 * s, py, pw, ph, sc, ins.panel, p, ins);
+    if (!S.cfg.noHud) drawPanel(ctx, px + (1 - smooth(ia)) * 30 * s, py, pw, ph, sc, ins.panel, p, ins);
     ctx.restore();
   }
   // letterbox for cinematic moments
