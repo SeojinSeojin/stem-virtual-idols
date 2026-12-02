@@ -7,7 +7,7 @@
    "start": 0.0,
    "end": 26.958,
    "duration": 26.958,
-   "label": "Station of routes, the failed door and the checkpoint, the lesson grid up to the Q card on the stairs"
+   "label": "Explore, fail, retry  탐험과 재도전"
   },
   {
    "id": "rlb-return",
@@ -15,7 +15,7 @@
    "start": 26.958,
    "end": 47.52,
    "duration": 20.562,
-   "label": "Bellman hit, epsilon breakout, the delayed reward, the Reward Vault and fireworks"
+   "label": "Bellman, ε, delayed reward  늦게 오는 보상"
   }
  ]
 }

@@ -111,8 +111,8 @@ hair/skirt springs at that moment, so outfits never "pop" mid-shot.
 | 2 | **Attention** · 어텐션 | attention, queries/keys/values, softmax, layer norm | BOMI, SEOL | Complete (1080p MV) |
 | 3 | **Next Token** · 다음 토큰 | pretraining, fine-tuning, RLHF, reasoning | BOMI, SEOL | Complete (1080p MV + 2 Shorts) |
 | 4 | **Gradient Descent** · 경사하강법 | update rule, learning rate, SGD, momentum, AdaGrad, RMSProp, Adam | BOMI, SEOL | Complete (1080p MV + 2 Shorts) |
-| 5 | **Reinforcement Learning** · 강화학습 | agent and environment, policy, return, Bellman equation, ε-greedy | BOMI, SEOL, HAEON, YUL | In production (first full render done; final polish) |
-| 5b | **Reinforcement Learning** (boys' version) | same song | HAEON, YUL | In production |
+| 5 | **Reinforcement Learning** · 강화학습 | agent and environment, policy, return, Bellman equation, ε-greedy | BOMI, SEOL, HAEON, YUL | Complete (1080p MV + 2 Shorts) |
+| 5b | **Reinforcement Learning** (boys' version) | same song | HAEON, YUL | Complete (1080p MV + 2 Shorts) |
 
 The videos are not publicly released yet; links will be added here when they are. Original songs are
 private and are never committed.
@@ -478,13 +478,10 @@ drivers are **not** claimed. Details: [docs/REPRODUCIBILITY.md](docs/REPRODUCIBI
 ## Roadmap
 
 **Complete**
-- Four music videos (Backpropagation, Attention, Next Token, Gradient Descent) with bilingual subtitles; Shorts for Next Token and Gradient Descent
+- Five music videos (Backpropagation, Attention, Next Token, Gradient Descent, Reinforcement Learning) plus a boys-only Reinforcement Learning cut, with bilingual subtitles; Shorts for Next Token, Gradient Descent and both Reinforcement Learning versions
 - Four permanent idols with sculpted faces and a shared wardrobe system
 - Song worlds with computed teaching boards for neural networks, attention, LLM training, optimizers and RL
 - Resumable, verified rendering and private off-machine preservation
-
-**In production**
-- Reinforcement Learning (four members) final polish, and the HAEON/YUL boys' version
 
 **Planned**
 - Shorts re-renders for Backpropagation and Attention on the current build
