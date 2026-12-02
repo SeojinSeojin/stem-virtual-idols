@@ -1,0 +1,154 @@
+{
+ "note": "Translations written by the coding agent (Claude). korean = natural full-Korean rendering (reference only; the subtitle top line is always the original lyric verbatim); english = natural English rendering, omitted on screen when identical to an all-English original. highlight_terms list exact substrings of the original/English text to color (science terms).",
+ "lines": [
+  {
+   "line_id": 0,
+   "korean": "다음 토큰, 다음 토큰, 단어 하나씩",
+   "english": "Next token, next token, one word at a time",
+   "highlight_terms": [
+    "Next token",
+    "next token"
+   ]
+  },
+  {
+   "line_id": 1,
+   "korean": "세상의 글을 읽고 다음을 맞혀",
+   "english": "I read the world's writing and guess what comes next",
+   "highlight_terms": []
+  },
+  {
+   "line_id": 2,
+   "korean": "예측만 하던 내가 생각을 배워",
+   "english": "I, who only predicted, am learning to think",
+   "highlight_terms": [
+    "예측",
+    "predicted"
+   ]
+  },
+  {
+   "line_id": 3,
+   "korean": "다음 토큰, 그 너머로",
+   "english": "Next token, and beyond",
+   "highlight_terms": [
+    "Next token"
+   ]
+  },
+  {
+   "line_id": 4,
+   "korean": "프리트레이닝, 세상의 글을 전부 읽어",
+   "english": "Pretraining: I read all the world's text",
+   "highlight_terms": [
+    "Pretraining"
+   ]
+  },
+  {
+   "line_id": 5,
+   "korean": "정답은 다음 토큰, 라벨 없는 자기 지도 학습",
+   "english": "The answer is the next token: label-free, self-supervised",
+   "highlight_terms": [
+    "다음 토큰",
+    "self-supervised",
+    "next token"
+   ]
+  },
+  {
+   "line_id": 6,
+   "korean": "틀린 만큼 로스, 경사하강법으로 고쳐",
+   "english": "The loss is how wrong I was; gradient descent fixes it",
+   "highlight_terms": [
+    "로스",
+    "경사하강법",
+    "loss",
+    "gradient descent"
+   ]
+  },
+  {
+   "line_id": 7,
+   "korean": "파인튜닝, 질문과 모범 답안으로 다시 배워",
+   "english": "Fine-tuning: learning again from questions and model answers",
+   "highlight_terms": [
+    "Fine-tuning",
+    "모범 답안",
+    "model answers"
+   ]
+  },
+  {
+   "line_id": 8,
+   "korean": "지시를 따르는 법, 인스트럭션 튜닝",
+   "english": "How to follow instructions: instruction tuning",
+   "highlight_terms": [
+    "instruction tuning"
+   ]
+  },
+  {
+   "line_id": 9,
+   "korean": "RLHF, 사람이 두 답 중 더 나은 걸 골라",
+   "english": "RLHF: people pick the better of two answers",
+   "highlight_terms": [
+    "RLHF"
+   ]
+  },
+  {
+   "line_id": 10,
+   "korean": "그 선호로 보상 모델, 보상으로 정책을 다듬어",
+   "english": "From those preferences, a reward model; the reward refines the policy",
+   "highlight_terms": [
+    "reward model",
+    "보상",
+    "정책",
+    "policy"
+   ]
+  },
+  {
+   "line_id": 11,
+   "korean": "리즈닝, 답하기 전에 생각을 길게",
+   "english": "Reasoning: think longer before answering",
+   "highlight_terms": [
+    "Reasoning"
+   ]
+  },
+  {
+   "line_id": 12,
+   "korean": "맞힌 풀이에 보상, 스스로 푸는 법을 배워",
+   "english": "Correct solutions get rewarded; I learn to solve on my own",
+   "highlight_terms": [
+    "보상",
+    "rewarded"
+   ]
+  },
+  {
+   "line_id": 13,
+   "korean": "글자만 따라 하던 내가 이제 생각해",
+   "english": "I, who only copied letters, now think things through",
+   "highlight_terms": []
+  },
+  {
+   "line_id": 14,
+   "korean": "프리트레인, 파인튠, RLHF, 한 걸음씩",
+   "english": "Pretrain, fine-tune, RLHF, one step at a time",
+   "highlight_terms": [
+    "Pretrain",
+    "fine-tune",
+    "RLHF"
+   ]
+  },
+  {
+   "line_id": 15,
+   "korean": "다음 토큰, 다음 토큰, 그 너머로",
+   "english": "Next token, next token, and beyond",
+   "highlight_terms": [
+    "Next token",
+    "next token"
+   ]
+  },
+  {
+   "line_id": 16,
+   "korean": "예측을 넘어서, 생각하는 나로",
+   "english": "Beyond prediction, into someone who thinks",
+   "highlight_terms": [
+    "예측",
+    "prediction"
+   ]
+  }
+ ]
+}

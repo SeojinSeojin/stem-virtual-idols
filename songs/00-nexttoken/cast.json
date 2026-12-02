@@ -1,0 +1,32 @@
+{
+ "song": "00-nexttoken",
+ "mode": "female_duo",
+ "members": [
+  "bomi",
+  "seol"
+ ],
+ "center": "bomi",
+ "voice_analysis": "pYIN on the Demucs vocal stem (16 kHz): median F0 263 Hz (hook, 34% of voiced frames below 165 Hz: a lower layer or octave errors, not resolved), 331 Hz (verse), 309 Hz (final hook). Pitch cannot establish singer identity or count; the owner fixed the cast as BOMI + SEOL.",
+ "parts": {
+  "default": [
+   "bomi",
+   "seol"
+  ]
+ },
+ "wardrobe": {
+  "default": "casual",
+  "note": "Casual night visitors in the dark library, academy uniforms for pretraining/classroom/RLHF/reasoning, cyber stage suit for the city-of-words concert. Changes land on set-change cuts.",
+  "changes": [
+   {
+    "t": 13.12,
+    "outfit": "academy",
+    "why": "verse drop: the archive lights up and the lessons begin"
+   },
+   {
+    "t": 44.91,
+    "outfit": "cyber_suit",
+    "why": "final hook drop: the library becomes a city of words"
+   }
+  ]
+ }
+}
