@@ -1,0 +1,32 @@
+{
+ "song": "00-GradientDescent",
+ "mode": "female_duo",
+ "members": [
+  "bomi",
+  "seol"
+ ],
+ "center": "bomi",
+ "voice_analysis": "pYIN on the Demucs vocal stem (16 kHz): median F0 365 Hz (hook), 295 Hz (verse), 349 Hz (final hook); 0% of voiced frames below 165 Hz. Consistent with female vocals; pitch cannot establish singer identity or count.",
+ "parts": {
+  "default": [
+   "bomi",
+   "seol"
+  ]
+ },
+ "wardrobe": {
+  "default": "casual",
+  "note": "Casual explorers in the opening valley, academy uniforms for the board/optimizer verse, stage dress for the final hook on the elevated stage. Changes land on set-change cuts (renderer enforces cuts).",
+  "changes": [
+   {
+    "t": 13.56,
+    "outfit": "academy",
+    "why": "verse drop: the lesson begins (transparent board, staircase)"
+   },
+   {
+    "t": 42.19,
+    "outfit": "stage_dress",
+    "why": "final hook drop after Adam's light: the concert overlooking the valleys"
+   }
+  ]
+ }
+}
