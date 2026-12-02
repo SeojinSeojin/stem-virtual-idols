@@ -223,7 +223,9 @@ export class Idol {
   //         expr:{...}, look: Vector3|null }
   apply(pose, dt) {
     const r = this.root;
-    const jumped = this._lastRoot && Math.hypot(pose.root[0] - this._lastRoot[0], pose.root[1] - this._lastRoot[1]) > 0.5;
+    const swapped = !!this._forceReset; // wardrobe swap: this body was hidden, so its springs and face state are stale
+    const jumped = swapped || (this._lastRoot && Math.hypot(pose.root[0] - this._lastRoot[0], pose.root[1] - this._lastRoot[1]) > 0.5);
+    this._forceReset = false;
     this._lastRoot = [pose.root[0], pose.root[1]];
     r.position.set(pose.root[0], pose.rootY || 0, pose.root[1]);
     r.rotation.set(0, pose.yaw, 0);
@@ -312,7 +314,7 @@ export class Idol {
     }
     if (jumped && this.vrm.springBoneManager) { this.vrm.scene.updateMatrixWorld(true); this.vrm.springBoneManager.reset(); } // cut/teleport: no skirt whip
     this.vrm.update(dt);
-    this.face.update(pose.expr, dt); // after vrm.update so the presets cannot overwrite the morphs
+    this.face.update(pose.expr, swapped ? 1 : dt); // after vrm.update so the presets cannot overwrite the morphs
   }
 
   // hs: [thumb, index, middle, ring, little] curl 0..1

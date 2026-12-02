@@ -12,6 +12,9 @@ Evidence paths are under `output/01-backpropagation/` and `output/02-attention/`
 | Bilingual subtitles (original + English, no box) | V | `hud.js drawSubtitle`, `captions/build.py` | stills t4–t8 show the original lyric on top; SRTs regenerated |
 | Typography / title (no `·`, elegant exit) | V (still) | `hud.js drawTitle/drawTag` | stacked STEM POP / BACKPROPAGATION / 역전파, blur-sharpen in, scale+blur dissolve out; separators removed from panels/labels (math `·` kept) |
 | Character roster + per-song cast | I | `assets/cast.json`, `songs/.../cast.json` | only the female duo is exercised; male members untested |
+| Cast: SEOL + BOMI via storyboard roles (`roles` in song cast.json) | V (smoke renders) | `main.js` init, `songs/*/cast.json` | BOMI plays `hana`, SEOL plays `shino`; storyboards unchanged. Smoke full render 44–48 s and two portrait shorts show both idols (`output/characters/wardrobe/smoke_*.jpg`). |
+| Wardrobe: SEOL/BOMI preset outfits (stage_dress, cyber_suit) with sparkle, head swap onto stock VRoid outfits | V (stills) | `tools/idolforge/wardrobe.py`, `scripts/build_wardrobe.sh` | turnarounds `output/characters/wardrobe/seol_bomi_turnaround.jpg`. Face, morphs, hair and eyes come from the v3 models; height kept. Byte-deterministic rebuild. HANA/SHINO untouched. Not watched at normal speed. |
+| Wardrobe changes on cuts (song cast.json `wardrobe`) | V (stills), I (motion) | `main.js dressAt/wardrobePlan`, `character.js` swap reset | Backpropagation 45.45 / 122.88 s, Attention 45.88 / 96.28 s; frames before/after the cuts show a clean swap (45.30/45.50, 122.70/123.00). Spring/face reset on swap is in code; the first frames after a swap haven't been inspected at full frame rate. |
 | Safety shorts (underwear removed at source) | V | `character.js addSafetyShorts` | debug render (green zone) confirms placement on both models; navy shorts visible in normal renders |
 | Camera floor / respectful framing | V | `main.js shotCamera`, storyboard finalizer | coverage scan: 285 frames out of 2118 scanned (every 2nd frame) show the shorts crotch zone, mostly 1–30 px at 640×360; **underwear texels = 0** |
 | Spring reset on teleport | I | `character.js apply` | logic in place; skirt-whip frames after cuts not separately re-inspected |
@@ -44,11 +47,26 @@ Evidence paths are under `output/01-backpropagation/` and `output/02-attention/`
 | Reproducibility scripts | V (Linux/L40S) | `scripts/*.sh` | `doctor.sh` passes on this machine; fresh-machine run not tested |
 
 ## Known bugs
+- **Coverage scan metric and cyber_suit:** the suit's shorts are painted on the body skin, so `--debugShorts` paints its visible shorts green, and every frontal shot counts as "shorts visible" (e.g. Backpropagation 919 flagged frames in the cyber phase). In normal renders these are opaque black bike shorts. Review cyber_suit frames visually instead of reading the count. A future fix: limit the debug band to the crotch and inner-thigh triangles.
 - `full_v2.mp4`: an old build containing the P0 issues. It must be re-rendered.
-- The coverage scan still finds frames where the (opaque) shorts crotch zone is visible, mostly from SHINO's short skirt in wide stances. No underwear is visible since it was removed from the texture. Further reduction would need longer skirt geometry or less wide stances.
+- The coverage scan still finds frames where the (opaque) shorts crotch zone is visible, mostly from SHINO's short skirt in wide stances. No underwear is visible since it was removed from the texture. *(Superseded 2026-12-02: SHINO now wears the knee-length stage_dress or the cyber_suit, and the dress-phase counts dropped. See Evidence log → Wardrobe.)*
 - `armLimited` counts are high (the limiter actively clamps). Poses are clamped, not authored to be in range.
 
 ## Evidence log
+### Render scripts (2026-12-02)
+- `render_shorts.sh`: the 2nd short was parsed from the middle of a TSV row (`4.54_video.mp4`, frames=NaN) because ffmpeg/node read stdin while the loop read the list from stdin. Reproduced with a 2-row list (ffmpeg ate the start of row 2). Fixed: list on fd 3, every subprocess `</dev/null`, `ffmpeg -nostdin`, IDs/timestamps/durations validated, cached files reused only after a packet-count check (`media_ok` in `_common.sh`; a truncated faststart file was accepted before this check was added). Tested: two consecutive shorts (540×960) rendered and verified, a rerun reused both, a truncated short was discarded and re-rendered alone, a malformed list exited 1 before rendering.
+- `render_full.sh`: same stdin/verification rules, `START`/`END` for smoke tests, chunk names include the start time, and `grep` no longer aborts the script under `pipefail` when a chunk prints no matching line. Smoke test 44–48 s (2 chunks across the 45.45 s outfit change) passed twice (second run reused both chunks).
+- Reported `render_full.sh: line 23: syntax error near unexpected token ')'`: not reproducible here. HEAD, origin/main and the working copy all parse under bash 5.2, `bash --posix` and dash, and a mid-run edit didn't break the old script. Both render scripts now run inside `main()`, so the file is fully parsed before execution.
+- Other stdin fixes: `download_assets.sh` (manifest on fd 3), `qa_video.sh` (`-nostdin`; it read a stale `work/<song>/audio.wav` path and now uses `ensure_wav`). Render cache keys no longer hash the shell wrappers, so script fixes don't throw away valid renders.
+
+### Wardrobe, first pass on HANA/SHINO (2026-12-02, superseded: cast is now SEOL/BOMI, HANA/SHINO keep original outfits)
+- Owner direction: preset outfits instead of awkward custom costumes (bible §4.1a). Built 4 outfit models (HANA/SHINO × stage_dress/cyber_suit). Both songs now use stage_dress → cyber_suit → stage_dress.
+- Q1 full-song scans (`--scan --debugShorts`, every 2nd frame, 640×360; `output/<song>/qa/coverage_wardrobe.json`): Backpropagation 946 frames (dress phases 20 + 7; previous build had 46 + 51 in the same windows, because SHINO's short uniform skirt is gone; cyber phase 919, see Known bugs). Attention 772 frames (cyber 755, dress 17). Underwear texels 0 on all 4 outfit models (742 shorts triangles each).
+- Visual review of 27 flagged frames in normal render, one per 6 s of the cyber phase plus the top dress-phase frames (`qa/wardrobe/flagged_frames.jpg` in both songs; `qa/wardrobe/scan_debug_vs_normal.jpg`): all eye-level or frontal; only opaque dark shorts, no underwear, no upskirt or rear low angles.
+- Studio pose safety without runtime shorts (`output/characters/wardrobe/cyber_suit_pose_safety.jpg`: step, back kick, low-angle squat): the suit's opaque shorts and bodysuit layer cover.
+- QA counters unchanged in profile: Backpropagation shoulderBehind 59 (groove8 46), max elbow 150°. Attention 32, max 141°.
+- Not verified: normal-speed playback of a full render with the wardrobe, portrait layout with the new outfits.
+
 ### v6 Backpropagation + Attention v1 (2026-12-02)
 - Q1 coverage (`--scan --debugShorts`, every 2nd frame, 640×360): Backpropagation 209 frames with shorts-zone pixels, max 63 px (v3: 285); Attention 78 frames, max 6 px. Underwear texels 0. Grass/trees caused false positives in the first v6 scan (338 frames, max 2365 px in the garden); props are now hidden during scans and the frames were checked visually (`qa/dbg_125.80.jpg`: no shorts zone visible).
 - Q2: Backpropagation shoulderBehind 59 arm-frames (groove8 46), max elbow flex 150°; Attention 50–103 flags (groove8 102, attn8 21). Same limiter-dominated profile as v5; attn8 inspected front-on.

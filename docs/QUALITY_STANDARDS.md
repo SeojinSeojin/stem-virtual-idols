@@ -15,6 +15,7 @@ Every item lists: (1) what's unacceptable, (2) why, (3) expected behavior, (4) h
    - Camera floor in `shotCamera()` (`src/web/src/main.js`): y ≥ rootY + 1.15 within 5 m, + 0.95 within 9 m.
    - The storyboard finalizer forces el ≥ 6° on all non-face shots.
    - Skirt spring bones ×3 stiffness, and springs reset on teleport.
+   - Wardrobe outfits (`tools/idolforge/wardrobe.py`): every outfit model also gets the runtime safety shorts (the QA line reports `shorts_<member>_<outfit>`). Revealing presets get a build-time opaque layer (cyber_suit: bodysuit under-layer over the chest/side/midriff cut-outs; its own opaque shorts). Outfit swaps happen only on shot cuts (the renderer refuses other times) and reset springs, so no skirt whip carries across a cut.
    - Root cause of earlier exposure: underwear lives in the body texture, low cameras, and skirts whipping on teleport cuts.
 5. Verification:
    - `node scripts/render.mjs --start 0 --end <dur> --scan qa/coverage.json --debugShorts` paints the former underwear zone pure green and counts green pixels in every scanned frame.

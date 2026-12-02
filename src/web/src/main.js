@@ -116,17 +116,34 @@ async function init(cfg) {
   S.spec = new Spectacle(S.scene);
   S.tokens = new TokenWorld(S.scene);
   // cast
-  S.idols = {};
+  // cast + wardrobe: one Idol per (member, outfit) with identical choreography; dressAt(t) shows the active
+  // one. Outfit changes (song cast.json "wardrobe") must land on a shot cut, so a costume never pops mid-shot.
+  S.idols = {}; S.wardrobe = {};
   const beats = S.beats.beats;
-  for (const [k, id] of S.cast.members.entries()) {
-    const m = S.castAll.members[id];
-    const idol = await loadIdol('/' + m.vrm, { id, seed: 11 + k * 17, female: m.gender === 'female', debugShorts: !!cfg.debugShorts });
-    S.scene.add(idol.root);
-    const segs = S.sb.choreo[id];
-    idol.choreo = new Choreo(idol, segs, beats, S.sb.start[id], S.grounds);
-
-    S.idols[id] = idol;
+  S.wardrobePlan = wardrobePlan(S.cast.wardrobe, S.sb.shots);
+  // song cast.json "roles" maps a character to the storyboard role it plays ({"bomi": "hana"}), so a new cast
+  // reuses an existing storyboard unchanged. Everything downstream (choreo, cameras, parts) uses the role id.
+  S.roleOf = {};
+  for (const [k, char] of S.cast.members.entries()) {
+    const id = (S.cast.roles || {})[char] || char;
+    S.roleOf[char] = id;
+    const m = S.castAll.members[char];
+    if (!m) throw new Error(`cast: unknown member ${char}`);
+    if (!S.sb.choreo[id]) throw new Error(`cast: storyboard has no role "${id}" for ${char}`);
+    const want = new Set(S.wardrobePlan.flatMap((w) => [outfitOf(w, id, char)]).filter(Boolean));
+    const files = want.size ? [...want].map((o) => [o, (m.outfits || {})[o]]) : [['default', m.vrm]];
+    S.wardrobe[id] = {};
+    for (const [o, file] of files) {
+      if (!file) throw new Error(`wardrobe: member ${char} has no outfit "${o}" in assets/cast.json`);
+      const idol = await loadIdol('/' + file, { id, seed: 11 + k * 17, female: m.gender === 'female', debugShorts: !!cfg.debugShorts });
+      idol.outfit = o; idol.character = char;
+      idol.root.visible = false;
+      S.scene.add(idol.root);
+      idol.choreo = new Choreo(idol, S.sb.choreo[id], beats, S.sb.start[id], S.grounds);
+      S.wardrobe[id][o] = idol;
+    }
   }
+  dressAt(0);
   S.holos = {};
   for (const h of S.sb.holos || []) {
     const holo = new Holo(1280, 800, h.width || 3.6);
@@ -145,7 +162,34 @@ async function init(cfg) {
   }
   const gl = S.renderer.getContext();
   const dbg = gl.getExtension('WEBGL_debug_renderer_info');
-  return { gpu: dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : 'unknown', duration: S.beats.duration, members: Object.keys(S.idols) };
+  return { gpu: dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : 'unknown', duration: S.beats.duration, members: Object.keys(S.idols), cast: S.roleOf };
+}
+
+// ---------------- wardrobe ----------------
+// song cast.json: "wardrobe": {"default": "stage_dress", "changes": [{"t": 45.45, "outfit": "cyber_suit"}, ...]}
+// outfit may also be {"hana": "...", "shino": "..."}. Returns [{t, outfit}] sorted, t validated against cuts.
+function wardrobePlan(w, shots) {
+  if (!w) return [];
+  const plan = [{ t: -1e9, outfit: w.default }, ...(w.changes || []).map((c) => ({ t: c.t, outfit: c.outfit }))].sort((a, b) => a.t - b.t);
+  for (const c of plan.slice(1)) {
+    if (!shots.some((s) => Math.abs(s.t0 - c.t) < 0.02)) throw new Error(`wardrobe change at ${c.t}s is not on a shot cut`);
+  }
+  return plan;
+}
+function outfitOf(entry, id, char) { if (typeof entry.outfit === 'string') return entry.outfit; const o = entry.outfit || {}; return o[char ?? id] ?? o[id]; }
+function dressAt(t) {
+  let entry = null;
+  for (const w of S.wardrobePlan) if (w.t <= t + 1e-6) entry = w;
+  for (const [id, set] of Object.entries(S.wardrobe)) {
+    const char = Object.values(set)[0].character;
+    const o = (entry && outfitOf(entry, id, char)) || Object.keys(set)[0];
+    const idol = set[o] || Object.values(set)[0];
+    if (S.idols[id] === idol) continue;
+    if (S.idols[id]) S.idols[id].root.visible = false;
+    idol.root.visible = true;
+    idol._forceReset = true;          // springs start at rest on the cut (no skirt/hair whip)
+    S.idols[id] = idol; S.idolMeshes = null;
+  }
 }
 
 // ---------------- timeline helpers ----------------
@@ -562,6 +606,7 @@ function renderSelective(info) {
 async function frame(t, opts = {}) {
   const dt = S.lastT === null ? 1 / 30 : clamp(t - S.lastT, 0, 0.1) || 1 / 30;
   S.lastT = t;
+  dressAt(t);
   const info = update(t, dt);
   poseAll(t, dt);
   S.fx.update(t, S.idols, { orbs: S.sb.orbs, camera: S.camera });
@@ -579,6 +624,6 @@ async function frame(t, opts = {}) {
 function snapshot(type = 'image/jpeg') { return S.out.toDataURL(type, 0.92); }
 
 function qa() { const st = S.qa.shoulderTimes || []; const byMove = {}; st.forEach(([t, id, m]) => { byMove[m] = (byMove[m] || 0) + 1; });
-  const q = { ...S.qa, shoulderTimes: undefined, shoulderByMove: byMove, shoulderSample: st.filter((_, i) => i % 15 === 0).slice(0, 40), shoulderBehind: 0, maxElbowFlexDeg: 0 }; for (const idol of Object.values(S.idols)) { q.armLimited += idol.qaArm || 0; q.shoulderBehind += idol.qaShoulder || 0; q.maxElbowFlexDeg = Math.max(q.maxElbowFlexDeg, Math.round((idol.qaFlexMax || 0) * 57.3)); q['shorts_' + idol.id] = idol.shorts; } return q; }
+  const q = { ...S.qa, shoulderTimes: undefined, shoulderByMove: byMove, shoulderSample: st.filter((_, i) => i % 15 === 0).slice(0, 40), shoulderBehind: 0, maxElbowFlexDeg: 0 }; for (const idol of Object.values(S.wardrobe || {}).flatMap((w) => Object.values(w))) { q.armLimited += idol.qaArm || 0; q.shoulderBehind += idol.qaShoulder || 0; q.maxElbowFlexDeg = Math.max(q.maxElbowFlexDeg, Math.round((idol.qaFlexMax || 0) * 57.3)); q['shorts_' + idol.character + '_' + idol.outfit] = idol.shorts; } return q; }
 function greenCount() { const d = S.ctx.getImageData(0, 0, S.W, S.H).data; let n = 0; for (let i = 0; i < d.length; i += 4) if (d[i + 1] > 140 && d[i] < 90 && d[i + 2] < 90) n++; return n; }
 window.STEM = { init, frame, snapshot, qa, greenCount, S, FACES };

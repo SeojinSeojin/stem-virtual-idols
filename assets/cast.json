@@ -40,7 +40,11 @@
       "personality": "cool, sleek performer; precise, elegant lines (black long ponytail, blue eyes)",
       "accent": "#4a72b4",
       "height_scale": 1.0,
-      "built_by": "tools/idolforge/build_idols.py"
+      "built_by": "tools/idolforge/build_idols.py",
+      "outfits": {
+        "stage_dress": "assets/characters/seol/outfits/stage_dress.vrm",
+        "cyber_suit": "assets/characters/seol/outfits/cyber_suit.vrm"
+      }
     },
     "bomi": {
       "name": "BOMI",
@@ -49,7 +53,11 @@
       "personality": "bright, warm, charming; expressive reactions (light-brown C-curl bob, brown eyes)",
       "accent": "#c98089",
       "height_scale": 1.0,
-      "built_by": "tools/idolforge/build_idols.py"
+      "built_by": "tools/idolforge/build_idols.py",
+      "outfits": {
+        "stage_dress": "assets/characters/bomi/outfits/stage_dress.vrm",
+        "cyber_suit": "assets/characters/bomi/outfits/cyber_suit.vrm"
+      }
     }
   },
   "alternates": {
@@ -57,5 +65,6 @@
       "gender": "female",
       "vrm": "assets/characters/vita/model.vrm"
     }
-  }
+  },
+  "wardrobe_note": "Preset stage outfits for SEOL/BOMI built by tools/idolforge/wardrobe.py (stock VRoid outfits + per-member colourway + sparkle + opaque coverage; face/hair/eyes from the members' own models). model.vrm keeps each member's original look. Songs choose outfits in songs/<id>/cast.json 'wardrobe'; changes must land on a shot cut."
 }

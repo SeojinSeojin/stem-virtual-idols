@@ -13,6 +13,7 @@ Ubuntu 24.04.5, 16 vCPU, 88 GB RAM, NVIDIA L40S 46 GB, driver 580.178.04 (CUDA 1
 - `render.mjs --face '{"hana":"shy"}'` forces a face for QA; `noHud` (face sheet) hides subtitles/tags/titles.
 - Song #2 (Attention) pipeline: **tested** on this machine. Demucs → analyze → align (Whisper large-v3) → qc → events → curated `events.json` → `translations.json` → `alignment_overrides.json` (`retime` for mis-aligned lines, new in `captions/build.py`) → `src/storyboard/attention.py` → render.
 - `scripts/qa_video.sh`, `scripts/render_shorts.sh`: written. To be run on the final build.
+- `scripts/build_wardrobe.sh` (SEOL/BOMI outfits, `tools/idolforge/wardrobe.py`): **tested**. Byte-identical on rebuild (numpy 1.26.4, Pillow 13.0.0). Inputs: the stock donors (AvatarSample_G = hana, F = vita) plus the SEOL/BOMI models from the private release; all are checksum-pinned. `render_full.sh`/`render_shorts.sh` build missing outfits automatically. `doctor.sh` checks they exist, and `checksums.sh verify` checks their hashes.
 
 ## Intended (untested) portability
 - macOS Apple Silicon: Homebrew + Node arm64 + torch MPS/CPU; Chrome Metal via `STEM_GL=default`.
