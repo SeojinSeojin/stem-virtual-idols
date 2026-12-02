@@ -43,7 +43,9 @@
       "built_by": "tools/idolforge/build_idols.py",
       "outfits": {
         "stage_dress": "assets/characters/seol/outfits/stage_dress.vrm",
-        "cyber_suit": "assets/characters/seol/outfits/cyber_suit.vrm"
+        "cyber_suit": "assets/characters/seol/outfits/cyber_suit.vrm",
+        "academy": "assets/characters/seol/outfits/academy.vrm",
+        "casual": "assets/characters/seol/outfits/casual.vrm"
       }
     },
     "bomi": {
@@ -56,7 +58,9 @@
       "built_by": "tools/idolforge/build_idols.py",
       "outfits": {
         "stage_dress": "assets/characters/bomi/outfits/stage_dress.vrm",
-        "cyber_suit": "assets/characters/bomi/outfits/cyber_suit.vrm"
+        "cyber_suit": "assets/characters/bomi/outfits/cyber_suit.vrm",
+        "academy": "assets/characters/bomi/outfits/academy.vrm",
+        "casual": "assets/characters/bomi/outfits/casual.vrm"
       }
     },
     "haeon": {

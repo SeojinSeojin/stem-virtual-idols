@@ -17,3 +17,4 @@ characters-20261202	haeon-hair-v2-20261202.tar	90fd191788f63a01e07544748b42a5011
 characters-20261202	men-faces-v2-20261202.tar	a40241bfb0330a282a771669c592b79c3675825d7476199a7b2f0e476670b190	tar	core	HAEON/YUL v2 faces (sculpted geometry, re-derived morphs, skin/lip/liner textures) + all 6 outfits, QA sheets, generator sources; supersedes earlier haeon/yul files
 song-inputs-new	00-GradientDescent.audio.mp3	371356e2fb890511ff783b3d2122699ba231437c2c098612455061cbb93d063c	song	core	original upload (immutable)
 song-inputs-new	00-GradientDescent.lyrics.txt	b7ae215786cd6e0d50fb9b9c28cc66310fe04222cf14ee1b8d297d9ea5aad23d	song	core	original upload (immutable)
+characters-20261202	fem-academy-casual-20261202.tar	c287cdb6cf612b8e37af593067df47edf051383c8db341fc2417eb218fe472b9	tar	core	SEOL/BOMI academy + casual outfits (wardrobe.py)

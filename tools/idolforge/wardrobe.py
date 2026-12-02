@@ -47,6 +47,18 @@ OUTFITS = {
         mood='cool, powerful, futuristic: rap, drops, neon/black/holo sets',
         coverage=['bodysuit'],                              # opaque under-layer fills the chest/side/midriff cut-outs
     ),
+    'academy': dict(
+        donor='assets/characters/shino/model.vrm',         # VRoid Sendagaya Shino school uniform (VRoid Hub license)
+        label='Academy uniform',
+        mood='neat, studious: presenter scenes beside boards, classroom/library sets',
+        coverage=['tights'],                                # short pleated skirt: opaque dark tights + runtime shorts
+    ),
+    'casual': dict(
+        donor='assets/sources/avatarsample_e.vrm',          # VRoid AvatarSample_E cottage one-piece (VRoid Hub license)
+        label='Casual cottage dress',
+        mood='soft, everyday: narrative scenes (library, garden, street, window)',
+        coverage=[],
+    ),
 }
 
 # Per character: identity source + one colourway per outfit (hue maps keep each member's signature colour).
@@ -61,6 +73,8 @@ CHARACTERS = {
         looks={
             'stage_dress': dict(recolor=[(325, 222, 40), (270, 232, 25)], sparkle='#bcd0ff'),   # pink -> cobalt/sky, lilac -> periwinkle
             'cyber_suit': dict(recolor=[(190, 218, 30)], sparkle='#a9c4ff'),                    # cyan -> cobalt blue
+            'academy': dict(recolor=[(195, 222, 30)], sparkle=None),                          # sky bow -> cobalt; navy vest kept
+            'casual': dict(recolor=[(95, 226, 45)], sparkle=None),                            # spring green -> sky/cobalt
         }),
     'bomi': dict(
         identity='assets/characters/bomi/model.vrm',      # light-brown C-curl bob, centre-parted bangs, brown eyes
@@ -69,6 +83,8 @@ CHARACTERS = {
         looks={
             'stage_dress': dict(recolor=[], sparkle='#ffd6e4'),                                 # the preset's own rose/cream
             'cyber_suit': dict(recolor=[(200, 335, 45)], sparkle='#ffc4dc'),                   # cyan/blue -> rose pink
+            'academy': dict(recolor=[(228, 345, 50), (195, 335, 30)], sparkle=None),          # navy vest -> wine rose, bow -> pink
+            'casual': dict(recolor=[(95, 345, 45)], sparkle=None),                            # spring green -> rose
         }),
 }
 
@@ -270,7 +286,25 @@ def paint_skin_layer(B, vmask, color_fn):
         ops.recolor_texture_of(g, mi, prop, comp, cache)
 
 
-COVERAGE = {'bodysuit': cover_bodysuit}
+def cover_tights(g, color='#1b1a24', alpha=0.94):
+    """opaque school tights: every leg/hip skin texel from just above the hip joint down to the ankle, in a dark
+    knit colour with a soft sheen along the shin/thigh fronts (keeps the leg shape readable). Covers the short
+    uniform skirt's whole under-area in addition to the renderer's safety shorts."""
+    B = garments.Body(g)
+    hip = B.b('J_Bip_C_Hips')[1]
+    legs = np.array([B.has(i, 'UpperLeg', 'LowerLeg', 'Foot', 'Hips') for i in range(len(B.P))])
+    m = legs & (B.P[:, 1] < hip + 0.03)
+    col = np.array(ops.hex_rgb(color))
+    def fn(tx):
+        n = len(tx['p'])
+        front = np.clip(-tx['n'][:, 2], 0, 1) ** 2                      # sheen on surfaces facing forward
+        rgb = np.clip(col[None, :] + 0.07 * front[:, None], 0, 1)
+        return np.concatenate([rgb, np.full((n, 1), alpha)], 1)
+    paint_skin_layer(B, m, fn)
+    print(f'  tights on {int(m.sum())} leg verts')
+
+
+COVERAGE = {'bodysuit': cover_bodysuit, 'tights': cover_tights}
 
 
 def build(cid, outfit):
