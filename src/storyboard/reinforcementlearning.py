@@ -76,7 +76,7 @@ MOODS["rl_rest"] = dict(MOODS["rl_lesson"], glow="#ffd25e", glowAmt=0.3, rimA="#
 MOODS["rl_hit"] = dict(MOODS["rl_lesson"], beatAmt=1.0, particles=1.0)
 MOODS["rl_roof"] = dict(MOODS["final"], **base, skyTop="#0a0526", skyHorizon="#6a2070", glow="#ffd25e", glowAmt=0.55, fog="#1c0c36", fogDensity=0.008, key=2.7, hemi=1.4, rim=2.1, rimA="#ff4fb0", rimB="#ffd25e", particles=1.2, beatAmt=1.0)
 MOODS["rl_dip"] = dict(MOODS["rl_roof"], glow="#ff5a6e", rimA="#ff5a6e", beatAmt=0.4, particles=0.6)
-MOODS["rl_vault"] = dict(MOODS["rl_roof"], glowAmt=0.85, particles=1.5)
+MOODS["rl_vault"] = dict(MOODS["rl_roof"], glowAmt=0.5, particles=1.1, fogDensity=0.005)  # v1 glowAmt 0.85 washed out faces at the vault
 MOODS["rl_end"] = dict(MOODS["rl_vault"], beatAmt=0.0, particles=0.8)
 
 moods, shots, inserts, tags, flashes, fades, rings, letterbox, orbs, whips, spectacle = ([] for _ in range(11))
@@ -352,7 +352,7 @@ mv("bomi", 38.406, 40.031, "idle", arms="holdL", yaw=PI - 0.6, face=[[0, "bright
 for w in ("seol", "yul"): mv(w, 36.78, 40.031, "idle", look="bomi", face="smile")
 ev("meter", 38.6, 39.9, **{"from": 0.22, "to": 0.62})
 mood(38.406, "rl_roof", 0.4)
-reward(38.7, [3.4, 0.6, -4.5], to=[3.4, 3.8, -4.5], n=20, dur=1.2)
+reward(38.7, [4.6, 0.6, -9.5], to=[4.6, 3.8, -9.5], n=20, dur=1.2)
 shot(38.406, 40.031, ROOF, cam([0.28, 1.25, -1.25], 205, 10, 2.7, 36, shake=0.25))
 tag(38.45, 40.0, "COST NOW, RETURN LATER", "지금의 손해가 내일의 리턴", "gold", formula="−1 + 0.9·0 + 0.81·10 = 7.1")
 # RL-26 the Reward Vault rotates open, ring by ring; EXPLORE 8 at full energy in a diamond

@@ -57,6 +57,13 @@ Evidence paths are under `output/01-backpropagation/` and `output/02-attention/`
 - `armLimited` counts are high (the limiter actively clamps). Poses are clamped, not authored to be in range.
 
 ## Evidence log
+### 강화학습 boys-only variant (2026-12-02, HAEON + YUL)
+- Owner request: a version with only the boys. `songs/00-reinforcementlearning-boys/` (cast haeon + yul; wardrobe casual → academy 13.886 → stage 33.506). `audio.mp3` is a relative symlink to `../00-reinforcementlearning/audio.mp3` (same immutable file, sha256 1642aacd…; restore the RL audio first).
+- Storyboard derived by `src/storyboard/duo_variant.py` from the four-member storyboard: per scene, HAEON and YUL take the roles that carry it (HAEON = explorer / the one who fails and is helped; YUL = exploiter, planner, helper). Cameras, words, rewards, gazes and sung lines are retargeted; every role switch is on a cut. Re-run it after any change to `reinforcementlearning.py`.
+- **V (stills)** `output/00-reinforcementlearning-boys/stills/v1…v5`: 28 landscape timestamps. Found and fixed (affects both versions): the RETURN meter stood beside the members at the vault and its gold column plus bloom washed out faces (moved to x 4.6, z −9.5, glow lowered); the vault rings/core/door were dimmed; rl_vault mood glow 0.85 → 0.5.
+- The four-member `full_v1.mp4` and Shorts were rendered **before** this vault fix (hazier finale, 40–47.5 s). Re-render pending.
+- 1080p / Shorts for the boys version: not rendered yet (GPU in use by the GD re-render).
+
 ### 강화학습 (RL) v1 preview (2026-12-02, BOMI + SEOL + HAEON + YUL)
 - Implemented: `props_rl.js`, `hud_rl.js`, `rlmath.js`, `reinforcementlearning.py`, routines `rlexplore8`/`rlreturn8`. Rendered from an isolated bundle (scratch root), so the shared `dist/bundle.js` used by the NT/GD 1080p chain was never rebuilt mid-render.
 - **Inspected stills** (960×540, `stills/v1…v5`), with fixes: opaque corridor walls blocked shots (now rails); floor arrows inverted; the −1 door and members occluding TEACH shots; `goto` takes one step per beat, so long moves fell short (re-laid); the stair sit used the wrong reference (`sit` is measured from the ground under the root); fireworks out of frame (now placed from the camera); BOMI's eye-shading hand covered her face (replaced by a point).

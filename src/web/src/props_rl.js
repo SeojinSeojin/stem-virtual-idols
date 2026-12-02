@@ -47,7 +47,7 @@ function meter(h = 5.0) {
   const top = label('RETURN', C.gold, 0.5); top.position.set(0, h + 0.45, 0); g.add(top);
   const base = cyl(0.6, 0.7, 0.2, std('#1a1830', { metalness: 0.7, roughness: 0.3 }), 0, 0.1, 0, 32); g.add(base);
   const hl = halo(C.gold, 3.2, 0.0); g.add(hl);
-  g.userData.set = (u, dip = 0) => { u = Math.max(0.02, Math.min(1, u)); fill.scale.y = u * h; fill.position.y = u * h / 2; fillMat.color.set(dip > 0.01 ? C.red : C.gold).multiplyScalar(1.6 + 1.2 * dip); hl.position.y = u * h; hl.material.opacity = 0.35 + 0.4 * u; hl.material.color.set(dip > 0.01 ? C.red : C.gold); };
+  g.userData.set = (u, dip = 0) => { u = Math.max(0.02, Math.min(1, u)); fill.scale.y = u * h; fill.position.y = u * h / 2; fillMat.color.set(dip > 0.01 ? C.red : C.gold).multiplyScalar(1.25 + 1.2 * dip); hl.position.y = u * h; hl.material.opacity = 0.2 + 0.25 * u; hl.material.color.set(dip > 0.01 ? C.red : C.gold); };
   g.userData.set(0); return g;
 }
 function doorFrame(color) {
@@ -73,7 +73,7 @@ export const stairH = (x, z) => (x < STAIRS.x && Math.abs(z) < STAIRS.len / 2 ? 
 export function buildRL(W) {
   const r = rng(4242), S = W.sets;
   Object.assign(W.envMap, { rl_city: 'stage', rl_grid: 'stage', rl_roof: 'stage' }); // 'stage' = neon skyline without the floating shards
-  Object.assign(W.bloomMap, { rl_city: 0.95, rl_grid: 1.0, rl_roof: 0.92 });
+  Object.assign(W.bloomMap, { rl_city: 0.95, rl_grid: 1.0, rl_roof: 1.0 });
 
   // ---------- reward particle pool (shared; lives in the song-world root, visible in every set) ----------
   const PN = 90, parts = [];
@@ -150,11 +150,11 @@ export function buildRL(W) {
     const spur = box(1.6, 0.1, 1.6, std('#151236', { metalness: 0.5 }), -2.4, -0.05, -1.5); g.add(spur);
     const coin = cyl(0.25, 0.25, 0.05, glow(C.gold, 2.0), -2.4, 0.9, -1.5, 24); coin.rotation.x = Math.PI / 2; g.add(coin);
     const cl = label('+1', C.gold, 0.32); cl.position.set(-2.4, 1.45, -1.5); g.add(cl);
-    const met = meter(6.0); met.position.set(3.4, 0, -4.5); g.add(met);
+    const met = meter(6.0); met.position.set(4.6, 0, -9.5); g.add(met);  // outside the members' path so its glow can't flood close shots
     // the Reward Vault: three gold rings that unlock, then the door (disc) slides apart
     const V0 = new THREE.Group(); V0.position.set(0, 3.2, ROOF.vaultZ); g.add(V0);
     const rings = [3.6, 2.9, 2.2].map((rr, i) => { const m = new THREE.Mesh(new THREE.TorusGeometry(rr, 0.12, 12, 96), glow(C.gold, 1.4)); V0.add(m); return m; });
-    const halves = [-1, 1].map((sd) => { const m = new THREE.Mesh(new THREE.CircleGeometry(2.1, 64, sd < 0 ? Math.PI / 2 : -Math.PI / 2, Math.PI), std('#b8902a', { metalness: 0.9, roughness: 0.25, emissive: '#5a3a00', emissiveIntensity: 0.6 })); V0.add(m); return m; });
+    const halves = [-1, 1].map((sd) => { const m = new THREE.Mesh(new THREE.CircleGeometry(2.1, 64, sd < 0 ? Math.PI / 2 : -Math.PI / 2, Math.PI), std('#b8902a', { metalness: 0.9, roughness: 0.25, emissive: '#5a3a00', emissiveIntensity: 0.25 })); V0.add(m); return m; });
     const core = halo('#fff2c0', 9.0, 0); core.position.z = -0.6; V0.add(core);
     const frameV = box(9.0, 9.0, 0.5, std('#141030', { metalness: 0.6, roughness: 0.4 }), 0, 0, -0.4); V0.add(frameV);
     const treasure = []; for (let k = 0; k < 40; k++) { const h = halo(k % 3 ? C.gold : '#fff6d8', 0.25 + r() * 0.35, 0); h.position.set((r() - 0.5) * 7, (r() - 0.5) * 6, -1 - r() * 6); V0.add(h); treasure.push({ h, s: [r(), r()] }); }
@@ -175,7 +175,7 @@ export function buildRL(W) {
         let p = at.clone().add(V(Math.cos(ang) * rad, (c2 - 0.3) * 0.8 + u * (to ? 0 : 1.2) * (0.5 + d), Math.sin(ang) * rad));
         if (to) p.lerp(to, smooth((u - 0.15 - 0.3 * d) / 0.55));
         P.h.visible = true; P.h.position.copy(p); P.h.scale.setScalar((0.08 + 0.1 * d) * (1 + 0.6 * bp));
-        P.h.material.color.set(e.color ? (C[e.color] || e.color) : C.gold); P.h.material.opacity = Math.sin(Math.min(1, u) * Math.PI) * 0.95;
+        P.h.material.color.set(e.color ? (C[e.color] || e.color) : C.gold); P.h.material.opacity = Math.sin(Math.min(1, u) * Math.PI) * 0.7;
       }
     }
     for (; pi < PN; pi++) parts[pi].h.visible = false;
@@ -219,11 +219,11 @@ export function buildRL(W) {
       const Rf = W.rlRoof; meterAt(Rf.met);
       Rf.coin.rotation.z = envT * 2; Rf.coin.position.y = 0.9 + 0.05 * Math.sin(envT * 3);
       const ve = sw.evLast('vault', t), vu = ve ? (t - ve.t0) / Math.max(0.01, ve.t1 - ve.t0) : 0;
-      Rf.rings.forEach((m, i) => { const un = smooth(vu * 4 - i); m.rotation.z = envT * (0.2 + i * 0.15) * (i % 2 ? -1 : 1) + un * Math.PI * (i + 1); m.material.color.set(C.gold).multiplyScalar(1.3 + 1.5 * un + 0.4 * bp); });
+      Rf.rings.forEach((m, i) => { const un = smooth(vu * 4 - i); m.rotation.z = envT * (0.2 + i * 0.15) * (i % 2 ? -1 : 1) + un * Math.PI * (i + 1); m.material.color.set(C.gold).multiplyScalar(0.9 + 0.5 * un + 0.2 * bp); });
       const op = smooth(vu * 2 - 1.2);
       Rf.halves.forEach((m, i) => { m.position.x = (i ? 1 : -1) * op * 2.4; });
-      Rf.core.material.opacity = 0.7 * op; Rf.core.scale.setScalar(9 + 3 * bp);
-      Rf.treasure.forEach(({ h, s }) => { h.material.opacity = op * (0.5 + 0.5 * Math.sin(envT * (1 + s[0] * 2) + s[1] * 9)); h.position.y += Math.sin(envT + s[0] * 9) * 0.002; });
+      Rf.core.material.opacity = 0.22 * op; Rf.core.scale.setScalar(9 + 3 * bp);
+      Rf.treasure.forEach(({ h, s }) => { h.material.opacity = op * 0.6 * (0.5 + 0.5 * Math.sin(envT * (1 + s[0] * 2) + s[1] * 9)); h.position.y += Math.sin(envT + s[0] * 9) * 0.002; });
     }
   }
   const ground = (set, x, z) => (set === 'rl_grid' ? stairH(x, z) : 0);

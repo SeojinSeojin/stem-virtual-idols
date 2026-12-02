@@ -267,16 +267,16 @@
    "skyTop": "#0a0526",
    "skyHorizon": "#6a2070",
    "glow": "#ffd25e",
-   "glowAmt": 0.85,
+   "glowAmt": 0.5,
    "fog": "#1c0c36",
-   "fogDensity": 0.008,
+   "fogDensity": 0.005,
    "key": 2.7,
    "hemi": 1.4,
    "rim": 2.1,
    "rimA": "#ff4fb0",
    "rimB": "#ffd25e",
    "gridAmt": 0.0,
-   "particles": 1.5,
+   "particles": 1.1,
    "bloom": 1.0,
    "netAmt": 0.0,
    "beatAmt": 1.0
@@ -288,9 +288,9 @@
    "skyTop": "#0a0526",
    "skyHorizon": "#6a2070",
    "glow": "#ffd25e",
-   "glowAmt": 0.85,
+   "glowAmt": 0.5,
    "fog": "#1c0c36",
-   "fogDensity": 0.008,
+   "fogDensity": 0.005,
    "key": 2.7,
    "hemi": 1.4,
    "rim": 2.1,
@@ -4220,14 +4220,14 @@
    "type": "reward",
    "t0": 38.7,
    "at": [
-    3.4,
+    4.6,
     0.6,
-    -4.5
+    -9.5
    ],
    "to": [
-    3.4,
+    4.6,
     3.8,
-    -4.5
+    -9.5
    ],
    "n": 20,
    "dur": 1.2
