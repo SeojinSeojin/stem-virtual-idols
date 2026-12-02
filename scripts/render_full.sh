@@ -46,7 +46,7 @@ main() {
   local FINAL="$OUT/$TAG.mp4" LENALL
   LENALL=$(python3 -c "print(f'{$T1-$T0:.3f}')")
   ffmpeg -nostdin -v error -y -i "$CDIR/video.mp4" -ss "$T0" -t "$LENALL" -i "$WAV" -map 0:v -map 1:a -c:v copy -c:a aac -b:a 320k \
-    -shortest -movflags +faststart "$FINAL.part.mp4" </dev/null
+    -movflags +faststart "$FINAL.part.mp4" </dev/null
   media_ok "$FINAL.part.mp4" "$W" "$H" "$LENALL" audio || { echo "final mux failed verification" >&2; exit 1; }
   mv "$FINAL.part.mp4" "$FINAL"
   ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate:format=duration -of compact "$FINAL" </dev/null

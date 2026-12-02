@@ -18,7 +18,8 @@ import { Props } from './props.js';
 import { Spectacle } from './spectacle.js';
 import { ATTN_PANELS } from './hud_attn.js';
 import { TokenWorld } from './tokenworld.js';
-Object.assign(PANELS, ATTN_PANELS);
+import { SongWorld, SONG_PANELS } from './songworld.js';
+Object.assign(PANELS, ATTN_PANELS, SONG_PANELS);
 
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
@@ -115,6 +116,9 @@ async function init(cfg) {
   { const P = S.gd[S.gd.length - 1]; S.props = new Props(S.scene, { board: S.sb.world, valleyGround: { h: vg, center: [V0.group.position.x + P[0] * V0.S, V0.group.position.z + P[1] * V0.S] } }); }
   S.spec = new Spectacle(S.scene);
   S.tokens = new TokenWorld(S.scene);
+  // song-specific worlds (Next Token / Gradient Descent): sets, fixtures, hand-carried words; ground 'sw'
+  S.songWorld = new SongWorld(S.scene, S.sb);
+  S.grounds.sw = (x, z) => S.songWorld.groundAt(x, z);
   // cast
   // cast + wardrobe: one Idol per (member, outfit) with identical choreography; dressAt(t) shows the active
   // one. Outfit changes (song cast.json "wardrobe") must land on a shot cut, so a costume never pops mid-shot.
@@ -389,8 +393,9 @@ function update(t, dt) {
   const setName = valley ? 'valley' : (shot.set || 'neon');
   S.setName = setName;
   const lightFloor = setName === 'white' || setName === 'pink';
-  const ownFloor = ['classroom', 'garden', 'library', 'theatre', 'prism', 'layers', 'dawn'].includes(setName);
-  w.floor.visible = !valley && !lightFloor && !ownFloor; w.net.group.visible = !valley && !['black', 'white', 'classroom', 'garden'].includes(setName) && S.sb.world !== 'attention';
+  const swSet = S.songWorld.owns(setName);
+  const ownFloor = swSet || ['classroom', 'garden', 'library', 'theatre', 'prism', 'layers', 'dawn'].includes(setName);
+  w.floor.visible = !valley && !lightFloor && !ownFloor; w.net.group.visible = !valley && !['black', 'white', 'classroom', 'garden'].includes(setName) && S.sb.world !== 'attention' && !swSet && S.sb.world !== 'nexttoken' && S.sb.world !== 'gradient';
   S.setP.cove.visible = lightFloor; S.setP.cove.material.color.set(setName === 'pink' ? '#ffd3e6' : '#f4f1f8');
   const gc = V(); Object.values(S.idols).forEach((i) => gc.add(i.root.position)); gc.multiplyScalar(1 / Object.keys(S.idols).length);
   S.setP.pool.visible = S.setP.cone.visible = setName === 'black';
@@ -403,6 +408,7 @@ function update(t, dt) {
     sh.visible = lightFloor || ownFloor; sh.position.set(idol.root.position.x, 0.006, idol.root.position.z); sh.scale.set(0.9, 0.9, 0.9);
   }
   S.bloom.threshold = setName === 'library' ? 1.2 : setName === 'dawn' ? 1.1 : setName === 'white' ? 1.4 : setName === 'classroom' ? 1.3 : setName === 'garden' ? 1.15 : setName === 'pink' ? 1.05 : 0.92;
+  if (swSet && S.songWorld.bloomThreshold(setName) !== undefined) S.bloom.threshold = S.songWorld.bloomThreshold(setName);
   w.valley.group.visible = valley; w.plat.visible = valley; w.platRing.visible = valley;
   for (const h of Object.values(S.holos || {})) h.holo.mesh.visible = !valley;
   w.sky.material.uniforms.top.value.copy(mood.skyTop); w.sky.material.uniforms.horizon.value.copy(mood.skyHorizon);
@@ -476,10 +482,11 @@ function update(t, dt) {
     if (e.type === 'awaken' && t >= e.t0) awaken = Math.max(awaken, Math.min(smooth((t - e.t0) / (e.ramp ?? 2.5)), 1 - smooth((t - e.t1) / 1.0)));
     if (e.type === 'bloom' && t >= e.t0) bloomV = Math.max(bloomV, smooth((t - e.t0) / (e.t1 - e.t0)));
   }
-  S.env.update(envT, { zone: shot.zone, setName: S.setName, bp, burst, H: S.H, fog: S.scene.fog.color, glow: mood.rimB, camera: S.camera, wave, waveC, awaken });
+  S.env.update(envT, { zone: shot.zone, setName: swSet ? (S.songWorld.envSet(setName) || 'black') : S.setName, bp, burst, H: S.H, fog: S.scene.fog.color, glow: mood.rimB, camera: S.camera, wave, waveC, awaken });
   const propSet = valley ? 'valley' : ({ holo: 'lab', stage: 'stage', classroom: 'classroom', garden: 'garden', pink: 'pink', white: 'white', library: 'library', theatre: 'theatre', prism: 'prism', layers: 'layers', dawn: 'dawn', iris: 'iris' })[setName];
   S.props.update(envT, S.cfg.debugShorts ? null : propSet, shot.anchor || [0, 0, 0], S.camera, { bloom: bloomV, bp, archAmt, spotQ: shot.spotQ, pick: (S.sb.pick && t > S.sb.pick.t0) ? Math.min(1, (t - S.sb.pick.t0) / 0.6) * Math.min(1, Math.max(0, (S.sb.pick.t1 - t) / 0.4)) : 0 }); // coverage scans: no green props (grass/trees) can count as shorts pixels
   S.spec.update(t, S.sb.spectacle, { H: S.H, camera: S.camera });
+  S.songWorld.update(t, { setName, anchor: shot.anchor, camera: S.camera, bp, idols: S.idols, envT, hide: !!S.cfg.debugShorts });
   S.tokens.update(t, S.sb.tokens, S.camera, (who, tt) => { // feet centre from the deterministic foot plan
     const ids = who === 'group' ? Object.keys(S.idols) : [who]; let x = 0, z = 0;
     for (const id of ids) { const P = S.idols[id].choreo.plan, a = P.footAt('L', tt).pos, b = P.footAt('R', tt).pos; x += (a[0] + b[0]) / 2; z += (a[1] + b[1]) / 2; }
@@ -540,7 +547,7 @@ function composite(t, info) {
     else { pw = port ? W * 0.94 : W * 0.8; ph = port ? pw * 0.82 : H * 0.66; px = (W - pw) / 2; py = port ? H * 0.2 : H * 0.08; }
     const p = clamp((t - ins.t0) / (ins.t1 - ins.t0));
     const sc = s * (port ? 0.95 : teach ? 0.98 : 1.25);
-    drawPanel(ctx, px + (1 - smooth(ia)) * 30 * s, py, pw, ph, sc, ins.panel, p, ins);
+    if (!S.cfg.noHud) drawPanel(ctx, px + (1 - smooth(ia)) * 30 * s, py, pw, ph, sc, ins.panel, p, ins);
     ctx.restore();
   }
   // letterbox for cinematic moments
@@ -609,6 +616,7 @@ async function frame(t, opts = {}) {
   dressAt(t);
   const info = update(t, dt);
   poseAll(t, dt);
+  S.songWorld.post(t, { setName: S.setName, camera: S.camera, bp: info.bp, idols: S.idols, hide: !!S.cfg.debugShorts });
   S.fx.update(t, S.idols, { orbs: S.sb.orbs, camera: S.camera });
   S.qa.frames++;
   if (opts.warm) return;

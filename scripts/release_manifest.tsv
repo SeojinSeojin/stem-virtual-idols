@@ -1,0 +1,33 @@
+# Private artifacts (SeojinSeojin/stem-virtual-idols-artifacts). scripts/restore_release.sh reads this file.
+# tag	asset	sha256	kind	group	description
+# kind: tar = extract into the checkout (data filter); song = copy to songs/<id>/<file> (asset name "<id>.<file>"); file = download only
+# group: core (default restore), extra (--all), media (--media; large old videos/caches)
+render-inputs-6564d56	render-inputs-6564d56.tar	473341441e88f24f009df17a2c258a829ec5a787c6f3950a691c980a9f71f8b8	tar	core	original audio (01/02), 7 base VRMs, cues/SRTs
+render-inputs-6564d56	wardrobe-bomi-seol-bcf2044.tar	2fffe9cf3f231a32aae6281df23301086bd94fe7442dc89db7a34bb90dc3eb9d	tar	core	SEOL/BOMI stage_dress + cyber_suit outfits, wardrobe QA
+render-inputs-6564d56	men-haeon-yul-20261202.tar	9fec695a5f00f4073bcc41d17ed49c677ba1f65af646c57f7929b1706c217165	tar	core	HAEON/YUL models + stage/academy/casual outfits, hairsample_male source, men QA
+render-inputs-6564d56	latest-design.tar	caa4e39e07188692d17c1624af777400eacc1b007053698ded5e418463a32fd0	file	extra	older idolforge design snapshot (do not extract over newer files)
+render-inputs-6564d56	project-priority.tar	06f99d6cd1754f425209fffdff77cbde7974903d39928ed976206e2965ecb885	file	extra	recovery snapshot of an older source tree + QA stills
+render-inputs-6564d56	design-scratch.tar	37de5f033a2c3da323d6efbe45d225c7b43366bf850e4ed6c77810d9e7a577de	file	extra	scratchpad design experiments
+render-inputs-6564d56	lookbook-analysis.tar	b0a2ba7c5c47e4a83ec1da5fbc11abb642335689a848d550bce5b462a84013ad	file	extra	lookbook v3 + transcriptions
+render-inputs-6564d56	videos.tar	4eb5f52c035828d40eb628a232945c4a29ee99a86d99f35642145c3ca5b95911	file	media	previous completed videos
+render-inputs-6564d56	attention-full-v2.mp4	02cf0cf9c9b7058d9b7699165e9711a78a8287671862e72617c30e260926bd75	file	media	Attention v2 full render
+song-inputs-new	00-nexttoken.audio.mp3	28a61cacc0b336ad693481ea2c2abf0b336440f184fe7bfa2849f9f7f9f1cbb9	song	core	original upload (immutable)
+song-inputs-new	00-nexttoken.lyrics.txt	00a282ac5d3c40478e95fcc5e022de9080fcb435460e6c0c4f2fe6adb06f4f6f	song	core	original upload (immutable)
+characters-20261202	haeon-hair-v2-20261202.tar	90fd191788f63a01e07544748b42a5011abe90899fbd4758211e450c0de8d406	tar	core	HAEON v2 hair (long soft layered bangs): model + stage/academy/casual outfits, QA sheets; supersedes the haeon files in men-haeon-yul
+characters-20261202	men-faces-v2-20261202.tar	a40241bfb0330a282a771669c592b79c3675825d7476199a7b2f0e476670b190	tar	core	HAEON/YUL v2 faces (sculpted geometry, re-derived morphs, skin/lip/liner textures) + all 6 outfits, QA sheets, generator sources; supersedes earlier haeon/yul files
+song-inputs-new	00-GradientDescent.audio.mp3	371356e2fb890511ff783b3d2122699ba231437c2c098612455061cbb93d063c	song	core	original upload (immutable)
+song-inputs-new	00-GradientDescent.lyrics.txt	b7ae215786cd6e0d50fb9b9c28cc66310fe04222cf14ee1b8d297d9ea5aad23d	song	core	original upload (immutable)
+characters-20261202	fem-academy-casual-20261202.tar	c287cdb6cf612b8e37af593067df47edf051383c8db341fc2417eb218fe472b9	tar	core	SEOL/BOMI academy + casual outfits (wardrobe.py)
+characters-20261202	men-faces-v3-20261202.tar	2e1a0fc7e6dae1f33e539e8ebe1bec0e01eb3ba7321e07ab9104ce0a8ce240bd	tar	core	HAEON/YUL faces v3 (distinct base heads, makeup) + HAEON airy hair v3; models, outfits, generator sources
+characters-20261202	men-faces-v2-pre-v3-20261202.tar	b150567fffd8ef73b09c4e8920eca69f99c1b520f6e0972f7af27fb2c08fe518	tar	extra	HAEON/YUL v2 models preserved before the v3 redesign
+characters-20261202	yul-chin-v3_1-20261202.tar	d8390c4000a8e19ad0f80189a3588024e9079c95097786f4e3faa663c682152e	tar	core	YUL chin v3.1 (wider, blunter tip); model, outfits, men.py
+song-inputs-new	00-reinforcementlearning.audio.mp3	1642aacd9f3bafce216014e79d0b178bcc0cf86094026e5f526badcdd54513e6	song	core	original upload (immutable)
+song-inputs-new	00-reinforcementlearning.lyrics.txt	fe060cfc53868ad5622f070d6bc6f6130d07239bae3ae32c69349bce41acdc5d	song	core	original upload (immutable)
+renders-20261202	00-nexttoken.full_v1.mp4	19f53fd2eabd433492740c66915fd4b53e4deeee05d228bda06cb8f90396b92d	file	media	Next Token v1 renders: 1080p MV, 960x540 preview, 1080x1920 Shorts
+renders-20261202	00-nexttoken.nt-finale.mp4	dc9f338fb44c21399321ab9692d1534fb432f7908b4dabf1dc435d2f9df4d14e	file	media	Next Token v1 renders: 1080p MV, 960x540 preview, 1080x1920 Shorts
+renders-20261202	00-nexttoken.nt-opening.mp4	5db47aaea635ffd212780a54e6ed7569f8377ec3570849ccef2deb9771d1c7f1	file	media	Next Token v1 renders: 1080p MV, 960x540 preview, 1080x1920 Shorts
+renders-20261202	00-nexttoken.preview.mp4	4fbeadf30e0035853bf3c416574dd6c690d825490d364a7b0a6aea5eabb1242d	file	media	Next Token v1 renders: 1080p MV, 960x540 preview, 1080x1920 Shorts
+renders-20261202	00-GradientDescent.full_v3.mp4	7cba81ad10dda777feb570adca11443e9d4ae9ec7592edac12dd77e8707d929e	file	media	Gradient Descent v3 renders: 1080p MV, 960x540 preview, 1080x1920 Shorts
+renders-20261202	00-GradientDescent.gd-valley.mp4	84da832f13deaaf8c8425641cea091a714ea5b0467f728534d7675a004dbebaf	file	media	Gradient Descent v3 renders: 1080p MV, 960x540 preview, 1080x1920 Shorts
+renders-20261202	00-GradientDescent.gd-optimizers.mp4	c9e251f600df468285fc1b5bff5460940a08082183362015c1b147ab783e8ef5	file	media	Gradient Descent v3 renders: 1080p MV, 960x540 preview, 1080x1920 Shorts
+renders-20261202	00-GradientDescent.preview.mp4	d55418c044762d64fbe9edeeea83d776cbb797e58f5477f31c39a05a65c19e30	file	media	Gradient Descent v3 renders: 1080p MV, 960x540 preview, 1080x1920 Shorts

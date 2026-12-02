@@ -32,6 +32,7 @@ const A = {
   OVER: [0.02, 0.92, 0.36], CROSS: [-0.5, -0.32, 0.58], TEMPLE: [-0.12, 0.22, 0.42], CHIN: [-0.28, -0.12, 0.5],
   BACKUP: [0.75, 0.45, -0.1], CLAP: [-0.3, -0.25, 0.62], HIGHFWD: [0.1, 0.6, 0.78],
 };
+const HIPF = [0.36, -0.5, 0.22];
 const POLE = { out: [0.92, -0.25, -0.22], down: [0.3, -0.9, -0.2], back: [0.4, -0.3, -0.9], up: [0.5, 0.5, -0.6], fwd: [0.4, -0.5, 0.6] };
 export const HS = { // finger curls [thumb, index, middle, ring, little]
   relax: [0.25, 0.25, 0.32, 0.38, 0.45], open: [0.0, 0.02, 0.02, 0.04, 0.06], fist: [0.8, 1, 1, 1, 1],
@@ -124,6 +125,41 @@ export const ROUTINES = {
       k(7, { l: A.CLAP, r: M(A.CLAP), ls: 'open', rs: 'open', hy: -0.05 }),
     ],
   },
+  // (RL routines twist the chest; a hand at the hip sits slightly forward so the upper arm stays in front of the torso)
+  // 강화학습 (RL) EXPLORE 8: 1 shade the eyes, look left (searching) -> 2 branch the arms (one up-left, one down-right),
+  // step left -> 3 shade the eyes, look right -> 4 branch the other way, step right -> 5 decide: step forward and point
+  // (the action) -> 6 pull the reward light in to the chest -> 7 open up -> 8 hit: high forward reach.
+  rlexplore8: {
+    n: 8, travel: [0, 0],
+    steps: [[1, 'L', [0.34, 0]], [3, 'R', [-0.34, 0]], [4, 'L', [0.06, 0.24]], [5, 'R', [-0.06, 0.24]], [7, 'L', [0.0, 0.1]]],
+    keys: [
+      k(0, { l: HIPF, r: M(A.TEMPLE), ls: 'relax', rs: 'open', ch: [0, 0.18, 0], hd: [-0.05, 0.42, 0], hy: -0.03 }),
+      k(1, { l: [0.55, 0.62, 0.45], r: M([0.42, -0.6, 0.62]), ls: 'point', rs: 'open', lp: POLE.out, ch: [0, 0.24, 0.08], hd: [-0.08, 0.35, 0.06], hx: 0.05 }),
+      k(2, { l: A.TEMPLE, r: M(HIPF), ls: 'open', rs: 'relax', ch: [0, -0.18, 0], hd: [-0.05, -0.42, 0], hy: -0.03 }),
+      k(3, { l: [0.42, -0.6, 0.62], r: M([0.55, 0.62, 0.45]), ls: 'open', rs: 'point', rp: M(POLE.out), ch: [0, -0.24, -0.08], hd: [-0.08, -0.35, -0.06], hx: -0.05 }),
+      k(4, { l: HIPF, r: M(A.FWD), ls: 'relax', rs: 'point', rp: M(POLE.down), ch: [0.08, -0.06, 0], sp: [0.06, 0, 0], hd: [0.04, 0, 0] }),
+      k(5, { l: A.CHEST, r: M(A.CHEST), ls: 'soft', rs: 'soft', lp: POLE.down, rp: M(POLE.down), ch: [0.12, 0, 0], hd: [0.1, 0, 0], hy: -0.06 }),
+      k(6, { l: [0.55, 0.62, 0.45], r: M([0.55, 0.62, 0.45]), ls: 'open', rs: 'open', ch: [-0.14, 0, 0], hd: [-0.16, 0, 0] }),
+      k(7, { l: HIPF, r: M(A.HIGHFWD), ls: 'relax', rs: 'point', lp: POLE.out, ch: [-0.05, -0.1, 0], hd: [-0.1, 0, 0.1], hx: 0.03 }),
+    ],
+  },
+  // 강화학습 RETURN 8: 1 EXPLOIT straight forward reach (step in) -> 2 pull the reward to the chest -> 3 reach again with
+  // the other hand -> 4 pull -> 5 arms out to the side (the wave starts) -> 6 roll up -> 7 both over the head -> 8 the
+  // joined high pose (return grows). Members offset by a beat give the left-to-right wave.
+  rlreturn8: {
+    n: 8, travel: [0, 0],
+    steps: [[0, 'R', [-0.1, 0.26]], [1, 'R', [-0.1, 0.0]], [2, 'L', [0.1, 0.26]], [3, 'L', [0.1, 0.0]], [4, 'R', [-0.3, 0]], [6, 'L', [0.3, 0]]],
+    keys: [
+      k(0, { l: HIPF, r: M(A.FWD), ls: 'relax', rs: 'open', rp: M(POLE.down), ch: [0.06, -0.12, 0], sp: [0.08, 0, 0], hd: [0.02, -0.05, 0] }),
+      k(1, { l: HIPF, r: M(A.CHEST), ls: 'relax', rs: 'fist', rp: M(POLE.down), ch: [0.1, 0, 0], hy: -0.05 }),
+      k(2, { l: A.FWD, r: M(HIPF), ls: 'open', rs: 'relax', lp: POLE.down, ch: [0.06, 0.12, 0], sp: [0.08, 0, 0], hd: [0.02, 0.05, 0] }),
+      k(3, { l: A.CHEST, r: M(HIPF), ls: 'fist', rs: 'relax', lp: POLE.down, ch: [0.1, 0, 0], hy: -0.05 }),
+      k(4, { l: [0.82, 0.05, 0.5], r: M([0.82, 0.05, 0.5]), ls: 'open', rs: 'open', ch: [0, 0.1, 0.05], hd: [0, 0.1, 0] }),
+      k(5, { l: [0.55, 0.62, 0.45], r: M([0.82, 0.05, 0.5]), ls: 'open', rs: 'open', ch: [-0.06, -0.1, -0.05], hd: [-0.05, -0.1, 0] }),
+      k(6, { l: A.OVER, r: M([0.55, 0.62, 0.45]), ls: 'open', rs: 'open', ch: [-0.12, 0, 0], hd: [-0.12, 0, 0] }),
+      k(7, { l: A.UP, r: M(A.UP), ls: 'open', rs: 'open', ch: [-0.16, 0, 0], hd: [-0.18, 0, 0], hy: 0.02, e: 'flow' }),
+    ],
+  },
   rap8: {
     n: 8, travel: [0, 0],
     steps: [[0, 'R', [-0.3, 0.1]], [2, 'L', [0.3, 0.1]], [4, 'R', [-0.14, 0]], [6, 'L', [0.14, 0]]],
@@ -210,6 +246,7 @@ export class Choreo {
     for (const s of this.segs) {
       if (s.at) {
         const yaw = s.yaw ?? P.cur.yaw, l = P.left(yaw);
+        P.cutAt(s.t0 - 0.002);
         P.step(s.t0 - 0.002, 0.001, 'L', [s.at[0] + l[0] * stc, s.at[1] + l[1] * stc], 0);
         P.step(s.t0 - 0.002, 0.001, 'R', [s.at[0] - l[0] * stc, s.at[1] - l[1] * stc], 0);
         P.setYaw(s.t0 - 0.002, yaw, true);
@@ -283,7 +320,10 @@ export class Choreo {
           }
         }
         const endYaw = s.endYaw ?? P.cur.yaw;
-        if (bts[bi]) { P.setYaw(bts[bi], endYaw); P.settle(bts[bi] - sw * 0.4, sw, P.cur.pos, endYaw); }
+        // turn to endYaw on the next free beat, or just before the segment ends when every beat was a step
+        const tEnd = bts[bi] ?? Math.max(s.t0, s.t1 - sw * 1.2);
+        if (bts[bi] || (s.forceEnd && s.endYaw !== undefined)) { // forceEnd: opt-in (new songs), keeps older renders unchanged
+           P.setYaw(tEnd, endYaw); P.settle(tEnd - sw * 0.4, sw, P.cur.pos, endYaw); }
       } else if (s.move === 'stumble') {
         const b = bts[0] ?? s.t0;
         const c = [P.cur.pos[0] - fw[0] * 0.45, P.cur.pos[1] - fw[1] * 0.45];
@@ -388,8 +428,21 @@ export class Choreo {
       const prev = evalMove(p, { ...c, seg: p, lt: t - p.t0, lb: c.b - this.beatF(p.t0) }, this);
       up = blendPose(prev, up, smooth(c.lt / blendT));
     }
-    return { ...up, root: low.root, rootY: low.rootY, yaw: low.yaw, feet: low.feet,
+    const out = { ...up, root: low.root, rootY: low.rootY, yaw: low.yaw, feet: low.feet,
       hipY: (up.hipY || 0) - 0.04 - low.drop, hipX: low.hipX + (up.hipX || 0) };
+    // seated segments (seg.sit = seat height above the ground): the plan root is the seat, the feet slide
+    // forward and the hips drop onto the seat; eased in/out unless the neighbouring segment also sits
+    if (s.sit !== undefined) {
+      const prevSit = i > 0 && this.segs[i - 1].sit !== undefined, nextSit = i < this.segs.length - 1 && this.segs[i + 1].sit !== undefined;
+      const k = (prevSit ? 1 : smooth(c.lt / 0.55)) * (nextSit ? 1 : smooth((s.t1 - t) / 0.55));
+      const fw = this.plan.fwd(low.yaw), d = (s.footFwd ?? 0.42) * k;
+      const feet = {};
+      for (const side of ['L', 'R']) { const f = low.feet[side].slice(); f[0] += fw[0] * d; f[2] += fw[1] * d; f[1] = this.ground(s, f[0], f[2]); f[3] = 0; feet[side] = f; }
+      const seatY = s.sit + 0.09 - this.idol.rest.hipsW.y; // hip joint ~9 cm above the seat surface
+      out.feet = feet; out.hipY = lerp(out.hipY, seatY + (up.hipY || 0) * 0.3, k); out.hipX *= 1 - k;
+      out.spine = out.spine.map((v, j) => v + (j === 0 ? -0.06 * k : 0));
+    }
+    return out;
   }
 }
 
@@ -400,12 +453,13 @@ const DEFAULT_FACE = {
   backwalk: 'curious', tiptoe: 'pout', leap: 'excited', spin: 'laugh', slide: 'excited', point: 'proud', reach: 'amazed', lookback: 'thoughtful',
   shy: 'shy', flustered: [[0, 'flustered'], [1.0, 'shy']], proud: 'proud', relief: 'relieved', amazed: 'amazed', curious: 'curious',
   recover: [[0, 'flustered'], [0.5, 'laugh'], [1.1, 'shy']], react: 'warm', balance: [[0, 'surprised'], [0.9, 'relieved']],
-  boardWow: [[0, 'surprised'], [0.9, 'amazed']], boardCheer: 'excited', hwaiting: [[0, 'curious'], [0.5, 'determined']], boardNod: [[0, 'thoughtful'], [0.8, 'proud']], groove8: 'smile', victory4: 'laugh', wave8: 'smile', sway8: 'soft',
+  boardWow: [[0, 'surprised'], [0.9, 'amazed']], boardCheer: 'excited', hwaiting: [[0, 'curious'], [0.5, 'determined']], boardNod: [[0, 'thoughtful'], [0.8, 'proud']], groove8: 'smile', rlexplore8: [[0, 'curious'], [1.6, 'determined'], [2.5, 'bright']], rlreturn8: [[0, 'determined'], [2.0, 'excited']], victory4: 'laugh', wave8: 'smile', sway8: 'soft',
 };
 function evalMove(s, c, ch) {
   const R = ROUTINES[s.move];
   const base = R ? routinePose(R, s, c, ch) : (MOVES[s.move] || MOVES.idle)(c);
   if (s.expr) base.expr = { ...base.expr, ...s.expr };
+  if (s.arms && ARMS[s.arms]) { const A = ARMS[s.arms](c); for (const k of Object.keys(A)) base[k] = A[k]; }
   // named face (or face timeline [[t, name], ...]) -> face-rig channels + a small head tilt
   const f = faceAt(s.face || (!s.expr && DEFAULT_FACE[s.move]) || null, c.lt);
   if (f) {
@@ -416,6 +470,29 @@ function evalMove(s, c, ch) {
   return base;
 }
 
+// arm overlays (seg.arms) for story props: replace only the hand targets/shapes, keep the move's body
+const ARMS = {
+  push: () => ({ hl: [0.2, 0.12, 0.72], hr: [-0.2, 0.12, 0.72], hsL: HS.open, hsR: HS.open }),
+  book: (c) => ({ hl: [0.13, -0.32, 0.5 + 0.01 * Math.sin(c.t * 1.3)], hr: [-0.13, -0.32, 0.5], hsL: HS.soft, hsR: HS.soft }),
+  hold: () => ({ hl: [0.1, -0.35, 0.45], hr: [-0.1, -0.35, 0.45], hsL: HS.soft, hsR: HS.soft }),
+  holdL: () => ({ hl: [0.5, -0.78, 0.18], hsL: HS.soft }),
+  holdR: () => ({ hr: [-0.5, -0.78, 0.18], hsR: HS.soft }),
+  card: () => ({ hr: [-0.5, 0.12, 0.42], hsR: HS.peace }),
+  stream: (c) => ({ hl: [0.3, 0.05 + 0.03 * Math.sin(c.t * 2), 0.66], hr: [-0.3, 0.05 + 0.03 * Math.sin(c.t * 2 + 1), 0.66], hsL: HS.open, hsR: HS.open }),
+  offer: () => ({ hr: [-0.18, -0.1, 0.62], hsR: HS.open }),
+  type: (c) => ({ hl: [0.12, -0.46, 0.44], hr: [-0.12, -0.46 + 0.025 * Math.max(0, Math.sin(c.t * 9.5)), 0.44], hsL: HS.relax, hsR: HS.point }),
+  tap: (c) => ({ hr: [-0.16, -0.12 - 0.06 * Math.max(0, Math.sin(c.lt * 8)), 0.55], hsR: HS.point }),
+  flick: (c) => { const u = Math.min(1, c.lt / 0.25); return { hr: [-0.2 - 0.25 * u, -0.1 + 0.08 * u, 0.5 + 0.25 * u], hsR: HS.open }; },
+  place: (c) => { const u = Math.min(1, c.lt / 0.3); return { hl: [0.25 + 0.45 * u, -0.1, 0.5], hsL: HS.open, hr: [-0.15, -0.6, 0.25], hsR: HS.soft }; },
+  next: () => ({ hr: [-0.2, 0.45, 0.28], hsR: HS.point, hl: [0.16, -0.62, 0.22], hsL: HS.soft }),
+  chin: () => ({ hr: [-0.05, 0.28, 0.3], hsR: HS.soft, hl: [0.1, -0.35, 0.32], hsL: HS.soft }),
+  brow: () => ({ hr: [-0.1, 0.4, 0.32], hsR: HS.open, hl: [0.16, -0.62, 0.2], hsL: HS.soft }),
+  globe: (c) => { const a = (c.lt / 0.395) * Math.PI * 2; return { hl: [0.2 + 0.06 * Math.cos(a), 0.02 + 0.08 * Math.sin(a), 0.55], hr: [-0.2 - 0.06 * Math.cos(a), 0.02 - 0.08 * Math.sin(a), 0.55], hsL: HS.claw, hsR: HS.claw }; },
+  pushup: () => ({ hl: [0.17, 0.38, 0.78], hr: [-0.17, 0.38, 0.78], hsL: HS.open, hsR: HS.open }),
+  palmup: () => ({ hr: [-0.18, -0.2, 0.55], hsR: HS.open }),
+  wait: () => ({ hr: [-0.34, -0.16, 0.6], hsR: HS.open, hl: [0.16, -0.62, 0.2], hsL: HS.soft }),
+  catch: () => ({ hl: [0.08, -0.05, 0.55], hr: [-0.08, -0.05, 0.55], hsL: HS.open, hsR: HS.open }),
+};
 const DEF = {
   hl: [0.15, -0.95, 0.05], hr: [-0.15, -0.95, 0.05], pl: [0.6, -0.3, -0.7], pr: [-0.6, -0.3, -0.7],
   spine: [0, 0, 0], chest: [0, 0, 0], neck: [0, 0, 0], head: [0, 0, 0], hipRot: [0, 0, 0], hipY: 0, hipX: 0,

@@ -1,0 +1,909 @@
+{
+  "audio_used": "work/00-nexttoken/demucs/htdemucs/audio/vocals.wav",
+  "model": "large-v3",
+  "method": "Transcript-guided lyric alignment with stable-ts (Whisper forced alignment).\n\nMethod (documented for the confidence values):\n  * The known lyrics are force-aligned to the Demucs-separated vocal stem with\n    stable_whisper `model.align(..., original_split=True)` so each lyric line\n    becomes one segment.\n  * Word confidence = Whisper's token probability for that word under forced\n    decoding (stable-ts `word.probability`).\n  * Line confidence = mean word probability of the line.\n  * A line is flagged `needs_review` if: confidence < 0.35, duration < 0.35 s\n    or > 9 s, words implausibly dense (> 9 syllable-ish chars/s for Korean-heavy\n    lines is not used; we use > 7 words/s), it overlaps the previous line, or it\n    starts before the previous line.\n  * A free transcription of the same stem is stored for side-by-side review.",
+  "lines": [
+    {
+      "line_id": 0,
+      "section": "hook",
+      "section_label": "Hook",
+      "stanza": 1,
+      "original": "Next token, next token, 단어 하나씩",
+      "start": 0.08,
+      "end": 3.06,
+      "confidence": 0.699,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "Next",
+          "start": 0.08,
+          "end": 0.42,
+          "probability": 0.001
+        },
+        {
+          "word": "token,",
+          "start": 0.42,
+          "end": 0.94,
+          "probability": 0.371
+        },
+        {
+          "word": "next",
+          "start": 1.08,
+          "end": 1.3,
+          "probability": 0.869
+        },
+        {
+          "word": "token,",
+          "start": 1.3,
+          "end": 1.72,
+          "probability": 0.997
+        },
+        {
+          "word": "단어",
+          "start": 1.88,
+          "end": 2.4,
+          "probability": 0.959
+        },
+        {
+          "word": "하나씩",
+          "start": 2.4,
+          "end": 3.06,
+          "probability": 0.994
+        }
+      ],
+      "aligned_start": 0.08,
+      "aligned_end": 3.06,
+      "display_end": 3.05
+    },
+    {
+      "line_id": 1,
+      "section": "hook",
+      "section_label": "Hook",
+      "stanza": 1,
+      "original": "세상의 글을 읽고 다음을 맞혀",
+      "start": 3.1,
+      "end": 5.8,
+      "confidence": 0.806,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "세상의",
+          "start": 3.1,
+          "end": 3.78,
+          "probability": 0.716
+        },
+        {
+          "word": "글을",
+          "start": 3.78,
+          "end": 4.2,
+          "probability": 0.995
+        },
+        {
+          "word": "읽고",
+          "start": 4.2,
+          "end": 4.56,
+          "probability": 0.979
+        },
+        {
+          "word": "다음을",
+          "start": 4.56,
+          "end": 5.16,
+          "probability": 0.828
+        },
+        {
+          "word": "맞혀",
+          "start": 5.16,
+          "end": 5.8,
+          "probability": 0.51
+        }
+      ],
+      "aligned_start": 3.1,
+      "aligned_end": 5.8,
+      "display_end": 5.87
+    },
+    {
+      "line_id": 2,
+      "section": "hook",
+      "section_label": "Hook",
+      "stanza": 1,
+      "original": "예측만 하던 내가 생각을 배워",
+      "start": 5.92,
+      "end": 8.96,
+      "confidence": 0.951,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "예측만",
+          "start": 5.92,
+          "end": 6.5,
+          "probability": 0.947
+        },
+        {
+          "word": "하던",
+          "start": 6.5,
+          "end": 6.98,
+          "probability": 0.843
+        },
+        {
+          "word": "내가",
+          "start": 6.98,
+          "end": 7.24,
+          "probability": 0.987
+        },
+        {
+          "word": "생각을",
+          "start": 7.24,
+          "end": 7.92,
+          "probability": 0.983
+        },
+        {
+          "word": "배워",
+          "start": 7.92,
+          "end": 8.96,
+          "probability": 0.993
+        }
+      ],
+      "aligned_start": 5.92,
+      "aligned_end": 8.96,
+      "display_end": 9.13
+    },
+    {
+      "line_id": 3,
+      "section": "hook",
+      "section_label": "Hook",
+      "stanza": 1,
+      "original": "Next token, 그 너머로",
+      "start": 9.18,
+      "end": 12.62,
+      "confidence": 0.957,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "Next",
+          "start": 9.18,
+          "end": 9.6,
+          "probability": 0.895
+        },
+        {
+          "word": "token,",
+          "start": 9.6,
+          "end": 10.44,
+          "probability": 0.982
+        },
+        {
+          "word": "그",
+          "start": 10.64,
+          "end": 11.04,
+          "probability": 0.961
+        },
+        {
+          "word": "너머로",
+          "start": 11.04,
+          "end": 12.62,
+          "probability": 0.988
+        }
+      ],
+      "aligned_start": 9.18,
+      "aligned_end": 12.62,
+      "display_end": 12.99
+    },
+    {
+      "line_id": 4,
+      "section": "verse_1",
+      "section_label": "Verse 1",
+      "stanza": 3,
+      "original": "Pretraining, 세상의 글을 전부 읽어",
+      "start": 13.04,
+      "end": 15.96,
+      "confidence": 0.926,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "Pretraining,",
+          "start": 13.04,
+          "end": 13.7,
+          "probability": 0.652
+        },
+        {
+          "word": "세상의",
+          "start": 13.82,
+          "end": 14.5,
+          "probability": 0.989
+        },
+        {
+          "word": "글을",
+          "start": 14.5,
+          "end": 14.9,
+          "probability": 0.999
+        },
+        {
+          "word": "전부",
+          "start": 14.9,
+          "end": 15.28,
+          "probability": 0.994
+        },
+        {
+          "word": "읽어",
+          "start": 15.28,
+          "end": 15.96,
+          "probability": 0.997
+        }
+      ],
+      "aligned_start": 13.04,
+      "aligned_end": 15.96,
+      "display_end": 16.13
+    },
+    {
+      "line_id": 5,
+      "section": "verse_1",
+      "section_label": "Verse 1",
+      "stanza": 3,
+      "original": "정답은 다음 토큰, 라벨 없는 self-supervised",
+      "start": 16.18,
+      "end": 19.68,
+      "confidence": 0.767,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "정답은",
+          "start": 16.18,
+          "end": 16.9,
+          "probability": 0.988
+        },
+        {
+          "word": "다음",
+          "start": 16.9,
+          "end": 17.2,
+          "probability": 0.886
+        },
+        {
+          "word": "토큰,",
+          "start": 17.2,
+          "end": 17.72,
+          "probability": 0.65
+        },
+        {
+          "word": "라벨",
+          "start": 17.72,
+          "end": 18.12,
+          "probability": 0.905
+        },
+        {
+          "word": "없는",
+          "start": 18.12,
+          "end": 18.36,
+          "probability": 0.987
+        },
+        {
+          "word": "self",
+          "start": 18.36,
+          "end": 18.72,
+          "probability": 0.064
+        },
+        {
+          "word": "-supervised",
+          "start": 18.72,
+          "end": 19.68,
+          "probability": 0.888
+        }
+      ],
+      "aligned_start": 16.18,
+      "aligned_end": 19.68,
+      "display_end": 19.69
+    },
+    {
+      "line_id": 6,
+      "section": "verse_1",
+      "section_label": "Verse 1",
+      "stanza": 3,
+      "original": "틀린 만큼 로스, 경사하강법으로 고쳐",
+      "start": 19.74,
+      "end": 22.44,
+      "confidence": 0.764,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "틀린",
+          "start": 19.74,
+          "end": 20.08,
+          "probability": 0.848
+        },
+        {
+          "word": "만큼",
+          "start": 20.08,
+          "end": 20.32,
+          "probability": 0.984
+        },
+        {
+          "word": "로스,",
+          "start": 20.32,
+          "end": 20.76,
+          "probability": 0.463
+        },
+        {
+          "word": "경사하강법으로",
+          "start": 20.92,
+          "end": 22.02,
+          "probability": 0.584
+        },
+        {
+          "word": "고쳐",
+          "start": 22.02,
+          "end": 22.44,
+          "probability": 0.941
+        }
+      ],
+      "aligned_start": 19.74,
+      "aligned_end": 22.44,
+      "display_end": 22.49
+    },
+    {
+      "line_id": 7,
+      "section": "verse_1",
+      "section_label": "Verse 1",
+      "stanza": 3,
+      "original": "Fine-tuning, 질문과 모범 답안으로 다시 배워",
+      "start": 22.54,
+      "end": 25.62,
+      "confidence": 0.695,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "Fine",
+          "start": 22.54,
+          "end": 22.82,
+          "probability": 0.901
+        },
+        {
+          "word": "-tuning,",
+          "start": 22.82,
+          "end": 23.24,
+          "probability": 0.873
+        },
+        {
+          "word": "질문과",
+          "start": 23.26,
+          "end": 23.74,
+          "probability": 0.635
+        },
+        {
+          "word": "모범",
+          "start": 23.74,
+          "end": 24.06,
+          "probability": 0.997
+        },
+        {
+          "word": "답안으로",
+          "start": 24.06,
+          "end": 24.76,
+          "probability": 0.779
+        },
+        {
+          "word": "다시",
+          "start": 24.76,
+          "end": 24.96,
+          "probability": 0.023
+        },
+        {
+          "word": "배워",
+          "start": 24.96,
+          "end": 25.62,
+          "probability": 0.654
+        }
+      ],
+      "aligned_start": 22.54,
+      "aligned_end": 25.62,
+      "display_end": 25.59
+    },
+    {
+      "line_id": 8,
+      "section": "verse_1",
+      "section_label": "Verse 1",
+      "stanza": 3,
+      "original": "지시를 따르는 법, instruction tuning",
+      "start": 25.64,
+      "end": 27.94,
+      "confidence": 0.535,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "지시를",
+          "start": 25.64,
+          "end": 26.12,
+          "probability": 0.62
+        },
+        {
+          "word": "따르는",
+          "start": 26.12,
+          "end": 26.38,
+          "probability": 0.504
+        },
+        {
+          "word": "법,",
+          "start": 26.38,
+          "end": 26.62,
+          "probability": 0.985
+        },
+        {
+          "word": "instruction",
+          "start": 26.78,
+          "end": 26.96,
+          "probability": 0.369
+        },
+        {
+          "word": "tuning",
+          "start": 26.96,
+          "end": 27.94,
+          "probability": 0.198
+        }
+      ],
+      "aligned_start": 25.64,
+      "aligned_end": 27.94,
+      "display_end": 28.07
+    },
+    {
+      "line_id": 9,
+      "section": "verse_1",
+      "section_label": "Verse 1",
+      "stanza": 3,
+      "original": "RLHF, 사람이 두 답 중 더 나은 걸 골라",
+      "start": 28.12,
+      "end": 31.26,
+      "confidence": 0.57,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "RLHF,",
+          "start": 28.12,
+          "end": 28.98,
+          "probability": 0.284
+        },
+        {
+          "word": "사람이",
+          "start": 29.02,
+          "end": 29.32,
+          "probability": 0.607
+        },
+        {
+          "word": "두",
+          "start": 29.32,
+          "end": 29.5,
+          "probability": 0.249
+        },
+        {
+          "word": "답",
+          "start": 29.5,
+          "end": 29.6,
+          "probability": 0.008
+        },
+        {
+          "word": "중",
+          "start": 29.6,
+          "end": 29.78,
+          "probability": 0.955
+        },
+        {
+          "word": "더",
+          "start": 29.78,
+          "end": 29.98,
+          "probability": 0.204
+        },
+        {
+          "word": "나은",
+          "start": 29.98,
+          "end": 30.18,
+          "probability": 0.977
+        },
+        {
+          "word": "걸",
+          "start": 30.18,
+          "end": 30.42,
+          "probability": 0.854
+        },
+        {
+          "word": "골라",
+          "start": 30.42,
+          "end": 31.26,
+          "probability": 0.994
+        }
+      ],
+      "aligned_start": 28.12,
+      "aligned_end": 31.26,
+      "display_end": 31.35
+    },
+    {
+      "line_id": 10,
+      "section": "verse_1",
+      "section_label": "Verse 1",
+      "stanza": 3,
+      "original": "그 선호로 reward model, 보상으로 정책을 다듬어",
+      "start": 31.4,
+      "end": 34.36,
+      "confidence": 0.748,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "그",
+          "start": 31.4,
+          "end": 31.58,
+          "probability": 0.809
+        },
+        {
+          "word": "선호로",
+          "start": 31.58,
+          "end": 31.96,
+          "probability": 0.541
+        },
+        {
+          "word": "reward",
+          "start": 31.96,
+          "end": 32.28,
+          "probability": 0.665
+        },
+        {
+          "word": "model,",
+          "start": 32.28,
+          "end": 32.64,
+          "probability": 0.914
+        },
+        {
+          "word": "보상으로",
+          "start": 32.92,
+          "end": 33.4,
+          "probability": 0.804
+        },
+        {
+          "word": "정책을",
+          "start": 33.4,
+          "end": 33.96,
+          "probability": 0.742
+        },
+        {
+          "word": "다듬어",
+          "start": 33.96,
+          "end": 34.36,
+          "probability": 0.759
+        }
+      ],
+      "aligned_start": 31.4,
+      "aligned_end": 34.36,
+      "display_end": 34.45
+    },
+    {
+      "line_id": 11,
+      "section": "verse_1",
+      "section_label": "Verse 1",
+      "stanza": 3,
+      "original": "Reasoning, 답하기 전에 생각을 길게",
+      "start": 34.5,
+      "end": 37.34,
+      "confidence": 0.913,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "Reasoning,",
+          "start": 34.5,
+          "end": 35.1,
+          "probability": 0.728
+        },
+        {
+          "word": "답하기",
+          "start": 35.1,
+          "end": 35.66,
+          "probability": 0.987
+        },
+        {
+          "word": "전에",
+          "start": 35.66,
+          "end": 36.04,
+          "probability": 0.938
+        },
+        {
+          "word": "생각을",
+          "start": 36.04,
+          "end": 36.5,
+          "probability": 0.988
+        },
+        {
+          "word": "길게",
+          "start": 36.5,
+          "end": 37.34,
+          "probability": 0.926
+        }
+      ],
+      "aligned_start": 34.5,
+      "aligned_end": 37.34,
+      "display_end": 37.47
+    },
+    {
+      "line_id": 12,
+      "section": "verse_1",
+      "section_label": "Verse 1",
+      "stanza": 3,
+      "original": "맞힌 풀이에 보상, 스스로 푸는 법을 배워",
+      "start": 37.52,
+      "end": 43.26,
+      "confidence": 0.828,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "맞힌",
+          "start": 37.52,
+          "end": 38.18,
+          "probability": 0.383
+        },
+        {
+          "word": "풀이에",
+          "start": 38.18,
+          "end": 38.88,
+          "probability": 0.506
+        },
+        {
+          "word": "보상,",
+          "start": 38.88,
+          "end": 39.62,
+          "probability": 0.953
+        },
+        {
+          "word": "스스로",
+          "start": 39.9,
+          "end": 40.5,
+          "probability": 0.999
+        },
+        {
+          "word": "푸는",
+          "start": 40.5,
+          "end": 41.06,
+          "probability": 0.998
+        },
+        {
+          "word": "법을",
+          "start": 41.06,
+          "end": 41.62,
+          "probability": 0.996
+        },
+        {
+          "word": "배워",
+          "start": 41.62,
+          "end": 43.26,
+          "probability": 0.962
+        }
+      ],
+      "aligned_start": 37.52,
+      "aligned_end": 43.26,
+      "display_end": 43.45
+    },
+    {
+      "line_id": 13,
+      "section": "final_hook",
+      "section_label": "Final Hook",
+      "stanza": 5,
+      "original": "글자만 따라 하던 내가 이제 생각해",
+      "start": 43.5,
+      "end": 47.22,
+      "confidence": 0.913,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "글자만",
+          "start": 43.5,
+          "end": 44.72,
+          "probability": 0.998
+        },
+        {
+          "word": "따라",
+          "start": 44.72,
+          "end": 45.02,
+          "probability": 0.985
+        },
+        {
+          "word": "하던",
+          "start": 45.02,
+          "end": 45.54,
+          "probability": 0.647
+        },
+        {
+          "word": "내가",
+          "start": 45.54,
+          "end": 45.8,
+          "probability": 0.973
+        },
+        {
+          "word": "이제",
+          "start": 45.8,
+          "end": 46.2,
+          "probability": 0.879
+        },
+        {
+          "word": "생각해",
+          "start": 46.2,
+          "end": 47.22,
+          "probability": 0.997
+        }
+      ],
+      "aligned_start": 43.5,
+      "aligned_end": 47.22,
+      "display_end": 47.29
+    },
+    {
+      "line_id": 14,
+      "section": "final_hook",
+      "section_label": "Final Hook",
+      "stanza": 5,
+      "original": "Pretrain, fine-tune, RLHF, 한 걸음씩",
+      "start": 47.34,
+      "end": 50.92,
+      "confidence": 0.441,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "Pretrain,",
+          "start": 47.34,
+          "end": 47.98,
+          "probability": 0.1
+        },
+        {
+          "word": "fine",
+          "start": 48.06,
+          "end": 48.4,
+          "probability": 0.62
+        },
+        {
+          "word": "-tune,",
+          "start": 48.5,
+          "end": 48.88,
+          "probability": 0.232
+        },
+        {
+          "word": "RLHF,",
+          "start": 48.88,
+          "end": 49.92,
+          "probability": 0.226
+        },
+        {
+          "word": "한",
+          "start": 49.92,
+          "end": 50.22,
+          "probability": 0.621
+        },
+        {
+          "word": "걸음씩",
+          "start": 50.22,
+          "end": 50.92,
+          "probability": 0.847
+        }
+      ],
+      "aligned_start": 47.34,
+      "aligned_end": 50.92,
+      "display_end": 50.87
+    },
+    {
+      "line_id": 15,
+      "section": "final_hook",
+      "section_label": "Final Hook",
+      "stanza": 5,
+      "original": "Next token, next token, 그 너머로",
+      "start": 50.92,
+      "end": 53.42,
+      "confidence": 0.726,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "Next",
+          "start": 50.92,
+          "end": 51.24,
+          "probability": 0.015
+        },
+        {
+          "word": "token,",
+          "start": 51.24,
+          "end": 51.46,
+          "probability": 0.829
+        },
+        {
+          "word": "next",
+          "start": 51.62,
+          "end": 51.82,
+          "probability": 0.61
+        },
+        {
+          "word": "token,",
+          "start": 51.82,
+          "end": 52.16,
+          "probability": 0.989
+        },
+        {
+          "word": "그",
+          "start": 52.32,
+          "end": 52.44,
+          "probability": 0.921
+        },
+        {
+          "word": "너머로",
+          "start": 52.44,
+          "end": 53.42,
+          "probability": 0.99
+        }
+      ],
+      "aligned_start": 50.92,
+      "aligned_end": 53.42,
+      "display_end": 53.51
+    },
+    {
+      "line_id": 16,
+      "section": "final_hook",
+      "section_label": "Final Hook",
+      "stanza": 5,
+      "original": "예측을 넘어서, 생각하는 나로",
+      "start": 53.56,
+      "end": 57.3,
+      "confidence": 0.947,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "예측을",
+          "start": 53.56,
+          "end": 54.24,
+          "probability": 0.877
+        },
+        {
+          "word": "넘어서,",
+          "start": 54.24,
+          "end": 55.12,
+          "probability": 0.986
+        },
+        {
+          "word": "생각하는",
+          "start": 55.34,
+          "end": 56.42,
+          "probability": 0.965
+        },
+        {
+          "word": "나로",
+          "start": 56.42,
+          "end": 57.3,
+          "probability": 0.959
+        }
+      ],
+      "aligned_start": 53.56,
+      "aligned_end": 57.3,
+      "display_end": 57.9
+    }
+  ],
+  "unlisted_vocals": [],
+  "qc": "Cross-check alignment.json against measured vocal activity (beats.json).\n\n* If a line starts inside a no-vocal region, snap its start to the first vocal frame\n  within the line and flag `start_snapped_to_vocal_onset`.\n* Report vocal regions (>= 1.5 s) not covered by any lyric line as `unlisted_vocals`\n  (ad-libs / repetitions Suno sang that are not in lyrics.txt).\n* Lines with end-of-line gaps are extended up to 0.6 s (bounded by the next line) for\n  subtitle display; raw alignment values are kept as `aligned_start/aligned_end`."
+}

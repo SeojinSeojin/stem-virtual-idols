@@ -1,0 +1,177 @@
+{
+ "note": "Translations written by the coding agent (Claude). korean = natural full-Korean rendering (reference only; the subtitle top line is always the original lyric verbatim); english = natural English rendering, omitted on screen when identical to an all-English original. highlight_terms list exact substrings of the original/English text to color (science terms).",
+ "lines": [
+  {
+   "line_id": 0,
+   "korean": "기울기가 0이래도 여긴 끝이 아냐",
+   "english": "Even if the gradient is zero, this isn't the end",
+   "highlight_terms": [
+    "기울기",
+    "gradient"
+   ]
+  },
+  {
+   "line_id": 1,
+   "korean": "얕은 웅덩이에 내 이름 묻지 마",
+   "english": "Don't bury my name in a shallow puddle",
+   "highlight_terms": []
+  },
+  {
+   "line_id": 2,
+   "korean": "한 번 더 오를게, 더 깊이 가려고",
+   "english": "I'll climb once more, to go deeper",
+   "highlight_terms": []
+  },
+  {
+   "line_id": 3,
+   "korean": "경사하강법, go global",
+   "english": "Gradient descent, go global",
+   "highlight_terms": [
+    "경사하강법",
+    "Gradient descent"
+   ]
+  },
+  {
+   "line_id": 4,
+   "korean": "경사하강법, 로스를 줄이는 반복",
+   "english": "Gradient descent: repeating to shrink the loss",
+   "highlight_terms": [
+    "경사하강법",
+    "로스",
+    "Gradient descent",
+    "loss"
+   ]
+  },
+  {
+   "line_id": 5,
+   "korean": "미분으로 구한 기울기는 오르막 방향",
+   "english": "The gradient we get by differentiating points uphill",
+   "highlight_terms": [
+    "미분",
+    "기울기",
+    "gradient",
+    "differentiating"
+   ]
+  },
+  {
+   "line_id": 6,
+   "korean": "그 반대로 한 걸음, 세타 빼기 알파 곱하기 그래디언트",
+   "english": "So one step the other way: theta minus alpha times the gradient",
+   "highlight_terms": [
+    "세타",
+    "알파",
+    "그래디언트",
+    "theta",
+    "alpha",
+    "gradient"
+   ]
+  },
+  {
+   "line_id": 7,
+   "korean": "알파는 보폭, 러닝 레이트",
+   "english": "Alpha is the stride: the learning rate",
+   "highlight_terms": [
+    "알파",
+    "러닝 레이트",
+    "Alpha",
+    "learning rate"
+   ]
+  },
+  {
+   "line_id": 8,
+   "korean": "크면 발산, 작으면 수렴이 느려",
+   "english": "Too big, it diverges; too small, it converges slowly",
+   "highlight_terms": [
+    "발산",
+    "수렴",
+    "diverges",
+    "converges"
+   ]
+  },
+  {
+   "line_id": 9,
+   "korean": "SGD는 미니배치로, 흔들려도 빠르게",
+   "english": "SGD uses mini-batches: shaky, but fast",
+   "highlight_terms": [
+    "SGD",
+    "미니배치",
+    "mini-batches"
+   ]
+  },
+  {
+   "line_id": 10,
+   "korean": "모멘텀은 지난 속도를 더해 웅덩이를 넘어",
+   "english": "Momentum adds the past velocity and rolls past the puddle",
+   "highlight_terms": [
+    "모멘텀",
+    "Momentum",
+    "velocity"
+   ]
+  },
+  {
+   "line_id": 11,
+   "korean": "아다그라드는 많이 움직인 파라미터일수록 보폭을 줄여",
+   "english": "AdaGrad shrinks the stride of parameters that have moved a lot",
+   "highlight_terms": [
+    "아다그라드",
+    "파라미터",
+    "AdaGrad",
+    "parameters"
+   ]
+  },
+  {
+   "line_id": 12,
+   "korean": "알엠에스프롭은 최근 기울기만 기억해",
+   "english": "RMSProp remembers only the recent gradients",
+   "highlight_terms": [
+    "알엠에스프롭",
+    "기울기",
+    "RMSProp",
+    "gradients"
+   ]
+  },
+  {
+   "line_id": 13,
+   "korean": "아담은 모멘텀 더하기 알엠에스프롭",
+   "english": "Adam is momentum plus RMSProp",
+   "highlight_terms": [
+    "아담",
+    "모멘텀",
+    "알엠에스프롭",
+    "Adam",
+    "momentum",
+    "RMSProp"
+   ]
+  },
+  {
+   "line_id": 14,
+   "korean": "잠깐 높아져도 돼, 이건 후퇴가 아냐",
+   "english": "It's okay to go up for a while; this isn't a retreat",
+   "highlight_terms": []
+  },
+  {
+   "line_id": 15,
+   "korean": "더 깊은 골짜기로 가는 오르막",
+   "english": "It's the uphill road to a deeper valley",
+   "highlight_terms": []
+  },
+  {
+   "line_id": 16,
+   "korean": "기울기가 0이래도 여긴 끝이 아냐",
+   "english": "Even if the gradient is zero, this isn't the end",
+   "highlight_terms": [
+    "기울기",
+    "gradient"
+   ]
+  },
+  {
+   "line_id": 17,
+   "korean": "경사하강법, go global",
+   "english": "Gradient descent, go global",
+   "highlight_terms": [
+    "경사하강법",
+    "Gradient descent"
+   ]
+  }
+ ]
+}

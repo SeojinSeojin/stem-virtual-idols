@@ -1,0 +1,89 @@
+{
+ "note": "Curated musical event timeline for Gradient Descent (editable). Measured from the Demucs stems at half-bar resolution (instrumental RMS E, <150 Hz energy L, >4 kHz hats/cymbals H, vocal RMS V; normalised per song) and the forced alignment. 152 BPM, beat 0.395 s, bar 1.58 s. Interpretations are the agent's creative judgment, not ground truth.",
+ "events": [
+  {
+   "t": 0.0,
+   "end": 7.24,
+   "type": "intro_hook",
+   "intensity": 0.3,
+   "note": "sparse hook: E 0.26-0.45, light bass (L~0.25), almost no hats; vocal from 0.66"
+  },
+  {
+   "t": 7.24,
+   "end": 12.01,
+   "type": "build",
+   "note": "bass and beat thicken (E 0.29 -> 0.52, L 0.45) under '한 번 더 오를게' and 'go global'"
+  },
+  {
+   "t": 11.2,
+   "type": "accent",
+   "note": "cymbal/hat fill (H 0.72) at the end of 'go global'"
+  },
+  {
+   "t": 12.78,
+   "end": 13.56,
+   "type": "pause",
+   "intensity": 0.9,
+   "note": "stop: E 0.10, L 0.01 (half bar) before the verse"
+  },
+  {
+   "t": 13.56,
+   "type": "drop",
+   "intensity": 0.75,
+   "note": "verse beat enters (E 0.71, L 0.67)"
+  },
+  {
+   "t": 24.71,
+   "end": 26.31,
+   "type": "pause",
+   "intensity": 0.8,
+   "note": "breakdown: bass and drums drop (E 0.30 -> 0.12, L 0.01 at 25.5) exactly under '크면 발산, 작으면 수렴이 느려'"
+  },
+  {
+   "t": 26.31,
+   "type": "drop",
+   "intensity": 0.6,
+   "note": "beat returns on 'SGD' (E 0.72, H 0.50)"
+  },
+  {
+   "t": 35.85,
+   "type": "accent",
+   "note": "instrumental swell in the RMSProp line (E 0.80 while V dips)"
+  },
+  {
+   "t": 39.03,
+   "end": 40.61,
+   "type": "stop",
+   "intensity": 1.0,
+   "note": "FULL instrumental stop (E 0.02, L 0.01, H 0.01) under 'Adam is momentum plus RMSProp'"
+  },
+  {
+   "t": 40.61,
+   "end": 42.19,
+   "type": "build",
+   "note": "riser back in (E 0.46 -> 0.63, H 0.39 -> 0.52)"
+  },
+  {
+   "t": 42.19,
+   "type": "drop",
+   "intensity": 1.0,
+   "note": "final hook full band (E 0.90, L 0.88, H 0.96)"
+  },
+  {
+   "t": 50.11,
+   "end": 53.27,
+   "type": "climax",
+   "intensity": 1.0,
+   "note": "peak energy bars (E 0.93-1.00), last hit 52.49 (H 1.00)"
+  },
+  {
+   "t": 53.27,
+   "type": "stop",
+   "note": "band out, soft tail (E 0.19); 'go global' ends 54.2"
+  },
+  {
+   "t": 55.92,
+   "type": "end"
+  }
+ ]
+}

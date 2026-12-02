@@ -43,7 +43,9 @@
       "built_by": "tools/idolforge/build_idols.py",
       "outfits": {
         "stage_dress": "assets/characters/seol/outfits/stage_dress.vrm",
-        "cyber_suit": "assets/characters/seol/outfits/cyber_suit.vrm"
+        "cyber_suit": "assets/characters/seol/outfits/cyber_suit.vrm",
+        "academy": "assets/characters/seol/outfits/academy.vrm",
+        "casual": "assets/characters/seol/outfits/casual.vrm"
       }
     },
     "bomi": {
@@ -56,7 +58,37 @@
       "built_by": "tools/idolforge/build_idols.py",
       "outfits": {
         "stage_dress": "assets/characters/bomi/outfits/stage_dress.vrm",
-        "cyber_suit": "assets/characters/bomi/outfits/cyber_suit.vrm"
+        "cyber_suit": "assets/characters/bomi/outfits/cyber_suit.vrm",
+        "academy": "assets/characters/bomi/outfits/academy.vrm",
+        "casual": "assets/characters/bomi/outfits/casual.vrm"
+      }
+    },
+    "haeon": {
+      "name": "HAEON",
+      "gender": "male",
+      "vrm": "assets/characters/haeon/model.vrm",
+      "personality": "classic heartthrob: warm, composed, dependable; innocent, playful, romantic and powerful (soft side-parted black hair, warm brown eyes)",
+      "accent": "#2f5ea8",
+      "height_scale": 1.035,
+      "built_by": "tools/idolforge/men.py + tools/idolforge/wardrobe_men.py",
+      "outfits": {
+        "stage": "assets/characters/haeon/outfits/stage.vrm",
+        "academy": "assets/characters/haeon/outfits/academy.vrm",
+        "casual": "assets/characters/haeon/outfits/casual.vrm"
+      }
+    },
+    "yul": {
+      "name": "YUL",
+      "gender": "male",
+      "vrm": "assets/characters/yul/model.vrm",
+      "personality": "charismatic blonde: confident, mischievous, mature stage presence (golden wavy pompadour, amber eyes)",
+      "accent": "#8c1f3c",
+      "height_scale": 1.03,
+      "built_by": "tools/idolforge/men.py + tools/idolforge/wardrobe_men.py",
+      "outfits": {
+        "stage": "assets/characters/yul/outfits/stage.vrm",
+        "academy": "assets/characters/yul/outfits/academy.vrm",
+        "casual": "assets/characters/yul/outfits/casual.vrm"
       }
     }
   },
@@ -66,5 +98,6 @@
       "vrm": "assets/characters/vita/model.vrm"
     }
   },
-  "wardrobe_note": "Preset stage outfits for SEOL/BOMI built by tools/idolforge/wardrobe.py (stock VRoid outfits + per-member colourway + sparkle + opaque coverage; face/hair/eyes from the members' own models). model.vrm keeps each member's original look. Songs choose outfits in songs/<id>/cast.json 'wardrobe'; changes must land on a shot cut."
+  "wardrobe_note": "Preset stage outfits for SEOL/BOMI built by tools/idolforge/wardrobe.py (stock VRoid outfits + per-member colourway + sparkle + opaque coverage; face/hair/eyes from the members' own models). model.vrm keeps each member's original look. Songs choose outfits in songs/<id>/cast.json 'wardrobe'; changes must land on a shot cut.",
+  "men_wardrobe_note": "Male members HAEON/YUL (tools/idolforge/men.py identities, tools/idolforge/wardrobe_men.py outfits): stage = embroidered satin stage blouson (VRoid HairSample_Male hoodie re-cut without hood, redesigned texture keeping the artist fold shading, Base_Male shirt collar + tie, striped trousers, jewellery); academy = Base_Male uniform in member colours; casual = recoloured hoodie. Mixed casts: give per-role outfits in the song wardrobe, e.g. {\"hana\": \"stage_dress\", \"shino\": \"stage\"}; purpose map: stage=performance, academy=lesson, casual=narrative."
 }

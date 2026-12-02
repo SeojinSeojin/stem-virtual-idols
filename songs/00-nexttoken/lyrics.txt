@@ -1,0 +1,24 @@
+[Hook]
+Next token, next token, 단어 하나씩
+세상의 글을 읽고 다음을 맞혀
+예측만 하던 내가 생각을 배워
+Next token, 그 너머로
+
+[Verse 1]
+Pretraining, 세상의 글을 전부 읽어
+정답은 다음 토큰, 라벨 없는 self-supervised
+틀린 만큼 로스, 경사하강법으로 고쳐
+Fine-tuning, 질문과 모범 답안으로 다시 배워
+지시를 따르는 법, instruction tuning
+RLHF, 사람이 두 답 중 더 나은 걸 골라
+그 선호로 reward model, 보상으로 정책을 다듬어
+Reasoning, 답하기 전에 생각을 길게
+맞힌 풀이에 보상, 스스로 푸는 법을 배워
+
+[Final Hook]
+글자만 따라 하던 내가 이제 생각해
+Pretrain, fine-tune, RLHF, 한 걸음씩
+Next token, next token, 그 너머로
+예측을 넘어서, 생각하는 나로
+
+[End]

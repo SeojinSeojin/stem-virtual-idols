@@ -1,0 +1,21 @@
+{
+ "method": "Curated by the director per docs/GRADIENTDESCENT_DIRECTION.md §6 (two windows that together cover the whole song; story first, then the payoff).",
+ "highlights": [
+  {
+   "id": "gd-valley",
+   "kind": "story",
+   "start": 0.0,
+   "end": 26.31,
+   "duration": 26.31,
+   "label": "Shallow hollow, go global, the update rule, learning-rate comedy"
+  },
+  {
+   "id": "gd-optimizers",
+   "kind": "chorus",
+   "start": 26.31,
+   "end": 55.92,
+   "duration": 29.61,
+   "label": "SGD, momentum, AdaGrad, RMSProp, Adam, summit finale"
+  }
+ ]
+}

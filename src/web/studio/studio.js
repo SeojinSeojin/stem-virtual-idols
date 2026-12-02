@@ -71,6 +71,22 @@ function applyPose(vrm, pose) {
     e('leftUpperArm', 0, 0, -30 * m); e('rightUpperArm', 0, 0, 30 * m);
     e('spine', 8, 0, 0);
   }
+  if (pose === 'walk') { // mid-stride, contralateral arm swing
+    e('leftUpperLeg', -28, 0, 2); e('leftLowerLeg', 12, 0, 0); e('leftFoot', 8, 0, 0);
+    e('rightUpperLeg', 16, 0, 1); e('rightLowerLeg', 28, 0, 0); e('rightFoot', -12, 0, 0);
+    e('leftUpperArm', 18, 0, -70 * m); e('rightUpperArm', -22, 0, 70 * m); e('rightLowerArm', 0, 25 * m, 0);
+    e('hips', 0, 6, 1); e('spine', 2, -5, 0);
+  }
+  if (pose === 'sit') { // seated on a stool (use c.y = -seat drop and c.seat = true for the prop)
+    e('leftUpperLeg', -86, 4, 6); e('rightUpperLeg', -86, -4, -6); e('leftLowerLeg', 88, 0, 0); e('rightLowerLeg', 88, 0, 0);
+    e('leftFoot', 0, 0, 0); e('rightFoot', 0, 0, 0); e('spine', 4, 0, 0);
+    e('leftUpperArm', 26, 0, -66 * m); e('rightUpperArm', 26, 0, 66 * m); e('leftLowerArm', 0, -50 * m, 0); e('rightLowerArm', 0, 50 * m, 0);
+  }
+  if (pose === 'reachL' || pose === 'reachR') { // partner hand-hold: one arm out and down toward the partner
+    const L = pose === 'reachL';
+    e(L ? 'leftUpperArm' : 'rightUpperArm', 0, 0, (L ? -38 : 38) * m); e(L ? 'leftLowerArm' : 'rightLowerArm', 0, (L ? -10 : 10) * m, 0);
+    e('head', 0, (L ? 8 : -8), 0);
+  }
   if (pose === 'squat') {
     e('leftUpperLeg', -70, 0, 14); e('rightUpperLeg', -70, 0, -14); e('leftLowerLeg', 110, 0, 0); e('rightLowerLeg', 110, 0, 0);
     e('leftFoot', -30, 0, 0); e('rightFoot', -30, 0, 0); e('spine', 20, 0, 0);
@@ -101,10 +117,18 @@ async function scene(spec) {
     const vrm = S.cache?.[c.url] || await loadVRM(c.url);
     S.cache = S.cache || {}; S.cache[c.url] = vrm;
     if (vrm.scene.userData.baseYaw === undefined) vrm.scene.userData.baseYaw = vrm.scene.rotation.y;
-    vrm.scene.position.set(c.x || 0, 0, c.z || 0); vrm.scene.rotation.y = vrm.scene.userData.baseYaw + D(c.yaw || 0);
+    vrm.scene.position.set(c.x || 0, c.y || 0, c.z || 0); vrm.scene.rotation.y = vrm.scene.userData.baseYaw + D(c.yaw || 0);
     applyPose(vrm, c.pose || 'stand'); setExpr(vrm, c);
+    // c.hideHair: identity check with the hair hidden (hair / groom meshes only; the painted scalp stays)
+    vrm.scene.traverse((o) => { if (o.isMesh && /Hair|Groom/i.test(o.name + ' ' + (o.parent?.name || '')) && !/HairBack/.test(o.material?.name || '')) o.visible = !c.hideHair; });
     S.sc.add(vrm.scene); S.chars.push({ vrm, c });
   }
+  // optional seat props: spec.seats = [[x, z, height], ...]
+  for (const o of S.props || []) S.sc.remove(o);
+  S.props = (spec.seats || []).map(([x, z, h]) => {
+    const o = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.18, h, 32), new THREE.MeshStandardMaterial({ color: 0x8a8296, roughness: 0.6 }));
+    o.position.set(x, h / 2, z); S.sc.add(o); return o;
+  });
   // settle spring bones in the pose
   for (const { vrm } of S.chars) { vrm.update(0); vrm.springBoneManager?.reset(); }
   for (let i = 0; i < (spec.settle ?? 90); i++) for (const { vrm } of S.chars) vrm.update(1 / 60);

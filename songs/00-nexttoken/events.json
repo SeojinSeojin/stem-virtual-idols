@@ -1,0 +1,77 @@
+{
+ "note": "Curated musical event timeline for Next Token (editable). Measured from the Demucs stems at half-bar resolution (instrumental RMS E, <150 Hz energy L, >4 kHz hats/cymbals H, vocal RMS V; normalised per song) and the forced alignment. 152 BPM, beat 0.395 s, bar 1.58 s. Interpretations are the agent's creative judgment, not ground truth.",
+ "events": [
+  {
+   "t": 0.0,
+   "end": 9.91,
+   "type": "intro_hook",
+   "intensity": 0.2,
+   "note": "no drums (H 0.01-0.15), soft pad and bass (E 0.18-0.26); hook vocal from 0.08"
+  },
+  {
+   "t": 9.91,
+   "end": 13.12,
+   "type": "build",
+   "note": "hats enter (H 0.42-0.55) under 'Next token, 그 너머로'"
+  },
+  {
+   "t": 13.12,
+   "type": "drop",
+   "intensity": 0.8,
+   "note": "verse beat enters (E 0.21 -> 0.77, L 0.73) on 'Pretraining'"
+  },
+  {
+   "t": 23.45,
+   "end": 24.24,
+   "type": "dip",
+   "note": "short energy dip (E 0.51) inside the fine-tuning line"
+  },
+  {
+   "t": 25.04,
+   "type": "accent",
+   "intensity": 0.6,
+   "note": "crash (H 1.00) right before 'instruction tuning'"
+  },
+  {
+   "t": 36.97,
+   "type": "accent",
+   "note": "bass hit (L 0.78) in the reasoning line"
+  },
+  {
+   "t": 38.57,
+   "end": 44.12,
+   "type": "breakdown",
+   "intensity": 0.5,
+   "note": "hats/cymbals drop out (H 0.04-0.13), vocal forward (V 0.91-1.00) under '맞힌 풀이에 보상, 스스로 푸는 법을 배워' and the first final-hook line"
+  },
+  {
+   "t": 44.12,
+   "end": 44.91,
+   "type": "pause",
+   "intensity": 0.6,
+   "note": "half-bar dip (E 0.44) before the drop"
+  },
+  {
+   "t": 44.91,
+   "type": "drop",
+   "intensity": 1.0,
+   "note": "final hook full band (E 0.88-0.98, L 0.89-1.00)"
+  },
+  {
+   "t": 55.24,
+   "end": 57.59,
+   "type": "climax",
+   "intensity": 1.0,
+   "note": "peak (E 1.00) under '생각하는 나로'"
+  },
+  {
+   "t": 57.59,
+   "type": "stop",
+   "note": "band out (E 0.12); an unlisted vocal echo ('RLHF, 한 걸음씩') at 57.66-58.26 per the free transcription, not subtitled"
+  },
+  {
+   "t": 59.16,
+   "type": "end"
+  }
+ ]
+}

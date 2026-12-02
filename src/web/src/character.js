@@ -389,6 +389,12 @@ export class FootPlan {
     this.step(t + dur * 0.5, dur * 0.5, 'R', [center[0] - l[0] * st, center[1] - l[1] * st], 0.04);
     this.cur.pos = center.slice();
   }
+  // teleport/cut at t: steps planned by earlier segments must not continue past it (footAt takes the
+  // first event containing t, so an overrunning step would otherwise beat the teleport placement)
+  cutAt(t) {
+    this.events = this.events.filter((e) => e.t0 < t);
+    for (const e of this.events) if (e.t1 > t) e.t1 = Math.max(e.t0 + 1e-4, t);
+  }
   setYaw(t, yaw, instant = false) { this.yawKeys.push([t, yaw, instant]); this.cur.yaw = yaw; }
 
   footAt(side, t) {

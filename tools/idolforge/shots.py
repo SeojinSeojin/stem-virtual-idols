@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Shot lists for scripts/character_preview.mjs.  shots.py <set> <out.json> [vrm_dir]"""
+"""Shot lists for scripts/character_preview.mjs.  shots.py <set> <out.json> [vrm_dir] [ids]
+ids: comma-separated member ids (default seol,bomi), e.g. haeon,yul"""
 import json, sys
 SET, OUT = sys.argv[1], sys.argv[2]
-D = sys.argv[3] if len(sys.argv) > 3 else '/assets/characters'
-ids = ['seol', 'bomi']
+D = sys.argv[3] if len(sys.argv) > 3 and sys.argv[3] else '/assets/characters'
+ids = sys.argv[4].split(',') if len(sys.argv) > 4 else ['seol', 'bomi']
 u = lambda i: f'{D}/{i}/model.vrm'
 shots = []
 if SET == 'quick':

@@ -1,0 +1,16 @@
+{
+ "song": "00-reinforcementlearning-boys",
+ "mode": "duo",
+ "members": ["haeon", "yul"],
+ "center": "haeon",
+ "voice_analysis": "Not used for casting: the owner asked for a boys-only version (HAEON + YUL). Same audio as 00-reinforcementlearning.",
+ "parts": {"default": ["haeon", "yul"]},
+ "wardrobe": {
+  "default": "casual",
+  "note": "same plan as the four-member cut: casual hook, academy lesson, stage finale; changes on the set-change cuts",
+  "changes": [
+   {"t": 13.886, "outfit": "academy", "why": "verse drop: the lesson grid lights up"},
+   {"t": 33.506, "outfit": "stage", "why": "final hook drop: rooftop and vault"}
+  ]
+ }
+}

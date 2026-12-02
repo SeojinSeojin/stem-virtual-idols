@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 # Build the preset stage outfits (assets/characters/<id>/outfits/*.vrm) from the stock VRoid models.
+# Female members (SEOL/BOMI): tools/idolforge/wardrobe.py. Male members (HAEON/YUL): identities from
+# tools/idolforge/men.py (needs assets/sources/hairsample_male.vrm), then outfits from tools/idolforge/wardrobe_men.py (~2 min).
 # Deterministic (~15 s); hashes are recorded in assets/checksums.sha256. See tools/idolforge/wardrobe.py.
 #   scripts/build_wardrobe.sh               # rebuild all outfits
 #   scripts/build_wardrobe.sh --if-missing  # only when an outfit listed in assets/cast.json is missing
@@ -11,3 +13,5 @@ if [ "${1:-}" = "--if-missing" ]; then
   log "building $miss missing wardrobe outfit(s)"
 fi
 "$PY" tools/idolforge/wardrobe.py
+[ -f assets/characters/haeon/model.vrm ] && [ -f assets/characters/yul/model.vrm ] || "$PY" tools/idolforge/men.py
+"$PY" tools/idolforge/wardrobe_men.py

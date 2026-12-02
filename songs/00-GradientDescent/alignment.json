@@ -1,0 +1,879 @@
+{
+  "audio_used": "work/00-GradientDescent/demucs/htdemucs/audio/vocals.wav",
+  "model": "large-v3",
+  "method": "Transcript-guided lyric alignment with stable-ts (Whisper forced alignment).\n\nMethod (documented for the confidence values):\n  * The known lyrics are force-aligned to the Demucs-separated vocal stem with\n    stable_whisper `model.align(..., original_split=True)` so each lyric line\n    becomes one segment.\n  * Word confidence = Whisper's token probability for that word under forced\n    decoding (stable-ts `word.probability`).\n  * Line confidence = mean word probability of the line.\n  * A line is flagged `needs_review` if: confidence < 0.35, duration < 0.35 s\n    or > 9 s, words implausibly dense (> 9 syllable-ish chars/s for Korean-heavy\n    lines is not used; we use > 7 words/s), it overlaps the previous line, or it\n    starts before the previous line.\n  * A free transcription of the same stem is stored for side-by-side review.",
+  "lines": [
+    {
+      "line_id": 0,
+      "section": "hook",
+      "section_label": "Hook",
+      "stanza": 1,
+      "original": "기울기가 0이래도 여긴 끝이 아냐",
+      "start": 0.66,
+      "end": 3.68,
+      "confidence": 0.832,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "기울기가",
+          "start": 0.66,
+          "end": 1.34,
+          "probability": 0.652
+        },
+        {
+          "word": "0이래도",
+          "start": 1.34,
+          "end": 2.14,
+          "probability": 0.591
+        },
+        {
+          "word": "여긴",
+          "start": 2.14,
+          "end": 2.64,
+          "probability": 0.982
+        },
+        {
+          "word": "끝이",
+          "start": 2.64,
+          "end": 3.06,
+          "probability": 0.983
+        },
+        {
+          "word": "아냐",
+          "start": 3.06,
+          "end": 3.68,
+          "probability": 0.952
+        }
+      ],
+      "aligned_start": 0.66,
+      "aligned_end": 3.68,
+      "display_end": 3.71
+    },
+    {
+      "line_id": 1,
+      "section": "hook",
+      "section_label": "Hook",
+      "stanza": 1,
+      "original": "얕은 웅덩이에 내 이름 묻지 마",
+      "start": 3.76,
+      "end": 6.44,
+      "confidence": 0.634,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "얕은",
+          "start": 3.76,
+          "end": 4.22,
+          "probability": 0.538
+        },
+        {
+          "word": "웅덩이에",
+          "start": 4.22,
+          "end": 4.96,
+          "probability": 0.72
+        },
+        {
+          "word": "내",
+          "start": 4.96,
+          "end": 5.22,
+          "probability": 0.517
+        },
+        {
+          "word": "이름",
+          "start": 5.22,
+          "end": 5.78,
+          "probability": 0.746
+        },
+        {
+          "word": "묻지",
+          "start": 5.78,
+          "end": 6.24,
+          "probability": 0.767
+        },
+        {
+          "word": "마",
+          "start": 6.24,
+          "end": 6.44,
+          "probability": 0.513
+        }
+      ],
+      "aligned_start": 3.76,
+      "aligned_end": 6.44,
+      "display_end": 6.71
+    },
+    {
+      "line_id": 2,
+      "section": "hook",
+      "section_label": "Hook",
+      "stanza": 1,
+      "original": "한 번 더 오를게, 더 깊이 가려고",
+      "start": 6.76,
+      "end": 9.52,
+      "confidence": 0.922,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "한",
+          "start": 6.76,
+          "end": 6.98,
+          "probability": 0.677
+        },
+        {
+          "word": "번",
+          "start": 6.98,
+          "end": 7.34,
+          "probability": 0.971
+        },
+        {
+          "word": "더",
+          "start": 7.34,
+          "end": 7.66,
+          "probability": 0.998
+        },
+        {
+          "word": "오를게,",
+          "start": 7.66,
+          "end": 8.44,
+          "probability": 0.856
+        },
+        {
+          "word": "더",
+          "start": 8.46,
+          "end": 8.6,
+          "probability": 0.997
+        },
+        {
+          "word": "깊이",
+          "start": 8.6,
+          "end": 9.06,
+          "probability": 0.999
+        },
+        {
+          "word": "가려고",
+          "start": 9.06,
+          "end": 9.52,
+          "probability": 0.959
+        }
+      ],
+      "aligned_start": 6.76,
+      "aligned_end": 9.52,
+      "display_end": 9.69
+    },
+    {
+      "line_id": 3,
+      "section": "hook",
+      "section_label": "Hook",
+      "stanza": 1,
+      "original": "경사하강법, go global",
+      "start": 9.74,
+      "end": 12.78,
+      "confidence": 0.599,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "경사하강법,",
+          "start": 9.74,
+          "end": 11.18,
+          "probability": 0.877
+        },
+        {
+          "word": "go",
+          "start": 11.26,
+          "end": 11.7,
+          "probability": 0.09
+        },
+        {
+          "word": "global",
+          "start": 11.7,
+          "end": 12.78,
+          "probability": 0.831
+        }
+      ],
+      "aligned_start": 9.74,
+      "aligned_end": 12.78,
+      "display_end": 13.25
+    },
+    {
+      "line_id": 4,
+      "section": "verse_1",
+      "section_label": "Verse 1",
+      "stanza": 3,
+      "original": "경사하강법, 로스를 줄이는 반복",
+      "start": 13.3,
+      "end": 16.0,
+      "confidence": 0.678,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "경사하강법,",
+          "start": 13.3,
+          "end": 14.48,
+          "probability": 0.994
+        },
+        {
+          "word": "로스를",
+          "start": 14.56,
+          "end": 14.94,
+          "probability": 0.571
+        },
+        {
+          "word": "줄이는",
+          "start": 14.94,
+          "end": 15.42,
+          "probability": 0.998
+        },
+        {
+          "word": "반복",
+          "start": 15.42,
+          "end": 16.0,
+          "probability": 0.151
+        }
+      ],
+      "aligned_start": 13.3,
+      "aligned_end": 16.0,
+      "display_end": 16.19
+    },
+    {
+      "line_id": 5,
+      "section": "verse_1",
+      "section_label": "Verse 1",
+      "stanza": 3,
+      "original": "미분으로 구한 기울기는 오르막 방향",
+      "start": 16.24,
+      "end": 19.2,
+      "confidence": 0.821,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "미분으로",
+          "start": 16.24,
+          "end": 16.92,
+          "probability": 0.881
+        },
+        {
+          "word": "구한",
+          "start": 16.92,
+          "end": 17.42,
+          "probability": 0.821
+        },
+        {
+          "word": "기울기는",
+          "start": 17.42,
+          "end": 18.14,
+          "probability": 0.931
+        },
+        {
+          "word": "오르막",
+          "start": 18.14,
+          "end": 18.64,
+          "probability": 0.751
+        },
+        {
+          "word": "방향",
+          "start": 18.64,
+          "end": 19.2,
+          "probability": 0.719
+        }
+      ],
+      "aligned_start": 16.24,
+      "aligned_end": 19.2,
+      "display_end": 19.15
+    },
+    {
+      "line_id": 6,
+      "section": "verse_1",
+      "section_label": "Verse 1",
+      "stanza": 3,
+      "original": "그 반대로 한 걸음, 세타 빼기 알파 곱하기 그래디언트",
+      "start": 19.2,
+      "end": 22.54,
+      "confidence": 0.46,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "그",
+          "start": 19.2,
+          "end": 19.52,
+          "probability": 0.015
+        },
+        {
+          "word": "반대로",
+          "start": 19.52,
+          "end": 19.8,
+          "probability": 0.455
+        },
+        {
+          "word": "한",
+          "start": 19.8,
+          "end": 19.96,
+          "probability": 0.542
+        },
+        {
+          "word": "걸음,",
+          "start": 19.96,
+          "end": 20.26,
+          "probability": 0.597
+        },
+        {
+          "word": "세타",
+          "start": 20.26,
+          "end": 20.4,
+          "probability": 0.067
+        },
+        {
+          "word": "빼기",
+          "start": 20.4,
+          "end": 20.64,
+          "probability": 0.716
+        },
+        {
+          "word": "알파",
+          "start": 20.64,
+          "end": 20.96,
+          "probability": 0.462
+        },
+        {
+          "word": "곱하기",
+          "start": 20.96,
+          "end": 21.66,
+          "probability": 0.614
+        },
+        {
+          "word": "그래디언트",
+          "start": 21.66,
+          "end": 22.54,
+          "probability": 0.669
+        }
+      ],
+      "aligned_start": 19.2,
+      "aligned_end": 22.54,
+      "display_end": 22.71
+    },
+    {
+      "line_id": 7,
+      "section": "verse_1",
+      "section_label": "Verse 1",
+      "stanza": 3,
+      "original": "알파는 보폭, 러닝 레이트",
+      "start": 22.76,
+      "end": 24.5,
+      "confidence": 0.439,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "알파는",
+          "start": 22.76,
+          "end": 23.0,
+          "probability": 0.337
+        },
+        {
+          "word": "보폭,",
+          "start": 23.0,
+          "end": 23.7,
+          "probability": 0.699
+        },
+        {
+          "word": "러닝",
+          "start": 23.72,
+          "end": 24.02,
+          "probability": 0.407
+        },
+        {
+          "word": "레이트",
+          "start": 24.02,
+          "end": 24.5,
+          "probability": 0.314
+        }
+      ],
+      "aligned_start": 22.76,
+      "aligned_end": 24.5,
+      "display_end": 24.51
+    },
+    {
+      "line_id": 8,
+      "section": "verse_1",
+      "section_label": "Verse 1",
+      "stanza": 3,
+      "original": "크면 발산, 작으면 수렴이 느려",
+      "start": 24.56,
+      "end": 26.04,
+      "confidence": 0.693,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "크면",
+          "start": 24.56,
+          "end": 24.78,
+          "probability": 0.483
+        },
+        {
+          "word": "발산,",
+          "start": 24.78,
+          "end": 25.0,
+          "probability": 0.034
+        },
+        {
+          "word": "작으면",
+          "start": 25.06,
+          "end": 25.24,
+          "probability": 0.976
+        },
+        {
+          "word": "수렴이",
+          "start": 25.24,
+          "end": 25.78,
+          "probability": 0.978
+        },
+        {
+          "word": "느려",
+          "start": 25.78,
+          "end": 26.04,
+          "probability": 0.992
+        }
+      ],
+      "aligned_start": 24.56,
+      "aligned_end": 26.04,
+      "display_end": 26.07
+    },
+    {
+      "line_id": 9,
+      "section": "verse_1",
+      "section_label": "Verse 1",
+      "stanza": 3,
+      "original": "SGD는 미니배치로, 흔들려도 빠르게",
+      "start": 26.12,
+      "end": 28.06,
+      "confidence": 0.615,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "SGD는",
+          "start": 26.12,
+          "end": 26.66,
+          "probability": 0.156
+        },
+        {
+          "word": "미니배치로,",
+          "start": 26.66,
+          "end": 27.4,
+          "probability": 0.568
+        },
+        {
+          "word": "흔들려도",
+          "start": 27.46,
+          "end": 27.96,
+          "probability": 0.81
+        },
+        {
+          "word": "빠르게",
+          "start": 27.96,
+          "end": 28.06,
+          "probability": 0.924
+        }
+      ],
+      "aligned_start": 26.12,
+      "aligned_end": 28.06,
+      "display_end": 28.29
+    },
+    {
+      "line_id": 10,
+      "section": "verse_1",
+      "section_label": "Verse 1",
+      "stanza": 3,
+      "original": "모멘텀은 지난 속도를 더해 웅덩이를 넘어",
+      "start": 28.34,
+      "end": 32.18,
+      "confidence": 0.791,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "모멘텀은",
+          "start": 28.34,
+          "end": 29.0,
+          "probability": 0.576
+        },
+        {
+          "word": "지난",
+          "start": 29.0,
+          "end": 29.16,
+          "probability": 0.397
+        },
+        {
+          "word": "속도를",
+          "start": 29.16,
+          "end": 29.92,
+          "probability": 0.981
+        },
+        {
+          "word": "더해",
+          "start": 29.92,
+          "end": 30.38,
+          "probability": 0.989
+        },
+        {
+          "word": "웅덩이를",
+          "start": 30.38,
+          "end": 31.34,
+          "probability": 0.808
+        },
+        {
+          "word": "넘어",
+          "start": 31.34,
+          "end": 32.18,
+          "probability": 0.997
+        }
+      ],
+      "aligned_start": 28.34,
+      "aligned_end": 32.18,
+      "display_end": 32.31
+    },
+    {
+      "line_id": 11,
+      "section": "verse_1",
+      "section_label": "Verse 1",
+      "stanza": 3,
+      "original": "아다그라드는 많이 움직인 파라미터일수록 보폭을 줄여",
+      "start": 32.36,
+      "end": 34.88,
+      "confidence": 0.745,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "아다그라드는",
+          "start": 32.36,
+          "end": 32.9,
+          "probability": 0.511
+        },
+        {
+          "word": "많이",
+          "start": 32.9,
+          "end": 33.08,
+          "probability": 0.623
+        },
+        {
+          "word": "움직인",
+          "start": 33.08,
+          "end": 33.36,
+          "probability": 0.978
+        },
+        {
+          "word": "파라미터일수록",
+          "start": 33.36,
+          "end": 34.12,
+          "probability": 0.613
+        },
+        {
+          "word": "보폭을",
+          "start": 34.12,
+          "end": 34.52,
+          "probability": 0.749
+        },
+        {
+          "word": "줄여",
+          "start": 34.52,
+          "end": 34.88,
+          "probability": 0.997
+        }
+      ],
+      "aligned_start": 32.36,
+      "aligned_end": 34.88,
+      "display_end": 34.97
+    },
+    {
+      "line_id": 12,
+      "section": "verse_1",
+      "section_label": "Verse 1",
+      "stanza": 3,
+      "original": "알엠에스프롭은 최근 기울기만 기억해",
+      "start": 35.02,
+      "end": 38.42,
+      "confidence": 0.632,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "알엠에스프롭은",
+          "start": 35.02,
+          "end": 35.72,
+          "probability": 0.431
+        },
+        {
+          "word": "최근",
+          "start": 35.72,
+          "end": 36.36,
+          "probability": 0.309
+        },
+        {
+          "word": "기울기만",
+          "start": 36.36,
+          "end": 37.56,
+          "probability": 0.798
+        },
+        {
+          "word": "기억해",
+          "start": 37.56,
+          "end": 38.42,
+          "probability": 0.991
+        }
+      ],
+      "aligned_start": 35.02,
+      "aligned_end": 38.42,
+      "display_end": 38.39
+    },
+    {
+      "line_id": 13,
+      "section": "verse_1",
+      "section_label": "Verse 1",
+      "stanza": 3,
+      "original": "아담은 모멘텀 더하기 알엠에스프롭",
+      "start": 38.44,
+      "end": 41.5,
+      "confidence": 0.696,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "아담은",
+          "start": 38.44,
+          "end": 39.24,
+          "probability": 0.351
+        },
+        {
+          "word": "모멘텀",
+          "start": 39.24,
+          "end": 39.84,
+          "probability": 0.8
+        },
+        {
+          "word": "더하기",
+          "start": 39.84,
+          "end": 40.32,
+          "probability": 0.712
+        },
+        {
+          "word": "알엠에스프롭",
+          "start": 40.32,
+          "end": 41.5,
+          "probability": 0.922
+        }
+      ],
+      "aligned_start": 38.44,
+      "aligned_end": 41.5,
+      "display_end": 41.47
+    },
+    {
+      "line_id": 14,
+      "section": "final_hook",
+      "section_label": "Final Hook",
+      "stanza": 5,
+      "original": "잠깐 높아져도 돼, 이건 후퇴가 아냐",
+      "start": 41.52,
+      "end": 44.76,
+      "confidence": 0.748,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "잠깐",
+          "start": 41.52,
+          "end": 41.8,
+          "probability": 0.963
+        },
+        {
+          "word": "높아져도",
+          "start": 41.8,
+          "end": 42.76,
+          "probability": 0.984
+        },
+        {
+          "word": "돼,",
+          "start": 42.76,
+          "end": 43.0,
+          "probability": 0.928
+        },
+        {
+          "word": "이건",
+          "start": 43.16,
+          "end": 43.5,
+          "probability": 0.096
+        },
+        {
+          "word": "후퇴가",
+          "start": 43.5,
+          "end": 44.1,
+          "probability": 0.855
+        },
+        {
+          "word": "아냐",
+          "start": 44.1,
+          "end": 44.76,
+          "probability": 0.659
+        }
+      ],
+      "aligned_start": 41.52,
+      "aligned_end": 44.76,
+      "display_end": 44.83
+    },
+    {
+      "line_id": 15,
+      "section": "final_hook",
+      "section_label": "Final Hook",
+      "stanza": 5,
+      "original": "더 깊은 골짜기로 가는 오르막",
+      "start": 44.88,
+      "end": 47.82,
+      "confidence": 0.942,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "더",
+          "start": 44.88,
+          "end": 45.12,
+          "probability": 0.947
+        },
+        {
+          "word": "깊은",
+          "start": 45.12,
+          "end": 45.62,
+          "probability": 0.997
+        },
+        {
+          "word": "골짜기로",
+          "start": 45.62,
+          "end": 46.46,
+          "probability": 0.99
+        },
+        {
+          "word": "가는",
+          "start": 46.46,
+          "end": 47.06,
+          "probability": 0.997
+        },
+        {
+          "word": "오르막",
+          "start": 47.06,
+          "end": 47.82,
+          "probability": 0.78
+        }
+      ],
+      "aligned_start": 44.88,
+      "aligned_end": 47.82,
+      "display_end": 48.11
+    },
+    {
+      "line_id": 16,
+      "section": "final_hook",
+      "section_label": "Final Hook",
+      "stanza": 5,
+      "original": "기울기가 0이래도 여긴 끝이 아냐",
+      "start": 48.16,
+      "end": 51.2,
+      "confidence": 0.769,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "기울기가",
+          "start": 48.16,
+          "end": 49.04,
+          "probability": 0.884
+        },
+        {
+          "word": "0이래도",
+          "start": 49.04,
+          "end": 49.8,
+          "probability": 0.708
+        },
+        {
+          "word": "여긴",
+          "start": 49.8,
+          "end": 50.34,
+          "probability": 0.783
+        },
+        {
+          "word": "끝이",
+          "start": 50.34,
+          "end": 50.72,
+          "probability": 0.777
+        },
+        {
+          "word": "아냐",
+          "start": 50.72,
+          "end": 51.2,
+          "probability": 0.694
+        }
+      ],
+      "aligned_start": 48.16,
+      "aligned_end": 51.2,
+      "display_end": 51.15
+    },
+    {
+      "line_id": 17,
+      "section": "final_hook",
+      "section_label": "Final Hook",
+      "stanza": 5,
+      "original": "경사하강법, go global",
+      "start": 51.2,
+      "end": 54.2,
+      "confidence": 0.452,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "경사하강법,",
+          "start": 51.2,
+          "end": 52.56,
+          "probability": 0.555
+        },
+        {
+          "word": "go",
+          "start": 52.56,
+          "end": 53.5,
+          "probability": 0.054
+        },
+        {
+          "word": "global",
+          "start": 53.5,
+          "end": 54.2,
+          "probability": 0.746
+        }
+      ],
+      "aligned_start": 51.2,
+      "aligned_end": 54.2,
+      "display_end": 54.8
+    }
+  ],
+  "unlisted_vocals": [],
+  "qc": "Cross-check alignment.json against measured vocal activity (beats.json).\n\n* If a line starts inside a no-vocal region, snap its start to the first vocal frame\n  within the line and flag `start_snapped_to_vocal_onset`.\n* Report vocal regions (>= 1.5 s) not covered by any lyric line as `unlisted_vocals`\n  (ad-libs / repetitions Suno sang that are not in lyrics.txt).\n* Lines with end-of-line gaps are extended up to 0.6 s (bounded by the next line) for\n  subtitle display; raw alignment values are kept as `aligned_start/aligned_end`."
+}

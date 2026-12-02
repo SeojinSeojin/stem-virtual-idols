@@ -298,3 +298,67 @@ changed.
 - SEOL: one short fingerless glove on the cuffed hand, or a slim silver ear cuff.
 - BOMI: a second small rose pin on the clip side, or rose boot laces.
 - Avoid long ribbons, capes, big earrings and extra straps: they add spring overhead and clipping.
+
+# Male idols: HAEON and YUL (restored 2026-12-02)
+
+| | HAEON (해온) | YUL (율) |
+|---|---|---|
+| Identity | black hair, warm brown eyes; classic heartthrob (warm, composed, romantic) | golden wavy swept-back pompadour, amber eyes; charismatic, mature |
+| Built by | `tools/idolforge/men.py` (identity) + `wardrobe_men.py` (outfits) from CC0 VRoid HairSample_Male / Base_Male | same |
+| Outfits | `stage` (embroidered satin blouson), `academy` (uniform, vest + tie), `casual` (hoodie) | same, burgundy accents |
+
+**Faces v3 (owner, 2026-12-02, second request: "they still look almost identical").** v2's sculpt offsets were only a
+few millimetres on one shared base face, so the pair still read as twins. v3 changes the base head and pushes the
+geometry 3-5x further (`tools/idolforge/men.py` IDOLS[...]: `face_from`, `face`, `makeup`):
+
+| | HAEON (soft, youthful) | YUL (mature, cat-like) |
+|---|---|---|
+| Base head | Sakurada Fumiriya's face (`assets/characters/ryu`), transferred onto the base topology by UV (`face_transfer.py`): fuller, rounder lower face | CC0 HairSample_Male face (pointed chin) |
+| Face | shorter oval, wider soft jaw, fuller cheeks, small rounded chin | 10 mm longer, defined jaw, high cheekbones with a hollow; chin v3.1: defined but with a wider, blunter tip and a smooth jaw-to-chin line (v3 was knife-like) |
+| Eyes | 10% wider, 16% taller, outer corners down 6 deg (puppy eyes) | 12% longer, 22% narrower, outer corners up 11 deg + 3 mm lift |
+| Brows | straight, moderately thick | arched, defined |
+| Nose / lips | lower softer bridge, rounded tip; gentle lips, narrower mouth | higher bridge, defined narrow tip; cupid's bow, wider mouth |
+| Makeup (`face_sculpt.eye_makeup`) | brown tightline, no black wing; soft warm-brown lid; faint lower-lash definition | elongated black liner with upward wing; bronze/champagne lid; darker outer V (subtle smoke); refined lower lash line |
+| Smile | eye-curving (EYE_Joy x1.15) | asymmetric smirk |
+
+All 54 morphs survive: morphs Fumiriya also has (37) take her deltas, the rest keep the base's; the sculpt re-derives
+every one. Evidence: `output/qa_men/faces_v3/sheet_final.jpg` (columns neutral, smile, eyes closed, speaking,
+three-quarter, side; rows with hair, then hair hidden) vs `sheet_before.jpg`. The v2 models are preserved in release
+`characters-20261202/men-faces-v2-pre-v3-20261202.tar`.
+
+**HAEON hair v3 (same request).** v2's 13 wide (6 cm) bang clumps read as thick, greasy chunks. `groom.style_airy_front`:
+54 narrow locks (2-4.7 cm, thin lens profile, soft points) with gaps; a loose 6:4 part that opens into a soft inverted
+V; curtain bangs sweeping away from the part, layered brow to eye level and kept higher over the eyes; fine
+see-through strands; four face-framing temple pieces per side; three short flyaways; a soft satin black palette (no
+wet shine). The stock back is unchanged (still slightly spiky at the nape in profile).
+
+**Faces v2 (superseded by v3 above).**
+`tools/idolforge/face_sculpt.py` applies a per-idol face recipe (`men.py IDOLS[...]['face']`): smooth landmark-based
+deformations of the real face geometry (eye size/tilt/outer corners, face length, jaw, chin, cheekbones, nose bridge and
+tip, lips). The deformation fades to zero at the mesh boundary, so no seam opens, and **every one of the 54
+expression/viseme morphs is re-derived through the same deformation** (new delta = f(P + d) − f(P)), so blink, lip sync
+and expressions fit the new shapes. Textures: skin undertone (face, plus the donor body of every outfit with the same
+recipe), lip tint, eyeliner weight/wing, brows, iris.
+
+| | HAEON | YUL |
+|---|---|---|
+| Face | oval, softly defined jaw, rounder chin | +5.5 mm longer lower face, defined jaw, sharper (not pointed) chin, higher cheekbones |
+| Eyes | 6–8 % larger almond, outer corners gently lowered (−2°), fine soft brown liner, warm dark-brown iris | narrower (−10 % height), upturned (+6°), winged dark liner (cat-like), amber iris |
+| Brows | moderately thick, straight | sharper, arched |
+| Nose / lips | straight, softly rounded tip; fuller lower lip, natural pink | higher bridge, defined tip; cupid's-bow tint, slightly fuller lips |
+| Skin | fair, neutral | warm ivory, golden undertone |
+| Smile | eye-curving warm smile (EYE_Joy ×1.1) | asymmetric smirk baked into his own MTH_Fun/MTH_Joy morphs; cooler eye-smile (×0.8) |
+
+Evidence: `output/qa_men/faces_v2/` (identical light/camera/expression side-by-side; front, three-quarter, side;
+hair-hidden identity test; smile/soft/blink/"aa"/surprised close-ups; all 6 outfits). Studio stills only; not yet
+seen in an MV render. Backup: release `characters-20261202` (`men-faces-v2-20261202.tar`, includes generator sources).
+
+**HAEON hair v2 (owner request, 2026-12-02).** The old re-groomed side part had short, spiky bangs above the brows. Now
+`groom='curtain'`: the stock back/crown locks are kept (rear up-pointing locks combed flat), all front locks are
+dropped, and `groom.style_curtain_front` generates long, soft, layered bangs falling to brow–eye level from a soft
+off-centre part (crown split at the part, bangs crossing over it), loose clumps with gaps so the eyes stay visible,
+S-curved face-framing strands at the temples, and a light crown lift. Face, eyes, brows and height are unchanged
+(the rebuild of the old recipe is byte-identical, so only the hair differs). Evidence:
+`output/qa_men/haeon_hair_v2/` (before/after close-ups: front, both three-quarters, side, back, close-up smile,
+determined; stage and academy outfits; rejected iterations). Backup: release `characters-20261202`.
+Verified on studio stills only; not yet seen in an MV render.
