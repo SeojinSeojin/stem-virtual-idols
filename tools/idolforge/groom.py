@@ -285,7 +285,67 @@ def quiff(G, height=0.054):
     G.add(a, e, o, width=0.05, th=0.005, cup=0.12, extra=curl, prof=lambda s: taper(s, root=0.8, tip_pow=0.7, belly=0.35))
 
 
-STYLES = {'side_part': style_side_part, 'pompadour': style_pompadour, 'quiff': lambda G: style_pompadour(G, quiff_only=True)}
+def style_curtain_front(G, part_az=-14.0, eye_el=-9.0, length=1.0):
+    """HAEON v2 (owner request 2026-12-02): long, soft, layered Korean idol bangs. Front only: it sits on the
+    stock back/sides (front locks dropped). A soft off-centre part on the character's left; the bangs fall from
+    the part in gently S-curved, slightly layered locks to brow-to-eye level (eye_el), parted into loose clumps so
+    the eyes stay visible; longer curved strands frame the face at the temples down to the cheekbones; a lifted
+    crown layer gives natural volume (no helmet: staggered roots, varied lengths, soft rounded tips)."""
+    rng = G.rng; j = lambda a: a * (rng.random() * 2 - 1)
+    pa = part_az
+    soft = lambda s: taper(s, root=0.85, tip_pow=0.5, belly=0.38)       # broad belly, soft tip
+    fine = lambda s: taper(s, root=0.8, tip_pow=0.7, belly=0.3)
+    n = 22; sn = np.linspace(0, 1, n)
+
+    def curve(amp, ph=0.0):                                               # gentle S-curve in azimuth along the lock
+        return amp * np.sin(np.pi * (sn * 1.25 + ph)) * sn ** 0.9
+
+    # --- crown volume: fans out from the part, lifted (off), rounded over the top, tucks under the stock crown
+    for k in range(9):
+        t = k / 8
+        side = 1 if t >= 0.35 else -1                                  # split at the part: a soft visible parting line
+        az_r = pa + side * 3 + (t - 0.35) * 30 + j(1.5)
+        az_e = pa + side * 8 + (t - 0.35) * 150 + j(4)
+        G.add(*path([(az_r, 86, 0.024), (0.5 * (az_r + az_e), 72, 0.03 * length), (az_e, 54, 0.026), (az_e * 1.02, 38, 0.016)], 16),
+              width=0.09, th=0.007, cup=0.12, prof=lambda s: taper(s, root=0.6, tip_pow=0.6, belly=0.35))
+    # --- main bangs, wide side (toward the character's right): from the part, over a soft lift, falling across the
+    #     forehead to brow / eye level, tips curling slightly inward (toward the face centre)
+    for k in range(6):
+        t = k / 5
+        az_r = pa + 4 + t * 22 + j(1.5)
+        el_r = 74 - t * 10 + j(1.5)
+        az_e = pa - 2 + t * 84 + j(2.5)                                  # tips spread from mid-forehead to the right temple
+        el_e = eye_el + 7 * abs(np.sin(k * 2.1)) - 3 * t + j(1.0)        # layered: clumps end at different heights
+        a, e, o = path([(az_r, el_r, 0.024), (az_r + 6, el_r - 12, 0.036 * length), (0.45 * az_r + 0.55 * az_e, 34, 0.03),
+                        (az_e - 6, 14, 0.022), (az_e - 2, el_e + 6, 0.016), (az_e, el_e, 0.014)], n)
+        G.add(a + curve(7 + j(1.5), 0.1 * k), e, o, width=0.06 - 0.008 * t, th=0.006, cup=0.16, prof=soft)
+    # --- short side of the part (character's left): shorter, swept toward the left temple, ends just above the eye
+    for k in range(4):
+        t = k / 3
+        az_r = pa - 4 - t * 12 + j(1.5)
+        az_e = pa - 12 - t * 42 + j(2)
+        el_e = eye_el + 5 + 3 * t + j(1.5)
+        a, e, o = path([(az_r, 72 - t * 6, 0.024), (az_r - 5, 58, 0.034 * length), (0.5 * (az_r + az_e), 32, 0.036),
+                        (az_e + 4, 12, 0.02), (az_e, el_e, 0.014)], n)
+        G.add(a - curve(3 + j(1.0), 0.2 * k), e, o, width=0.056 - 0.006 * t, th=0.006, cup=0.16, prof=soft)
+    # --- finer strands between the clumps (texture, see-through gaps over the brows)
+    for k in range(3):
+        az_r = pa + 6 + k * 9 + j(2)
+        az_e = pa - 6 + k * 16 + j(3)
+        el_e = eye_el + 3 + j(2.5)
+        a, e, o = path([(az_r, 64, 0.03), (az_r + 3, 50, 0.034 * length), (az_e, 24, 0.026), (az_e, el_e, 0.013)], 18)
+        G.add(a + 3 * np.sin(np.linspace(0, np.pi, 18)) * np.linspace(0, 1, 18), e, o, width=0.036, th=0.0045, cup=0.1, prof=fine)
+    # --- face-framing temple strands: longer, curving forward along the cheek to cheekbone height, tip curls inward
+    for sd in (-1, 1):
+        for k in range(3):
+            az_r = sd * (40 + k * 9) + j(1.5)
+            az_e = sd * (62 + k * 7) + j(2)
+            el_e = -22 - k * 7 + j(2)
+            a, e, o = path([(az_r * 0.7, 62, 0.026), (az_r, 38, 0.034), (az_e - sd * 4, 6, 0.024), (az_e, -10, 0.018), (az_e - sd * 5, el_e, 0.016)], n)
+            G.add(a, e, o, width=0.062 - 0.008 * k, th=0.0055, cup=0.16, prof=soft)
+
+
+STYLES = {'curtain_front': style_curtain_front, 'side_part': style_side_part, 'pompadour': style_pompadour, 'quiff': lambda G: style_pompadour(G, quiff_only=True)}
 
 
 # ------------------------------------------------------------------ apply to a model
@@ -539,10 +599,15 @@ def wave_comb(g, mesh='Hair001.baked', amp_az=7.0, amp_r=0.004, periods=2.2, see
     g.set_acc(me['primitives'][0]['attributes']['POSITION'], (Q + h.H).astype(np.float32))
 
 
-def front_bangs_drop(max_az=64):
-    """plan: drop every lock whose tip hangs in front of the face/forehead (for slicked or quiffed styles)"""
+def front_bangs_drop(max_az=64, rear_spikes=False):
+    """plan: drop every lock whose tip hangs in front of the face/forehead (for slicked or quiffed styles).
+    rear_spikes: comb crown locks whose tips stick up/back (above the crown line) down flat, so they don't read as spikes"""
     def plan(locks):
-        return lambda L: 'drop' if (abs(L['az']) < max_az and L['el'] > -45) else None
+        def f(L):
+            if abs(L['az']) < max_az and L['el'] > -45: return 'drop'
+            if rear_spikes and abs(L['az']) >= 100 and L['el'] > 28: return (L['az'], L['el'] - 30, 0.0)   # comb down flat
+            return None
+        return f
     return plan
 
 

@@ -298,3 +298,21 @@ changed.
 - SEOL: one short fingerless glove on the cuffed hand, or a slim silver ear cuff.
 - BOMI: a second small rose pin on the clip side, or rose boot laces.
 - Avoid long ribbons, capes, big earrings and extra straps: they add spring overhead and clipping.
+
+# Male idols: HAEON and YUL (restored 2026-12-02)
+
+| | HAEON (해온) | YUL (율) |
+|---|---|---|
+| Identity | black hair, warm brown eyes; classic heartthrob (warm, composed, romantic) | golden wavy swept-back pompadour, amber eyes; charismatic, mature |
+| Built by | `tools/idolforge/men.py` (identity) + `wardrobe_men.py` (outfits) from CC0 VRoid HairSample_Male / Base_Male | same |
+| Outfits | `stage` (embroidered satin blouson), `academy` (uniform, vest + tie), `casual` (hoodie) | same, burgundy accents |
+
+**HAEON hair v2 (owner request, 2026-12-02).** The old re-groomed side part had short, spiky bangs above the brows. Now
+`groom='curtain'`: the stock back/crown locks are kept (rear up-pointing locks combed flat), all front locks are
+dropped, and `groom.style_curtain_front` generates long, soft, layered bangs falling to brow–eye level from a soft
+off-centre part (crown split at the part, bangs crossing over it), loose clumps with gaps so the eyes stay visible,
+S-curved face-framing strands at the temples, and a light crown lift. Face, eyes, brows and height are unchanged
+(the rebuild of the old recipe is byte-identical, so only the hair differs). Evidence:
+`output/qa_men/haeon_hair_v2/` (before/after close-ups: front, both three-quarters, side, back, close-up smile,
+determined; stage and academy outfits; rejected iterations). Backup: release `characters-20261202`.
+Verified on studio stills only; not yet seen in an MV render.

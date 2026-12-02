@@ -33,7 +33,8 @@ IDOLS = {
         name='HAEON',
         read='classic heartthrob: warm, composed, dependable, charming',
         height=1.035,                                   # x the CC0 male base (~1.80 m to the top of the head)
-        groom='regroom_side_part',                      # HairSample_Male's own locks, re-groomed into a neat side part
+        groom='curtain',                                # v2 (owner, 2026-12-02): long soft layered bangs to brow/eye level, soft off-centre
+                                                        # part, face-framing strands (groom.style_curtain_front) on the stock back
         hair=dict(hair=[(0, '#040405'), (0.35, '#0e0e12'), (0.65, '#202027'), (0.88, '#3c3d48'), (1, '#62646f')],
                   shade='#a4a2b0', outline='#060608', rim='#2a2a32', scalp='#0d0d10', seed=7),
         brow='#211b1c', brow_thicken=6, brow_tilt=0,
@@ -60,7 +61,7 @@ IDOLS = {
 
 # design candidates compared on rendered previews before choosing (python men.py --candidates DIR)
 CANDIDATES = {
-    'haeon': {'A_regroomed_side_part': {}, 'B_generated_side_part': {'groom': 'side_part'}},
+    'haeon': {'A_regroomed_side_part': {'groom': 'regroom_side_part'}, 'B_generated_side_part': {'groom': 'side_part'}, 'C_curtain_bangs': {}},
     'yul': {'A_generated_pompadour': {'groom': 'pompadour'},
             'B_stock_waved_quiff': {'groom': 'hybrid'},
             'C_layered_waved_quiff': {'groom': 'hybrid', 'hair_from': 'assets/characters/ryu/model.vrm'}},
@@ -130,6 +131,11 @@ def make_hair(g, c):
         h = groom.regroom(g, REGROOMS[kind])
         groom.recolor_stock_hair(g, 'Hair001.baked', pal['hair'], pal['shade'])
         groom.paint_scalp(g, h, pal['scalp'], c.get('hairline')); return
+    if kind == 'curtain':                                 # HAEON v2: stock back/crown + generated long soft bangs
+        groom.regroom(g, groom.front_bangs_drop(c.get('drop_az', 70), rear_spikes=True))
+        groom.wave_comb(g, 'Hair001.baked', amp_az=2.5, amp_r=0.0015, seed=4)     # soften the stock back locks slightly
+        groom.recolor_stock_hair(g, 'Hair001.baked', pal['hair'], pal['shade'])
+        groom.apply(g, 'curtain_front', pal); return
     if kind.startswith('hybrid'):                         # stock back/sides (waved) + generated quiff in front
         mesh = transplant_hair(g, c['hair_from']) if c.get('hair_from') else 'Hair001.baked'
         groom.regroom(g, groom.front_bangs_drop(), mesh=mesh)

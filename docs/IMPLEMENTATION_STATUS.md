@@ -53,6 +53,14 @@ Evidence paths are under `output/01-backpropagation/` and `output/02-attention/`
 - `armLimited` counts are high (the limiter actively clamps). Poses are clamped, not authored to be in range.
 
 ## Evidence log
+### Recovery session (2026-12-02, production-20261202 branch)
+- Restored and sha256-verified the private archives; `scripts/restore_release.sh` is now manifest-driven (`scripts/release_manifest.tsv`) and restores the render inputs, the SEOL/BOMI wardrobe, HAEON/YUL, the HAEON v2 hair and the new song inputs. `scripts/push_artifact.sh` uploads, re-downloads to verify, and records each asset.
+- HAEON and YUL registered in `assets/cast.json`; their generator sources were recovered from the backup snapshot into `tools/idolforge/`.
+- New songs: `00-linearregression` (audio + lyrics; the lyrics are about gradient descent and optimizers) and `00-nexttoken` (audio + lyrics; LLM training) were backed up to release `song-inputs-new` on arrival.
+- HAEON hair v2 (long soft layered bangs): studio close-ups only, see `docs/CHARACTERS.md`.
+- Smoke test: `render.mjs --frames` on Backpropagation renders BOMI/SEOL in both outfits (WebGL ANGLE/Vulkan on the L40S).
+- Not built yet: SEOL/BOMI `academy` outfits (referenced by an unapplied plan in the backup; removed from cast.json until built).
+
 ### SEOL/BOMI cast with preset wardrobe (2026-12-02)
 - Restored and verified the private release archives (`render-inputs-6564d56`, `latest-design`, `design-scratch`, `project-priority`; all sha256 match). Identified SEOL (black ponytail, full bangs, blue eyes) and BOMI (light-brown C-curl bob, centre-parted bangs, brown eyes) in every saved variant (`output/characters/wardrobe/restored_variants.jpg`). The local v3 models are byte-identical to the backup and are the identity source.
 - Q1 full-song scans (`--scan --debugShorts`, every 2nd frame, 640×360; `output/<song>/qa/coverage_bomi_seol.json`): Backpropagation 944 flagged frames (dress sections 42, max 31 px; cyber 902, which is the painted bike shorts, see Known bugs). Attention 772 (dress 17, max 1 px; cyber 755). Shorts painted on all 4 outfit models.
