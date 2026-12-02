@@ -16,6 +16,7 @@ import { canvasTex, box, cyl, std, glow, V, TAU } from './props.js';
 import { WordField, textTex, glowTex, SWCOL } from './songworld.js';
 import { rng } from './nn.js';
 
+const place = (o, p) => { o.position.copy(p); return o; };
 const smooth = (x) => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
 const FONT = "Pretendard, 'Noto Sans CJK KR', 'DejaVu Sans', sans-serif";
 const VOCAB = ['the', 'next', 'token', 'word', 'library', 'remembers', 'every', 'light', 'story', 'reads', 'learns', 'answer', 'question', 'think', 'step', 'reason', 'world', 'page', 'line', 'and', 'beyond', 'we', 'write', 'night', 'moon', 'book', 'sky', 'dream', 'why', 'because', 'so', 'then', '다음', '토큰', '단어', '생각', '문장', '세상', '글', '빛', 'is', 'of', 'a', 'to', 'in', 'you', 'me', 'together'];
@@ -67,7 +68,7 @@ function openBook(r) {
     g.add(half);
   }
   const flip = new THREE.Mesh(new THREE.PlaneGeometry(0.34, 0.44), pm); flip.rotation.x = -Math.PI / 2; flip.geometry.translate(0.17, 0, 0); g.add(flip); g.userData.flip = flip;
-  g.add(Object.assign(halo('#ffcf8a', 1.0, 0.35), { position: V(0, 0.05, 0) }));
+  g.add(place(halo('#ffcf8a', 1.0, 0.35), V(0, 0.05, 0)));
   return g;
 }
 function bigLabel(text, color, h = 0.5, px = 120) {
@@ -145,7 +146,7 @@ export function buildNT(W) {
   const S = W.sets;
   // env layers (env.js) and bloom thresholds per set
   Object.assign(W.envMap, { nt_room: 'black', nt_archive: 'library', nt_class: 'classroom', nt_hall: 'prism', nt_maze: 'library', nt_city: 'prism' });
-  Object.assign(W.bloomMap, { nt_room: 0.95, nt_archive: 1.05, nt_class: 1.2, nt_hall: 1.1, nt_maze: 1.0, nt_city: 0.9 });
+  Object.assign(W.bloomMap, { nt_room: 0.95, nt_archive: 1.05, nt_class: 1.2, nt_hall: 1.1, nt_maze: 1.0, nt_city: 1.05 });
   const WOOD = std('#3a2418', { roughness: 0.62 }), WOODD = std('#1d120c', { roughness: 0.7 }), BRASS = std('#c99a4a', { metalness: 0.75, roughness: 0.32 });
   const lampMat = () => new THREE.MeshBasicMaterial({ color: new THREE.Color('#ffc36a').multiplyScalar(0.12), toneMapped: false });
 
@@ -238,7 +239,7 @@ export function buildNT(W) {
     for (let i = 0; i < 5; i++) { const a = Math.PI * (1.18 + i * 0.16); const m = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 2.8), new THREE.MeshBasicMaterial({ map: nightTex, toneMapped: false })); m.position.set(Math.cos(a) * 7.3, 2.8, Math.sin(a) * 7.3); m.lookAt(0, 2.8, 0); g.add(m); }
     // card racks on the wall, lamps
     for (let i = 0; i < 4; i++) { const a = Math.PI * (1.24 + i * 0.17) + 0.08; const rack = new THREE.Group(); rack.add(box(1.0, 0.05, 0.18, WOOD, 0, 0, 0)); for (let k = 0; k < 6; k++) { const cd = box(0.13, 0.18, 0.01, std(['#fbf6ea', '#ffe3b8', '#e3ecff'][k % 3]), -0.4 + k * 0.16, 0.1, 0.02); cd.rotation.x = -0.2; rack.add(cd); } rack.position.set(Math.cos(a) * 7.0, 1.4, Math.sin(a) * 7.0); rack.lookAt(0, 1.4, 0); g.add(rack); }
-    for (const [x, z] of [[-3.5, -2.5], [3.5, -2.5]]) { const l = new THREE.Group(); l.add(cyl(0.02, 0.02, 3.0, BRASS, 0, 1.5, 0)); const sh2 = new THREE.Mesh(new THREE.ConeGeometry(0.25, 0.25, 16, 1, true), std('#2f5a48', { side: THREE.DoubleSide })); sh2.position.y = 3.0; l.add(sh2); const b = new THREE.Mesh(new THREE.SphereGeometry(0.07, 10, 8), glow('#ffd08a', 2.2)); b.position.y = 2.95; l.add(b); l.add(Object.assign(halo('#ffc36a', 1.6, 0.5), { position: V(0, 2.9, 0) })); l.position.set(x, 0, z); g.add(l); }
+    for (const [x, z] of [[-3.5, -2.5], [3.5, -2.5]]) { const l = new THREE.Group(); l.add(cyl(0.02, 0.02, 3.0, BRASS, 0, 1.5, 0)); const sh2 = new THREE.Mesh(new THREE.ConeGeometry(0.25, 0.25, 16, 1, true), std('#2f5a48', { side: THREE.DoubleSide })); sh2.position.y = 3.0; l.add(sh2); const b = new THREE.Mesh(new THREE.SphereGeometry(0.07, 10, 8), glow('#ffd08a', 2.2)); b.position.y = 2.95; l.add(b); l.add(place(halo('#ffc36a', 1.6, 0.5), V(0, 2.9, 0))); l.position.set(x, 0, z); g.add(l); }
     // floating pens and notebooks
     for (let i = 0; i < 16; i++) { const o = i % 2 ? box(0.24, 0.02, 0.17, std(['#e2546f', '#4f8fe0', '#f2b84b'][i % 3])) : cyl(0.008, 0.008, 0.16, std('#f0d070'), 0, 0, 0, 6); const b0 = V((r() - 0.5) * 9, 2.4 + r() * 2.5, -2.5 - r() * 3.5), ph = r() * TAU; g.add(o); W.anim.push((t) => { o.position.set(b0.x + Math.sin(t * 0.3 + ph) * 0.2, b0.y + Math.sin(t * 0.5 + ph) * 0.15, b0.z); o.rotation.set(t * 0.2 + ph, t * 0.13, ph); }); }
   }
@@ -277,7 +278,7 @@ export function buildNT(W) {
   {
     const g = (S.nt_maze = new THREE.Group());
     const conf = (W.sb.swconf && W.sb.swconf.maze) || { walls: [], paths: {} };
-    g.add(floorDisc(26, std('#191428', { roughness: 0.6 })));
+    g.add(floorDisc(26, std('#2e2846', { roughness: 0.6 })));
     const spineTex = canvasTex(512, 256, (c, w, h) => { c.fillStyle = '#20140e'; c.fillRect(0, 0, w, h); let x = 0; let s = 5; const rr = () => ((s = (s * 16807) % 2147483647) / 2147483647); for (let row = 0; row < 3; row++) { x = 0; while (x < w) { const bw = 10 + rr() * 16; c.fillStyle = BOOKC[Math.floor(rr() * BOOKC.length)]; const bh = 60 + rr() * 20; c.fillRect(x, row * 85 + (85 - bh), bw - 1, bh); x += bw; } c.fillStyle = '#3a2418'; c.fillRect(0, row * 85 + 82, w, 4); } });
     spineTex.wrapS = THREE.RepeatWrapping;
     const walls = [], MW = std('#1d120c', { roughness: 0.7 });
@@ -303,7 +304,7 @@ export function buildNT(W) {
       paths[name] = { mat, end };
     }
     // door of light
-    if (conf.door) { const [dx, dz, dyaw] = conf.door; const d = new THREE.Group(); const arch = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 2.6), new THREE.MeshBasicMaterial({ color: new THREE.Color('#ffd89a').multiplyScalar(1.6), toneMapped: false, transparent: true, opacity: 0.2 })); arch.position.y = 1.3; d.add(arch); d.add(Object.assign(halo('#ffd89a', 5, 0.2), { position: V(0, 1.3, 0.1) })); d.position.set(dx, 0, dz); d.rotation.y = dyaw; g.add(d); W.ntDoor = { arch, h: d.children[1] }; }
+    if (conf.door) { const [dx, dz, dyaw] = conf.door; const d = new THREE.Group(); const arch = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 2.6), new THREE.MeshBasicMaterial({ color: new THREE.Color('#ffd89a').multiplyScalar(1.6), toneMapped: false, transparent: true, opacity: 0.2 })); arch.position.y = 1.3; d.add(arch); d.add(place(halo('#ffd89a', 5, 0.2), V(0, 1.3, 0.1))); d.position.set(dx, 0, dz); d.rotation.y = dyaw; g.add(d); W.ntDoor = { arch, h: d.children[1] }; }
     const rise = new WordField(VOCAB, 700, { motion: 'rise', radius: 14, inner: 2.5, height: 30, size: 0.75, color: '#ffc36a', seed: 23, speed: 1.4 });
     g.add(rise.mesh);
     W.ntMaze = { walls, paths, rise };
@@ -350,9 +351,9 @@ export function buildNT(W) {
       const body = box(0.42, 0.12, 0.2, std('#22222c', { metalness: 0.5, roughness: 0.3 }), 0, 0.14, -0.06); body.rotation.x = -0.35; tw.add(body);
       tw.add(cyl(0.035, 0.035, 0.52, std('#111', { roughness: 0.4 }), 0, 0.2, -0.12, 16)); tw.children[tw.children.length - 1].rotation.z = Math.PI / 2;
       for (let i = 0; i < 24; i++) { const k = cyl(0.013, 0.013, 0.012, std('#e9e0c8', { roughness: 0.5 }), -0.17 + (i % 8) * 0.048 + (Math.floor(i / 8) % 2) * 0.02, 0.105 + Math.floor(i / 8) * 0.012, 0.09 - Math.floor(i / 8) * 0.035, 10); tw.add(k); }
-      const paper = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.34), new THREE.MeshBasicMaterial({ map: textTex('ntpaper', 256, 290, (c, w, h) => { c.fillStyle = '#f7f0de'; c.fillRect(0, 0, w, h); }), toneMapped: false, color: new THREE.Color(0.55, 0.5, 0.45) }));
+      const paper = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.34), new THREE.MeshBasicMaterial({ map: textTex('ntpaper', 256, 290, (c, w, h) => { c.fillStyle = '#f7f0de'; c.fillRect(0, 0, w, h); }), toneMapped: false, side: THREE.DoubleSide, color: new THREE.Color(0.55, 0.5, 0.45) }));
       paper.position.set(0, 0.36, -0.15); paper.rotation.x = -0.25; tw.add(paper);
-      const cursor = new THREE.Mesh(new THREE.PlaneGeometry(0.012, 0.035), new THREE.MeshBasicMaterial({ color: new THREE.Color('#ffc36a').multiplyScalar(3), toneMapped: false })); cursor.position.set(-0.08, 0.32, -0.142); cursor.rotation.x = -0.25; tw.add(cursor);
+      const cursor = new THREE.Mesh(new THREE.PlaneGeometry(0.018, 0.05), new THREE.MeshBasicMaterial({ color: new THREE.Color('#ffc36a').multiplyScalar(3), toneMapped: false, side: THREE.DoubleSide })); cursor.position.set(-0.08, 0.32, -0.142); cursor.rotation.x = -0.25; tw.add(cursor);
       const ch = halo('#ffc36a', 0.35, 0.7); ch.position.copy(cursor.position); tw.add(ch);
       const lit = halo('#ffc36a', 1.4, 0.25); lit.position.set(0, 0.3, 0); tw.add(lit);
       g.add(tw);
@@ -368,7 +369,7 @@ export function buildNT(W) {
       const g = new THREE.Group(); g.add(box(1.0, 0.05, 0.55, WOOD, 0, 0.72, 0.45)); for (const [x, z] of [[-0.45, 0.22], [0.45, 0.22], [-0.45, 0.68], [0.45, 0.68]]) g.add(box(0.04, 0.7, 0.04, WOODD, x, 0.35, z));
       g.add(box(0.42, 0.04, 0.4, WOOD, 0, 0.44, 0), box(0.42, 0.42, 0.03, WOOD, 0, 0.66, -0.2)); for (const [x, z] of [[-0.18, -0.17], [0.18, -0.17], [-0.18, 0.17], [0.18, 0.17]]) g.add(box(0.03, 0.44, 0.03, WOODD, x, 0.22, z));
       const nb = box(0.26, 0.015, 0.2, std('#fbf6ea'), 0.2, 0.755, 0.42); g.add(nb); const pen = cyl(0.007, 0.007, 0.15, std('#c99a4a', { metalness: 0.6 }), -0.05, 0.76, 0.42, 6); pen.rotation.z = Math.PI / 2; g.add(pen);
-      const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.05, 10, 8), glow('#ffd08a', 1.8)); lamp.position.set(-0.38, 0.95, 0.6); g.add(lamp, Object.assign(halo('#ffc36a', 0.9, 0.45), { position: V(-0.38, 0.95, 0.6) }));
+      const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.04, 10, 8), glow('#ffd08a', 1.5)); lamp.position.set(0.4, 0.95, 0.66); g.add(lamp, place(halo('#ffc36a', 0.45, 0.35), V(0.4, 0.95, 0.66)));
       return g;
     },
     glass: (f) => { // transparent teaching board on a stand
@@ -411,7 +412,7 @@ export function buildNT(W) {
       const uf = sw.evLast('unfold', t); const k = uf ? smooth((t - uf.t0) / (uf.t1 - uf.t0)) : 0;
       W.ntMaze.walls.forEach((w, i) => { const d = Math.hypot(w.c.x, w.c.z) || 1; const dir = V(w.c.x / d, 0, w.c.z / d); w.pivot.position.copy(dir).multiplyScalar(k * (6 + (i % 5) * 2)); w.pivot.position.y = k * k * (2 + (i % 3)); w.wm.material.forEach((m) => { m.transparent = k > 0; m.opacity = 1 - k; }); });
       W.ntMaze.rise.update(envT, 0.15 + 0.85 * k);
-      const d = sw.evLast('door', t); if (W.ntDoor) { const dv = d ? smooth((t - d.t0) / (d.t1 - d.t0)) : 0; W.ntDoor.arch.material.opacity = 0.15 + 0.8 * dv; W.ntDoor.h.material.opacity = 0.15 + 0.7 * dv; }
+      const d = sw.evLast('door', t); if (W.ntDoor) { const dv = d ? smooth((t - d.t0) / (d.t1 - d.t0)) : 0; W.ntDoor.arch.material.opacity = 0.12 + 0.4 * dv; W.ntDoor.h.material.opacity = 0.12 + 0.33 * dv; }
     }
     if (name === 'nt_city') {
       const C = W.ntCity; const lit = sw.evLast('citylit', t); const L = lit ? smooth((t - lit.t0) / (lit.t1 - lit.t0)) : 0.3;

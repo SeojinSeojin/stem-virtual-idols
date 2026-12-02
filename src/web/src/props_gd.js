@@ -18,6 +18,7 @@ import { glowTex, textTex, SWCOL } from './songworld.js';
 import { rng } from './nn.js';
 import * as G from './gdmath.js';
 
+const place = (o, p) => { o.position.copy(p); return o; };
 const smooth = (x) => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
 const sstep = (a, b, x) => smooth((x - a) / (b - a));
 const FONT = "Pretendard, 'Noto Sans CJK KR', 'DejaVu Sans', sans-serif";
@@ -251,7 +252,7 @@ export function buildGD(W) {
     const stage = new THREE.Mesh(new THREE.CylinderGeometry(5.2, 5.4, 0.5, 64), [std('#c9b48a', { metalness: 0.5, roughness: 0.35 }), new THREE.MeshStandardMaterial({ map: stTex, emissiveMap: stTex, emissive: '#ffffff', emissiveIntensity: 0.5, roughness: 0.3, metalness: 0.3 }), std('#222')]);
     stage.position.y = -0.25; g.add(stage);
     const edge = new THREE.Mesh(new THREE.TorusGeometry(5.25, 0.05, 6, 120), glow('#ffd77a', 1.6)); edge.rotation.x = Math.PI / 2; edge.position.y = 0.01; g.add(edge);
-    for (let i = 0; i < 8; i++) { const a = Math.PI * (1.0 + i / 7); if (Math.sin(a) > 0.3) continue; const p = cyl(0.12, 0.16, 2.6, std('#e8dcc0', { metalness: 0.4, roughness: 0.4 }), Math.cos(a) * 5.0, 1.3, Math.sin(a) * 5.0, 12); g.add(p); const lt = new THREE.Mesh(new THREE.SphereGeometry(0.16, 12, 8), glow('#ffd77a', 2.4)); lt.position.set(Math.cos(a) * 5.0, 2.7, Math.sin(a) * 5.0); g.add(lt, Object.assign(halo('#ffc870', 1.6, 0.6), { position: lt.position.clone() })); }
+    for (let i = 0; i < 8; i++) { const a = Math.PI * (1.0 + i / 7); if (Math.sin(a) > 0.3) continue; const p = cyl(0.12, 0.16, 2.6, std('#e8dcc0', { metalness: 0.4, roughness: 0.4 }), Math.cos(a) * 5.0, 1.3, Math.sin(a) * 5.0, 12); g.add(p); const lt = new THREE.Mesh(new THREE.SphereGeometry(0.16, 12, 8), glow('#ffd77a', 2.4)); lt.position.set(Math.cos(a) * 5.0, 2.7, Math.sin(a) * 5.0); g.add(lt, place(halo('#ffc870', 1.6, 0.6), lt.position.clone())); }
     // gold descent path on the landscape (the atlas GD run + the momentum escape for the hollow)
     const pts = G.ATLAS_PATH.map(([a, b]) => V(...summitXYZ(a, b)).add(V(0, 0.6, 0)));
     const pathLine = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 160, 0.35, 6), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false, uniforms: { prog: { value: 0 } },

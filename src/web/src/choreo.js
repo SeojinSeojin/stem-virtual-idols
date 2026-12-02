@@ -283,7 +283,10 @@ export class Choreo {
           }
         }
         const endYaw = s.endYaw ?? P.cur.yaw;
-        if (bts[bi]) { P.setYaw(bts[bi], endYaw); P.settle(bts[bi] - sw * 0.4, sw, P.cur.pos, endYaw); }
+        // turn to endYaw on the next free beat, or just before the segment ends when every beat was a step
+        const tEnd = bts[bi] ?? Math.max(s.t0, s.t1 - sw * 1.2);
+        if (bts[bi] || (s.forceEnd && s.endYaw !== undefined)) { // forceEnd: opt-in (new songs), keeps older renders unchanged
+           P.setYaw(tEnd, endYaw); P.settle(tEnd - sw * 0.4, sw, P.cur.pos, endYaw); }
       } else if (s.move === 'stumble') {
         const b = bts[0] ?? s.t0;
         const c = [P.cur.pos[0] - fw[0] * 0.45, P.cur.pos[1] - fw[1] * 0.45];
@@ -437,9 +440,16 @@ const ARMS = {
   hold: () => ({ hl: [0.1, -0.35, 0.45], hr: [-0.1, -0.35, 0.45], hsL: HS.soft, hsR: HS.soft }),
   holdL: () => ({ hl: [0.5, -0.78, 0.18], hsL: HS.soft }),
   holdR: () => ({ hr: [-0.5, -0.78, 0.18], hsR: HS.soft }),
-  card: () => ({ hr: [-0.22, 0.2, 0.62], hsR: HS.peace }),
+  card: () => ({ hr: [-0.5, 0.12, 0.42], hsR: HS.peace }),
   stream: (c) => ({ hl: [0.3, 0.05 + 0.03 * Math.sin(c.t * 2), 0.66], hr: [-0.3, 0.05 + 0.03 * Math.sin(c.t * 2 + 1), 0.66], hsL: HS.open, hsR: HS.open }),
   offer: () => ({ hr: [-0.18, -0.1, 0.62], hsR: HS.open }),
+  type: (c) => ({ hl: [0.12, -0.46, 0.44], hr: [-0.12, -0.46 + 0.025 * Math.max(0, Math.sin(c.t * 9.5)), 0.44], hsL: HS.relax, hsR: HS.point }),
+  tap: (c) => ({ hr: [-0.16, -0.12 - 0.06 * Math.max(0, Math.sin(c.lt * 8)), 0.55], hsR: HS.point }),
+  flick: (c) => { const u = Math.min(1, c.lt / 0.25); return { hr: [-0.2 - 0.25 * u, -0.1 + 0.08 * u, 0.5 + 0.25 * u], hsR: HS.open }; },
+  place: (c) => { const u = Math.min(1, c.lt / 0.3); return { hl: [0.25 + 0.45 * u, -0.1, 0.5], hsL: HS.open, hr: [-0.15, -0.6, 0.25], hsR: HS.soft }; },
+  next: () => ({ hr: [-0.2, 0.45, 0.28], hsR: HS.point, hl: [0.16, -0.62, 0.22], hsL: HS.soft }),
+  chin: () => ({ hr: [-0.05, 0.28, 0.3], hsR: HS.soft, hl: [0.1, -0.35, 0.32], hsL: HS.soft }),
+  wait: () => ({ hr: [-0.34, -0.16, 0.6], hsR: HS.open, hl: [0.16, -0.62, 0.2], hsL: HS.soft }),
   catch: () => ({ hl: [0.08, -0.05, 0.55], hr: [-0.08, -0.05, 0.55], hsL: HS.open, hsR: HS.open }),
 };
 const DEF = {
