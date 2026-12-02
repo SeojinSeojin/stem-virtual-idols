@@ -23,3 +23,11 @@ characters-20261202	men-faces-v2-pre-v3-20261202.tar	b150567fffd8ef73b09c4e8920e
 characters-20261202	yul-chin-v3_1-20261202.tar	d8390c4000a8e19ad0f80189a3588024e9079c95097786f4e3faa663c682152e	tar	core	YUL chin v3.1 (wider, blunter tip); model, outfits, men.py
 song-inputs-new	00-reinforcementlearning.audio.mp3	1642aacd9f3bafce216014e79d0b178bcc0cf86094026e5f526badcdd54513e6	song	core	original upload (immutable)
 song-inputs-new	00-reinforcementlearning.lyrics.txt	fe060cfc53868ad5622f070d6bc6f6130d07239bae3ae32c69349bce41acdc5d	song	core	original upload (immutable)
+renders-20261202	00-nexttoken.full_v1.mp4	19f53fd2eabd433492740c66915fd4b53e4deeee05d228bda06cb8f90396b92d	file	media	Next Token v1 renders: 1080p MV, 960x540 preview, 1080x1920 Shorts
+renders-20261202	00-nexttoken.nt-finale.mp4	dc9f338fb44c21399321ab9692d1534fb432f7908b4dabf1dc435d2f9df4d14e	file	media	Next Token v1 renders: 1080p MV, 960x540 preview, 1080x1920 Shorts
+renders-20261202	00-nexttoken.nt-opening.mp4	5db47aaea635ffd212780a54e6ed7569f8377ec3570849ccef2deb9771d1c7f1	file	media	Next Token v1 renders: 1080p MV, 960x540 preview, 1080x1920 Shorts
+renders-20261202	00-nexttoken.preview.mp4	4fbeadf30e0035853bf3c416574dd6c690d825490d364a7b0a6aea5eabb1242d	file	media	Next Token v1 renders: 1080p MV, 960x540 preview, 1080x1920 Shorts
+renders-20261202	00-GradientDescent.full_v3.mp4	7cba81ad10dda777feb570adca11443e9d4ae9ec7592edac12dd77e8707d929e	file	media	Gradient Descent v3 renders: 1080p MV, 960x540 preview, 1080x1920 Shorts
+renders-20261202	00-GradientDescent.gd-valley.mp4	84da832f13deaaf8c8425641cea091a714ea5b0467f728534d7675a004dbebaf	file	media	Gradient Descent v3 renders: 1080p MV, 960x540 preview, 1080x1920 Shorts
+renders-20261202	00-GradientDescent.gd-optimizers.mp4	c9e251f600df468285fc1b5bff5460940a08082183362015c1b147ab783e8ef5	file	media	Gradient Descent v3 renders: 1080p MV, 960x540 preview, 1080x1920 Shorts
+renders-20261202	00-GradientDescent.preview.mp4	d55418c044762d64fbe9edeeea83d776cbb797e58f5477f31c39a05a65c19e30	file	media	Gradient Descent v3 renders: 1080p MV, 960x540 preview, 1080x1920 Shorts
