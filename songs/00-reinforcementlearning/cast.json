@@ -22,12 +22,12 @@
   "note": "casual for the night-city narrative hook, academy for the holographic lesson (verse), stage outfits for the rooftop/vault finale. Changes land on set-change cuts.",
   "changes": [
    {
-    "t": 13.89,
+    "t": 13.886,
     "outfit": "academy",
     "why": "verse drop: the lesson grid lights up"
    },
    {
-    "t": 33.51,
+    "t": 33.506,
     "outfit": {
      "bomi": "cyber_suit",
      "seol": "cyber_suit",

@@ -184,3 +184,12 @@ Times are seconds. **Shot types:**
 - **Board text:** every formula and number is checked frame by frame against Section 2.
 - **Faces:** HAEON/YUL v3 in an MV render for the first time; recheck the YUL face band noted in IMPLEMENTATION_STATUS.
 - **Performance:** four members with three outfits each means 12 loaded VRMs. Check memory and render speed on the L40S.
+
+## 8. As implemented in v1 (deviations from the storyboard above)
+- RL-02: BOMI points at the unknown branch instead of shading her eyes (the shading hand covered her face in the MCU).
+- RL-05/06: BOMI stumbles back from the −1 door and stays standing (no sit-down on the floor: the casual dress has no tights); HAEON takes her hand inside the checkpoint ring.
+- RL-14/15: the value board is shown in RL-15 (TEACH SEOL) rather than over the wide value-floor shot; SEOL points at her tile instead of kneeling.
+- RL-16: seated on the top step of the grid stairs; camera ¾ high (18°).
+- RL-19/20: the ε crossroads use the lesson grid's right edge (the hidden gold route runs under it) instead of a separate set; the ε board runs across RL-19/20.
+- RL-24: BOMI recovers standing (stumble + recover) rather than on one knee.
+- Moves are laid out for one step per beat (the choreo engine's `goto`), so distances are shorter than the prose suggests.

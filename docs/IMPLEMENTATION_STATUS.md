@@ -44,6 +44,10 @@ Evidence paths are under `output/01-backpropagation/` and `output/02-attention/`
 | Highlights selection | V | `src/highlights.py` | 44.98–74.92 (chorus) and 74.54–105.42 (concept) |
 | Full 1080p MV with current fixes | V (contact sheet, scans) | `scripts/render_full.sh` | `output/01-backpropagation/full_v6.mp4`, `output/02-attention/full_v1.mp4` (see evidence log). Normal-speed playback, motion feel and A/V sync not verified by the agent. |
 | Shorts 1080×1920 | N | `scripts/render_shorts.sh` | script ready, not run on the current build |
+| 강화학습 (RL) world: Reward City sets (station/corridor/checkpoint/meter, lesson grid with value floor, policy arrows, stairs, hidden route, rooftop, Reward Vault) | V (stills + 640×360 preview) | `props_rl.js`, `rlmath.js`, `songworld.js` hook | `output/00-reinforcementlearning/qa/preview_v2/contact.jpg`, `stills/v1…v5`. Floor values/arrows from value iteration (γ = 0.9) |
+| RL teaching boards (loop, policy, return, γ, V, Q, Bellman, ε-greedy, delayed reward) | V (stills, numbers) | `hud_rl.js` | every number from `rlmath.js` (checked in node: 10/9/8.1/7.29, G_B = 7.1, 1 + 0.9×8 = 8.2); the Q and Bellman cards are labelled "example" |
+| RL routines `rlexplore8` / `rlreturn8` | V (front/side sheets), P (limiter) | `choreo.js ROUTINES` | full-song QA shoulderBehind 214 → 25 after the forward-hip / forward-branch keys; max elbow flex 141° |
+| RL storyboard v1 (RL-01…30, 38 shots, ~71 % bust/waist, 4 members, wardrobe casual → academy 13.886 → stage/cyber_suit 33.506) | V (preview contact sheet), I (normal-speed playback) | `src/storyboard/reinforcementlearning.py` | `output/00-reinforcementlearning/preview_v2.mp4` (640×360, original audio stream muxed, source sha256 unchanged). Final 1080p and Shorts: not rendered (waiting for owner review) |
 | Reproducibility scripts | V (Linux/L40S) | `scripts/*.sh` | `doctor.sh` passes on this machine; fresh-machine run not tested |
 
 ## Known bugs
@@ -53,6 +57,13 @@ Evidence paths are under `output/01-backpropagation/` and `output/02-attention/`
 - `armLimited` counts are high (the limiter actively clamps). Poses are clamped, not authored to be in range.
 
 ## Evidence log
+### 강화학습 (RL) v1 preview (2026-12-02, BOMI + SEOL + HAEON + YUL)
+- Implemented: `props_rl.js`, `hud_rl.js`, `rlmath.js`, `reinforcementlearning.py`, routines `rlexplore8`/`rlreturn8`. Rendered from an isolated bundle (scratch root), so the shared `dist/bundle.js` used by the NT/GD 1080p chain was never rebuilt mid-render.
+- **Inspected stills** (960×540, `stills/v1…v5`), with fixes: opaque corridor walls blocked shots (now rails); floor arrows inverted; the −1 door and members occluding TEACH shots; `goto` takes one step per beat, so long moves fell short (re-laid); the stair sit used the wrong reference (`sit` is measured from the ground under the root); fireworks out of frame (now placed from the camera); BOMI's eye-shading hand covered her face (replaced by a point).
+- **Q1 coverage scan** (640×360, every 2nd frame, `qa/coverage_v1.json`): 174 flagged frames, 156 of them in the cyber_suit phase (painted-shorts metric, see Known bugs). The 18 pre-stage frames are the seated stair shot (25.5–26.5, ≤95 px). Inspected normal + debug at 26.0: a sliver at the skirt hem, opaque tights, high ¾ view, no low angle. The shot's elevation was then raised from 13° to 18°; not re-scanned.
+- **Q2**: shoulderBehind 25 over the full song (rlexplore8 14), max elbow 141°. Side sheets `qa/explore_yul*.jpg`.
+- **Faces**: HAEON/YUL v3 appear in an MV for the first time; the YUL face band was not seen in the CUs at 5.0, 21.5, 44.9 (preview resolution only; recheck at 1080p).
+- Not verified: normal-speed playback, A/V sync by ear, 1080p, Shorts.
 ### Next Token + Gradient Descent v1 (2026-12-02, BOMI + SEOL only)
 - Storyboards implemented: `src/storyboard/nexttoken.py` (48 shots, commit bfbe158) and `gradientdescent.py` (45 shots, 8d356d2). Scene cards are in `docs/NEXTTOKEN_DIRECTION.md` and `docs/GRADIENTDESCENT_DIRECTION.md`. Wardrobe: NT casual → academy 13.12 → cyber_suit 44.91; GD casual → academy 13.56 → stage_dress 42.19.
 - **V (stills)**: landscape contact sheets at ~45 NT and ~50 GD timestamps, plus 12+12 portrait (Shorts) stills per song. Inspected and fixed: rear views (goto forceEnd), hair whipping across a face (180° turn split into 90° steps), boards covering performers (TEACH/LEFT framing plus portrait `p` overrides), the camera floor being pushed up by a distant performer (SEOL parked off-world), overexposed glow/bloom, a headless desk insert (NT 25.04, replaced), and a split stride after a teleport cut (GD 26.31, `FootPlan.cutAt`).

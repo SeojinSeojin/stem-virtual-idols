@@ -32,6 +32,7 @@ const A = {
   OVER: [0.02, 0.92, 0.36], CROSS: [-0.5, -0.32, 0.58], TEMPLE: [-0.12, 0.22, 0.42], CHIN: [-0.28, -0.12, 0.5],
   BACKUP: [0.75, 0.45, -0.1], CLAP: [-0.3, -0.25, 0.62], HIGHFWD: [0.1, 0.6, 0.78],
 };
+const HIPF = [0.36, -0.5, 0.22];
 const POLE = { out: [0.92, -0.25, -0.22], down: [0.3, -0.9, -0.2], back: [0.4, -0.3, -0.9], up: [0.5, 0.5, -0.6], fwd: [0.4, -0.5, 0.6] };
 export const HS = { // finger curls [thumb, index, middle, ring, little]
   relax: [0.25, 0.25, 0.32, 0.38, 0.45], open: [0.0, 0.02, 0.02, 0.04, 0.06], fist: [0.8, 1, 1, 1, 1],
@@ -122,6 +123,41 @@ export const ROUTINES = {
       k(5, { l: A.FWDLOW, r: M(A.FWDLOW), ls: 'soft', rs: 'soft', hy: -0.08, ch: [0.15, 0, 0] }),
       k(6, { l: A.SIDEUP, r: M(A.SIDEUP), ls: 'open', rs: 'open', hy: 0, ch: [-0.14, 0, 0], hd: [-0.18, 0, 0], e: 'flow' }),
       k(7, { l: A.CLAP, r: M(A.CLAP), ls: 'open', rs: 'open', hy: -0.05 }),
+    ],
+  },
+  // (RL routines twist the chest; a hand at the hip sits slightly forward so the upper arm stays in front of the torso)
+  // 강화학습 (RL) EXPLORE 8: 1 shade the eyes, look left (searching) -> 2 branch the arms (one up-left, one down-right),
+  // step left -> 3 shade the eyes, look right -> 4 branch the other way, step right -> 5 decide: step forward and point
+  // (the action) -> 6 pull the reward light in to the chest -> 7 open up -> 8 hit: high forward reach.
+  rlexplore8: {
+    n: 8, travel: [0, 0],
+    steps: [[1, 'L', [0.34, 0]], [3, 'R', [-0.34, 0]], [4, 'L', [0.06, 0.24]], [5, 'R', [-0.06, 0.24]], [7, 'L', [0.0, 0.1]]],
+    keys: [
+      k(0, { l: HIPF, r: M(A.TEMPLE), ls: 'relax', rs: 'open', ch: [0, 0.18, 0], hd: [-0.05, 0.42, 0], hy: -0.03 }),
+      k(1, { l: [0.55, 0.62, 0.45], r: M([0.42, -0.6, 0.62]), ls: 'point', rs: 'open', lp: POLE.out, ch: [0, 0.24, 0.08], hd: [-0.08, 0.35, 0.06], hx: 0.05 }),
+      k(2, { l: A.TEMPLE, r: M(HIPF), ls: 'open', rs: 'relax', ch: [0, -0.18, 0], hd: [-0.05, -0.42, 0], hy: -0.03 }),
+      k(3, { l: [0.42, -0.6, 0.62], r: M([0.55, 0.62, 0.45]), ls: 'open', rs: 'point', rp: M(POLE.out), ch: [0, -0.24, -0.08], hd: [-0.08, -0.35, -0.06], hx: -0.05 }),
+      k(4, { l: HIPF, r: M(A.FWD), ls: 'relax', rs: 'point', rp: M(POLE.down), ch: [0.08, -0.06, 0], sp: [0.06, 0, 0], hd: [0.04, 0, 0] }),
+      k(5, { l: A.CHEST, r: M(A.CHEST), ls: 'soft', rs: 'soft', lp: POLE.down, rp: M(POLE.down), ch: [0.12, 0, 0], hd: [0.1, 0, 0], hy: -0.06 }),
+      k(6, { l: [0.55, 0.62, 0.45], r: M([0.55, 0.62, 0.45]), ls: 'open', rs: 'open', ch: [-0.14, 0, 0], hd: [-0.16, 0, 0] }),
+      k(7, { l: HIPF, r: M(A.HIGHFWD), ls: 'relax', rs: 'point', lp: POLE.out, ch: [-0.05, -0.1, 0], hd: [-0.1, 0, 0.1], hx: 0.03 }),
+    ],
+  },
+  // 강화학습 RETURN 8: 1 EXPLOIT straight forward reach (step in) -> 2 pull the reward to the chest -> 3 reach again with
+  // the other hand -> 4 pull -> 5 arms out to the side (the wave starts) -> 6 roll up -> 7 both over the head -> 8 the
+  // joined high pose (return grows). Members offset by a beat give the left-to-right wave.
+  rlreturn8: {
+    n: 8, travel: [0, 0],
+    steps: [[0, 'R', [-0.1, 0.26]], [1, 'R', [-0.1, 0.0]], [2, 'L', [0.1, 0.26]], [3, 'L', [0.1, 0.0]], [4, 'R', [-0.3, 0]], [6, 'L', [0.3, 0]]],
+    keys: [
+      k(0, { l: HIPF, r: M(A.FWD), ls: 'relax', rs: 'open', rp: M(POLE.down), ch: [0.06, -0.12, 0], sp: [0.08, 0, 0], hd: [0.02, -0.05, 0] }),
+      k(1, { l: HIPF, r: M(A.CHEST), ls: 'relax', rs: 'fist', rp: M(POLE.down), ch: [0.1, 0, 0], hy: -0.05 }),
+      k(2, { l: A.FWD, r: M(HIPF), ls: 'open', rs: 'relax', lp: POLE.down, ch: [0.06, 0.12, 0], sp: [0.08, 0, 0], hd: [0.02, 0.05, 0] }),
+      k(3, { l: A.CHEST, r: M(HIPF), ls: 'fist', rs: 'relax', lp: POLE.down, ch: [0.1, 0, 0], hy: -0.05 }),
+      k(4, { l: [0.82, 0.05, 0.5], r: M([0.82, 0.05, 0.5]), ls: 'open', rs: 'open', ch: [0, 0.1, 0.05], hd: [0, 0.1, 0] }),
+      k(5, { l: [0.55, 0.62, 0.45], r: M([0.82, 0.05, 0.5]), ls: 'open', rs: 'open', ch: [-0.06, -0.1, -0.05], hd: [-0.05, -0.1, 0] }),
+      k(6, { l: A.OVER, r: M([0.55, 0.62, 0.45]), ls: 'open', rs: 'open', ch: [-0.12, 0, 0], hd: [-0.12, 0, 0] }),
+      k(7, { l: A.UP, r: M(A.UP), ls: 'open', rs: 'open', ch: [-0.16, 0, 0], hd: [-0.18, 0, 0], hy: 0.02, e: 'flow' }),
     ],
   },
   rap8: {
@@ -417,7 +453,7 @@ const DEFAULT_FACE = {
   backwalk: 'curious', tiptoe: 'pout', leap: 'excited', spin: 'laugh', slide: 'excited', point: 'proud', reach: 'amazed', lookback: 'thoughtful',
   shy: 'shy', flustered: [[0, 'flustered'], [1.0, 'shy']], proud: 'proud', relief: 'relieved', amazed: 'amazed', curious: 'curious',
   recover: [[0, 'flustered'], [0.5, 'laugh'], [1.1, 'shy']], react: 'warm', balance: [[0, 'surprised'], [0.9, 'relieved']],
-  boardWow: [[0, 'surprised'], [0.9, 'amazed']], boardCheer: 'excited', hwaiting: [[0, 'curious'], [0.5, 'determined']], boardNod: [[0, 'thoughtful'], [0.8, 'proud']], groove8: 'smile', victory4: 'laugh', wave8: 'smile', sway8: 'soft',
+  boardWow: [[0, 'surprised'], [0.9, 'amazed']], boardCheer: 'excited', hwaiting: [[0, 'curious'], [0.5, 'determined']], boardNod: [[0, 'thoughtful'], [0.8, 'proud']], groove8: 'smile', rlexplore8: [[0, 'curious'], [1.6, 'determined'], [2.5, 'bright']], rlreturn8: [[0, 'determined'], [2.0, 'excited']], victory4: 'laugh', wave8: 'smile', sway8: 'soft',
 };
 function evalMove(s, c, ch) {
   const R = ROUTINES[s.move];

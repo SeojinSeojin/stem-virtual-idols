@@ -11,10 +11,12 @@
 import * as THREE from 'three';
 import { buildNT } from './props_nt.js';
 import { buildGD } from './props_gd.js';
+import { buildRL } from './props_rl.js';
 import { NT_PANELS } from './hud_nt.js';
 import { GD_PANELS } from './hud_gd.js';
+import { RL_PANELS } from './hud_rl.js';
 
-export const SONG_PANELS = { ...NT_PANELS, ...GD_PANELS };
+export const SONG_PANELS = { ...NT_PANELS, ...GD_PANELS, ...RL_PANELS };
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const smooth = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
@@ -141,6 +143,7 @@ export class SongWorld {
     this.active = null; this.ev = sb.swev || [];
     if (this.world === 'nexttoken') this.impl = buildNT(this);
     else if (this.world === 'gradient') this.impl = buildGD(this);
+    else if (this.world === 'rl') this.impl = buildRL(this);
     for (const g of Object.values(this.sets)) { g.visible = false; this.root.add(g); }
     // words
     this.words = (sb.words || []).map((w) => ({ ...w, obj: null }));
