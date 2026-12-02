@@ -1,6 +1,115 @@
+# Wardrobe (current, 2026-12-02)
+
+Owner direction: use attractive preset idol outfits instead of forcing custom designs that look awkward, with
+safe coverage, intentional outfit changes and easy reuse (`docs/PRODUCTION_BIBLE.md` §4.1a). Custom costume work
+on SEOL/BOMI (below) is **paused**. They stay in the roster unchanged.
+
+**How it works.** `tools/idolforge/wardrobe.py` (`scripts/build_wardrobe.sh`, ~15 s, byte-deterministic, hashes
+in `assets/checksums.sha256`) puts a character into a stock VRoid outfit by a *head swap*: it keeps the donor
+avatar's body and outfit exactly as the VRoid artists designed it (including outfit parts painted on the skin,
+such as stockings) and brings in the character's face geometry, all 41 expression morphs, face/eye textures and
+hair with its spring chains. VRoid female avatars share face topology/UVs and body UVs, so `face.js`
+works unchanged. A per-member colourway hue-maps the outfit textures (skin tones protected). Coverage layers
+are painted on the skin atlas at build time. The renderer's safety shorts still apply on top.
+
+| Outfit | Donor (license) | Look | Coverage | Use for |
+|---|---|---|---|---|
+| `stage_dress` | AvatarSample_G (VRoid Hub: commercial + modification OK) | pastel idol dress: ruffled blouse, puff sleeves, layered skirt, thigh-highs | knee-length skirt + runtime safety shorts | bright, sweet, hopeful scenes; intro, finale, pink/white/garden sets |
+| `cyber_suit` | AvatarSample_F (same license) | futuristic stage suit: gradient opera gloves, crossed light bands, thigh-high boots | opaque dark bodysuit under-layer fills the chest/side/midriff/back cut-outs; suit's own opaque shorts; runtime shorts over the bare thigh band | cool, powerful, futuristic scenes; drops, rap, neon/black/holo sets |
+
+| Member | `stage_dress` | `cyber_suit` |
+|---|---|---|
+| HANA | her own pink/cream preset (unchanged) | pink/magenta colourway |
+| SHINO | sky-blue/periwinkle colourway | original cyan |
+
+Files: `assets/characters/<id>/outfits/<outfit>.vrm` (gitignored, rebuilt). Registered in `assets/cast.json` →
+`members.<id>.outfits`.
+
+**Using it in a song.** `songs/<id>/cast.json`:
+```json
+"wardrobe": {"default": "stage_dress",
+             "changes": [{"t": 45.45, "outfit": "cyber_suit"}, {"t": 122.88, "outfit": "stage_dress"}]}
+```
+`outfit` may also be per member: `{"hana": "stage_dress", "shino": "cyber_suit"}`. Each change must be at a
+shot `t0` (a cut): `init` throws otherwise. The renderer loads one model per (member, outfit), drives the same
+choreography, shows the active one, and resets springs and face smoothing on the swap. Without `wardrobe`, a song
+uses `members.<id>.vrm` as before. Current plans: Backpropagation stage_dress → cyber_suit at the 45.45 s drop →
+stage_dress at the 122.88 s garden. Attention stage_dress → cyber_suit at 45.88 s (iris) → stage_dress at 96.28 s (dawn).
+
+**Adding an outfit.** Add an entry to `OUTFITS` (donor VRM from `assets/manifest.tsv` + coverage list) and a
+colourway per member in `CHARACTERS[...]['looks']`, then add the path in `assets/cast.json`. Any VRoid female
+sample can be a donor. `stage_dress` and the E sample's cottage dress share one mesh, so they're colourways of one
+cut. More donors (VRoid AvatarSample A–D/H) need a license-checked download source. opengameart refuses automated
+fetches from this machine.
+
+**Limits.** Body proportions come from the donor (SHINO is ~5 cm taller in the outfits; height differences between
+members stay small). Hair is the identity's own, so long hair can brush the donor's shoulder pieces as on the stock
+models. The swap was checked on studio turnarounds, dance poses and pipeline stills (see IMPLEMENTATION_STATUS).
+
+# Cast and wardrobe (current, 2026-12-02)
+
+**The MVs star SEOL and BOMI** (owner direction, 2026-12-02). HANA and SHINO keep their original stock models and
+outfits and are no longer cast. SEOL and BOMI keep their faces, hairstyles, eye colours and identities. Only their
+outfits change, from the custom costumes (which the owner disliked) to attractive preset idol costumes.
+
+| | SEOL (설) | BOMI (봄) |
+|---|---|---|
+| Identity (unchanged) | long straight black high ponytail, full blunt bangs, sapphire-blue eyes | light-brown C-curl bob, softly centre-parted curtain bangs, warm brown eyes |
+| Identity source | `assets/characters/seol/model.vrm` (v3, sha 294158ce…) | `assets/characters/bomi/model.vrm` (v3, sha e837ad02…) |
+| Storyboard role | `shino` (cool, precise; rap) | `hana` (bright centre) |
+| `stage_dress` | cobalt / sky-blue / periwinkle colourway, blue sparkle | the preset's rose / cream, pink sparkle |
+| `cyber_suit` | cobalt-blue colourway, blue sparkle | rose / magenta colourway, pink sparkle |
+
+**Roles.** Storyboards are written with role ids `hana`/`shino` (choreo, camera targets such as `hana:face`,
+singer parts). A song's `cast.json` maps characters to roles (`"members": ["bomi", "seol"], "roles": {"bomi": "hana",
+"seol": "shino"}`), so the cast changes without touching storyboards or choreography. `parts`/`center` use role ids.
+
+**How the wardrobe works.** `tools/idolforge/wardrobe.py` (`scripts/build_wardrobe.sh`, ~15 s, byte-deterministic,
+hashes in `assets/checksums.sha256`) puts each idol into a stock VRoid outfit by a *head swap*. It keeps the donor
+avatar's body and outfit exactly as the VRoid artists designed them (including outfit parts painted on the skin, such
+as stockings), scales the donor so the idol keeps her own height, and brings in the idol's face geometry, all 41
+expression morphs, face/eye/brow textures, hair meshes with their spring chains (SEOL: bangs + ponytail + earrings;
+BOMI: bob) and the recoloured scalp. VRoid female avatars share face topology/UVs and body UVs, so `face.js` works
+unchanged. A per-member colourway hue-maps the outfit textures (skin tones protected), and a crystal matcap plus a
+sequin normal map add stage sparkle to the fabrics. Coverage layers are painted on the skin atlas at build time, and
+the renderer's opaque safety shorts still apply on top.
+
+| Outfit | Donor (license) | Look | Coverage | Use for |
+|---|---|---|---|---|
+| `stage_dress` | AvatarSample_G (VRoid Hub: commercial + modification OK) | idol dress: ruffled blouse, puff sleeves, layered skirt, thigh-highs | knee-length skirt + runtime safety shorts | bright, sweet, hopeful scenes; intro, finale, pink/white/garden sets |
+| `cyber_suit` | AvatarSample_F (same license) | futuristic stage suit: gradient opera gloves, crossed light bands, thigh-high boots | opaque dark bodysuit under-layer fills the chest/side/midriff/back cut-outs; suit's own opaque shorts; runtime shorts over the bare thigh band | cool, powerful, futuristic scenes; drops, rap, neon/black/holo sets |
+
+Files: `assets/characters/{seol,bomi}/outfits/<outfit>.vrm` (gitignored, rebuilt). Registered in `assets/cast.json`
+→ `members.<id>.outfits`. `model.vrm` keeps each idol's previous (v3 concert) look as a variant.
+
+**Using it in a song.** `songs/<id>/cast.json`:
+```json
+"wardrobe": {"default": "stage_dress",
+             "changes": [{"t": 45.45, "outfit": "cyber_suit"}, {"t": 122.88, "outfit": "stage_dress"}]}
+```
+`outfit` may also be per member: `{"bomi": "stage_dress", "seol": "cyber_suit"}`. Each change must land on a shot
+`t0` (a cut), or `init` throws. The renderer loads one model per (member, outfit), drives the same choreography,
+shows the active one, and resets springs and face smoothing on the swap. Without `wardrobe`, a song uses
+`members.<id>.vrm`. Current plans: Backpropagation stage_dress → cyber_suit at the 45.45 s drop → stage_dress at
+the 122.88 s garden. Attention stage_dress → cyber_suit at 45.88 s (iris) → stage_dress at 96.28 s (dawn).
+
+**Saved variants** (all preserved). The private release `render-inputs-6564d56` in
+`SeojinSeojin/stem-virtual-idols-artifacts` holds every earlier build: v3 concert (`render-inputs`, `latest-design`),
+v2 sportswear (`project-priority`), and v1 scratch builds (`design-scratch`). Local copies with checksums are in
+`work/character_variants/` (gitignored). Every variant has the same faces and hair. Only the outfits differ.
+
+**Adding an outfit.** Add an entry to `OUTFITS` (donor VRM + coverage list) and a colourway per member in
+`CHARACTERS[...]['looks']`, then add the path in `assets/cast.json`. Any VRoid female sample can be a donor. The
+other saved samples (AvatarSample_D, Shino, Base_Female, E's cottage dress) are uniforms or casual, not stage wear.
+
+**Limits.** Body shape comes from the donor (height matches the idol). Long hair can brush the donor's shoulder
+pieces, as on the stock models. Checked on studio turnarounds, dance poses and pipeline stills (see IMPLEMENTATION_STATUS).
+
+---
+
 # STEM POP female idols: SEOL and BOMI
 
-> **Current state (2026-12-02): v3 "concert" costumes, work in progress.** Recipes are in `tools/idolforge/costumes.py`,
+> **History (superseded 2026-12-02 by the preset wardrobe above): v3 "concert" costumes.** Recipes are in `tools/idolforge/costumes.py`,
 > built from the parts in `tools/idolforge/stage.py`. The v2 sportswear tables below describe the previous look, kept for history.
 > - **SEOL "Midnight Crystal":**
 >   - cobalt starry jacket-bodice with a lavender embroidered front panel, silver frog closures, crystal buttons and a star brooch

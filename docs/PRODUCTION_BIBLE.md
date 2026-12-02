@@ -32,6 +32,14 @@ Source of truth: the user's messages in the 2026-12-01 session. Each section end
 ### 4.1 Attractiveness and appearance
 Beautiful anime faces, fashionable outfits, expressive eyes, good proportions, high-quality materials. **Forbidden:** crude geometric humanoids, stick figures, rectangular faces, placeholder characters.
 
+### 4.1a Wardrobe: attractive preset outfits (latest direction, 2026-12-02)
+- **Prefer good-looking preset/stock idol outfits over custom designs that look awkward.** The priority order is: (1) attractive result, (2) safe coverage, (3) smooth integration into the VRM/MV pipeline, (4) easy re-rendering and reuse in future songs.
+- Outfits should read as K-pop / anime-VTuber idol stage costumes: pretty, stylish, believable on stage.
+- If a preset is too revealing, add opaque coverage (dance safety shorts, bike shorts, leggings, a bodysuit under-layer). Mandatory for skirts, short dresses, dancing, backward stepping and low or moving cameras. Never visible underwear.
+- Outfit changes are allowed between scene transitions, visual sets or songs. Keep each character recognizable (face, hair, signature colour), make changes intentional, and don't change so often that the MV feels chaotic (default: at most 2 changes per song, each on a set-change cut).
+- **Cast (2026-12-02): the MVs star SEOL and BOMI**, the two idols designed for the project. Keep their faces, hairstyles, eye colours and identities. Change only their outfits. **Do not redesign or re-dress the original HANA and SHINO.** Storyboards keep role ids `hana`/`shino`; songs map BOMI → `hana` and SEOL → `shino` (`docs/CHARACTERS.md`).
+- Costumes should be colourful and sparkling. Implementation: a small wardrobe (`tools/idolforge/wardrobe.py`, details in `docs/CHARACTERS.md`). Current presets: **stage_dress** (idol dress: bright, sweet, hopeful scenes) and **cyber_suit** (futuristic stage suit with an opaque bodysuit under-layer: rap, drops, neon/holo sets), each in a per-member colourway with stage sparkle (SEOL cobalt/blue, BOMI rose/pink). Songs pick outfits in `songs/<id>/cast.json` → `wardrobe`.
+
 ### 4.2 Roster (reusable across songs): `assets/cast.json`
 | id | gender | model (license) | personality |
 |---|---|---|---|
@@ -178,7 +186,7 @@ No concept-only shots. Whenever a diagram is shown, at least one member is visib
 ## 21. Respectful clothing and camera composition (mandatory)
 - **Zero visible underwear** in any frame, including transitions.
 - No upskirt, under-skirt, extreme low-angle, rear low-angle or intimate-focus shots.
-- Clothing and camera work together: opaque dance safety shorts on every female model, camera floor near performers, positive elevation for body shots, stiffer skirts, spring reset on cuts.
+- Clothing and camera work together: opaque dance safety shorts on every female model (and on every wardrobe outfit), build-time coverage layers on revealing presets (§4.1a), camera floor near performers, positive elevation for body shots, stiffer skirts, spring reset on cuts.
 - Preferred framings: eye-level beauty close-ups, chest-up, three-quarter medium, frontal full-body, side action shots.
 
 ## 22. Layouts and deliverables
@@ -207,6 +215,7 @@ No concept-only shots. Whenever a diagram is shown, at least one member is visib
 | Expression presets (happy/surprised/sad) | **v6:** 22 named faces (soft, smile, laugh, curious, thoughtful, excited, surprised, flustered, shy, playful, determined, proud, relieved, amazed, aha, worried, pout, bright, cool, warm, neutral) built from separate brow / eye / mouth morphs, plus face timelines inside a segment and per-move defaults so nobody holds one neutral smile. |
 | Each new song reuses the shared set rotation (classroom / lab / garden / stage / pink / white) | **Attention v2 (2026-12-01, owner: "too many things are repeated from the previous song"):** each song gets its own sets built around its concept. Attention: word library, attention theatre (one spotlight per token, brightness = real attention weight), prism room (multi-head), transformer tower (stacked layers + residual light pipes), lantern lake at dawn (candidate next words, glow = probability), iris stage. Shared sets stay available but a new song must not lean on them. |
 | Board beats: the presenter teaches, the partner watches | **Attention v2 (owner: characters beside the board should not only teach but be surprised / motivated / enthusiastic about its content):** board beats cut to the partner beside the same board reacting (`boardWow` surprised take, `boardCheer` clapping then pointing, `hwaiting` fighting fists, `boardNod` impressed), or the presenter is surprised by her own result. Vary the reaction from beat to beat. |
+| Fully custom procedural costumes for new idols (idolforge v2 sportswear, v3 "concert" outfits for SEOL/BOMI) | **Wardrobe (2026-12-02, owner: "stop trying to force fully custom outfit designs if the results look awkward or unattractive"):** attractive preset/stock idol outfits, with opaque coverage layers where a preset is too revealing; a small reusable wardrobe; intentional outfit changes on set-change cuts are allowed (§4.1a). Later the same day (owner): the MVs use SEOL and BOMI with these presets instead of HANA/SHINO; their faces, hair and eyes stay unchanged, and HANA/SHINO's original outfits are not to be changed. |
 
 ## 25. Missing context
 The v1 document reports having access to its production session. This review preserves its recorded user directions and adds proposed directing defaults; it does not independently verify the completeness of the coding agent's conversation history. Where a preference conflicts with a new suggestion, the latest explicit user preference wins.

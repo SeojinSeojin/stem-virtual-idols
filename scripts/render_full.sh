@@ -1,27 +1,57 @@
 #!/usr/bin/env bash
 # Resumable full-song render in independent chunks, then concat + mux original audio.
 #   scripts/render_full.sh [song] [W] [H] [layout-tag]      e.g. scripts/render_full.sh 01-backpropagation 1920 1080 full
-# Completed chunks (atomic rename by render.mjs) are skipped on re-run.
+#   env: CHUNK (seconds, default 20), PRESET (x264 preset), STEM_GL (GL backend), START/END (smoke test range)
+# Completed chunks (atomic rename by render.mjs) are reused only if ffprobe confirms size and duration.
+# Every subprocess gets stdin from /dev/null, and the script is fully parsed before it runs (main() wrapper),
+# so editing it during a long render can't break the running copy.
 source "$(dirname "$0")/_common.sh"
-SONG="${1:-01-backpropagation}"; W="${2:-1920}"; H="${3:-1080}"; TAG="${4:-full}"; CH="${CHUNK:-20}"
-cd "$ROOT"
-OUT="output/$SONG"
-(cd src/web && node build.mjs)
-# chunks are keyed by the exact build + storyboard + captions, so a changed build never reuses stale chunks
-ensure_wav "$SONG"
-KEY=$(render_key "$SONG" "$CH" "${PRESET:-medium}" "${STEM_GL:-}")
-CDIR="$OUT/chunks_${TAG}_${W}x${H}_${KEY}"; mkdir -p "$CDIR"; log "chunk dir $CDIR"
-DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$WAV")
-N=$(python3 -c "import math;print(math.ceil($DUR/$CH))")
-: > "$CDIR/list.txt"
-for i in $(seq 0 $((N-1))); do
-  S=$(python3 -c "print(round($i*$CH,3))"); E=$(python3 -c "print(round(min(($i+1)*$CH,$DUR),3))")
-  F="$CDIR/chunk_$(printf %03d $i).mp4"
-  if [ ! -f "$F" ]; then log "chunk $i  $S-$E"; node scripts/render.mjs --song "$SONG" --w "$W" --h "$H" --start "$S" --end "$E" --out "$F" ${PRESET:+--preset $PRESET} | grep -E "done|WARN|error" ; else log "skip chunk $i (done)"; fi
-  echo "file '$(basename "$F")'" >> "$CDIR/list.txt"
-done
-ffmpeg -v error -y -f concat -safe 0 -i "$CDIR/list.txt" -c copy "$CDIR/video.mp4"
-FINAL="$OUT/$TAG.mp4"
-ffmpeg -v error -y -i "$CDIR/video.mp4" -i "$WAV" -map 0:v -map 1:a -c:v copy -c:a aac -b:a 320k -shortest -movflags +faststart "$FINAL.part.mp4" && mv "$FINAL.part.mp4" "$FINAL"
-ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate:format=duration -of compact "$FINAL"
-log "wrote $FINAL"
+
+main() {
+  local SONG="${1:-01-backpropagation}" W="${2:-1920}" H="${3:-1080}" TAG="${4:-full}" CH="${CHUNK:-20}"
+  cd "$ROOT"
+  local OUT="output/$SONG"
+  (cd src/web && node build.mjs) </dev/null
+  scripts/build_wardrobe.sh --if-missing </dev/null
+  ensure_wav "$SONG"
+  # chunks are keyed by the exact build + storyboard + captions + assets, so a changed build never reuses stale chunks
+  local KEY CDIR DUR T0 T1 N
+  KEY=$(render_key "$SONG" "$CH" "${PRESET:-medium}" "${STEM_GL:-}" "full-format-1")
+  CDIR="$OUT/chunks_${TAG}_${W}x${H}_${KEY}"; mkdir -p "$CDIR"; log "chunk dir $CDIR"
+  DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$WAV" </dev/null)
+  T0="${START:-0}"; T1="${END:-$DUR}"
+  [[ "$T0" =~ ^[0-9]+(\.[0-9]+)?$ && "$T1" =~ ^[0-9]+(\.[0-9]+)?$ ]] || { echo "bad START/END: $T0 $T1" >&2; exit 1; }
+  N=$(python3 -c "import math;print(math.ceil(($T1-$T0)/$CH - 1e-9))")
+  [ "$N" -ge 1 ] || { echo "empty range $T0..$T1" >&2; exit 1; }
+  local i S E LEN F
+  : > "$CDIR/list.txt.tmp"
+  for ((i = 0; i < N; i++)); do
+    S=$(python3 -c "print(f'{$T0+$i*$CH:.3f}')"); E=$(python3 -c "print(f'{min($T0+($i+1)*$CH,$T1):.3f}')")
+    LEN=$(python3 -c "print(f'{$E-$S:.3f}')")
+    F="$CDIR/chunk_$(printf %03d "$i")_${S}.mp4"
+    if [ -f "$F" ] && media_ok "$F" "$W" "$H" "$LEN"; then
+      log "skip chunk $i (verified)"
+    else
+      [ -f "$F" ] && { log "discarding invalid $F"; rm -f "$F"; }
+      log "chunk $i  $S-$E"
+      node scripts/render.mjs --song "$SONG" --w "$W" --h "$H" --start "$S" --end "$E" --out "$F" ${PRESET:+--preset "$PRESET"} </dev/null \
+        | { grep -E "done|WARN|error" || true; }
+      media_ok "$F" "$W" "$H" "$LEN" || { echo "chunk $i failed verification ($F)" >&2; rm -f "$F"; exit 1; }
+    fi
+    echo "file '$(basename "$F")'" >> "$CDIR/list.txt.tmp"
+  done
+  mv "$CDIR/list.txt.tmp" "$CDIR/list.txt"
+  ffmpeg -nostdin -v error -y -f concat -safe 0 -i "$CDIR/list.txt" -c copy "$CDIR/video.part.mp4" </dev/null
+  mv "$CDIR/video.part.mp4" "$CDIR/video.mp4"
+  local FINAL="$OUT/$TAG.mp4" LENALL
+  LENALL=$(python3 -c "print(f'{$T1-$T0:.3f}')")
+  ffmpeg -nostdin -v error -y -i "$CDIR/video.mp4" -ss "$T0" -t "$LENALL" -i "$WAV" -map 0:v -map 1:a -c:v copy -c:a aac -b:a 320k \
+    -shortest -movflags +faststart "$FINAL.part.mp4" </dev/null
+  media_ok "$FINAL.part.mp4" "$W" "$H" "$LENALL" audio || { echo "final mux failed verification" >&2; exit 1; }
+  mv "$FINAL.part.mp4" "$FINAL"
+  ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate:format=duration -of compact "$FINAL" </dev/null
+  log "wrote $FINAL"
+}
+
+main "$@"
+exit
