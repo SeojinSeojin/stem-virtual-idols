@@ -1,5 +1,47 @@
 # STEM POP female idols: SEOL and BOMI
 
+> **Current state (2026-12-02): v3 "concert" costumes, work in progress.** Recipes are in `tools/idolforge/costumes.py`,
+> built from the parts in `tools/idolforge/stage.py`. The v2 sportswear tables below describe the previous look, kept for history.
+> - **SEOL "Midnight Crystal":**
+>   - cobalt starry jacket-bodice with a lavender embroidered front panel, silver frog closures, crystal buttons and a star brooch
+>   - silver shoulder cords, slight puff sleeves, lavender cuffs with crystals
+>   - cobalt knife-pleated skirt over an iridescent lavender organza layer, silver chain belt with crystal drops
+>   - navy tights, navy mid-calf boots with silver laces and ankle crystals
+>   - crystal bracelets with a star charm, crystal drop earrings, star pins in the bangs
+>   - silver crystal ponytail cuff with a lavender bow whose tails swing with the hair
+> - **BOMI "Rose Champagne":**
+>   - rose floral bodice with an ivory gold-embroidered panel and pearl buttons
+>   - ivory Peter Pan collar with a rose bow
+>   - rose puff sleeves with ivory lower sleeves and ivory ruffle cuffs
+>   - three-tier skirt: sequined rose, peach ruffle, ivory lace tulle; gold waist band with a rose crystal
+>   - big rose back bow with swinging tails
+>   - ivory boots with rose laces and bows, gold block heel
+>   - pearl strands and gold bangles, rose choker with a crystal drop, rose bow hairpin with gold stars, drop earrings
+> - **Both:** opaque safety shorts under the skirts.
+>
+> **Resume on another machine.** Byte-identical output was checked on the build machine:
+> ```bash
+> scripts/download_assets.sh          # shino, hana, assets/sources/avatarsample_e.vrm (sha-checked via manifest)
+> python3 -m venv .venv && .venv/bin/pip install numpy==1.26.4 pillow==13.0.0
+> .venv/bin/python tools/idolforge/build_idols.py
+> sha256sum assets/characters/{seol,bomi}/model.vrm
+> #   seol 294158cebc1081fc7c542317365649dec19fb51f91a933f27f2fafd8f970146e
+> #   bomi e837ad028187b381c95ec443dc8f0f7c675ca1b00ca55d646298d7c1d2f6337c
+> (cd src/web && ../../.tools/node/bin/node build_studio.mjs)     # preview studio (needs three/three-vrm from src/web)
+> .venv/bin/python tools/idolforge/shots.py previews /tmp/pv.json
+> .tools/node/bin/node scripts/character_preview.mjs /tmp/pv.json output/characters/previews
+> ```
+> Built with Python 3.12.3, numpy 1.26.4 and Pillow 13.0.0. Other versions should give the same geometry, but PNG bytes and
+> therefore hashes may differ. Inputs: shino `f11b2648e7e5…`, hana `ad5750ce944b…`, avatarsample_e `aea824cc43a9…` (sha256 prefixes).
+>
+> **Open to-dos for v3** (from the last multi-angle inspection):
+> - Check the new SEOL shoulder cords and frog closures up close, plus BOMI's sequin tier and back bow.
+> - Re-run the dance-pose safety sheet (step / kick / low-angle kick / squat).
+> - Re-render the pair shots.
+> - Refresh the lookbook page.
+> - Update docs/IMPLEMENTATION_STATUS.md.
+
+
 Two drop-in VRM 0.x idols for the three.js / three-vrm pipeline. They are built reproducibly from
 license-cleared VRoid Project sample avatars by `tools/idolforge/build_idols.py`. Both are registered in
 `assets/cast.json` next to the existing members. No song uses them yet: switching a song's cast is a

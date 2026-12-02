@@ -17,7 +17,8 @@ render_key() {
     printf '%s\n' "$@"
     for f in scripts/render.mjs scripts/gl_flags.mjs scripts/render_full.sh scripts/render_shorts.sh \
       src/web/dist/bundle.js src/web/index.html "songs/$song/storyboard.json" "output/$song/cues.json" \
-      "songs/$song/highlights.json" "songs/$song/cast.json" "${WAV:-}" assets/cast.json; do
+      "songs/$song/highlights.json" "songs/$song/beats.json" "songs/$song/events.json" \
+      "songs/$song/cast.json" "${WAV:-}" assets/cast.json; do
       if [ -f "$f" ]; then printf '%s\n' "$f"; sha256 "$f"; fi
     done
     find assets -type f -print0 | LC_ALL=C sort -z | while IFS= read -r -d '' f; do
@@ -26,11 +27,19 @@ render_key() {
     done
   } | (sha256sum 2>/dev/null || shasum -a 256) | cut -c1-10
 }
-# decode the original audio once (never modified) into work/<song>/audio.wav
+# Decode each source revision once, keeping the original audio untouched.
 ensure_wav() {
-  local song="$1" src; WAV="work/$song/audio.wav"
-  [ -f "$WAV" ] && return 0
+  local song="$1" src digest tmp
   src="songs/$song/audio.wav"; [ -f "$src" ] || src="songs/$song/audio.mp3"
   [ -f "$src" ] || { echo "missing songs/$song/audio.mp3 (restore the private archive)"; exit 1; }
-  mkdir -p "work/$song"; ffmpeg -v error -y -i "$src" -map 0:a -c:a pcm_s16le "$WAV"
+  digest="$(sha256 "$src")"
+  WAV="work/$song/audio-$digest.wav"
+  [ -s "$WAV" ] && return 0
+  mkdir -p "work/$song"
+  tmp="$(mktemp "work/$song/.audio.XXXXXXXX")"
+  if ! ffmpeg -v error -y -i "$src" -map 0:a -c:a pcm_s16le -f wav "$tmp"; then
+    rm -f "$tmp"
+    return 1
+  fi
+  mv "$tmp" "$WAV"
 }
