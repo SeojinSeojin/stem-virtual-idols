@@ -8,7 +8,7 @@ export const COL = { cyan: '#5fe3ff', mag: '#ff5fa2', gold: '#ffcf6e', white: '#
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const ease = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
 
-function f(ctx, w, s, size) { ctx.font = `${w} ${Math.round(size * s)}px ${FONT}`; }
+export function f(ctx, w, s, size) { ctx.font = `${w} ${Math.round(size * s)}px ${FONT}`; }
 
 // ---------- Subtitles ----------
 function drawRich(ctx, text, terms, x, y, color, accent) {
@@ -91,7 +91,7 @@ export function drawTag(ctx, W, H, tag, t, layout) {
 
 // Opening title: stacked, letter-spaced; sharpens in from a soft blur, holds, then leaves with a gentle
 // scale-up + blur dissolve while the scene emerges.
-export function drawTitle(ctx, W, H, t, t0, t1, layout) {
+export function drawTitle(ctx, W, H, t, t0, t1, layout, text = { en: 'BACKPROPAGATION', ko: '역전파' }) {
   if (t < t0 || t > t1) return;
   const s = layout === 'portrait' ? W / 1080 : H / 1080;
   const inD = 1.0, outD = 1.1;
@@ -116,14 +116,14 @@ export function drawTitle(ctx, W, H, t, t0, t1, layout) {
   ctx.letterSpacing = `${14 * s}px`; f(ctx, 700, s, 26); ctx.fillStyle = 'rgba(200,236,255,0.92)';
   ctx.fillText('STEM POP', W / 2 + 7 * s, cy - 118 * s);
   ctx.letterSpacing = `${6 * s}px`; f(ctx, 800, s, layout === 'portrait' ? 92 : 108); ctx.fillStyle = '#ffffff';
-  ctx.fillText('BACKPROPAGATION', W / 2 + 3 * s, cy + 6 * s);
+  ctx.fillText(text.en, W / 2 + 3 * s, cy + 6 * s);
   ctx.letterSpacing = `${18 * s}px`; f(ctx, 600, s, 40); ctx.fillStyle = 'rgba(255,214,236,0.95)'; ctx.shadowBlur = 14 * s;
-  ctx.fillText('역전파', W / 2 + 9 * s, cy + 74 * s);
+  ctx.fillText(text.ko, W / 2 + 9 * s, cy + 74 * s);
   ctx.restore();
 }
 
 // ---------- Panels (draw into any ctx rectangle) ----------
-function card(ctx, x, y, w, h, s, title, sub) {
+export function card(ctx, x, y, w, h, s, title, sub) {
   ctx.save();
   ctx.fillStyle = 'rgba(10,8,30,0.78)';
   ctx.strokeStyle = 'rgba(160,150,255,0.35)'; ctx.lineWidth = 2 * s;
@@ -132,7 +132,7 @@ function card(ctx, x, y, w, h, s, title, sub) {
   if (sub) { f(ctx, 600, s, 24); ctx.fillStyle = COL.dim; ctx.fillText(sub, x + 34 * s, y + 92 * s); }
   ctx.restore();
 }
-function arrow(ctx, x1, y1, x2, y2, col, s, w = 4) {
+export function arrow(ctx, x1, y1, x2, y2, col, s, w = 4) {
   const a = Math.atan2(y2 - y1, x2 - x1), hl = 16 * s;
   ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = w * s;
   ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2 - Math.cos(a) * hl * 0.8, y2 - Math.sin(a) * hl * 0.8); ctx.stroke();

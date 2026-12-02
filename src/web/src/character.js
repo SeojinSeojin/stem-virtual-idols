@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { VRMLoaderPlugin, VRMUtils } from '@pixiv/three-vrm';
 import { rng } from './nn.js';
+import { FaceRig } from './face.js';
 
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const _q = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), _v = V(), _v2 = V(), _v3 = V();
@@ -74,6 +75,15 @@ export async function loadIdol(url, cfg) {
   loader.register((p) => new VRMLoaderPlugin(p));
   const gltf = await loader.loadAsync(url);
   const vrm = gltf.userData.vrm;
+  // morph target names: VRoid stores them per primitive (extras.targetNames), which GLTFLoader ignores
+  const js = gltf.parser.json;
+  gltf.scene.traverse((o) => {
+    if (!o.isMesh || !o.morphTargetInfluences) return;
+    const as = gltf.parser.associations.get(o);
+    const m = as && js.meshes[as.meshes];
+    const names = m && ((m.primitives[as.primitives || 0] || {}).extras?.targetNames || m.extras?.targetNames);
+    if (names) o.userData.morphNames = names;
+  });
   VRMUtils.removeUnnecessaryVertices(gltf.scene);
   VRMUtils.rotateVRM0(vrm);
   // coverage: stiffen skirt spring bones so spins/leaps/slides don't flip skirts up
@@ -126,6 +136,7 @@ export class Idol {
     let t = 0.5 + this.blinkR() * 2;
     while (t < 400) { this.blinks.push(t); t += 2.2 + this.blinkR() * 3.5; }
     this.lastPose = null;
+    this.face = new FaceRig(vrm); // direct morph face rig (v6: eyelid budget, no hard wink)
     // precompute anatomical hinge axes in the rest pose (root still identity here)
     for (const S of ['left', 'right']) {
       this.hingeData(S + 'UpperArm', S + 'LowerArm', new THREE.Vector3(0, 0, 1));
@@ -293,7 +304,7 @@ export class Idol {
     const em = this.vrm.expressionManager;
     if (em) {
       for (const k of ['happy', 'relaxed', 'surprised', 'sad', 'angry', 'aa', 'ih', 'ou', 'ee', 'oh', 'blink', 'blinkLeft', 'blinkRight']) em.setValue(k, 0);
-      for (const [k, v] of Object.entries(pose.expr || {})) em.setValue(k, Math.min(1, Math.max(0, v)));
+      if (!this.face.ok) for (const [k, v] of Object.entries(pose.expr || {})) if (!/^blink[LR]/.test(k)) em.setValue(k, Math.min(1, Math.max(0, v)));
     }
     if (this.vrm.lookAt) {
       if (pose.look) { this.vrm.lookAt.target = pose.look; this.vrm.lookAt.autoUpdate = true; }
@@ -301,6 +312,7 @@ export class Idol {
     }
     if (jumped && this.vrm.springBoneManager) { this.vrm.scene.updateMatrixWorld(true); this.vrm.springBoneManager.reset(); } // cut/teleport: no skirt whip
     this.vrm.update(dt);
+    this.face.update(pose.expr, dt); // after vrm.update so the presets cannot overwrite the morphs
   }
 
   // hs: [thumb, index, middle, ring, little] curl 0..1

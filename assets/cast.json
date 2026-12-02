@@ -32,6 +32,24 @@
       "personality": "calm, strong dancer (placeholder look)",
       "accent": "#9dffcb",
       "height_scale": 1.0
+    },
+    "seol": {
+      "name": "SEOL",
+      "gender": "female",
+      "vrm": "assets/characters/seol/model.vrm",
+      "personality": "cool, sleek performer; precise, elegant lines (black long ponytail, blue eyes)",
+      "accent": "#4a72b4",
+      "height_scale": 1.0,
+      "built_by": "tools/idolforge/build_idols.py"
+    },
+    "bomi": {
+      "name": "BOMI",
+      "gender": "female",
+      "vrm": "assets/characters/bomi/model.vrm",
+      "personality": "bright, warm, charming; expressive reactions (light-brown C-curl bob, brown eyes)",
+      "accent": "#c98089",
+      "height_scale": 1.0,
+      "built_by": "tools/idolforge/build_idols.py"
     }
   },
   "alternates": {

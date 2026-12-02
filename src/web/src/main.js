@@ -13,6 +13,12 @@ import { trainHistory, gdPath, surfGrad, surf } from './nn.js';
 import { drawSubtitle, drawTag, drawTitle, PANELS, FONT } from './hud.js';
 import { Environment } from './env.js';
 import { FX } from './fx.js';
+import { faceAt, FACES } from './face.js';
+import { Props } from './props.js';
+import { Spectacle } from './spectacle.js';
+import { ATTN_PANELS } from './hud_attn.js';
+import { TokenWorld } from './tokenworld.js';
+Object.assign(PANELS, ATTN_PANELS);
 
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
@@ -105,6 +111,10 @@ async function init(cfg) {
     return [x, z];
   };
   S.grounds.__slide = S.slidePath;
+  // v6 set dressing + spectacle
+  { const P = S.gd[S.gd.length - 1]; S.props = new Props(S.scene, { board: S.sb.world, valleyGround: { h: vg, center: [V0.group.position.x + P[0] * V0.S, V0.group.position.z + P[1] * V0.S] } }); }
+  S.spec = new Spectacle(S.scene);
+  S.tokens = new TokenWorld(S.scene);
   // cast
   S.idols = {};
   const beats = S.beats.beats;
@@ -285,7 +295,11 @@ function poseAll(t, dt) {
   for (const [id, idol] of Object.entries(S.idols)) {
     const pose = idol.choreo.pose(t, ctx);
     const blink = idol.blinkAt(t);
-    pose.expr = { ...(pose.expr || {}), ...mouth(idol, t, cue, sing.includes(id)), blink };
+    if (S.cfg.faceOverride && S.cfg.faceOverride[id] !== undefined) { // QA: --face '{"hana":"shy"}'
+      const fo = S.cfg.faceOverride[id], f = typeof fo === 'string' ? faceAt(fo, 0) : fo;
+      const { tilt, ...ch } = f || {}; pose.expr = ch;
+    }
+    pose.expr = { ...(pose.expr || {}), ...mouth(idol, t, cue, sing.includes(id) && !S.cfg.faceOverride), blink: S.cfg.faceOverride ? 0 : blink };
     const cs = idol.choreo.segs[idol.choreo.segAt(t)];
     pose.look = cs.look && S.idols[cs.look] ? S.idols[cs.look].b('head') : S.camera;
     if (!cs.look && !cs.lookAt && !sing.includes(id) && sing.length === 1 && S.idols[sing[0]] && sing[0] !== id) pose.look = S.idols[sing[0]].b('head');
@@ -314,7 +328,7 @@ function poseAll(t, dt) {
     const pul = 1 + 0.15 * Math.sin(t * 9);
     S.orb.scale.setScalar(pul * (ob.size ?? 1) * (ob.from !== undefined ? 1.2 : Math.min(1, (t - ob.t0) / 0.4)));
     // colour: cyan = forward signal, magenta = gradient (default)
-    const col = new THREE.Color(ob.color === 'cyan' ? '#5fe3ff' : '#ff5fa2');
+    const col = new THREE.Color({ cyan: '#5fe3ff', gold: '#ffc864', violet: '#a48bff', white: '#ffffff' }[ob.color] || '#ff5fa2');
     S.orb.children[0].material.color.copy(col).multiplyScalar(3);
     S.orb.children[1].material.color.copy(col);
   }
@@ -331,7 +345,8 @@ function update(t, dt) {
   const setName = valley ? 'valley' : (shot.set || 'neon');
   S.setName = setName;
   const lightFloor = setName === 'white' || setName === 'pink';
-  w.floor.visible = !valley && !lightFloor; w.net.group.visible = !valley && !['black', 'white'].includes(setName);
+  const ownFloor = ['classroom', 'garden', 'library', 'theatre', 'prism', 'layers', 'dawn'].includes(setName);
+  w.floor.visible = !valley && !lightFloor && !ownFloor; w.net.group.visible = !valley && !['black', 'white', 'classroom', 'garden'].includes(setName) && S.sb.world !== 'attention';
   S.setP.cove.visible = lightFloor; S.setP.cove.material.color.set(setName === 'pink' ? '#ffd3e6' : '#f4f1f8');
   const gc = V(); Object.values(S.idols).forEach((i) => gc.add(i.root.position)); gc.multiplyScalar(1 / Object.keys(S.idols).length);
   S.setP.pool.visible = S.setP.cone.visible = setName === 'black';
@@ -341,9 +356,9 @@ function update(t, dt) {
   for (const [id, idol] of Object.entries(S.idols)) {
     let sh = S.setP.shadows[id];
     if (!sh) { sh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: S.setP.pool.material.map, color: '#2a1f3a', transparent: true, opacity: 0.55, depthWrite: false })); sh.rotation.x = -Math.PI / 2; S.scene.add(sh); S.setP.shadows[id] = sh; }
-    sh.visible = lightFloor; sh.position.set(idol.root.position.x, 0.006, idol.root.position.z); sh.scale.set(0.9, 0.9, 0.9);
+    sh.visible = lightFloor || ownFloor; sh.position.set(idol.root.position.x, 0.006, idol.root.position.z); sh.scale.set(0.9, 0.9, 0.9);
   }
-  S.bloom.threshold = setName === 'white' ? 1.4 : setName === 'pink' ? 1.05 : 0.92;
+  S.bloom.threshold = setName === 'library' ? 1.2 : setName === 'dawn' ? 1.1 : setName === 'white' ? 1.4 : setName === 'classroom' ? 1.3 : setName === 'garden' ? 1.15 : setName === 'pink' ? 1.05 : 0.92;
   w.valley.group.visible = valley; w.plat.visible = valley; w.platRing.visible = valley;
   for (const h of Object.values(S.holos || {})) h.holo.mesh.visible = !valley;
   w.sky.material.uniforms.top.value.copy(mood.skyTop); w.sky.material.uniforms.horizon.value.copy(mood.skyHorizon);
@@ -410,7 +425,22 @@ function update(t, dt) {
   }
   // camera then pose (pose uses camera for lookAt; camera uses performers -> use previous pose positions)
   shotCamera(S.cfg.camOverride ? { ...shot, t0: shot.t0, t1: shot.t1, cam: { shake: 0, ...S.cfg.camOverride } } : shot, t);
-  S.env.update(envT, { zone: shot.zone, setName: S.setName, bp, burst, H: S.H, fog: S.scene.fog.color, glow: mood.rimB, camera: S.camera });
+  // v6 spectacle: tower activation wave, constellation awakening, valley flowers blooming, fireworks
+  let wave = -1, waveC = [0, 0], awaken = 0, bloomV = 0, archAmt = 0.6;
+  for (const e of S.sb.spectacle || []) {
+    if (e.type === 'towers' && t >= e.t0 && t < e.t1) { wave = t - e.t0; waveC = e.center || [0, 0]; archAmt = 1; }
+    if (e.type === 'awaken' && t >= e.t0) awaken = Math.max(awaken, Math.min(smooth((t - e.t0) / (e.ramp ?? 2.5)), 1 - smooth((t - e.t1) / 1.0)));
+    if (e.type === 'bloom' && t >= e.t0) bloomV = Math.max(bloomV, smooth((t - e.t0) / (e.t1 - e.t0)));
+  }
+  S.env.update(envT, { zone: shot.zone, setName: S.setName, bp, burst, H: S.H, fog: S.scene.fog.color, glow: mood.rimB, camera: S.camera, wave, waveC, awaken });
+  const propSet = valley ? 'valley' : ({ holo: 'lab', stage: 'stage', classroom: 'classroom', garden: 'garden', pink: 'pink', white: 'white', library: 'library', theatre: 'theatre', prism: 'prism', layers: 'layers', dawn: 'dawn', iris: 'iris' })[setName];
+  S.props.update(envT, S.cfg.debugShorts ? null : propSet, shot.anchor || [0, 0, 0], S.camera, { bloom: bloomV, bp, archAmt, spotQ: shot.spotQ, pick: (S.sb.pick && t > S.sb.pick.t0) ? Math.min(1, (t - S.sb.pick.t0) / 0.6) * Math.min(1, Math.max(0, (S.sb.pick.t1 - t) / 0.4)) : 0 }); // coverage scans: no green props (grass/trees) can count as shorts pixels
+  S.spec.update(t, S.sb.spectacle, { H: S.H, camera: S.camera });
+  S.tokens.update(t, S.sb.tokens, S.camera, (who, tt) => { // feet centre from the deterministic foot plan
+    const ids = who === 'group' ? Object.keys(S.idols) : [who]; let x = 0, z = 0;
+    for (const id of ids) { const P = S.idols[id].choreo.plan, a = P.footAt('L', tt).pos, b = P.footAt('R', tt).pos; x += (a[0] + b[0]) / 2; z += (a[1] + b[1]) / 2; }
+    return [x / ids.length, z / ids.length];
+  });
   return { shot, mood, bp };
 }
 
@@ -429,7 +459,7 @@ function panelVals(name, tr) {
 }
 function drawPanel(ctx, x, y, w, h, s, name, p, tr) {
   const fn = PANELS[name];
-  if (fn) fn(ctx, x, y, w, h, s, p, name === 'lr' ? (tr.focus ?? -1) : panelVals(name, tr));
+  if (fn) fn(ctx, x, y, w, h, s, p, name === 'lr' ? (tr.focus ?? -1) : panelVals(name, tr), tr);
 }
 
 function composite(t, info) {
@@ -476,20 +506,20 @@ function composite(t, info) {
     const bh = H * 0.11 * smooth(a);
     ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, bh); ctx.fillRect(0, H - bh, W, bh);
   }
-  for (const ti of [S.sb.title, ...(S.sb.titles || [])]) if (ti) drawTitle(ctx, W, H, t, ti.t0, ti.t1, S.layout);
-  if (!(port && ia > 0.05)) drawTag(ctx, W, H, at(S.sb.tags || [], t), t, S.layout);
+  if (!S.cfg.noHud) for (const ti of [S.sb.title, ...(S.sb.titles || [])]) if (ti) drawTitle(ctx, W, H, t, ti.t0, ti.t1, S.layout, S.sb.titleText);
+  if (!(port && ia > 0.05) && !S.cfg.noHud) drawTag(ctx, W, H, at(S.sb.tags || [], t), t, S.layout);
   if (S.cfg.short) {  // shorts header in the top safe area
     const sc = W / 1080;
     ctx.save(); ctx.textAlign = 'center'; ctx.font = `800 ${Math.round(30 * sc)}px ${FONT}`; ctx.letterSpacing = `${6 * sc}px`;
     ctx.shadowColor = 'rgba(0,0,0,0.6)'; ctx.shadowBlur = 10 * sc; ctx.fillStyle = '#ffffff';
-    ctx.fillText('BACKPROPAGATION', W / 2, 150 * sc);
+    ctx.fillText(S.sb.titleText ? S.sb.titleText.en : 'BACKPROPAGATION', W / 2, 150 * sc);
     ctx.font = `600 ${Math.round(24 * sc)}px ${FONT}`; ctx.letterSpacing = '0px'; ctx.fillStyle = 'rgba(230,225,255,0.75)';
     ctx.fillText(S.cfg.short, W / 2, 190 * sc);
     ctx.restore();
   }
   const cue = cueAt(t);
   const place = (ins && ia > 0.3) ? (teach && !port ? 'br' : 'bc') : (shot.sub || 'bl');
-  drawSubtitle(ctx, W, H, cue, t, place, S.layout);
+  if (!S.cfg.noHud) drawSubtitle(ctx, W, H, cue, t, place, S.layout);
   // transitions: flash / fade at shot boundaries
   for (const tr of S.sb.flashes || []) {
     const d = t - tr.t;
@@ -551,4 +581,4 @@ function snapshot(type = 'image/jpeg') { return S.out.toDataURL(type, 0.92); }
 function qa() { const st = S.qa.shoulderTimes || []; const byMove = {}; st.forEach(([t, id, m]) => { byMove[m] = (byMove[m] || 0) + 1; });
   const q = { ...S.qa, shoulderTimes: undefined, shoulderByMove: byMove, shoulderSample: st.filter((_, i) => i % 15 === 0).slice(0, 40), shoulderBehind: 0, maxElbowFlexDeg: 0 }; for (const idol of Object.values(S.idols)) { q.armLimited += idol.qaArm || 0; q.shoulderBehind += idol.qaShoulder || 0; q.maxElbowFlexDeg = Math.max(q.maxElbowFlexDeg, Math.round((idol.qaFlexMax || 0) * 57.3)); q['shorts_' + idol.id] = idol.shorts; } return q; }
 function greenCount() { const d = S.ctx.getImageData(0, 0, S.W, S.H).data; let n = 0; for (let i = 0; i < d.length; i += 4) if (d[i + 1] > 140 && d[i] < 90 && d[i + 2] < 90) n++; return n; }
-window.STEM = { init, frame, snapshot, qa, greenCount, S };
+window.STEM = { init, frame, snapshot, qa, greenCount, S, FACES };

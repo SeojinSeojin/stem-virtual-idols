@@ -1,0 +1,137 @@
+// Character studio: turntable / expression previews of VRM idols (used by scripts/character_preview.mjs).
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { VRMLoaderPlugin, VRMUtils } from '@pixiv/three-vrm';
+import { FaceRig, FACES } from '../src/face.js';
+
+const S = { chars: [] };
+const D = THREE.MathUtils.degToRad;
+
+function setupScene(w, h, bg) {
+  const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+  r.setSize(w, h); r.setPixelRatio(1);
+  r.toneMapping = THREE.NeutralToneMapping; r.outputColorSpace = THREE.SRGBColorSpace;
+  document.body.appendChild(r.domElement);
+  const sc = new THREE.Scene();
+  sc.background = new THREE.Color(bg || '#e9e6f0');
+  const hemi = new THREE.HemisphereLight('#ffffff', '#b9b3c9', 1.1); sc.add(hemi);
+  const key = new THREE.DirectionalLight('#ffffff', 1.6); key.position.set(1.2, 2.2, 2.4); sc.add(key);
+  const rim = new THREE.DirectionalLight('#cfe0ff', 0.8); rim.position.set(-2, 1.8, -2.2); sc.add(rim);
+  const floor = new THREE.Mesh(new THREE.CircleGeometry(3, 64), new THREE.MeshStandardMaterial({ color: '#d8d4e2', roughness: 0.9 }));
+  floor.rotation.x = -Math.PI / 2; sc.add(floor);
+  const cam = new THREE.PerspectiveCamera(30, w / h, 0.05, 50);
+  Object.assign(S, { r, sc, cam, w, h });
+}
+
+async function loadVRM(url) {
+  const loader = new GLTFLoader();
+  loader.register((p) => new VRMLoaderPlugin(p));
+  const gltf = await loader.loadAsync(url);
+  const vrm = gltf.userData.vrm;
+  // same as character.js loadIdol: VRoid keeps morph names in primitive extras, which GLTFLoader ignores
+  const js = gltf.parser.json;
+  gltf.scene.traverse((o) => {
+    if (!o.isMesh || !o.morphTargetInfluences) return;
+    const as = gltf.parser.associations.get(o);
+    const m = as && js.meshes[as.meshes];
+    const names = m && ((m.primitives[as.primitives || 0] || {}).extras?.targetNames || m.extras?.targetNames);
+    if (names) o.userData.morphNames = names;
+  });
+  VRMUtils.removeUnnecessaryVertices(gltf.scene);
+  VRMUtils.rotateVRM0(vrm);
+  vrm.scene.traverse((o) => { if (o.isMesh) o.frustumCulled = false; });
+  return vrm;
+}
+
+// relaxed idol stance: arms down, soft elbows, slight contrapposto. pose = 'stand' | 'tpose' | 'step' | 'wave'
+function applyPose(vrm, pose) {
+  const b = (n) => vrm.humanoid.getNormalizedBoneNode(n);
+  const v0 = vrm.meta?.metaVersion === '0';
+  const m = v0 ? -1 : 1; // VRM0 normalized rig is mirrored after rotateVRM0
+  for (const n of Object.keys(vrm.humanoid.humanBones)) { const x = b(n); if (x) x.quaternion.identity(); }
+  if (pose === 'tpose') return;
+  const e = (n, x, y, z) => { const o = b(n); if (o) o.rotation.set(D(x), D(y), D(z)); };
+  e('leftUpperArm', 0, 0, -68 * m); e('rightUpperArm', 0, 0, 68 * m);
+  e('leftLowerArm', 0, -12 * m, 0); e('rightLowerArm', 0, 12 * m, 0);
+  e('leftHand', 0, 0, -6 * m); e('rightHand', 0, 0, 6 * m);
+  e('spine', 0, 0, 0); e('hips', 0, 0, 1.5);
+  e('leftUpperLeg', 0, 0, 1.5); e('rightUpperLeg', 0, 0, 1);
+  if (pose === 'step') { // dance step: arm raised, knee lifted, torso twist
+    e('rightUpperArm', 0, -20 * m, -60 * m); e('rightLowerArm', 0, 70 * m, 0);
+    e('leftUpperArm', 30, 0, -50 * m); e('leftLowerArm', 0, -60 * m, 0);
+    e('leftUpperLeg', -55, 0, 4); e('leftLowerLeg', 75, 0, 0); e('leftFoot', -10, 0, 0);
+    e('spine', 0, 12, 0); e('chest', -4, 6, 0); e('hips', 0, -8, 0);
+  }
+  if (pose === 'wave') {
+    e('rightUpperArm', 0, -10 * m, -20 * m); e('rightLowerArm', 0, 110 * m, 0); e('rightHand', 0, 0, 10 * m);
+    e('head', 0, 0, -6 * m);
+  }
+  if (pose === 'kick') { // high back step / turn test
+    e('rightUpperLeg', 40, 0, -6); e('rightLowerLeg', 80, 0, 0);
+    e('leftUpperArm', 0, 0, -30 * m); e('rightUpperArm', 0, 0, 30 * m);
+    e('spine', 8, 0, 0);
+  }
+  if (pose === 'squat') {
+    e('leftUpperLeg', -70, 0, 14); e('rightUpperLeg', -70, 0, -14); e('leftLowerLeg', 110, 0, 0); e('rightLowerLeg', 110, 0, 0);
+    e('leftFoot', -30, 0, 0); e('rightFoot', -30, 0, 0); e('spine', 20, 0, 0);
+  }
+}
+
+// expressions go through the pipeline's own FaceRig (src/web/src/face.js) so previews match the renders.
+// c.face: a FACES name; c.expr: raw rig keys (blink, happy, eyeJoyL, ...); both may be combined.
+function setExpr(vrm, c) {
+  const em = vrm.expressionManager;
+  if (em) for (const k of Object.keys(em.expressionMap || {})) em.setValue(k, 0);
+  vrm.scene.userData.face = vrm.scene.userData.face || new FaceRig(vrm);
+  const rig = vrm.scene.userData.face;
+  const f = c.face ? { ...(FACES[c.face] || {}) } : {};
+  const tilt = f.tilt; delete f.tilt;
+  const ex = { ...f, ...(c.expr || {}) };
+  rig.cur = {};
+  if (c.debug) console.log('rig ok', rig.ok, 'binds', rig.binds.length, JSON.stringify(rig.binds.map((b) => Object.keys(b.idx).length)), JSON.stringify(Object.keys(rig.binds[0]?.idx || {}).slice(0, 8)));
+  for (let i = 0; i < 30; i++) rig.update(ex, 0.2);
+  if (tilt) { const h = vrm.humanoid.getNormalizedBoneNode('head'); h.rotation.x += tilt[0]; h.rotation.y += tilt[1]; h.rotation.z += tilt[2]; }
+}
+
+// spec: { chars:[{url, x, yaw, pose, expr}], cam:{target:'face'|'bust'|'full'|'pair', yaw, pitch, dist}, settle }
+async function scene(spec) {
+  for (const c of S.chars) S.sc.remove(c.vrm.scene);
+  S.chars = [];
+  for (const c of spec.chars) {
+    const vrm = S.cache?.[c.url] || await loadVRM(c.url);
+    S.cache = S.cache || {}; S.cache[c.url] = vrm;
+    if (vrm.scene.userData.baseYaw === undefined) vrm.scene.userData.baseYaw = vrm.scene.rotation.y;
+    vrm.scene.position.set(c.x || 0, 0, c.z || 0); vrm.scene.rotation.y = vrm.scene.userData.baseYaw + D(c.yaw || 0);
+    applyPose(vrm, c.pose || 'stand'); setExpr(vrm, c);
+    S.sc.add(vrm.scene); S.chars.push({ vrm, c });
+  }
+  // settle spring bones in the pose
+  for (const { vrm } of S.chars) { vrm.update(0); vrm.springBoneManager?.reset(); }
+  for (let i = 0; i < (spec.settle ?? 90); i++) for (const { vrm } of S.chars) vrm.update(1 / 60);
+  for (const { vrm } of S.chars) { const rig = vrm.scene.userData.face; if (rig && rig.last) for (const { mesh, idx } of rig.binds) { const inf = mesh.morphTargetInfluences; for (const i of Object.values(idx)) inf[i] = 0; for (const [suf, v] of Object.entries(rig.last)) if (idx[suf] !== undefined) inf[idx[suf]] = v; } }
+  frame(spec.cam || {});
+  S.r.render(S.sc, S.cam);
+  return S.r.domElement.toDataURL('image/png');
+}
+
+function frame(cam) {
+  const v = S.chars[0].vrm;
+  const head = v.humanoid.getNormalizedBoneNode('head').getWorldPosition(new THREE.Vector3());
+  const t = cam.target || 'full';
+  let tgt, dist;
+  if (t === 'face') { tgt = head.clone().add(new THREE.Vector3(0, 0.055, 0)); dist = 0.75; }
+  else if (t === 'bust') { tgt = head.clone().add(new THREE.Vector3(0, -0.18, 0)); dist = 1.5; }
+  else if (t === 'pair') { tgt = new THREE.Vector3(0, head.y * 0.55, 0); dist = 5.2; }
+  else if (t === 'at') { tgt = new THREE.Vector3(...cam.at); dist = cam.dist || 1.0; }   // detail inspection
+  else { tgt = new THREE.Vector3(0, head.y * 0.53, 0); dist = 4.0; }
+  if (cam.xOff) tgt.x += cam.xOff;
+  dist *= cam.zoom || 1;
+  const yaw = D(cam.yaw || 0), pitch = D(cam.pitch ?? 2);
+  S.cam.position.set(tgt.x + Math.sin(yaw) * Math.cos(pitch) * dist, tgt.y + Math.sin(pitch) * dist, tgt.z + Math.cos(yaw) * Math.cos(pitch) * dist);
+  S.cam.lookAt(tgt);
+}
+
+window.STUDIO = {
+  init: (o) => { setupScene(o.w, o.h, o.bg); return { gpu: S.r.getContext().getParameter(S.r.getContext().VERSION) }; },
+  scene,
+};

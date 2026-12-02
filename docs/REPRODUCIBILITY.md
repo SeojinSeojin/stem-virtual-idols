@@ -8,7 +8,10 @@ Ubuntu 24.04.5, 16 vCPU, 88 GB RAM, NVIDIA L40S 46 GB, driver 580.178.04 (CUDA 1
 - `scripts/download_models.sh`: models were downloaded implicitly by Demucs and Whisper this session. The script itself was not run.
 - `scripts/render_full.sh`: **tested** (full 1080p v2 render, 8 chunks, resumable, atomic chunk names).
 - `scripts/render.mjs`: **tested** (video, stills, `--scan`, `--cam` inspection override, `--debugShorts`).
-- `scripts/backup.sh` / `restore.sh`: written. Backup to be executed at session end.
+- Backup and restore include customized character assets. See the restore procedure below.
+- `scripts/face_sheet.mjs` (v6): **tested.** Renders every named face for both members as close-ups and builds a labelled contact sheet (`node scripts/face_sheet.mjs --t 70.5 --out output/01-backpropagation/qa/faces_v6.jpg`).
+- `render.mjs --face '{"hana":"shy"}'` forces a face for QA; `noHud` (face sheet) hides subtitles/tags/titles.
+- Song #2 (Attention) pipeline: **tested** on this machine. Demucs → analyze → align (Whisper large-v3) → qc → events → curated `events.json` → `translations.json` → `alignment_overrides.json` (`retime` for mis-aligned lines, new in `captions/build.py`) → `src/storyboard/attention.py` → render.
 - `scripts/qa_video.sh`, `scripts/render_shorts.sh`: written. To be run on the final build.
 
 ## Intended (untested) portability
@@ -29,6 +32,49 @@ Frame-addressed rendering (no wall clock). Spring bones are stepped sequentially
 ## Original audio preservation
 Source audio is decoded once to PCM WAV (`work/<song>/audio.wav`) for analysis and muxing. Final videos mux the original audio (AAC 320 kbps), with no edits to tempo, pitch, sections or levels. Shorts use sample-accurate excerpts of the same WAV.
 
-## Artifacts
-- In git: code, lyrics, all song JSON (alignment, translations, beats, events, storyboard, highlights, cast), docs, manifests.
-- Not in git: original audio, models, VRM/font binaries (re-downloaded), `work/` and `output/` (back them up with `scripts/backup.sh`; add `--with-audio` for a private full archive).
+## Restore on a fresh GPU server
+
+Use Ubuntu 24.04 with a working NVIDIA driver and Python 3.12. Copy the private
+artifact archive and its SHA-256 sidecar onto the server. Restore into a fresh
+checkout because archive members can overwrite matching files.
+
+```bash
+git clone https://github.com/SeojinSeojin/stem-virtual-idols.git
+cd stem-virtual-idols
+scripts/restore.sh /absolute/path/to/stem-pop-artifacts.tar.gz
+scripts/setup.sh
+scripts/download_assets.sh
+scripts/install_skills.sh   # project-local references, optional for rendering
+```
+
+The private archive supplies the exact Bomi and Seol models and includes any
+custom assets under `assets/`. Restore it before downloading stock assets.
+The download script verifies direct downloads against the manifest and leaves
+existing model files from ZIP entries in place. Keep scratchpad auditions
+outside the checkout. Promote a selected variant explicitly after review.
+
+```bash
+for song in 01-backpropagation 02-attention; do
+  test -s "output/$song/cues.json" ||
+    .venv/bin/python src/captions/build.py "songs/$song" "output/$song"
+done
+scripts/render_full.sh 01-backpropagation 1920 1080 restored_full
+scripts/render_full.sh 02-attention 1920 1080 restored_full
+scripts/render_shorts.sh 01-backpropagation 1080 1920
+```
+
+Attention has no Shorts windows in the saved project. Existing captions and
+storyboards allow rendering without rerunning analysis. For re-analysis or
+the full preflight, run `scripts/download_models.sh` before `scripts/doctor.sh`.
+Rendering needs no coding agent. Fresh-server setup and rendering remain untested.
+
+## Private backups
+
+`scripts/backup.sh --with-audio` preserves the song inputs, all asset folders
+(including custom VRMs), character-generation tools, subtitles, QA evidence and
+finished video outputs. `--with-work` adds the working directory, which may contain
+decoded audio and stems. `--with-intermediates` also adds chunk and frame cache
+directories. The script writes a private archive and SHA-256 sidecar in
+`backups/`. Keep source changes in Git and copy off-repo design experiments
+separately. For the emergency snapshot use the supplied priority, design,
+videos and intermediates archives.

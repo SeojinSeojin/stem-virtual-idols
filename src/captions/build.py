@@ -20,6 +20,11 @@ def build(song_dir, out_dir):
     ov_p = song / "alignment_overrides.json"
     ov = json.loads(ov_p.read_text()) if ov_p.exists() else {}
     ext = {e["line_id"]: e["display_end"] for e in ov.get("extend_display", [])}
+    # retime: lines the forced aligner placed wrongly (QC low confidence) moved to manually located vocals
+    for rt in ov.get("retime", []):
+        for l in al:
+            if l["line_id"] == rt["line_id"]:
+                l.update(start=rt["start"], end=rt["end"], display_end=rt.get("display_end", rt["end"] + 0.3), words=[], needs_review=True)
 
     cues = []
     for l in al:

@@ -1,0 +1,8 @@
+{
+  "song": "02-attention",
+  "mode": "female_duo",
+  "members": ["hana", "shino"],
+  "center": "hana",
+  "voice_analysis": "pYIN on the Demucs vocal stem (16 kHz): median F0 277-311 Hz in intro/verse/pre/chorus/bridge/final, 237 Hz in the rap, <=2% of voiced frames below 165 Hz. Consistent with female vocals; pitch cannot establish singer identity or count. Same duo as song 1 for group continuity; the query/key lines are staged as a duet.",
+  "parts": {"default": "hana", "pre": "hana", "rap": "shino", "chorus": ["hana", "shino"], "final_chorus": ["hana", "shino"], "bridge": "hana"}
+}

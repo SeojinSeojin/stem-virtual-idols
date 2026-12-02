@@ -1,21 +1,38 @@
 #!/usr/bin/env bash
-# Pack non-reproducible artifacts (NOT in git) into backups/stem-pop-artifacts-<stamp>.tar.gz + sha256.
-#   scripts/backup.sh [--with-audio] [--with-work]
-# Includes: song JSONs (alignment/translations/storyboard/events/beats/cast/highlights), output/ (videos, srt, stills,
-# contact sheets, reports), assets/generated, modified characters. Original audio only with --with-audio (private!).
+# Usage: scripts/backup.sh [--with-audio] [--with-work] [--with-intermediates]
 source "$(dirname "$0")/_common.sh"
 cd "$ROOT"
-STAMP="$(date -u +%Y%m%dT%H%M%SZ)"; mkdir -p backups
-LIST="$(mktemp)"
-find songs -type f \( -name '*.json' -o -name 'lyrics.txt' \) >> "$LIST"
-[ -d output ] && find output -type f ! -name '*.part.mp4' >> "$LIST"
-[ -d assets/generated ] && find assets/generated -type f >> "$LIST"
-for a in "$@"; do
-  [ "$a" = --with-audio ] && find songs -type f \( -name 'audio.mp3' -o -name 'audio.wav' \) >> "$LIST"
-  [ "$a" = --with-work ] && [ -d work ] && find work -type f >> "$LIST"
+umask 077
+audio=0 work=0 intermediates=0
+for arg in "$@"; do
+  case "$arg" in
+    --with-audio) audio=1 ;;
+    --with-work) work=1 ;;
+    --with-intermediates) intermediates=1 ;;
+    *) echo "unknown option: $arg" >&2; exit 2 ;;
+  esac
 done
-OUT="backups/stem-pop-artifacts-$STAMP.tar.gz"
-tar -czf "$OUT.tmp" -T "$LIST" && mv "$OUT.tmp" "$OUT"
-(cd backups && sha256sum "$(basename "$OUT")" > "$(basename "$OUT").sha256" 2>/dev/null || shasum -a 256 "$(basename "$OUT")" > "$(basename "$OUT").sha256")
-rm -f "$LIST"
-log "wrote $OUT ($(du -h "$OUT" | cut -f1)). Download e.g.: scp <user>@<host>:$ROOT/$OUT ."
+mkdir -p backups
+tmp="$(mktemp backups/.artifacts.XXXXXXXX)"
+list="$(mktemp)"
+trap 'rm -f "$tmp" "$list"' EXIT
+out="backups/stem-pop-artifacts-$(date -u +%Y%m%dT%H%M%SZ)-${tmp##*.}.tar.gz"
+roots=(assets songs tools)
+[ ! -d output ] || roots+=(output)
+[ "$work" = 0 ] || [ ! -d work ] || roots+=(work)
+prune=()
+if [ "$intermediates" = 0 ]; then
+  prune=(-o -path 'output/*/chunks*' -o -path 'output/*/shorts_*' -o -path 'output/*/frames')
+fi
+find "${roots[@]}" \( -name .git -o -name node_modules -o -name __pycache__ "${prune[@]}" \) -prune -o \
+  -type f ! -name '*.part.mp4' ! -name '.env*' ! -name '*.key' ! -name '*.pem' \
+  ! -iname '*credential*' ! -iname '*token*' ! -iname '*auth*' ! -name '.netrc' -print0 > "$list"
+exclude=()
+if [ "$audio" = 0 ]; then
+  exclude=(--exclude='songs/*/audio.mp3' --exclude='songs/*/audio.wav')
+fi
+tar "${exclude[@]}" --null -T "$list" -czf "$tmp"
+tar -tzf "$tmp" >/dev/null
+mv "$tmp" "$out"
+printf '%s  %s\n' "$(sha256 "$out")" "${out##*/}" > "$out.sha256"
+log "wrote $out ($(du -h "$out" | cut -f1))"

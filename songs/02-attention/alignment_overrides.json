@@ -1,0 +1,13 @@
+{
+  "note": "Manual corrections. qc_alignment flagged lines 38-40 (confidence 0.38/0.07/0.0, crammed into the last 2 s) and unlisted vocal regions 117.6-125.9 and 127.5-130.3 s. The free transcription of the vocal stem hears 'One word at a time One word at a time Attention attention Attention Read between the lines Read between the lines' between 118.1 and 129.7 s. Phrase boundaries below come from the vocal-stem energy envelope (beats.json vocal_level). Flagged for owner review.",
+  "retime": [
+    {"line_id": 38, "start": 118.15, "end": 120.0, "display_end": 120.05, "reason": "first 'One word at a time' (vocal phrase 118.2-120.0)"},
+    {"line_id": 39, "start": 122.25, "end": 123.7, "display_end": 123.8, "reason": "'Attention, attention' (phrase 122.3-123.6)"},
+    {"line_id": 40, "start": 127.7, "end": 130.15, "display_end": 131.2, "reason": "'Read between the lines' (phrase 127.7-130.1, doubled/echoed)"}
+  ],
+  "extend_display": [],
+  "extra_lines": [
+    {"start": 120.1, "end": 122.05, "repeat_of": 38, "needs_review": true},
+    {"start": 123.85, "end": 126.2, "repeat_of": 39, "needs_review": true}
+  ]
+}

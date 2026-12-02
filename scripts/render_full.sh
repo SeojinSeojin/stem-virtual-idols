@@ -8,10 +8,9 @@ cd "$ROOT"
 OUT="output/$SONG"
 (cd src/web && node build.mjs)
 # chunks are keyed by the exact build + storyboard + captions, so a changed build never reuses stale chunks
-KEY=$(cat src/web/dist/bundle.js "songs/$SONG/storyboard.json" "output/$SONG/cues.json" | sha256sum | cut -c1-10)
+ensure_wav "$SONG"
+KEY=$(render_key "$SONG" "$CH" "${PRESET:-medium}" "${STEM_GL:-}")
 CDIR="$OUT/chunks_${TAG}_${W}x${H}_${KEY}"; mkdir -p "$CDIR"; log "chunk dir $CDIR"
-WAV="work/$SONG/audio.wav"
-[ -f "$WAV" ] || { SRC="songs/$SONG/audio.wav"; [ -f "$SRC" ] || SRC="songs/$SONG/audio.mp3"; mkdir -p "work/$SONG"; ffmpeg -v error -y -i "$SRC" -map 0:a -c:a pcm_s16le "$WAV"; }
 DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$WAV")
 N=$(python3 -c "import math;print(math.ceil($DUR/$CH))")
 : > "$CDIR/list.txt"

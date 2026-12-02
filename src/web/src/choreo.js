@@ -6,6 +6,7 @@
 //  * Ground can be the flat stage or the 3D loss terrain (feet + root follow its height).
 import * as THREE from 'three';
 import { FootPlan } from './character.js';
+import { faceAt } from './face.js';
 
 const smooth = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
 const sstep = (a, b, x) => smooth((x - a) / (b - a));
@@ -55,6 +56,24 @@ export const ROUTINES = {
       k(5, { l: A.SIDEUP, r: M(A.SIDEUP), ls: 'open', rs: 'open', ch: [-0.12, 0, 0], hd: [-0.15, 0, 0] }),
       k(6, { l: A.CROSS, r: M(A.CROSS), ls: 'fist', rs: 'fist', ch: [0.1, 0, 0], hy: -0.08 }),
       k(7, { l: A.HIP, r: M(A.HIP), ls: 'relax', rs: 'relax', lp: POLE.out, rp: M(POLE.out), hr: [0, 0, 0.1], hd: [0, 0.1, 0.18], hx: 0.05 }),
+    ],
+  },
+  // SIGNATURE hook for song #2 "Attention" (v6): 1 left hand beside the eye -> 2 points out along a beam
+  // ("attention"), 3 right hand beside the eye -> 4 points out ("attention"), 5 both arms open wide (self-
+  // attention looks at every token), 6 gather both hands to the chest (weighted sum), 7 push forward as one
+  // ("하나로"), 8 cute hit: index up beside the cheek, head tilt. Hands stay beside the head, never over the face.
+  attn8: {
+    n: 8, travel: [0, 0],
+    steps: [[0, 'L', [0.3, 0.06]], [1, 'R', [-0.1, 0.06]], [2, 'R', [-0.3, 0.06]], [3, 'L', [0.1, 0.06]], [4, 'L', [0.34, 0]], [5, 'R', [-0.34, 0]], [6, 'L', [0.12, 0.22]], [7, 'R', [-0.12, 0.22]]],
+    keys: [
+      k(0, { l: [0.3, 0.32, 0.36], r: M(A.HIP), ls: 'point', rs: 'relax', lp: POLE.down, rp: M(POLE.out), ch: [0, 0.12, 0], hd: [0, 0.18, 0.06], hx: 0.03 }),
+      k(1, { l: [0.42, 0.28, 0.82], r: M(A.HIP), ls: 'point', rs: 'relax', lp: POLE.down, rp: M(POLE.out), ch: [0, 0.2, 0], hd: [-0.04, 0.26, 0], hx: 0.04 }),
+      k(2, { l: A.HIP, r: M([0.3, 0.32, 0.36]), ls: 'relax', rs: 'point', lp: POLE.out, rp: M(POLE.down), ch: [0, -0.12, 0], hd: [0, -0.18, -0.06], hx: -0.03 }),
+      k(3, { l: A.HIP, r: M([0.42, 0.28, 0.82]), ls: 'relax', rs: 'point', lp: POLE.out, rp: M(POLE.down), ch: [0, -0.2, 0], hd: [-0.04, -0.26, 0], hx: -0.04 }),
+      k(4, { l: [0.9, 0.25, 0.3], r: M([0.9, 0.25, 0.3]), ls: 'open', rs: 'open', ch: [-0.12, 0, 0], sp: [-0.04, 0, 0], hd: [-0.12, 0, 0] }),
+      k(5, { l: [-0.26, -0.36, 0.46], r: M([-0.26, -0.36, 0.46]), ls: 'soft', rs: 'soft', lp: POLE.down, rp: M(POLE.down), ch: [0.1, 0, 0], hd: [0.08, 0, 0], hy: -0.05 }),
+      k(6, { l: [0.16, -0.06, 0.92], r: M([0.16, -0.06, 0.92]), ls: 'open', rs: 'open', lp: POLE.down, rp: M(POLE.down), ch: [-0.06, 0, 0], sp: [0.06, 0, 0], hx: 0.05 }),
+      k(7, { l: A.HIP, r: M([0.12, 0.26, 0.46]), ls: 'relax', rs: 'point', lp: POLE.out, rp: M(POLE.down), hr: [0, 0, 0.08], hd: [0, 0.1, 0.18], hx: -0.05 }),
     ],
   },
   // SIGNATURE reverse hook (PRODUCTION_BIBLE §29): 1 R back, 2 L back, 3 hands gather at chest,
@@ -374,10 +393,26 @@ export class Choreo {
   }
 }
 
+// default faces (v6): no move falls back to one generic smile
+const DEFAULT_FACE = {
+  think: 'thoughtful', eureka: [[0, 'curious'], [0.25, 'aha']], confused: 'worried', determined: 'determined', fistpump: 'excited',
+  peek: [[0, 'surprised'], [0.5, 'curious']], wobble: 'surprised', stumble: 'surprised', teach: 'smile', walk: 'soft', goto: 'soft',
+  backwalk: 'curious', tiptoe: 'pout', leap: 'excited', spin: 'laugh', slide: 'excited', point: 'proud', reach: 'amazed', lookback: 'thoughtful',
+  shy: 'shy', flustered: [[0, 'flustered'], [1.0, 'shy']], proud: 'proud', relief: 'relieved', amazed: 'amazed', curious: 'curious',
+  recover: [[0, 'flustered'], [0.5, 'laugh'], [1.1, 'shy']], react: 'warm', balance: [[0, 'surprised'], [0.9, 'relieved']],
+  boardWow: [[0, 'surprised'], [0.9, 'amazed']], boardCheer: 'excited', hwaiting: [[0, 'curious'], [0.5, 'determined']], boardNod: [[0, 'thoughtful'], [0.8, 'proud']], groove8: 'smile', victory4: 'laugh', wave8: 'smile', sway8: 'soft',
+};
 function evalMove(s, c, ch) {
   const R = ROUTINES[s.move];
   const base = R ? routinePose(R, s, c, ch) : (MOVES[s.move] || MOVES.idle)(c);
   if (s.expr) base.expr = { ...base.expr, ...s.expr };
+  // named face (or face timeline [[t, name], ...]) -> face-rig channels + a small head tilt
+  const f = faceAt(s.face || (!s.expr && DEFAULT_FACE[s.move]) || null, c.lt);
+  if (f) {
+    const { tilt, ...ch } = f;
+    base.expr = { ...(s.keepExpr ? base.expr : {}), ...ch, ...(base.expr && base.expr.blink ? { blink: base.expr.blink } : {}) };
+    if (tilt) base.head = (base.head || [0, 0, 0]).map((v, i) => v + tilt[i]);
+  }
   return base;
 }
 
@@ -512,6 +547,115 @@ export const MOVES = {
     const hi = k2 === 0 ? u : 1 - u;
     return addG(P({ hr: L3(M([0.25, -0.45, 0.4]), M([0.15, 0.85, 0.3]), hi), pr: M(POLE.down), hsR: HS.fist, hl: A.HIP, pl: POLE.out, hsL: HS.relax,
       head: [-0.1 * hi, 0, 0], expr: { happy: 0.85 } }), groove(c, 1.0));
+  },
+  // ---- v6 acting vocabulary (hands always in front of the torso; anatomical ranges only) ----
+  // shy: hands clasped low in front, shoulders lift a little, head tilts down and aside, small sway
+  shy: (c) => {
+    const e = env3(c, 0.4, 0.3), sw = Math.sin(c.lt * 2.4);
+    const hand = [0.05, -0.62, 0.42];
+    return addG(P({ hl: L3(A.DOWN, hand, e), hr: L3(M(A.DOWN), M(hand), e), pl: POLE.down, pr: M(POLE.down), hsL: HS.soft, hsR: HS.soft,
+      spine: [0.05 * e, 0.05 * sw * e, 0], chest: [0.04 * e, 0.06 * sw * e, 0], head: [0.1 * e, -0.08 * e, 0.14 * e], hipX: 0.02 * sw * e,
+      expr: c.seg.expr || {} }), groove(c, 0.15));
+  },
+  // flustered: quick little "no no" waves of both open hands in front of the chest, then settle
+  flustered: (c) => {
+    const e = env3(c, 0.2, 0.3), d = c.seg.t1 - c.seg.t0, act = 1 - sstep(Math.min(1.2, d * 0.6), Math.min(1.6, d * 0.8), c.lt);
+    const w = Math.sin(c.lt * 15) * 0.09 * act;
+    return addG(P({ hl: L3(A.DOWN, [0.2 + w, -0.12, 0.62], e), hr: L3(M(A.DOWN), M([0.2 - w, -0.12, 0.62]), e), pl: POLE.down, pr: M(POLE.down), hsL: HS.open, hsR: HS.open,
+      spine: [0.03 * e, 0, 0], head: [0.06 * e, 0.12 * Math.sin(c.lt * 7.5) * act * e, 0.1 * e], hipY: 0.015 * e,
+      expr: c.seg.expr || {} }), groove(c, 0.2));
+  },
+  // proud: hands on hips (elbows out), chest up, chin lifted, weight shifted onto one leg
+  proud: (c) => {
+    const e = env3(c, 0.35, 0.3);
+    return addG(P({ hl: L3(A.DOWN, [0.4, -0.5, 0.12], e), hr: L3(M(A.DOWN), M([0.4, -0.5, 0.12]), e), pl: POLE.out, pr: M(POLE.out), hsL: HS.fist, hsR: HS.fist,
+      spine: [-0.05 * e, 0, 0], chest: [-0.09 * e, 0.05 * e, 0], head: [-0.09 * e, -0.06 * e, 0.05 * e], hipX: 0.035 * e, hipRot: [0, 0.08 * e, 0.04 * e],
+      expr: c.seg.expr || {} }), groove(c, 0.35));
+  },
+  // relief: open hand to the chest, exhale (shoulders soften, small nod), smile warms
+  relief: (c) => {
+    const e = env3(c, 0.45, 0.35), ex = Math.sin(Math.min(1, c.lt / 0.9) * Math.PI);
+    return addG(P({ hr: L3(M(A.DOWN), M([-0.28, -0.4, 0.45]), e), pr: M(POLE.down), hsR: HS.open, hl: L3(A.DOWN, [0.22, -0.88, 0.12], e), hsL: HS.soft,
+      spine: [0.06 * ex, 0, 0], chest: [0.05 * ex - 0.03 * e, 0, 0], head: [0.12 * ex - 0.03, 0, 0.06 * e], hipY: -0.02 * ex,
+      expr: c.seg.expr || {} }), groove(c, 0.2));
+  },
+  // amazed: both open hands lift in front of the chest, slight lean back, eyes up toward the light
+  amazed: (c) => {
+    const e = env3(c, 0.35, 0.35);
+    return addG(P({ hl: L3(A.DOWN, [0.3, 0.02, 0.62], e), hr: L3(M(A.DOWN), M([0.3, 0.02, 0.62]), e), pl: POLE.down, pr: M(POLE.down), hsL: HS.open, hsR: HS.open,
+      spine: [-0.07 * e, 0, 0], chest: [-0.06 * e, 0, 0], head: [-0.2 * e, 0, 0.04 * e], hipY: 0.01 * e,
+      expr: c.seg.expr || {} }), groove(c, 0.15));
+  },
+  // curious: lean in toward the idea, head tilt, one hand at the chin
+  curious: (c) => {
+    const e = env3(c, 0.4, 0.3);
+    return addG(P({ hr: L3(M(A.DOWN), M([-0.26, -0.15, 0.5]), e), pr: M(POLE.down), hsR: HS.soft, hl: L3(A.DOWN, [-0.22, -0.48, 0.42], e), pl: POLE.down, hsL: HS.soft,
+      spine: [0.1 * e, 0, 0], chest: [0.05 * e, 0.05 * e, 0], head: [0.04 * e, 0.06 * e, 0.16 * e],
+      expr: c.seg.expr || {} }), groove(c, 0.2));
+  },
+  // cute recovery after a stumble: pat the chest, small embarrassed laugh bounce, head tilt
+  recover: (c) => {
+    const e = env3(c, 0.25, 0.3), pat = Math.max(0, Math.sin(c.lt * 9)) * (1 - sstep(0.6, 1.0, c.lt));
+    const laugh = Math.abs(Math.sin(c.lt * 7)) * (1 - sstep(0.8, 1.4, c.lt));
+    return addG(P({ hr: L3(M(A.DOWN), M([-0.26 + 0.03 * pat, -0.38, 0.44 + 0.04 * pat]), e), pr: M(POLE.down), hsR: HS.open, hl: L3(A.DOWN, [0.3, -0.7, 0.3], e), pl: POLE.down, hsL: HS.soft,
+      spine: [0.04 * laugh, 0, 0], head: [0.05 * laugh, 0.05, 0.12 * e], hipY: -0.015 * laugh,
+      expr: c.seg.expr || {} }), groove(c, 0.2));
+  },
+  // balance (layer normalization): arms out to the sides, a gentle seesaw that settles to centre
+  balance: (c) => {
+    const e = env3(c, 0.3, 0.3), d = c.seg.t1 - c.seg.t0, damp = 1 - sstep(0, d * 0.85, c.lt);
+    const sw = Math.sin(c.lt * 5.2) * damp;
+    return addG(P({ hl: L3(A.DOWN, [0.92, -0.08 + 0.18 * sw, 0.22], e), hr: L3(M(A.DOWN), M([0.92, -0.08 - 0.18 * sw, 0.22]), e), pl: POLE.down, pr: M(POLE.down), hsL: HS.open, hsR: HS.open,
+      spine: [0.02 * e, 0, 0.09 * sw * e], chest: [0, 0, 0.05 * sw * e], head: [0, 0, -0.06 * sw * e], hipX: 0.03 * sw * e, expr: c.seg.expr || {} }), groove(c, 0.15));
+  },
+  // ---- v7 board reactions (TEACH framing: the board is on screen-right = the performer's left).
+  // seg.board === false keeps the head on camera. Hands stay in front of the torso, never over the face.
+  // surprised take at the board: tiny anticipation dip, head snaps to the board, both open hands pop up in
+  // front of the chest, small lean back; later turns back to camera, still amazed
+  boardWow: (c) => {
+    const d = c.seg.t1 - c.seg.t0, lt = c.lt, e = env3(c, 0.18, 0.3);
+    const snap = sstep(0.06, 0.2, lt), tb = Math.min(1.3, d * 0.55), back = 1 - sstep(tb, tb + 0.35, lt);
+    const look = c.seg.board === false ? 0 : snap * back;
+    const dip = Math.sin(Math.min(1, lt / 0.22) * Math.PI) * (lt < 0.22 ? 1 : 0);
+    const hand = L3([0.16, -0.05, 0.6], [0.2, 0.12, 0.55], snap * back);
+    return addG(P({ hl: L3(A.DOWN, hand, e), hr: L3(M(A.DOWN), M(hand), e), pl: POLE.down, pr: M(POLE.down), hsL: HS.open, hsR: HS.open,
+      spine: [-0.09 * snap * back - 0.03 * e + 0.05 * dip, 0.08 * look, 0], chest: [-0.05 * e, 0.2 * look, 0], head: [-0.07 * e, 0.42 * look, 0.05 * e], hipY: -0.035 * dip,
+      expr: c.seg.expr || {} }), groove(c, 0.15));
+  },
+  // enthusiastic: claps on every beat while bouncing, looking at the board, then points at it ("look!")
+  boardCheer: (c) => {
+    const d = c.seg.t1 - c.seg.t0, lt = c.lt, e = env3(c, 0.2, 0.3), ph = c.lb % 1;
+    const pt = sstep(d * 0.62, d * 0.62 + 0.25, lt);
+    const sep = 0.04 + 0.34 * Math.sin(Math.PI * Math.min(1, ph * 1.4)) ** 2;
+    const clapL = [-0.3 + sep, -0.22, 0.62];
+    const look = c.seg.board === false ? 0 : 1;
+    return addG(P({ hl: L3(A.DOWN, L3(clapL, [0.82, 0.3, 0.45], pt), e), hr: L3(M(A.DOWN), M(L3(clapL, [0.25, -0.3, 0.45], pt)), e), pl: POLE.down, pr: M(POLE.down),
+      hsL: pt > 0.5 ? HS.point : HS.open, hsR: pt > 0.5 ? HS.fist : HS.open,
+      spine: [0.03 * e, 0.06 * look, 0], chest: [0, (0.12 + 0.12 * pt) * look * e, 0], head: [0.04 * Math.abs(Math.sin(c.lb * Math.PI)) * e, (0.3 + 0.15 * pt) * look * e, 0.08 * e],
+      hipY: -0.03 * Math.abs(Math.sin(c.lb * Math.PI)) * e, expr: c.seg.expr || {} }), groove(c, 0.55));
+  },
+  // motivated ("hwaiting!"): a glance at the board, then both fists pull down to the waist with a nod on
+  // every second beat
+  hwaiting: (c) => {
+    const lt = c.lt, e = env3(c, 0.25, 0.3), glance = (1 - sstep(0.35, 0.65, lt)) * (c.seg.board === false ? 0 : 1);
+    const k = (c.lb / 2) % 1, pull = sstep(0.0, 0.18, k) * (1 - sstep(0.55, 0.95, k)) * sstep(0.5, 0.7, lt);
+    const fist = L3([-0.18, -0.28, 0.58], [0.06, -0.72, 0.42], pull);
+    return addG(P({ hl: L3(A.DOWN, fist, e), hr: L3(M(A.DOWN), M(fist), e), pl: POLE.down, pr: M(POLE.down), hsL: HS.fist, hsR: HS.fist,
+      spine: [0.06 * pull * e, 0.06 * glance, 0], chest: [0.04 * pull * e, 0.18 * glance, 0], head: [0.12 * pull * e, 0.38 * glance, 0.04 * e], hipY: -0.04 * pull * e,
+      expr: c.seg.expr || {} }), groove(c, 0.35));
+  },
+  // impressed: hand at the chin, head turned to the board, slow nods, the other arm folded under
+  boardNod: (c) => {
+    const e = env3(c, 0.35, 0.3), look = c.seg.board === false ? 0 : 1, nod = Math.max(0, Math.sin(c.lt * 4.2)) * sstep(0.4, 0.8, c.lt);
+    return addG(P({ hr: L3(M(A.DOWN), M([-0.26, -0.15, 0.5]), e), pr: M(POLE.down), hsR: HS.soft, hl: L3(A.DOWN, [-0.24, -0.5, 0.42], e), pl: POLE.down, hsL: HS.soft,
+      spine: [0.04 * e, 0.06 * look * e, 0], chest: [0, 0.18 * look * e, 0], head: [0.1 * nod * e, 0.4 * look * e, 0.1 * e],
+      expr: c.seg.expr || {} }), groove(c, 0.2));
+  },
+  // soft idle for reaction shots: weight shifts, breathing, gentle sway, hands relaxed
+  react: (c) => {
+    const sw = Math.sin(c.lt * 1.6), br = Math.sin(c.lt * 2.2);
+    return addG(P({ hl: [0.18, -0.92, 0.12 + 0.02 * br], hr: [-0.18, -0.92, 0.12 - 0.02 * br], hsL: HS.soft, hsR: HS.soft,
+      spine: [0.01 * br, 0.03 * sw, 0], head: [0, 0.04 * sw, 0.06], hipX: 0.025 * sw, expr: c.seg.expr || {} }), groove(c, 0.25));
   },
   // before the slide: look down the slope, hesitate, knees bend, arms out
   peek: (c) => {

@@ -4,7 +4,9 @@ source "$(dirname "$0")/_common.sh"
 cd "$ROOT"
 CACHE="$ROOT/.cache/downloads"; mkdir -p "$CACHE"
 fail=0
-while IFS=$'\t' read -r dest url sum member lic; do
+while IFS= read -r row; do
+  # A non-whitespace delimiter preserves the empty ZIP member field for direct downloads.
+  IFS=$'\x1f' read -r dest url sum member lic <<< "${row//$'\t'/$'\x1f'}"
   [[ -z "$dest" || "$dest" == \#* ]] && continue
   if [ -f "$dest" ] && [ -z "$member" ] && [ "$(sha256 "$dest")" = "$sum" ]; then log "ok    $dest"; continue; fi
   if [ -f "$dest" ] && [ -n "$member" ]; then log "ok    $dest (present)"; continue; fi

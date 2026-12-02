@@ -5,6 +5,7 @@
 //   SignalTransfer             — receiving-hand flash when a gradient orb arrives
 //   Expression accents         — star glint (discovery / wink), "?" (thinking), surprise marks (wobble)
 import * as THREE from 'three';
+import { FACES } from './face.js';
 
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
@@ -127,11 +128,16 @@ export class FX {
       if (seg.move === 'think' || seg.move === 'confused') this.accent('q', head.clone().add(V(0, 0.32, 0)).add(side.clone().multiplyScalar(0.18)), lt - 0.35, Math.min(1.6, seg.t1 - seg.t0 - 0.2), new THREE.Color('#9fe8ff'), 0.16);
       if (seg.move === 'eureka') this.accent('star', head.clone().add(V(0, 0.28, 0)).add(side.clone().multiplyScalar(0.22)), lt - 0.15, 0.9, gold, 0.3);
       if (seg.move === 'wobble' || seg.move === 'stumble') this.accent('marks', head.clone().add(V(0, 0.3, 0)), lt, 0.7, white, 0.22);
-      if (seg.expr && seg.expr.blinkLeft) this.accent('star', head.clone().add(V(0, 0.07, 0)).add(side.clone().multiplyScalar(0.07)).add(V(Math.sin(yaw) * 0.1, 0, Math.cos(yaw) * 0.1)), lt - 0.1, 0.8, white, 0.1);
+      // eye sparkle (v6, replaces the wink star): a tiny glint beside the temple when a sparkle face starts
+      const fsteps = typeof seg.face === 'string' ? [[0, seg.face]] : Array.isArray(seg.face) ? seg.face : [];
+      for (const [ft, fn] of fsteps) {
+        const sp = (FACES[fn] || {}).sparkle || 0;
+        if (sp > 0) this.accent('star', head.clone().add(V(0, 0.1, 0)).add(side.clone().multiplyScalar(0.13)).add(V(Math.sin(yaw) * 0.09, 0, Math.cos(yaw) * 0.09)), lt - ft - 0.12, 0.6, white, 0.025 + 0.015 * sp);
+      }
     }
     // gesture glints (keep recent)
     this.hits = this.hits.filter((x) => t - x.t < 0.7 && x.t <= t + 1e-6);
-    for (const hgl of this.hits) this.accent('star', hgl.p, t - hgl.t, 0.6, hgl.col, 0.16);
+    for (const hgl of this.hits) { const nearCam = ctx.camera ? clamp((hgl.p.distanceTo(ctx.camera.position) - 1.2) / 2.0) : 1; if (nearCam > 0.05) this.accent('star', hgl.p, t - hgl.t, 0.6, hgl.col, 0.1 * nearCam); }
     // signal transfer: receiving hand flashes when an orb pass ends
     for (const o of ctx.orbs || []) {
       if (o.from === undefined || typeof o.to !== 'string') continue;

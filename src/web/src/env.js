@@ -66,19 +66,22 @@ function ribbon(curve, color, width, speed, seed) {
 
 function towerMat(seed) {
   return new THREE.ShaderMaterial({
-    uniforms: { time: { value: 0 }, seed: { value: seed }, fogC: { value: new THREE.Color('#120c2a') }, glow: { value: new THREE.Color('#5fe3ff') } },
+    uniforms: { time: { value: 0 }, seed: { value: seed }, fogC: { value: new THREE.Color('#120c2a') }, glow: { value: new THREE.Color('#5fe3ff') }, wave: { value: -1 }, wc: { value: new THREE.Vector2() } },
     vertexShader: `varying vec3 vP; varying vec3 vW; void main(){ vP = position; vec4 w = modelMatrix*vec4(position,1.0); vW = w.xyz; gl_Position = projectionMatrix*viewMatrix*w; }`,
-    fragmentShader: `varying vec3 vP; varying vec3 vW; uniform float time, seed; uniform vec3 fogC, glow;
+    fragmentShader: `varying vec3 vP; varying vec3 vW; uniform float time, seed, wave; uniform vec3 fogC, glow; uniform vec2 wc;
       float h(vec2 p){ return fract(sin(dot(p, vec2(41.3, 289.1)) + seed)*43758.5); }
       void main(){
         vec3 base = vec3(0.035, 0.03, 0.07);
         vec2 cell = floor(vec2(atan(vP.z, vP.x + 1e-3)*6.0, vP.y*1.6));
-        float lit = step(0.82, h(cell)) * (0.6 + 0.4*sin(time*0.5 + h(cell)*40.0));
+        // v6 spectacle: an activation wave sweeps outward from the stage and switches most windows on
+        float wd = length(vW.xz - wc); float on = wave < 0.0 ? 0.0 : smoothstep(wave * 45.0, wave * 45.0 - 18.0, wd);
+        float front = wave < 0.0 ? 0.0 : exp(-pow((wd - wave * 45.0) * 0.12, 2.0));
+        float lit = step(0.82 - 0.45 * on, h(cell)) * (0.6 + 0.4*sin(time*0.5 + h(cell)*40.0)) * (1.0 + 0.6 * on);
         vec2 f = fract(vec2(atan(vP.z, vP.x + 1e-3)*6.0, vP.y*1.6));
         float win = step(0.2, f.x)*step(f.x, 0.8)*step(0.3, f.y)*step(f.y, 0.7);
         vec3 c = base + glow * lit * win * 0.9;
         float strip = smoothstep(0.96, 1.0, fract(vP.y*0.08 + seed)) * 0.6;
-        c += glow * strip;
+        c += glow * strip * (1.0 + 2.0 * on) + glow * front * 0.8;
         float d = length(vW - cameraPosition);
         c = mix(c, fogC, clamp(1.0 - exp(-pow(d*0.009, 2.0)), 0.0, 0.85));
         gl_FragColor = vec4(c, 1.0);
@@ -186,12 +189,12 @@ export class Environment {
       }
       const pg = new THREE.BufferGeometry().setFromPoints(pts);
       const pm = new THREE.PointsMaterial({ color, size: 1.6, map: softDot(), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false, sizeAttenuation: true });
-      const cp = new THREE.Points(pg, pm); cp.userData.kind = 'cons'; group.add(cp);
+      const cp = new THREE.Points(pg, pm); cp.userData.kind = 'cons'; group.add(cp); (this.consMats = this.consMats || []).push([pm, 1.6, 'size']);
       const seg = [];
       pts.forEach((p, i) => { let best = -1, bd = 1e9; pts.forEach((q, j) => { const d = p.distanceTo(q); if (j !== i && d < bd) { bd = d; best = j; } }); seg.push(p, pts[best]); if (rr() < 0.5) seg.push(p, pts[Math.floor(rr() * n)]); });
       const lg = new THREE.BufferGeometry().setFromPoints(seg);
       const lm = new THREE.LineBasicMaterial({ color, transparent: true, opacity: 0.12, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false });
-      const cl = new THREE.LineSegments(lg, lm); cl.userData.kind = 'cons'; group.add(cl);
+      const cl = new THREE.LineSegments(lg, lm); cl.userData.kind = 'cons'; group.add(cl); this.consMats.push([lm, 0.12, 'opacity']);
     };
     cons(this.city, V(0, 0, -4), 150, 90, 808, new THREE.Color('#7fb8ff'));
     cons(this.valley, V(-3, -12, -68), 150, 90, 909, new THREE.Color('#ffc8a0'));
@@ -214,12 +217,15 @@ export class Environment {
     });
   }
 
-  update(t, { zone, setName = 'neon', bp = 0, burst = 0, H = 1080, fog, glow, camera }) {
+  update(t, { zone, setName = 'neon', bp = 0, burst = 0, H = 1080, fog, glow, camera, wave = -1, waveC = [0, 0], awaken = 0 }) {
+    for (const [m, base, key] of this.consMats || []) m[key] = base * (1 + (key === 'size' ? 1.2 : 4.0) * awaken);
     this.city.visible = zone !== 'valley'; this.valley.visible = zone === 'valley';
     for (const f of this.anim) f(t);
     // which layers each set shows (city zone)
     const SETS = { neon: ['platform', 'shard', 'ribbon', 'tower', 'cons', 'shaft', 'bokeh'], pink: ['shard', 'ribbon', 'bokeh', 'platform'],
-      holo: ['cons', 'bokeh', 'ribbon'], black: ['bokeh'], white: ['shard'] };
+      holo: ['cons', 'bokeh', 'ribbon'], black: ['bokeh'], white: ['shard'],
+      stage: ['platform', 'ribbon', 'tower', 'cons', 'shaft', 'bokeh'], classroom: ['bokeh', 'cons'], lab: ['cons', 'bokeh', 'ribbon'], garden: ['bokeh'],
+      library: ['bokeh'], theatre: ['bokeh'], prism: ['bokeh', 'cons'], layers: ['cons', 'bokeh'], dawn: ['cons'], iris: ['platform', 'ribbon', 'tower', 'cons', 'shaft', 'bokeh'] };
     const show = new Set(SETS[setName] || SETS.neon);
     for (const o of this.city.children) if (o.userData.kind) o.visible = show.has(o.userData.kind);
     // never let dressing sit in front of the lens
@@ -227,6 +233,6 @@ export class Environment {
     for (const b of [this.bokehCity, this.bokehValley]) { b.material.uniforms.time.value = t; b.material.uniforms.px.value = H / 1080; b.material.uniforms.burst.value = burst; }
     for (const rb of this.ribbons) rb.material.uniforms.time.value = t;
     for (const s of this.shafts) s.material.uniforms.time.value = t;
-    if (this.towers) for (const m of this.towers) { m.material.uniforms.time.value = t; if (fog) m.material.uniforms.fogC.value.copy(fog); if (glow) m.material.uniforms.glow.value.copy(glow); }
+    if (this.towers) for (const m of this.towers) { m.material.uniforms.time.value = t; m.material.uniforms.wave.value = wave; m.material.uniforms.wc.value.set(waveC[0], waveC[1]); if (fog) m.material.uniforms.fogC.value.copy(fog); if (glow) m.material.uniforms.glow.value.copy(glow); }
   }
 }

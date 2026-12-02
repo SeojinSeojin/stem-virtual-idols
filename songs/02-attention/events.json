@@ -1,0 +1,22 @@
+{
+  "note": "Curated musical event timeline for Attention (editable). Seeded from work/02-attention/event_candidates.json and the per-bar log in work/02-attention/analysis.log (instrumental RMS E, <150 Hz energy L, spectral flux F, vocal RMS V), checked against lyric timing. Interpretations are the agent's creative judgment, not ground truth.",
+  "events": [
+    {"t": 0.0,    "end": 11.0,  "type": "intro_whisper", "intensity": 0.2, "note": "whispered 'Query, key, value'; no low end (L=0.00-0.02) for bars 0-3"},
+    {"t": 10.6,   "end": 11.0,  "type": "pause", "note": "short gap before the beat"},
+    {"t": 11.0,   "type": "drop", "intensity": 0.55, "note": "beat enters at bar 4 (L 0.02 -> 0.26, flux 0.13 -> 0.71); verse 1 starts 10.44"},
+    {"t": 26.29,  "end": 28.47, "type": "pause", "intensity": 0.6, "note": "mid-verse break: low end and drums drop out (L=0.04) under '같은 단어라도'"},
+    {"t": 28.47,  "type": "drop", "intensity": 0.5, "note": "beat returns (bar 12)"},
+    {"t": 37.06,  "type": "section", "name": "pre", "note": "pre-chorus duet: query / key"},
+    {"t": 43.75,  "end": 45.88, "type": "pause", "intensity": 1.0, "note": "FULL instrumental stop (L=0.01, flux 0.00) under 'Softmax' and the 'Attention' pickup"},
+    {"t": 45.88,  "type": "drop", "intensity": 1.0, "note": "chorus 1 full band (+0.39)"},
+    {"t": 76.2,   "type": "section", "name": "rap", "intensity": 0.6, "note": "rap; bass thins out bars 35-42 (L 0.24-0.35)"},
+    {"t": 96.3,   "type": "section", "name": "bridge", "intensity": 0.45, "note": "bridge vocal"},
+    {"t": 98.29,  "end": 104.81, "type": "build", "note": "bass and drums return under the bridge (+0.25), energy holds"},
+    {"t": 104.81, "end": 106.97, "type": "breakdown", "intensity": 0.5, "note": "near-silent bar (E=0.05, L=0.09) under 'The context brings me closer'"},
+    {"t": 106.97, "type": "drop", "intensity": 1.0, "note": "final chorus full band (+0.40)"},
+    {"t": 118.15, "type": "section", "name": "outro_vocals", "intensity": 0.8, "note": "'One word at a time' x2, 'Attention' x2 (unlisted repeats, retimed)"},
+    {"t": 124.46, "end": 131.0, "type": "climax", "intensity": 1.0, "note": "peak energy bars 56-58 (E 0.95-1.0) with sparse vocals ('Read between the lines' 127.7-130.1)"},
+    {"t": 131.0,  "type": "stop", "note": "band drops to a soft tail (L=0.26, vocals out)"},
+    {"t": 137.6,  "type": "end"}
+  ]
+}

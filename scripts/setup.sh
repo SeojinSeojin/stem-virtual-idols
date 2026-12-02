@@ -10,7 +10,7 @@ if [ "${SKIP_SYSTEM:-0}" != 1 ]; then
   if [ "$OS" = Linux ] && command -v apt-get >/dev/null; then
     SUDO=""; [ "$(id -u)" != 0 ] && SUDO="sudo"
     $SUDO apt-get update -qq
-    $SUDO DEBIAN_FRONTEND=noninteractive apt-get install -y -qq ffmpeg python3-venv python3-dev build-essential imagemagick unzip curl \
+    $SUDO env DEBIAN_FRONTEND=noninteractive apt-get install -y -qq ffmpeg python3-venv python3-dev build-essential imagemagick unzip curl \
       fonts-noto-cjk libnss3 libatk-bridge2.0-0 libxkbcommon0 libxcomposite1 libxdamage1 libxrandr2 libgbm1 libpango-1.0-0 libcairo2 libcups2 libxfixes3 libdrm2 \
       "$(apt-cache show libasound2t64 >/dev/null 2>&1 && echo libasound2t64 || echo libasound2)"
   elif [ "$OS" = Darwin ]; then

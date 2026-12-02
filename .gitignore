@@ -21,6 +21,7 @@ work/
 
 # --- Downloaded third-party binaries & model weights (re-fetched by scripts/setup) ---
 assets/characters/**/*.vrm
+assets/sources/*.vrm
 assets/motions/**/*.bvh
 assets/motions/**/*.vrma
 assets/motions/**/*.fbx

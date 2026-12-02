@@ -1,0 +1,58 @@
+[Intro - Whisper]
+Query, key, value
+Tell me what you mean
+Attention, attention
+
+[Verse 1]
+문장을 작은 token으로 나눠
+Embedding, 숫자 속에 의미를 담아
+Positional encoding, 잊지 않게
+네가 서 있던 문장 속 자리
+
+같은 단어라도 달라지는 뜻
+주변의 말들이 알려주는 clue
+Context, 연결된 너와 나
+흩어진 조각이 이야기가 돼
+
+[Pre-Chorus]
+I'm the query, looking for a sign
+You're the key, 얼마나 닮았을까
+Dot product, 서로 맞춰 보고
+Softmax, 비중을 나눠 가져
+
+[Chorus]
+Attention, attention, self-attention
+수많은 말 속에 연결된 relation
+Query, key, value, weighted sum
+필요한 의미를 모아 하나로
+
+Attention, attention, pay attention
+문맥 속에 달라지는 interpretation
+Multi-head, 다른 눈으로 봐
+하나의 문장, 수많은 시야
+
+[Rap]
+Residual connection, 기억을 이어
+Feed-forward network, 표현을 키워
+Layer normalization, balance the flow
+Transformer layers, deeper we go
+
+Causal mask, 미래는 가려
+Next token, 확률로 예측해
+One more word, then one more word
+Autoregressive, 이야기를 만들어
+
+[Bridge]
+아직 쓰이지 않은 다음 문장
+수많은 가능성 중 하나를 골라
+너의 모든 말이 남긴 흔적
+The context brings me closer
+
+[Final Chorus]
+Attention, attention, self-attention
+Query, key, value, connection
+Next token, next token
+One word at a time
+
+Attention, attention
+Read between the lines

@@ -59,6 +59,19 @@ node scripts/render.mjs --w 1280 --h 720 --start 43 --end 75 --out output/01-bac
 
 The alignment review tool is `tools/alignment_review.html`. Serve the repo with `python3 -m http.server`, open `/tools/alignment_review.html`, play the audio, fix line times and export JSON.
 
+## Reproduce Attention (song #2)
+
+```bash
+S=songs/02-attention; W=work/02-attention; P=.venv/bin/python
+mkdir -p $W && ffmpeg -i $S/audio.mp3 -map 0:a -c:a pcm_s16le $W/audio.wav
+$P -m demucs --two-stems=vocals -n htdemucs -d cuda -o $W/demucs $W/audio.wav
+$P src/audio/analyze.py $S && $P src/audio/align.py $S --transcribe && $P src/audio/qc_alignment.py $S && $P src/audio/events.py $S
+$P src/captions/build.py $S output/02-attention        # applies alignment_overrides.json (retime + repeats)
+$P src/storyboard/attention.py $S
+scripts/render_full.sh 02-attention 1920 1080 full
+```
+Song-agnostic pieces: `face.js` (face rig), `props.js` (sets), `spectacle.js` (fireworks / towers / sky), `tokenworld.js` + `attn.js` + `hud_attn.js` (attention world, math, panels), `src/storyboard/common.py` (moods and camera helpers).
+
 ## Backup
 
 `scripts/backup.sh` packs everything outside git that can't be regenerated (song JSONs, output videos, SRTs, stills, generated assets) into `backups/*.tar.gz` with a sha256 file. Add `--with-audio` to include the private original audio. Copy the archive off the machine, for example with `scp`.
