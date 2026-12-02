@@ -1,0 +1,171 @@
+1
+00:00:00,480 --> 00:00:02,440
+Query, key, value
+
+2
+00:00:04,400 --> 00:00:07,050
+Tell me what you mean
+
+3
+00:00:07,100 --> 00:00:10,340
+Attention, attention
+
+4
+00:00:10,440 --> 00:00:13,070
+Split the sentence into little tokens
+
+5
+00:00:13,120 --> 00:00:17,450
+Embedding: meaning held inside numbers
+
+6
+00:00:17,500 --> 00:00:22,270
+Positional encoding, so we don't forget
+
+7
+00:00:22,320 --> 00:00:26,610
+the place where you stood in the sentence
+
+8
+00:00:26,660 --> 00:00:29,730
+The same word can mean different things
+
+9
+00:00:29,780 --> 00:00:31,870
+the clue that the words around it give
+
+10
+00:00:31,920 --> 00:00:33,890
+Context: you and me, connected
+
+11
+00:00:33,940 --> 00:00:37,010
+Scattered pieces become a story
+
+12
+00:00:37,060 --> 00:00:39,110
+I'm the query, looking for a sign
+
+13
+00:00:39,160 --> 00:00:41,130
+You're the key: how alike are we?
+
+14
+00:00:41,180 --> 00:00:43,290
+Dot product: we line ourselves up
+
+15
+00:00:43,340 --> 00:00:45,270
+Softmax: we share out the weights
+
+16
+00:00:45,320 --> 00:00:49,710
+Attention, attention, self-attention
+
+17
+00:00:49,760 --> 00:00:54,160
+Relations linking countless words
+
+18
+00:00:54,420 --> 00:00:58,110
+Query, key, value, weighted sum
+
+19
+00:00:58,160 --> 00:01:02,350
+Gather the meaning we need into one
+
+20
+00:01:02,400 --> 00:01:06,720
+Attention, attention, pay attention
+
+21
+00:01:07,040 --> 00:01:11,090
+An interpretation that shifts with context
+
+22
+00:01:11,140 --> 00:01:13,970
+Multi-head: look through different eyes
+
+23
+00:01:14,020 --> 00:01:16,150
+One sentence, many points of view
+
+24
+00:01:16,200 --> 00:01:18,410
+Residual connection carries the memory on
+
+25
+00:01:18,460 --> 00:01:20,450
+Feed-forward network grows the representation
+
+26
+00:01:20,500 --> 00:01:22,790
+Layer normalization, balance the flow
+
+27
+00:01:22,840 --> 00:01:24,970
+Transformer layers, deeper we go
+
+28
+00:01:25,020 --> 00:01:26,670
+Causal mask: the future stays hidden
+
+29
+00:01:26,720 --> 00:01:28,790
+Next token, predicted by probability
+
+30
+00:01:28,840 --> 00:01:32,130
+One more word, then one more word
+
+31
+00:01:32,180 --> 00:01:36,250
+Autoregressive: building the story
+
+32
+00:01:36,300 --> 00:01:39,910
+The next sentence, not yet written
+
+33
+00:01:39,960 --> 00:01:42,170
+I choose one out of countless possibilities
+
+34
+00:01:42,220 --> 00:01:44,250
+The traces every word of yours left behind
+
+35
+00:01:44,300 --> 00:01:46,850
+The context brings me closer
+
+36
+00:01:46,900 --> 00:01:51,050
+Attention, attention, self-attention
+
+37
+00:01:51,100 --> 00:01:55,040
+Query, key, value, connection
+
+38
+00:01:55,540 --> 00:01:58,110
+Next token, next token
+
+39
+00:01:58,150 --> 00:02:00,050
+One word at a time
+
+40
+00:02:00,100 --> 00:02:02,050
+One word at a time
+
+41
+00:02:02,250 --> 00:02:03,800
+Attention, attention
+
+42
+00:02:03,850 --> 00:02:06,200
+Attention, attention
+
+43
+00:02:07,700 --> 00:02:11,200
+Read between the lines
