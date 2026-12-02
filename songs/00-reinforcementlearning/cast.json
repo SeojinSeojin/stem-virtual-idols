@@ -1,0 +1,41 @@
+{
+ "song": "00-reinforcementlearning",
+ "mode": "quartet",
+ "members": [
+  "bomi",
+  "seol",
+  "haeon",
+  "yul"
+ ],
+ "center": "bomi",
+ "voice_analysis": "Not used for casting: the owner fixed the cast as all four idols.",
+ "parts": {
+  "default": [
+   "bomi",
+   "seol",
+   "haeon",
+   "yul"
+  ]
+ },
+ "wardrobe": {
+  "default": "casual",
+  "note": "casual for the night-city narrative hook, academy for the holographic lesson (verse), stage outfits for the rooftop/vault finale. Changes land on set-change cuts.",
+  "changes": [
+   {
+    "t": 13.89,
+    "outfit": "academy",
+    "why": "verse drop: the lesson grid lights up"
+   },
+   {
+    "t": 33.51,
+    "outfit": {
+     "bomi": "cyber_suit",
+     "seol": "cyber_suit",
+     "haeon": "stage",
+     "yul": "stage"
+    },
+    "why": "final hook drop: rooftop and vault"
+   }
+  ]
+ }
+}

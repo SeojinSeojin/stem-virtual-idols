@@ -21,3 +21,5 @@ characters-20261202	fem-academy-casual-20261202.tar	c287cdb6cf612b8e37af593067df
 characters-20261202	men-faces-v3-20261202.tar	2e1a0fc7e6dae1f33e539e8ebe1bec0e01eb3ba7321e07ab9104ce0a8ce240bd	tar	core	HAEON/YUL faces v3 (distinct base heads, makeup) + HAEON airy hair v3; models, outfits, generator sources
 characters-20261202	men-faces-v2-pre-v3-20261202.tar	b150567fffd8ef73b09c4e8920eca69f99c1b520f6e0972f7af27fb2c08fe518	tar	extra	HAEON/YUL v2 models preserved before the v3 redesign
 characters-20261202	yul-chin-v3_1-20261202.tar	d8390c4000a8e19ad0f80189a3588024e9079c95097786f4e3faa663c682152e	tar	core	YUL chin v3.1 (wider, blunter tip); model, outfits, men.py
+song-inputs-new	00-reinforcementlearning.audio.mp3	1642aacd9f3bafce216014e79d0b178bcc0cf86094026e5f526badcdd54513e6	song	core	original upload (immutable)
+song-inputs-new	00-reinforcementlearning.lyrics.txt	fe060cfc53868ad5622f070d6bc6f6130d07239bae3ae32c69349bce41acdc5d	song	core	original upload (immutable)
