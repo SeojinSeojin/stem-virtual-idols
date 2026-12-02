@@ -47,8 +47,14 @@ def hollowH(x, z):
     bowl = -0.32 * (1 - sstep(1.9, 3.4, rr))
     ridge = 2.2 * math.exp(-(((x - 5.8) / 1.7) ** 2)) * (1 - sstep(6, 14, abs(z)))
     roll = (0.35 * math.sin(0.35 * x + 1.0) * math.cos(0.42 * z) + 0.25) * sstep(3.0, 6.5, rr)
-    far = -9 * sstep(-12, -32, z)
-    return bowl + ridge + roll + far
+    far = -14 * sstep(-12, -30, z)
+    # port of props_gd.js relief (zero inside the performers' zone)
+    x0, x1, z0, z1 = -3, 7.5, -2.5, 2.5
+    m = sstep(1.5, 10, math.hypot(max(x0 - x, 0, x - x1), max(z0 - z, 0, z - z1)))
+    rel = 5.5 * (0.55 * math.sin(0.13 * x + 0.6) * math.cos(0.11 * z - 0.3) + 0.3 * math.sin(0.29 * x - 0.21 * z + 1.1) + 0.15 * math.cos(0.53 * x + 0.47 * z))
+    beyond = -5.5 * sstep(7.5, 17, x) * (1 - sstep(8, 18, abs(z)))
+    peaks = m * (2.6 + rel) * (1 - sstep(-9, -20, z)) * (1 - 0.8 * sstep(7.5, 13, x) * (1 - sstep(8, 18, abs(z))))
+    return bowl + ridge + roll + far + beyond + peaks
 
 
 # ---------------- palettes (emerald, deep blue, champagne gold, coral, sunset orange) ----------------
@@ -347,11 +353,11 @@ shot(43.79, 44.88, SUM, LEFT(TWO(az=0, el=10, dist=3.1, fov=36), 0.85))
 insert(43.0, 44.85, "uphill")
 tag(42.3, 44.8, "LOSS CAN RISE FOR A WHILE", "잠깐 높아져도 후퇴가 아냐", "coral")
 # GD-18 the uphill road: BOMI pulls SEOL up the last ridge (opening set, role reversal)
-mv("bomi", 44.88, 46.95, "walk", at=[3.0, 0.3], yaw=PI / 2, stride=0.46, arms="holdL", face=[[0, "bright"], [1.0, "laugh"]])
-mv("seol", 44.88, 46.95, "walk", at=[2.7, -0.3], yaw=PI / 2, stride=0.46, arms="holdR", face=[[0, "laugh"], [1.0, "smile"]])
+mv("bomi", 44.88, 46.95, "walk", at=[3.0, 0.3], yaw=PI / 2, stride=0.28, arms="holdL", face=[[0, "bright"], [1.0, "laugh"]])
+mv("seol", 44.88, 46.95, "walk", at=[2.7, -0.3], yaw=PI / 2, stride=0.28, arms="holdR", face=[[0, "laugh"], [1.0, "smile"]])
 both(46.95, 48.16, "idle", yaw=PI * 0.85, face=[[0, "amazed"], [0.6, "warm"]], lookAt=[-8.0, -10.0, -110.0])
 ev("valleylit", 44.88, 47.0)
-shot(44.88, 46.95, HOL, cam([3.6, hollowH(3.6, 0) + 1.1, 0.0], 50, 10, 4.6, 36, to={"target": [5.5, hollowH(5.5, 0) + 1.1, 0.0]}, shake=0.1))
+shot(44.88, 46.95, HOL, cam("bomi:eyes", 70, 10, 2.6, 40, offset=[0.0, -0.15, 0], shake=0.08))  # climb in profile: the steep hill reads behind them
 shot(46.95, 48.16, HOL, WIDE("group:1.2", az=35, el=10, dist=3.2, fov=42, to={"el": 32, "dist": 22.0, "az": 15}, shake=0.05))
 # GD-19 not the end: the tiny hollow far below; Descent 8 on the stage
 ev("hollowglint", 48.16, 49.5)

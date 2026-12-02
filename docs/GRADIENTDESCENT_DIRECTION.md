@@ -520,3 +520,14 @@ The renders follow the scene cards above, except for these changes made after in
 - GD-17 Adam merge: particle and core glow reduced (the first pass washed the frame white). The plain-GD label in the momentum board reads "(stuck in the dip)".
 - Finale: the final freeze is a staged two-shot (±0.36 m, yaw ±0.12), and the title card moved to 54.6–55.85 so it no longer covers the faces.
 - Accuracy notes shown on screen: "zero gradient ≠ global minimum" (2.14–) and "gradient descent does not guarantee the global minimum; this path is one illustration" (the loss-rises board and the finale tag).
+- **Terrain relief (owner feedback: "the slopes don't look high, most of the plane is flat")**: every set now has steep valley walls, hills and mountains (`zoneMask` × `relief` in `props_gd.js`) that ramp in 1.5–2 m outside the members' dancing zones. Inside the zones the heights are unchanged, so the choreography and every camera target stay valid (the regenerated storyboard was byte-identical). Per set:
+  - hollow: the land beyond the ridge drops 5.5 m into a deeper valley, and the far valley is now −14 m.
+  - highlands: hills up to ~8 m around the trail, which descends ahead.
+  - momentum slope: profile 1.4 → 2.5× (the rolling ball follows it).
+  - lanes: they run along a valley floor between rising walls.
+  - confluence: hills on both sides and a long drop ahead.
+  - summit: landscape relief 9 → 13.
+  
+  The hollow floor stays shallow on purpose: the members climb its wall, and a deeper bowl made the climbing step lift the knees too high.
+- GD-18 climb (44.88–46.95): shot in profile on BOMI (`bomi:eyes`, az 70) with a shorter 0.28 m stride. The earlier az-50 camera ended up inside the hillside, and a front view showed the knee lift.
+

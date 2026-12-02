@@ -79,23 +79,33 @@ function arrow3(color, len = 1, r = 0.06) {
 function cloudPuffs(r, n, y0, spread, col, size) { const g = new THREE.Group(); for (let i = 0; i < n; i++) { const p = halo(col, size * (0.6 + r() * 0.8), 0.35); p.material.blending = THREE.NormalBlending; p.position.set((r() - 0.5) * spread, y0 + (r() - 0.5) * 3, (r() - 0.5) * spread - spread * 0.25); g.add(p); } return g; }
 
 // ---------------- height functions (world, anchor at origin) ----------------
+// Relief outside the performers' zones: steep valley walls / mountains ramp in a few metres away from where the
+// members stand, so the dancing ground (and every camera target computed from it) is unchanged.
+const zoneMask = (x, z, [x0, x1, z0, z1], r0, r1) => sstep(r0, r1, Math.hypot(Math.max(x0 - x, 0, x - x1), Math.max(z0 - z, 0, z - z1)));
+const relief = (x, z, a) => a * (0.55 * Math.sin(0.13 * x + 0.6) * Math.cos(0.11 * z - 0.3) + 0.3 * Math.sin(0.29 * x - 0.21 * z + 1.1) + 0.15 * Math.cos(0.53 * x + 0.47 * z));
+const HOLLOW_ZONE = [-3, 7.5, -2.5, 2.5];
 const hollowH = (x, z) => {
   const r = Math.hypot(x, z * 1.1);
-  const bowl = -0.32 * (1 - sstep(1.9, 3.4, r));
+  const bowl = -0.32 * (1 - sstep(1.9, 3.4, r)); // flat floor (zero gradient); kept shallow: the members climb its wall
   const ridge = 2.2 * Math.exp(-(((x - 5.8) / 1.7) ** 2)) * (1 - sstep(6, 14, Math.abs(z)));
   const roll = (0.35 * Math.sin(0.35 * x + 1.0) * Math.cos(0.42 * z) + 0.25) * sstep(3.0, 6.5, r);
-  const far = -9 * sstep(-12, -32, z);
-  return bowl + ridge + roll + far;
+  const far = -14 * sstep(-12, -30, z);
+  // beyond the ridge the land falls away into a deeper valley; mountains rise around the hollow (not in the vista)
+  const m = zoneMask(x, z, HOLLOW_ZONE, 1.5, 10);
+  const beyond = -5.5 * sstep(7.5, 17, x) * (1 - sstep(8, 18, Math.abs(z)));
+  const peaks = m * (2.6 + relief(x, z, 5.5)) * (1 - sstep(-9, -20, z)) * (1 - 0.8 * sstep(7.5, 13, x) * (1 - sstep(8, 18, Math.abs(z))));
+  return bowl + ridge + roll + far + beyond + peaks;
 };
 const ATL = { cx: 0, cz: -15, cy: -6.5, sx: 2.0, sy: 2.4 };
 export const atlasXYZ = (t1, t2) => [ATL.cx + t1 * ATL.sx, ATL.cy + G.L2(t1, t2) * ATL.sy, ATL.cz - t2 * ATL.sx];
 const STAIR = { x0: -1.2, run: 0.9, rise: 0.3, n: 16 };
 const stairH = (x, z) => (x < STAIR.x0 ? 0 : -STAIR.rise * Math.min(STAIR.n, Math.floor((x - STAIR.x0) / STAIR.run) + 1));
-const highH = (x, z) => 0.55 * Math.sin(0.16 * x + 0.4) * Math.cos(0.21 * z) - 0.035 * x + 0.25 * Math.sin(0.5 * z + 0.3 * x) * sstep(3, 8, Math.abs(z - 0.5));
-export const SLOPE = { x0: -2.0, sx: 1.2, sy: 1.4 };
+const highH = (x, z) => 0.55 * Math.sin(0.16 * x + 0.4) * Math.cos(0.21 * z) - 0.035 * x + 0.25 * Math.sin(0.5 * z + 0.3 * x) * sstep(3, 8, Math.abs(z - 0.5))
+  + zoneMask(x, z, [-3.5, 3.5, -1.5, 2.5], 1.5, 9) * (1.8 + relief(x, z, 6.5)) - 0.12 * Math.max(0, x - 4) * (1 - sstep(3, 10, Math.abs(z - 0.5))); // highlands: hills around, the trail descends ahead
+export const SLOPE = { x0: -2.0, sx: 1.2, sy: 2.5 };
 export const slopeX = (xp) => SLOPE.x0 + xp * SLOPE.sx;
 const slopeH = (x) => { const xp = Math.max(0, Math.min(7, (x - SLOPE.x0) / SLOPE.sx)); return SLOPE.sy * (G.f1(xp) - G.f1(G.MOM.x0)); };
-export const SUM = { cx: 0, cy: -58, cz: -150, s: 22, sy: 9 };
+export const SUM = { cx: 0, cy: -58, cz: -150, s: 22, sy: 13 };
 export const summitXYZ = (t1, t2) => [SUM.cx + t1 * SUM.s, SUM.cy + G.L2(t1, t2) * SUM.sy, SUM.cz - t2 * SUM.s];
 
 export function buildGD(W) {
@@ -108,7 +118,7 @@ export function buildGD(W) {
   {
     const g = (S.gd_hollow = new THREE.Group());
     const mat = terrainMat({ lines: 0.05, every: 0.6 }); W.gdHollowMat = mat;
-    g.add(terrain(110, 110, 220, hollowH, landCol(-9, 2.6), mat));
+    g.add(terrain(110, 110, 220, hollowH, landCol(-12, 6), mat));
     const far = terrain(160, 90, 120, (x, z) => -14 + 5 * Math.sin(x * 0.05) * Math.cos(z * 0.07) - 7 * Math.exp(-((x + 8) ** 2 + (z + 20) ** 2) / 500), landCol(-26, -8), terrainMat({ lines: 0.9, every: 1.2 }));
     far.position.set(0, 0, -90); g.add(far); W.gdFar = far;
     sky(g, 13);
@@ -184,7 +194,7 @@ export function buildGD(W) {
   // ================= gd_high (SGD) =================
   {
     const g = (S.gd_high = new THREE.Group());
-    g.add(terrain(120, 120, 200, highH, landCol(-5, 1.6), terrainMat({ lines: 0.06, every: 0.5 })));
+    g.add(terrain(120, 120, 200, highH, landCol(-6, 6), terrainMat({ lines: 0.06, every: 0.5 })));
     g.add(flowers(r, 1100, 40, highH, (x, z) => Math.abs(z - 0.6) < 1.6 && x > -6 && x < 14, ['#ff8f7a', '#ffd77a', '#ffffff', '#f6a05a', '#ffb0c8']));
     sky(g, 41, '#46705a');
     const tl = new THREE.Line(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: new THREE.Color('#ffd77a').multiplyScalar(1.7), toneMapped: false })); g.add(tl);
@@ -195,7 +205,7 @@ export function buildGD(W) {
   // ================= gd_slope (momentum) =================
   {
     const g = (S.gd_slope = new THREE.Group());
-    g.add(terrain(90, 60, 240, (x, z) => slopeH(x) - 0.002 * z * z * 0 + (Math.abs(z) > 5 ? 0.05 * (Math.abs(z) - 5) ** 1.5 : 0), landCol(-6, 0.8), terrainMat({ lines: 0.07, every: 0.4 })));
+    g.add(terrain(90, 60, 240, (x, z) => slopeH(x) + (Math.abs(z) > 3.5 ? 0.2 * (Math.abs(z) - 3.5) ** 1.45 : 0) + sstep(4, 12, Math.abs(z)) * relief(x, z, 3), landCol(-6, 4), terrainMat({ lines: 0.07, every: 0.4 })));
     g.add(flowers(r, 700, 34, (x, z) => slopeH(x), (x, z) => Math.abs(z) < 1.4, ['#ff8f7a', '#ffd77a', '#ffffff']));
     sky(g, 51, '#3f6a5a');
     const sph = new THREE.Mesh(new THREE.SphereGeometry(0.6, 48, 24), new THREE.MeshStandardMaterial({ color: '#ffe0a0', emissive: '#ffb050', emissiveIntensity: 1.1, roughness: 0.25, metalness: 0.3 }));
@@ -209,8 +219,9 @@ export function buildGD(W) {
   // ================= gd_lanes (AdaGrad / RMSProp) =================
   {
     const g = (S.gd_lanes = new THREE.Group());
-    const flat = (x, z) => 0.3 * Math.sin(0.1 * x) * sstep(4, 10, Math.abs(z - 0.5)) + 0.02 * Math.sin(z * 2.0) * sstep(3, 6, Math.abs(z - 0.5));
-    g.add(terrain(120, 120, 160, flat, landCol(-4, 1.2), terrainMat({ lines: 0.05, every: 0.6 })));
+    // lanes run along a valley floor (flat, ground 0 for the members); steep walls and peaks rise on both sides
+    const flat = (x, z) => { const dz = Math.abs(z - 0.5); return 0.3 * Math.sin(0.1 * x) * sstep(4, 10, dz) + 0.02 * Math.sin(z * 2.0) * sstep(3, 6, dz) + (dz > 3 ? 0.3 * (dz - 3) ** 1.45 : 0) + sstep(4, 12, dz) * relief(x, z, 4); };
+    g.add(terrain(120, 120, 160, flat, landCol(-4, 6), terrainMat({ lines: 0.05, every: 0.6 })));
     sky(g, 61, '#4a6a5a');
     const LZ = [-0.35, 0.75, 1.85], cols = [SWCOL.coral, SWCOL.teal, SWCOL.gold], names = ['θ₁', 'θ₂', 'θ₃'];
     const lanes = LZ.map((z, i) => { const st = box(26, 0.01, 0.42, new THREE.MeshBasicMaterial({ color: new THREE.Color(cols[i]).multiplyScalar(0.35), toneMapped: false, transparent: true, opacity: 0.7 }), 8, 0.01, z); g.add(st); const lb = label(names[i], cols[i], 0.45, 110); lb.position.set(-5.6, 0.6, z); g.add(lb); return st; });
@@ -225,7 +236,7 @@ export function buildGD(W) {
   // ================= gd_conf (Adam) =================
   {
     const g = (S.gd_conf = new THREE.Group());
-    g.add(terrain(140, 140, 120, (x, z) => 0.4 * Math.sin(x * 0.08) * Math.cos(z * 0.1) * sstep(4, 12, Math.hypot(x, z)) - 0.05 * Math.max(0, -z - 6), landCol(-2, 1), terrainMat({ lines: 0.25, every: 0.5 })));
+    g.add(terrain(140, 140, 120, (x, z) => 0.4 * Math.sin(x * 0.08) * Math.cos(z * 0.1) * sstep(4, 12, Math.hypot(x, z)) - 0.32 * Math.max(0, -z - 6) ** 1.1 * (1 - sstep(10, 30, Math.abs(x))) + zoneMask(x, z, [-2.5, 2.5, -1.5, 3.5], 2, 11) * (1.2 + relief(x, z, 4.5)) * sstep(-6, 2, z + Math.abs(x) * 0.6), landCol(-8, 4), terrainMat({ lines: 0.25, every: 0.5 })));
     g.add(mountains(r, 120, 24, '#0c1830', 71, 1));
     const n = 1400, sp = new Float32Array(n * 3); for (let i = 0; i < n; i++) { const a = r() * TAU, e = 0.05 + r() * 1.4, R2 = 200; sp.set([Math.cos(a) * Math.cos(e) * R2, Math.sin(e) * R2 * 0.6, Math.sin(a) * Math.cos(e) * R2], i * 3); }
     g.add(new THREE.Points(new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(sp, 3)), new THREE.PointsMaterial({ size: 1.1, color: '#cfe0ff', transparent: true, opacity: 0.85, depthWrite: false, toneMapped: false, sizeAttenuation: true })));
@@ -243,9 +254,9 @@ export function buildGD(W) {
   {
     const g = (S.gd_summit = new THREE.Group());
     const mat = terrainMat({ lines: 0.25, every: 2.2 }); W.gdSummitMat = mat;
-    const land = terrain(200, 200, 220, (x, z) => SUM.cy + G.L2(x / SUM.s, -z / SUM.s) * SUM.sy, landCol(SUM.cy, SUM.cy + 26), mat);
+    const land = terrain(200, 200, 220, (x, z) => SUM.cy + G.L2(x / SUM.s, -z / SUM.s) * SUM.sy, landCol(SUM.cy, SUM.cy + 26 * SUM.sy / 9), mat);
     land.position.set(SUM.cx, 0, SUM.cz); g.add(land);
-    const outer = terrain(700, 700, 140, (x, z) => { const dx = Math.abs(x - SUM.cx), dz = Math.abs(z - SUM.cz); const d = Math.max(dx, dz); return d < 99 ? -200 : SUM.cy + 26 + 0.12 * (d - 99) + 14 * Math.sin(x * 0.02) * Math.cos(z * 0.025); }, landCol(-40, 30), terrainMat({ lines: 0.2, every: 3 }));
+    const outer = terrain(700, 700, 140, (x, z) => { const dx = Math.abs(x - SUM.cx), dz = Math.abs(z - SUM.cz); const d = Math.max(dx, dz); return d < 99 ? -200 : SUM.cy + 26 * SUM.sy / 9 + 0.12 * (d - 99) + 14 * Math.sin(x * 0.02) * Math.cos(z * 0.025); }, landCol(-40, 30), terrainMat({ lines: 0.2, every: 3 }));
     g.add(outer);
     g.add(mountains(r, 420, 120, '#1a2a48', 81, 0.9));
     // the peak and the stage
