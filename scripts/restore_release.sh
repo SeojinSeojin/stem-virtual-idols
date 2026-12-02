@@ -5,8 +5,8 @@
 #   scripts/restore_release.sh --media    # also old videos (downloaded only)
 #   scripts/restore_release.sh --list     # show what would be restored
 # Every download is checked against the SHA-256 in the manifest before use. Tar archives are extracted with the
-# Python "data" filter; a tar member that would overwrite a git-tracked file with different content aborts the restore
-# (pass --force to allow). Song inputs never overwrite an existing different file.
+# Python "data" filter; git-tracked files keep the checkout's version when an archive copy differs (--force takes the
+# archive copy). Song inputs never overwrite an existing different file.
 source "$(dirname "$0")/_common.sh"
 cd "$ROOT"
 repo=SeojinSeojin/stem-virtual-idols-artifacts
@@ -42,9 +42,10 @@ with tarfile.open(arc) as t:
         if m.isfile() and m.name in tracked and os.path.exists(p):
             if hashlib.sha256(t.extractfile(m).read()).hexdigest() != hashlib.sha256(open(p, "rb").read()).hexdigest():
                 bad.append(m.name)
-    if bad and not force:
-        sys.exit("refusing to overwrite tracked files with older content: " + ", ".join(bad) + " (use --force)")
-    t.extractall(root, filter="data")
+    if bad and not force:   # git is the source of truth for tracked files: keep the checkout's version
+        print("  kept git versions of: " + ", ".join(bad) + " (archive copies differ; --force to take them)")
+    members = [m for m in t.getmembers() if force or m.name not in bad]
+    t.extractall(root, members=members, filter="data")
 PY
       log "restored $asset" ;;
     song)

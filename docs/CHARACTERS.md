@@ -307,6 +307,27 @@ changed.
 | Built by | `tools/idolforge/men.py` (identity) + `wardrobe_men.py` (outfits) from CC0 VRoid HairSample_Male / Base_Male | same |
 | Outfits | `stage` (embroidered satin blouson), `academy` (uniform, vest + tie), `casual` (hoodie) | same, burgundy accents |
 
+**Faces v2 (owner request, 2026-12-02): two different people, not one face with two hair colours.**
+`tools/idolforge/face_sculpt.py` applies a per-idol face recipe (`men.py IDOLS[...]['face']`): smooth landmark-based
+deformations of the real face geometry (eye size/tilt/outer corners, face length, jaw, chin, cheekbones, nose bridge and
+tip, lips). The deformation fades to zero at the mesh boundary, so no seam opens, and **every one of the 54
+expression/viseme morphs is re-derived through the same deformation** (new delta = f(P + d) − f(P)), so blink, lip sync
+and expressions fit the new shapes. Textures: skin undertone (face, plus the donor body of every outfit with the same
+recipe), lip tint, eyeliner weight/wing, brows, iris.
+
+| | HAEON | YUL |
+|---|---|---|
+| Face | oval, softly defined jaw, rounder chin | +5.5 mm longer lower face, defined jaw, sharper (not pointed) chin, higher cheekbones |
+| Eyes | 6–8 % larger almond, outer corners gently lowered (−2°), fine soft brown liner, warm dark-brown iris | narrower (−10 % height), upturned (+6°), winged dark liner (cat-like), amber iris |
+| Brows | moderately thick, straight | sharper, arched |
+| Nose / lips | straight, softly rounded tip; fuller lower lip, natural pink | higher bridge, defined tip; cupid's-bow tint, slightly fuller lips |
+| Skin | fair, neutral | warm ivory, golden undertone |
+| Smile | eye-curving warm smile (EYE_Joy ×1.1) | asymmetric smirk baked into his own MTH_Fun/MTH_Joy morphs; cooler eye-smile (×0.8) |
+
+Evidence: `output/qa_men/faces_v2/` (identical light/camera/expression side-by-side; front, three-quarter, side;
+hair-hidden identity test; smile/soft/blink/"aa"/surprised close-ups; all 6 outfits). Studio stills only; not yet
+seen in an MV render. Backup: release `characters-20261202` (`men-faces-v2-20261202.tar`, includes generator sources).
+
 **HAEON hair v2 (owner request, 2026-12-02).** The old re-groomed side part had short, spiky bangs above the brows. Now
 `groom='curtain'`: the stock back/crown locks are kept (rear up-pointing locks combed flat), all front locks are
 dropped, and `groom.style_curtain_front` generates long, soft, layered bangs falling to brow–eye level from a soft

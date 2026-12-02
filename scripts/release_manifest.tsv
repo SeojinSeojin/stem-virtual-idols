@@ -16,3 +16,4 @@ render-inputs-6564d56	attention-full-v2.mp4	02cf0cf9c9b7058d9b7699165e9711a78a82
 song-inputs-new	00-nexttoken.audio.mp3	28a61cacc0b336ad693481ea2c2abf0b336440f184fe7bfa2849f9f7f9f1cbb9	song	core	original upload (immutable)
 song-inputs-new	00-nexttoken.lyrics.txt	00a282ac5d3c40478e95fcc5e022de9080fcb435460e6c0c4f2fe6adb06f4f6f	song	core	original upload (immutable)
 characters-20261202	haeon-hair-v2-20261202.tar	90fd191788f63a01e07544748b42a5011abe90899fbd4758211e450c0de8d406	tar	core	HAEON v2 hair (long soft layered bangs): model + stage/academy/casual outfits, QA sheets; supersedes the haeon files in men-haeon-yul
+characters-20261202	men-faces-v2-20261202.tar	a40241bfb0330a282a771669c592b79c3675825d7476199a7b2f0e476670b190	tar	core	HAEON/YUL v2 faces (sculpted geometry, re-derived morphs, skin/lip/liner textures) + all 6 outfits, QA sheets, generator sources; supersedes earlier haeon/yul files

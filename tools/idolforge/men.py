@@ -20,6 +20,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from glb import GLB
 import ops
 import groom
+import face_sculpt
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 A = lambda p: os.path.join(ROOT, p)
@@ -37,10 +38,17 @@ IDOLS = {
                                                         # part, face-framing strands (groom.style_curtain_front) on the stock back
         hair=dict(hair=[(0, '#040405'), (0.35, '#0e0e12'), (0.65, '#202027'), (0.88, '#3c3d48'), (1, '#62646f')],
                   shade='#a4a2b0', outline='#060608', rim='#2a2a32', scalp='#0d0d10', seed=7),
-        brow='#211b1c', brow_thicken=6, brow_tilt=0,
+        brow='#211b1c', brow_thicken=6, brow_tilt=0,            # natural, moderately thick, straight
         lash='#1e1718',
-        iris='#6b4123', iris_val=0.92,                  # warm brown
-        jaw=0.035, chin=0.0,                            # defined but soft jawline
+        iris='#5a3320', iris_val=0.82,                  # warm dark brown
+        jaw=0.0, chin=0.0,
+        # v2 face (owner, 2026-12-02): soft classic heartthrob. Oval face, softly defined jaw, slightly rounded chin;
+        # larger almond eyes with gently lowered outer corners; straight refined nose, softly rounded tip; fuller
+        # lower lip, natural pink; subtle cheekbones; fair neutral skin; warm, eye-curving smile.
+        face=dict(face_len=0.002, jaw=-0.012, chin_narrow=-0.05, eye_w=1.06, eye_h=1.08, eye_tilt=-2.0, eye_outer_lift=-0.0007,
+                  nose_bridge=0.0012, nose_tip_w=0.06, lower_lip=0.0012, mouth_w=-0.02,
+                  skin_gain=(1.02, 1.01, 1.005), skin_sat=0.93, lip=('#e5939a', 0.16, 0.0), eye_smile=1.1,
+                  liner=dict(thicken=0, color='#3b2a24'), cheek_out=-0.001),
         accent='#2f5ea8',                               # sapphire
     ),
     'yul': dict(
@@ -50,10 +58,20 @@ IDOLS = {
         groom='hybrid',                                 # stock locks (back waved, sides swept back) + generated quiff
         hair=dict(hair=[(0, '#b07c30'), (0.25, '#e0b458'), (0.55, '#f6d888'), (0.8, '#fdeab4'), (1, '#fffaea')],
                   shade='#dcc29a', outline='#7a5422', rim='#8a6a3a', scalp='#c99a48', seed=11),
-        brow='#6e4e26', brow_thicken=5, brow_tilt=5,    # darker gold-brown, slightly arched outer ends
+        brow='#6e4e26', brow_thicken=4, brow_tilt=9,            # darker gold-brown; sharper, subtly arched outer ends
         lash='#3a2a1c',
         iris='#b9822e', iris_val=1.05,                  # amber / hazel
-        jaw=-0.03, chin=0.003,                          # slightly sharper, more mature
+        jaw=0.0, chin=0.0,
+        # v2 face (owner, 2026-12-02): mature, charismatic. Slightly longer, more angular face, defined jaw, sharper
+        # (not pointed) chin; narrower, upturned cat-like eyes; higher nose bridge, defined tip; cupid's bow, fuller
+        # lips; higher cheekbones; warm ivory skin; confident asymmetric smirk.
+        face=dict(face_len=0.0055, jaw=0.008, chin_narrow=0.10, chin_len=0.0025, chin_fwd=0.0022,
+                  eye_w=1.02, eye_h=0.9, eye_tilt=6.0, eye_outer_lift=0.0012,
+                  nose_bridge=0.0058, nose_tip=0.0026, nose_tip_w=-0.06,
+                  cheek_out=0.0028, cheek_up=0.002, cheek_fwd=0.002, cheek_hollow=0.0022,
+                  upper_lip=0.001, lower_lip=0.001, mouth_w=0.03,
+                  skin_gain=(1.012, 0.995, 0.955), skin_sat=1.0, lip=('#c97f76', 0.15, 1.0), smirk=0.45, eye_smile=0.8,
+                  liner=dict(thicken=2, color='#1a1210', wing=1)),
         accent='#8c1f3c',                               # burgundy
     ),
 }
@@ -183,11 +201,13 @@ def build_identity(cid, base=BASE, overrides=None, out=None):
     print(f'{c["name"]} <- {base}')
     g = GLB(A(base))
     ops.scale_model(g, c['height'])
+    if c.get('face'): face_sculpt.apply(g, c['face'])          # sculpt before the groom so the hair fits the new face
     make_hair(g, c)
     shape_face(g, c.get('jaw', 0.0), c.get('chin', 0.0))
     recolor_iris(g, c['iris'], c.get('iris_val', 1.0))
     style_brows(g, c['brow'], c.get('brow_thicken', 2), c.get('brow_tilt', 0))
-    for suf in ('_FaceEyelash_00_FACE', '_FaceEyeline_00_FACE'):
+    liner = (c.get('face') or {}).get('liner', {}).get('color')
+    for suf in ('_FaceEyelash_00_FACE',) + (() if liner else ('_FaceEyeline_00_FACE',)):
         mi = mat_by_suffix(g, suf); ops.set_mtoon(g, mi, color=c['lash'], shade=c['lash'])
     g.j['extensions']['VRM']['meta']['title'] = f'{c["name"]} (STEM POP)'
     ops.prune_spring_groups(g)

@@ -26,6 +26,8 @@ from glb import GLB, prim_geometry
 import ops
 import garments
 import groom
+import face_sculpt
+import men
 import stage
 import wardrobe
 
@@ -456,6 +458,8 @@ def build(cid, outfit):
     src = GLB(A(look['identity']))
     s = wardrobe.head_pos(src)[1] / wardrobe.head_pos(g)[1]
     ops.scale_model(g, s); print(f'  donor scaled x{s:.3f}')
+    R = men.IDOLS[cid].get('face') or {}                   # body skin gets the idol's own undertone recipe (same tint as his face)
+    if R.get('skin_gain'): face_sculpt.Face(g).skin_tone(R['skin_gain'], R.get('skin_sat', 1.0))
     wardrobe.swap_face(g, src)
     swap_hair_male(g, src, look['hair'])
     groom.paint_scalp(g, groom.Head(g), look['scalp'])

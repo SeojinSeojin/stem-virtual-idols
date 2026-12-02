@@ -119,6 +119,8 @@ async function scene(spec) {
     if (vrm.scene.userData.baseYaw === undefined) vrm.scene.userData.baseYaw = vrm.scene.rotation.y;
     vrm.scene.position.set(c.x || 0, c.y || 0, c.z || 0); vrm.scene.rotation.y = vrm.scene.userData.baseYaw + D(c.yaw || 0);
     applyPose(vrm, c.pose || 'stand'); setExpr(vrm, c);
+    // c.hideHair: identity check with the hair hidden (hair / groom meshes only; the painted scalp stays)
+    vrm.scene.traverse((o) => { if (o.isMesh && /Hair|Groom/i.test(o.name + ' ' + (o.parent?.name || '')) && !/HairBack/.test(o.material?.name || '')) o.visible = !c.hideHair; });
     S.sc.add(vrm.scene); S.chars.push({ vrm, c });
   }
   // optional seat props: spec.seats = [[x, z, height], ...]

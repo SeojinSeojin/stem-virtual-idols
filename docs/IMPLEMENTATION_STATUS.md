@@ -58,6 +58,7 @@ Evidence paths are under `output/01-backpropagation/` and `output/02-attention/`
 - HAEON and YUL registered in `assets/cast.json`; their generator sources were recovered from the backup snapshot into `tools/idolforge/`.
 - New songs: `00-linearregression` (audio + lyrics; the lyrics are about gradient descent and optimizers) and `00-nexttoken` (audio + lyrics; LLM training) were backed up to release `song-inputs-new` on arrival.
 - HAEON hair v2 (long soft layered bangs): studio close-ups only, see `docs/CHARACTERS.md`.
+- HAEON/YUL faces v2 (sculpted geometry + re-derived morphs + skin/lip/liner textures): verified on studio close-ups incl. hair-hidden identity test and expression/blink/viseme checks (`output/qa_men/faces_v2/`). Not yet in an MV render. A full restore from the release manifest into a fresh checkout was tested (models byte-identical).
 - Smoke test: `render.mjs --frames` on Backpropagation renders BOMI/SEOL in both outfits (WebGL ANGLE/Vulkan on the L40S).
 - Not built yet: SEOL/BOMI `academy` outfits (referenced by an unapplied plan in the backup; removed from cast.json until built).
 
