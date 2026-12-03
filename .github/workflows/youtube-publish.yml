@@ -11,6 +11,7 @@ on:
           - dry-run
           - check-auth
           - private-pilot
+          - resume-pilot
           - scheduled
       video_id:
         description: Optional video ID for dry-run
