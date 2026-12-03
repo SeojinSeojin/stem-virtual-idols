@@ -28,7 +28,7 @@ concurrency:
 
 jobs:
   publish:
-    if: github.ref == 'refs/heads/main' && (github.event_name != 'schedule' || vars.PUBLISH_ENABLED == 'true')
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'schedule' || vars.PUBLISH_ENABLED == 'true' || vars.PILOT_RETRY_UNTIL != '')
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
@@ -45,7 +45,8 @@ jobs:
           python -m pip install -r config/publishing/requirements.txt
       - name: Run publisher
         env:
-          MODE: ${{ inputs.mode || 'scheduled' }}
+          MODE: ${{ inputs.mode || (vars.PUBLISH_ENABLED == 'true' && 'scheduled' || 'resume-pilot') }}
+          PILOT_RETRY_UNTIL: ${{ vars.PILOT_RETRY_UNTIL }}
           VIDEO_ID: ${{ inputs.video_id }}
           GH_TOKEN: ${{ secrets.GH_TOKEN }}
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}

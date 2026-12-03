@@ -34,6 +34,8 @@ gh run watch RUN_ID --exit-status
 
 After the pilot completes, find the watch URL in the [private publishing manifest](https://github.com/SeojinSeojin/stem-virtual-idols-artifacts/blob/main/youtube-publishing/manifest.json). On the authenticated channel, check playback, thumbnail, both caption tracks, and Korean metadata. Re-run `private-pilot` to recover an incomplete step on the same upload.
 
+For an existing private pilot with a thumbnail awaiting channel verification, set the repository variable `PILOT_RETRY_UNTIL` to an ISO 8601 UTC deadline. While scheduled publishing is off, GitHub checks the pilot at its regular six-hour cadence. The recovery mode only operates on an existing private video ID and exits without changing anything once the pilot is ready or the deadline passes. Remove the variable after review if you want to skip the scheduled job entirely.
+
 For a local dry run, install Python 3.12, FFmpeg with ffprobe, and GitHub CLI. Authenticate GitHub for private release reads. Dry runs read GitHub and write local review files.
 
 ```bash

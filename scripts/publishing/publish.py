@@ -210,7 +210,7 @@ def publish(entry, metadata, args, yt, journal, slot, pilot=False):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=("dry-run", "private-pilot", "scheduled", "check-auth"))
+    parser.add_argument("mode", choices=("dry-run", "private-pilot", "scheduled", "check-auth", "resume-pilot"))
     parser.add_argument("--only", help="Prepare only this video ID in dry-run")
     parser.add_argument("--work", type=Path, default=ROOT / "work/youtube/prepared")
     parser.add_argument("--cache", type=Path, default=ROOT / "work/youtube/cache")
@@ -221,6 +221,11 @@ def main():
                                      or os.getenv("PUBLISH_ENABLED") != "true"):
         print("Automatic publishing is disabled")
         return
+    if args.mode == "resume-pilot":
+        expiry = os.getenv("PILOT_RETRY_UNTIL")
+        if not expiry or datetime.fromisoformat(expiry) <= datetime.now(timezone.utc):
+            print("Private pilot retry window is closed")
+            return
     required = () if args.mode == "dry-run" else ENV[1:] if args.mode == "check-auth" else ENV
     missing = [name for name in required if not os.getenv(name)]
     if missing:
@@ -251,13 +256,27 @@ def main():
     journal.data["channel_id"] = yt.channel
     records = journal.data["videos"]
     pilot_sha = journal.data["pilot_sha256"]
-    if args.mode == "private-pilot":
+    if args.mode == "resume-pilot":
+        record = records.get(pilot_sha, {})
+        video_id = record.get("youtube_video_id")
+        if not video_id or record["upload_status"] in {"ready", "scheduled", "public"}:
+            print("No unfinished private pilot to resume")
+            return
+        if yt.video(video_id)["status"]["privacyStatus"] != "private":
+            raise ValueError("Pilot recovery requires the existing video to be private")
+    if args.mode in {"private-pilot", "resume-pilot"}:
         entry = entries[config["pilot"]]
         if pilot_sha and pilot_sha != entry["sha256"]:
             raise ValueError("A private pilot already exists with a different checksum")
         if pilot_sha and records[pilot_sha]["upload_status"] in {"scheduled", "public"}:
             raise ValueError("The pilot has already advanced to publication")
-        publish(entry, metadata[entry["id"]], args, yt, journal, None, pilot=True)
+        try:
+            publish(entry, metadata[entry["id"]], args, yt, journal, None, pilot=True)
+        except APIError as error:
+            if (args.mode != "resume-pilot" or error.status != 403
+                    or not str(error).startswith("Set thumbnail ")):
+                raise
+            print("YouTube still denies the custom thumbnail. The private pilot will be retried.")
         return
     if not pilot_sha or records[pilot_sha]["upload_status"] not in {"ready", "scheduled", "public"}:
         raise ValueError("The private pilot must complete before scheduled publishing")
