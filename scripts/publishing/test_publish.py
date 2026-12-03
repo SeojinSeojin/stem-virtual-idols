@@ -6,7 +6,8 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import Mock, patch
 
-from publish import calendar_slot, load, publish, register_captions, TRACKS
+from publish import (TRACKS, calendar_slot, configure_publication, load, publish,
+                     publish_due_reissue, register_captions)
 from youtube import APIError, YouTube
 
 
@@ -85,6 +86,25 @@ class PublishingTests(unittest.TestCase):
         register_captions(yt, Mock(), record, Path("."))
         yt.upload_caption.assert_not_called()
         self.assertEqual(set(record["subtitle_status"]), set(TRACKS))
+
+    def test_pilot_reissue_waits_for_reserved_time(self):
+        yt = Mock()
+        journal = Mock()
+        yt.video.return_value = {"status": {"privacyStatus": "private"}}
+        rejection = APIError("videos")
+        rejection.reason = "invalidPublishAt"
+        yt.call.side_effect = rejection
+        slot = "2099-12-04T23:00:00+00:00"
+        record = {"youtube_video_id": "pilot", "publication_time": None, "upload_status": "ready"}
+        configure_publication(yt, journal, record, slot, allow_republish=True)
+        self.assertEqual(record["upload_status"], "runner_scheduled")
+        yt.call.reset_mock(side_effect=True)
+        publish_due_reissue(yt, journal, record, datetime(2099, 12, 4, 22, tzinfo=timezone.utc))
+        yt.call.assert_not_called()
+        yt.video.side_effect = [{"status": {"privacyStatus": value}} for value in ("private", "public")]
+        publish_due_reissue(yt, journal, record, datetime(2099, 12, 4, 23, tzinfo=timezone.utc))
+        self.assertEqual(yt.call.call_args.args[2]["status"]["privacyStatus"], "public")
+        self.assertEqual(record["upload_status"], "public")
 
     def test_calendar_respects_dst_and_prior_reservation(self):
         now = datetime(2026, 10, 31, 14, tzinfo=timezone.utc)

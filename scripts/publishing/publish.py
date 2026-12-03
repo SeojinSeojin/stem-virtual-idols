@@ -119,7 +119,14 @@ def register_captions(yt, journal, record, out):
         raise ValueError("Caption registration is pending or rejected; inspect failed tracks and rerun")
 
 
-def configure_publication(yt, journal, record, slot):
+def publication_status(status, privacy):
+    writable = {"embeddable", "license", "publicStatsViewable", "selfDeclaredMadeForKids"}
+    update = {key: status[key] for key in writable & status.keys()}
+    update.update(privacyStatus=privacy, containsSyntheticMedia=True)
+    return update
+
+
+def configure_publication(yt, journal, record, slot, allow_republish=False):
     video_id = record["youtube_video_id"]
     status = yt.video(video_id)["status"]
     actual = status.get("publishAt")
@@ -138,14 +145,35 @@ def configure_publication(yt, journal, record, slot):
         journal.save()
         if datetime.fromisoformat(slot) <= datetime.now(timezone.utc) + timedelta(minutes=5):
             raise ValueError("Publication slot is too close; rerun for a new slot")
-        writable = {"embeddable", "license", "publicStatsViewable", "selfDeclaredMadeForKids"}
-        update = {key: status[key] for key in writable & status.keys()}
-        update.update(privacyStatus="private", publishAt=slot, containsSyntheticMedia=True)
-        yt.call("PUT", "videos", {"id": video_id, "status": update}, retry=False, part="status")
+        update = publication_status(status, "private")
+        update["publishAt"] = slot
+        try:
+            yt.call("PUT", "videos", {"id": video_id, "status": update}, retry=False, part="status")
+        except APIError as error:
+            if not allow_republish or error.reason != "invalidPublishAt":
+                raise
+            record["upload_status"] = "runner_scheduled"
+            journal.save()
+            return
         actual = yt.video(video_id)["status"].get("publishAt")
         if not actual or datetime.fromisoformat(actual.replace("Z", "+00:00")) != datetime.fromisoformat(slot):
             raise ValueError("YouTube did not confirm the scheduled publication time")
     record["upload_status"] = "public" if status["privacyStatus"] == "public" else "scheduled"
+    journal.save()
+
+
+def publish_due_reissue(yt, journal, record, now):
+    if datetime.fromisoformat(record["publication_time"]) > now:
+        return
+    video_id = record["youtube_video_id"]
+    status = yt.video(video_id)["status"]
+    if status["privacyStatus"] == "private" and not status.get("publishAt"):
+        update = publication_status(status, "public")
+        yt.call("PUT", "videos", {"id": video_id, "status": update}, retry=False, part="status")
+        status = yt.video(video_id)["status"]
+    if status["privacyStatus"] != "public":
+        raise ValueError("YouTube did not confirm the planned public reissue")
+    record["upload_status"] = "public"
     journal.save()
 
 
@@ -204,7 +232,8 @@ def publish(entry, metadata, args, yt, journal, slot, pilot=False):
         record["upload_status"] = "ready"
         journal.save()
     if not pilot:
-        configure_publication(yt, journal, record, slot)
+        configure_publication(yt, journal, record, slot,
+                              allow_republish=sha == journal.data["pilot_sha256"])
     print(f"{entry['id']} {record['upload_status']}. Video URL is in the private manifest.")
 
 
@@ -259,7 +288,7 @@ def main():
     if args.mode == "resume-pilot":
         record = records.get(pilot_sha, {})
         video_id = record.get("youtube_video_id")
-        if not video_id or record["upload_status"] in {"ready", "scheduled", "public"}:
+        if not video_id or record["upload_status"] in {"ready", "runner_scheduled", "scheduled", "public"}:
             print("No unfinished private pilot to resume")
             return
         if yt.video(video_id)["status"]["privacyStatus"] != "private":
@@ -268,7 +297,7 @@ def main():
         entry = entries[config["pilot"]]
         if pilot_sha and pilot_sha != entry["sha256"]:
             raise ValueError("A private pilot already exists with a different checksum")
-        if pilot_sha and records[pilot_sha]["upload_status"] in {"scheduled", "public"}:
+        if pilot_sha and records[pilot_sha]["upload_status"] in {"runner_scheduled", "scheduled", "public"}:
             raise ValueError("The pilot has already advanced to publication")
         try:
             publish(entry, metadata[entry["id"]], args, yt, journal, None, pilot=True)
@@ -278,10 +307,12 @@ def main():
                 raise
             print("YouTube still denies the custom thumbnail. The private pilot will be retried.")
         return
-    if not pilot_sha or records[pilot_sha]["upload_status"] not in {"ready", "scheduled", "public"}:
+    if not pilot_sha or records[pilot_sha]["upload_status"] not in {"ready", "runner_scheduled", "scheduled", "public"}:
         raise ValueError("The private pilot must complete before scheduled publishing")
     now = datetime.now(timezone.utc)
     for record in records.values():
+        if record["upload_status"] == "runner_scheduled":
+            publish_due_reissue(yt, journal, record, now)
         if (record["upload_status"] == "scheduled"
                 and datetime.fromisoformat(record["publication_time"]) <= now):
             if yt.video(record["youtube_video_id"])["status"]["privacyStatus"] == "public":
@@ -289,7 +320,7 @@ def main():
                 journal.save()
     for entry in entries.values():
         record = records.get(entry["sha256"], {})
-        if record.get("upload_status") in {"scheduled", "public"}:
+        if record.get("upload_status") in {"runner_scheduled", "scheduled", "public"}:
             continue
         # A superseded cut with an uncertain upload must be resolved before its replacement.
         if any(item["id"] == entry["id"] and item["sha256"] != entry["sha256"]

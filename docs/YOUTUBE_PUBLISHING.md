@@ -51,7 +51,7 @@ Review `work/youtube/prepared/<video-id>/` for the three candidate thumbnails, s
 
 ## Enable the calendar after reviewing the pilot
 
-Set `publication_enabled` to `true` in `config/publishing/releases.json` on `main`, and set the repository Actions variable `PUBLISH_ENABLED` to `true`. Both switches must be on. The scheduled workflow runs four times per day, handles one eligible video per invocation, and uses the same private pilot ID when scheduling the Next Token MV.
+Set `publication_enabled` to `true` in `config/publishing/releases.json` on `main`, and set the repository Actions variable `PUBLISH_ENABLED` to `true`. Both switches must be on. The scheduled workflow runs four times per day, plus checks around MV slots on Tuesday and Friday, and handles one new video per invocation. YouTube rejected native scheduling on the Next Token pilot because the video had previously been public. Actions will make that same video public at the first eligible run after its reserved slot. Other videos use native YouTube scheduling.
 
 ```bash
 gh variable set PUBLISH_ENABLED --body true
