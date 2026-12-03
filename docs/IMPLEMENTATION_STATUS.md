@@ -132,3 +132,12 @@ Evidence paths are under `output/01-backpropagation/` and `output/02-attention/`
 
 ## Preservation handoff
 - Active and experimental character assets were archived privately, including off-repo scratchpad work. Existing visual review status is retained. Fresh-server setup and rendering remain untested.
+
+### YouTube publishing
+
+- Prepared the approved catalog from the private releases and the production branch's release history.
+  Inspected rendered contact sheets and selected branded thumbnail frames for six MVs and eight Shorts.
+  The publishing pass uses the existing video and original audio bytes.
+- Local verification covers release checksums, audiovisual decoding, both subtitle tracks and Short window
+  timing, thumbnail composition, and upload recovery simulations. See [YouTube publishing](YOUTUBE_PUBLISHING.md)
+  for the test results and setup. Live processing, caption registration, and scheduling await the private pilot.

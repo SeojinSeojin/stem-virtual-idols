@@ -1,0 +1,446 @@
+{
+  "pilot": "next-token-mv",
+  "publication_enabled": false,
+  "schedule": {
+    "timezone": "America/New_York",
+    "lead_hours": 24,
+    "horizon_days": 10,
+    "slots": {
+      "mv": {
+        "1": [
+          "18:00"
+        ],
+        "4": [
+          "18:00"
+        ]
+      },
+      "short": {
+        "daily": [
+          "12:00"
+        ]
+      }
+    }
+  },
+  "approved": [
+    {
+      "id": "next-token-mv",
+      "song": "00-nexttoken",
+      "kind": "mv",
+      "version": 1,
+      "release": "renders-20261202",
+      "asset": "00-nexttoken.full_v1.mp4",
+      "sha256": "19f53fd2eabd433492740c66915fd4b53e4deeee05d228bda06cb8f90396b92d",
+      "caption_sha256": "ece0121f7f8960a34a9f4d301825752e999476a152735f02a7a5d44f4b31faef",
+      "frames": [
+        [
+          8.88,
+          "right",
+          3
+        ],
+        [
+          44.38,
+          "right",
+          2
+        ],
+        [
+          6.51,
+          "right",
+          2
+        ]
+      ]
+    },
+    {
+      "id": "next-token-opening",
+      "song": "00-nexttoken",
+      "kind": "short",
+      "version": 1,
+      "release": "renders-20261202",
+      "asset": "00-nexttoken.nt-opening.mp4",
+      "sha256": "5db47aaea635ffd212780a54e6ed7569f8377ec3570849ccef2deb9771d1c7f1",
+      "caption_sha256": "ece0121f7f8960a34a9f4d301825752e999476a152735f02a7a5d44f4b31faef",
+      "highlight": "nt-opening",
+      "window": [
+        0.0,
+        28.12
+      ],
+      "frames": [
+        [
+          6.47,
+          "left",
+          3
+        ],
+        [
+          8.72,
+          "left",
+          2
+        ],
+        [
+          25.6,
+          "left",
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gradient-descent-mv",
+      "song": "00-GradientDescent",
+      "kind": "mv",
+      "version": 3,
+      "release": "renders-20261202",
+      "asset": "00-GradientDescent.full_v3.mp4",
+      "sha256": "7cba81ad10dda777feb570adca11443e9d4ae9ec7592edac12dd77e8707d929e",
+      "caption_sha256": "3d062a32ee8bf6195032a7920fb16a0061b6938dd91c940e3908f92489097c65",
+      "frames": [
+        [
+          12.86,
+          "left",
+          3
+        ],
+        [
+          39.71,
+          "left",
+          1
+        ],
+        [
+          50.9,
+          "left",
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gradient-descent-valley",
+      "song": "00-GradientDescent",
+      "kind": "short",
+      "version": 3,
+      "release": "renders-20261202",
+      "asset": "00-GradientDescent.gd-valley.mp4",
+      "sha256": "84da832f13deaaf8c8425641cea091a714ea5b0467f728534d7675a004dbebaf",
+      "caption_sha256": "3d062a32ee8bf6195032a7920fb16a0061b6938dd91c940e3908f92489097c65",
+      "highlight": "gd-valley",
+      "window": [
+        0.0,
+        26.31
+      ],
+      "frames": [
+        [
+          13.42,
+          "left",
+          3
+        ],
+        [
+          0.79,
+          "left",
+          2
+        ],
+        [
+          2.89,
+          "left",
+          2
+        ]
+      ]
+    },
+    {
+      "id": "next-token-finale",
+      "song": "00-nexttoken",
+      "kind": "short",
+      "version": 1,
+      "release": "renders-20261202",
+      "asset": "00-nexttoken.nt-finale.mp4",
+      "sha256": "dc9f338fb44c21399321ab9692d1534fb432f7908b4dabf1dc435d2f9df4d14e",
+      "caption_sha256": "ece0121f7f8960a34a9f4d301825752e999476a152735f02a7a5d44f4b31faef",
+      "highlight": "nt-finale",
+      "window": [
+        28.12,
+        59.16
+      ],
+      "frames": [
+        [
+          15.83,
+          "left",
+          3
+        ],
+        [
+          29.49,
+          "left",
+          2
+        ],
+        [
+          25.76,
+          "left",
+          2
+        ]
+      ]
+    },
+    {
+      "id": "backpropagation-mv",
+      "song": "01-backpropagation",
+      "kind": "mv",
+      "version": 6,
+      "release": "render-inputs-6564d56",
+      "asset": "videos.tar",
+      "member": "output/01-backpropagation/full_v6.mp4",
+      "archive_sha256": "4eb5f52c035828d40eb628a232945c4a29ee99a86d99f35642145c3ca5b95911",
+      "sha256": "17b297fe64b3478016b0c3d99ffdf8dbe332d0930c0832876e19375064d6badd",
+      "caption_sha256": "2a94050930227620fa8d7d4d8cbee5b0902e0af45da24a7d5fa201009d9bcc7c",
+      "frames": [
+        [
+          43.76,
+          "right",
+          3
+        ],
+        [
+          32.47,
+          "left",
+          2
+        ],
+        [
+          49.41,
+          "right",
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gradient-descent-optimizers",
+      "song": "00-GradientDescent",
+      "kind": "short",
+      "version": 3,
+      "release": "renders-20261202",
+      "asset": "00-GradientDescent.gd-optimizers.mp4",
+      "sha256": "c9e251f600df468285fc1b5bff5460940a08082183362015c1b147ab783e8ef5",
+      "caption_sha256": "3d062a32ee8bf6195032a7920fb16a0061b6938dd91c940e3908f92489097c65",
+      "highlight": "gd-optimizers",
+      "window": [
+        26.31,
+        55.92
+      ],
+      "frames": [
+        [
+          25.78,
+          "left",
+          3
+        ],
+        [
+          24.6,
+          "left",
+          2
+        ],
+        [
+          28.15,
+          "left",
+          2
+        ]
+      ]
+    },
+    {
+      "id": "attention-mv",
+      "song": "02-attention",
+      "kind": "mv",
+      "version": 2,
+      "release": "render-inputs-6564d56",
+      "asset": "attention-full-v2.mp4",
+      "sha256": "02cf0cf9c9b7058d9b7699165e9711a78a8287671862e72617c30e260926bd75",
+      "caption_sha256": "394b6b8bff584423893f64a8602217598d2b73b70968fc23bde5d9f22fccf49c",
+      "frames": [
+        [
+          130.72,
+          "right",
+          3
+        ],
+        [
+          119.71,
+          "right",
+          2
+        ],
+        [
+          26.14,
+          "right",
+          2
+        ]
+      ]
+    },
+    {
+      "id": "reinforcement-learning-mv",
+      "song": "00-reinforcementlearning",
+      "kind": "mv",
+      "version": 2,
+      "release": "renders-20261202",
+      "asset": "00-reinforcementlearning.full_v2.mp4",
+      "sha256": "4c1a2c6f6339e343fef56031e8e548e77bccc22ecf343dbbfd383d3d9f6effda",
+      "caption_sha256": "9d4506c876a7aba778661662f18bf59457be5f1b2c03415fb9d5e91542e7cdf5",
+      "frames": [
+        [
+          9.03,
+          "left",
+          3
+        ],
+        [
+          43.26,
+          "left",
+          2
+        ],
+        [
+          5.23,
+          "right",
+          2
+        ]
+      ]
+    },
+    {
+      "id": "rl-dance-duo-mv",
+      "song": "00-reinforcementlearning-boys",
+      "kind": "mv",
+      "version": 1,
+      "release": "renders-20261202",
+      "asset": "00-reinforcementlearning-boys.full_v1.mp4",
+      "sha256": "f0690c83a5643ef770f111371d301676d7e8b4a3711ceeda27a57eabdbd1ace0",
+      "caption_sha256": "9d4506c876a7aba778661662f18bf59457be5f1b2c03415fb9d5e91542e7cdf5",
+      "frames": [
+        [
+          39.45,
+          "left",
+          3
+        ],
+        [
+          9.03,
+          "left",
+          2
+        ],
+        [
+          3.33,
+          "right",
+          2
+        ]
+      ]
+    },
+    {
+      "id": "rl-explore",
+      "song": "00-reinforcementlearning",
+      "kind": "short",
+      "version": 2,
+      "release": "renders-20261202",
+      "asset": "00-reinforcementlearning.rl-explore.mp4",
+      "sha256": "958586158717c3c3016b259894c5a4c7116e9aa9e834c3eafb010d5292b0f818",
+      "caption_sha256": "9d4506c876a7aba778661662f18bf59457be5f1b2c03415fb9d5e91542e7cdf5",
+      "highlight": "rl-explore",
+      "window": [
+        0.0,
+        26.958
+      ],
+      "frames": [
+        [
+          9.44,
+          "left",
+          3
+        ],
+        [
+          19.15,
+          "left",
+          2
+        ],
+        [
+          2.97,
+          "left",
+          2
+        ]
+      ]
+    },
+    {
+      "id": "rl-duo-return",
+      "song": "00-reinforcementlearning-boys",
+      "kind": "short",
+      "version": 2,
+      "release": "renders-20261202",
+      "asset": "00-reinforcementlearning-boys.rlb-return.mp4",
+      "sha256": "37a787872633e5225693fc61d8ddade63ca246d28cd5104b53058b577fee1cc8",
+      "caption_sha256": "9d4506c876a7aba778661662f18bf59457be5f1b2c03415fb9d5e91542e7cdf5",
+      "highlight": "rlb-return",
+      "window": [
+        26.958,
+        47.52
+      ],
+      "frames": [
+        [
+          12.96,
+          "left",
+          3
+        ],
+        [
+          17.89,
+          "left",
+          2
+        ],
+        [
+          11.31,
+          "left",
+          2
+        ]
+      ]
+    },
+    {
+      "id": "rl-return",
+      "song": "00-reinforcementlearning",
+      "kind": "short",
+      "version": 2,
+      "release": "renders-20261202",
+      "asset": "00-reinforcementlearning.rl-return.mp4",
+      "sha256": "e91cc7f8355710d3bbdd488b46d605ec0c8d9777ab0397188573ecfc6f83e532",
+      "caption_sha256": "9d4506c876a7aba778661662f18bf59457be5f1b2c03415fb9d5e91542e7cdf5",
+      "highlight": "rl-return",
+      "window": [
+        26.958,
+        47.52
+      ],
+      "frames": [
+        [
+          11.31,
+          "left",
+          3
+        ],
+        [
+          17.89,
+          "left",
+          2
+        ],
+        [
+          6.38,
+          "left",
+          2
+        ]
+      ]
+    },
+    {
+      "id": "rl-duo-explore",
+      "song": "00-reinforcementlearning-boys",
+      "kind": "short",
+      "version": 2,
+      "release": "renders-20261202",
+      "asset": "00-reinforcementlearning-boys.rlb-explore.mp4",
+      "sha256": "dd0e6ba3d9f1df3bb1ad7535670a376e922ead5270de0c01fa7f7f0c463dfb19",
+      "caption_sha256": "9d4506c876a7aba778661662f18bf59457be5f1b2c03415fb9d5e91542e7cdf5",
+      "highlight": "rlb-explore",
+      "window": [
+        0.0,
+        26.958
+      ],
+      "frames": [
+        [
+          19.15,
+          "left",
+          3
+        ],
+        [
+          9.44,
+          "left",
+          2
+        ],
+        [
+          2.97,
+          "left",
+          2
+        ]
+      ]
+    }
+  ]
+}

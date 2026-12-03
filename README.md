@@ -523,3 +523,8 @@ Up-to-date, evidence-based status: [docs/IMPLEMENTATION_STATUS.md](docs/IMPLEMEN
 - The showcase images in `docs/showcase/` are frames rendered by this pipeline.
 
 <div align="center"><sub>STEM POP · made with code, music and a lot of rendered frames</sub></div>
+
+## YouTube publishing
+
+The [YouTube publishing workflow](docs/YOUTUBE_PUBLISHING.md) prepares verified private release assets,
+thumbnails and bilingual captions on a CPU runner. It starts with a private Next Token pilot.

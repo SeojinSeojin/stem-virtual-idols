@@ -1,0 +1,91 @@
+"""Regression tests for ambiguous upload recovery and publication gates."""
+from datetime import datetime, timezone
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from types import SimpleNamespace
+import unittest
+from unittest.mock import Mock, patch
+
+from publish import calendar_slot, load, publish, register_captions, TRACKS
+from youtube import APIError, YouTube
+
+
+class PublishingTests(unittest.TestCase):
+    def test_resumable_final_response_loss_probes_same_session(self):
+        yt = YouTube.__new__(YouTube)
+        checkpoint = Mock()
+        location = "https://youtube.googleapis.com/upload/session"
+        yt.request = Mock(side_effect=[
+            SimpleNamespace(headers={"Location": location}),
+            APIError("Transfer"), SimpleNamespace(status_code=201, json=lambda: {"id": "done"}),
+        ])
+        with TemporaryDirectory() as temporary, patch("youtube.time.sleep"):
+            path = Path(temporary) / "video.mp4"
+            path.write_bytes(b"video")
+            self.assertEqual(yt.upload(path, {"snippet": {}}, checkpoint), "done")
+        checkpoint.assert_called_once()
+        calls = yt.request.call_args_list
+        self.assertEqual(sum(call.args[0] == "POST" for call in calls), 1)
+        self.assertEqual(calls[-1].args[1], location)
+        self.assertEqual(calls[-1].kwargs["headers"]["Content-Range"], "bytes */5")
+
+    def test_resumable_does_not_send_final_bytes_without_journal(self):
+        yt = YouTube.__new__(YouTube)
+        yt.request = Mock(return_value=SimpleNamespace(headers={
+            "Location": "https://youtube.googleapis.com/upload/session"}))
+        with TemporaryDirectory() as temporary:
+            path = Path(temporary) / "video.mp4"
+            path.write_bytes(b"video")
+            with self.assertRaisesRegex(ValueError, "checkpoint"):
+                yt.upload(path, {"snippet": {}}, Mock(side_effect=ValueError("checkpoint")))
+        self.assertEqual([call.args[0] for call in yt.request.call_args_list], ["POST"])
+
+    def test_thumbnail_retry_reuses_uploaded_id(self):
+        entry = load("releases.json")["approved"][0]
+        sha = entry["sha256"]
+        record = {"youtube_video_id": "existing", "video_url": "test", "upload_status": "processed",
+                  "thumbnail_status": "pending", "subtitle_status": {}, "playlist_status": "unconfigured"}
+        journal = Mock(data={"videos": {sha: record}})
+        yt = Mock()
+        with (patch("publish.prepare", return_value=(Path("video"), Path("."), {"snippet": {"tags": ["marker"]}})),
+              patch("publish.register_captions") as captions):
+            publish(entry, {}, SimpleNamespace(work=Path("."), cache=Path(".")), yt, journal, None, pilot=True)
+        yt.upload.assert_not_called()
+        yt.verify_processing.assert_not_called()
+        yt.thumbnail.assert_called_once_with("existing", Path("thumbnail.jpg"))
+        captions.assert_called_once()
+        self.assertEqual(record["upload_status"], "ready")
+
+    def test_unresolved_final_upload_is_never_reinserted(self):
+        entry = load("releases.json")["approved"][0]
+        record = {"youtube_video_id": None, "upload_status": "finalizing"}
+        journal = Mock(data={"videos": {entry["sha256"]: record}})
+        yt = Mock()
+        yt.recover_video.return_value = None
+        with patch("publish.prepare", return_value=(Path("video"), Path("."), {"snippet": {"tags": ["marker"]}})):
+            with self.assertRaisesRegex(ValueError, "unknown"):
+                publish(entry, {}, SimpleNamespace(work=Path("."), cache=Path(".")), yt, journal, None, pilot=True)
+        yt.upload.assert_not_called()
+
+    def test_serving_captions_are_reconciled_without_reinserting(self):
+        yt = Mock()
+        yt.caption_tracks.return_value = [
+            {"id": field, "snippet": {"name": name, "language": language, "status": "serving"}}
+            for field, (language, name) in TRACKS.items()
+        ]
+        record = {"youtube_video_id": "existing", "subtitle_status": {}}
+        register_captions(yt, Mock(), record, Path("."))
+        yt.upload_caption.assert_not_called()
+        self.assertEqual(set(record["subtitle_status"]), set(TRACKS))
+
+    def test_calendar_respects_dst_and_prior_reservation(self):
+        now = datetime(2026, 10, 31, 14, tzinfo=timezone.utc)
+        schedule = load("releases.json")["schedule"]
+        first = calendar_slot("short", schedule, [], now)
+        self.assertEqual(first, "2026-11-01T17:00:00+00:00")
+        second = calendar_slot("short", schedule, [{"publication_time": first}], now)
+        self.assertEqual(second, "2026-11-02T17:00:00+00:00")
+
+
+if __name__ == "__main__":
+    unittest.main()

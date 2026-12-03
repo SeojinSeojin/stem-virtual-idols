@@ -1,0 +1,299 @@
+"""Prepare, preview and publish approved STEM POP videos."""
+import argparse
+from datetime import datetime, timedelta, timezone
+import json
+import os
+from pathlib import Path
+import sys
+import time
+from zoneinfo import ZoneInfo
+
+from media import ROOT, captions, discover, download, thumbnail, verify_video
+from youtube import APIError, Journal, YouTube
+
+CONFIG = ROOT / "config/publishing"
+ENV = ("GH_TOKEN", "YOUTUBE_CLIENT_ID", "YOUTUBE_CLIENT_SECRET",
+       "YOUTUBE_REFRESH_TOKEN", "YOUTUBE_CHANNEL_ID")
+TRACKS = {"original": ("ko", "Original lyrics (Korean / English)"),
+          "english": ("en", "English translation")}
+
+
+def load(name):
+    return json.loads((CONFIG / name).read_text(encoding="utf-8"))
+
+
+def video_body(entry, metadata, marker):
+    title = metadata["title"]
+    description = (f"{metadata['description']}\n\nPerformers • {', '.join(metadata['members'])}\n"
+                   "Music • STEM POP (AI-generated music, made with Suno)\n"
+                   "Animation • STEM POP (Three.js / VRM; VRoid Project sample bases)\n"
+                   "Project • https://github.com/SeojinSeojin/stem-virtual-idols\n\n"
+                   + " ".join(metadata["hashtags"]))
+    tags = metadata["keywords"] + [marker]
+    if (not 0 < len(title) <= 100 or len(description.encode()) > 5000
+            or any(c in title + description for c in "<>") or sum(len(t) + 3 for t in tags) > 500):
+        raise ValueError(f"Metadata length or characters are invalid for {entry['id']}")
+    body = {"snippet": {"title": title, "description": description, "tags": tags,
+                        "categoryId": "10", "defaultLanguage": "en", "defaultAudioLanguage": "ko"},
+            "status": {"privacyStatus": "private", "containsSyntheticMedia": True,
+                       "selfDeclaredMadeForKids": metadata["made_for_kids"]}}
+    if "ko" in metadata:
+        localized = metadata["ko"]
+        if (not 0 < len(localized["title"]) <= 100 or len(localized["description"].encode()) > 5000
+                or any(c in localized["title"] + localized["description"] for c in "<>")):
+            raise ValueError(f"Invalid Korean localization for {entry['id']}")
+        body["localizations"] = {"ko": localized}
+    return body
+
+
+def calendar_slot(kind, schedule, records, now):
+    zone = ZoneInfo(schedule["timezone"])
+    slots = schedule["slots"][kind]
+    cutoff = now + timedelta(hours=schedule["lead_hours"])
+    used = {datetime.fromisoformat(item["publication_time"])
+            for item in records if item.get("publication_time")}
+    today = now.astimezone(zone).date()
+    for offset in range(1 + schedule["horizon_days"]):
+        day = today + timedelta(days=offset)
+        for clock in sorted(set(slots.get(str(day.weekday()), []) + slots.get("daily", []))):
+            hour, minute = map(int, clock.split(":"))
+            candidate = datetime.combine(day, datetime.min.time(), tzinfo=zone).replace(hour=hour, minute=minute)
+            utc = candidate.astimezone(timezone.utc)
+            if utc > cutoff and utc not in used and utc.astimezone(zone).replace(fold=0) == candidate:
+                return utc.isoformat()
+    return None
+
+
+def prepare(entry, metadata, work, cache):
+    out = work / entry["id"]
+    out.mkdir(parents=True, exist_ok=True)
+    path = download(entry, cache)
+    duration = verify_video(path, entry)
+    counts = captions(entry, duration, out)
+    selected = thumbnail(path, entry, metadata, duration, out)
+    body = video_body(entry, metadata, "stempop-sha256-" + entry["sha256"])
+    (out / "metadata.json").write_text(json.dumps(body, ensure_ascii=False, indent=2) + "\n",
+                                      encoding="utf-8")
+    print(f"{entry['id']} v{entry['version']} verified, {duration:.3f}s, thumbnail {selected:.3f}s, captions {counts}")
+    return path, out, body
+
+
+def register_captions(yt, journal, record, out):
+    video_id = record["youtube_video_id"]
+    pending = [field for field in TRACKS if record["subtitle_status"].get(field, {}).get("status") != "serving"]
+    repaired = set()
+    for attempt in range(12):
+        if not pending:
+            return
+        existing = yt.caption_tracks(video_id)
+        for field in pending[:]:
+            language, name = TRACKS[field]
+            saved = record["subtitle_status"].get(field, {})
+            matches = [item for item in existing if item["id"] == saved.get("id") or
+                       (item["snippet"]["name"] == name and item["snippet"]["language"] == language)]
+            if len(matches) > 1:
+                raise ValueError(f"Ambiguous {field} caption registration")
+            if not matches:
+                if saved:
+                    continue
+                track_id = yt.upload_caption(video_id, language, name, out / f"{field}.srt")
+                record["subtitle_status"][field] = {"id": track_id, "status": "syncing"}
+                journal.save()
+                continue
+            track = matches[0]
+            status = track["snippet"]["status"]
+            state = {"id": track["id"], "status": status}
+            if saved != state:
+                record["subtitle_status"][field] = state
+                journal.save()
+            if status == "failed" and field not in repaired:
+                track_id = yt.upload_caption(video_id, language, name, out / f"{field}.srt", track["id"])
+                repaired.add(field)
+                record["subtitle_status"][field] = {"id": track_id, "status": "syncing"}
+                journal.save()
+            if status == "serving":
+                pending.remove(field)
+        if pending and attempt < 11:
+            time.sleep(10)
+    if pending:
+        raise ValueError("Caption registration is pending or rejected; inspect failed tracks and rerun")
+
+
+def configure_publication(yt, journal, record, slot):
+    video_id = record["youtube_video_id"]
+    status = yt.video(video_id)["status"]
+    actual = status.get("publishAt")
+    if status["privacyStatus"] == "public" or actual:
+        if not record.get("publication_time"):
+            raise ValueError("Video already has an external publication setting")
+        if actual and datetime.fromisoformat(actual.replace("Z", "+00:00")) != datetime.fromisoformat(record["publication_time"]):
+            raise ValueError("YouTube publication time differs from the publishing manifest")
+    else:
+        if status["privacyStatus"] != "private":
+            raise ValueError("Expected a private video before scheduling")
+        if not slot:
+            return
+        # Persist intent before the API write so a lost response can be reconciled.
+        record["publication_time"] = slot
+        journal.save()
+        if datetime.fromisoformat(slot) <= datetime.now(timezone.utc) + timedelta(minutes=5):
+            raise ValueError("Publication slot is too close; rerun for a new slot")
+        writable = {"embeddable", "license", "publicStatsViewable", "selfDeclaredMadeForKids"}
+        update = {key: status[key] for key in writable & status.keys()}
+        update.update(privacyStatus="private", publishAt=slot, containsSyntheticMedia=True)
+        yt.call("PUT", "videos", {"id": video_id, "status": update}, retry=False, part="status")
+        actual = yt.video(video_id)["status"].get("publishAt")
+        if not actual or datetime.fromisoformat(actual.replace("Z", "+00:00")) != datetime.fromisoformat(slot):
+            raise ValueError("YouTube did not confirm the scheduled publication time")
+    record["upload_status"] = "public" if status["privacyStatus"] == "public" else "scheduled"
+    journal.save()
+
+
+def publish(entry, metadata, args, yt, journal, slot, pilot=False):
+    entries = journal.data["videos"]
+    sha = entry["sha256"]
+    record = entries.get(sha)
+    if not entry.get("frames"):
+        raise ValueError(f"Reviewed thumbnail frames are required for {entry['id']}")
+    if not record or record["upload_status"] != "ready":
+        path, out, body = prepare(entry, metadata, args.work, args.cache)
+        marker = body["snippet"]["tags"][-1]
+        if record is None:
+            record = {
+                "id": entry["id"], "song_id": entry["song"], "version": entry["version"],
+                "source": entry["asset"], "release": entry["release"], "member": entry.get("member"),
+                "sha256": sha, "youtube_video_id": None, "video_url": None,
+                "title": body["snippet"]["title"], "publication_time": None,
+                "upload_status": "finalizing", "thumbnail_status": "pending",
+                "subtitle_status": {}, "playlist_status": "pending",
+            }
+
+            def checkpoint():
+                entries[sha] = record
+                if pilot:
+                    journal.data["pilot_sha256"] = sha
+                journal.save()
+
+            video_id = yt.upload(path, body, checkpoint)
+        elif not record["youtube_video_id"]:
+            video_id = yt.recover_video(marker)
+            if not video_id:
+                raise ValueError("Final upload outcome is still unknown. The manifest is holding this upload to prevent duplicates.")
+        else:
+            video_id = record["youtube_video_id"]
+        if not record["youtube_video_id"]:
+            record.update(youtube_video_id=video_id, video_url=f"https://youtu.be/{video_id}",
+                          upload_status="processing")
+            journal.save()
+        if record["upload_status"] == "processing":
+            yt.verify_processing(video_id)
+            record["upload_status"] = "processed"
+            journal.save()
+        if record["thumbnail_status"] != "set":
+            yt.thumbnail(video_id, out / "thumbnail.jpg")
+            record["thumbnail_status"] = "set"
+            journal.save()
+        register_captions(yt, journal, record, out)
+        playlist = os.getenv("YOUTUBE_SHORTS_PLAYLIST_ID" if entry["kind"] == "short"
+                             else "YOUTUBE_MV_PLAYLIST_ID")
+        if playlist and record["playlist_status"] != playlist:
+            yt.playlist(video_id, playlist)
+            record["playlist_status"] = playlist
+        if record["playlist_status"] == "pending":
+            record["playlist_status"] = "unconfigured"
+        record["upload_status"] = "ready"
+        journal.save()
+    if not pilot:
+        configure_publication(yt, journal, record, slot)
+    print(f"{entry['id']} {record['upload_status']}. Video URL is in the private manifest.")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("mode", choices=("dry-run", "private-pilot", "scheduled", "check-auth"))
+    parser.add_argument("--only", help="Prepare only this video ID in dry-run")
+    parser.add_argument("--work", type=Path, default=ROOT / "work/youtube/prepared")
+    parser.add_argument("--cache", type=Path, default=ROOT / "work/youtube/cache")
+    args = parser.parse_args()
+    if args.only and args.mode != "dry-run":
+        parser.error("--only requires dry-run")
+    if args.mode == "scheduled" and (not load("releases.json")["publication_enabled"]
+                                     or os.getenv("PUBLISH_ENABLED") != "true"):
+        print("Automatic publishing is disabled")
+        return
+    required = () if args.mode == "dry-run" else ENV[1:] if args.mode == "check-auth" else ENV
+    missing = [name for name in required if not os.getenv(name)]
+    if missing:
+        raise ValueError("Missing environment variables " + ", ".join(missing))
+    if args.mode == "check-auth":
+        yt = YouTube()
+        print(f"Verified channel and caption-management scope for {yt.channel}")
+        return
+    config = load("releases.json")
+    metadata = load("metadata.json")
+    entries = discover(config["approved"])
+    if len({entry["sha256"] for entry in entries.values()}) != len(entries):
+        raise ValueError("Duplicate approved asset checksums under different video IDs")
+    if args.mode == "dry-run":
+        calendar = []
+        now = datetime.now(timezone.utc)
+        selected = [entries[args.only]] if args.only else entries.values()
+        for entry in selected:
+            prepare(entry, metadata[entry["id"]], args.work, args.cache)
+            slot = calendar_slot(entry["kind"], config["schedule"], calendar, now)
+            calendar.append({"video": entry["id"], "publication_time": slot})
+        (args.work / "calendar.json").write_text(json.dumps(calendar, indent=2) + "\n")
+        return
+    yt = YouTube()
+    journal = Journal()
+    if journal.data["channel_id"] not in (None, yt.channel):
+        raise ValueError("The manifest belongs to another YouTube channel")
+    journal.data["channel_id"] = yt.channel
+    records = journal.data["videos"]
+    pilot_sha = journal.data["pilot_sha256"]
+    if args.mode == "private-pilot":
+        entry = entries[config["pilot"]]
+        if pilot_sha and pilot_sha != entry["sha256"]:
+            raise ValueError("A private pilot already exists with a different checksum")
+        if pilot_sha and records[pilot_sha]["upload_status"] in {"scheduled", "public"}:
+            raise ValueError("The pilot has already advanced to publication")
+        publish(entry, metadata[entry["id"]], args, yt, journal, None, pilot=True)
+        return
+    if not pilot_sha or records[pilot_sha]["upload_status"] not in {"ready", "scheduled", "public"}:
+        raise ValueError("The private pilot must complete before scheduled publishing")
+    now = datetime.now(timezone.utc)
+    for record in records.values():
+        if (record["upload_status"] == "scheduled"
+                and datetime.fromisoformat(record["publication_time"]) <= now):
+            if yt.video(record["youtube_video_id"])["status"]["privacyStatus"] == "public":
+                record["upload_status"] = "public"
+                journal.save()
+    for entry in entries.values():
+        record = records.get(entry["sha256"], {})
+        if record.get("upload_status") in {"scheduled", "public"}:
+            continue
+        # A superseded cut with an uncertain upload must be resolved before its replacement.
+        if any(item["id"] == entry["id"] and item["sha256"] != entry["sha256"]
+               and item["upload_status"] == "finalizing" for item in records.values()):
+            raise ValueError(f"Resolve the earlier pending upload for {entry['id']} first")
+        slot = record.get("publication_time")
+        if slot is None:
+            slot = calendar_slot(entry["kind"], config["schedule"], records.values(), now)
+        elif datetime.fromisoformat(slot) <= now + timedelta(minutes=5):
+            # First reconcile any earlier scheduling write. Otherwise reserve a fresh slot.
+            state = yt.video(record["youtube_video_id"])["status"]
+            if not state.get("publishAt") and state["privacyStatus"] == "private":
+                slot = calendar_slot(entry["kind"], config["schedule"], records.values(), now)
+        if slot:
+            publish(entry, metadata[entry["id"]], args, yt, journal, slot)
+            return
+    print("No approved videos have an available calendar slot")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (ValueError, KeyError, OSError) as exc:
+        print(f"Publishing stopped. {exc}", file=sys.stderr)
+        sys.exit(75 if isinstance(exc, APIError) and exc.reason in
+                 {"quotaExceeded", "dailyLimitExceeded", "uploadLimitExceeded"} else 1)

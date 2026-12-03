@@ -1,0 +1,374 @@
+{
+  "next-token-mv": {
+    "title": "STEM POP – Next Token (Official MV) | How LLMs Learn",
+    "description": "Your favorite idols are CS majors. BOMI and SEOL pass glowing tokens across a city of words while the song moves from next-token prediction to instruction tuning and human feedback. Put on the English lyrics if you want to follow every turn. Which part of the training pipeline deserves an encore?",
+    "thumbnail": "NEXT TOKEN",
+    "accent": "#92ecff",
+    "members": [
+      "BOMI",
+      "SEOL"
+    ],
+    "keywords": [
+      "next token prediction",
+      "large language models",
+      "LLM training",
+      "instruction tuning",
+      "RLHF",
+      "virtual K-pop"
+    ],
+    "hashtags": [
+      "#STEMPOP",
+      "#Kpop",
+      "#NextTokenPrediction"
+    ],
+    "made_for_kids": false,
+    "ko": {
+      "title": "STEM POP – 다음 토큰 (공식 MV)",
+      "description": "보미와 설이 빛나는 토큰을 주고받으며 사전학습, 지시 튜닝, 인간 피드백을 노래합니다.\n\nSTEM POP • https://github.com/SeojinSeojin/stem-virtual-idols"
+    }
+  },
+  "next-token-opening": {
+    "title": "Next-token prediction, but make it K-pop",
+    "description": "One token at a time, BOMI and SEOL turn pretraining into a relay. The text supplies the target: predict what comes next, measure the error, repeat. Guess the next word before the hook lands.",
+    "thumbnail": "WHAT COMES NEXT?",
+    "accent": "#92ecff",
+    "members": [
+      "BOMI",
+      "SEOL"
+    ],
+    "keywords": [
+      "next token prediction",
+      "self supervised learning",
+      "LLM pretraining"
+    ],
+    "hashtags": [
+      "#STEMPOP",
+      "#Kpop",
+      "#NextTokenPrediction",
+      "#Shorts"
+    ],
+    "made_for_kids": false
+  },
+  "gradient-descent-mv": {
+    "title": "STEM POP – Gradient Descent (Official MV) | From SGD to Adam",
+    "description": "BOMI and SEOL get stuck in a shallow valley and dance their way through the update rule. The parameter ball follows real optimizer steps through learning rates, momentum, and Adam. Which optimizer did you meet first?",
+    "thumbnail": "GRADIENT DESCENT",
+    "accent": "#ffb8ce",
+    "members": [
+      "BOMI",
+      "SEOL"
+    ],
+    "keywords": [
+      "gradient descent",
+      "learning rate",
+      "SGD",
+      "momentum",
+      "AdaGrad",
+      "RMSProp",
+      "Adam optimizer"
+    ],
+    "hashtags": [
+      "#STEMPOP",
+      "#Kpop",
+      "#GradientDescent"
+    ],
+    "made_for_kids": false,
+    "ko": {
+      "title": "STEM POP – 경사하강법 (공식 MV)",
+      "description": "보미와 설이 손실 지형을 걸으며 학습률, 모멘텀, Adam을 무대에서 보여줍니다.\n\nSTEM POP • https://github.com/SeojinSeojin/stem-virtual-idols"
+    }
+  },
+  "gradient-descent-valley": {
+    "title": "Why am I learning gradient descent from idols?",
+    "description": "Being downhill feels great until it is the wrong valley. Watch SEOL and BOMI act out a local minimum and change their step size to the learning-rate beat. Send this to your lab partner before your next optimization assignment.",
+    "thumbnail": "THE WRONG VALLEY",
+    "accent": "#ffb8ce",
+    "members": [
+      "BOMI",
+      "SEOL"
+    ],
+    "keywords": [
+      "gradient descent",
+      "local minima",
+      "learning rate",
+      "loss landscape"
+    ],
+    "hashtags": [
+      "#STEMPOP",
+      "#Kpop",
+      "#GradientDescent",
+      "#Shorts"
+    ],
+    "made_for_kids": false
+  },
+  "next-token-finale": {
+    "title": "What happens after pretraining? STEM POP sings RLHF",
+    "description": "The archive gives way to a reasoning maze. This hook sings how human preferences can train a reward model and help refine an LLM’s behavior. Replay it and listen for the preference comparison.",
+    "thumbnail": "AFTER PRETRAINING",
+    "accent": "#92ecff",
+    "members": [
+      "BOMI",
+      "SEOL"
+    ],
+    "keywords": [
+      "RLHF",
+      "human feedback",
+      "reward model",
+      "language model training"
+    ],
+    "hashtags": [
+      "#STEMPOP",
+      "#Kpop",
+      "#Rlhf",
+      "#Shorts"
+    ],
+    "made_for_kids": false
+  },
+  "backpropagation-mv": {
+    "title": "STEM POP – Backpropagation (Official MV) | Neural Networks & the Chain Rule",
+    "description": "Forward, backward, make a little change. BOMI and SEOL walk a neural network’s forward pass and trace the loss back through its layers with the chain rule. Stay for the garden finale and tell us which lyric finally made gradients stick.",
+    "thumbnail": "BACKPROPAGATION",
+    "accent": "#ffb8ce",
+    "members": [
+      "BOMI",
+      "SEOL"
+    ],
+    "keywords": [
+      "backpropagation",
+      "neural networks",
+      "chain rule",
+      "gradient descent",
+      "overfitting"
+    ],
+    "hashtags": [
+      "#STEMPOP",
+      "#Kpop",
+      "#Backpropagation"
+    ],
+    "made_for_kids": false,
+    "ko": {
+      "title": "STEM POP – 역전파 (공식 MV)",
+      "description": "순전파와 손실부터 연쇄법칙까지, 보미와 설이 신경망의 학습 과정을 춤으로 보여줍니다.\n\nSTEM POP • https://github.com/SeojinSeojin/stem-virtual-idols"
+    }
+  },
+  "backpropagation-hook": {
+    "title": "Backpropagation but it's a K-pop song",
+    "description": "Forward for the prediction, backward for the gradients. BOMI and SEOL put the neural-network training loop into a chorus you can take into office hours. Try singing the two passes in order.",
+    "thumbnail": "FORWARD / BACKWARD",
+    "accent": "#ffb8ce",
+    "members": [
+      "BOMI",
+      "SEOL"
+    ],
+    "keywords": [
+      "backpropagation",
+      "forward pass",
+      "chain rule",
+      "neural networks"
+    ],
+    "hashtags": [
+      "#STEMPOP",
+      "#Kpop",
+      "#Backpropagation",
+      "#Shorts"
+    ],
+    "made_for_kids": false
+  },
+  "gradient-descent-optimizers": {
+    "title": "The K-pop hook that goes from SGD to Adam",
+    "description": "Momentum carries speed, AdaGrad accumulates squared gradients, and Adam tracks two moving estimates. BOMI and SEOL pack a tour of optimizers into one summit-stage payoff. Pick the optimizer you’d put in the next chorus.",
+    "thumbnail": "FROM SGD TO ADAM",
+    "accent": "#ffb8ce",
+    "members": [
+      "BOMI",
+      "SEOL"
+    ],
+    "keywords": [
+      "gradient descent",
+      "Adam optimizer",
+      "RMSProp",
+      "SGD",
+      "momentum"
+    ],
+    "hashtags": [
+      "#STEMPOP",
+      "#Kpop",
+      "#GradientDescent",
+      "#Shorts"
+    ],
+    "made_for_kids": false
+  },
+  "attention-mv": {
+    "title": "STEM POP – Attention (Official MV) | Query, Key, Value",
+    "description": "In a library of glowing tokens, BOMI and SEOL sing about how queries and keys score relevance, then use those scores to mix values. Watch the attention weights change on the board, and tell us which token caught your eye.",
+    "thumbnail": "ATTENTION",
+    "accent": "#92ecff",
+    "members": [
+      "BOMI",
+      "SEOL"
+    ],
+    "keywords": [
+      "attention mechanism",
+      "query key value",
+      "transformers",
+      "softmax",
+      "layer normalization"
+    ],
+    "hashtags": [
+      "#STEMPOP",
+      "#Kpop",
+      "#AttentionMechanism"
+    ],
+    "made_for_kids": false,
+    "ko": {
+      "title": "STEM POP – 어텐션 (공식 MV)",
+      "description": "빛나는 토큰 도서관에서 보미와 설이 쿼리, 키, 값과 소프트맥스를 노래합니다.\n\nSTEM POP • https://github.com/SeojinSeojin/stem-virtual-idols"
+    }
+  },
+  "reinforcement-learning-mv": {
+    "title": "STEM POP – Reinforcement Learning (Official MV) | The Bellman Equation",
+    "description": "A wrong door, a better route, and four idols chasing the long-term return. Follow Reward City from state, action, and reward to the Bellman equation and ε-greedy exploration. Which door would you try first?",
+    "thumbnail": "REINFORCEMENT\nLEARNING",
+    "accent": "#ffdd9b",
+    "members": [
+      "BOMI",
+      "SEOL",
+      "HAEON",
+      "YUL"
+    ],
+    "keywords": [
+      "reinforcement learning",
+      "Bellman equation",
+      "epsilon greedy",
+      "policy",
+      "return",
+      "exploration"
+    ],
+    "hashtags": [
+      "#STEMPOP",
+      "#Kpop",
+      "#ReinforcementLearning"
+    ],
+    "made_for_kids": false
+  },
+  "rl-dance-duo-mv": {
+    "title": "STEM POP – Reinforcement Learning (HAEON & YUL Performance MV)",
+    "description": "HAEON takes the risky route and YUL helps him read the grid. This duet follows their route to the Reward Vault while the song introduces policy, discounted return, and the Bellman equation. Watch for the checkpoint handoff.",
+    "thumbnail": "HAEON × YUL",
+    "accent": "#ffdd9b",
+    "members": [
+      "HAEON",
+      "YUL"
+    ],
+    "keywords": [
+      "reinforcement learning",
+      "Bellman equation",
+      "HAEON",
+      "YUL",
+      "K-pop performance"
+    ],
+    "hashtags": [
+      "#STEMPOP",
+      "#Kpop",
+      "#ReinforcementLearning"
+    ],
+    "made_for_kids": false
+  },
+  "rl-explore": {
+    "title": "When the K-pop group has to explore the state space",
+    "description": "Reward City’s first route ends at the wrong door. Follow the group from state and action to policy and Q-values. Would you take the familiar route or try a new action?",
+    "thumbnail": "EXPLORE THE MAP",
+    "accent": "#ffdd9b",
+    "members": [
+      "BOMI",
+      "SEOL",
+      "HAEON",
+      "YUL"
+    ],
+    "keywords": [
+      "reinforcement learning",
+      "exploration",
+      "policy",
+      "Q values"
+    ],
+    "hashtags": [
+      "#STEMPOP",
+      "#Kpop",
+      "#ReinforcementLearning",
+      "#Shorts"
+    ],
+    "made_for_kids": false
+  },
+  "rl-duo-return": {
+    "title": "HAEON & YUL turn the Bellman equation into a K-pop hook",
+    "description": "HAEON and YUL hit the Bellman drop, break out of the familiar route, and save the payoff for the vault. The lyric is about weighing immediate reward against what comes next. Watch for YUL on the reward hit.",
+    "thumbnail": "HAEON × YUL",
+    "accent": "#ffdd9b",
+    "members": [
+      "HAEON",
+      "YUL"
+    ],
+    "keywords": [
+      "Bellman equation",
+      "discounted return",
+      "reinforcement learning",
+      "HAEON",
+      "YUL"
+    ],
+    "hashtags": [
+      "#STEMPOP",
+      "#Kpop",
+      "#BellmanEquation",
+      "#Shorts"
+    ],
+    "made_for_kids": false
+  },
+  "rl-return": {
+    "title": "The Bellman equation gets its own K-pop drop",
+    "description": "The Bellman hit leads straight into ε-greedy exploration and a delayed reward. If the last reward is worth the detour, which route should the agent learn? Back it up and catch the chorus again.",
+    "thumbnail": "THE BELLMAN DROP",
+    "accent": "#ffdd9b",
+    "members": [
+      "BOMI",
+      "SEOL",
+      "HAEON",
+      "YUL"
+    ],
+    "keywords": [
+      "Bellman equation",
+      "epsilon greedy",
+      "delayed reward",
+      "reinforcement learning"
+    ],
+    "hashtags": [
+      "#STEMPOP",
+      "#Kpop",
+      "#BellmanEquation",
+      "#Shorts"
+    ],
+    "made_for_kids": false
+  },
+  "rl-duo-explore": {
+    "title": "HAEON tries the wrong door and YUL reads the grid",
+    "description": "HAEON explores and YUL helps turn the result into a plan. Their duet takes the first half of Reinforcement Learning from a failed action to the policy grid. Who would you trust to choose your next move?",
+    "thumbnail": "TAKE THE RISK",
+    "accent": "#ffdd9b",
+    "members": [
+      "HAEON",
+      "YUL"
+    ],
+    "keywords": [
+      "HAEON",
+      "YUL",
+      "reinforcement learning",
+      "exploration versus exploitation"
+    ],
+    "hashtags": [
+      "#STEMPOP",
+      "#Kpop",
+      "#Haeon",
+      "#Shorts"
+    ],
+    "made_for_kids": false
+  }
+}

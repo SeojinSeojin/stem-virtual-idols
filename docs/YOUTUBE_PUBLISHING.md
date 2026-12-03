@@ -1,0 +1,86 @@
+# STEM POP YouTube publishing
+
+The CPU-only workflow prepares approved GitHub Release assets and uploads them through YouTube Data API v3. Its first live operation is **one private Next Token MV**. Automatic publication ships disabled.
+
+## One-time setup
+
+1. Enable **YouTube Data API v3** in your Google Cloud project. In Google Auth Platform, configure the consent screen and add the Google account that owns the STEM POP channel as a test user if the app is in Testing. External apps left in Testing generally receive refresh tokens that expire after seven days. Configure the consent screen for ongoing use before relying on scheduled runs. [Google OAuth token expiration](https://developers.google.com/identity/protocols/oauth2#expiration)
+2. Create a Web application OAuth client. Add `https://developers.google.com/oauthplayground` as an authorized redirect URI. Open OAuth 2.0 Playground, enable **Use your own OAuth credentials** in settings, and enter that client ID and secret. Authorize `https://www.googleapis.com/auth/youtube.force-ssl` while signed in as the intended STEM POP channel. Exchange the authorization code for tokens and save the **refresh token** in GitHub Actions Secrets. Existing tokens need reauthorization if they lack this scope. `youtube.upload` alone cannot manage captions. [OAuth 2.0 Playground](https://developers.google.com/oauthplayground/) · [Caption authorization](https://developers.google.com/youtube/data/reference/rest/v3/captions/insert#authorization-scopes)
+3. Copy the channel's **UC…** ID from YouTube Account Advanced Settings. In the main GitHub repository, open **Settings → Secrets and variables → Actions** and create the following repository secrets. The workflow checks the authenticated channel ID against `channels.list(mine=true)` before a write.
+
+   | Secret | Value |
+   |---|---|
+   | `YOUTUBE_CLIENT_ID` | Google OAuth client ID |
+   | `YOUTUBE_CLIENT_SECRET` | Google OAuth client secret |
+   | `YOUTUBE_REFRESH_TOKEN` | Owner's refresh token with `youtube.force-ssl` |
+   | `YOUTUBE_CHANNEL_ID` | Expected STEM POP channel ID |
+   | `GH_TOKEN` | Fine-grained GitHub token limited to the private artifact repository, with **Contents: Read and write** for release downloads and manifest checkpoints |
+
+4. Optionally create playlists on the STEM POP channel and set Actions variables `YOUTUBE_MV_PLAYLIST_ID` and `YOUTUBE_SHORTS_PLAYLIST_ID`. Leave both publication gates off. Confirm the channel can set custom thumbnails. The API supports custom 9:16 thumbnails for Shorts after processing succeeds. [YouTube thumbnail API](https://developers.google.com/youtube/data/reference/rest/v3/thumbnails/set)
+5. The private repository already has `youtube-publishing/manifest.json`. For a fresh setup, create that file once on its default branch from `config/publishing/manifest.initial.json`. Preserve the manifest and its history across runner or credential changes.
+
+## Run commands
+
+Run these from the main checkout with `gh` authenticated for the main repository. The workflow uses its own secrets on the runner.
+
+```bash
+gh workflow run youtube-publish.yml --ref main -f mode=check-auth
+gh workflow run youtube-publish.yml --ref main -f mode=dry-run -f video_id=next-token-mv
+gh workflow run youtube-publish.yml --ref main -f mode=private-pilot
+gh run list --workflow youtube-publish.yml --limit 5
+# Substitute the private-pilot run ID shown above
+gh run watch RUN_ID --exit-status
+```
+
+After the pilot completes, find the watch URL in the [private publishing manifest](https://github.com/SeojinSeojin/stem-virtual-idols-artifacts/blob/main/youtube-publishing/manifest.json). On the authenticated channel, check playback, thumbnail, both caption tracks, and Korean metadata. Re-run `private-pilot` to recover an incomplete step on the same upload.
+
+For a local dry run, install Python 3.12, FFmpeg with ffprobe, and GitHub CLI. Authenticate GitHub for private release reads. Dry runs read GitHub and write local review files.
+
+```bash
+python3.12 -m venv .venv/publishing
+source .venv/publishing/bin/activate
+python -m pip install -r config/publishing/requirements.txt
+python scripts/publishing/publish.py dry-run --only next-token-mv
+python scripts/publishing/publish.py dry-run
+python -m unittest discover -s scripts/publishing -v
+```
+
+Review `work/youtube/prepared/<video-id>/` for the three candidate thumbnails, selected JPEG, separate SRTs, and upload metadata. `calendar.json` previews slots relative to today with an empty schedule. GitHub Actions reports preparation results in its logs and keeps private media off the public repository's artifacts.
+
+## Enable the calendar after reviewing the pilot
+
+Set `publication_enabled` to `true` in `config/publishing/releases.json` on `main`, and set the repository Actions variable `PUBLISH_ENABLED` to `true`. Both switches must be on. The scheduled workflow runs four times per day, handles one eligible video per invocation, and uses the same private pilot ID when scheduling the Next Token MV.
+
+```bash
+gh variable set PUBLISH_ENABLED --body true
+gh workflow run youtube-publish.yml --ref main -f mode=scheduled
+```
+
+The default calendar uses New York time. Shorts can take a noon slot daily, and MVs can take Tuesday and Friday at 6 p.m. The queue starts with Next Token, Gradient Descent, Backpropagation, Attention, and Reinforcement Learning, with educational, hook, and duo performance Shorts. Edit the time zone, slots, lead time, lookahead, and queue order in `releases.json`. Weekday keys run from `0` (Monday) to `6` (Sunday). Existing reserved slots are taken into account. Changing the switches stops future operations. Already scheduled videos retain their YouTube publication times.
+
+## Approve and discover new renders
+
+The publishing catalog is the producer's approval record. Each run checks the private release for its highest approved integer version per stable video ID. Add a record at final promotion with the release tag, exact asset name, SHA-256, song ID, kind, and caption input hash. Supply three or more frame timestamps reviewed against the exact master for coverage, anatomy, expression, and composition. The thumbnail selector combines the supplied composition scores with measured contrast and detail. Add or edit song-specific copy in `metadata.json`. Release filenames alone carry no publishing approval.
+
+For archive members, pin both the archive hash and the member hash. For Shorts, record the exact source window and its highlight ID from the song's `highlights.json`. Preserve a stable video ID when replacing a cut. Use a distinct ID for a different performance or highlight. To compute the caption fingerprint from the repository root:
+
+```bash
+PYTHONPATH=scripts/publishing python -c 'from media import caption_input_hash; print(caption_input_hash({"song": "00-nexttoken"}))'
+sha256sum /path/to/final.mp4
+```
+
+The seeded catalog uses the main release manifest for Next Token, Gradient Descent, and Attention. It uses the final Reinforcement Learning records and inspection notes from the production branch, and the archived Backpropagation v6 full master. The older archived Backpropagation Short lacks final approval. The other loose previews, older masters, experimental cuts, and duplicate Shorts aliases stay out of the queue. No approved solo fancam was found. Current metadata includes the original performers, educational terms, project and production credits, and Korean localizations for selected MVs.
+
+## Recovery
+
+The private manifest records each exact video checksum, source, version, YouTube ID and URL, title, publication time, upload phase, thumbnail, caption tracks, and playlist status. GitHub Actions serializes runs. GitHub's compare-and-swap Contents API checkpoints the manifest before the last upload bytes can be sent. The resumable session is kept in memory. A rerun reconciles an ambiguous upload by its deterministic YouTube tag using the channel's uploads playlist. If YouTube still returns no match, the upload stays on hold. Keep the tag and manifest entry until resolved. Clear a pending entry only after the channel owner confirms no video was created.
+
+The runner verifies YouTube processing, sets the thumbnail, waits for both caption tracks to reach `serving`, and then schedules. A post-upload error resumes at the outstanding step. An exhausted API quota stops the run. Retry after the quota reset or the channel upload limit clears. The local upload command uses the same private state, so use the serialized GitHub workflow for live operations. [YouTube resumable uploads](https://developers.google.com/youtube/data/guides/using_resumable_upload_protocol) · [Quota calculator](https://developers.google.com/youtube/data/determine_quota_cost)
+
+## Verification
+
+- The local dry-run covered 14 real release files, six full videos and eight Shorts. It verified SHA-256, decoded both streams with FFmpeg, generated three frame candidates and two validated subtitle tracks per video, and produced a release calendar.
+- Three audio excerpts from each of the eight Shorts matched the corresponding full master window at 1 ms sampling resolution.
+- A fresh-cache Next Token run downloaded the pilot from the private release and produced 17 cues per language. The asset's duration was 59.167 seconds.
+- The six regression tests exercise resumable transfer, manifest checkpoint ordering, thumbnail-only recovery, ambiguous uploads, caption reconciliation, and the release calendar.
+- Live YouTube validation is pending channel credentials. No pilot video has been uploaded. Public scheduling remains disabled.

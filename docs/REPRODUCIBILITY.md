@@ -119,3 +119,10 @@ The release restore needs no package or model caches, decoded audio, stems,
 render chunks, earlier exports or scratchpad designs. Analysis model downloads
 are needed only to rerun analysis. `scripts/install_skills.sh` restores the
 pinned craft references when needed. A fresh GPU render has yet to be tested.
+
+### CPU-only YouTube publishing
+
+Publishing uses the separately pinned dependencies in `config/publishing/requirements.txt`, FFmpeg/ffprobe,
+the tracked Pretendard font, and private Release assets. The release catalog pins approved video and caption
+inputs. Preserve the private artifact repository's `youtube-publishing/manifest.json` and its git history
+with the release backups. See [YouTube publishing](YOUTUBE_PUBLISHING.md) for the dry run and rollout.
