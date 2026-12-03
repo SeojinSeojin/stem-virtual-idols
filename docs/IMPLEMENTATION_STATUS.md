@@ -136,7 +136,7 @@ Evidence paths are under `output/01-backpropagation/` and `output/02-attention/`
 ### YouTube publishing
 
 - Prepared the approved catalog from the private releases and the production branch's release history.
-  Inspected rendered contact sheets and selected branded thumbnail frames for six MVs and eight Shorts.
+  Inspected rendered contact sheets and selected branded thumbnail frames for six MVs and nine Shorts, including the subsequently approved Backpropagation hook.
   The publishing pass uses the existing video and original audio bytes.
 - Local verification covers release checksums, audiovisual decoding, both subtitle tracks and Short window
   timing, thumbnail composition, and upload recovery simulations. See [YouTube publishing](YOUTUBE_PUBLISHING.md)

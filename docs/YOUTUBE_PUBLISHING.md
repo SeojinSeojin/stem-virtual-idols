@@ -69,7 +69,7 @@ PYTHONPATH=scripts/publishing python -c 'from media import caption_input_hash; p
 sha256sum /path/to/final.mp4
 ```
 
-The seeded catalog uses the main release manifest for Next Token, Gradient Descent, and Attention. It uses the final Reinforcement Learning records and inspection notes from the production branch, and the archived Backpropagation v6 full master. The older archived Backpropagation Short lacks final approval. The other loose previews, older masters, experimental cuts, and duplicate Shorts aliases stay out of the queue. No approved solo fancam was found. Current metadata includes the original performers, educational terms, project and production credits, and Korean localizations for selected MVs.
+The seeded catalog uses the main release manifest for Next Token, Gradient Descent, and Attention. It uses the final Reinforcement Learning records and inspection notes from the production branch, and the archived Backpropagation v6 full master. The owner subsequently approved the archived Backpropagation Short, tracked as `backpropagation-hook`. The other loose previews, older masters, experimental cuts, and duplicate Shorts aliases stay out of the queue. No approved solo fancam was found. Current metadata includes the original performers, educational terms, project and production credits, and Korean localizations for selected MVs.
 
 ## Recovery
 
@@ -79,8 +79,8 @@ The runner verifies YouTube processing, sets the thumbnail, waits for both capti
 
 ## Verification
 
-- The local dry-run covered 14 real release files, six full videos and eight Shorts. It verified SHA-256, decoded both streams with FFmpeg, generated three frame candidates and two validated subtitle tracks per video, and produced a release calendar.
-- Three audio excerpts from each of the eight Shorts matched the corresponding full master window at 1 ms sampling resolution.
+- The local dry-run covered 15 real release files, six full videos and nine Shorts. It verified SHA-256, decoded both streams with FFmpeg, generated three frame candidates and two validated subtitle tracks per video, and produced a release calendar.
+- Three audio excerpts from each of the nine Shorts matched the corresponding full master window at 1 ms sampling resolution.
 - A fresh-cache Next Token run downloaded the pilot from the private release and produced 17 cues per language. The asset's duration was 59.167 seconds.
 - The six regression tests exercise resumable transfer, manifest checkpoint ordering, thumbnail-only recovery, ambiguous uploads, caption reconciliation, and the release calendar.
 - Live YouTube validation is pending channel credentials. No pilot video has been uploaded. Public scheduling remains disabled.

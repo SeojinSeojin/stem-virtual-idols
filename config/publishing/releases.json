@@ -202,6 +202,40 @@
       ]
     },
     {
+      "id": "backpropagation-hook",
+      "song": "01-backpropagation",
+      "kind": "short",
+      "version": 1,
+      "release": "render-inputs-6564d56",
+      "asset": "videos.tar",
+      "member": "output/01-backpropagation/short-01.mp4",
+      "archive_sha256": "4eb5f52c035828d40eb628a232945c4a29ee99a86d99f35642145c3ca5b95911",
+      "sha256": "f9c8d3b75c4843bce80b0ae21ba7f430800a68b673ec67e4587253c4eb877cae",
+      "caption_sha256": "2a94050930227620fa8d7d4d8cbee5b0902e0af45da24a7d5fa201009d9bcc7c",
+      "highlight": "short-01",
+      "window": [
+        44.98,
+        74.92
+      ],
+      "frames": [
+        [
+          4.85,
+          "left",
+          3
+        ],
+        [
+          5.25,
+          "left",
+          2
+        ],
+        [
+          5.45,
+          "left",
+          2
+        ]
+      ]
+    },
+    {
       "id": "gradient-descent-optimizers",
       "song": "00-GradientDescent",
       "kind": "short",
