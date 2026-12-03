@@ -19,7 +19,8 @@ on:
         type: string
   schedule:
     - cron: '23 2,8,14,20 * * *'
-    # Run shortly after the default MV slots in both New York offsets.
+    # Run shortly after the default Shorts and MV slots in both New York offsets.
+    - cron: '7 16,17 * * *'
     - cron: '7 22,23 * * 2,5'
 
 permissions:

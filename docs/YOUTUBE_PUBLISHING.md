@@ -51,7 +51,7 @@ Review `work/youtube/prepared/<video-id>/` for the three candidate thumbnails, s
 
 ## Enable the calendar after reviewing the pilot
 
-Set `publication_enabled` to `true` in `config/publishing/releases.json` on `main`, and set the repository Actions variable `PUBLISH_ENABLED` to `true`. Both switches must be on. The scheduled workflow runs four times per day, plus checks around MV slots on Tuesday and Friday, and handles one new video per invocation. YouTube rejected native scheduling on the Next Token pilot because the video had previously been public. Actions will make that same video public at the first eligible run after its reserved slot. Other videos use native YouTube scheduling.
+Set `publication_enabled` to `true` in `config/publishing/releases.json` on `main`, and set the repository Actions variable `PUBLISH_ENABLED` to `true`. Both switches must be on. The scheduled workflow runs four times per day, plus checks around daily Shorts and Tuesday/Friday MV slots, and handles one new video per invocation. YouTube rejected native scheduling on the Next Token pilot because the video had previously been public. Actions will make that same video public at the first eligible run after its reserved slot. Other videos use native YouTube scheduling when YouTube confirms the time. If an accepted update omits the time, Actions checks it again at the reserved slot.
 
 ```bash
 gh variable set PUBLISH_ENABLED --body true
@@ -84,5 +84,5 @@ The runner verifies YouTube processing, waits for both caption tracks to reach `
 - The local dry-run covered 15 real release files, six full videos and nine Shorts. It verified SHA-256, decoded both streams with FFmpeg, generated three frame candidates and two validated subtitle tracks per video, and produced a release calendar.
 - Three audio excerpts from each of the nine Shorts matched the corresponding full master window at 1 ms sampling resolution.
 - A fresh-cache Next Token run downloaded the pilot from the private release and produced 17 cues per language. The asset's duration was 59.167 seconds.
-- The six regression tests exercise resumable transfer, manifest checkpoint ordering, thumbnail-only recovery, ambiguous uploads, caption reconciliation, and the release calendar.
+- The seven regression tests exercise resumable transfer, manifest checkpoint ordering, thumbnail-only recovery, ambiguous uploads, caption reconciliation, and the release calendar.
 - The live pilot verified the channel and OAuth scope, processed Next Token, and registered both caption tracks as serving. The recovery run set the custom thumbnail on the original upload after YouTube enabled thumbnail access.

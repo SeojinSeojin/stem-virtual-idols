@@ -148,16 +148,30 @@ def configure_publication(yt, journal, record, slot, allow_republish=False):
         update = publication_status(status, "private")
         update["publishAt"] = slot
         try:
-            yt.call("PUT", "videos", {"id": video_id, "status": update}, retry=False, part="status")
+            result = yt.call("PUT", "videos", {"id": video_id, "status": update}, retry=False, part="status")
         except APIError as error:
             if not allow_republish or error.reason != "invalidPublishAt":
                 raise
             record["upload_status"] = "runner_scheduled"
             journal.save()
             return
-        actual = yt.video(video_id)["status"].get("publishAt")
-        if not actual or datetime.fromisoformat(actual.replace("Z", "+00:00")) != datetime.fromisoformat(slot):
-            raise ValueError("YouTube did not confirm the scheduled publication time")
+        expected = datetime.fromisoformat(slot)
+        for attempt in range(5):
+            confirmed = result.get("status", {}) if attempt == 0 else yt.video(video_id)["status"]
+            actual = confirmed.get("publishAt")
+            if actual:
+                if datetime.fromisoformat(actual.replace("Z", "+00:00")) != expected:
+                    raise ValueError("YouTube returned a different publication time")
+                break
+            if confirmed.get("privacyStatus") == "public":
+                raise ValueError("YouTube returned public status before the reserved publication time")
+            time.sleep(5)
+        else:
+            # An accepted update may omit the schedule response. Reconcile again at the reserved slot.
+            record["upload_status"] = "runner_scheduled"
+            journal.save()
+            print("YouTube accepted the update without a publication time. GitHub will verify it at the reserved slot.")
+            return
     record["upload_status"] = "public" if status["privacyStatus"] == "public" else "scheduled"
     journal.save()
 
@@ -167,7 +181,12 @@ def publish_due_reissue(yt, journal, record, now):
         return
     video_id = record["youtube_video_id"]
     status = yt.video(video_id)["status"]
-    if status["privacyStatus"] == "private" and not status.get("publishAt"):
+    if status["privacyStatus"] == "private":
+        actual = status.get("publishAt")
+        if actual:
+            if datetime.fromisoformat(actual.replace("Z", "+00:00")) != datetime.fromisoformat(record["publication_time"]):
+                raise ValueError("YouTube has a different publication time for this video")
+            return
         update = publication_status(status, "public")
         yt.call("PUT", "videos", {"id": video_id, "status": update}, retry=False, part="status")
         status = yt.video(video_id)["status"]
