@@ -1,6 +1,6 @@
 # STEM POP YouTube publishing
 
-The CPU-only workflow prepares approved GitHub Release assets and uploads them through YouTube Data API v3. Its first live operation is **one private Next Token MV**. Automatic publication ships disabled.
+The CPU-only workflow prepares approved GitHub Release assets and uploads them through YouTube Data API v3. Its first live operation is **one private Next Token MV**. Automatic publication was enabled after the channel owner approved the release queue.
 
 ## One-time setup
 
@@ -85,4 +85,4 @@ The runner verifies YouTube processing, waits for both caption tracks to reach `
 - Three audio excerpts from each of the nine Shorts matched the corresponding full master window at 1 ms sampling resolution.
 - A fresh-cache Next Token run downloaded the pilot from the private release and produced 17 cues per language. The asset's duration was 59.167 seconds.
 - The six regression tests exercise resumable transfer, manifest checkpoint ordering, thumbnail-only recovery, ambiguous uploads, caption reconciliation, and the release calendar.
-- The live pilot verified channel ownership and scope, uploaded Next Token privately, confirmed processing, and registered both caption tracks as serving. YouTube returned HTTP 403 for the custom thumbnail. The private manifest retains the video ID so the workflow can retry the thumbnail on the same upload. Public scheduling remains disabled.
+- The live pilot verified the channel and OAuth scope, processed Next Token, and registered both caption tracks as serving. The recovery run set the custom thumbnail on the original upload after YouTube enabled thumbnail access.

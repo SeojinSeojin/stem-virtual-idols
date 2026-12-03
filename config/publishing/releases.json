@@ -1,6 +1,6 @@
 {
   "pilot": "next-token-mv",
-  "publication_enabled": false,
+  "publication_enabled": true,
   "schedule": {
     "timezone": "America/New_York",
     "lead_hours": 24,
