@@ -53,6 +53,14 @@ class PublishingTests(unittest.TestCase):
         yt.upload.assert_not_called()
         yt.verify_processing.assert_not_called()
         yt.thumbnail.assert_called_once_with("existing", Path("thumbnail.jpg"))
+        register = Mock()
+        yt.thumbnail.side_effect = APIError("Set thumbnail")
+        record.update(upload_status="processed", thumbnail_status="pending")
+        with (patch("publish.prepare", return_value=(Path("video"), Path("."), {"snippet": {"tags": ["marker"]}})),
+              patch("publish.register_captions", register), self.assertRaises(APIError)):
+            publish(entry, {}, SimpleNamespace(work=Path("."), cache=Path(".")), yt, journal, None, pilot=True)
+        register.assert_called_once()
+        self.assertEqual(record["thumbnail_status"], "pending")
         captions.assert_called_once()
         self.assertEqual(record["upload_status"], "ready")
 

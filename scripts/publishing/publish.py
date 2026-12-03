@@ -189,11 +189,11 @@ def publish(entry, metadata, args, yt, journal, slot, pilot=False):
             yt.verify_processing(video_id)
             record["upload_status"] = "processed"
             journal.save()
+        register_captions(yt, journal, record, out)
         if record["thumbnail_status"] != "set":
             yt.thumbnail(video_id, out / "thumbnail.jpg")
             record["thumbnail_status"] = "set"
             journal.save()
-        register_captions(yt, journal, record, out)
         playlist = os.getenv("YOUTUBE_SHORTS_PLAYLIST_ID" if entry["kind"] == "short"
                              else "YOUTUBE_MV_PLAYLIST_ID")
         if playlist and record["playlist_status"] != playlist:
