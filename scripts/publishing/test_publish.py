@@ -53,6 +53,8 @@ class PublishingTests(unittest.TestCase):
         yt.upload.assert_not_called()
         yt.verify_processing.assert_not_called()
         yt.thumbnail.assert_called_once_with("existing", Path("thumbnail.jpg"))
+        captions.assert_called_once()
+        self.assertEqual(record["upload_status"], "ready")
         register = Mock()
         yt.thumbnail.side_effect = APIError("Set thumbnail")
         record.update(upload_status="processed", thumbnail_status="pending")
@@ -61,8 +63,6 @@ class PublishingTests(unittest.TestCase):
             publish(entry, {}, SimpleNamespace(work=Path("."), cache=Path(".")), yt, journal, None, pilot=True)
         register.assert_called_once()
         self.assertEqual(record["thumbnail_status"], "pending")
-        captions.assert_called_once()
-        self.assertEqual(record["upload_status"], "ready")
 
     def test_unresolved_final_upload_is_never_reinserted(self):
         entry = load("releases.json")["approved"][0]

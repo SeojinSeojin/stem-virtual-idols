@@ -140,4 +140,4 @@ Evidence paths are under `output/01-backpropagation/` and `output/02-attention/`
   The publishing pass uses the existing video and original audio bytes.
 - Local verification covers release checksums, audiovisual decoding, both subtitle tracks and Short window
   timing, thumbnail composition, and upload recovery simulations. See [YouTube publishing](YOUTUBE_PUBLISHING.md)
-  for the test results and setup. Live processing, caption registration, and scheduling await the private pilot.
+  for the test results and setup. The private Next Token pilot processed successfully and both caption tracks are serving. The custom thumbnail awaits YouTube channel feature access after an HTTP 403. Public scheduling is disabled.

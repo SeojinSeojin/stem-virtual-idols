@@ -16,7 +16,7 @@ The CPU-only workflow prepares approved GitHub Release assets and uploads them t
    | `YOUTUBE_CHANNEL_ID` | Expected STEM POP channel ID |
    | `GH_TOKEN` | Fine-grained GitHub token limited to the private artifact repository, with **Contents: Read and write** for release downloads and manifest checkpoints |
 
-4. Optionally create playlists on the STEM POP channel and set Actions variables `YOUTUBE_MV_PLAYLIST_ID` and `YOUTUBE_SHORTS_PLAYLIST_ID`. Leave both publication gates off. Confirm the channel can set custom thumbnails. The API supports custom 9:16 thumbnails for Shorts after processing succeeds. [YouTube thumbnail API](https://developers.google.com/youtube/data/reference/rest/v3/thumbnails/set)
+4. Optionally create playlists on the STEM POP channel and set Actions variables `YOUTUBE_MV_PLAYLIST_ID` and `YOUTUBE_SHORTS_PLAYLIST_ID`. Leave both publication gates off. Check that YouTube Studio → Settings → Channel → Feature eligibility shows Intermediate features enabled. Phone verification unlocks custom thumbnails. [YouTube feature eligibility](https://support.google.com/youtube/answer/9890437) The API supports custom 9:16 thumbnails for Shorts after processing succeeds. [YouTube thumbnail API](https://developers.google.com/youtube/data/reference/rest/v3/thumbnails/set)
 5. The private repository already has `youtube-publishing/manifest.json`. For a fresh setup, create that file once on its default branch from `config/publishing/manifest.initial.json`. Preserve the manifest and its history across runner or credential changes.
 
 ## Run commands
@@ -83,4 +83,4 @@ The runner verifies YouTube processing, waits for both caption tracks to reach `
 - Three audio excerpts from each of the nine Shorts matched the corresponding full master window at 1 ms sampling resolution.
 - A fresh-cache Next Token run downloaded the pilot from the private release and produced 17 cues per language. The asset's duration was 59.167 seconds.
 - The six regression tests exercise resumable transfer, manifest checkpoint ordering, thumbnail-only recovery, ambiguous uploads, caption reconciliation, and the release calendar.
-- Live YouTube validation is pending channel credentials. No pilot video has been uploaded. Public scheduling remains disabled.
+- The live pilot verified channel ownership and scope, uploaded Next Token privately, confirmed processing, and registered both caption tracks as serving. YouTube returned HTTP 403 for the custom thumbnail. The private manifest retains the video ID so the workflow can retry the thumbnail on the same upload. Public scheduling remains disabled.
