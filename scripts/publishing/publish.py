@@ -64,6 +64,59 @@ def calendar_slot(kind, schedule, records, now):
     return None
 
 
+def release_slot(entry, config, records, now):
+    """Use the owner-approved launch window, then restore the normal calendar."""
+    records = list(records)
+    fixed = config.get("launch_slots", {}).get(entry["id"])
+    reserved = {datetime.fromisoformat(r["publication_time"]) for r in records
+                if r.get("publication_time")}
+    if fixed:
+        target = datetime.fromisoformat(fixed)
+        if target > now + timedelta(minutes=15) and target not in reserved:
+            return target.astimezone(timezone.utc).isoformat()
+    # Do not consume a different video's launch reservation in the normal calendar.
+    reserved_records = records + [{"publication_time": t} for t in config.get("launch_slots", {}).values()
+                                  if datetime.fromisoformat(t) > now]
+    return calendar_slot(entry["kind"], config["schedule"], reserved_records, now)
+
+
+def reschedule_launch(yt, journal, record, old_slot, target_slot, now):
+    """Move a known private scheduled upload without inserting a new video."""
+    if record["upload_status"] != "scheduled":
+        return
+    old = datetime.fromisoformat(old_slot)
+    target = datetime.fromisoformat(target_slot)
+    if datetime.fromisoformat(record["publication_time"]) != old or target <= now + timedelta(minutes=15):
+        return
+    vid = record["youtube_video_id"]
+    status = yt.video(vid)["status"]
+    if status["privacyStatus"] == "public":
+        record["upload_status"] = "public"
+        journal.save()
+        return
+    if status["privacyStatus"] != "private" or not status.get("publishAt"):
+        raise ValueError("Launch reschedule requires a verified private scheduled video")
+    actual = datetime.fromisoformat(status["publishAt"].replace("Z", "+00:00"))
+    if actual not in (old, target):
+        raise ValueError("External publication change detected; refusing to overwrite")
+    if actual == old:
+        update = publication_status(status, "private")
+        update["publishAt"] = target.astimezone(timezone.utc).isoformat()
+        yt.call("PUT", "videos", {"id": vid, "status": update}, retry=False, part="status")
+        for _ in range(5):
+            state = yt.video(vid)["status"]
+            confirmed = state.get("publishAt")
+            if (state["privacyStatus"] == "private" and confirmed and
+                    datetime.fromisoformat(confirmed.replace("Z", "+00:00")) == target):
+                break
+            time.sleep(5)
+        else:
+            raise ValueError("Launch reschedule is not confirmed; retry will reconcile the same video")
+    record["publication_time"] = target.astimezone(timezone.utc).isoformat()
+    journal.save()
+    print(f"{record['id']} rescheduled for launch without a new upload")
+
+
 def prepare(entry, metadata, work, cache):
     out = work / entry["id"]
     out.mkdir(parents=True, exist_ok=True)
@@ -293,7 +346,7 @@ def main():
         selected = [entries[args.only]] if args.only else entries.values()
         for entry in selected:
             prepare(entry, metadata[entry["id"]], args.work, args.cache)
-            slot = calendar_slot(entry["kind"], config["schedule"], calendar, now)
+            slot = release_slot(entry, config, calendar, now)
             calendar.append({"video": entry["id"], "publication_time": slot})
         (args.work / "calendar.json").write_text(json.dumps(calendar, indent=2) + "\n")
         return
@@ -330,6 +383,10 @@ def main():
         raise ValueError("The private pilot must complete before scheduled publishing")
     now = datetime.now(timezone.utc)
     for record in records.values():
+        old_slot = config.get("launch_reschedule", {}).get(record["id"])
+        target_slot = config.get("launch_slots", {}).get(record["id"])
+        if old_slot and target_slot:
+            reschedule_launch(yt, journal, record, old_slot, target_slot, now)
         if record["upload_status"] == "runner_scheduled":
             publish_due_reissue(yt, journal, record, now)
         if (record["upload_status"] == "scheduled"
@@ -347,12 +404,12 @@ def main():
             raise ValueError(f"Resolve the earlier pending upload for {entry['id']} first")
         slot = record.get("publication_time")
         if slot is None:
-            slot = calendar_slot(entry["kind"], config["schedule"], records.values(), now)
+            slot = release_slot(entry, config, records.values(), now)
         elif datetime.fromisoformat(slot) <= now + timedelta(minutes=5):
             # First reconcile any earlier scheduling write. Otherwise reserve a fresh slot.
             state = yt.video(record["youtube_video_id"])["status"]
             if not state.get("publishAt") and state["privacyStatus"] == "private":
-                slot = calendar_slot(entry["kind"], config["schedule"], records.values(), now)
+                slot = release_slot(entry, config, records.values(), now)
         if slot:
             publish(entry, metadata[entry["id"]], args, yt, journal, slot)
             return

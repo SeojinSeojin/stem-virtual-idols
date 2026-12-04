@@ -86,3 +86,7 @@ The runner verifies YouTube processing, waits for both caption tracks to reach `
 - A fresh-cache Next Token run downloaded the pilot from the private release and produced 17 cues per language. The asset's duration was 59.167 seconds.
 - The seven regression tests exercise resumable transfer, manifest checkpoint ordering, thumbnail-only recovery, ambiguous uploads, caption reconciliation, and the release calendar.
 - The live pilot verified the channel and OAuth scope, processed Next Token, and registered both caption tracks as serving. The recovery run set the custom thumbnail on the original upload after YouTube enabled thumbnail access.
+
+## December 4–5, 2026 launch
+
+The owner requested a two-day launch for the 15 approved assets. `launch_slots` in `releases.json` pins individual publication times (New York, UTC−05:00); the temporary Actions cron checks every 15 minutes during the launch window. The original Next Token MV and opening Short reservations remain intact. The already uploaded Gradient Descent MV is moved from December 8 only if its existing private reservation is verified (or the new reservation is already present). No new upload is created for it. A missed slot falls back to the normal calendar; quota, upload limits, processing and runner delays can prevent a two-day completion. The ordinary recurring release calendar remains unchanged for future songs. The fast cron has a year guard. Tests run before live publishing.

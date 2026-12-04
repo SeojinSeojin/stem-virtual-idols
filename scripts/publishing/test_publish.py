@@ -7,7 +7,7 @@ import unittest
 from unittest.mock import Mock, patch
 
 from publish import (TRACKS, calendar_slot, configure_publication, load, publish,
-                     publish_due_reissue, register_captions)
+                     publish_due_reissue, register_captions, release_slot, reschedule_launch)
 from youtube import APIError, YouTube
 
 
@@ -113,6 +113,37 @@ class PublishingTests(unittest.TestCase):
         self.assertEqual(first, "2026-11-01T17:00:00+00:00")
         second = calendar_slot("short", schedule, [{"publication_time": first}], now)
         self.assertEqual(second, "2026-11-02T17:00:00+00:00")
+
+    def test_launch_slot_uses_fixed_date_then_falls_back(self):
+        config = load("releases.json")
+        entry = next(e for e in config["approved"] if e["id"] == "gradient-descent-valley")
+        now = datetime(2026, 12, 4, 6, tzinfo=timezone.utc)
+        self.assertEqual(release_slot(entry, config, [], now), "2026-12-04T15:00:00+00:00")
+        self.assertNotEqual(release_slot(entry, config, [], datetime(2026, 12, 6, tzinfo=timezone.utc)),
+                            "2026-12-04T15:00:00+00:00")
+
+    def test_launch_reschedule_reuses_existing_video(self):
+        yt, journal = Mock(), Mock()
+        old, new = "2026-12-08T23:00:00+00:00", "2026-12-04T18:00:00+00:00"
+        record = {"id": "gradient-descent-mv", "youtube_video_id": "existing",
+                  "upload_status": "scheduled", "publication_time": old}
+        yt.video.side_effect = [{"status": {"privacyStatus": "private", "publishAt": slot}}
+                                for slot in (old, new)]
+        reschedule_launch(yt, journal, record, old, new, datetime(2026, 12, 4, 6, tzinfo=timezone.utc))
+        yt.upload.assert_not_called()
+        self.assertEqual(yt.call.call_args.args[2]["id"], "existing")
+        self.assertEqual(record["publication_time"], new)
+        journal.save.assert_called_once()
+
+    def test_launch_reschedule_reconciles_lost_response(self):
+        yt, journal = Mock(), Mock()
+        old, new = "2026-12-08T23:00:00+00:00", "2026-12-04T18:00:00+00:00"
+        record = {"id": "gradient-descent-mv", "youtube_video_id": "existing",
+                  "upload_status": "scheduled", "publication_time": old}
+        yt.video.return_value = {"status": {"privacyStatus": "private", "publishAt": new}}
+        reschedule_launch(yt, journal, record, old, new, datetime(2026, 12, 4, 6, tzinfo=timezone.utc))
+        yt.call.assert_not_called()
+        self.assertEqual(record["publication_time"], new)
 
 
 if __name__ == "__main__":
