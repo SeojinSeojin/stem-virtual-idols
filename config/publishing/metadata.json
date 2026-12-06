@@ -1,7 +1,7 @@
 {
   "next-token-mv": {
-    "title": "STEM POP – Next Token (Official MV) | How LLMs Learn",
-    "description": "Your favorite idols are CS majors. BOMI and SEOL pass glowing tokens across a city of words while the song moves from next-token prediction to instruction tuning and human feedback. Put on the English lyrics if you want to follow every turn. Which part of the training pipeline deserves an encore?",
+    "title": "How LLMs Learn: Next-Token Prediction, Fine-Tuning & RLHF | K-pop",
+    "description": "A Korean-English song about how language models learn: next-token prediction, pretraining, fine-tuning, instruction tuning, human preferences and reasoning.",
     "thumbnail": "NEXT TOKEN",
     "accent": "#92ecff",
     "members": [
@@ -14,7 +14,11 @@
       "LLM training",
       "instruction tuning",
       "RLHF",
-      "virtual K-pop"
+      "virtual K-pop",
+      "LLM",
+      "머신러닝",
+      "다음 토큰 예측",
+      "파인튜닝"
     ],
     "hashtags": [
       "#STEMPOP",
@@ -23,14 +27,14 @@
     ],
     "made_for_kids": false,
     "ko": {
-      "title": "STEM POP – 다음 토큰 (공식 MV)",
-      "description": "보미와 설이 빛나는 토큰을 주고받으며 사전학습, 지시 튜닝, 인간 피드백을 노래합니다.\n\nSTEM POP • https://github.com/SeojinSeojin/stem-virtual-idols"
+      "title": "LLM 학습 원리: 다음 토큰 예측, 파인튜닝, RLHF | K-pop",
+      "description": "대규모 언어 모델(LLM)의 다음 토큰 예측, 사전학습, 파인튜닝, 지시 튜닝, RLHF와 추론 학습을 노래로 정리합니다.\n\n출연: BOMI, SEOL\n음악: STEM POP (Suno AI) | 3D 애니메이션: Three.js / VRM\n프로젝트: https://github.com/SeojinSeojin/stem-virtual-idols\n\n#STEMPOP #Kpop #NextTokenPrediction"
     }
   },
   "next-token-opening": {
-    "title": "Next-token prediction, but make it K-pop",
-    "description": "One token at a time, BOMI and SEOL turn pretraining into a relay. The text supplies the target: predict what comes next, measure the error, repeat. Guess the next word before the hook lands.",
-    "thumbnail": "WHAT COMES NEXT?",
+    "title": "Next-Token Prediction & LLM Pretraining | K-pop",
+    "description": "Next-token prediction and self-supervised pretraining, illustrated through a short K-pop performance.",
+    "thumbnail": "NEXT TOKEN",
     "accent": "#92ecff",
     "members": [
       "BOMI",
@@ -39,7 +43,10 @@
     "keywords": [
       "next token prediction",
       "self supervised learning",
-      "LLM pretraining"
+      "LLM pretraining",
+      "다음 토큰 예측",
+      "자기지도학습",
+      "사전학습"
     ],
     "hashtags": [
       "#STEMPOP",
@@ -47,11 +54,15 @@
       "#NextTokenPrediction",
       "#Shorts"
     ],
-    "made_for_kids": false
+    "made_for_kids": false,
+    "ko": {
+      "title": "다음 토큰 예측과 LLM 사전학습 | K-pop",
+      "description": "다음 토큰 예측과 자기지도학습으로 이루어지는 LLM 사전학습을 짧은 노래로 표현합니다.\n\n출연: BOMI, SEOL\n음악: STEM POP (Suno AI) | 3D 애니메이션: Three.js / VRM\n프로젝트: https://github.com/SeojinSeojin/stem-virtual-idols\n\n#STEMPOP #Kpop #NextTokenPrediction #Shorts"
+    }
   },
   "gradient-descent-mv": {
-    "title": "STEM POP – Gradient Descent (Official MV) | From SGD to Adam",
-    "description": "BOMI and SEOL get stuck in a shallow valley and dance their way through the update rule. The parameter ball follows real optimizer steps through learning rates, momentum, and Adam. Which optimizer did you meet first?",
+    "title": "Gradient Descent: Learning Rate, SGD, Momentum & Adam | K-pop",
+    "description": "A song about gradient descent, local minima, learning rates and adaptive optimizers: SGD, Momentum, AdaGrad, RMSProp and Adam.",
     "thumbnail": "GRADIENT DESCENT",
     "accent": "#ffb8ce",
     "members": [
@@ -65,7 +76,10 @@
       "momentum",
       "AdaGrad",
       "RMSProp",
-      "Adam optimizer"
+      "Adam optimizer",
+      "경사하강법",
+      "학습률",
+      "최적화"
     ],
     "hashtags": [
       "#STEMPOP",
@@ -74,14 +88,14 @@
     ],
     "made_for_kids": false,
     "ko": {
-      "title": "STEM POP – 경사하강법 (공식 MV)",
-      "description": "보미와 설이 손실 지형을 걸으며 학습률, 모멘텀, Adam을 무대에서 보여줍니다.\n\nSTEM POP • https://github.com/SeojinSeojin/stem-virtual-idols"
+      "title": "경사하강법: 학습률, SGD, 모멘텀, Adam | K-pop",
+      "description": "경사하강법과 지역 최솟값, 학습률, SGD, 모멘텀, AdaGrad, RMSProp, Adam을 노래로 정리합니다.\n\n출연: BOMI, SEOL\n음악: STEM POP (Suno AI) | 3D 애니메이션: Three.js / VRM\n프로젝트: https://github.com/SeojinSeojin/stem-virtual-idols\n\n#STEMPOP #Kpop #GradientDescent"
     }
   },
   "gradient-descent-valley": {
-    "title": "Why am I learning gradient descent from idols?",
-    "description": "Being downhill feels great until it is the wrong valley. Watch SEOL and BOMI act out a local minimum and change their step size to the learning-rate beat. Send this to your lab partner before your next optimization assignment.",
-    "thumbnail": "THE WRONG VALLEY",
+    "title": "Gradient Descent: Local Minima & Learning Rate | K-pop",
+    "description": "Gradient descent and the loss landscape: why step size matters and a zero gradient need not mean a global minimum.",
+    "thumbnail": "LOCAL MINIMA",
     "accent": "#ffb8ce",
     "members": [
       "BOMI",
@@ -91,7 +105,10 @@
       "gradient descent",
       "local minima",
       "learning rate",
-      "loss landscape"
+      "loss landscape",
+      "경사하강법",
+      "지역 최솟값",
+      "학습률"
     ],
     "hashtags": [
       "#STEMPOP",
@@ -99,12 +116,16 @@
       "#GradientDescent",
       "#Shorts"
     ],
-    "made_for_kids": false
+    "made_for_kids": false,
+    "ko": {
+      "title": "경사하강법: 지역 최솟값과 학습률 | K-pop",
+      "description": "손실 지형에서 경사하강법과 학습률의 역할, 기울기가 0이어도 전역 최솟값이 아닐 수 있는 이유를 노래합니다.\n\n출연: BOMI, SEOL\n음악: STEM POP (Suno AI) | 3D 애니메이션: Three.js / VRM\n프로젝트: https://github.com/SeojinSeojin/stem-virtual-idols\n\n#STEMPOP #Kpop #GradientDescent #Shorts"
+    }
   },
   "next-token-finale": {
-    "title": "What happens after pretraining? STEM POP sings RLHF",
-    "description": "The archive gives way to a reasoning maze. This hook sings how human preferences can train a reward model and help refine an LLM’s behavior. Replay it and listen for the preference comparison.",
-    "thumbnail": "AFTER PRETRAINING",
+    "title": "RLHF & Reasoning: How LLMs Learn from Feedback | K-pop",
+    "description": "A short song about human preference comparisons, reward models, policy refinement and reasoning training in LLMs.",
+    "thumbnail": "RLHF",
     "accent": "#92ecff",
     "members": [
       "BOMI",
@@ -114,7 +135,9 @@
       "RLHF",
       "human feedback",
       "reward model",
-      "language model training"
+      "language model training",
+      "인간 피드백",
+      "보상 모델"
     ],
     "hashtags": [
       "#STEMPOP",
@@ -122,11 +145,15 @@
       "#Rlhf",
       "#Shorts"
     ],
-    "made_for_kids": false
+    "made_for_kids": false,
+    "ko": {
+      "title": "RLHF와 추론: LLM은 피드백으로 어떻게 학습할까? | K-pop",
+      "description": "사람의 선호 비교, 보상 모델, 정책 개선과 추론 학습을 다룬 LLM 교육 음악입니다.\n\n출연: BOMI, SEOL\n음악: STEM POP (Suno AI) | 3D 애니메이션: Three.js / VRM\n프로젝트: https://github.com/SeojinSeojin/stem-virtual-idols\n\n#STEMPOP #Kpop #Rlhf #Shorts"
+    }
   },
   "backpropagation-mv": {
-    "title": "STEM POP – Backpropagation (Official MV) | Neural Networks & the Chain Rule",
-    "description": "Forward, backward, make a little change. BOMI and SEOL walk a neural network’s forward pass and trace the loss back through its layers with the chain rule. Stay for the garden finale and tell us which lyric finally made gradients stick.",
+    "title": "Backpropagation: Neural Networks & the Chain Rule | K-pop",
+    "description": "A musical overview of backpropagation, forward propagation, loss, the chain rule and neural network training.",
     "thumbnail": "BACKPROPAGATION",
     "accent": "#ffb8ce",
     "members": [
@@ -138,7 +165,10 @@
       "neural networks",
       "chain rule",
       "gradient descent",
-      "overfitting"
+      "overfitting",
+      "역전파",
+      "딥러닝",
+      "연쇄법칙"
     ],
     "hashtags": [
       "#STEMPOP",
@@ -147,13 +177,13 @@
     ],
     "made_for_kids": false,
     "ko": {
-      "title": "STEM POP – 역전파 (공식 MV)",
-      "description": "순전파와 손실부터 연쇄법칙까지, 보미와 설이 신경망의 학습 과정을 춤으로 보여줍니다.\n\nSTEM POP • https://github.com/SeojinSeojin/stem-virtual-idols"
+      "title": "역전파 알고리즘: 신경망과 연쇄법칙 | K-pop",
+      "description": "순전파, 손실 함수, 연쇄법칙, 역전파를 통해 신경망이 학습하는 원리를 노래로 정리합니다.\n\n출연: BOMI, SEOL\n음악: STEM POP (Suno AI) | 3D 애니메이션: Three.js / VRM\n프로젝트: https://github.com/SeojinSeojin/stem-virtual-idols\n\n#STEMPOP #Kpop #Backpropagation"
     }
   },
   "backpropagation-hook": {
-    "title": "Backpropagation but it's a K-pop song",
-    "description": "Forward for the prediction, backward for the gradients. BOMI and SEOL put the neural-network training loop into a chorus you can take into office hours. Try singing the two passes in order.",
+    "title": "Backpropagation: Forward Pass & Gradients | K-pop",
+    "description": "Forward propagation and backward gradient computation, set to a K-pop chorus.",
     "thumbnail": "FORWARD / BACKWARD",
     "accent": "#ffb8ce",
     "members": [
@@ -164,7 +194,10 @@
       "backpropagation",
       "forward pass",
       "chain rule",
-      "neural networks"
+      "neural networks",
+      "역전파",
+      "순전파",
+      "신경망"
     ],
     "hashtags": [
       "#STEMPOP",
@@ -172,12 +205,16 @@
       "#Backpropagation",
       "#Shorts"
     ],
-    "made_for_kids": false
+    "made_for_kids": false,
+    "ko": {
+      "title": "역전파와 순전파: 신경망의 기울기 계산 | K-pop",
+      "description": "신경망의 순전파와 역전파를 후렴으로 기억할 수 있도록 만든 교육 음악입니다.\n\n출연: BOMI, SEOL\n음악: STEM POP (Suno AI) | 3D 애니메이션: Three.js / VRM\n프로젝트: https://github.com/SeojinSeojin/stem-virtual-idols\n\n#STEMPOP #Kpop #Backpropagation #Shorts"
+    }
   },
   "gradient-descent-optimizers": {
-    "title": "The K-pop hook that goes from SGD to Adam",
-    "description": "Momentum carries speed, AdaGrad accumulates squared gradients, and Adam tracks two moving estimates. BOMI and SEOL pack a tour of optimizers into one summit-stage payoff. Pick the optimizer you’d put in the next chorus.",
-    "thumbnail": "FROM SGD TO ADAM",
+    "title": "Machine Learning Optimizers: SGD, Momentum & Adam | K-pop",
+    "description": "A musical comparison of SGD, Momentum, AdaGrad, RMSProp and Adam.",
+    "thumbnail": "SGD TO ADAM",
     "accent": "#ffb8ce",
     "members": [
       "BOMI",
@@ -188,7 +225,10 @@
       "Adam optimizer",
       "RMSProp",
       "SGD",
-      "momentum"
+      "momentum",
+      "경사하강법",
+      "옵티마이저",
+      "최적화 알고리즘"
     ],
     "hashtags": [
       "#STEMPOP",
@@ -196,11 +236,15 @@
       "#GradientDescent",
       "#Shorts"
     ],
-    "made_for_kids": false
+    "made_for_kids": false,
+    "ko": {
+      "title": "머신러닝 최적화: SGD, 모멘텀, AdaGrad, RMSProp, Adam | K-pop",
+      "description": "SGD부터 모멘텀, AdaGrad, RMSProp, Adam까지 머신러닝 옵티마이저의 핵심 아이디어를 노래합니다.\n\n출연: BOMI, SEOL\n음악: STEM POP (Suno AI) | 3D 애니메이션: Three.js / VRM\n프로젝트: https://github.com/SeojinSeojin/stem-virtual-idols\n\n#STEMPOP #Kpop #GradientDescent #Shorts"
+    }
   },
   "attention-mv": {
-    "title": "STEM POP – Attention (Official MV) | Query, Key, Value",
-    "description": "In a library of glowing tokens, BOMI and SEOL sing about how queries and keys score relevance, then use those scores to mix values. Watch the attention weights change on the board, and tell us which token caught your eye.",
+    "title": "Transformer Attention: Query, Key, Value & Softmax | K-pop",
+    "description": "A song about the attention mechanism in Transformers: query-key relevance, attention weights, softmax and values.",
     "thumbnail": "ATTENTION",
     "accent": "#92ecff",
     "members": [
@@ -212,7 +256,10 @@
       "query key value",
       "transformers",
       "softmax",
-      "layer normalization"
+      "layer normalization",
+      "트랜스포머",
+      "어텐션 메커니즘",
+      "셀프 어텐션"
     ],
     "hashtags": [
       "#STEMPOP",
@@ -221,13 +268,13 @@
     ],
     "made_for_kids": false,
     "ko": {
-      "title": "STEM POP – 어텐션 (공식 MV)",
-      "description": "빛나는 토큰 도서관에서 보미와 설이 쿼리, 키, 값과 소프트맥스를 노래합니다.\n\nSTEM POP • https://github.com/SeojinSeojin/stem-virtual-idols"
+      "title": "트랜스포머 어텐션 메커니즘: Query, Key, Value | K-pop",
+      "description": "트랜스포머의 어텐션 메커니즘, 쿼리·키·값(QKV), 소프트맥스와 어텐션 가중치를 노래로 설명합니다.\n\n출연: BOMI, SEOL\n음악: STEM POP (Suno AI) | 3D 애니메이션: Three.js / VRM\n프로젝트: https://github.com/SeojinSeojin/stem-virtual-idols\n\n#STEMPOP #Kpop #AttentionMechanism"
     }
   },
   "reinforcement-learning-mv": {
-    "title": "STEM POP – Reinforcement Learning (Official MV) | The Bellman Equation",
-    "description": "A wrong door, a better route, and four idols chasing the long-term return. Follow Reward City from state, action, and reward to the Bellman equation and ε-greedy exploration. Which door would you try first?",
+    "title": "Reinforcement Learning: Policy, Return & Bellman Equation | K-pop",
+    "description": "A song covering reinforcement learning fundamentals: state, action, reward, policy, discounted return, value functions, the Bellman equation and exploration.",
     "thumbnail": "REINFORCEMENT\nLEARNING",
     "accent": "#ffdd9b",
     "members": [
@@ -242,19 +289,27 @@
       "epsilon greedy",
       "policy",
       "return",
-      "exploration"
+      "exploration",
+      "강화학습",
+      "벨만 방정식",
+      "가치 함수",
+      "Q함수"
     ],
     "hashtags": [
       "#STEMPOP",
       "#Kpop",
       "#ReinforcementLearning"
     ],
-    "made_for_kids": false
+    "made_for_kids": false,
+    "ko": {
+      "title": "강화학습: 정책, 리턴, Q함수와 벨만 방정식 | K-pop",
+      "description": "강화학습의 상태, 행동, 보상, 정책, 할인된 리턴, 가치 함수, Q함수, 벨만 방정식, 탐험과 활용을 노래로 정리합니다.\n\n출연: BOMI, SEOL, HAEON, YUL\n음악: STEM POP (Suno AI) | 3D 애니메이션: Three.js / VRM\n프로젝트: https://github.com/SeojinSeojin/stem-virtual-idols\n\n#STEMPOP #Kpop #ReinforcementLearning"
+    }
   },
   "rl-dance-duo-mv": {
-    "title": "STEM POP – Reinforcement Learning (HAEON & YUL Performance MV)",
-    "description": "HAEON takes the risky route and YUL helps him read the grid. This duet follows their route to the Reward Vault while the song introduces policy, discounted return, and the Bellman equation. Watch for the checkpoint handoff.",
-    "thumbnail": "HAEON × YUL",
+    "title": "Reinforcement Learning: Return & Bellman Equation | K-pop Duet",
+    "description": "HAEON and YUL perform a song about reinforcement learning, including policies, discounted returns, Q-values and the Bellman equation.",
+    "thumbnail": "REINFORCEMENT\nLEARNING",
     "accent": "#ffdd9b",
     "members": [
       "HAEON",
@@ -263,21 +318,26 @@
     "keywords": [
       "reinforcement learning",
       "Bellman equation",
-      "HAEON",
-      "YUL",
-      "K-pop performance"
+      "K-pop performance",
+      "강화학습",
+      "리턴",
+      "벨만 방정식"
     ],
     "hashtags": [
       "#STEMPOP",
       "#Kpop",
       "#ReinforcementLearning"
     ],
-    "made_for_kids": false
+    "made_for_kids": false,
+    "ko": {
+      "title": "강화학습: 리턴과 벨만 방정식 | 남돌 듀엣",
+      "description": "하온과 율의 듀엣으로 듣는 강화학습. 정책, 할인된 리턴, Q함수와 벨만 방정식을 다룹니다.\n\n출연: HAEON, YUL\n음악: STEM POP (Suno AI) | 3D 애니메이션: Three.js / VRM\n프로젝트: https://github.com/SeojinSeojin/stem-virtual-idols\n\n#STEMPOP #Kpop #ReinforcementLearning"
+    }
   },
   "rl-explore": {
-    "title": "When the K-pop group has to explore the state space",
-    "description": "Reward City’s first route ends at the wrong door. Follow the group from state and action to policy and Q-values. Would you take the familiar route or try a new action?",
-    "thumbnail": "EXPLORE THE MAP",
+    "title": "Reinforcement Learning: Exploration vs. Exploitation | K-pop",
+    "description": "A short reinforcement learning song about exploration, exploitation, state, action and policy.",
+    "thumbnail": "EXPLORE / EXPLOIT",
     "accent": "#ffdd9b",
     "members": [
       "BOMI",
@@ -289,7 +349,10 @@
       "reinforcement learning",
       "exploration",
       "policy",
-      "Q values"
+      "Q values",
+      "강화학습",
+      "탐험과 활용",
+      "정책"
     ],
     "hashtags": [
       "#STEMPOP",
@@ -297,12 +360,16 @@
       "#ReinforcementLearning",
       "#Shorts"
     ],
-    "made_for_kids": false
+    "made_for_kids": false,
+    "ko": {
+      "title": "강화학습: 탐험과 활용 (Exploration vs. Exploitation) | K-pop",
+      "description": "강화학습의 탐험과 활용, 상태, 행동, 정책을 노래로 표현합니다.\n\n출연: BOMI, SEOL, HAEON, YUL\n음악: STEM POP (Suno AI) | 3D 애니메이션: Three.js / VRM\n프로젝트: https://github.com/SeojinSeojin/stem-virtual-idols\n\n#STEMPOP #Kpop #ReinforcementLearning #Shorts"
+    }
   },
   "rl-duo-return": {
-    "title": "HAEON & YUL turn the Bellman equation into a K-pop hook",
-    "description": "HAEON and YUL hit the Bellman drop, break out of the familiar route, and save the payoff for the vault. The lyric is about weighing immediate reward against what comes next. Watch for YUL on the reward hit.",
-    "thumbnail": "HAEON × YUL",
+    "title": "Reinforcement Learning: Bellman Equation & Return | K-pop Duet",
+    "description": "A duet about the Bellman equation, exploration and delayed rewards in reinforcement learning.",
+    "thumbnail": "BELLMAN EQUATION",
     "accent": "#ffdd9b",
     "members": [
       "HAEON",
@@ -312,8 +379,9 @@
       "Bellman equation",
       "discounted return",
       "reinforcement learning",
-      "HAEON",
-      "YUL"
+      "강화학습",
+      "벨만 방정식",
+      "리턴"
     ],
     "hashtags": [
       "#STEMPOP",
@@ -321,12 +389,16 @@
       "#BellmanEquation",
       "#Shorts"
     ],
-    "made_for_kids": false
+    "made_for_kids": false,
+    "ko": {
+      "title": "강화학습: 벨만 방정식과 리턴 | 남돌 듀엣",
+      "description": "벨만 방정식과 탐험, 지연 보상, 장기 리턴을 다룬 강화학습 듀엣입니다.\n\n출연: HAEON, YUL\n음악: STEM POP (Suno AI) | 3D 애니메이션: Three.js / VRM\n프로젝트: https://github.com/SeojinSeojin/stem-virtual-idols\n\n#STEMPOP #Kpop #BellmanEquation #Shorts"
+    }
   },
   "rl-return": {
-    "title": "The Bellman equation gets its own K-pop drop",
-    "description": "The Bellman hit leads straight into ε-greedy exploration and a delayed reward. If the last reward is worth the detour, which route should the agent learn? Back it up and catch the chorus again.",
-    "thumbnail": "THE BELLMAN DROP",
+    "title": "Reinforcement Learning: Bellman Equation & Epsilon-Greedy | K-pop",
+    "description": "A short song about the Bellman equation, epsilon-greedy exploration and delayed rewards.",
+    "thumbnail": "BELLMAN EQUATION",
     "accent": "#ffdd9b",
     "members": [
       "BOMI",
@@ -338,7 +410,10 @@
       "Bellman equation",
       "epsilon greedy",
       "delayed reward",
-      "reinforcement learning"
+      "reinforcement learning",
+      "강화학습",
+      "벨만 방정식",
+      "엡실론 그리디"
     ],
     "hashtags": [
       "#STEMPOP",
@@ -346,29 +421,38 @@
       "#BellmanEquation",
       "#Shorts"
     ],
-    "made_for_kids": false
+    "made_for_kids": false,
+    "ko": {
+      "title": "강화학습: 벨만 방정식과 엡실론 그리디 | K-pop",
+      "description": "강화학습의 벨만 방정식, 엡실론 그리디 탐험, 지연 보상을 노래로 기억합니다.\n\n출연: BOMI, SEOL, HAEON, YUL\n음악: STEM POP (Suno AI) | 3D 애니메이션: Three.js / VRM\n프로젝트: https://github.com/SeojinSeojin/stem-virtual-idols\n\n#STEMPOP #Kpop #BellmanEquation #Shorts"
+    }
   },
   "rl-duo-explore": {
-    "title": "HAEON tries the wrong door and YUL reads the grid",
-    "description": "HAEON explores and YUL helps turn the result into a plan. Their duet takes the first half of Reinforcement Learning from a failed action to the policy grid. Who would you trust to choose your next move?",
-    "thumbnail": "TAKE THE RISK",
+    "title": "Reinforcement Learning: State, Action & Policy | K-pop Duet",
+    "description": "A duet introducing exploration, states, actions and policies in reinforcement learning.",
+    "thumbnail": "STATE / ACTION",
     "accent": "#ffdd9b",
     "members": [
       "HAEON",
       "YUL"
     ],
     "keywords": [
-      "HAEON",
-      "YUL",
       "reinforcement learning",
-      "exploration versus exploitation"
+      "exploration versus exploitation",
+      "강화학습",
+      "상태 행동 보상",
+      "탐험"
     ],
     "hashtags": [
       "#STEMPOP",
       "#Kpop",
-      "#Haeon",
+      "#ReinforcementLearning",
       "#Shorts"
     ],
-    "made_for_kids": false
+    "made_for_kids": false,
+    "ko": {
+      "title": "강화학습: 상태, 행동, 정책과 탐험 | 남돌 듀엣",
+      "description": "하온과 율의 노래로 듣는 강화학습의 상태, 행동, 정책과 탐험입니다.\n\n출연: HAEON, YUL\n음악: STEM POP (Suno AI) | 3D 애니메이션: Three.js / VRM\n프로젝트: https://github.com/SeojinSeojin/stem-virtual-idols\n\n#STEMPOP #Kpop #ReinforcementLearning #Shorts"
+    }
   }
 }

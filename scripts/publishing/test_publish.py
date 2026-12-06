@@ -10,6 +10,8 @@ from publish import (TRACKS, calendar_slot, configure_publication, load, publish
                      publish_due_reissue, register_captions, release_slot, reschedule_launch)
 from youtube import APIError, YouTube
 
+from publish import sync_existing_metadata, METADATA_REVISION, video_body
+
 
 class PublishingTests(unittest.TestCase):
     def test_resumable_final_response_loss_probes_same_session(self):
@@ -144,6 +146,32 @@ class PublishingTests(unittest.TestCase):
         reschedule_launch(yt, journal, record, old, new, datetime(2026, 12, 4, 6, tzinfo=timezone.utc))
         yt.call.assert_not_called()
         self.assertEqual(record["publication_time"], new)
+
+    def test_metadata_migration_preserves_video_and_other_languages(self):
+        entry = load("releases.json")["approved"][0]
+        metadata = load("metadata.json")
+        marker = "stempop-sha256-" + entry["sha256"]
+        desired = video_body(entry, metadata[entry["id"]], marker)
+        record = {"youtube_video_id": "existing", "upload_status": "scheduled",
+                  "publication_time": "2099-01-01T00:00:00+00:00", "title": "old"}
+        journal = Mock(data={"videos": {entry["sha256"]: record}})
+        yt = Mock(channel="channel")
+        old = {"snippet": dict(desired["snippet"], channelId="channel", title="old"),
+               "localizations": {"es": {"title": "es", "description": "es"}}}
+        new = {"snippet": dict(desired["snippet"], channelId="channel"),
+               "localizations": dict(old["localizations"], **desired["localizations"])}
+        yt.call.side_effect = [{"items": [old]}, {}, {"items": [new]}]
+        sync_existing_metadata(yt, journal, {entry["id"]: entry}, metadata)
+        write = yt.call.call_args_list[1]
+        self.assertEqual(write.args[0], "PUT")
+        self.assertNotIn("status", write.args[2])
+        self.assertEqual(write.args[2]["localizations"]["es"], old["localizations"]["es"])
+        self.assertEqual(record["metadata_revision"], METADATA_REVISION)
+        self.assertEqual(record["publication_time"], "2099-01-01T00:00:00+00:00")
+        yt.upload.assert_not_called()
+        yt.call.reset_mock()
+        sync_existing_metadata(yt, journal, {entry["id"]: entry}, metadata)
+        yt.call.assert_not_called()
 
 
 if __name__ == "__main__":

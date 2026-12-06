@@ -46,6 +46,51 @@ def video_body(entry, metadata, marker):
     return body
 
 
+
+# One-time owner-approved search-first metadata migration. Keep other languages and
+# video status intact; do not re-upload or alter scheduled publication times.
+METADATA_REVISION = "2026-12-06-search-first-v1"
+
+
+def sync_existing_metadata(yt, journal, entries, metadata):
+    for entry in entries.values():
+        record = journal.data["videos"].get(entry["sha256"])
+        if (not record or not record.get("youtube_video_id")
+                or record.get("upload_status") not in {"ready", "scheduled", "runner_scheduled", "public"}
+                or record.get("metadata_revision") == METADATA_REVISION):
+            continue
+        vid = record["youtube_video_id"]
+        marker = "stempop-sha256-" + entry["sha256"]
+        items = yt.call("GET", "videos", id=vid, part="snippet,localizations").get("items", [])
+        if len(items) != 1 or items[0]["snippet"]["channelId"] != yt.channel:
+            raise ValueError("Cannot verify ownership for metadata migration")
+        current = items[0]
+        existing = current["snippet"]
+        if marker not in existing.get("tags", []):
+            raise ValueError("Cannot verify video checksum marker for metadata migration")
+        desired = video_body(entry, metadata[entry["id"]], marker)
+        snippet = desired["snippet"].copy()
+        for key in ("categoryId", "defaultAudioLanguage"):
+            if key in existing:
+                snippet[key] = existing[key]
+        localizations = dict(current.get("localizations", {}))
+        localizations.update(desired.get("localizations", {}))
+        if any(existing.get(k) != v for k, v in snippet.items()) or localizations != current.get("localizations", {}):
+            yt.call("PUT", "videos", {"id": vid, "snippet": snippet, "localizations": localizations},
+                    part="snippet,localizations", retry=False)
+            verified = yt.call("GET", "videos", id=vid, part="snippet,localizations").get("items", [])
+            if (len(verified) != 1
+                    or verified[0]["snippet"]["channelId"] != yt.channel
+                    or verified[0]["snippet"].get("title") != snippet["title"]
+                    or verified[0]["snippet"].get("description") != snippet["description"]
+                    or verified[0].get("localizations", {}).get("ko") != localizations.get("ko")):
+                raise ValueError("Metadata update not confirmed; retry the same video")
+        record["title"] = snippet["title"]
+        record["metadata_revision"] = METADATA_REVISION
+        journal.save()
+        print(f"{entry['id']}: search-first metadata verified")
+
+
 def calendar_slot(kind, schedule, records, now):
     zone = ZoneInfo(schedule["timezone"])
     slots = schedule["slots"][kind]
@@ -394,6 +439,7 @@ def main():
             if yt.video(record["youtube_video_id"])["status"]["privacyStatus"] == "public":
                 record["upload_status"] = "public"
                 journal.save()
+    sync_existing_metadata(yt, journal, entries, metadata)
     for entry in entries.values():
         record = records.get(entry["sha256"], {})
         if record.get("upload_status") in {"runner_scheduled", "scheduled", "public"}:
