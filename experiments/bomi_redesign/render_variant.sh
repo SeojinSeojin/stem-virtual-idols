@@ -16,7 +16,10 @@ X=experiments/bomi_redesign; O=output/design_exploration/bomi_beauty_redesign/$V
 import json, sys
 v, o = sys.argv[1:]
 spec = json.load(open("experiments/bomi_redesign/spec.json"))
-R = json.load(open("experiments/bomi_redesign/recipes.json"))["variants"][v]
+RV = json.load(open("experiments/bomi_redesign/recipes.json"))["variants"]
+# hd_<style>_s<seed> (HairDeck hair, experiments/bomi_hair/hairdeck_attach.py) renders with the recipe of hair_<style>
+# vh_<donor> (VRoid hair on V4, experiments/bomi_hair/vroid_transplant.py) and v4base render with the V4 recipe
+R = RV[v] if v in RV else (RV["hair_" + v.split("_")[1]] if v.startswith("hd_") else RV["V4"])
 spec["vrm"] = f"/{o}/bomi_{v}.vrm"
 spec["background"] = R.get("background", spec["background"])
 json.dump(spec, open(f"{o}/spec.json", "w"), indent=1)

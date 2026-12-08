@@ -154,5 +154,17 @@ Evidence paths are under `output/01-backpropagation/` and `output/02-attention/`
   fixed (iris recessed 1.2 mm), painted lower lashes removed. Boards: output/design_exploration/bomi_beauty_redesign/V4_*.jpg.
 - Rejected: layered eye-makeup looks (makeup.py), crown-fill strands on the current bob (wrong side at first; owner
   then asked for entirely new hairstyles).
-- Not verified: new hairstyles (hairgen.py not run; HairDeck / HairMesh / GBH reviewed, not run: GPU driver
-  mismatch on the first machine). Resume: docs/HANDOFF_BOMI_HAIR.md.
+- Rejected by owner: procedural hair (hairgen.py H1-H4) and HairDeck GPU hair cards (hd_H1_s0..s3); flat paper
+  strands, holes, low volume. Do not return to procedural hair generation.
+- Professional VRoid hair fitted on V4 (owner review pending, nothing finalized): VRoid Studio 2.14.0 runs headless on
+  the server (Wine 9.0 + Xvfb :77, vroid-mcp bridge v0.15.0 on 127.0.0.1:7811; setup under .tools/vroid, gitignored).
+  Donor VRMs (temporary default female + hairstyle, VRM 0.x, hair cross-section on) in
+  output/design_exploration/bomi_beauty_redesign/vroid_donors/: official HairSet 002/022/023/031 (VRoid guidelines:
+  commercial use + modification OK) and Healthy Bob 01/02 by Bultmehr (BOOTH 7013317: personal commercial/YouTube OK,
+  modification OK, no redistribution). experiments/bomi_hair/vroid_transplant.py moves only the hair mesh + spring
+  chains (ops.transplant, new copy_chain filter for J_Sec_Hair* chains) and the scalp texture onto a copy of V4,
+  bright milk-tea brown root->tip ombre; face/eyes/lashes/makeup/body untouched -> vh_<donor>/. 5-view Blender
+  renders inspected: 023/031/002/022 clean (no scalp gaps, full volume; tiny dark speck at the upper-left rear of
+  023/031 to check); Healthy Bob has a crown gap + jagged top-back edge (hairline texture not applied) - not ready.
+  Spring-bone motion not yet tested. Review page https://claude.ai/artifact/Qzp13SU54Vj7tsuaez7zhn; backup release
+  bomi-vroid-hair-20261208. Wavy Bob (BOOTH 2885128, old hair_presets format) not loadable via the bridge.
