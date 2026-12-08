@@ -62,6 +62,78 @@ def transplant_hair(g, donor_path, exclude=("HAIR_03",)):
     return "ID_Hair", len(keep)
 
 
+def crown_fill(g, mesh, C):
+    """Real hair coverage for a centre-part crown (owner: crown looked bald / split). VRoid bob locks all grow from
+    one whorl point and taper to thin roots, so between the front locks wedge-shaped gaps open near the crown and the
+    head shows through. Add filler strands: copies of the front-top locks (same material, UVs and skin weights, so
+    they move with the head and the hair springs), cropped to the crown region, widened toward the root where the
+    gaps are, fanned sideways in two mirrored copies to cover the gaps between neighbours, and lifted along the
+    normal so they lie on top of the originals."""
+    m = g.j["meshes"][g.mesh_index(mesh)]
+    geo = [prim_geometry(g, p) for p in m["primitives"]]
+    fz = C.get("front_sign", -1)                                       # VRoid VRM0: the face looks toward -z
+    allP = np.concatenate([q[0] for q in geo])
+    zc = np.median(allP[:, 2])
+    sel = [i for i, q in enumerate(geo) if (q[0][:, 2].mean() - zc) * fz > C.get("front_dz", 0.02)
+           and abs(q[0][:, 0].mean()) < C.get("max_x", 0.08)]
+    fP = np.concatenate([geo[i][0] for i in sel])
+    whorl = fP[fP[:, 1] > fP[:, 1].max() - 0.006].mean(0)               # where the front locks part / take root
+    reach, added = C.get("reach", 0.12), 0
+    ss = lambda a, b, x: (lambda t: t * t * (3 - 2 * t))(np.clip((x - a) / (b - a), 0, 1))
+    for i in sel:
+        P, N, UV, J, W, I = geo[i]
+        d = np.linalg.norm(P - whorl, axis=1)
+        front_ok = (P[:, 2] - whorl[2]) * fz > -C.get("behind", 0.004)   # front of the parting only (never the back crown)
+        keep = ((d[I] < reach) & front_ok[I]).all(1)
+        if keep.sum() < 4:
+            continue
+        r = ss(0.004, 0.022, d) * ss(reach * 0.9, 0.045, d)           # 0 at the whorl, full 2-5 cm out (the gaps), 0 at the crop
+        bins = np.clip((d / 0.01).astype(int), 0, 40)                  # lock centre line by distance band
+        xc = np.array([P[bins == k, 0].mean() if (bins == k).any() else 0 for k in range(41)])[bins]
+        centre = whorl - np.array([0, C.get("head_r", 0.105), 0])
+        mid_x = P[:, 0].mean()
+        sides = [-np.sign(mid_x)] if abs(mid_x) > C.get("fan_both_x", 0.012) else [-1, 1]   # fan toward the part line
+        for side in sides:
+            Q = P.copy()
+            Q[:, 0] = xc + (P[:, 0] - xc) * (1 + C.get("widen", 0.8) * r) + side * C.get("shift", 0.007) * r
+            rad0 = np.linalg.norm(P - centre, axis=1)
+            Q = centre + (Q - centre) * (rad0 / np.linalg.norm(Q - centre, axis=1))[:, None]   # stay on the scalp
+            Q += N * (C.get("lift", 0.0012) * (0.4 + 0.6 * r))[:, None]
+            tri = I[keep]
+            used = np.unique(tri)
+            remap = -np.ones(len(P), np.int64)
+            remap[used] = np.arange(len(used))
+            prim = {"attributes": {"POSITION": g.add_acc(Q[used].astype(np.float32), minmax=True),
+                                   "NORMAL": g.add_acc(N[used].astype(np.float32)),
+                                   "TEXCOORD_0": g.add_acc(UV[used].astype(np.float32)),
+                                   "JOINTS_0": g.add_acc(J[used].astype(np.uint16)),
+                                   "WEIGHTS_0": g.add_acc(W[used].astype(np.float32))},
+                    "indices": g.add_acc(remap[tri].reshape(-1).astype(np.uint32)),
+                    "material": m["primitives"][i]["material"], "mode": 4}
+            m["primitives"].append(prim)
+            added += 1
+        lo, hi = C.get("bridge_x", [0.03, 0.07])
+        if lo < abs(P[:, 0].mean()) < hi:          # part bridge: copies of the curtain locks either side of the part, pulled to the midline
+            rb = ss(0.0, 0.015, d) * ss(reach, 0.06, d)
+            for k in C.get("bridge", [0.5, 0.9]):
+                Q = P.copy()
+                Q[:, 0] = P[:, 0] * (1 - k * rb)
+                Q += N * (C.get("lift", 0.0012) * 1.6 * (0.3 + 0.7 * rb))[:, None]
+                tri = I[keep]
+                used = np.unique(tri)
+                remap = -np.ones(len(P), np.int64)
+                remap[used] = np.arange(len(used))
+                m["primitives"].append({"attributes": {"POSITION": g.add_acc(Q[used].astype(np.float32), minmax=True),
+                                                       "NORMAL": g.add_acc(N[used].astype(np.float32)),
+                                                       "TEXCOORD_0": g.add_acc(UV[used].astype(np.float32)),
+                                                       "JOINTS_0": g.add_acc(J[used].astype(np.uint16)),
+                                                       "WEIGHTS_0": g.add_acc(W[used].astype(np.float32))},
+                                        "indices": g.add_acc(remap[tri].reshape(-1).astype(np.uint32)),
+                                        "material": m["primitives"][i]["material"], "mode": 4})
+                added += 1
+    return {"whorl": whorl.round(4).tolist(), "source_locks": sel, "filler_prims": added}
+
+
 def recolor_hair(g, stops, shade, gamma=1.0):
     cache, done = {}, []
     for mi in used_materials(g):
@@ -205,6 +277,8 @@ def build(vid, R, out_root):
         rep["hair_transplant"] = {"donor": H["donor"], "locks": n}
     if H.get("stops"):
         rep["hair_recolor"] = recolor_hair(g, H["stops"], H.get("shade", "#7a4a35"), H.get("gamma", 1.0))
+    if R.get("crown_fill") is not None:
+        rep["crown_fill"] = crown_fill(g, R["crown_fill"].get("mesh", "ID_Bob"), R["crown_fill"])
     if H.get("scalp"):   # flat mid hair tone on the scalp shell, so a parting never shows a pale patch
         for mi in used_materials(g):
             if "HairBack" in g.j["materials"][mi]["name"]:

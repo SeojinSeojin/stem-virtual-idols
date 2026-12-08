@@ -197,7 +197,7 @@ def hair_warp_factory(P, pos, head_c, top, bottom):
         p[:, 0] = head_c[0] + rel[:, 0] * k
         p[:, 2] = head_c[2] + rel[:, 2] * k
         p[:, 1] += P["hair_crown_lift"] * sstep(0.6, 1.0, h) * (1 - front_top)
-        if P.get("part_close"):   # close the centre-part V at the crown (front-top locks pulled to the midline)
+        if P.get("part_close"):   # close the centre-part V above the forehead (front-top locks pulled to the midline; face is -z)
             front = sstep(head_c[2] + 0.01, head_c[2] - 0.05, p[:, 2])
             centre = sstep(P.get("part_width", 0.07), 0.0, np.abs(p[:, 0]))
             w = front * centre * sstep(0.3, 0.85, h)
