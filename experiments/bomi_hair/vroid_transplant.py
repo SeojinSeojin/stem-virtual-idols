@@ -35,8 +35,8 @@ BASE = os.path.join(OUT, "V4/bomi_V4.vrm")
 DONORS = os.path.join(OUT, "vroid_donors")
 
 # bright brown with gradations, root -> tip (owner, 2026-12-08)
-OMBRE = [(0.0, "#4d3226"), (0.22, "#76543f"), (0.55, "#9e7a5f"), (0.85, "#c2a083"), (1.0, "#d3b598")]   # v2: less orange
-SCALP = [(0.0, "#46302a"), (1.0, "#6e5040")]
+OMBRE = [(0.0, "#7a5844"), (0.25, "#8f6c54"), (0.55, "#a8856a"), (0.85, "#c4a387"), (1.0, "#d3b598")]   # v3: lighter roots (owner: dark side too dark)
+SCALP = [(0.0, "#6a4c3c"), (1.0, "#8a6a55")]
 SHADE = "#d2b0a6"          # MToon shade multiplier (warm, like V4's hair_shade)
 OUTLINE = "#5c3a26"
 
@@ -55,8 +55,11 @@ def ombre(img, stops, detail=0.45):
     op = a[..., 3] > 0.05
     lo, hi = (np.percentile(L[op], 2), np.percentile(L[op], 99.5)) if op.any() else (0.0, 1.0)
     Ln = np.clip((L - lo) / max(hi - lo, 1e-6), 0, 1)
+    # keep only strand detail: remove each row's mean so the source texture's own dark root band does not survive
+    rm = np.array([Ln[r][op[r]].mean() if op[r].any() else 0.5 for r in range(H)])
+    D = np.clip(Ln - rm[:, None], -0.5, 0.5)
     base = ramp(stops, (np.arange(H) + 0.5) / H)[:, None, :]
-    out = base * ((1 - detail) + 2 * detail * Ln[..., None])
+    out = base * (1 + 2 * detail * D[..., None])
     out = np.clip(out, 0, 1)
     return Image.fromarray((np.concatenate([out, a[..., 3:]], -1) * 255 + 0.5).astype(np.uint8), "RGBA")
 
