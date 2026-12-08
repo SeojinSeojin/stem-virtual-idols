@@ -56,3 +56,12 @@ backups/
 output/**/chunks_*/
 .claude/skills/
 .agents/
+# BOMI pipeline experiment: binaries stay out of Git (backed up to the private artifacts repo)
+output/experiments/**/*.vrm
+output/experiments/**/*.glb
+output/experiments/**/*.blend
+output/experiments/**/*.blend1
+output/experiments/**/*.jpg
+output/experiments/**/*.webp
+output/experiments/**/*.exr
+output/experiments/**/bake*.json
