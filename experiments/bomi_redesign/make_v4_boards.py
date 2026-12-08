@@ -2,7 +2,7 @@
 """V4 targeted-refinement before/after boards (same bake, cameras and Blender look for both columns).
   .venv/bin/python experiments/bomi_redesign/make_v4_boards.py
 Before = V4_orig (the version the owner picked); after = V4 (deeper iris, pupil 97% + darker core, closed-lid crease
-removed, fuller lower lashes, iris recessed 1.2 mm, centre-part closed + scalp tint)."""
+removed, iris recessed 1.2 mm, centre-part closed + scalp tint)."""
 import os
 from PIL import Image, ImageDraw, ImageFont
 
@@ -42,7 +42,7 @@ def board(name, title, sub, rows, crop=None, cw=760):
 
 eye_crop = (0, 250, 1080, 830)
 board("eyes_before_after", "BOMI V4: eye refinement",
-      "Deeper amber iris, pupil 97% with a darker centre, crease line removed from the lid, fuller lower lashes. Blender EEVEE, same light.",
+      "Deeper amber iris, pupil 97% with a darker centre, crease line removed from the lid, painted lower lashes removed. Blender EEVEE, same light.",
       [("eyes_ecu", "Open"), ("eyes_half", "Half-closed"), ("eyes_closed_ecu", "Closed (smile)")], crop=eye_crop)
 board("lids_gaze_before_after", "BOMI V4: closed lids and downward gaze",
       "The wavy closed-lid wrinkle was a painted crease line folded by the blink morph; the arc in the down gaze was the iris mesh poking through the lid.",

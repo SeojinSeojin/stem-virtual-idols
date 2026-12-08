@@ -736,9 +736,7 @@
     "rimB_hex": "#fff0d8"
    },
    "eye_refine": {
-    "lower_n": 22,
-    "lower_len": 0.0135,
-    "lower_w": 1.6,
+    "lower_n": 0,
     "iris_recess": 0.0012
    }
   },
