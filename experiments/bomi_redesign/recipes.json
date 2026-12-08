@@ -1,6 +1,43 @@
 {
  "note": "BOMI beauty redesign recipes. Colours are hex or linear-ish RGB 0-1 for makeup tints (multiplied into the face atlas). hue maps: [from_deg, to_deg, width_deg]. Donor models are licence-cleared VRoid samples (modification + commercial OK, assets/licenses.json).",
  "variants": {
+  "V0": {
+   "name": "Original",
+   "concept": "current BOMI (stage_dress) through the same pipeline, no design edits: the reference for every comparison",
+   "base": "assets/characters/bomi/outfits/stage_dress.vrm",
+   "face": {},
+   "hair": {},
+   "outfit": {
+    "shorts": [
+     "#1d1a33",
+     "#121022"
+    ]
+   },
+   "polish": {
+    "eye_scale": 1.0,
+    "eye_scale_y": 1.0,
+    "iris_scale": 1.0,
+    "vline": 0.0,
+    "chin_lift": 0.0,
+    "hair_volume": 1.0,
+    "hair_crown_lift": 0.0,
+    "hair_curl": 0.0,
+    "iris_mode": "none",
+    "highlight_mode": "none",
+    "makeup": false
+   },
+   "background": {
+    "top": "#efe9f6",
+    "bottom": "#fbf8fd",
+    "floor": "#f1ecf5"
+   },
+   "shading": {
+    "ring": 0.0,
+    "glitter": 0.0,
+    "iris_glow": 0.0
+   },
+   "look": {}
+  },
   "V1": {
    "name": "Honey Pearl",
    "concept": "sweet glam: BOMI's own face and bob, polished. Honey-caramel bob with a glossy ring, peach-coral idol makeup with aegyo-sal and glossy lips, pearl and champagne dress with organza sleeves",
@@ -76,21 +113,10 @@
      0.62,
      0.6
     ],
-    "lips": 0.5,
-    "lips_rgb": [
-     0.92,
-     0.46,
-     0.48
-    ],
+    "lips": 0.55,
     "aegyo": 0.4,
     "lip_gloss": 0.65,
-    "lid_glitter": 0.7,
-    "iris_rgb": [
-     1.0,
-     0.74,
-     0.4
-    ],
-    "iris_amount": 0.6,
+    "lid_glitter": 0.25,
     "eyeline_color": [
      0.22,
      0.12,
@@ -100,7 +126,35 @@
      0.18,
      0.08,
      0.07
-    ]
+    ],
+    "iris_mode": "jewel",
+    "highlight_mode": "jewel",
+    "lip_mode": "gradient",
+    "lash_gamma": 1.0,
+    "liner_gamma": 1.0,
+    "highlight": 0.35,
+    "pearl": 0.5,
+    "cupid": 0.35,
+    "iris_palette": {
+     "ring": "#2b1710",
+     "outer": "#7a4320",
+     "mid": "#b06a2c",
+     "inner": "#5e3418",
+     "glow": "#ffc878",
+     "gold": "#f0c060",
+     "pupil": "#1c0d07"
+    },
+    "lip_inner": [
+     0.9,
+     0.42,
+     0.42
+    ],
+    "lip_outer": [
+     0.99,
+     0.74,
+     0.7
+    ],
+    "makeup": false
    },
    "background": {
     "top": "#f3ece4",
@@ -152,7 +206,8 @@
     "key_col_hex": "#fff1e2",
     "rimA_hex": "#ffd6b8",
     "rimB_hex": "#fff2dc"
-   }
+   },
+   "makeup_look": "peach_moonlight"
   },
   "V2": {
    "name": "Rose Gold Muse",
@@ -164,9 +219,7 @@
     "textures": [
      "FaceEyeline",
      "FaceEyelash",
-     "FaceBrow",
-     "EyeIris",
-     "EyeHighlight"
+     "FaceBrow"
     ]
    },
    "hair": {
@@ -198,17 +251,17 @@
     "maps": [
      [
       315,
-      15,
+      352,
       50
      ],
      [
       280,
-      22,
-      40
+      345,
+      45
      ]
     ],
-    "sat": 0.75,
-    "lift": 0.0,
+    "sat": 0.7,
+    "lift": 0.05,
     "sparkle": "#ffd0c0",
     "shorts": [
      "#2a1a1e",
@@ -243,20 +296,9 @@
      0.62
     ],
     "lips": 0.6,
-    "lips_rgb": [
-     0.82,
-     0.32,
-     0.4
-    ],
     "aegyo": 0.3,
     "lip_gloss": 0.7,
-    "lid_glitter": 0.8,
-    "iris_rgb": [
-     0.95,
-     0.6,
-     0.4
-    ],
-    "iris_amount": 0.5,
+    "lid_glitter": 0.25,
     "eyeline_color": [
      0.12,
      0.06,
@@ -266,7 +308,35 @@
      0.1,
      0.05,
      0.05
-    ]
+    ],
+    "iris_mode": "jewel",
+    "highlight_mode": "jewel",
+    "lip_mode": "gradient",
+    "lash_gamma": 1.0,
+    "liner_gamma": 1.0,
+    "highlight": 0.35,
+    "pearl": 0.5,
+    "cupid": 0.35,
+    "iris_palette": {
+     "ring": "#241214",
+     "outer": "#6a3326",
+     "mid": "#9c5538",
+     "inner": "#4e2a1e",
+     "glow": "#ffb48a",
+     "gold": "#e8a870",
+     "pupil": "#170a08"
+    },
+    "lip_inner": [
+     0.8,
+     0.3,
+     0.38
+    ],
+    "lip_outer": [
+     0.96,
+     0.7,
+     0.72
+    ],
+    "makeup": false
    },
    "background": {
     "top": "#f6e3e6",
@@ -312,7 +382,8 @@
     "key_col_hex": "#fff0ec",
     "rimA_hex": "#ffb8c0",
     "rimB_hex": "#ffe0c8"
-   }
+   },
+   "makeup_look": "rose_quartz"
   },
   "V3": {
    "name": "Lavender Dream",
@@ -330,22 +401,23 @@
     "stops": [
      [
       0,
-      "#2f2430"
+      "#5a4658"
      ],
      [
-      0.4,
-      "#6e5466"
+      0.35,
+      "#8f7487"
      ],
      [
-      0.75,
-      "#a8899a"
+      0.7,
+      "#c3a8b8"
      ],
      [
       1,
-      "#e9d8e2"
+      "#f1e4ec"
      ]
     ],
-    "shade": "#7a5a72"
+    "shade": "#9a7c90",
+    "gamma": 0.75
    },
    "outfit": {
     "maps": [
@@ -396,21 +468,10 @@
      0.64,
      0.72
     ],
-    "lips": 0.42,
-    "lips_rgb": [
-     0.94,
-     0.55,
-     0.62
-    ],
+    "lips": 0.5,
     "aegyo": 0.45,
     "lip_gloss": 0.7,
-    "lid_glitter": 0.9,
-    "iris_rgb": [
-     0.92,
-     0.66,
-     0.62
-    ],
-    "iris_amount": 0.5,
+    "lid_glitter": 0.25,
     "eyeline_color": [
      0.2,
      0.12,
@@ -420,7 +481,35 @@
      0.16,
      0.09,
      0.11
-    ]
+    ],
+    "iris_mode": "jewel",
+    "highlight_mode": "jewel",
+    "lip_mode": "gradient",
+    "lash_gamma": 1.0,
+    "liner_gamma": 1.0,
+    "highlight": 0.35,
+    "pearl": 0.5,
+    "cupid": 0.35,
+    "iris_palette": {
+     "ring": "#2a1826",
+     "outer": "#6e4254",
+     "mid": "#a2706a",
+     "inner": "#57363a",
+     "glow": "#ffc3a8",
+     "gold": "#e9c08a",
+     "pupil": "#1a0d12"
+    },
+    "lip_inner": [
+     0.9,
+     0.45,
+     0.55
+    ],
+    "lip_outer": [
+     0.99,
+     0.76,
+     0.8
+    ],
+    "makeup": false
    },
    "background": {
     "top": "#ebe4f6",
@@ -472,10 +561,189 @@
     "key_col_hex": "#fbf2ff",
     "rimA_hex": "#e0c8ff",
     "rimB_hex": "#c8e8ff"
-   }
+   },
+   "makeup_look": "amethyst_veil"
   },
   "V4": {
    "name": "Champagne Diva",
+   "concept": "chic stage diva: AvatarSample-F face geometry (sleeker, more mature) under BOMI's own eye art, a sleek glossy chocolate bob, bronze-gold lid shimmer and a deep rose lip, black and champagne-gold crystal stage suit",
+   "base": "assets/characters/bomi/outfits/cyber_suit.vrm",
+   "face": {
+    "src": "assets/characters/vita/model.vrm",
+    "amount": 0.8
+   },
+   "hair": {
+    "stops": [
+     [
+      0,
+      "#1e0f0b"
+     ],
+     [
+      0.45,
+      "#4a2618"
+     ],
+     [
+      0.8,
+      "#7a4a32"
+     ],
+     [
+      1,
+      "#d0a07c"
+     ]
+    ],
+    "shade": "#5a3020",
+    "scalp": "#4a2618"
+   },
+   "outfit": {
+    "maps": [
+     [
+      315,
+      44,
+      70
+     ],
+     [
+      280,
+      44,
+      60
+     ],
+     [
+      350,
+      44,
+      40
+     ]
+    ],
+    "sat": 0.38,
+    "lift": 0.06,
+    "sparkle": "#ffe2a8",
+    "shorts": [
+     "#1e1814",
+     "#120e0b"
+    ]
+   },
+   "polish": {
+    "eye_scale": 1.05,
+    "eye_scale_y": 1.08,
+    "eye_radius_mul": 2.3,
+    "iris_scale": 1.04,
+    "vline": 0.03,
+    "chin_lift": 0.0,
+    "hair_volume": 1.0,
+    "hair_crown_lift": 0.0,
+    "hair_curl": 0.02,
+    "eyeshadow": 0.6,
+    "eyeshadow_rgb": [
+     0.95,
+     0.78,
+     0.6
+    ],
+    "lower_rgb": [
+     0.8,
+     0.6,
+     0.5
+    ],
+    "blush": 0.22,
+    "blush_rgb": [
+     0.95,
+     0.62,
+     0.55
+    ],
+    "lips": 0.62,
+    "lips_rgb": [
+     0.78,
+     0.3,
+     0.32
+    ],
+    "aegyo": 0.2,
+    "lip_gloss": 0.5,
+    "lid_glitter": 0.8,
+    "iris_rgb": [
+     1.0,
+     0.7,
+     0.35
+    ],
+    "iris_amount": 0.6,
+    "eyeline_color": [
+     0.1,
+     0.05,
+     0.04
+    ],
+    "eyelash_color": [
+     0.08,
+     0.04,
+     0.04
+    ],
+    "part_close": 0.55,
+    "part_width": 0.075,
+    "part_drop": 0.004,
+    "iris_mode": "jewel2",
+    "highlight_mode": "jewel2",
+    "iris_depth": 1.0,
+    "iris_palette": {
+     "ring": "#26130a",
+     "outer": "#6a3c1a",
+     "mid": "#a86c2a",
+     "inner": "#5a3214",
+     "glow": "#ffc86e",
+     "gold": "#f4c868",
+     "pupil": "#120804"
+    },
+    "pupil_scale": 0.97,
+    "pupil_core": 0.7
+   },
+   "background": {
+    "top": "#efe6d8",
+    "bottom": "#fbf7f0",
+    "floor": "#f2eadf"
+   },
+   "shading": {
+    "ring": 0.4,
+    "ring_materials": [
+     "HAIR_01"
+    ],
+    "ring_col": [
+     1.0,
+     0.9,
+     0.78
+    ],
+    "glitter": 1.1,
+    "glitter_col": [
+     1.0,
+     0.9,
+     0.66
+    ],
+    "bokeh": 26,
+    "bokeh_cols": [
+     [
+      1.0,
+      0.9,
+      0.7
+     ],
+     [
+      1.0,
+      0.95,
+      0.85
+     ],
+     [
+      1.0,
+      0.85,
+      0.75
+     ]
+    ]
+   },
+   "look": {
+    "key_col_hex": "#fff2e0",
+    "rimA_hex": "#ffd9a0",
+    "rimB_hex": "#fff0d8"
+   },
+   "eye_refine": {
+    "lower_n": 22,
+    "lower_len": 0.0135,
+    "lower_w": 1.6,
+    "iris_recess": 0.0012
+   }
+  },
+  "V4_orig": {
+   "name": "Champagne Diva (original eye makeup)",
    "concept": "chic stage diva: AvatarSample-F face geometry (sleeker, more mature) under BOMI's own eye art, a sleek glossy chocolate bob, bronze-gold lid shimmer and a deep rose lip, black and champagne-gold crystal stage suit",
    "base": "assets/characters/bomi/outfits/cyber_suit.vrm",
    "face": {
@@ -507,17 +775,22 @@
     "maps": [
      [
       315,
-      42,
-      60
+      44,
+      70
      ],
      [
       280,
-      42,
-      50
+      44,
+      60
+     ],
+     [
+      350,
+      44,
+      40
      ]
     ],
-    "sat": 0.6,
-    "lift": 0.0,
+    "sat": 0.38,
+    "lift": 0.06,
     "sparkle": "#ffe2a8",
     "shorts": [
      "#1e1814",
@@ -576,6 +849,178 @@
      0.04,
      0.04
     ]
+   },
+   "background": {
+    "top": "#efe6d8",
+    "bottom": "#fbf7f0",
+    "floor": "#f2eadf"
+   },
+   "shading": {
+    "ring": 0.4,
+    "ring_materials": [
+     "HAIR_01"
+    ],
+    "ring_col": [
+     1.0,
+     0.9,
+     0.78
+    ],
+    "glitter": 1.1,
+    "glitter_col": [
+     1.0,
+     0.9,
+     0.66
+    ],
+    "bokeh": 26,
+    "bokeh_cols": [
+     [
+      1.0,
+      0.9,
+      0.7
+     ],
+     [
+      1.0,
+      0.95,
+      0.85
+     ],
+     [
+      1.0,
+      0.85,
+      0.75
+     ]
+    ]
+   },
+   "look": {
+    "key_col_hex": "#fff2e0",
+    "rimA_hex": "#ffd9a0",
+    "rimB_hex": "#fff0d8"
+   }
+  },
+  "V4_iris": {
+   "name": "Champagne Diva (+ deeper iris)",
+   "concept": "chic stage diva: AvatarSample-F face geometry (sleeker, more mature) under BOMI's own eye art, a sleek glossy chocolate bob, bronze-gold lid shimmer and a deep rose lip, black and champagne-gold crystal stage suit",
+   "base": "assets/characters/bomi/outfits/cyber_suit.vrm",
+   "face": {
+    "src": "assets/characters/vita/model.vrm",
+    "amount": 0.8
+   },
+   "hair": {
+    "stops": [
+     [
+      0,
+      "#1e0f0b"
+     ],
+     [
+      0.45,
+      "#4a2618"
+     ],
+     [
+      0.8,
+      "#7a4a32"
+     ],
+     [
+      1,
+      "#d0a07c"
+     ]
+    ],
+    "shade": "#5a3020",
+    "scalp": "#4a2618"
+   },
+   "outfit": {
+    "maps": [
+     [
+      315,
+      44,
+      70
+     ],
+     [
+      280,
+      44,
+      60
+     ],
+     [
+      350,
+      44,
+      40
+     ]
+    ],
+    "sat": 0.38,
+    "lift": 0.06,
+    "sparkle": "#ffe2a8",
+    "shorts": [
+     "#1e1814",
+     "#120e0b"
+    ]
+   },
+   "polish": {
+    "eye_scale": 1.05,
+    "eye_scale_y": 1.08,
+    "eye_radius_mul": 2.3,
+    "iris_scale": 1.04,
+    "vline": 0.03,
+    "chin_lift": 0.0,
+    "hair_volume": 1.0,
+    "hair_crown_lift": 0.0,
+    "hair_curl": 0.02,
+    "eyeshadow": 0.6,
+    "eyeshadow_rgb": [
+     0.95,
+     0.78,
+     0.6
+    ],
+    "lower_rgb": [
+     0.8,
+     0.6,
+     0.5
+    ],
+    "blush": 0.22,
+    "blush_rgb": [
+     0.95,
+     0.62,
+     0.55
+    ],
+    "lips": 0.62,
+    "lips_rgb": [
+     0.78,
+     0.3,
+     0.32
+    ],
+    "aegyo": 0.2,
+    "lip_gloss": 0.5,
+    "lid_glitter": 0.8,
+    "iris_rgb": [
+     1.0,
+     0.7,
+     0.35
+    ],
+    "iris_amount": 0.6,
+    "eyeline_color": [
+     0.1,
+     0.05,
+     0.04
+    ],
+    "eyelash_color": [
+     0.08,
+     0.04,
+     0.04
+    ],
+    "part_close": 0.55,
+    "part_width": 0.075,
+    "part_drop": 0.004,
+    "iris_mode": "jewel2",
+    "highlight_mode": "jewel2",
+    "iris_depth": 1.0,
+    "iris_palette": {
+     "ring": "#26130a",
+     "outer": "#6a3c1a",
+     "mid": "#a86c2a",
+     "inner": "#5a3214",
+     "glow": "#ffc86e",
+     "gold": "#f4c868",
+     "pupil": "#120804"
+    },
+    "pupil_scale": 0.97,
+    "pupil_core": 0.7
    },
    "background": {
     "top": "#efe6d8",

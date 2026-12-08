@@ -205,6 +205,11 @@ def build(vid, R, out_root):
         rep["hair_transplant"] = {"donor": H["donor"], "locks": n}
     if H.get("stops"):
         rep["hair_recolor"] = recolor_hair(g, H["stops"], H.get("shade", "#7a4a35"), H.get("gamma", 1.0))
+    if H.get("scalp"):   # flat mid hair tone on the scalp shell, so a parting never shows a pale patch
+        for mi in used_materials(g):
+            if "HairBack" in g.j["materials"][mi]["name"]:
+                ops.recolor_texture_of(g, mi, "_MainTex", lambda im: ops.gradient_map(im, [[0, H["scalp"]], [1, H["scalp"]]]), {})
+                ops.set_mtoon(g, mi, color="#ffffff", shade=H["scalp"])
     O = R.get("outfit", {})
     rep["outfit_graded"] = grade_outfit(g, O)
     if O.get("shorts"):
@@ -226,6 +231,19 @@ def build(vid, R, out_root):
         sys.exit(r.stderr)
     rep["polish"] = json.loads(r.stdout.strip().splitlines()[-1])
     os.remove(mid)
+    if R.get("makeup_look"):   # layered makeup (editable masks in <variant>/makeup_layers/)
+        r = subprocess.run([sys.executable, os.path.join(HERE, "makeup.py"), final, final, "--look",
+                            f"{os.path.join(HERE, 'looks.json')}:{R['makeup_look']}", "--layers-dir", os.path.join(out_dir, "makeup_layers")],
+                           capture_output=True, text=True)
+        if r.returncode:
+            sys.exit(r.stderr)
+        rep["makeup"] = json.loads(r.stdout.strip().splitlines()[-1])
+    if R.get("eye_refine") is not None:   # closed-lid crease fix + fuller lower lashes (eye_refine.py)
+        r = subprocess.run([sys.executable, os.path.join(HERE, "eye_refine.py"), final, final, "--params", json.dumps(R["eye_refine"]),
+                            "--layers-dir", os.path.join(out_dir, "eye_layers")], capture_output=True, text=True)
+        if r.returncode:
+            sys.exit(r.stderr)
+        rep["eye_refine"] = json.loads(r.stdout.strip().splitlines()[-1])
     json.dump(rep, open(os.path.join(out_dir, "build_report.json"), "w"), indent=1, default=str)
     print(vid, "->", os.path.relpath(final, ROOT), f"{os.path.getsize(final) / 1e6:.1f} MB")
     return final

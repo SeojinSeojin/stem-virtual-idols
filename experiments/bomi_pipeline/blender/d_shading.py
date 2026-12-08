@@ -105,6 +105,54 @@ def iridescent(mat, G, strength):
     _add_emission(mat, G, col)
 
 
+def face_glitter(mat, G, P):
+    """crystalline makeup glitter: particles live in face-UV space (they stick to the skin through every morph),
+    each with a random facet normal; a particle flashes only when its facet mirrors the view, so different particles
+    twinkle as the camera or light moves. Confined to the makeup layer's glitter mask (lids, aegyo, inner corners)."""
+    nt = mat.node_tree
+    g = G(nt)
+    uvn = g.n("ShaderNodeUVMap").outputs[0]
+    msk = g.n("ShaderNodeTexImage")
+    msk.image = bpy.data.images.load(P["face_glitter_mask"], check_existing=True)
+    msk.image.colorspace_settings.name = "Non-Color"
+    nt.links.new(uvn, msk.inputs["Vector"])
+    vor = g.n("ShaderNodeTexVoronoi", feature="F1")
+    vor.inputs["Scale"].default_value = P.get("face_glitter_scale", 700.0)
+    nt.links.new(uvn, vor.inputs["Vector"])
+    geo = g.n("ShaderNodeNewGeometry")
+    rnd = g.vm("SUBTRACT", g.vm("SCALE", vor.outputs["Color"], scale=2.0), (1.0, 1.0, 1.0))
+    facet = g.vm("NORMALIZE", g.vm("ADD", g.vm("SCALE", rnd, scale=0.55), geo.outputs["Normal"]))
+    flash = g.smooth(g.vm("DOT_PRODUCT", facet, geo.outputs["Incoming"]), 0.975, 0.997)
+    dot = g.smooth(vor.outputs["Distance"], 0.2, 0.06)                 # small round particles, not whole cells
+    ramp = g.n("ShaderNodeValToRGB")
+    cols = P.get("face_glitter_cols", [[1.0, 0.92, 0.8], [1.0, 0.85, 0.9], [0.92, 0.94, 1.0]])
+    e = ramp.color_ramp.elements
+    ramp.color_ramp.interpolation = "CONSTANT"
+    e[0].position, e[0].color = 0.0, tuple(cols[0]) + (1,)
+    e[1].position, e[1].color = 0.66, tuple(cols[-1]) + (1,)
+    if len(cols) > 2:
+        m = e.new(0.33)
+        m.color = tuple(cols[1]) + (1,)
+    sep = g.n("ShaderNodeSeparateColor")
+    nt.links.new(vor.outputs["Color"], sep.inputs[0])
+    nt.links.new(sep.outputs[0], ramp.inputs[0])
+    amt = g.math("MULTIPLY", g.math("MULTIPLY", g.math("MULTIPLY", flash, dot), msk.outputs["Color"]), P.get("face_glitter", 1.2))
+    _add_emission(mat, G, g.mix(amt, (0, 0, 0, 1), ramp.outputs["Color"]))
+
+
+def cornea_gloss(mat, G, P):
+    """wet cornea: a soft softbox-shaped reflection driven by the camera-space normal (moves with the view)"""
+    nt = mat.node_tree
+    g = G(nt)
+    geo = g.n("ShaderNodeNewGeometry")
+    vt = g.n("ShaderNodeVectorTransform", vector_type="NORMAL", convert_from="WORLD", convert_to="CAMERA")
+    nt.links.new(geo.outputs["Normal"], vt.inputs[0])
+    d = P.get("cornea_dir", [-0.32, 0.38, 1.0])
+    n = sum(v * v for v in d) ** 0.5
+    amt = g.math("MULTIPLY", g.smooth(g.vm("DOT_PRODUCT", vt.outputs[0], tuple(v / n for v in d)), 0.955, 0.99), P.get("cornea", 0.0))
+    _add_emission(mat, G, g.mix(amt, (0, 0, 0, 1), (1.0, 1.0, 1.0, 1)))
+
+
 def scene_extras(UP, G, scene, cam):
     """floating sparkle bokeh behind the idol: soft emissive discs facing the camera (deterministic)"""
     P = dict(DEFAULT)
@@ -174,7 +222,12 @@ def apply(UP, G):
             done["glitter"].append(n)
         elif "EyeIris" in n:
             iris_glow(m, G, P)
+            if P.get("cornea"):
+                cornea_gloss(m, G, P)
             done["iris"].append(n)
+        elif "Face_00_SKIN" in n and P.get("face_glitter_mask") and n.startswith("ID"):
+            face_glitter(m, G, P)
+            done.setdefault("face_glitter", []).append(n)
     done["sheer"], done["iridescent"] = [], []
     for m in bpy.data.materials:
         if not m.node_tree or not _group(m) or m.name.endswith("_outline"):

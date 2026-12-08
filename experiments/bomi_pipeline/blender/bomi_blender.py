@@ -44,6 +44,8 @@ ap.add_argument("--upgrade", default="", help="variant D: JSON with a \"shading\
 ap.add_argument("--frames", default="")
 ap.add_argument("--export-glb", default="")
 ap.add_argument("--no-outline", action="store_true")
+ap.add_argument("--only", default="", help="comma list of still names to render")
+ap.add_argument("--neutral", action="store_true", help="validation: neutral white key + fill, no rims, no bloom, no bokeh")
 A = ap.parse_args(argv)
 os.makedirs(A.out, exist_ok=True)
 T0 = time.time()
@@ -132,6 +134,8 @@ MP = {m["name"]: m for m in GJ["extensions"]["VRM"]["materialProperties"]}
 # Geometry/texture/colour upgrades live in the VRM itself (experiments/bomi_pipeline/upgrade_bomi.py, passed via
 # --vrm); --upgrade only adds the Blender-only shading layer (d_shading.py) after the MToon port.
 UP = json.load(open(A.upgrade)) if A.upgrade else {}
+if A.neutral and UP:
+    UP.setdefault("shading", {})["bokeh"] = 0
 
 # ------------------------------------------------------------------ lights (world space, Blender axes)
 Agl = Matrix(((1, 0, 0, 0), (0, 0, -1, 0), (0, 1, 0, 0), (0, 0, 0, 1)))
@@ -156,6 +160,8 @@ LOOK.update(UP.get("look", {}))
 for _k, _dst, _gain in (("key_col_hex", "key_col", 0.74), ("rimA_hex", "rimA_col", 1.0), ("rimB_hex", "rimB_col", 1.0)):
     if _k in LOOK:  # recipe colours as hex
         LOOK[_dst] = [c * _gain for c in hex2lin(LOOK[_k])[:3]] + [1]
+if A.neutral:  # plain studio light: neutral white key, flat ambient fill, no coloured rims
+    LOOK.update(key_col=[0.56, 0.56, 0.56, 1], amb_col=[1.0, 1.0, 1.0, 1], amb=0.19, rimA=0.0, rimB=0.0)
 sun_d = bpy.data.lights.new("Key", "SUN")
 sun_d.energy = LOOK["key_E"]
 sun_d.color = (1, 1, 1)
@@ -490,6 +496,8 @@ if hasattr(sun_d, "shadow_jitter"):
     sun_d.shadow_jitter = False
 # compositor: gentle highlight bloom (Glare), the same grade/vignette as variant B is applied in post
 try:
+    if A.neutral:
+        raise RuntimeError("neutral validation render: no bloom")
     cg = bpy.data.node_groups.new("Comp", "CompositorNodeTree")
     scene.compositing_node_group = cg
     cg.interface.new_socket("Image", in_out="OUTPUT", socket_type="NodeSocketColor")
@@ -589,6 +597,8 @@ if A.stills:
     t = time.time()
     ee.taa_render_samples = A.still_samples
     for fr in bake["stills"]:
+        if A.only and fr["name"] not in A.only.split(","):
+            continue
         apply_frame(fr)
         bpy.context.view_layer.update()
         scene.render.filepath = os.path.join(A.out, f"{fr['name']}.png")

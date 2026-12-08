@@ -66,6 +66,106 @@
     "el": 5,
     "fov": 21,
     "dist": 4.3
+   },
+   {
+    "name": "eyes_ecu",
+    "target": "head",
+    "off": [
+     0,
+     0.048,
+     0
+    ],
+    "az": 0,
+    "el": 2,
+    "fov": 6.8,
+    "dist": 1.2
+   },
+   {
+    "name": "lips_ecu",
+    "target": "head",
+    "off": [
+     0,
+     -0.001,
+     0
+    ],
+    "az": 8,
+    "el": 2,
+    "fov": 5.5,
+    "dist": 1.2
+   },
+   {
+    "name": "gaze_down",
+    "target": "head",
+    "off": [
+     0,
+     0.05,
+     0
+    ],
+    "az": 12,
+    "el": 7,
+    "fov": 11,
+    "dist": 1.2,
+    "gaze": [
+     0,
+     -0.5,
+     0.32
+    ],
+    "blink": 0.45
+   },
+   {
+    "name": "eyes_closed",
+    "target": "head",
+    "off": [
+     0,
+     0.05,
+     0
+    ],
+    "az": 0,
+    "el": 5,
+    "fov": 11,
+    "dist": 1.2,
+    "blink": 1.0
+   },
+   {
+    "name": "eyes_half",
+    "target": "head",
+    "off": [
+     0,
+     0.048,
+     0
+    ],
+    "az": 0,
+    "el": 2,
+    "fov": 6.8,
+    "dist": 1.2,
+    "blink": 0.5
+   },
+   {
+    "name": "eyes_closed_ecu",
+    "target": "head",
+    "off": [
+     0,
+     0.046,
+     0
+    ],
+    "az": 0,
+    "el": 3,
+    "fov": 6.8,
+    "dist": 1.2,
+    "blink": 1.0
+   },
+   {
+    "name": "hair_top",
+    "target": "head",
+    "off": [
+     0,
+     0.09,
+     0
+    ],
+    "az": 0,
+    "el": 22,
+    "fov": 13,
+    "dist": 1.5
    }
   ]
  },

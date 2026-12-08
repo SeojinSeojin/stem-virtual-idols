@@ -152,8 +152,10 @@ function placeCam(target, shot, dist) {
   L.cam.fov = shot.fov; L.cam.aspect = L.W / L.H; L.cam.updateProjectionMatrix();
   L.cam.position.set(target.x + Math.sin(az) * Math.cos(el) * dist, target.y + Math.sin(el) * dist, target.z + Math.cos(az) * Math.cos(el) * dist);
   L.cam.lookAt(target); L.cam.updateMatrixWorld(true);
-  // eyes address the lens (beauty / performance shots)
-  const lt = lookTarget(); lt.position.copy(L.cam.position); lt.updateMatrixWorld(true);
+  // eyes address the lens (beauty / performance shots), or shot.gaze = offset from the framing target (m)
+  const lt = lookTarget();
+  if (shot.gaze) lt.position.copy(target).add(new THREE.Vector3(...shot.gaze)); else lt.position.copy(L.cam.position);
+  lt.updateMatrixWorld(true);
 }
 
 // simulate one sequence from 0 to tEnd at 1/fps; onFrame(t) after each step at/after tStart
@@ -166,7 +168,7 @@ async function simulate(seqName, tStart, tEnd, camFn, onFrame) {
     const t = i / fps;
     camFn(t);
     const pose = idol.choreo.pose(t, { E: 0.7, portrait: false });
-    pose.expr = { ...(pose.expr || {}), ...singMouth(t, spec.sing || []), blink: idol.blinkAt(t) };
+    pose.expr = { ...(pose.expr || {}), ...singMouth(t, spec.sing || []), blink: L.forceBlink ?? idol.blinkAt(t) };
     pose.look = lookTarget();
     idol.apply(pose, i === 0 ? 1 / fps : 1 / fps);
     idol.root.updateMatrixWorld(true);
@@ -225,6 +227,7 @@ window.LAB = {
   // one still per shot; bake=true returns the baked frame instead of (also) the image
   async still(shotIdx, { image = true, bake = false } = {}) {
     const st = L.spec.stills, shot = st.shots[shotIdx];
+    L.forceBlink = shot.blink ?? null;   // validation shots: closed / lowered lids
     let res = {};
     await simulate(st.seq, st.t, st.t, () => { placeCam(camFrom(shot, L.idol), shot, shot.dist); }, (t) => {
       placeCam(camFrom(shot, L.idol), shot, shot.dist); // final framing from the settled pose
