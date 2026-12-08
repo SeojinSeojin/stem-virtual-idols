@@ -12,10 +12,10 @@ commercial use; see docs/IMPLEMENTATION_STATUS.md). VRM 0.x, hair cross-section 
 What changes on the V4 copy: the V4 bob (mesh ID_Bob) and its spring-bone groups are removed; the donor's hair mesh
 (Hair001 (merged).baked) is transplanted with its spring chains and collider links by tools/idolforge/ops.transplant,
 mapped head-to-head (donor head bone -> V4 head bone, scaled by the face-mesh extent ratio, as build_idols.py did for
-the original bob); the donor's scalp hair texture (HairBack, same VRoid body UVs) replaces V4's. Both are recoloured
-to a bright brown ombre: the VRoid hair texture is a vertical strip (v = root at the top -> tip at the bottom), so
-the colour follows a root -> tip ramp and the texture's own strand detail and shine are kept as a brightness
-modulation. Face, eyes, lashes, makeup, expressions, body and outfit are untouched.
+the original bob); the donor's scalp hair texture (HairBack, same VRoid body UVs) replaces V4's. Colour = V4's
+baseline hair colour: each texture takes the colour distribution of the matching V4 texture (bob / scalp) by
+luminance rank, and V4's bob MToon colours (shade, rim, outline) and shading floats are copied. (ombre() and the
+OMBRE palettes are the earlier owner-reviewed alternatives, kept for reference.) Face, eyes, lashes, makeup, expressions, body and outfit are untouched.
 """
 import json
 import os
@@ -40,6 +40,8 @@ DONORS = os.path.join(OUT, "vroid_donors")
 # than the near-black v2 the owner rejected. v3 (lighter milk-tea): #7a5844 #8f6c54 #a8856a #c4a387 #d3b598.
 OMBRE = [(0.0, "#62452a"), (0.25, "#76552f"), (0.55, "#8d6834"), (0.85, "#a88048"), (1.0, "#b89058")]   # hue ~35 in texture -> ~30 rendered
 SCALP = [(0.0, "#583e26"), (1.0, "#74552f")]
+FLATTEN = float(os.environ.get("VH_FLATTEN", "0.8"))
+GAIN = float(os.environ.get("VH_GAIN", "1.18"))   # matched so rendered hair = V4 rendered hair (hs_front/side/rear medians)   # baseline-colour mode: see match_colours
 SHADE = "#d2b0a6"          # MToon shade multiplier (warm, like V4's hair_shade)
 OUTLINE = "#5c3a26"
 
@@ -65,6 +67,53 @@ def ombre(img, stops, detail=0.45):
     out = base * (1 + 2 * detail * D[..., None])
     out = np.clip(out, 0, 1)
     return Image.fromarray((np.concatenate([out, a[..., 3:]], -1) * 255 + 0.5).astype(np.uint8), "RGBA")
+
+
+def match_colours(img, ref, flatten=0.0, gain=1.0, floor=0.0):
+    """give img the colour distribution of ref: each opaque pixel takes ref's mean colour at the same luminance rank
+    (so the share of dark / mid / light tones equals the reference's); alpha kept."""
+    a = np.asarray(img.convert("RGBA")).astype(np.float64) / 255.0
+    r = np.asarray(ref.convert("RGBA")).astype(np.float64) / 255.0
+    rop = r[..., 3] > 0.5
+    rc = r[..., :3][rop]
+    rc = rc[np.argsort(ops.luminance(rc))]
+    K = 256
+    lut = np.array([c.mean(0) for c in np.array_split(rc, K)])        # ref colour per luminance quantile
+    lut = np.clip(lut * gain, 0, 1)   # gain: the VRoid hair self-shadows more than V4's bob under the same lights
+    L = ops.luminance(a)
+    op = a[..., 3] > 0.05
+    # smooth along the strands (texture v) so faint source noise is not stretched into blotchy grain; keep strand lines (u)
+    from scipy.ndimage import gaussian_filter
+    L = gaussian_filter(L, sigma=(6, 0.7))
+    if flatten:   # take out part of the source's per-row (root -> tip) shading so ranks follow strand detail
+        rm = np.array([L[r][op[r]].mean() if op[r].any() else 0.0 for r in range(L.shape[0])])
+        L = L - flatten * rm[:, None]
+    q = np.zeros_like(L)
+    order = np.argsort(L[op], kind="stable")
+    rk = np.empty(len(order)); rk[order] = np.arange(len(order)) / max(len(order) - 1, 1)
+    q[op] = rk
+    q = floor + (1 - floor) * q   # floor: skip ref's darkest tones (V4 keeps them in hidden gaps; on VRoid roots they read as dark dashes)
+    idx = np.clip((q * (K - 1)).round().astype(int), 0, K - 1)
+    out = np.where(op[..., None], lut[idx], a[..., :3])
+    return Image.fromarray((np.concatenate([out, a[..., 3:]], -1) * 255 + 0.5).astype(np.uint8), "RGBA")
+
+
+def copy_mtoon(dst_g, dst_mi, src_g, src_mi):
+    """copy MToon colours and shading floats (not textures) from src material to dst material."""
+    sv = src_g.j["extensions"]["VRM"]["materialProperties"][src_mi]
+    dv = dst_g.j["extensions"]["VRM"]["materialProperties"][dst_mi]
+    for k, v in sv["vectorProperties"].items():
+        if k in ("_Color", "_ShadeColor", "_EmissionColor", "_RimColor", "_OutlineColor"):
+            dv["vectorProperties"][k] = list(v)
+    for k in ("_ShadeShift", "_ShadeToony", "_RimFresnelPower", "_RimLift", "_RimLightingMix", "_LightColorAttenuation",
+              "_IndirectLightIntensity"):
+        if k in sv["floatProperties"]:
+            dv["floatProperties"][k] = sv["floatProperties"][k]
+    dst_g.j["materials"][dst_mi]["pbrMetallicRoughness"]["baseColorFactor"] = list(sv["vectorProperties"]["_Color"])
+
+
+def tex(g, mi, prop="_MainTex"):
+    return g.image(g.tex_image(g.j["extensions"]["VRM"]["materialProperties"][mi]["textureProperties"][prop]))
 
 
 def head_pos(g):
@@ -101,17 +150,22 @@ def build(name):
 
     hair_mesh = "Hair001 (merged).baked"
     nprim = len(e.j["meshes"][e.mesh_index(hair_mesh)]["primitives"])
+    # colour = V4 baseline (owner, 2026-12-08: "use the color from baseline"): V4 bob texture colour distribution,
+    # V4 bob MToon colours/shading; scalp likewise from V4's scalp material
+    v4 = GLB(BASE)
+    bob_mi = mat_by_prefix(v4, "ID0_BOB_", "HAIR_01")[0]
+    bob_tex = tex(v4, bob_mi)
     res = ops.transplant(g, e, hair_mesh, list(range(nprim)), fmap, f"VH_{name}", prefix="VH_",
-                         recolor=lambda prop, im: ombre(im, OMBRE), log=lambda *a: None,
+                         recolor=lambda prop, im: match_colours(im, bob_tex, flatten=FLATTEN, gain=GAIN, floor=0.1), log=lambda *a: None,
                          copy_chain=lambda n: n.startswith("J_Sec_"))
     for mi in set(res["materials"].values()):
-        ops.set_mtoon(g, mi, color="#ffffff", shade=SHADE, emission="#000000", outline=OUTLINE)
-    # 3. scalp: the donor's HairBack texture (same VRoid body UVs), scalp-coloured
+        copy_mtoon(g, mi, v4, bob_mi)
+    # 3. scalp: the donor's HairBack texture (hairline drawn for this hairstyle) in V4's scalp colours
     dmi = mat_by_prefix(e, "N00_000_00_HairBack", "HAIR")[0]
-    dtex = e.image(e.tex_image(e.j["extensions"]["VRM"]["materialProperties"][dmi]["textureProperties"]["_MainTex"]))
+    dtex = tex(e, dmi)
     gmi = mat_by_prefix(g, "ID_F00_000_HairBack", "HAIR")[0]
-    ops.recolor_texture_of(g, gmi, "_MainTex", lambda im: ombre(dtex.resize(im.size, Image.LANCZOS), SCALP, detail=0.3))
-    ops.set_mtoon(g, gmi, color="#ffffff", shade=SHADE, emission="#000000")
+    scalp_ref = tex(g, gmi)
+    ops.recolor_texture_of(g, gmi, "_MainTex", lambda im: match_colours(dtex.resize(im.size, Image.LANCZOS), scalp_ref))
     g.j["extensions"]["VRM"]["meta"]["title"] = f"BOMI V4 + VRoid hair {name}"
     var = f"vh_{name}"
     od = os.path.join(OUT, var)

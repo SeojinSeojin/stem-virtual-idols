@@ -171,5 +171,9 @@ Evidence paths are under `output/01-backpropagation/` and `output/02-attention/`
 - Owner selected A (VRoid HairSet 023, vh_vroid023) and asked for a darker colour matching the eyes: amber-brown ombre
   (texture hue ~35 -> rendered hair hue 28 vs iris 30, measured on renders; roots kept well above near-black after
   the owner found earlier dark roots too dark). Verified on Blender stills (5 hair views, eye ECU, close-ups,
-  waist-up, full body). Not yet: spring-bone motion test, three.js MV renderer check, production promotion.
+  waist-up, full body). Superseded the same day: owner asked for V4's baseline hair colour instead. Now
+  vroid_transplant.py transfers V4's bob texture colour distribution by luminance rank (smoothed along strands,
+  darkest 10% skipped, gain 1.18 for the VRoid hair's deeper self-shadow) and copies V4's bob MToon colours/shading;
+  scalp likewise from V4's scalp. Rendered medians match V4 (front/side/rear hue within 2 deg, lightness within
+  0.03); close-ups inspected (no grain, no dark root dashes). Not yet: spring-bone motion test, three.js MV renderer check, production promotion.
   Wavy Bob (BOOTH 2885128, old hair_presets format) not loadable via the bridge.
