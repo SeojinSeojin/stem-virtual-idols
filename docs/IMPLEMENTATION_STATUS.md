@@ -167,4 +167,9 @@ Evidence paths are under `output/01-backpropagation/` and `output/02-attention/`
   renders inspected: 023/031/002/022 clean (no scalp gaps, full volume; tiny dark speck at the upper-left rear of
   023/031 to check); Healthy Bob has a crown gap + jagged top-back edge (hairline texture not applied) - not ready.
   Spring-bone motion not yet tested. Review page https://claude.ai/artifact/Qzp13SU54Vj7tsuaez7zhn; backup release
-  bomi-vroid-hair-20261208. Wavy Bob (BOOTH 2885128, old hair_presets format) not loadable via the bridge.
+  bomi-vroid-hair-20261208.
+- Owner selected A (VRoid HairSet 023, vh_vroid023) and asked for a darker colour matching the eyes: amber-brown ombre
+  (texture hue ~35 -> rendered hair hue 28 vs iris 30, measured on renders; roots kept well above near-black after
+  the owner found earlier dark roots too dark). Verified on Blender stills (5 hair views, eye ECU, close-ups,
+  waist-up, full body). Not yet: spring-bone motion test, three.js MV renderer check, production promotion.
+  Wavy Bob (BOOTH 2885128, old hair_presets format) not loadable via the bridge.

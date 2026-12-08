@@ -35,8 +35,11 @@ BASE = os.path.join(OUT, "V4/bomi_V4.vrm")
 DONORS = os.path.join(OUT, "vroid_donors")
 
 # bright brown with gradations, root -> tip (owner, 2026-12-08)
-OMBRE = [(0.0, "#7a5844"), (0.25, "#8f6c54"), (0.55, "#a8856a"), (0.85, "#c4a387"), (1.0, "#d3b598")]   # v3: lighter roots (owner: dark side too dark)
-SCALP = [(0.0, "#6a4c3c"), (1.0, "#8a6a55")]
+# v4 (owner chose A = vroid023, 2026-12-08): deeper warm amber-brown on the hue of BOMI's rendered iris (~30 deg,
+# mid #9d6125, ring #5e3414), slightly less saturated than the iris so it reads brown, not orange; roots stay lighter
+# than the near-black v2 the owner rejected. v3 (lighter milk-tea): #7a5844 #8f6c54 #a8856a #c4a387 #d3b598.
+OMBRE = [(0.0, "#62452a"), (0.25, "#76552f"), (0.55, "#8d6834"), (0.85, "#a88048"), (1.0, "#b89058")]   # hue ~35 in texture -> ~30 rendered
+SCALP = [(0.0, "#583e26"), (1.0, "#74552f")]
 SHADE = "#d2b0a6"          # MToon shade multiplier (warm, like V4's hair_shade)
 OUTLINE = "#5c3a26"
 
