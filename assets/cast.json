@@ -52,15 +52,16 @@
       "name": "BOMI",
       "gender": "female",
       "vrm": "assets/characters/bomi/model.vrm",
-      "personality": "bright, warm, charming; expressive reactions (light-brown C-curl bob, brown eyes)",
+      "personality": "bright, warm, charming; expressive reactions (final look 2026-12-08: V4 face, amber eyes, brown chin bob with soft side-swept bangs)",
       "accent": "#c98089",
       "height_scale": 1.0,
-      "built_by": "tools/idolforge/build_idols.py",
+      "built_by": "tools/idolforge/build_idols.py + experiments/bomi_hair/finalize_bomi.py (final look)",
       "outfits": {
         "stage_dress": "assets/characters/bomi/outfits/stage_dress.vrm",
         "cyber_suit": "assets/characters/bomi/outfits/cyber_suit.vrm",
         "academy": "assets/characters/bomi/outfits/academy.vrm",
-        "casual": "assets/characters/bomi/outfits/casual.vrm"
+        "casual": "assets/characters/bomi/outfits/casual.vrm",
+        "champagne_diva": "assets/characters/bomi/outfits/champagne_diva.vrm"
       }
     },
     "haeon": {

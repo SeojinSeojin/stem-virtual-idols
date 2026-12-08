@@ -285,7 +285,8 @@ def build(vid, R, out_root):
                 ops.recolor_texture_of(g, mi, "_MainTex", lambda im: ops.gradient_map(im, [[0, H["scalp"]], [1, H["scalp"]]]), {})
                 ops.set_mtoon(g, mi, color="#ffffff", shade=H["scalp"])
     O = R.get("outfit", {})
-    rep["outfit_graded"] = grade_outfit(g, O)
+    if O:   # an empty outfit recipe keeps the base outfit untouched (production finalize: experiments/bomi_hair/finalize_bomi.py)
+        rep["outfit_graded"] = grade_outfit(g, O)
     if O.get("shorts"):
         rep["shorts_tris"] = bake_shorts(g, *O["shorts"])
     if O.get("sheer_sleeves"):

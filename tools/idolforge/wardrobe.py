@@ -77,7 +77,7 @@ CHARACTERS = {
             'casual': dict(recolor=[(95, 226, 45)], sparkle=None),                            # spring green -> sky/cobalt
         }),
     'bomi': dict(
-        identity='assets/characters/bomi/model.vrm',      # light-brown C-curl bob, centre-parted bangs, brown eyes
+        identity='assets/characters/bomi/identity_base.vrm',  # pre-final identity; the final look (V4 face + hair A) is applied afterwards by experiments/bomi_hair/finalize_bomi.py
         hair=['Bob'],
         accent='#c98089',                                    # signature dusty rose
         looks={

@@ -148,6 +148,24 @@ Evidence paths are under `output/01-backpropagation/` and `output/02-attention/`
   timing, thumbnail composition, and upload recovery simulations. See [YouTube publishing](YOUTUBE_PUBLISHING.md)
   for the test results and setup. The private Next Token pilot processed successfully and both caption tracks are serving. The recovery run set the custom thumbnail on the original video. The owner then approved public scheduling.
 
+### BOMI FINAL LOOK in production (2026-12-08, owner: "it is the final version of bomi")
+- assets/characters/bomi/model.vrm and outfits/{stage_dress,cyber_suit,academy,casual}.vrm now carry the final look
+  (V4 face + hair A = VRoid HairSet 023 in V4's hair colour); new outfit outfits/champagne_diva.vrm = the approved
+  review model (cyber suit graded to champagne by recipe V4). Built by experiments/bomi_hair/finalize_bomi.py, which
+  scripts/build_wardrobe.sh runs after wardrobe.py (wardrobe now reads assets/characters/bomi/identity_base.vrm = the
+  pre-final identity). Pre-final files: output/production_backup/bomi_pre_final_20261208 + release
+  bomi-vroid-hair-20261208 (bomi-pre-final-production-20261208.tar).
+- Verified: face/hair/scalp identical to the approved model in every file (head-relative positions <= 2e-6 m,
+  textures/materials bit-identical); Blender 5-view stills of identity, stage_dress, academy, casual inspected; MV
+  renderer (three.js) close-ups during the song 02 dance (stage_dress + cyber_suit, 4 angles) inspected: hair holds
+  shape, no face/shoulder clipping. QA line: camClamped 0, shorts present for bomi stage_dress/cyber_suit.
+- Fixed during promotion: BOMI's scalp shell poked through hair A at two upper-back spots (dark diamond in the MV
+  renderer) -> scalp painted in the hair's colours + head shell (scalp + skull skin, never the face) tucked 1.5 mm
+  under the hair's inner surface; ray test: 0 rays reach scalp/skull in all six files. The casual outfit's larger
+  donor skull also poked through the OLD bob (3970 rays, pre-existing) and is fixed by the same tuck.
+- Not verified: casual/academy in the MV renderer (song 00-nexttoken lacks output/00-nexttoken/cues.json on this
+  machine; unrelated to BOMI), full-length renders (not requested).
+
 ### BOMI beauty redesign + hairstyle exploration (2026-12-08, branch experiment/bomi-hairstyles)
 - V4 "Champagne Diva" selected as main BOMI candidate (production model untouched). Verified on Blender renders
   (inspected): jewel2 iris, pupil 97% + darker core, closed-lid crease line removed, down-gaze iris poke-through

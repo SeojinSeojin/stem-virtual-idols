@@ -13,5 +13,7 @@ if [ "${1:-}" = "--if-missing" ]; then
   log "building $miss missing wardrobe outfit(s)"
 fi
 "$PY" tools/idolforge/wardrobe.py
+# BOMI final look (owner-approved 2026-12-08): V4 face + hair A on model.vrm and every outfit, + champagne_diva
+"$PY" experiments/bomi_hair/finalize_bomi.py
 [ -f assets/characters/haeon/model.vrm ] && [ -f assets/characters/yul/model.vrm ] || "$PY" tools/idolforge/men.py
 "$PY" tools/idolforge/wardrobe_men.py

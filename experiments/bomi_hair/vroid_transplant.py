@@ -41,7 +41,8 @@ DONORS = os.path.join(OUT, "vroid_donors")
 OMBRE = [(0.0, "#62452a"), (0.25, "#76552f"), (0.55, "#8d6834"), (0.85, "#a88048"), (1.0, "#b89058")]   # hue ~35 in texture -> ~30 rendered
 SCALP = [(0.0, "#583e26"), (1.0, "#74552f")]
 FLATTEN = float(os.environ.get("VH_FLATTEN", "0.8"))
-GAIN = float(os.environ.get("VH_GAIN", "1.18"))   # matched so rendered hair = V4 rendered hair (hs_front/side/rear medians)   # baseline-colour mode: see match_colours
+GAIN = float(os.environ.get("VH_GAIN", "1.18"))
+SCALP_FLOOR = 0.3   # scalp uses the hair's mid tones (no darkest 30%)   # matched so rendered hair = V4 rendered hair (hs_front/side/rear medians)   # baseline-colour mode: see match_colours
 SHADE = "#d2b0a6"          # MToon shade multiplier (warm, like V4's hair_shade)
 OUTLINE = "#5c3a26"
 
@@ -130,11 +131,120 @@ def mat_by_prefix(g, prefix, contains):
     return [i for i, m in enumerate(g.j["materials"]) if m["name"].startswith(prefix) and contains in m["name"]]
 
 
-def build(name):
-    g = GLB(BASE)
-    e = GLB(os.path.join(DONORS, f"donor_{name}.vrm"))
-    # 1. remove the V4 bob and its spring groups (BOB_ chains)
-    ops.remove_prims(g, "ID_Bob", lambda i, p, m: True)
+def body_hairback(g):
+    """the scalp (HairBack) material used by the body mesh"""
+    return next(p["material"] for p in g.j["meshes"][g.mesh_index("Body.baked")]["primitives"]
+                if "HairBack" in g.j["materials"][p["material"]]["name"])
+
+
+def _ray_first(T, o, d):
+    """nearest hit distance of ray o + t d against triangles T [n,3,3] (Moller-Trumbore), inf if none"""
+    v0, e1, e2 = T[:, 0], T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]
+    pv = np.cross(d, e2)
+    det = (e1 * pv).sum(1)
+    ok = np.abs(det) > 1e-12
+    inv = np.where(ok, 1 / np.where(ok, det, 1), 0)
+    tv = o - v0
+    u = (tv * pv).sum(1) * inv
+    qv = np.cross(tv, e1)
+    v = (qv @ d) * inv
+    t = (e2 * qv).sum(1) * inv
+    m = ok & (u >= 0) & (v >= 0) & (u + v <= 1) & (t > 0)
+    return float(t[m].min()) if m.any() else np.inf
+
+
+def head_shell_prims(g):
+    """Body.baked primitives that form the head under the hair: the scalp (HairBack) and skull skin (all vertices at
+    least 2 cm above the head bone). The face is a separate mesh (Face.baked) and is never touched."""
+    from glb import prim_geometry
+    H = head_pos(g)
+    out = []
+    for p in g.j["meshes"][g.mesh_index("Body.baked")]["primitives"]:
+        if "HairBack" in g.j["materials"][p["material"]]["name"]:
+            out.append(p); continue
+        P, N, UV, J, W, I = prim_geometry(g, p)
+        if len(I) and (P[np.unique(I)][:, 1] - H[1]).min() > 0.0:
+            out.append(p)
+    return out
+
+
+def scalp_gaps(g, mesh):
+    """points on the scalp seen through the hair from around the back half / top of the head (rest pose)"""
+    from glb import prim_geometry
+    H = head_pos(g)
+
+    def tris(mname, pred=lambda p: True):
+        out = []
+        for p in g.j["meshes"][g.mesh_index(mname)]["primitives"]:
+            if pred(p):
+                P, N, UV, J, W, I = prim_geometry(g, p)
+                out.append(P[I.reshape(-1, 3)])
+        return np.concatenate(out)
+    TH = tris(mesh)
+    shell = [id(p) for p in head_shell_prims(g)]
+    TS = tris("Body.baked", lambda p: id(p) in shell)
+    C = H + np.array([0, 0.08, 0])
+    gaps = []
+    for az in np.radians(np.arange(100, 261, 5)):          # 180 = straight behind (+z); the face looks toward -z
+        for el in np.radians(np.arange(-10, 86, 4)):
+            d = -np.array([np.sin(az) * np.cos(el), np.sin(el), -np.cos(az) * np.cos(el)])
+            side = np.cross(d, [0, 1, 0]); side /= np.linalg.norm(side) + 1e-9
+            up = np.cross(side, d)
+            for dx in (-0.003, 0.0, 0.003):
+                for dy in (-0.003, 0.0, 0.003):
+                    o = C - d * 0.5 + side * dx + up * dy
+                    ts = _ray_first(TS, o, d)
+                    if ts < _ray_first(TH, o, d):
+                        gaps.append(o + d * ts)
+    return np.array(gaps), C
+
+
+def tuck_scalp(g, mesh, clearance=0.0015, log=lambda *a: None):
+    """pull BOMI's head shell under the hair (scalp HairBack + skull skin, head_shell_prims) inward wherever it comes within `clearance` of the hair's
+    inner surface. BOMI's scalp is a little larger than VRoid HairSet 023 expects, so at two spots on the upper back it
+    poked through the hair (found by ray casting; showed as a dark diamond in the MV renderer, 2026-12-08).
+    The casual outfit's donor body has a ~10% larger skull, which also poked through the old bob (pre-existing).
+    Only head-shell vertices move, radially toward the head centre; each primitive gets its own POSITION accessor."""
+    from glb import prim_geometry
+    C = head_pos(g) + np.array([0, 0.08, 0])
+    TH = []
+    for p in g.j["meshes"][g.mesh_index(mesh)]["primitives"]:
+        P, N, UV, J, W, I = prim_geometry(g, p)
+        TH.append(P[I.reshape(-1, 3)])
+    TH = np.concatenate(TH)
+    lo, hi = TH.reshape(-1, 3).min(0) - 0.04, TH.reshape(-1, 3).max(0) + 0.04
+    moved = 0
+    for p in head_shell_prims(g):
+        P = g.acc(p["attributes"]["POSITION"]).copy()
+        used = np.unique(g.acc(p["indices"]))
+        for k in used:
+            v = P[k]
+            if np.any(v < lo) or np.any(v > hi):
+                continue
+            r = np.linalg.norm(v - C)
+            d = (v - C) / r
+            th = _ray_first(TH, C, d)          # inner hair surface along the radial line
+            if np.isfinite(th) and r > th - clearance:
+                P[k] = C + d * max(th - clearance, 0.7 * r)
+                moved += 1
+        p["attributes"]["POSITION"] = g.add_acc(P.astype(np.float32), target=34962, minmax=True)
+    left = len(scalp_gaps(g, mesh)[0])
+    log({"scalp_verts_tucked": moved, "gap_rays_left": left})
+    return {"scalp_verts_tucked": moved, "gap_rays_left": left}
+
+
+def fit_hair(g, e, ref=None, mesh_name="VH_hair"):
+    """replace BOMI's bob in g (GLB, edited in place) with donor e's VRoid hair, in the colours of ref's bob.
+    ref: a BOMI GLB whose bob carries the wanted colour (default: g itself, read before the bob is removed)."""
+    ref = g if ref is None else ref
+    bob_mi = next(i for i, m in enumerate(ref.j["materials"]) if "BOB_" in m["name"] and "HAIR_01" in m["name"])
+    bob_tex = tex(ref, bob_mi)
+    scalp_ref = tex(ref, body_hairback(ref))
+    if ref is g:   # keep a frozen copy of the MToon values before g changes
+        ref = GLB.__new__(GLB); ref.j = json.loads(json.dumps({"materials": g.j["materials"], "extensions": g.j["extensions"]}))
+    # 1. remove the bob and its spring groups
+    bob = next(m["name"] for m in g.j["meshes"] if m["name"] in ("ID_Bob", "Bob"))
+    ops.remove_prims(g, bob, lambda i, p, m: True)
     sa = g.j["extensions"]["VRM"]["secondaryAnimation"]
     n_before = len(sa["boneGroups"])
     sa["boneGroups"] = [bg for bg in sa["boneGroups"]
@@ -150,31 +260,37 @@ def build(name):
 
     hair_mesh = "Hair001 (merged).baked"
     nprim = len(e.j["meshes"][e.mesh_index(hair_mesh)]["primitives"])
-    # colour = V4 baseline (owner, 2026-12-08: "use the color from baseline"): V4 bob texture colour distribution,
-    # V4 bob MToon colours/shading; scalp likewise from V4's scalp material
-    v4 = GLB(BASE)
-    bob_mi = mat_by_prefix(v4, "ID0_BOB_", "HAIR_01")[0]
-    bob_tex = tex(v4, bob_mi)
-    res = ops.transplant(g, e, hair_mesh, list(range(nprim)), fmap, f"VH_{name}", prefix="VH_",
-                         recolor=lambda prop, im: match_colours(im, bob_tex, flatten=FLATTEN, gain=GAIN, floor=0.1), log=lambda *a: None,
-                         copy_chain=lambda n: n.startswith("J_Sec_"))
+    # colour = BOMI V4 baseline (owner, 2026-12-08: "use the color from baseline"): the bob texture's colour
+    # distribution and the bob's MToon colours/shading; scalp likewise from the scalp material
+    res = ops.transplant(g, e, hair_mesh, list(range(nprim)), fmap, mesh_name, prefix="VH_",
+                         recolor=lambda prop, im: match_colours(im, bob_tex, flatten=FLATTEN, gain=GAIN, floor=0.1),
+                         log=lambda *a: None, copy_chain=lambda n: n.startswith("J_Sec_"))
     for mi in set(res["materials"].values()):
-        copy_mtoon(g, mi, v4, bob_mi)
-    # 3. scalp: the donor's HairBack texture (hairline drawn for this hairstyle) in V4's scalp colours
-    dmi = mat_by_prefix(e, "N00_000_00_HairBack", "HAIR")[0]
-    dtex = tex(e, dmi)
-    gmi = mat_by_prefix(g, "ID_F00_000_HairBack", "HAIR")[0]
-    scalp_ref = tex(g, gmi)
-    ops.recolor_texture_of(g, gmi, "_MainTex", lambda im: match_colours(dtex.resize(im.size, Image.LANCZOS), scalp_ref))
+        copy_mtoon(g, mi, ref, bob_mi)
+    # 3. scalp: the donor's HairBack texture (hairline drawn for this hairstyle) painted in the HAIR's colours, as
+    #    VRoid designs it, so small gaps between strands read as hair. With V4's flat dark scalp tone a gap at the
+    #    upper back of HairSet 023 showed as a dark diamond in the MV renderer (found by ray casting, 2026-12-08).
+    dtex = tex(e, mat_by_prefix(e, "N00_000_00_HairBack", "HAIR")[0])
+    ops.recolor_texture_of(g, body_hairback(g), "_MainTex",
+                           lambda im: match_colours(dtex.resize(im.size, Image.LANCZOS), bob_tex, flatten=FLATTEN,
+                                                    gain=GAIN, floor=SCALP_FLOOR))
+    copy_mtoon(g, body_hairback(g), ref, bob_mi)
+    gaps = tuck_scalp(g, mesh_name)
+    return {"head_scale": round(s, 4), "spring_groups_removed": removed, "spring_groups_total": len(sa["boneGroups"]),
+            "scalp_tuck": gaps}
+
+
+def build(name):
+    g = GLB(BASE)
+    e = GLB(os.path.join(DONORS, f"donor_{name}.vrm"))
+    info = fit_hair(g, e, GLB(BASE), f"VH_{name}")
     g.j["extensions"]["VRM"]["meta"]["title"] = f"BOMI V4 + VRoid hair {name}"
     var = f"vh_{name}"
     od = os.path.join(OUT, var)
     os.makedirs(od, exist_ok=True)
     out = os.path.join(od, f"bomi_{var}.vrm")
     g.save(out)
-    info = {"variant": var, "donor": f"donor_{name}.vrm", "head_scale": round(s, 4),
-            "spring_groups_removed": removed, "spring_groups_total": len(sa["boneGroups"]),
-            "out": os.path.relpath(out, ROOT)}
+    info = {"variant": var, "donor": f"donor_{name}.vrm", **info, "out": os.path.relpath(out, ROOT)}
     print(json.dumps(info))
     return info
 
