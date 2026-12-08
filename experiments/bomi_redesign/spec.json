@@ -166,6 +166,71 @@
     "el": 22,
     "fov": 13,
     "dist": 1.5
+   },
+   {
+    "name": "hs_front",
+    "target": "head",
+    "off": [
+     0,
+     -0.03,
+     0
+    ],
+    "az": 0,
+    "el": 3,
+    "fov": 24,
+    "dist": 1.4
+   },
+   {
+    "name": "hs_34",
+    "target": "head",
+    "off": [
+     0,
+     -0.03,
+     0
+    ],
+    "az": 35,
+    "el": 4,
+    "fov": 24,
+    "dist": 1.4
+   },
+   {
+    "name": "hs_side",
+    "target": "head",
+    "off": [
+     0,
+     -0.03,
+     0
+    ],
+    "az": 90,
+    "el": 3,
+    "fov": 24,
+    "dist": 1.4
+   },
+   {
+    "name": "hs_top",
+    "target": "head",
+    "off": [
+     0,
+     0.04,
+     0
+    ],
+    "az": 0,
+    "el": 28,
+    "fov": 20,
+    "dist": 1.4
+   },
+   {
+    "name": "hs_rear",
+    "target": "head",
+    "off": [
+     0,
+     -0.03,
+     0
+    ],
+    "az": 180,
+    "el": 4,
+    "fov": 24,
+    "dist": 1.4
    }
   ]
  },

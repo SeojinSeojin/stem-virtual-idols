@@ -147,3 +147,12 @@ Evidence paths are under `output/01-backpropagation/` and `output/02-attention/`
 - Local verification covers release checksums, audiovisual decoding, both subtitle tracks and Short window
   timing, thumbnail composition, and upload recovery simulations. See [YouTube publishing](YOUTUBE_PUBLISHING.md)
   for the test results and setup. The private Next Token pilot processed successfully and both caption tracks are serving. The recovery run set the custom thumbnail on the original video. The owner then approved public scheduling.
+
+### BOMI beauty redesign + hairstyle exploration (2026-12-08, branch experiment/bomi-hairstyles)
+- V4 "Champagne Diva" selected as main BOMI candidate (production model untouched). Verified on Blender renders
+  (inspected): jewel2 iris, pupil 97% + darker core, closed-lid crease line removed, down-gaze iris poke-through
+  fixed (iris recessed 1.2 mm), painted lower lashes removed. Boards: output/design_exploration/bomi_beauty_redesign/V4_*.jpg.
+- Rejected: layered eye-makeup looks (makeup.py), crown-fill strands on the current bob (wrong side at first; owner
+  then asked for entirely new hairstyles).
+- Not verified: new hairstyles (hairgen.py not run; HairDeck / HairMesh / GBH reviewed, not run: GPU driver
+  mismatch on the first machine). Resume: docs/HANDOFF_BOMI_HAIR.md.
