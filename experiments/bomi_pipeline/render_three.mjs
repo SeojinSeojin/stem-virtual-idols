@@ -22,6 +22,8 @@ const args = Object.fromEntries(process.argv.slice(2).reduce((a, v, i, arr) => (
 const variant = args.variant || 'A';
 const out = path.resolve(args.out || path.join(ROOT, 'output/experiments/bomi_pipeline_comparison', variant));
 const spec = JSON.parse(fs.readFileSync(path.join(HERE, 'spec.json'), 'utf8'));
+if (args.vrm) spec.vrm = args.vrm; // e.g. the variant D upgraded VRM (served from the repo root)
+if (args.look) spec.look = args.look;
 fs.mkdirSync(out, { recursive: true });
 const timing = {};
 const tic = () => process.hrtime.bigint(), toc = (t) => Number(process.hrtime.bigint() - t) / 1e9;
@@ -47,7 +49,7 @@ const W = spec.stills.w, H = spec.stills.h;
 await page.setViewport({ width: W, height: H });
 let t = tic();
 await page.goto(`http://127.0.0.1:${server.address().port}/experiments/bomi_pipeline/dist/lab.html`, { waitUntil: 'load' });
-const info = await page.evaluate((o) => window.LAB.init(o), { w: W, h: H, variant, spec });
+const info = await page.evaluate((o) => window.LAB.init(o), { w: W, h: H, variant: args.look || variant, spec });
 timing.load_s = toc(t);
 console.log(`variant ${variant}:`, JSON.stringify(info));
 

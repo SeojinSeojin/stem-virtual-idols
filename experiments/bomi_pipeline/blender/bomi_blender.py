@@ -40,7 +40,7 @@ ap.add_argument("--clip", action="store_true")
 ap.add_argument("--samples", type=int, default=32)
 ap.add_argument("--still-samples", type=int, default=64)
 ap.add_argument("--save", default="")
-ap.add_argument("--upgrade", default="", help="variant D: JSON of character upgrades (see upgrade_bomi.py)")
+ap.add_argument("--upgrade", default="", help="variant D: JSON with a \"shading\" block for d_shading.py")
 ap.add_argument("--frames", default="")
 ap.add_argument("--export-glb", default="")
 ap.add_argument("--no-outline", action="store_true")
@@ -129,11 +129,9 @@ def gl_image(tex_index):
 MP = {m["name"]: m for m in GJ["extensions"]["VRM"]["materialProperties"]}
 
 # ------------------------------------------------------------------ variant D upgrades (character work)
+# Geometry/texture/colour upgrades live in the VRM itself (experiments/bomi_pipeline/upgrade_bomi.py, passed via
+# --vrm); --upgrade only adds the Blender-only shading layer (d_shading.py) after the MToon port.
 UP = json.load(open(A.upgrade)) if A.upgrade else {}
-if UP:
-    sys.path.insert(0, os.path.dirname(__file__))
-    import upgrade_bomi  # noqa: E402
-    upgrade_bomi.apply_geometry(UP, meshes, arm, GJ, MP, gl_image, work)
 
 # ------------------------------------------------------------------ lights (world space, Blender axes)
 Agl = Matrix(((1, 0, 0, 0), (0, 0, -1, 0), (0, 1, 0, 0), (0, 0, 0, 1)))
@@ -360,7 +358,9 @@ for m in bpy.data.materials:
         ported += 1
 print(f"MToon port: {ported} materials")
 if UP:
-    upgrade_bomi.apply_materials(UP, G, MT, gl_image, MP, LOOK, srgb2lin, tex_node)
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import d_shading  # noqa: E402
+    d_shading.apply(UP, G)
 
 # outlines: inverted hull, one outline material per slot (MToon's outline pass keeps the slot's alpha test, and is
 # off where the slot's outline mode is 0), so cut-out cloth regions never show a hull
