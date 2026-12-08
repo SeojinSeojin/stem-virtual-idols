@@ -46,7 +46,7 @@ def angel_ring(mat, G, P):
     _add_emission(mat, G, col)
 
 
-def glitter(mat, G, P):
+def glitter(mat, G, P, strength=None, col=None):
     nt = mat.node_tree
     g = G(nt)
     geo = g.n("ShaderNodeNewGeometry")
@@ -59,8 +59,8 @@ def glitter(mat, G, P):
     facet = g.vm("NORMALIZE", g.vm("ADD", rnd, g.vm("SCALE", geo.outputs["Normal"], scale=1.4)))
     flash = g.smooth(g.vm("DOT_PRODUCT", facet, geo.outputs["Incoming"]), 0.965, 0.995)
     dot = g.smooth(vor.outputs["Distance"], 0.32, 0.12)
-    amt = g.math("MULTIPLY", g.math("MULTIPLY", flash, dot), P["glitter"])
-    col = g.mix(amt, (0, 0, 0, 1), (1.0, 0.95, 0.98, 1))
+    amt = g.math("MULTIPLY", g.math("MULTIPLY", flash, dot), P["glitter"] if strength is None else strength)
+    col = g.mix(amt, (0, 0, 0, 1), tuple(col or P.get("glitter_col", [1.0, 0.95, 0.98])) + (1,))
     _add_emission(mat, G, col)
 
 
@@ -74,8 +74,88 @@ def iris_glow(mat, G, P):
     _add_emission(mat, G, g.mix(1.0, lit, (P["iris_glow"],) * 3 + (1,), "MULTIPLY"))
 
 
+def sheer(mat, G, factor):
+    """organza/chiffon: scale the fabric's alpha and let it blend (dithered, averaged by EEVEE's samples)"""
+    nt = mat.node_tree
+    grp = _group(mat)
+    g = G(nt)
+    a = grp.inputs["Alpha"]
+    prev = a.links[0].from_socket if a.is_linked else a.default_value
+    g.s(a, g.math("MULTIPLY", prev, factor))
+    grp.inputs["Cutoff"].default_value = -1.0
+
+
+def iridescent(mat, G, strength):
+    """thin-film-like pastel sheen: hue cycles with the viewing angle, strongest at grazing angles"""
+    nt = mat.node_tree
+    g = G(nt)
+    geo = g.n("ShaderNodeNewGeometry")
+    facing = g.vm("DOT_PRODUCT", geo.outputs["Normal"], geo.outputs["Incoming"])
+    ramp = g.n("ShaderNodeValToRGB")
+    els = ramp.color_ramp.elements
+    stops = [(0.0, (1.0, 0.62, 0.86)), (0.35, (0.62, 0.78, 1.0)), (0.65, (1.0, 0.9, 0.6)), (1.0, (1.0, 0.7, 0.9))]
+    els[0].position, els[0].color = stops[0][0], stops[0][1] + (1,)
+    els[1].position, els[1].color = stops[-1][0], stops[-1][1] + (1,)
+    for t, c in stops[1:-1]:
+        e = els.new(t)
+        e.color = c + (1,)
+    nt.links.new(g.math("FRACT", g.math("MULTIPLY", facing, 1.7)), ramp.inputs[0])
+    edge = g.math("POWER", g.math("SUBTRACT", 1.0, g.math("ABSOLUTE", facing)), 2.0)
+    col = g.mix(g.math("MULTIPLY", edge, strength), (0, 0, 0, 1), ramp.outputs["Color"])
+    _add_emission(mat, G, col)
+
+
+def scene_extras(UP, G, scene, cam):
+    """floating sparkle bokeh behind the idol: soft emissive discs facing the camera (deterministic)"""
+    P = dict(DEFAULT)
+    P.update(UP.get("shading", {}))
+    n = int(P.get("bokeh", 0))
+    if not n:
+        return
+    import random
+    from mathutils import Vector
+    rnd = random.Random(P.get("bokeh_seed", 3))
+    mat = bpy.data.materials.new("Bokeh")
+    mat.use_nodes = True
+    nt = mat.node_tree
+    nt.nodes.clear()
+    g = G(nt)
+    out = g.n("ShaderNodeOutputMaterial")
+    tc = g.n("ShaderNodeTexCoord")
+    d = g.vm("LENGTH", g.vm("SUBTRACT", tc.outputs["Generated"], (0.5, 0.5, 0.5)))
+    soft = g.smooth(d, 0.5, 0.18)
+    ring = g.math("ADD", g.math("MULTIPLY", g.smooth(d, 0.5, 0.42), 0.6), g.math("MULTIPLY", soft, 0.4))
+    att = g.n("ShaderNodeAttribute", attribute_type="OBJECT", attribute_name="tint")
+    em = g.n("ShaderNodeEmission")
+    g.s(em.inputs["Color"], att.outputs["Color"])
+    g.s(em.inputs["Strength"], g.math("MULTIPLY", ring, P.get("bokeh_strength", 1.4)))
+    tr = g.n("ShaderNodeBsdfTransparent")
+    mix = g.n("ShaderNodeMixShader")
+    g.s(mix.inputs[0], ring)
+    nt.links.new(tr.outputs[0], mix.inputs[1])
+    nt.links.new(em.outputs[0], mix.inputs[2])
+    nt.links.new(mix.outputs[0], out.inputs[0])
+    mat.surface_render_method = "BLENDED"
+    cols = P.get("bokeh_cols", [[1.0, 0.85, 0.9], [1.0, 0.95, 0.8], [0.85, 0.85, 1.0]])
+    for i in range(n):
+        bpy.ops.mesh.primitive_plane_add(size=1)
+        o = bpy.context.object
+        o.name = f"Bokeh{i}"
+        # behind the idol (Blender: -Y is the idol's front after import; place on +Y side, 3-7 m back)
+        o.location = Vector((rnd.uniform(-3.2, 3.2), rnd.uniform(2.5, 6.0), rnd.uniform(0.3, 3.0)))
+        o.scale = (rnd.uniform(0.05, 0.22),) * 3
+        o["tint"] = rnd.choice(cols)
+        o.data.materials.append(mat)
+        c = o.constraints.new("TRACK_TO")
+        c.target = cam
+        c.track_axis = "TRACK_Z"
+        c.up_axis = "UP_Y"
+        o.visible_shadow = False
+
+
 DEFAULT = {"ring": 0.32, "ring_lo": 0.38, "ring_hi": 0.62, "ring_col": [1.0, 0.93, 0.85],
-           "glitter": 0.9, "glitter_scale": 520.0, "iris_glow": 0.16, "ring_materials": ["BOB_F00_000_Hair_00_HAIR_01"]}
+           "glitter": 0.9, "glitter_scale": 520.0, "iris_glow": 0.16, "ring_materials": ["BOB_F00_000_Hair_00_HAIR_01"],
+           "glitter_materials": ["CLOTH"], "sheer": {}, "iridescent": {}, "bokeh": 0}
 
 
 def apply(UP, G):
@@ -89,11 +169,25 @@ def apply(UP, G):
         if any(k in n for k in P["ring_materials"]):
             angel_ring(m, G, P)
             done["ring"].append(n)
-        elif "CLOTH" in n:
+        elif any(k in n for k in P["glitter_materials"]) and "HAIR" not in n and "SKIN" not in n:
             glitter(m, G, P)
             done["glitter"].append(n)
         elif "EyeIris" in n:
             iris_glow(m, G, P)
             done["iris"].append(n)
+    done["sheer"], done["iridescent"] = [], []
+    for m in bpy.data.materials:
+        if not m.node_tree or not _group(m) or m.name.endswith("_outline"):
+            continue
+        for k, f in P["sheer"].items():
+            if k in m.name:
+                sheer(m, G, f)
+                done["sheer"].append(m.name)
+                break
+        for k, f in P["iridescent"].items():
+            if k in m.name:
+                iridescent(m, G, f)
+                done["iridescent"].append(m.name)
+                break
     print("D shading:", {k: len(v) for k, v in done.items()})
     return done

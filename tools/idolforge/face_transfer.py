@@ -31,7 +31,9 @@ def _skin_height(g, me, P):
     return float(P[I, 1].max() - P[I, 1].min())
 
 
-def transfer(g, src_path, copy_textures=True, log=print):
+def transfer(g, src_path, copy_textures=True, log=print, amount=1.0, texture_keys=None):
+    """amount < 1 blends between the destination and source face (geometry and morphs); texture_keys, if given,
+    copies only the face materials whose name contains one of these keys (e.g. ['EyeIris', 'FaceEyelash'])."""
     src = GLB(src_path)
     med, nd = _face(g); mes, ns = _face(src)
     Pd, Nd, UVd, *_ = prim_geometry(g, med['primitives'][0])
@@ -64,7 +66,7 @@ def transfer(g, src_path, copy_textures=True, log=print):
     wh = (W * head_ids[J]).sum(1) / np.maximum(W.sum(1), 1e-8)
     a = np.clip((wh - 0.5) / 0.5, 0, 1) ** 1.5
     bf = np.clip(F._boundary_fade_soft(), 0, 1)
-    a = (a * bf)[:, None]
+    a = (a * bf * amount)[:, None]
     Pn = Pd + a * D
     Nn = Nd.copy(); Nn[hit] = Ns[mp[hit]]
     Nn = ops.safe_normals(Nd + a * (Nn - Nd))
@@ -94,6 +96,8 @@ def transfer(g, src_path, copy_textures=True, log=print):
         cache, tex = {}, {}
         for pd_, ps_ in zip(med['primitives'], mes['primitives']):
             mi = ps_['material']
+            if texture_keys and not any(k in src.j['materials'][mi]['name'] for k in texture_keys):
+                continue
             if mi not in cache: cache[mi] = ops.copy_material(g, src, mi, 'ID_', tex_cache=tex)
             pd_['material'] = cache[mi]
     log(f'  face transfer <- {src_path}: {int(hit.sum())}/{len(Pd)} verts by UV, scale {k:.3f}, '

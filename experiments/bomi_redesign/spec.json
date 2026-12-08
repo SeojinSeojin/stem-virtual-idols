@@ -1,0 +1,83 @@
+{
+ "note": "BOMI beauty redesign: presentation stills (no animation). Same pose, expression and cameras for every variant; each recipe overrides the background. Lenses ~100 mm equivalent for close-ups, ~85 mm for the waist-up shot; eye-level or higher cameras only (Q1).",
+ "character": "bomi",
+ "vrm": "/assets/characters/bomi/outfits/stage_dress.vrm",
+ "fps": 30,
+ "bpm": 112,
+ "background": {
+  "top": "#efe9f6",
+  "bottom": "#fbf8fd",
+  "floor": "#f1ecf5"
+ },
+ "stills": {
+  "w": 1080,
+  "h": 1350,
+  "t": 2.6,
+  "seq": "portrait",
+  "shots": [
+   {
+    "name": "front_cu",
+    "target": "head",
+    "off": [
+     0,
+     0.035,
+     0
+    ],
+    "az": 0,
+    "el": 3,
+    "fov": 20,
+    "dist": 1.22
+   },
+   {
+    "name": "three_quarter_cu",
+    "target": "head",
+    "off": [
+     0,
+     0.035,
+     0
+    ],
+    "az": 30,
+    "el": 4,
+    "fov": 20,
+    "dist": 1.22
+   },
+   {
+    "name": "waist_up",
+    "target": "head",
+    "off": [
+     0,
+     -0.2,
+     0
+    ],
+    "az": 14,
+    "el": 4,
+    "fov": 22,
+    "dist": 1.75
+   },
+   {
+    "name": "full_body",
+    "target": "head",
+    "off": [
+     0,
+     -0.6,
+     0
+    ],
+    "az": 16,
+    "el": 5,
+    "fov": 21,
+    "dist": 4.3
+   }
+  ]
+ },
+ "sequences": {
+  "portrait": [
+   {
+    "t0": 0,
+    "t1": 6,
+    "move": "idle",
+    "face": "smile"
+   }
+  ]
+ },
+ "sing": []
+}

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // BOMI pipeline comparison, Three.js side.
-//   node experiments/bomi_pipeline/render_three.mjs --variant A|B --out <dir> [--bake <bake.json>] [--noClip] [--noStills]
+//   node experiments/bomi_pipeline/render_three.mjs --variant A|B --out <dir> [--bake <bake.json>] [--noClip] [--noStills] [--spec <spec.json>] [--vrm /url] [--look A|B]
 // Renders the three portrait stills and the 5 s clip from experiments/bomi_pipeline/spec.json with headless GPU
 // Chrome (same flags as scripts/render.mjs). --bake also writes the per-frame bones/morphs/cameras that the
 // Blender variants replay, so every variant shows the identical pose, expression, hair motion and framing.
@@ -21,7 +21,8 @@ const { glArgs } = await import(path.join(ROOT, 'scripts/gl_flags.mjs'));
 const args = Object.fromEntries(process.argv.slice(2).reduce((a, v, i, arr) => (v.startsWith('--') ? [...a, [v.slice(2), arr[i + 1] && !arr[i + 1].startsWith('--') ? arr[i + 1] : true]] : a), []));
 const variant = args.variant || 'A';
 const out = path.resolve(args.out || path.join(ROOT, 'output/experiments/bomi_pipeline_comparison', variant));
-const spec = JSON.parse(fs.readFileSync(path.join(HERE, 'spec.json'), 'utf8'));
+const specPath = args.spec ? path.resolve(args.spec) : path.join(HERE, 'spec.json');
+const spec = JSON.parse(fs.readFileSync(specPath, 'utf8'));
 if (args.vrm) spec.vrm = args.vrm; // e.g. the variant D upgraded VRM (served from the repo root)
 if (args.look) spec.look = args.look;
 fs.mkdirSync(out, { recursive: true });
@@ -54,7 +55,7 @@ timing.load_s = toc(t);
 console.log(`variant ${variant}:`, JSON.stringify(info));
 
 const png = (d, f) => fs.writeFileSync(f, Buffer.from(d.split(',')[1], 'base64'));
-const bake = args.bake ? { spec: 'experiments/bomi_pipeline/spec.json', fps: spec.fps, stills: [], clip: [] } : null;
+const bake = args.bake ? { spec: path.relative(ROOT, specPath), fps: spec.fps, stills: [], clip: [] } : null;
 if (bake) Object.assign(bake, await page.evaluate((u) => window.LAB.rest(u), spec.vrm));
 
 if (!args.noStills) {

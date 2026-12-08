@@ -65,3 +65,10 @@ output/experiments/**/*.jpg
 output/experiments/**/*.webp
 output/experiments/**/*.exr
 output/experiments/**/bake*.json
+
+# design exploration renders/models (backed up to the private release)
+output/design_exploration/**/*.vrm
+output/design_exploration/**/*.png
+output/design_exploration/**/*.jpg
+output/design_exploration/**/*.blend
+output/design_exploration/**/bake.json

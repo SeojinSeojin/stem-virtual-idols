@@ -19,6 +19,8 @@ SKILLS=(
   # 2026-12-08 BOMI pipeline experiment (docs/EXTERNAL_SKILLS.md): Blender lookdev/shading/hair/export references
   "scenario-labs/skills|65cdc363ac004173c644c0758265946c1fcdef22|skills/dcc/blender/scenario-blender-lighting-rendering:lighting-rendering-blender skills/dcc/blender/scenario-blender-texturing-shading:texturing-shading-blender skills/dcc/blender/scenario-blender-expert:blender-expert skills/dcc/blender/scenario-blender-hair:hair-blender skills/dcc/blender/scenario-blender-export:export-blender"
   # EL4CTEO blender-skills target Blender 5.2 LTS+ (local .tools/blender5); its plugin/CLI installer is not used
+  # majidmanzarpour blender-game-skills (MIT): gated, render-evidence character/asset workflow; its npx installer is not used
+  "majidmanzarpour/blender-game-skills|f5a1a73aad4a75911185df76dcafd60b1a506c6d|skills/blender-image-to-3d:blender-image-to-3d"
   "EL4CTEO/blender-skills|6a3a46fe136f07a00f27ac961d6cb3762057e7a0|skills/blender-core:blender-core skills/blender-stylized-npr:blender-stylized-npr skills/blender-lighting-lookdev:blender-lighting-lookdev skills/blender-rendering:blender-rendering skills/blender-facial-shapekeys:blender-facial-shapekeys skills/blender-hair-grooming:blender-hair-grooming skills/blender-animation:blender-animation skills/blender-export-pipelines:blender-export-pipelines skills/blender-asset-qa:blender-asset-qa"
 )
 for entry in "${SKILLS[@]}"; do

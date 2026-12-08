@@ -27,6 +27,10 @@ DEFAULT = {
     "hair_volume": 1.03, "hair_crown_lift": 0.005, "hair_curl": 0.045,
     "eyeshadow": 0.32, "blush": 0.42, "lips": 0.30,
     "eyeline_color": [0.30, 0.17, 0.13], "eyelash_color": [0.27, 0.10, 0.10],
+    # makeup palette (defaults = variant D) and optional K-pop details, 0 = off
+    "eyeshadow_rgb": [1.0, 0.70, 0.68], "lower_rgb": [0.92, 0.66, 0.62], "blush_rgb": [0.97, 0.56, 0.62],
+    "lips_rgb": [0.95, 0.52, 0.52], "aegyo": 0.0, "lip_gloss": 0.0, "lid_glitter": 0.0,
+    "iris_rgb": [1.0, 0.72, 0.38], "iris_amount": 0.55, "hair_mesh": "ID_Bob",
 }
 
 
@@ -255,10 +259,22 @@ def makeup(img, P, uv_eyes):
         cx, cy, rx, ry = u * W, v * H, ru * W, rv * H
         # eyeshadow: soft coral-rose above the upper lid, a hint at the outer corner
         out = tint(out, soft_mask(img.size, [(cx, cy - ry * 0.55, rx * 1.25, ry * 0.85, 1.0)], blur=rx * 0.35),
-                   (1.0, 0.70, 0.68), P["eyeshadow"])
+                   P["eyeshadow_rgb"], P["eyeshadow"])
         # lower-lash warm shadow (defines the eye from a distance)
         out = tint(out, soft_mask(img.size, [(cx, cy + ry * 0.75, rx * 0.9, ry * 0.28, 1.0)], blur=rx * 0.18),
-                   (0.92, 0.66, 0.62), P["eyeshadow"] * 0.6)
+                   P["lower_rgb"], P["eyeshadow"] * 0.6)
+        if P["aegyo"]:   # aegyo-sal: a soft luminous band just under the lower lash line
+            out = tint(out, soft_mask(img.size, [(cx, cy + ry * 1.08, rx * 0.8, ry * 0.22, 1.0)], blur=rx * 0.12),
+                       (1.0, 0.93, 0.92), P["aegyo"], mode="normal")
+        if P["lid_glitter"]:   # fine shimmer specks on the lid
+            rng = np.random.default_rng(7 + int(cx))
+            a = np.asarray(out, dtype=np.float32) / 255
+            n = int(140 * P["lid_glitter"])
+            xs = cx + rng.normal(0, rx * 0.55, n); ys = cy - ry * 0.55 + rng.normal(0, ry * 0.35, n)
+            for x, y, b in zip(xs.astype(int), ys.astype(int), rng.uniform(0.5, 1.0, n)):
+                if 0 <= x < W and 0 <= y < H:
+                    a[y, x, :3] = a[y, x, :3] * (1 - b) + b
+            out = Image.fromarray((np.clip(a, 0, 1) * 255 + 0.5).astype(np.uint8), "RGBA")
     return out
 
 
@@ -266,13 +282,16 @@ def blush_and_lips(img, P, cheeks, mouth):
     W, H = img.size
     out = img
     ell = [(u * W, v * H, ru * W, rv * H, 1.0) for (u, v, ru, rv) in cheeks]
-    out = tint(out, soft_mask(img.size, ell, blur=W * 0.022), (0.97, 0.56, 0.62), P["blush"])
+    out = tint(out, soft_mask(img.size, ell, blur=W * 0.022), P["blush_rgb"], P["blush"])
     (u, v, ru, rv) = mouth
-    out = tint(out, soft_mask(img.size, [(u * W, v * H, ru * W, rv * H, 1.0)], blur=W * 0.006), (0.95, 0.52, 0.52), P["lips"])
+    out = tint(out, soft_mask(img.size, [(u * W, v * H, ru * W, rv * H, 1.0)], blur=W * 0.006), P["lips_rgb"], P["lips"])
+    if P["lip_gloss"]:   # a small specular sheen on the lower lip
+        out = tint(out, soft_mask(img.size, [(u * W, (v + rv * 0.9) * H, ru * 0.45 * W, rv * 0.35 * H, 1.0)], blur=W * 0.0025),
+                   (1.0, 0.97, 0.97), P["lip_gloss"], mode="normal")
     return out
 
 
-def iris_upgrade(img):
+def iris_upgrade(img, amber=(1.0, 0.72, 0.38), amount=0.55):
     a = np.asarray(img, dtype=np.float32) / 255
     alpha = a[..., 3]
     H, W = alpha.shape
@@ -294,10 +313,10 @@ def iris_upgrade(img):
         reg = out[:, x0:x1, :3]
         # deeper top (lid shadow), warm amber lower crescent, darker limbal ring
         top = sstep(0.1, -0.9, ny) * 0.32
-        low = sstep(0.05, 0.75, ny) * sstep(1.0, 0.55, r) * 0.55
+        low = sstep(0.05, 0.75, ny) * sstep(1.0, 0.55, r) * amount
         ring = sstep(0.78, 0.98, r) * 0.45
         reg = reg * (1 - top[..., None])
-        amber = np.array([1.0, 0.72, 0.38])
+        amber = np.array(amber)
         reg = reg * (1 - low[..., None]) + (reg * 0.4 + amber * 0.75) * low[..., None]
         reg = reg * (1 - ring[..., None] * np.array([0.55, 0.62, 0.68]))
         # subtle saturation lift
@@ -345,7 +364,7 @@ def main():
     f, f_iris, info = face_warp_factory(P, js, binb, face)
     rep["face_landmarks"] = info
     rep["face"] = warp_mesh(js, binb, face, f, extra=f_iris)
-    hair = meshes.get("ID_Bob")
+    hair = meshes.get(P["hair_mesh"])
     if hair:
         hp = np.concatenate([acc_get(js, binb, a) for a in sorted({p["attributes"]["POSITION"] for p in hair["primitives"]})])
         ey = info["y_eye"]
@@ -370,14 +389,14 @@ def main():
     face_img = blush_and_lips(face_img, P, [(0.285, 0.64, 0.07, 0.04), (0.715, 0.64, 0.07, 0.04)], (0.5, 0.748, 0.022, 0.008))
     image_set(js, binb, src_of(fn), face_img)
     iname = pick("EyeIris")
-    image_set(js, binb, src_of(iname), iris_upgrade(image_get(js, binb, src_of(iname))))
+    image_set(js, binb, src_of(iname), iris_upgrade(image_get(js, binb, src_of(iname)), P["iris_rgb"], P["iris_amount"]))
     hname = pick("EyeHighlight")
     image_set(js, binb, src_of(hname), highlight_upgrade(image_get(js, binb, src_of(hname))))
     for key, pat in (("eyeline_color", "FaceEyeline"), ("eyelash_color", "FaceEyelash")):
         for n, m in mp.items():
             if pat in n and n in used:
                 m["vectorProperties"]["_Color"] = list(P[key]) + [1.0]
-    js.setdefault("asset", {})["extras"] = {"note": "BOMI variant D (pipeline experiment): face/hair warps, makeup, eye textures"}
+    js.setdefault("asset", {})["extras"] = {"note": P.get("note", "BOMI variant D (pipeline experiment): face/hair warps, makeup, eye textures")}
     write_glb(a.out, js, binb)
     rep["textures_replaced"] = [fn, iname, hname]
     if a.report:

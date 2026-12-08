@@ -153,6 +153,9 @@ LOOK = {
     "rim_power": 3.0, "outline_scale": 1.0, "matcap": 0.7,
 }
 LOOK.update(UP.get("look", {}))
+for _k, _dst, _gain in (("key_col_hex", "key_col", 0.74), ("rimA_hex", "rimA_col", 1.0), ("rimB_hex", "rimB_col", 1.0)):
+    if _k in LOOK:  # recipe colours as hex
+        LOOK[_dst] = [c * _gain for c in hex2lin(LOOK[_k])[:3]] + [1]
 sun_d = bpy.data.lights.new("Key", "SUN")
 sun_d.energy = LOOK["key_E"]
 sun_d.color = (1, 1, 1)
@@ -509,6 +512,9 @@ cam_d.clip_end = 100
 cam = bpy.data.objects.new("Cam", cam_d)
 scene.collection.objects.link(cam)
 scene.camera = cam
+if UP:  # optional set dressing from the upgrade/look JSON (sparkle bokeh etc.)
+    import d_shading  # noqa: E402
+    d_shading.scene_extras(UP, G, scene, cam)
 
 # ------------------------------------------------------------------ baked motion
 pbones = arm.pose.bones

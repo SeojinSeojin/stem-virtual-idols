@@ -1,0 +1,627 @@
+{
+ "note": "BOMI beauty redesign recipes. Colours are hex or linear-ish RGB 0-1 for makeup tints (multiplied into the face atlas). hue maps: [from_deg, to_deg, width_deg]. Donor models are licence-cleared VRoid samples (modification + commercial OK, assets/licenses.json).",
+ "variants": {
+  "V1": {
+   "name": "Honey Pearl",
+   "concept": "sweet glam: BOMI's own face and bob, polished. Honey-caramel bob with a glossy ring, peach-coral idol makeup with aegyo-sal and glossy lips, pearl and champagne dress with organza sleeves",
+   "base": "assets/characters/bomi/outfits/stage_dress.vrm",
+   "face": {},
+   "hair": {
+    "stops": [
+     [
+      0,
+      "#3b2016"
+     ],
+     [
+      0.4,
+      "#8c5232"
+     ],
+     [
+      0.75,
+      "#cf9460"
+     ],
+     [
+      1,
+      "#f6d9a8"
+     ]
+    ],
+    "shade": "#9a5c3c"
+   },
+   "outfit": {
+    "maps": [
+     [
+      335,
+      38,
+      45
+     ],
+     [
+      300,
+      38,
+      30
+     ]
+    ],
+    "sat": 0.5,
+    "lift": 0.22,
+    "sparkle": "#ffe7c4",
+    "sheer_sleeves": 0.6,
+    "shorts": [
+     "#efe2d0",
+     "#cdb69e"
+    ]
+   },
+   "polish": {
+    "eye_scale": 1.1,
+    "eye_scale_y": 1.2,
+    "eye_radius_mul": 2.4,
+    "iris_scale": 1.1,
+    "vline": 0.07,
+    "chin_lift": 0.004,
+    "hair_volume": 1.04,
+    "hair_crown_lift": 0.003,
+    "hair_curl": 0.05,
+    "eyeshadow": 0.55,
+    "eyeshadow_rgb": [
+     1.0,
+     0.74,
+     0.64
+    ],
+    "lower_rgb": [
+     0.95,
+     0.7,
+     0.62
+    ],
+    "blush": 0.34,
+    "blush_rgb": [
+     0.98,
+     0.62,
+     0.6
+    ],
+    "lips": 0.5,
+    "lips_rgb": [
+     0.92,
+     0.46,
+     0.48
+    ],
+    "aegyo": 0.4,
+    "lip_gloss": 0.65,
+    "lid_glitter": 0.7,
+    "iris_rgb": [
+     1.0,
+     0.74,
+     0.4
+    ],
+    "iris_amount": 0.6,
+    "eyeline_color": [
+     0.22,
+     0.12,
+     0.09
+    ],
+    "eyelash_color": [
+     0.18,
+     0.08,
+     0.07
+    ]
+   },
+   "background": {
+    "top": "#f3ece4",
+    "bottom": "#fdfaf6",
+    "floor": "#f5eee6"
+   },
+   "shading": {
+    "ring": 0.36,
+    "ring_materials": [
+     "HAIR_01"
+    ],
+    "ring_col": [
+     1.0,
+     0.92,
+     0.8
+    ],
+    "glitter": 0.8,
+    "glitter_col": [
+     1.0,
+     0.94,
+     0.82
+    ],
+    "iridescent": {
+     "Onepice": 0.12
+    },
+    "bokeh": 28,
+    "bokeh_cols": [
+     [
+      1.0,
+      0.93,
+      0.8
+     ],
+     [
+      1.0,
+      0.86,
+      0.86
+     ],
+     [
+      1.0,
+      1.0,
+      0.95
+     ]
+    ],
+    "sheer": {
+     "Onepice": 1.0
+    }
+   },
+   "look": {
+    "key_col_hex": "#fff1e2",
+    "rimA_hex": "#ffd6b8",
+    "rimB_hex": "#fff2dc"
+   }
+  },
+  "V2": {
+   "name": "Rose Gold Muse",
+   "concept": "elegant glamour: Sendagaya-Shino face base (almond eyes, refined jaw) with her lashes and amber irises, long layered milk-tea rose hair, mauve-rose makeup with a deeper lip, rose-gold and black crystal stage suit",
+   "base": "assets/characters/bomi/outfits/cyber_suit.vrm",
+   "face": {
+    "src": "assets/characters/shino/model.vrm",
+    "amount": 0.85,
+    "textures": [
+     "FaceEyeline",
+     "FaceEyelash",
+     "FaceBrow",
+     "EyeIris",
+     "EyeHighlight"
+    ]
+   },
+   "hair": {
+    "donor": "assets/characters/hana/model.vrm",
+    "exclude": [
+     "HAIR_03"
+    ],
+    "stops": [
+     [
+      0,
+      "#3a1f1e"
+     ],
+     [
+      0.4,
+      "#7d4a43"
+     ],
+     [
+      0.75,
+      "#b98478"
+     ],
+     [
+      1,
+      "#ecc9bc"
+     ]
+    ],
+    "shade": "#8c5552"
+   },
+   "outfit": {
+    "maps": [
+     [
+      315,
+      15,
+      50
+     ],
+     [
+      280,
+      22,
+      40
+     ]
+    ],
+    "sat": 0.75,
+    "lift": 0.0,
+    "sparkle": "#ffd0c0",
+    "shorts": [
+     "#2a1a1e",
+     "#1a1013"
+    ]
+   },
+   "polish": {
+    "eye_scale": 1.04,
+    "eye_scale_y": 1.08,
+    "eye_radius_mul": 2.3,
+    "iris_scale": 1.06,
+    "vline": 0.04,
+    "chin_lift": 0.002,
+    "hair_volume": 1.0,
+    "hair_crown_lift": 0.0,
+    "hair_curl": 0.0,
+    "eyeshadow": 0.6,
+    "eyeshadow_rgb": [
+     0.92,
+     0.62,
+     0.68
+    ],
+    "lower_rgb": [
+     0.85,
+     0.6,
+     0.62
+    ],
+    "blush": 0.26,
+    "blush_rgb": [
+     0.95,
+     0.6,
+     0.62
+    ],
+    "lips": 0.6,
+    "lips_rgb": [
+     0.82,
+     0.32,
+     0.4
+    ],
+    "aegyo": 0.3,
+    "lip_gloss": 0.7,
+    "lid_glitter": 0.8,
+    "iris_rgb": [
+     0.95,
+     0.6,
+     0.4
+    ],
+    "iris_amount": 0.5,
+    "eyeline_color": [
+     0.12,
+     0.06,
+     0.06
+    ],
+    "eyelash_color": [
+     0.1,
+     0.05,
+     0.05
+    ]
+   },
+   "background": {
+    "top": "#f6e3e6",
+    "bottom": "#fdf6f6",
+    "floor": "#f7e8ea"
+   },
+   "shading": {
+    "ring": 0.3,
+    "ring_materials": [
+     "HAIR_01"
+    ],
+    "ring_col": [
+     1.0,
+     0.9,
+     0.86
+    ],
+    "glitter": 1.0,
+    "glitter_col": [
+     1.0,
+     0.86,
+     0.8
+    ],
+    "bokeh": 30,
+    "bokeh_cols": [
+     [
+      1.0,
+      0.8,
+      0.78
+     ],
+     [
+      1.0,
+      0.9,
+      0.8
+     ],
+     [
+      1.0,
+      0.95,
+      0.95
+     ]
+    ]
+   },
+   "look": {
+    "key_col_hex": "#fff0ec",
+    "rimA_hex": "#ffb8c0",
+    "rimB_hex": "#ffe0c8"
+   }
+  },
+  "V3": {
+   "name": "Lavender Dream",
+   "concept": "dreamy and magical: a new face halfway between BOMI and Shino, big rosy-brown eyes, airy layered short cut in ash-lavender brown, lilac shimmer makeup, lavender dress with an iridescent sheen and organza sleeves",
+   "base": "assets/characters/bomi/outfits/stage_dress.vrm",
+   "face": {
+    "src": "assets/characters/shino/model.vrm",
+    "amount": 0.5
+   },
+   "hair": {
+    "donor": "assets/characters/vita/model.vrm",
+    "exclude": [
+     "HAIR_03"
+    ],
+    "stops": [
+     [
+      0,
+      "#2f2430"
+     ],
+     [
+      0.4,
+      "#6e5466"
+     ],
+     [
+      0.75,
+      "#a8899a"
+     ],
+     [
+      1,
+      "#e9d8e2"
+     ]
+    ],
+    "shade": "#7a5a72"
+   },
+   "outfit": {
+    "maps": [
+     [
+      335,
+      278,
+      45
+     ],
+     [
+      300,
+      270,
+      30
+     ]
+    ],
+    "sat": 0.7,
+    "lift": 0.15,
+    "sparkle": "#e8dcff",
+    "sheer_sleeves": 0.55,
+    "shorts": [
+     "#ddd2ee",
+     "#b9a9d2"
+    ]
+   },
+   "polish": {
+    "eye_scale": 1.08,
+    "eye_scale_y": 1.16,
+    "eye_radius_mul": 2.4,
+    "iris_scale": 1.12,
+    "vline": 0.06,
+    "chin_lift": 0.003,
+    "hair_volume": 1.0,
+    "hair_crown_lift": 0.0,
+    "hair_curl": 0.0,
+    "eyeshadow": 0.5,
+    "eyeshadow_rgb": [
+     0.94,
+     0.76,
+     0.92
+    ],
+    "lower_rgb": [
+     0.9,
+     0.72,
+     0.82
+    ],
+    "blush": 0.32,
+    "blush_rgb": [
+     0.98,
+     0.64,
+     0.72
+    ],
+    "lips": 0.42,
+    "lips_rgb": [
+     0.94,
+     0.55,
+     0.62
+    ],
+    "aegyo": 0.45,
+    "lip_gloss": 0.7,
+    "lid_glitter": 0.9,
+    "iris_rgb": [
+     0.92,
+     0.66,
+     0.62
+    ],
+    "iris_amount": 0.5,
+    "eyeline_color": [
+     0.2,
+     0.12,
+     0.14
+    ],
+    "eyelash_color": [
+     0.16,
+     0.09,
+     0.11
+    ]
+   },
+   "background": {
+    "top": "#ebe4f6",
+    "bottom": "#faf7fe",
+    "floor": "#efe9f7"
+   },
+   "shading": {
+    "ring": 0.34,
+    "ring_materials": [
+     "HAIR_01"
+    ],
+    "ring_col": [
+     0.96,
+     0.92,
+     1.0
+    ],
+    "glitter": 0.9,
+    "glitter_col": [
+     0.95,
+     0.92,
+     1.0
+    ],
+    "iridescent": {
+     "Onepice": 0.35
+    },
+    "bokeh": 34,
+    "bokeh_cols": [
+     [
+      0.86,
+      0.82,
+      1.0
+     ],
+     [
+      1.0,
+      0.85,
+      0.95
+     ],
+     [
+      0.8,
+      0.95,
+      1.0
+     ]
+    ],
+    "sheer": {
+     "Onepice": 1.0
+    }
+   },
+   "look": {
+    "key_col_hex": "#fbf2ff",
+    "rimA_hex": "#e0c8ff",
+    "rimB_hex": "#c8e8ff"
+   }
+  },
+  "V4": {
+   "name": "Champagne Diva",
+   "concept": "chic stage diva: AvatarSample-F face geometry (sleeker, more mature) under BOMI's own eye art, a sleek glossy chocolate bob, bronze-gold lid shimmer and a deep rose lip, black and champagne-gold crystal stage suit",
+   "base": "assets/characters/bomi/outfits/cyber_suit.vrm",
+   "face": {
+    "src": "assets/characters/vita/model.vrm",
+    "amount": 0.8
+   },
+   "hair": {
+    "stops": [
+     [
+      0,
+      "#1e0f0b"
+     ],
+     [
+      0.45,
+      "#4a2618"
+     ],
+     [
+      0.8,
+      "#7a4a32"
+     ],
+     [
+      1,
+      "#d0a07c"
+     ]
+    ],
+    "shade": "#5a3020"
+   },
+   "outfit": {
+    "maps": [
+     [
+      315,
+      42,
+      60
+     ],
+     [
+      280,
+      42,
+      50
+     ]
+    ],
+    "sat": 0.6,
+    "lift": 0.0,
+    "sparkle": "#ffe2a8",
+    "shorts": [
+     "#1e1814",
+     "#120e0b"
+    ]
+   },
+   "polish": {
+    "eye_scale": 1.05,
+    "eye_scale_y": 1.08,
+    "eye_radius_mul": 2.3,
+    "iris_scale": 1.04,
+    "vline": 0.03,
+    "chin_lift": 0.0,
+    "hair_volume": 1.0,
+    "hair_crown_lift": 0.0,
+    "hair_curl": 0.02,
+    "eyeshadow": 0.6,
+    "eyeshadow_rgb": [
+     0.95,
+     0.78,
+     0.6
+    ],
+    "lower_rgb": [
+     0.8,
+     0.6,
+     0.5
+    ],
+    "blush": 0.22,
+    "blush_rgb": [
+     0.95,
+     0.62,
+     0.55
+    ],
+    "lips": 0.62,
+    "lips_rgb": [
+     0.78,
+     0.3,
+     0.32
+    ],
+    "aegyo": 0.2,
+    "lip_gloss": 0.5,
+    "lid_glitter": 0.8,
+    "iris_rgb": [
+     1.0,
+     0.7,
+     0.35
+    ],
+    "iris_amount": 0.6,
+    "eyeline_color": [
+     0.1,
+     0.05,
+     0.04
+    ],
+    "eyelash_color": [
+     0.08,
+     0.04,
+     0.04
+    ]
+   },
+   "background": {
+    "top": "#efe6d8",
+    "bottom": "#fbf7f0",
+    "floor": "#f2eadf"
+   },
+   "shading": {
+    "ring": 0.4,
+    "ring_materials": [
+     "HAIR_01"
+    ],
+    "ring_col": [
+     1.0,
+     0.9,
+     0.78
+    ],
+    "glitter": 1.1,
+    "glitter_col": [
+     1.0,
+     0.9,
+     0.66
+    ],
+    "bokeh": 26,
+    "bokeh_cols": [
+     [
+      1.0,
+      0.9,
+      0.7
+     ],
+     [
+      1.0,
+      0.95,
+      0.85
+     ],
+     [
+      1.0,
+      0.85,
+      0.75
+     ]
+    ]
+   },
+   "look": {
+    "key_col_hex": "#fff2e0",
+    "rimA_hex": "#ffd9a0",
+    "rimB_hex": "#fff0d8"
+   }
+  }
+ }
+}
