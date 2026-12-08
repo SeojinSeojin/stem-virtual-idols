@@ -17,6 +17,8 @@ Ubuntu 24.04.5, 16 vCPU, 88 GB RAM, NVIDIA L40S 46 GB, driver 580.178.04 (CUDA 1
 - `scripts/qa_video.sh`, `scripts/render_shorts.sh`: written. To be run on the final build.
 - `scripts/build_wardrobe.sh` (SEOL/BOMI outfits, `tools/idolforge/wardrobe.py`): **tested**. Byte-identical on rebuild (numpy 1.26.4, Pillow 13.0.0). Inputs: the stock donors (AvatarSample_G = hana, F = vita) plus the SEOL/BOMI models from the private release; all are checksum-pinned. `render_full.sh`/`render_shorts.sh` build missing outfits automatically. `doctor.sh` checks they exist, and `checksums.sh verify` checks their hashes.
 
+- BOMI pipeline experiment (`experiments/bomi_pipeline/run_all.sh`): **tested** on this machine (2026-12-08). Adds Blender 5.2.5 LTS, downloaded into `.tools/blender5` and verified by SHA-256 inside the script (not needed for production renders). The Blender side uses only the built-in glTF importer (no add-ons). The upgraded VRM needs only numpy and Pillow from `.venv`. Render machines should not auto-upgrade NVIDIA userspace packages: a library/kernel-module mismatch silently drops EEVEE and Chrome to CPU rendering.
+
 ## Intended (untested) portability
 - macOS Apple Silicon: Homebrew + Node arm64 + torch MPS/CPU; Chrome Metal via `STEM_GL=default`.
 - CPU-only Linux: SwiftShader rendering (doctor warns about it; very slow); CPU torch for analysis.

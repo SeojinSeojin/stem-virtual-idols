@@ -57,6 +57,12 @@ Evidence paths are under `output/01-backpropagation/` and `output/02-attention/`
 - `armLimited` counts are high (the limiter actively clamps). Poses are clamped, not authored to be in range.
 
 ## Evidence log
+### BOMI visual pipeline comparison (2026-12-08, branch experiment/bomi-pipeline; production untouched)
+- Experiment only: no production renderer, asset or song changed. Report: `output/experiments/bomi_pipeline_comparison/REPORT.md`, machine summary `summary.json`, code `experiments/bomi_pipeline/` (`run_all.sh`).
+- Variants rendered and inspected as stills + 2 fps strips (`comparison_board.jpg`, `motion_board.jpg`, `comparison_motion_ABCD.mp4`): A current Three.js look, B improved Three.js lighting/post, C Blender 5.2.5 EEVEE with a MToon port, D Blender-upgraded BOMI (portable VRM upgrade + Blender-only shading), D2 the upgraded VRM in the production Three.js renderer. E (Unreal) blocked: no Epic-linked account on this machine.
+- Same baked motion/camera for all variants (Three.js production code → per-frame bone/morph/camera bake → Blender replay). Not watched at normal speed by the agent. D's warped VRM is **not** promoted to `assets/` (needs owner approval and a face-sheet check of all named faces).
+- Environment incident: unattended-upgrades replaced the NVIDIA userspace libraries (580.196) under the loaded 580.178 kernel module at 09:21 UTC; GPU rendering fell back to CPU until reboot. D/D2 clip timings were measured on the CPU fallback.
+
 ### 강화학습 boys-only variant (2026-12-02, HAEON + YUL)
 - Owner request: a version with only the boys. `songs/00-reinforcementlearning-boys/` (cast haeon + yul; wardrobe casual → academy 13.886 → stage 33.506). `audio.mp3` is a relative symlink to `../00-reinforcementlearning/audio.mp3` (same immutable file, sha256 1642aacd…; restore the RL audio first).
 - Storyboard derived by `src/storyboard/duo_variant.py` from the four-member storyboard: per scene, HAEON and YUL take the roles that carry it (HAEON = explorer / the one who fails and is helped; YUL = exploiter, planner, helper). Cameras, words, rewards, gazes and sung lines are retargeted; every role switch is on a cut. Re-run it after any change to `reinforcementlearning.py`.
