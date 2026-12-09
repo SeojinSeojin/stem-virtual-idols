@@ -13,3 +13,7 @@ SEOL rests a hand near her chin in her mirror preparation and the paired fashion
 The opening montage now ends at 1.77 seconds, and the solo introductions finish at 13.57 seconds, approximately 75% of the original 17.99 seconds. Cuts use detected soundtrack attacks rounded to the nearest 30 fps frame. The saved audio is unchanged and the final logo cue and 34-second duration are preserved.
 
 The [horizontal preview](https://github.com/SeojinSeojin/stem-virtual-idols-artifacts/releases/download/prism-group-teaser-20261209/prism-preview-horizontal-editorial.mp4) and [vertical preview](https://github.com/SeojinSeojin/stem-virtual-idols-artifacts/releases/download/prism-group-teaser-20261209/prism-preview-vertical-editorial.mp4) contain the final editorial timing and the original soundtrack. In the final timeline, the sky sequence spans frames 449–528. YUL's opening eye shot spans frames 32–52, and his solo begins at frame 309.
+
+## Final solo endings and two-shot framing
+
+SEOL closes her solo at 3.87–4.70 seconds with a head dip, a close push-in, and a calibrated single-eye closure. HAEON closes his solo at 9.37–10.30 seconds with a small downward hair brush and a smile. YUL closes his solo at 12.63–13.57 seconds on the studio floor with his hand beside his hair. Both aspect ratios use closer compositions for the paired reactions. The walking two-shot retains the feet.

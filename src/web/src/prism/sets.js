@@ -67,10 +67,10 @@ export function buildSets(scene, width, height) {
   const floorPortrait = new THREE.Group();
   groups.crystal.add(floorPortrait);
   box(floorPortrait, silk('#e6e8f2'), [1.78, 0.035, 2.70], [0, 0.015, 0.65], 0.017);
-  box(floorPortrait, silk('#b9c4df'), [0.43, 0.083, 0.36], [-0.29, 0.056, -0.14], 0.039)
-    .rotation.y = -0.09;
-  box(floorPortrait, silk('#e7c4d1'), [0.43, 0.083, 0.36], [0.29, 0.056, -0.14], 0.039)
-    .rotation.y = 0.09;
+  const bluePillow = box(floorPortrait, silk('#b9c4df'), [0.43, 0.083, 0.36], [-0.29, 0.056, -0.14], 0.039);
+  bluePillow.rotation.y = -0.09;
+  const rosePillow = box(floorPortrait, silk('#e7c4d1'), [0.43, 0.083, 0.36], [0.29, 0.056, -0.14], 0.039);
+  rosePillow.rotation.y = 0.09;
 
   box(floorPortrait, silk('#ded6e8'), [1.45, 0.065, 1.45], [0, 0.24, 1.27], 0.031)
     .rotation.y = -0.045;
@@ -174,6 +174,11 @@ export function buildSets(scene, width, height) {
         vanity.visible = active === 'mirror';
       }
       floorPortrait.visible = shot.action === 'skyRecline';
+      if (floorPortrait.visible) {
+        const solo = shot.cast.length === 1;
+        bluePillow.position.x = solo ? 0 : -0.29;
+        rosePillow.visible = !solo;
+      }
       loungeSofa.visible = ['sofa', 'groupSofa'].includes(shot.action);
       darkSeat.visible = shot.framing === 'seat';
     },

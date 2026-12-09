@@ -137,6 +137,14 @@ export class FaceRig {
       EYE_Joy: common / sum, EYE_Joy_L: (jl - common) / sum, EYE_Joy_R: (jr - common) / sum, EYE_Close: blink / sum,
       EYE_Surprised: wide, EYE_Sorrow: (w.eyeSad || 0) * 0.6 / sum, EYE_Angry: (w.eyeAngry || 0) * 0.6 / sum,
     };
+    // Authored solo winks reserve the eyelid for the dedicated one-eye closure.
+    const wink = clamp(expr?.authoredWinkL || 0);
+    if (wink > 0) {
+      out.EYE_Close_L = wink;
+      for (const key of ['EYE_Joy', 'EYE_Joy_L', 'EYE_Close', 'EYE_Sorrow', 'EYE_Angry', 'EYE_Surprised']) {
+        out[key] *= 1 - wink;
+      }
+    }
     for (const k of ['brwJoy', 'brwFun', 'brwUp', 'brwSad', 'brwAngry', 'mthFun', 'mthJoy', 'mthUp', 'mthDown', 'mthSad', 'mthO', 'mthA', 'mthI', 'mthU', 'mthE', 'mthOh']) out[CH[k]] = clamp(w[k] || 0);
     // brows: keep the combined displacement moderate (stacked brow shapes distort the forehead)
     const bs = out.BRW_Joy + out.BRW_Fun + out.BRW_Surprised + out.BRW_Sorrow + out.BRW_Angry;

@@ -48,7 +48,7 @@ export class Prism {
       s.idols = {};
       const night = ['midnight', 'prism'].includes(shot.set);
       shot.cast.forEach((id) => {
-        const outfit = timeline.wardrobe[id][night ? 'night' : 'day'];
+        const outfit = timeline.wardrobe[id][shot.wardrobe ?? (night ? 'night' : 'day')];
         const idol = s.wardrobe[id][outfit];
         idol.root.visible = true;
         idol._forceReset = true;
@@ -89,7 +89,7 @@ export class Prism {
       idol.apply(pose, dt);
       if (shot.action === 'skyRecline') {
         idol.root.rotation.x = -Math.PI / 2;
-        idol.root.position.y = id === 'seol' ? 0.16 : 0.155;
+        idol.root.position.y = id === 'yul' ? 0.175 : id === 'seol' ? 0.16 : 0.155;
         idol.root.position.z = idol.rest.head.y - 0.12;
         idol.root.updateMatrixWorld(true);
       }
@@ -132,7 +132,7 @@ export class Prism {
       const pitch = radians(cam.elevation);
       const yaw = radians(cam.azimuth);
       const distance = cam.distance - 0.07 * ease(u);
-      const centerDepth = shot.id === 'P22' ? -0.13 : -0.20;
+      const centerDepth = shot.cast.length === 1 ? -0.15 : shot.id === 'P22' ? -0.13 : -0.20;
       const focus = new THREE.Vector3(0, 0.16, centerDepth + (vertical ? 0.07 : 0));
       const position = focus.clone().add(new THREE.Vector3(Math.sin(yaw) * Math.cos(pitch),
         Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch)).multiplyScalar(distance));

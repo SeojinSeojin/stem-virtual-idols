@@ -7,10 +7,10 @@ All cuts, aspect-specific lenses, action cues and cast changes live in [shots.js
 | Frames | Sequence | Picture direction |
 |---|---|---|
 | 0–52 | Opening montage | Four fast beauty portraits ending with a push into YUL’s centered amber eyes. |
-| 53–140 | SEOL | Reflective thinking gesture, ponytail profile and an elegant walk with her name. |
+| 53–140 | SEOL | Reflective thinking gesture, ponytail profile, then a close-up wink and head dip with her name. |
 | 141–217 | BOMI | A cheek-side peace sign, flower pose, closed-eye smile and a pink editorial portrait. |
-| 218–308 | HAEON | A seated portrait, side profile, warm close-up and a short walk. |
-| 309–406 | YUL | Amber-eye close-up, slow turn and two relaxed fashion portraits. |
+| 218–308 | HAEON | A seated portrait, side profile, warm close-up and a hair brush with a small smile. |
+| 309–406 | YUL | Amber-eye close-up, slow turn, relaxed stance and a reclining portrait with one hand beside his hair. |
 | 407–570 | SEOL and BOMI | A closer glance, overhead floor portraits with BOMI reaching up, then a playful contrast between BOMI’s peace sign and SEOL’s thinking pose. |
 | 571–728 | HAEON and YUL | Sofa portrait, close shoulder composition, glance and side-by-side fashion walk. |
 | 729–930 | Group montage | Sofa campaign composition, reaction inserts, runway and a four-member full-length shot. |
