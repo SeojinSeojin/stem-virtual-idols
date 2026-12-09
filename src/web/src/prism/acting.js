@@ -5,7 +5,7 @@ export const radians = (degrees) => degrees * Math.PI / 180;
 export const ease = (u) => THREE.MathUtils.smoothstep(u, 0, 1);
 const mix = THREE.MathUtils.lerp;
 const vectorMix = (a, b, u) => a.map((v, i) => mix(v, b[i], u));
-const rest = [0.12, -0.93, 0.09];
+const rest = [0.21, -0.93, 0.10];
 const relaxed = [0.25, 0.25, 0.32, 0.38, 0.45];
 const peace = [0.55, 0.04, 0.07, 0.95, 0.95];
 const open = [0.36, 0.16, 0.20, 0.27, 0.37];
@@ -14,11 +14,11 @@ const open = [0.36, 0.16, 0.20, 0.27, 0.37];
 export const GESTURES = {
   peace: { right: [0.24, 0.22, 0.26], fingersR: peace },
   flower: { left: [-0.02, 0.16, 0.29], right: [-0.02, 0.16, 0.29], fingersL: open, fingersR: open },
-  hair: { right: [0.13, 0.22, 0.19], fingersR: open },
-  collar: { right: [-0.18, -0.10, 0.25], fingersR: [0.39, 0.50, 0.67, 0.73, 0.75] },
+  hair: { right: [0.12, 0.17, 0.38], fingersR: open },
+  collar: { right: [-0.11, -0.10, 0.29], fingersR: [0.39, 0.50, 0.67, 0.73, 0.75] },
   hip: { left: [0.11, -0.56, 0.13] },
   fold: { left: [-0.265, -0.36, 0.32], right: [-0.245, -0.43, 0.36] },
-  chin: { right: [-0.18, 0.11, 0.28] },
+  chin: { right: [-0.12, 0.13, 0.35] },
 };
 
 const expressions = {
@@ -52,10 +52,10 @@ export function blocking(shot, vertical) {
     ];
   }
   if (action === 'groupSofa') return [
-    { x: -0.43, z: 0.08, yaw: 12, seated: true },
-    { x: 0.43, z: 0.03, yaw: -14, seated: true },
-    { x: vertical ? -0.27 : -0.79, z: -0.71, yaw: 13 },
-    { x: vertical ? 0.29 : 0.77, z: -0.82, yaw: -13 },
+    { x: vertical ? -0.30 : -0.79, z: -0.88, yaw: 13 },
+    { x: vertical ? 0.29 : 0.77, z: -0.89, yaw: -13 },
+    { x: -0.38, z: 0.08, yaw: 12, seated: true },
+    { x: 0.38, z: 0.03, yaw: -14, seated: true },
   ];
   if (vertical) return [
     { x: -0.28, z: 0.33, yaw: 12 },
@@ -100,14 +100,14 @@ export function poseFor(idol, mark, shot, index, time, u, gaze) {
     + (action === 'tilt' ? 0.13 * ease(u) : 0) + pulse * 0.009;
   const gestureName = action === 'pairPeace' ? 'peace' : action === 'hero' && id === 'bomi' ? 'peace' : action;
   const gesture = GESTURES[gestureName] || {};
-  const amount = ['hair', 'collar'].includes(action) ? 0.64 + 0.36 * Math.sin(Math.PI * u) :
+  const amount = ['hair', 'collar'].includes(action) ? 0.81 + 0.19 * Math.sin(Math.PI * u) :
     gestureName === 'peace' || gestureName === 'flower' ? 0.87 + 0.13 * ease(u) : 1;
   const finalFace = shot.expression === 'reaction' ? 'warm' : shot.expression;
   const openingFace = shot.expression === 'reaction' ? (id === 'seol' ? 'reaction' : 'warm') :
     finalFace === 'closedSmile' ? 'smile' : 'neutral';
   const face = expression(openingFace, finalFace, ease((u - 0.12) / 0.68));
   const forwards = Math.sin(walkTime * 2 * Math.PI / 1.16);
-  const armRest = mark.seated ? [0.10, -0.55, 0.29] : rest;
+  const armRest = mark.seated ? [0.11, -0.59, 0.39] : rest;
   const left = vectorMix(armRest, gesture.left || armRest, amount);
   const right = vectorMix(armRest, gesture.right || armRest, amount);
   if (travel) {

@@ -6,4 +6,4 @@ The onset tracker estimates 127.95 BPM. The opening attacks at 0.130, 0.249, 0.3
 
 The production cue for the final wordmark is the last isolated detected attack at 33.145 seconds, seven frames after the 32.915 beat estimate. RMS falls to near silence by 33.5 seconds. Hold the cast and wordmark through the decay.
 
-[Audio analysis](audio-analysis.json) preserves beat estimates, candidate downbeats, detected accents and the energy envelope. The automated results establish pulse and attacks. Instrument identification and perceptual verification of the instrumental hook remain open.
+[Audio analysis](audio-analysis.json) preserves beat estimates, candidate downbeats, detected accents and the energy envelope. The strongest recurring eight-beat harmonic pattern starts at 6.106 and 28.725 seconds, with 0.912 mean beat-chroma similarity. These are the main hook candidates. The return accompanies the last pair inserts and campaign section. Instrument identification and a listening-based hook annotation remain unverified.

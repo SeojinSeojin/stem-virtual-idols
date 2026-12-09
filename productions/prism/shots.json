@@ -406,23 +406,23 @@
         "haeon"
       ],
       "set": "midnight",
-      "framing": "bust",
-      "action": "collar",
+      "framing": "face",
+      "action": "still",
       "expression": "warm",
-      "direction": "HAEON smooths his collar",
+      "direction": "HAEON lets a warm smile reach his eyes",
       "landscape": {
-        "distance": 1.59,
-        "azimuth": -26,
+        "distance": 1.0,
+        "azimuth": -12,
         "move": 5,
-        "fov": 29,
-        "elevation": 6
+        "fov": 26,
+        "elevation": 4
       },
       "vertical": {
-        "distance": 1.54,
-        "azimuth": -18.72,
-        "move": 3.25,
-        "fov": 28,
-        "elevation": 7
+        "distance": 1.09,
+        "azimuth": -9,
+        "move": 3,
+        "fov": 25,
+        "elevation": 5
       }
     },
     {

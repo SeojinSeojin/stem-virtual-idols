@@ -73,3 +73,7 @@ output/design_exploration/**/*.png
 output/design_exploration/**/*.jpg
 output/design_exploration/**/*.blend
 output/design_exploration/**/bake.json
+
+# PRISM previews, QA evidence, cache and masters are kept in the private artifact release.
+/output/prism/
+/output/00-debut/

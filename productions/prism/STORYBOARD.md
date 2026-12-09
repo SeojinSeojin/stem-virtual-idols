@@ -9,7 +9,7 @@ All cuts, aspect-specific lenses, action cues and cast changes live in [shots.js
 | 0–70 | Opening montage | Four rapid beauty portraits. Crystal highlights, rose light, midnight blue and champagne amber. |
 | 71–182 | SEOL | Mirror preparation, over-the-shoulder profile and a gradual smile. A longer silhouette shot carries her name. |
 | 183–294 | BOMI | A cheek-side peace sign, flower pose, soft closed-eye smile and a pink editorial portrait. |
-| 295–420 | HAEON | Seated portrait, separate side profile and collar adjustment. End with his full-length reveal. |
+| 295–420 | HAEON | Seated portrait, separate side profile and a warm eye-level close-up. End with his full-length reveal. |
 | 421–539 | YUL | Amber iris detail, mirror preparation, a deliberate turn and full-length editorial pose. |
 | 540–665 | SEOL and BOMI | Shoulder-level approach, exchanged looks, a shared mirror and a playful matching pose. |
 | 666–777 | HAEON and YUL | Sofa portrait, close shoulder composition, glance and side-by-side fashion walk. |

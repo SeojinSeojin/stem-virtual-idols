@@ -285,6 +285,43 @@
     32.905,
     33.145
   ],
+  "eight_beat_harmonic_recurrences": [
+    {
+      "similarity": 0.912,
+      "start_times": [
+        6.106,
+        28.725
+      ]
+    },
+    {
+      "similarity": 0.897,
+      "start_times": [
+        5.637,
+        28.256
+      ]
+    },
+    {
+      "similarity": 0.893,
+      "start_times": [
+        1.078,
+        8.431
+      ]
+    },
+    {
+      "similarity": 0.882,
+      "start_times": [
+        6.575,
+        29.184
+      ]
+    },
+    {
+      "similarity": 0.879,
+      "start_times": [
+        1.457,
+        8.91
+      ]
+    }
+  ],
   "rms_hz": 10,
   "rms": [
     0.0983,

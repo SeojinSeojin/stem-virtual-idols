@@ -82,7 +82,7 @@ async function init(cfg) {
   S.composer = new EffectComposer(S.renderer, rt);
   S.composer.addPass(new RenderPass(S.scene, S.camera));
   S.composer.addPass(new ShaderPass(new THREE.ShaderMaterial({
-    uniforms: { baseTexture: { value: null }, bloomTexture: { value: S.bloomComposer.renderTarget2.texture },
+    uniforms: { baseTexture: { value: null }, bloomTexture: { value: prism ? S.bloom.renderTargetsHorizontal[0].texture : S.bloomComposer.renderTarget2.texture },
       perfMask: { value: S.perfMask ? S.perfMask.texture : null }, perfKeep: { value: S.Q.perfBloom } },
     defines: S.perfMask ? { PERF_MASK: 1 } : {},
     vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0);}',

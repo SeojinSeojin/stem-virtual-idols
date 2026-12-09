@@ -14,6 +14,10 @@ log() { printf '\033[1;36m[stem-pop]\033[0m %s\n' "$*"; }
 render_key() {
   local song="$1" f
   shift
+  local -a asset_roots=(assets)
+  if [ "$song" = 00-debut ]; then
+    asset_roots=(assets/generated/prism assets/fonts)
+  fi
   {
     printf '%s\n' "$@"
     for f in scripts/render.mjs scripts/gl_flags.mjs \
@@ -22,7 +26,7 @@ render_key() {
       "songs/$song/cast.json" "${WAV:-}" assets/cast.json; do
       if [ -f "$f" ]; then printf '%s\n' "$f"; sha256 "$f"; fi
     done
-    find assets -type f -print0 | LC_ALL=C sort -z | while IFS= read -r -d '' f; do
+    find "${asset_roots[@]}" -type f -print0 | LC_ALL=C sort -z | while IFS= read -r -d '' f; do
       printf '%s\n' "$f"
       sha256 "$f"
     done

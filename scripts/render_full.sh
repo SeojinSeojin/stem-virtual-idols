@@ -44,7 +44,7 @@ main() {
       [ -f "$F" ] && { log "discarding invalid $F"; rm -f "$F"; }
       log "chunk $i  $S-$E"
       node scripts/render.mjs --song "$SONG" --w "$W" --h "$H" --start "$S" --end "$E" --out "$F" --preset "${PRESET:-slow}" --crf "${CRF:-14}" --tune "${TUNE:-animation}" --quality "$STEM_QUALITY" </dev/null \
-        | { grep -E "done|WARN|error" || true; }
+        | { grep -E "done|WARN|error|^renderer:|^QA:" || true; }
       media_ok "$F" "$W" "$H" "$LEN" || { echo "chunk $i failed verification ($F)" >&2; rm -f "$F"; exit 1; }
     fi
     echo "file '$(basename "$F")'" >> "$CDIR/list.txt.tmp"

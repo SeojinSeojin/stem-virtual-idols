@@ -79,7 +79,12 @@ export class Prism {
       }
       gaze.updateMatrixWorld();
       const previous = idol.qaShoulder || 0;
+      const previousClamp = idol.qaArm || 0;
       idol.apply(poseFor(idol, mark, shot, index, time, u, gaze), dt);
+      if ((idol.qaArm || 0) > previousClamp) {
+        const counts = (s.qa.armLimitedByMove ||= {});
+        counts[shot.action] = (counts[shot.action] || 0) + idol.qaArm - previousClamp;
+      }
       if ((idol.qaShoulder || 0) > previous) {
         (s.qa.shoulderTimes ||= []).push([+time.toFixed(3), id, shot.action]);
       }

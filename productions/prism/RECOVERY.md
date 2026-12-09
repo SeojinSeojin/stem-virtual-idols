@@ -8,4 +8,19 @@ The original inputs already have private off-host copies at the exact references
 
 The recovery host has an L40S with driver 580.178.04. The privileged VCL reservation record listed an end of December 10, 2026 at 00:30 Eastern.
 
-The approved base-model front and three-quarter portraits and four sample wardrobe renders were inspected. The first SEOL preview encountered a Chrome context loss and was replaced with a successful rerun. The PRISM scene timeline, animatic, coverage and anatomy review, and final masters have yet to be produced.
+The approved base-model front and three-quarter portraits and four sample wardrobe renders were inspected. The first SEOL preview encountered a Chrome context loss and was replaced with a successful rerun. The 36-shot timeline is [shots.json](shots.json). It drives both separately framed versions.
+
+## Rendering
+
+Run `scripts/setup.sh` and `scripts/prism/restore.sh` in the isolated checkout. The full project doctor also checks unrelated song inputs and may report them missing on a PRISM-only restore.
+
+```bash
+CHUNK=8 STEM_QUALITY=hq_face scripts/render_full.sh 00-debut 3840 2160 prism_horizontal
+CHUNK=8 STEM_QUALITY=hq_face scripts/render_full.sh 00-debut 2160 3840 prism_vertical
+scripts/prism/promos.sh
+.venv/bin/python scripts/prism/verify_master.py output/00-debut/prism_horizontal.mp4 output/00-debut/prism_vertical.mp4
+```
+
+The full wrapper builds the same Three.js bundle and uses 30 fps, x264 CRF 14, slow preset, animation tune and BT.709. It verifies and reuses each complete eight-second chunk. The last chunk is two seconds. The stock projects' media and cast directories are outside PRISM's cache key. PRISM's frozen models, fonts, timeline, soundtrack PCM, GL backend and HQ settings contribute to its key. Chunks appear under `output/00-debut/chunks_prism_*`.
+
+The private [PRISM release](https://github.com/SeojinSeojin/stem-virtual-idols-artifacts/releases/tag/prism-group-teaser-20261209) carries preview and render artifacts. Download any backed-up chunk archives with `gh release download` from that release, verify the hashes recorded in `scripts/release_manifest.tsv`, and inspect `tar -tf` before extracting the single expected chunk path from the root of the isolated worktree. Use the recorded source commit and render settings so the cache key matches. Re-run the two render commands to verify chunks and fill any gaps. `scripts/prism/backup_chunks.sh` uploads newly completed chunks and verifies them by re-downloading.

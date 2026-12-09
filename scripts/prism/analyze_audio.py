@@ -16,6 +16,23 @@ def times(frames):
     return np.round(librosa.frames_to_time(frames, sr=RATE, hop_length=HOP), 3).tolist()
 
 
+def hook_candidates(samples, beats):
+    """Find recurring eight-beat harmonic shapes without claiming instrumentation."""
+    harmonic = librosa.effects.harmonic(samples)
+    chroma = librosa.feature.chroma_stft(y=harmonic, sr=RATE, hop_length=HOP)
+    beat_vectors = np.array([chroma[:, a:b].mean(axis=1) for a, b in zip(beats, beats[1:])])
+    beat_vectors /= np.linalg.norm(beat_vectors, axis=1, keepdims=True) + 1e-9
+    matches = []
+    for first in range(len(beat_vectors) - 7):
+        for second in range(first + 8, len(beat_vectors) - 7):
+            score = np.sum(beat_vectors[first:first + 8] * beat_vectors[second:second + 8], axis=1).mean()
+            matches.append((float(score), first, second))
+    return [
+        {"similarity": round(score, 3), "start_times": times(beats[[first, second]])}
+        for score, first, second in sorted(matches, reverse=True)[:5]
+    ]
+
+
 def main():
     native_rate = int(subprocess.check_output([
         "ffprobe", "-v", "error", "-select_streams", "a:0",
@@ -47,6 +64,7 @@ def main():
         "downbeat_hypothesis": times(beats[phase::4]),
         "downbeat_phase_scores": [round(score, 4) for score in scores],
         "detected_onsets": times(onsets),
+        "eight_beat_harmonic_recurrences": hook_candidates(samples, beats),
         "rms_hz": 10,
         "rms": np.round(np.interp(np.arange(0, duration, 0.1), np.arange(rms.size) * HOP / RATE, rms), 5).tolist(),
     }
