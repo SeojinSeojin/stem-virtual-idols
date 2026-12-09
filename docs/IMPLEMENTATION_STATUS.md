@@ -148,6 +148,25 @@ Evidence paths are under `output/01-backpropagation/` and `output/02-attention/`
   timing, thumbnail composition, and upload recovery simulations. See [YouTube publishing](YOUTUBE_PUBLISHING.md)
   for the test results and setup. The private Next Token pilot processed successfully and both caption tracks are serving. The recovery run set the custom thumbnail on the original video. The owner then approved public scheduling.
 
+### HAEON + YUL FINAL LOOKS in production; SEOL interim (2026-12-09)
+- Owner: "yul with 027 and haeon with 020 looks good". assets/characters/{haeon,yul}/model.vrm and every outfit carry
+  the final look; built by experiments/group_refine/finalize_group.py (recipes haeon_final / yul_final), run by
+  scripts/build_wardrobe.sh after wardrobe_men.py, which now reads assets/characters/<id>/identity_base.vrm (pre-final).
+  HAEON: VRoid HairSet 020 in his black, warm-brown jewel iris, mouth interior rebuilt (teeth fix). YUL: face rebuilt on
+  VRoid Base_Male (kai) + face_sculpt "A Soft Glamour" (54/54 morphs re-derived), soft makeup, amber iris 0.9, thicker
+  brows, VRoid HairSet 027 in his gold.
+- SEOL: production holds interim look b (HairSet 004 ponytail + SHINO face blend 0.6 + sapphire jewel iris); owner
+  reopened her (long hair, prettier face). 15 long VRoid hairstyles rendered (output/design_exploration/group_refine/final/seol_long_hair.jpg); waiting for the pick.
+- Verified by inspecting rendered frames: Blender beauty stills of all 13 production files (final/production_check.jpg);
+  front/three-quarter/waist-up/full-body/eye/closed-eye shots; expression shots (smile, allure, half-lid, closed,
+  profile, visemes aa/ee/ou) and neutral-light fronts (final/expressions.jpg). Teeth clean in every viseme. Scalp ray test
+  0 skin hits (HAEON, YUL). Finalize is deterministic (two runs byte-identical) and refuses already-final inputs.
+- Bug found and fixed: face_transfer's UV-only matching scrambled the mouth interior (160/384 mouth verts share UVs);
+  opt-in same_topology pairing (production default unchanged). BOMI's approved model shows mild teeth faceting from
+  the same cause: NOT changed (approved asset); fix only with owner approval.
+- Pre-final files: output/production_backup/group_pre_final_20261209 + private release group-refine-20261209
+  (pre-final production, final production, VRoid donors, renders). Review page: claude.ai artifact 2b8bEtGfDyP5GT7J2edrxM.
+
 ### BOMI FINAL LOOK in production (2026-12-08, owner: "it is the final version of bomi")
 - assets/characters/bomi/model.vrm and outfits/{stage_dress,cyber_suit,academy,casual}.vrm now carry the final look
   (V4 face + hair A = VRoid HairSet 023 in V4's hair colour); new outfit outfits/champagne_diva.vrm = the approved

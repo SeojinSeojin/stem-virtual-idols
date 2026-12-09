@@ -67,7 +67,7 @@ OUTFITS = {
 # hair: identity meshes carried over (hair with its spring chains, earrings); everything else comes from the donor.
 CHARACTERS = {
     'seol': dict(
-        identity='assets/characters/seol/model.vrm',      # black high ponytail, full bangs, sapphire eyes
+        identity='assets/characters/seol/identity_base.vrm',  # pre-final identity (black high ponytail, sapphire eyes); final look applied by experiments/group_refine/finalize_group.py
         hair=['Hair001.baked', 'Ponytail', 'SEOL_EarHoops'],
         accent='#4a72b4',                                    # signature cobalt
         looks={

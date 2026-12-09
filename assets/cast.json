@@ -40,7 +40,7 @@
       "personality": "cool, sleek performer; precise, elegant lines (black long ponytail, blue eyes)",
       "accent": "#4a72b4",
       "height_scale": 1.0,
-      "built_by": "tools/idolforge/build_idols.py",
+      "built_by": "tools/idolforge/build_idols.py + experiments/group_refine/finalize_group.py (interim look 2026-12-09)",
       "outfits": {
         "stage_dress": "assets/characters/seol/outfits/stage_dress.vrm",
         "cyber_suit": "assets/characters/seol/outfits/cyber_suit.vrm",
@@ -71,7 +71,7 @@
       "personality": "classic heartthrob: warm, composed, dependable; innocent, playful, romantic and powerful (soft side-parted black hair, warm brown eyes)",
       "accent": "#2f5ea8",
       "height_scale": 1.035,
-      "built_by": "tools/idolforge/men.py + tools/idolforge/wardrobe_men.py",
+      "built_by": "tools/idolforge/men.py + tools/idolforge/wardrobe_men.py + experiments/group_refine/finalize_group.py (final look 2026-12-09)",
       "outfits": {
         "stage": "assets/characters/haeon/outfits/stage.vrm",
         "academy": "assets/characters/haeon/outfits/academy.vrm",
@@ -85,7 +85,7 @@
       "personality": "charismatic blonde: confident, mischievous, mature stage presence (golden wavy pompadour, amber eyes)",
       "accent": "#8c1f3c",
       "height_scale": 1.03,
-      "built_by": "tools/idolforge/men.py + tools/idolforge/wardrobe_men.py",
+      "built_by": "tools/idolforge/men.py + tools/idolforge/wardrobe_men.py + experiments/group_refine/finalize_group.py (final look 2026-12-09)",
       "outfits": {
         "stage": "assets/characters/yul/outfits/stage.vrm",
         "academy": "assets/characters/yul/outfits/academy.vrm",

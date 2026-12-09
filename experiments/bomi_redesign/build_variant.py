@@ -268,7 +268,8 @@ def build(vid, R, out_root):
     F = R.get("face", {})
     if F.get("src"):
         face_transfer.transfer(g, A(F["src"]), copy_textures=bool(F.get("textures")), amount=F.get("amount", 1.0),
-                               texture_keys=F.get("textures") if isinstance(F.get("textures"), list) else None)
+                               texture_keys=F.get("textures") if isinstance(F.get("textures"), list) else None,
+                               same_topology=bool(F.get("same_topology")))
         rep["face_transfer"] = F
     hair_mesh = "ID_Bob"
     H = R.get("hair", {})

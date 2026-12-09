@@ -136,6 +136,15 @@ def men_face(src, M, out, rep):
 def build(vid, R):
     od = os.path.join(OUT, vid)
     os.makedirs(od, exist_ok=True)
+    out = os.path.join(od, f"bomi_{vid}.vrm")
+    rep = make(R, out, f"{R.get('name', vid)} (STEM POP group refinement {vid})", vid)
+    json.dump(rep, open(os.path.join(od, "build_report.json"), "w"), indent=1, default=str)
+    print(json.dumps({"variant": vid, **{k: v for k, v in rep.items() if k == "hair"}}))
+    return out
+
+
+def make(R, out, title, vid="final"):
+    """apply recipe R to R["base"] and write `out` (VRM meta title = title); returns the build report"""
     src = A(R["base"])
     rep = {"variant": vid, "recipe": R}
     with tempfile.TemporaryDirectory() as tmp:
@@ -156,13 +165,9 @@ def build(vid, R):
             H = R["hair"]
             rep["hair"] = hairfit.fit(g, GLB(A(H["donor"])), H["remove"], hair_colour(R["base"], H),
                                       H.get("mesh_name", "Hair_V"), sweep_back=H.get("sweep"))
-        g.j["extensions"]["VRM"]["meta"]["title"] = f"{R.get('name', vid)} (STEM POP group refinement {vid})"
-        out = os.path.join(od, f"bomi_{vid}.vrm")
+        g.j["extensions"]["VRM"]["meta"]["title"] = title
         g.save(out)
-    rep["recipe"] = R
-    json.dump(rep, open(os.path.join(od, "build_report.json"), "w"), indent=1, default=str)
-    print(json.dumps({"variant": vid, **{k: v for k, v in rep.items() if k == "hair"}}))
-    return out
+    return rep
 
 
 if __name__ == "__main__":
