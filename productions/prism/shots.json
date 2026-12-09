@@ -1,0 +1,1059 @@
+{
+  "fps": 30,
+  "frames": 1020,
+  "titleFrame": 994,
+  "shots": [
+    {
+      "id": "P01",
+      "start": 0,
+      "end": 15,
+      "audioCueSeconds": 0.0,
+      "cast": [
+        "seol"
+      ],
+      "set": "crystal",
+      "framing": "eyes",
+      "action": "turn",
+      "expression": "neutral",
+      "direction": "SEOL catches the first glint",
+      "landscape": {
+        "distance": 0.52,
+        "azimuth": -13,
+        "move": 5,
+        "fov": 23,
+        "elevation": 3
+      },
+      "vertical": {
+        "distance": 0.55,
+        "azimuth": -9.36,
+        "move": 3.25,
+        "fov": 22,
+        "elevation": 4
+      }
+    },
+    {
+      "id": "P02",
+      "start": 15,
+      "end": 29,
+      "audioCueSeconds": 0.489,
+      "cast": [
+        "bomi"
+      ],
+      "set": "lounge",
+      "framing": "face",
+      "action": "tilt",
+      "expression": "curious",
+      "direction": "BOMI tilts toward the lens",
+      "landscape": {
+        "distance": 0.91,
+        "azimuth": 19,
+        "move": -5,
+        "fov": 26,
+        "elevation": 4
+      },
+      "vertical": {
+        "distance": 0.98,
+        "azimuth": 13.68,
+        "move": -3.25,
+        "fov": 25,
+        "elevation": 5
+      }
+    },
+    {
+      "id": "P03",
+      "start": 29,
+      "end": 44,
+      "audioCueSeconds": 0.958,
+      "cast": [
+        "haeon"
+      ],
+      "set": "midnight",
+      "framing": "face",
+      "action": "still",
+      "expression": "soft",
+      "direction": "HAEON returns the look",
+      "landscape": {
+        "distance": 0.91,
+        "azimuth": -27,
+        "move": 5,
+        "fov": 26,
+        "elevation": 4
+      },
+      "vertical": {
+        "distance": 0.98,
+        "azimuth": -19.439999999999998,
+        "move": 3.25,
+        "fov": 25,
+        "elevation": 5
+      }
+    },
+    {
+      "id": "P04",
+      "start": 44,
+      "end": 71,
+      "audioCueSeconds": 1.457,
+      "cast": [
+        "yul"
+      ],
+      "set": "prism",
+      "framing": "eyes",
+      "action": "still",
+      "expression": "cool",
+      "direction": "YUL amber iris insert",
+      "landscape": {
+        "distance": 0.52,
+        "azimuth": 28,
+        "move": -5,
+        "fov": 23,
+        "elevation": 3
+      },
+      "vertical": {
+        "distance": 0.55,
+        "azimuth": 20.16,
+        "move": -3.25,
+        "fov": 22,
+        "elevation": 4
+      }
+    },
+    {
+      "id": "P05",
+      "start": 71,
+      "end": 99,
+      "audioCueSeconds": 2.355,
+      "cast": [
+        "seol"
+      ],
+      "set": "mirror",
+      "framing": "mirror",
+      "action": "hair",
+      "expression": "neutral",
+      "direction": "SEOL checks the illuminated mirror",
+      "landscape": {
+        "distance": 2.5,
+        "azimuth": 0,
+        "move": 0,
+        "fov": 31,
+        "elevation": 7
+      },
+      "vertical": {
+        "distance": 2.7,
+        "azimuth": 0.0,
+        "move": 0.0,
+        "fov": 30,
+        "elevation": 8
+      }
+    },
+    {
+      "id": "P06",
+      "start": 99,
+      "end": 127,
+      "audioCueSeconds": 3.293,
+      "cast": [
+        "seol"
+      ],
+      "set": "mirror",
+      "framing": "face",
+      "action": "turn",
+      "expression": "cool",
+      "direction": "Profile turns into three-quarter",
+      "landscape": {
+        "distance": 0.91,
+        "azimuth": 54,
+        "move": -5,
+        "fov": 26,
+        "elevation": 4
+      },
+      "vertical": {
+        "distance": 0.98,
+        "azimuth": 38.879999999999995,
+        "move": -3.25,
+        "fov": 25,
+        "elevation": 5
+      }
+    },
+    {
+      "id": "P07",
+      "start": 127,
+      "end": 155,
+      "audioCueSeconds": 4.23,
+      "cast": [
+        "seol"
+      ],
+      "set": "crystal",
+      "framing": "bust",
+      "action": "still",
+      "expression": "warm",
+      "direction": "SEOL softens into a subtle smile",
+      "landscape": {
+        "distance": 1.59,
+        "azimuth": -21,
+        "move": 5,
+        "fov": 29,
+        "elevation": 6
+      },
+      "vertical": {
+        "distance": 1.54,
+        "azimuth": -15.12,
+        "move": 3.25,
+        "fov": 28,
+        "elevation": 7
+      }
+    },
+    {
+      "id": "P08",
+      "start": 155,
+      "end": 183,
+      "audioCueSeconds": 5.168,
+      "cast": [
+        "seol"
+      ],
+      "set": "crystal",
+      "framing": "full",
+      "action": "runway",
+      "expression": "cool",
+      "direction": "SEOL runway and name",
+      "landscape": {
+        "distance": 3.4,
+        "azimuth": -13,
+        "move": 5,
+        "fov": 31,
+        "elevation": 8
+      },
+      "vertical": {
+        "distance": 3.3,
+        "azimuth": -9.36,
+        "move": 3.25,
+        "fov": 30,
+        "elevation": 9
+      },
+      "title": "SEOL"
+    },
+    {
+      "id": "P09",
+      "start": 183,
+      "end": 211,
+      "audioCueSeconds": 6.106,
+      "cast": [
+        "bomi"
+      ],
+      "set": "lounge",
+      "framing": "face",
+      "action": "peace",
+      "expression": "curious",
+      "direction": "BOMI frames one cheek",
+      "landscape": {
+        "distance": 0.91,
+        "azimuth": 10,
+        "move": -5,
+        "fov": 26,
+        "elevation": 4
+      },
+      "vertical": {
+        "distance": 0.98,
+        "azimuth": 7.199999999999999,
+        "move": -3.25,
+        "fov": 25,
+        "elevation": 5
+      }
+    },
+    {
+      "id": "P10",
+      "start": 211,
+      "end": 239,
+      "audioCueSeconds": 7.044,
+      "cast": [
+        "bomi"
+      ],
+      "set": "lounge",
+      "framing": "bust",
+      "action": "flower",
+      "expression": "warm",
+      "direction": "BOMI cups both cheeks",
+      "landscape": {
+        "distance": 1.59,
+        "azimuth": -17,
+        "move": 5,
+        "fov": 29,
+        "elevation": 6
+      },
+      "vertical": {
+        "distance": 1.54,
+        "azimuth": -12.24,
+        "move": 3.25,
+        "fov": 28,
+        "elevation": 7
+      }
+    },
+    {
+      "id": "P11",
+      "start": 239,
+      "end": 267,
+      "audioCueSeconds": 7.972,
+      "cast": [
+        "bomi"
+      ],
+      "set": "crystal",
+      "framing": "face",
+      "action": "tilt",
+      "expression": "closedSmile",
+      "direction": "BOMI closes her eyes as she smiles",
+      "landscape": {
+        "distance": 0.91,
+        "azimuth": 15,
+        "move": -5,
+        "fov": 26,
+        "elevation": 4
+      },
+      "vertical": {
+        "distance": 0.98,
+        "azimuth": 10.799999999999999,
+        "move": -3.25,
+        "fov": 25,
+        "elevation": 5
+      }
+    },
+    {
+      "id": "P12",
+      "start": 267,
+      "end": 295,
+      "audioCueSeconds": 8.91,
+      "cast": [
+        "bomi"
+      ],
+      "set": "lounge",
+      "framing": "full",
+      "action": "hip",
+      "expression": "smile",
+      "direction": "BOMI fashion portrait and name",
+      "landscape": {
+        "distance": 3.4,
+        "azimuth": -12,
+        "move": 5,
+        "fov": 31,
+        "elevation": 8
+      },
+      "vertical": {
+        "distance": 3.3,
+        "azimuth": -8.64,
+        "move": 3.25,
+        "fov": 30,
+        "elevation": 9
+      },
+      "title": "BOMI"
+    },
+    {
+      "id": "P13",
+      "start": 295,
+      "end": 323,
+      "audioCueSeconds": 9.838,
+      "cast": [
+        "haeon"
+      ],
+      "set": "midnight",
+      "framing": "seat",
+      "action": "chin",
+      "expression": "soft",
+      "direction": "HAEON seated, hand near chin",
+      "landscape": {
+        "distance": 2.65,
+        "azimuth": -19,
+        "move": 5,
+        "fov": 33,
+        "elevation": 9
+      },
+      "vertical": {
+        "distance": 2.6,
+        "azimuth": -13.68,
+        "move": 3.25,
+        "fov": 32,
+        "elevation": 10
+      }
+    },
+    {
+      "id": "P14",
+      "start": 323,
+      "end": 351,
+      "audioCueSeconds": 10.776,
+      "cast": [
+        "haeon"
+      ],
+      "set": "crystal",
+      "framing": "face",
+      "action": "turn",
+      "expression": "neutral",
+      "direction": "HAEON side profile",
+      "landscape": {
+        "distance": 0.91,
+        "azimuth": 57,
+        "move": -5,
+        "fov": 26,
+        "elevation": 4
+      },
+      "vertical": {
+        "distance": 0.98,
+        "azimuth": 41.04,
+        "move": -3.25,
+        "fov": 25,
+        "elevation": 5
+      }
+    },
+    {
+      "id": "P15",
+      "start": 351,
+      "end": 379,
+      "audioCueSeconds": 11.703,
+      "cast": [
+        "haeon"
+      ],
+      "set": "mirror",
+      "framing": "bust",
+      "action": "collar",
+      "expression": "warm",
+      "direction": "HAEON smooths his collar",
+      "landscape": {
+        "distance": 1.59,
+        "azimuth": -26,
+        "move": 5,
+        "fov": 29,
+        "elevation": 6
+      },
+      "vertical": {
+        "distance": 1.54,
+        "azimuth": -18.72,
+        "move": 3.25,
+        "fov": 28,
+        "elevation": 7
+      }
+    },
+    {
+      "id": "P16",
+      "start": 379,
+      "end": 421,
+      "audioCueSeconds": 12.641,
+      "cast": [
+        "haeon"
+      ],
+      "set": "midnight",
+      "framing": "full",
+      "action": "runway",
+      "expression": "soft",
+      "direction": "HAEON runway and name",
+      "landscape": {
+        "distance": 3.4,
+        "azimuth": 16,
+        "move": -5,
+        "fov": 31,
+        "elevation": 8
+      },
+      "vertical": {
+        "distance": 3.3,
+        "azimuth": 11.52,
+        "move": -3.25,
+        "fov": 30,
+        "elevation": 9
+      },
+      "title": "HAEON"
+    },
+    {
+      "id": "P17",
+      "start": 421,
+      "end": 449,
+      "audioCueSeconds": 14.038,
+      "cast": [
+        "yul"
+      ],
+      "set": "midnight",
+      "framing": "eyes",
+      "action": "still",
+      "expression": "cool",
+      "direction": "YUL amber-eye close-up",
+      "landscape": {
+        "distance": 0.52,
+        "azimuth": -17,
+        "move": 5,
+        "fov": 23,
+        "elevation": 3
+      },
+      "vertical": {
+        "distance": 0.55,
+        "azimuth": -12.24,
+        "move": 3.25,
+        "fov": 22,
+        "elevation": 4
+      }
+    },
+    {
+      "id": "P18",
+      "start": 449,
+      "end": 477,
+      "audioCueSeconds": 14.976,
+      "cast": [
+        "yul"
+      ],
+      "set": "mirror",
+      "framing": "mirror",
+      "action": "hair",
+      "expression": "neutral",
+      "direction": "YUL checks his blond fringe",
+      "landscape": {
+        "distance": 2.5,
+        "azimuth": 0,
+        "move": 0,
+        "fov": 31,
+        "elevation": 7
+      },
+      "vertical": {
+        "distance": 2.7,
+        "azimuth": 0.0,
+        "move": 0.0,
+        "fov": 30,
+        "elevation": 8
+      }
+    },
+    {
+      "id": "P19",
+      "start": 477,
+      "end": 506,
+      "audioCueSeconds": 15.904,
+      "cast": [
+        "yul"
+      ],
+      "set": "midnight",
+      "framing": "bust",
+      "action": "fold",
+      "expression": "cool",
+      "direction": "YUL turns from the wall",
+      "landscape": {
+        "distance": 1.59,
+        "azimuth": 38,
+        "move": -5,
+        "fov": 29,
+        "elevation": 6
+      },
+      "vertical": {
+        "distance": 1.54,
+        "azimuth": 27.36,
+        "move": -3.25,
+        "fov": 28,
+        "elevation": 7
+      }
+    },
+    {
+      "id": "P20",
+      "start": 506,
+      "end": 540,
+      "audioCueSeconds": 16.852,
+      "cast": [
+        "yul"
+      ],
+      "set": "prism",
+      "framing": "full",
+      "action": "hip",
+      "expression": "soft",
+      "direction": "YUL fashion portrait and name",
+      "landscape": {
+        "distance": 3.4,
+        "azimuth": -20,
+        "move": 5,
+        "fov": 31,
+        "elevation": 8
+      },
+      "vertical": {
+        "distance": 3.3,
+        "azimuth": -14.399999999999999,
+        "move": 3.25,
+        "fov": 30,
+        "elevation": 9
+      },
+      "title": "YUL"
+    },
+    {
+      "id": "P21",
+      "start": 540,
+      "end": 568,
+      "audioCueSeconds": 17.999,
+      "cast": [
+        "seol",
+        "bomi"
+      ],
+      "set": "lounge",
+      "framing": "pair",
+      "action": "nearShoulder",
+      "expression": "reaction",
+      "direction": "BOMI leans into SEOL\u2019s frame",
+      "landscape": {
+        "distance": 2.55,
+        "azimuth": -12,
+        "move": 5,
+        "fov": 30,
+        "elevation": 7
+      },
+      "vertical": {
+        "distance": 3.23,
+        "azimuth": -8.64,
+        "move": 3.25,
+        "fov": 33,
+        "elevation": 8
+      }
+    },
+    {
+      "id": "P22",
+      "start": 568,
+      "end": 596,
+      "audioCueSeconds": 18.937,
+      "cast": [
+        "seol",
+        "bomi"
+      ],
+      "set": "lounge",
+      "framing": "pairFace",
+      "action": "nearShoulder",
+      "expression": "warm",
+      "direction": "SEOL catches BOMI\u2019s gaze",
+      "landscape": {
+        "distance": 1.93,
+        "azimuth": 18,
+        "move": -5,
+        "fov": 26,
+        "elevation": 5
+      },
+      "vertical": {
+        "distance": 2.82,
+        "azimuth": 12.959999999999999,
+        "move": -3.25,
+        "fov": 29,
+        "elevation": 6
+      }
+    },
+    {
+      "id": "P23",
+      "start": 596,
+      "end": 624,
+      "audioCueSeconds": 19.875,
+      "cast": [
+        "seol",
+        "bomi"
+      ],
+      "set": "mirror",
+      "framing": "mirror",
+      "action": "mirrorPair",
+      "expression": "soft",
+      "direction": "SEOL and BOMI share a mirror",
+      "landscape": {
+        "distance": 2.5,
+        "azimuth": 0,
+        "move": 0,
+        "fov": 31,
+        "elevation": 7
+      },
+      "vertical": {
+        "distance": 2.7,
+        "azimuth": 0.0,
+        "move": 0.0,
+        "fov": 34,
+        "elevation": 8
+      }
+    },
+    {
+      "id": "P24",
+      "start": 624,
+      "end": 666,
+      "audioCueSeconds": 20.813,
+      "cast": [
+        "seol",
+        "bomi"
+      ],
+      "set": "crystal",
+      "framing": "pair",
+      "action": "pairPeace",
+      "expression": "smile",
+      "direction": "Matching peace signs",
+      "landscape": {
+        "distance": 2.55,
+        "azimuth": -12,
+        "move": 5,
+        "fov": 30,
+        "elevation": 7
+      },
+      "vertical": {
+        "distance": 3.23,
+        "azimuth": -8.64,
+        "move": 3.25,
+        "fov": 33,
+        "elevation": 8
+      }
+    },
+    {
+      "id": "P25",
+      "start": 666,
+      "end": 694,
+      "audioCueSeconds": 22.2,
+      "cast": [
+        "haeon",
+        "yul"
+      ],
+      "set": "lounge",
+      "framing": "seat",
+      "action": "sofa",
+      "expression": "warm",
+      "direction": "HAEON and YUL share the sofa",
+      "landscape": {
+        "distance": 2.65,
+        "azimuth": 8,
+        "move": -5,
+        "fov": 33,
+        "elevation": 9
+      },
+      "vertical": {
+        "distance": 2.6,
+        "azimuth": 5.76,
+        "move": -3.25,
+        "fov": 36,
+        "elevation": 10
+      }
+    },
+    {
+      "id": "P26",
+      "start": 694,
+      "end": 722,
+      "audioCueSeconds": 23.137,
+      "cast": [
+        "haeon",
+        "yul"
+      ],
+      "set": "lounge",
+      "framing": "pairFace",
+      "action": "sofa",
+      "expression": "warm",
+      "direction": "YUL leans in, HAEON smiles back",
+      "landscape": {
+        "distance": 1.93,
+        "azimuth": -16,
+        "move": 5,
+        "fov": 26,
+        "elevation": 5
+      },
+      "vertical": {
+        "distance": 2.82,
+        "azimuth": -11.52,
+        "move": 3.25,
+        "fov": 29,
+        "elevation": 6
+      }
+    },
+    {
+      "id": "P27",
+      "start": 722,
+      "end": 750,
+      "audioCueSeconds": 24.065,
+      "cast": [
+        "haeon",
+        "yul"
+      ],
+      "set": "midnight",
+      "framing": "pair",
+      "action": "shoulder",
+      "expression": "cool",
+      "direction": "HAEON and YUL share the spotlight",
+      "landscape": {
+        "distance": 2.55,
+        "azimuth": -18,
+        "move": 5,
+        "fov": 30,
+        "elevation": 7
+      },
+      "vertical": {
+        "distance": 3.23,
+        "azimuth": -12.959999999999999,
+        "move": 3.25,
+        "fov": 33,
+        "elevation": 8
+      }
+    },
+    {
+      "id": "P28",
+      "start": 750,
+      "end": 778,
+      "audioCueSeconds": 24.993,
+      "cast": [
+        "haeon",
+        "yul"
+      ],
+      "set": "midnight",
+      "framing": "pairFull",
+      "action": "runway",
+      "expression": "warm",
+      "direction": "HAEON and YUL walk side by side",
+      "landscape": {
+        "distance": 3.65,
+        "azimuth": 10,
+        "move": -5,
+        "fov": 32,
+        "elevation": 8
+      },
+      "vertical": {
+        "distance": 4.2,
+        "azimuth": 7.199999999999999,
+        "move": -3.25,
+        "fov": 35,
+        "elevation": 9
+      }
+    },
+    {
+      "id": "P29",
+      "start": 778,
+      "end": 806,
+      "audioCueSeconds": 25.921,
+      "cast": [
+        "seol",
+        "bomi",
+        "haeon",
+        "yul"
+      ],
+      "set": "lounge",
+      "framing": "group",
+      "action": "groupSofa",
+      "expression": "warm",
+      "direction": "Four-member sofa composition",
+      "landscape": {
+        "distance": 4.1,
+        "azimuth": 9,
+        "move": -5,
+        "fov": 32,
+        "elevation": 9
+      },
+      "vertical": {
+        "distance": 4.1,
+        "azimuth": 6.4799999999999995,
+        "move": -3.25,
+        "fov": 35,
+        "elevation": 10
+      }
+    },
+    {
+      "id": "P30",
+      "start": 806,
+      "end": 820,
+      "audioCueSeconds": 26.859,
+      "cast": [
+        "bomi"
+      ],
+      "set": "lounge",
+      "framing": "face",
+      "action": "tilt",
+      "expression": "closedSmile",
+      "direction": "BOMI\u2019s reaction insert",
+      "landscape": {
+        "distance": 0.91,
+        "azimuth": -21,
+        "move": 5,
+        "fov": 26,
+        "elevation": 4
+      },
+      "vertical": {
+        "distance": 0.98,
+        "azimuth": -15.12,
+        "move": 3.25,
+        "fov": 25,
+        "elevation": 5
+      }
+    },
+    {
+      "id": "P31",
+      "start": 820,
+      "end": 834,
+      "audioCueSeconds": 27.318,
+      "cast": [
+        "yul"
+      ],
+      "set": "midnight",
+      "framing": "face",
+      "action": "turn",
+      "expression": "warm",
+      "direction": "YUL returns the smile",
+      "landscape": {
+        "distance": 0.91,
+        "azimuth": 29,
+        "move": -5,
+        "fov": 26,
+        "elevation": 4
+      },
+      "vertical": {
+        "distance": 0.98,
+        "azimuth": 20.88,
+        "move": -3.25,
+        "fov": 25,
+        "elevation": 5
+      }
+    },
+    {
+      "id": "P32",
+      "start": 834,
+      "end": 862,
+      "audioCueSeconds": 27.787,
+      "cast": [
+        "seol",
+        "bomi",
+        "haeon",
+        "yul"
+      ],
+      "set": "crystal",
+      "framing": "groupFull",
+      "action": "runway",
+      "expression": "soft",
+      "direction": "Four-member runway",
+      "landscape": {
+        "distance": 4.6,
+        "azimuth": -7,
+        "move": 5,
+        "fov": 31,
+        "elevation": 9
+      },
+      "vertical": {
+        "distance": 4.7,
+        "azimuth": -5.04,
+        "move": 3.25,
+        "fov": 34,
+        "elevation": 10
+      }
+    },
+    {
+      "id": "P33",
+      "start": 862,
+      "end": 876,
+      "audioCueSeconds": 28.725,
+      "cast": [
+        "seol",
+        "bomi"
+      ],
+      "set": "crystal",
+      "framing": "pairFace",
+      "action": "nearShoulder",
+      "expression": "smile",
+      "direction": "Girls share the frame",
+      "landscape": {
+        "distance": 1.93,
+        "azimuth": 9,
+        "move": -5,
+        "fov": 26,
+        "elevation": 5
+      },
+      "vertical": {
+        "distance": 2.82,
+        "azimuth": 6.4799999999999995,
+        "move": -3.25,
+        "fov": 29,
+        "elevation": 6
+      }
+    },
+    {
+      "id": "P34",
+      "start": 876,
+      "end": 890,
+      "audioCueSeconds": 29.184,
+      "cast": [
+        "haeon",
+        "yul"
+      ],
+      "set": "midnight",
+      "framing": "pairFace",
+      "action": "shoulder",
+      "expression": "warm",
+      "direction": "Boys share the frame",
+      "landscape": {
+        "distance": 1.93,
+        "azimuth": -8,
+        "move": 5,
+        "fov": 26,
+        "elevation": 5
+      },
+      "vertical": {
+        "distance": 2.82,
+        "azimuth": -5.76,
+        "move": 3.25,
+        "fov": 29,
+        "elevation": 6
+      }
+    },
+    {
+      "id": "P35",
+      "start": 890,
+      "end": 931,
+      "audioCueSeconds": 29.653,
+      "cast": [
+        "seol",
+        "bomi",
+        "haeon",
+        "yul"
+      ],
+      "set": "prism",
+      "framing": "groupFull",
+      "action": "campaign",
+      "expression": "soft",
+      "direction": "Full-length campaign lineup",
+      "landscape": {
+        "distance": 4.6,
+        "azimuth": 12,
+        "move": -5,
+        "fov": 31,
+        "elevation": 9
+      },
+      "vertical": {
+        "distance": 4.7,
+        "azimuth": 8.64,
+        "move": -3.25,
+        "fov": 34,
+        "elevation": 10
+      }
+    },
+    {
+      "id": "P36",
+      "start": 931,
+      "end": 1020,
+      "audioCueSeconds": 31.049,
+      "cast": [
+        "seol",
+        "bomi",
+        "haeon",
+        "yul"
+      ],
+      "set": "prism",
+      "framing": "hero",
+      "action": "hero",
+      "expression": "warm",
+      "direction": "Group portrait and STEM POP wordmark",
+      "landscape": {
+        "distance": 3.58,
+        "azimuth": -9,
+        "move": 5,
+        "fov": 31,
+        "elevation": 8
+      },
+      "vertical": {
+        "distance": 3.8,
+        "azimuth": -6.4799999999999995,
+        "move": 3.25,
+        "fov": 34,
+        "elevation": 9
+      }
+    }
+  ],
+  "wardrobe": {
+    "seol": {
+      "day": "academy",
+      "night": "cyber_suit"
+    },
+    "bomi": {
+      "day": "casual",
+      "night": "champagne_diva"
+    },
+    "haeon": {
+      "day": "casual",
+      "night": "stage"
+    },
+    "yul": {
+      "day": "casual",
+      "night": "stage"
+    }
+  }
+}
