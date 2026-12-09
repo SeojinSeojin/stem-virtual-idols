@@ -147,3 +147,5 @@ Evidence paths are under `output/01-backpropagation/` and `output/02-attention/`
 Storyboard development is isolated on `production/pv-nrt-male-duet`. See [the production packet](../songs/03-pvnrt/PRODUCTION.md) for cast provenance, both aspect ratios, shot timing, physics acceptance and render review. Final production motion, Q1/Q2 and full-length playback remain pending.
 
 The PV = nRT branch now has an audio-synchronized storyboard review page. Equation holds, cut notes and bilingual captions can be reviewed against the original track in both frame ratios. The page uses the studio references for timing review.
+
+The PV = nRT production branch has a generated 26-shot render timeline, independently framed cameras, pinned stage outfits, production captions, and a custom physics set. Inspected the opening eye blocking, laboratory, kinetic, stage, and zero-condition stills. Portrait framing and the opening cut were revised after the initial still review. Full-length playback review follows the full-resolution encodes.

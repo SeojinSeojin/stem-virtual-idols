@@ -19,6 +19,7 @@ import { Spectacle } from './spectacle.js';
 import { ATTN_PANELS } from './hud_attn.js';
 import { TokenWorld } from './tokenworld.js';
 import { SongWorld, SONG_PANELS } from './songworld.js';
+import { drawPVEquation } from './hud_pvnrt.js';
 Object.assign(PANELS, ATTN_PANELS, SONG_PANELS);
 
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
@@ -38,7 +39,7 @@ async function init(cfg) {
   const song = cfg.song;
   await document.fonts.load(`700 40px Pretendard`); await document.fonts.load(`800 40px Pretendard`); await document.fonts.load(`500 40px Pretendard`); await document.fonts.load(`600 40px Pretendard`);
   [S.beats, S.cues, S.sb, S.castAll, S.cast, S.events] = await Promise.all([
-    j(`/songs/${song}/beats.json`), j(`/output/${song}/cues.json`), j(`/songs/${song}/storyboard.json`), j('/assets/cast.json'), j(`/songs/${song}/cast.json`), j(`/songs/${song}/events.json`),
+    j(`/songs/${song}/beats.json`), j(`/output/${song}/cues.json`), j(`/songs/${song}/${song === "03-pvnrt" ? "render-storyboard" : "storyboard"}.json`), j('/assets/cast.json'), j(`/songs/${song}/cast.json`), j(`/songs/${song}/events.json`),
   ]);
   S.qa = { camClamped: 0, armLimited: 0, frames: 0 };
   // environment clock: almost freezes during musical pauses (suspended particles), normal otherwise
@@ -569,6 +570,7 @@ function composite(t, info) {
     ctx.restore();
   }
   const cue = cueAt(t);
+  if (!S.cfg.noHud && S.sb.pvEquations) drawPVEquation(ctx, W, H, at(S.sb.pvEquations, t), cue, port);
   const place = (ins && ia > 0.3) ? (teach && !port ? 'br' : 'bc') : (shot.sub || 'bl');
   if (!S.cfg.noHud) drawSubtitle(ctx, W, H, cue, t, place, S.layout);
   // transitions: flash / fade at shot boundaries
@@ -616,6 +618,8 @@ async function frame(t, opts = {}) {
   dressAt(t);
   const info = update(t, dt);
   poseAll(t, dt);
+  // Under Pressure cuts stay anchored to this frame’s pose, even on frame zero.
+  if (S.sb.world === "pvnrt" && !S.cfg.camOverride) shotCamera(info.shot, t);
   S.songWorld.post(t, { setName: S.setName, camera: S.camera, bp: info.bp, idols: S.idols, hide: !!S.cfg.debugShorts });
   S.fx.update(t, S.idols, { orbs: S.sb.orbs, camera: S.camera });
   S.qa.frames++;

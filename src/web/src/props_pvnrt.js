@@ -1,0 +1,251 @@
+import * as THREE from "three";
+
+const GOLD = "#e7bc84";
+const SILVER = "#a4d9f4";
+const BASE = .81;
+const WIDTH = .62;
+const DEPTH = .40;
+const HEIGHT = .58;
+const PI = Math.PI;
+const cell = (x) => ((x % 2) + 2) % 2;
+const bounce = (x) => 1 - Math.abs(cell(x) - 1);
+const range = (t, start, end) => Math.max(0, Math.min(1, (t - start) / (end - start)));
+const ease = (u) => u * u * (3 - 2 * u);
+const ramp = (t, a, b) => ease(range(t, a, b));
+const std = (color, roughness = .32, metalness = .42) =>
+  new THREE.MeshStandardMaterial({ color, roughness, metalness });
+const light = (color, strength = 1) =>
+  new THREE.MeshBasicMaterial({ color: new THREE.Color(color).multiplyScalar(strength), toneMapped: false });
+
+function mesh(parent, geometry, material, x = 0, y = 0, z = 0) {
+  const object = new THREE.Mesh(geometry, material);
+  object.position.set(x, y, z);
+  parent.add(object);
+  return object;
+}
+
+function box(parent, material, w, h, d, x, y, z) {
+  return mesh(parent, new THREE.BoxGeometry(w, h, d), material, x, y, z);
+}
+
+function edges(parent, geometry, color, opacity) {
+  const outline = new THREE.LineSegments(new THREE.EdgesGeometry(geometry),
+    new THREE.LineBasicMaterial({ color, transparent: true, opacity, depthWrite: false }));
+  parent.add(outline);
+  return outline;
+}
+
+function makeSet(root, kind) {
+  const floor = mesh(root, new THREE.CircleGeometry(18, 80), std(kind === "Stage" ? "#181627" : "#253444", .26, .48));
+  floor.rotation.x = -PI / 2;
+  floor.position.y = -.008;
+  const inset = mesh(root, new THREE.CircleGeometry(2.3, 72), std("#263042", .30, .55));
+  inset.rotation.x = -PI / 2;
+  inset.position.y = -.004;
+  const seam = mesh(root, new THREE.RingGeometry(2.27, 2.284, 100), light(kind === "Stage" ? GOLD : SILVER, .87));
+  seam.rotation.x = -PI / 2;
+  for (const direction of [-1, 1]) {
+    for (let i = 0; i < 7; i++) {
+      const x = direction * (1.54 + i * .53);
+      const z = -1.9 - ((i % 3) * .49);
+      const h = 2.1 + (i % 4) * .34;
+      const geo = new THREE.CylinderGeometry(.12, .31, h, 5);
+      const crystal = mesh(root, geo, new THREE.MeshPhysicalMaterial({
+        color: i % 2 ? "#91c4d9" : "#9a94be", roughness: .18, metalness: .65,
+        transparent: true, opacity: .33, depthWrite: false,
+      }), x, h / 2, z);
+      crystal.rotation.y = i * .35;
+      crystal.rotation.z = direction * (i % 2 ? .13 : -.12);
+      edges(crystal, geo, kind === "Stage" && i % 2 ? GOLD : SILVER, .36);
+      box(root, light(i % 2 ? SILVER : GOLD, .8), .012, h * .83, .012, x + direction * .19, h * .52, z + .04);
+    }
+  }
+  if (kind === "Stage") {
+    for (let i = 0; i < 4; i++) {
+      const arch = mesh(root, new THREE.TorusGeometry(1.91 + i * .33, .011, 6, 96, PI),
+        light(i % 2 ? SILVER : GOLD, 1.12), 0, .72, -2.5 - i * .62);
+      arch.scale.y = 1.16;
+    }
+  }
+}
+
+function randomSequence(seed) {
+  return () => {
+    seed = (Math.imul(1664525, seed) + 1013904223) >>> 0;
+    return (seed + 1) / 4294967297;
+  };
+}
+
+function gasState(t) {
+  if (t < 12.88) return { volume: 1, temperature: 1, count: 24, mode: "idle" };
+  if (t < 16.14) return { volume: 1 - .5 * ramp(t, 12.88, 14.14), temperature: 1, count: 24, mode: "compression" };
+  if (t < 19.48) {
+    const temperature = 1 + ramp(t, 16.14, 18.54);
+    return { volume: temperature, temperature, count: 24, mode: "heat" };
+  }
+  if (t < 22.9) return { volume: 1, temperature: 1 + ramp(t, 19.48, 21.52), count: 24, mode: "lock" };
+  if (t < 26.7) {
+    const count = 24 + Math.floor(24 * ramp(t, 23.82, 24.85));
+    return { volume: count / 24, temperature: 1, count, mode: "fill" };
+  }
+  if (t < 28.932) return { volume: 1, temperature: 1 + ramp(t, 26.7, 28.36), count: 24, mode: "kinetic" };
+  if (t < 35.22) {
+    const temperature = 1 + .48 * ramp(t, 29.06, 34.94);
+    return { volume: temperature, temperature, count: 24, mode: t < 30.32 ? "heat" : "work" };
+  }
+  if (t < 37.30) return { volume: 1 + .43 * ramp(t, 35.22, 37.16), temperature: 1, count: 24, mode: "isothermal" };
+  if (t < 38.76) return { volume: 1, temperature: 1 + .3 * ramp(t, 37.30, 38.52), count: 24, mode: "lock" };
+  if (t < 41.90) {
+    const volume = 1 + .8 * ramp(t, 40.28, 41.79);
+    return { volume, temperature: volume ** (-2 / 3), count: 24, mode: "insulated" };
+  }
+  return { volume: 1 + .2 * Math.sin(t * 2.4), temperature: 1, count: 24, mode: "idle" };
+}
+
+function chamber(root) {
+  const shell = new THREE.Group();
+  root.add(shell);
+  shell.position.set(0, BASE, -.49);
+  const nickel = std("#929fa9", .29, .67);
+  const casing = std("#333d52");
+  box(shell, casing, .72, .08, .52, 0, -.08, 0);
+  box(shell, nickel, .65, .045, .43, 0, -.015, 0);
+  const glass = new THREE.Group();
+  shell.add(glass);
+  const geo = new THREE.BoxGeometry(WIDTH, 1, DEPTH);
+  mesh(glass, geo, new THREE.MeshPhysicalMaterial({
+    color: "#a2d7e7", metalness: .36, roughness: .18, transparent: true,
+    opacity: .12, depthWrite: false, side: THREE.FrontSide,
+  }), 0, .5);
+  edges(glass, geo, SILVER, .62).position.y = .5;
+  const piston = new THREE.Group();
+  shell.add(piston);
+  box(piston, nickel, WIDTH * 1.038, .04, DEPTH * 1.065, 0, 0, 0);
+  box(piston, light(GOLD, .95), WIDTH * 1.02, .011, .012, 0, .016, DEPTH / 2 + .013);
+  box(piston, nickel, .066, .29, .069, 0, .16, 0);
+  box(piston, casing, .26, .065, .15, 0, .32, 0);
+
+  const gauge = new THREE.Group();
+  gauge.position.set(.38, .19, .24);
+  shell.add(gauge);
+  mesh(gauge, new THREE.CircleGeometry(.116, 32), light("#182233"));
+  mesh(gauge, new THREE.RingGeometry(.109, .117, 40), light(SILVER), 0, 0, .003);
+  for (let i = 0; i <= 8; i++) {
+    const angle = i * PI / 8;
+    box(gauge, light(SILVER), .014, .004, .005, Math.cos(angle) * .087, Math.sin(angle) * .087, .007).rotation.z = angle;
+  }
+  const needle = new THREE.Group();
+  gauge.add(needle);
+  box(needle, light(GOLD, 1.3), .081, .011, .006, .034, 0, .014);
+
+  const jacket = new THREE.Group();
+  shell.add(jacket);
+  for (const x of [-.37, .37]) {
+    box(jacket, std("#334972", .44, .35), .072, .74, .52, x, .32, -.015);
+    for (let i = 0; i < 4; i++) box(jacket, light("#8daef7", .85), .061, .011, .012, x, .09 + .16 * i, .254);
+  }
+  const lock = box(shell, std("#a97065"), .12, .15, .14, -.31, HEIGHT + .025, .17);
+  const interior = mesh(shell, new THREE.SphereGeometry(.092, 20, 12), new THREE.MeshBasicMaterial({
+    color: "#e6b4a3", opacity: .3, transparent: true, depthWrite: false, toneMapped: false,
+  }), 0, .31, -.06);
+  const flow = new THREE.Group();
+  shell.add(flow);
+  const warmFlow = [];
+  const workFlow = [];
+  for (let i = 0; i < 8; i++) {
+    warmFlow.push(mesh(flow, new THREE.OctahedronGeometry(.019), light(GOLD, 1.5)));
+    workFlow.push(mesh(flow, new THREE.OctahedronGeometry(.018), light(SILVER, 1.35)));
+  }
+  return { shell, glass, piston, needle, jacket, lock, interior, warmFlow, workFlow };
+}
+
+function particles(parent, size) {
+  const group = new THREE.Group();
+  parent.add(group);
+  const sample = randomSequence(2048);
+  const normal = () => Math.sqrt(-2 * Math.log(sample())) * Math.cos(2 * PI * sample());
+  const geometry = new THREE.SphereGeometry(size, 12, 8);
+  const material = new THREE.MeshBasicMaterial({ color: "#f5bf96", toneMapped: false });
+  return Array.from({ length: 48 }, () => ({
+    mesh: mesh(group, geometry, material),
+    position: [sample(), sample(), sample()],
+    velocity: [normal(), normal(), normal()],
+  }));
+}
+
+function placeParticles(points, phase, dims, center, count) {
+  points.forEach(({ mesh: p, position, velocity }, i) => {
+    p.visible = i < count;
+    if (!p.visible) return;
+    p.position.set(...position.map((x, axis) =>
+      center[axis] + (bounce(x + velocity[axis] * phase[axis]) - .5) * dims[axis]));
+  });
+}
+
+export function buildPV(world) {
+  const chambers = {};
+  const fields = {};
+  for (const kind of ["Lab", "Molecular", "Stage"]) {
+    const key = `pv${kind}`;
+    const root = new THREE.Group();
+    world.sets[key] = root;
+    world.envMap[key] = "black";
+    world.bloomMap[key] = 1.12;
+    makeSet(root, kind);
+    const item = chamber(root);
+    item.points = particles(item.shell, .013);
+    chambers[key] = item;
+    if (kind === "Molecular") fields[key] = particles(root, .033);
+  }
+  // Integrate the dimensionless travel in the evolving volume. At equilibrium
+  // the three velocity components are Gaussian, with speed scale sqrt(T).
+  const step = 1 / 120;
+  const samples = [[0, 0, 0]];
+  for (let i = 1; i <= Math.ceil(58 / step); i++) {
+    const state = gasState((i - .5) * step);
+    const distance = Math.sqrt(state.temperature) * step * .17;
+    const widths = [WIDTH, HEIGHT * state.volume, DEPTH];
+    samples.push(samples[i - 1].map((x, j) => x + distance / widths[j]));
+  }
+
+  return {
+    update(key, t) {
+      if (!chambers[key]) return;
+      const item = chambers[key];
+      const state = gasState(t);
+      const height = HEIGHT * state.volume;
+      const phase = samples[Math.min(samples.length - 1, Math.max(0, Math.round(t / step)))];
+      item.glass.scale.y = height;
+      item.piston.position.y = height;
+      const pressure = state.temperature * state.count / (24 * state.volume);
+      item.needle.rotation.z = PI * (1 - Math.min(pressure, 2.25) / 2.4);
+      item.lock.visible = state.mode === "lock";
+      item.jacket.visible = state.mode === "insulated";
+      item.shell.visible = !(key === "pvMolecular" && t > 26.7) && !(key === "pvStage" && t >= 41.9);
+      if (item.shell.visible) {
+        item.interior.visible = t >= 28.932 && t < 41.9;
+        item.interior.position.y = height * .5;
+        item.interior.material.color.set(state.mode === "insulated" ? "#80b7f1" : "#edb17f");
+        item.interior.scale.setScalar(Math.sqrt(state.temperature));
+        placeParticles(item.points, phase, [WIDTH - .028, height - .028, DEPTH - .028], [0, height / 2, 0], state.count);
+        const heating = ["heat", "work", "isothermal", "lock"].includes(state.mode);
+        const doingWork = ["work", "isothermal", "insulated"].includes(state.mode) && (state.mode !== "insulated" || t >= 40.28);
+        item.warmFlow.forEach((p, i) => {
+          const u = (t * 1.3 + i / 8) % 1;
+          p.visible = heating;
+          p.position.set(-.85 + .57 * u, .24 + Math.sin(PI * u) * .15, .16);
+        });
+        item.workFlow.forEach((p, i) => {
+          const u = (t * 1.2 + i / 8) % 1;
+          p.visible = doingWork;
+          p.position.set(.12 + .68 * u, height + .18 + .15 * Math.sin(PI * u), .18);
+        });
+      }
+      if (fields[key]) {
+        const visible = t >= 26.7;
+        for (const p of fields[key]) p.mesh.parent.visible = visible;
+        if (visible) placeParticles(fields[key], phase.map((x) => x * .53), [5.2, 2.7, 1.8], [0, 1.7, -1.43], 48);
+      }
+    },
+  };
+}

@@ -1,0 +1,34 @@
+[
+  {
+    "name": "01-yul-landscape",
+    "w": 960,
+    "h": 540,
+    "bg": "#23202a",
+    "chars": [{"url":"/assets/characters/yul/outfits/stage.vrm","yaw":-9,"face":"soft","expr":{"eyeJoy":0.24,"mthFun":0.16}}],
+    "cam": {"target":"face","yaw":5,"pitch":2,"zoom":0.46}
+  },
+  {
+    "name": "02-haeon-landscape",
+    "w": 960,
+    "h": 540,
+    "bg": "#182737",
+    "chars": [{"url":"/assets/characters/haeon/outfits/stage.vrm","yaw":9,"face":"soft","expr":{"eyeJoy":0.12,"mthFun":0.22}}],
+    "cam": {"target":"face","yaw":-5,"pitch":2,"zoom":0.46}
+  },
+  {
+    "name": "01-yul-portrait",
+    "w": 540,
+    "h": 960,
+    "bg": "#23202a",
+    "chars": [{"url":"/assets/characters/yul/outfits/stage.vrm","yaw":-8,"face":"soft","expr":{"eyeJoy":0.24,"mthFun":0.16}}],
+    "cam": {"target":"face","yaw":3,"pitch":3,"zoom":0.94}
+  },
+  {
+    "name": "02-haeon-portrait",
+    "w": 540,
+    "h": 960,
+    "bg": "#182737",
+    "chars": [{"url":"/assets/characters/haeon/outfits/stage.vrm","yaw":8,"face":"soft","expr":{"eyeJoy":0.12,"mthFun":0.22}}],
+    "cam": {"target":"face","yaw":-3,"pitch":3,"zoom":0.94}
+  }
+]

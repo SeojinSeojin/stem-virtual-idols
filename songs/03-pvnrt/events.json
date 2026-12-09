@@ -1,0 +1,19 @@
+{
+  "events": [
+    {
+      "type": "drop",
+      "t": 14.68,
+      "intensity": 0.45
+    },
+    {
+      "type": "drop",
+      "t": 28.93,
+      "intensity": 0.5
+    },
+    {
+      "type": "drop",
+      "t": 44.77,
+      "intensity": 0.7
+    }
+  ]
+}

@@ -1,0 +1,1437 @@
+{
+  "world": "pvnrt",
+  "duration": 57.2,
+  "shots": [
+    {
+      "t0": 0,
+      "t1": 0.766,
+      "zone": "city",
+      "set": "pvLab",
+      "cam": {
+        "target": "yul:eyes",
+        "az": 9,
+        "el": 3,
+        "dist": 0.51,
+        "fov": 25,
+        "shake": 0,
+        "to": {
+          "az": 5.8500000000000005
+        },
+        "p": {
+          "dist": 0.76,
+          "fov": 29
+        }
+      },
+      "sub": "bc"
+    },
+    {
+      "t0": 0.766,
+      "t1": 1.44,
+      "zone": "city",
+      "set": "pvLab",
+      "cam": {
+        "target": "haeon:eyes",
+        "az": -9,
+        "el": 3,
+        "dist": 0.51,
+        "fov": 25,
+        "shake": 0,
+        "to": {
+          "az": -5.8500000000000005
+        },
+        "p": {
+          "dist": 0.76,
+          "fov": 29
+        }
+      },
+      "sub": "bc"
+    },
+    {
+      "t0": 1.44,
+      "t1": 6.48,
+      "zone": "city",
+      "set": "pvLab",
+      "cam": {
+        "target": "group:1.38",
+        "az": -7,
+        "el": 7,
+        "dist": 3.1,
+        "fov": 35,
+        "shake": 0,
+        "p": {
+          "dist": 4.12,
+          "fov": 44
+        }
+      },
+      "sub": "bc"
+    },
+    {
+      "t0": 6.48,
+      "t1": 12.88,
+      "zone": "city",
+      "set": "pvLab",
+      "cam": {
+        "target": "group:1.38",
+        "az": 8,
+        "el": 7,
+        "dist": 3.1,
+        "fov": 35,
+        "shake": 0,
+        "p": {
+          "dist": 4.12,
+          "fov": 44
+        }
+      },
+      "sub": "bc"
+    },
+    {
+      "t0": 12.88,
+      "t1": 14.14,
+      "zone": "city",
+      "set": "pvLab",
+      "cam": {
+        "target": "yul:chest",
+        "az": 11,
+        "el": 8,
+        "dist": 2.55,
+        "fov": 36,
+        "offset": [
+          0.32,
+          0.12,
+          0
+        ],
+        "shake": 0,
+        "p": {
+          "dist": 3.3,
+          "fov": 40,
+          "offset": [
+            0.15,
+            0.14,
+            0
+          ]
+        }
+      },
+      "sub": "bc"
+    },
+    {
+      "t0": 14.14,
+      "t1": 15.093,
+      "zone": "city",
+      "set": "pvMolecular",
+      "cam": {
+        "target": [
+          0,
+          1.28,
+          -0.4
+        ],
+        "az": 8,
+        "el": 12,
+        "dist": 2.5,
+        "fov": 37,
+        "shake": 0,
+        "p": {
+          "dist": 3.85,
+          "fov": 46
+        }
+      },
+      "sub": "bc"
+    },
+    {
+      "t0": 15.093,
+      "t1": 15.76,
+      "zone": "city",
+      "set": "pvLab",
+      "cam": {
+        "target": "haeon:face",
+        "az": -11,
+        "el": 3,
+        "dist": 0.95,
+        "fov": 31,
+        "shake": 0,
+        "to": {
+          "dist": 0.91
+        },
+        "p": {
+          "dist": 1.17,
+          "fov": 32,
+          "to": {
+            "dist": 1.12
+          }
+        }
+      },
+      "sub": "bc"
+    },
+    {
+      "t0": 15.76,
+      "t1": 16.14,
+      "zone": "city",
+      "set": "pvLab",
+      "cam": {
+        "target": "yul:face",
+        "az": 11,
+        "el": 3,
+        "dist": 0.95,
+        "fov": 31,
+        "shake": 0,
+        "to": {
+          "dist": 0.91
+        },
+        "p": {
+          "dist": 1.17,
+          "fov": 32,
+          "to": {
+            "dist": 1.12
+          }
+        }
+      },
+      "sub": "bc"
+    },
+    {
+      "t0": 16.14,
+      "t1": 17.76,
+      "zone": "city",
+      "set": "pvLab",
+      "cam": {
+        "target": "haeon:chest",
+        "az": -11,
+        "el": 8,
+        "dist": 2.55,
+        "fov": 36,
+        "offset": [
+          -0.32,
+          0.12,
+          0
+        ],
+        "shake": 0,
+        "p": {
+          "dist": 3.3,
+          "fov": 40,
+          "offset": [
+            -0.15,
+            0.14,
+            0
+          ]
+        }
+      },
+      "sub": "bc"
+    },
+    {
+      "t0": 17.76,
+      "t1": 19.48,
+      "zone": "city",
+      "set": "pvLab",
+      "cam": {
+        "target": "group:1.02",
+        "az": 10,
+        "el": 9,
+        "dist": 4.25,
+        "fov": 36,
+        "shake": 0,
+        "to": {
+          "az": 5
+        },
+        "p": {
+          "dist": 4.75,
+          "fov": 44,
+          "to": {
+            "az": 16
+          }
+        }
+      },
+      "sub": "bc"
+    },
+    {
+      "t0": 19.48,
+      "t1": 22.9,
+      "zone": "city",
+      "set": "pvLab",
+      "cam": {
+        "target": "yul:face",
+        "az": 11,
+        "el": 3,
+        "dist": 0.95,
+        "fov": 31,
+        "shake": 0,
+        "to": {
+          "dist": 0.91
+        },
+        "p": {
+          "dist": 1.17,
+          "fov": 32,
+          "to": {
+            "dist": 1.12
+          }
+        }
+      },
+      "sub": "bc"
+    },
+    {
+      "t0": 22.9,
+      "t1": 24.68,
+      "zone": "city",
+      "set": "pvLab",
+      "cam": {
+        "target": "group:1.38",
+        "az": 8,
+        "el": 7,
+        "dist": 3.1,
+        "fov": 35,
+        "shake": 0,
+        "p": {
+          "dist": 4.12,
+          "fov": 44
+        }
+      },
+      "sub": "bc"
+    },
+    {
+      "t0": 24.68,
+      "t1": 26.7,
+      "zone": "city",
+      "set": "pvLab",
+      "cam": {
+        "target": "group:1.38",
+        "az": -7,
+        "el": 7,
+        "dist": 3.1,
+        "fov": 35,
+        "shake": 0,
+        "p": {
+          "dist": 4.12,
+          "fov": 44
+        }
+      },
+      "sub": "bc"
+    },
+    {
+      "t0": 26.7,
+      "t1": 27.8,
+      "zone": "city",
+      "set": "pvMolecular",
+      "cam": {
+        "target": "group:1.02",
+        "az": 10,
+        "el": 9,
+        "dist": 4.25,
+        "fov": 36,
+        "shake": 0,
+        "to": {
+          "az": 5
+        },
+        "p": {
+          "dist": 4.75,
+          "fov": 44,
+          "to": {
+            "az": 16
+          }
+        }
+      },
+      "sub": "bc"
+    },
+    {
+      "t0": 27.8,
+      "t1": 28.932,
+      "zone": "city",
+      "set": "pvMolecular",
+      "cam": {
+        "target": "haeon:face",
+        "az": -11,
+        "el": 3,
+        "dist": 0.95,
+        "fov": 31,
+        "shake": 0,
+        "to": {
+          "dist": 0.91
+        },
+        "p": {
+          "dist": 1.17,
+          "fov": 32,
+          "to": {
+            "dist": 1.12
+          }
+        }
+      },
+      "sub": "bc"
+    },
+    {
+      "t0": 28.932,
+      "t1": 30.32,
+      "zone": "city",
+      "set": "pvStage",
+      "cam": {
+        "target": "haeon:face",
+        "az": -11,
+        "el": 3,
+        "dist": 0.95,
+        "fov": 31,
+        "shake": 0,
+        "to": {
+          "dist": 0.91
+        },
+        "p": {
+          "dist": 1.17,
+          "fov": 32,
+          "to": {
+            "dist": 1.12
+          }
+        }
+      },
+      "sub": "bc"
+    },
+    {
+      "t0": 30.32,
+      "t1": 31.9,
+      "zone": "city",
+      "set": "pvStage",
+      "cam": {
+        "target": "yul:chest",
+        "az": 11,
+        "el": 8,
+        "dist": 2.55,
+        "fov": 36,
+        "offset": [
+          0.32,
+          0.12,
+          0
+        ],
+        "shake": 0,
+        "p": {
+          "dist": 3.3,
+          "fov": 40,
+          "offset": [
+            0.15,
+            0.14,
+            0
+          ]
+        }
+      },
+      "sub": "bc"
+    },
+    {
+      "t0": 31.9,
+      "t1": 35.22,
+      "zone": "city",
+      "set": "pvStage",
+      "cam": {
+        "target": "group:1.38",
+        "az": 8,
+        "el": 7,
+        "dist": 3.1,
+        "fov": 35,
+        "shake": 0,
+        "p": {
+          "dist": 4.12,
+          "fov": 44
+        }
+      },
+      "sub": "bc"
+    },
+    {
+      "t0": 35.22,
+      "t1": 37.3,
+      "zone": "city",
+      "set": "pvStage",
+      "cam": {
+        "target": "haeon:chest",
+        "az": -11,
+        "el": 8,
+        "dist": 2.55,
+        "fov": 36,
+        "offset": [
+          -0.32,
+          0.12,
+          0
+        ],
+        "shake": 0,
+        "p": {
+          "dist": 3.3,
+          "fov": 40,
+          "offset": [
+            -0.15,
+            0.14,
+            0
+          ]
+        }
+      },
+      "sub": "bc"
+    },
+    {
+      "t0": 37.3,
+      "t1": 38.76,
+      "zone": "city",
+      "set": "pvStage",
+      "cam": {
+        "target": "yul:chest",
+        "az": 11,
+        "el": 8,
+        "dist": 2.55,
+        "fov": 36,
+        "offset": [
+          0.32,
+          0.12,
+          0
+        ],
+        "shake": 0,
+        "p": {
+          "dist": 3.3,
+          "fov": 40,
+          "offset": [
+            0.15,
+            0.14,
+            0
+          ]
+        }
+      },
+      "sub": "bc"
+    },
+    {
+      "t0": 38.76,
+      "t1": 40.28,
+      "zone": "city",
+      "set": "pvStage",
+      "cam": {
+        "target": "group:1.38",
+        "az": -7,
+        "el": 7,
+        "dist": 3.1,
+        "fov": 35,
+        "shake": 0,
+        "p": {
+          "dist": 4.12,
+          "fov": 44
+        }
+      },
+      "sub": "bc"
+    },
+    {
+      "t0": 40.28,
+      "t1": 41.9,
+      "zone": "city",
+      "set": "pvStage",
+      "cam": {
+        "target": "haeon:chest",
+        "az": -11,
+        "el": 8,
+        "dist": 2.55,
+        "fov": 36,
+        "offset": [
+          -0.32,
+          0.12,
+          0
+        ],
+        "shake": 0,
+        "p": {
+          "dist": 3.3,
+          "fov": 40,
+          "offset": [
+            -0.15,
+            0.14,
+            0
+          ]
+        }
+      },
+      "sub": "bc"
+    },
+    {
+      "t0": 41.9,
+      "t1": 46.06,
+      "zone": "city",
+      "set": "pvStage",
+      "cam": {
+        "target": "group:1.02",
+        "az": -8,
+        "el": 9,
+        "dist": 4.25,
+        "fov": 36,
+        "shake": 0,
+        "to": {
+          "az": 5
+        },
+        "p": {
+          "dist": 4.75,
+          "fov": 44,
+          "to": {
+            "az": 16
+          }
+        }
+      },
+      "sub": "bc"
+    },
+    {
+      "t0": 46.06,
+      "t1": 49.04,
+      "zone": "city",
+      "set": "pvStage",
+      "cam": {
+        "target": "group:1.38",
+        "az": 8,
+        "el": 7,
+        "dist": 3.1,
+        "fov": 35,
+        "shake": 0,
+        "p": {
+          "dist": 4.12,
+          "fov": 44
+        }
+      },
+      "sub": "bc"
+    },
+    {
+      "t0": 49.04,
+      "t1": 51.84,
+      "zone": "city",
+      "set": "pvStage",
+      "cam": {
+        "target": "group:1.02",
+        "az": -8,
+        "el": 9,
+        "dist": 4.25,
+        "fov": 36,
+        "shake": 0,
+        "to": {
+          "az": 5
+        },
+        "p": {
+          "dist": 4.75,
+          "fov": 44,
+          "to": {
+            "az": 16
+          }
+        }
+      },
+      "sub": "bc"
+    },
+    {
+      "t0": 51.84,
+      "t1": 57.2,
+      "zone": "city",
+      "set": "pvStage",
+      "cam": {
+        "target": "group:1.55",
+        "az": 5,
+        "el": 5,
+        "dist": 2.16,
+        "fov": 30,
+        "shake": 0,
+        "to": {
+          "dist": 2.0
+        },
+        "p": {
+          "dist": 2.95,
+          "fov": 39,
+          "to": {
+            "dist": 2.72
+          }
+        }
+      },
+      "sub": "bc"
+    }
+  ],
+  "moods": [
+    {
+      "skyTop": "#080d19",
+      "skyHorizon": "#2d485b",
+      "glow": "#a6cad9",
+      "glowAmt": 0.5,
+      "fog": "#151f30",
+      "fogDensity": 0.03,
+      "key": 2.42,
+      "hemi": 1.75,
+      "rim": 1.45,
+      "rimA": "#ffd19a",
+      "rimB": "#b6e7ff",
+      "gridAmt": 1.6,
+      "particles": 0.22,
+      "bloom": 0.46,
+      "netAmt": 0.6,
+      "beatAmt": 1.0,
+      "t": 0,
+      "fade": 0.35
+    },
+    {
+      "skyTop": "#121225",
+      "skyHorizon": "#334066",
+      "glow": "#5fe3ff",
+      "glowAmt": 0.4,
+      "fog": "#1b203b",
+      "fogDensity": 0.02,
+      "key": 2.44,
+      "hemi": 1.75,
+      "rim": 1.5,
+      "rimA": "#ffd09f",
+      "rimB": "#aec4ff",
+      "gridAmt": 1.2,
+      "particles": 0.25,
+      "bloom": 0.48,
+      "netAmt": 0.55,
+      "beatAmt": 1.0,
+      "t": 26.7,
+      "fade": 0.35
+    },
+    {
+      "skyTop": "#090817",
+      "skyHorizon": "#483953",
+      "glow": "#c5a7cc",
+      "glowAmt": 0.6,
+      "fog": "#21172b",
+      "fogDensity": 0.015,
+      "key": 2.54,
+      "hemi": 1.8,
+      "rim": 1.6,
+      "rimA": "#ffc590",
+      "rimB": "#b9d6ff",
+      "gridAmt": 1.4,
+      "particles": 0.27,
+      "bloom": 0.53,
+      "netAmt": 1.15,
+      "beatAmt": 1.0,
+      "t": 28.932,
+      "fade": 0.45
+    }
+  ],
+  "choreo": {
+    "yul": [
+      {
+        "t0": 0,
+        "t1": 0.766,
+        "move": "idle",
+        "face": "soft",
+        "ground": "sw"
+      },
+      {
+        "t0": 0.766,
+        "t1": 1.44,
+        "move": "idle",
+        "face": "soft",
+        "ground": "sw"
+      },
+      {
+        "t0": 1.44,
+        "t1": 6.48,
+        "move": "sway8",
+        "face": "proud",
+        "ground": "sw",
+        "arms": "hold"
+      },
+      {
+        "t0": 6.48,
+        "t1": 12.88,
+        "move": "idle",
+        "face": "determined",
+        "ground": "sw",
+        "arms": "book",
+        "look": "haeon"
+      },
+      {
+        "t0": 12.88,
+        "t1": 14.14,
+        "move": "idle",
+        "face": "determined",
+        "ground": "sw",
+        "arms": "pvPress",
+        "lookAt": [
+          0,
+          1.25,
+          -0.25
+        ]
+      },
+      {
+        "t0": 14.14,
+        "t1": 15.093,
+        "move": "idle",
+        "face": "soft",
+        "ground": "sw"
+      },
+      {
+        "t0": 15.093,
+        "t1": 15.76,
+        "move": "idle",
+        "face": "proud",
+        "ground": "sw",
+        "look": "haeon"
+      },
+      {
+        "t0": 15.76,
+        "t1": 16.14,
+        "move": "idle",
+        "face": "curious",
+        "ground": "sw",
+        "arms": "hold",
+        "look": "haeon"
+      },
+      {
+        "t0": 16.14,
+        "t1": 17.76,
+        "move": "idle",
+        "face": "curious",
+        "ground": "sw",
+        "lookAt": [
+          0,
+          1.25,
+          -0.25
+        ]
+      },
+      {
+        "t0": 17.76,
+        "t1": 19.48,
+        "move": "balance",
+        "face": "surprised",
+        "ground": "sw"
+      },
+      {
+        "t0": 19.48,
+        "t1": 22.9,
+        "move": "idle",
+        "face": "determined",
+        "ground": "sw",
+        "arms": "tap",
+        "lookAt": [
+          0,
+          1.25,
+          -0.25
+        ]
+      },
+      {
+        "t0": 22.9,
+        "t1": 24.68,
+        "move": "idle",
+        "face": "soft",
+        "ground": "sw",
+        "arms": "pvOffer",
+        "look": "haeon"
+      },
+      {
+        "t0": 24.68,
+        "t1": 26.7,
+        "move": "idle",
+        "face": "laugh",
+        "ground": "sw",
+        "arms": "stream",
+        "look": "haeon"
+      },
+      {
+        "t0": 26.7,
+        "t1": 27.8,
+        "move": "sway8",
+        "face": "proud",
+        "ground": "sw",
+        "arms": "globe"
+      },
+      {
+        "t0": 27.8,
+        "t1": 28.932,
+        "move": "idle",
+        "face": "soft",
+        "ground": "sw"
+      },
+      {
+        "t0": 28.932,
+        "t1": 30.32,
+        "move": "idle",
+        "face": "curious",
+        "ground": "sw",
+        "lookAt": [
+          0,
+          1.25,
+          -0.25
+        ]
+      },
+      {
+        "t0": 30.32,
+        "t1": 31.9,
+        "move": "idle",
+        "face": "proud",
+        "ground": "sw",
+        "arms": "palmup",
+        "lookAt": [
+          0,
+          1.25,
+          -0.25
+        ]
+      },
+      {
+        "t0": 31.9,
+        "t1": 35.22,
+        "move": "idle",
+        "face": "determined",
+        "ground": "sw",
+        "arms": "place"
+      },
+      {
+        "t0": 35.22,
+        "t1": 37.3,
+        "move": "idle",
+        "face": "curious",
+        "ground": "sw",
+        "lookAt": [
+          0,
+          1.25,
+          -0.25
+        ]
+      },
+      {
+        "t0": 37.3,
+        "t1": 38.76,
+        "move": "idle",
+        "face": "determined",
+        "ground": "sw",
+        "arms": "pvLatch",
+        "lookAt": [
+          0,
+          1.25,
+          -0.25
+        ]
+      },
+      {
+        "t0": 38.76,
+        "t1": 40.28,
+        "move": "idle",
+        "face": "determined",
+        "ground": "sw",
+        "arms": "pvIsolate",
+        "lookAt": [
+          0,
+          1.25,
+          -0.25
+        ]
+      },
+      {
+        "t0": 40.28,
+        "t1": 41.9,
+        "move": "idle",
+        "face": "curious",
+        "ground": "sw",
+        "lookAt": [
+          0,
+          1.25,
+          -0.25
+        ]
+      },
+      {
+        "t0": 41.9,
+        "t1": 46.06,
+        "move": "sway8",
+        "face": "proud",
+        "ground": "sw",
+        "arms": "pvFinale"
+      },
+      {
+        "t0": 46.06,
+        "t1": 49.04,
+        "move": "idle",
+        "face": "soft",
+        "ground": "sw",
+        "arms": "hold"
+      },
+      {
+        "t0": 49.04,
+        "t1": 51.84,
+        "move": "sway8",
+        "face": "proud",
+        "ground": "sw",
+        "arms": "place"
+      },
+      {
+        "t0": 51.84,
+        "t1": 57.2,
+        "move": "idle",
+        "face": "relieved",
+        "ground": "sw",
+        "at": [
+          -0.32,
+          0.18
+        ]
+      }
+    ],
+    "haeon": [
+      {
+        "t0": 0,
+        "t1": 0.766,
+        "move": "idle",
+        "face": "soft",
+        "ground": "sw"
+      },
+      {
+        "t0": 0.766,
+        "t1": 1.44,
+        "move": "idle",
+        "face": "soft",
+        "ground": "sw"
+      },
+      {
+        "t0": 1.44,
+        "t1": 6.48,
+        "move": "sway8",
+        "face": "smile",
+        "ground": "sw",
+        "arms": "palmup"
+      },
+      {
+        "t0": 6.48,
+        "t1": 12.88,
+        "move": "idle",
+        "face": "curious",
+        "ground": "sw",
+        "arms": "stream",
+        "look": "yul"
+      },
+      {
+        "t0": 12.88,
+        "t1": 14.14,
+        "move": "idle",
+        "face": "curious",
+        "ground": "sw",
+        "lookAt": [
+          0,
+          1.25,
+          -0.25
+        ]
+      },
+      {
+        "t0": 14.14,
+        "t1": 15.093,
+        "move": "idle",
+        "face": "curious",
+        "ground": "sw"
+      },
+      {
+        "t0": 15.093,
+        "t1": 15.76,
+        "move": "idle",
+        "face": "smile",
+        "ground": "sw",
+        "arms": "offer",
+        "look": "yul"
+      },
+      {
+        "t0": 15.76,
+        "t1": 16.14,
+        "move": "idle",
+        "face": "soft",
+        "ground": "sw",
+        "look": "yul"
+      },
+      {
+        "t0": 16.14,
+        "t1": 17.76,
+        "move": "idle",
+        "face": "determined",
+        "ground": "sw",
+        "arms": "palmup",
+        "lookAt": [
+          0,
+          1.25,
+          -0.25
+        ]
+      },
+      {
+        "t0": 17.76,
+        "t1": 19.48,
+        "move": "idle",
+        "face": "proud",
+        "ground": "sw",
+        "arms": "stream"
+      },
+      {
+        "t0": 19.48,
+        "t1": 22.9,
+        "move": "idle",
+        "face": "curious",
+        "ground": "sw",
+        "lookAt": [
+          0,
+          1.25,
+          -0.25
+        ]
+      },
+      {
+        "t0": 22.9,
+        "t1": 24.68,
+        "move": "idle",
+        "face": "smile",
+        "ground": "sw",
+        "arms": "pvReceive",
+        "look": "yul"
+      },
+      {
+        "t0": 24.68,
+        "t1": 26.7,
+        "move": "idle",
+        "face": "smile",
+        "ground": "sw",
+        "arms": "stream",
+        "look": "yul"
+      },
+      {
+        "t0": 26.7,
+        "t1": 27.8,
+        "move": "sway8",
+        "face": "smile",
+        "ground": "sw",
+        "arms": "globe"
+      },
+      {
+        "t0": 27.8,
+        "t1": 28.932,
+        "move": "idle",
+        "face": "proud",
+        "ground": "sw",
+        "arms": "palmup"
+      },
+      {
+        "t0": 28.932,
+        "t1": 30.32,
+        "move": "idle",
+        "face": "determined",
+        "ground": "sw",
+        "arms": "stream",
+        "lookAt": [
+          0,
+          1.25,
+          -0.25
+        ]
+      },
+      {
+        "t0": 30.32,
+        "t1": 31.9,
+        "move": "idle",
+        "face": "curious",
+        "ground": "sw",
+        "lookAt": [
+          0,
+          1.25,
+          -0.25
+        ]
+      },
+      {
+        "t0": 31.9,
+        "t1": 35.22,
+        "move": "idle",
+        "face": "soft",
+        "ground": "sw",
+        "arms": "offer"
+      },
+      {
+        "t0": 35.22,
+        "t1": 37.3,
+        "move": "idle",
+        "face": "determined",
+        "ground": "sw",
+        "arms": "pvLevel",
+        "lookAt": [
+          0,
+          1.25,
+          -0.25
+        ]
+      },
+      {
+        "t0": 37.3,
+        "t1": 38.76,
+        "move": "idle",
+        "face": "soft",
+        "ground": "sw",
+        "lookAt": [
+          0,
+          1.25,
+          -0.25
+        ]
+      },
+      {
+        "t0": 38.76,
+        "t1": 40.28,
+        "move": "idle",
+        "face": "determined",
+        "ground": "sw",
+        "arms": "pvIsolate",
+        "lookAt": [
+          0,
+          1.25,
+          -0.25
+        ]
+      },
+      {
+        "t0": 40.28,
+        "t1": 41.9,
+        "move": "idle",
+        "face": "surprised",
+        "ground": "sw",
+        "arms": "place",
+        "lookAt": [
+          0,
+          1.25,
+          -0.25
+        ]
+      },
+      {
+        "t0": 41.9,
+        "t1": 46.06,
+        "move": "sway8",
+        "face": "smile",
+        "ground": "sw",
+        "arms": "pvFinale"
+      },
+      {
+        "t0": 46.06,
+        "t1": 49.04,
+        "move": "idle",
+        "face": "smile",
+        "ground": "sw",
+        "arms": "palmup"
+      },
+      {
+        "t0": 49.04,
+        "t1": 51.84,
+        "move": "sway8",
+        "face": "smile",
+        "ground": "sw",
+        "arms": "stream"
+      },
+      {
+        "t0": 51.84,
+        "t1": 57.2,
+        "move": "idle",
+        "face": "smile",
+        "ground": "sw",
+        "at": [
+          0.32,
+          -0.22
+        ]
+      }
+    ]
+  },
+  "singers": {
+    "1": [
+      "yul"
+    ],
+    "2": [
+      "haeon"
+    ],
+    "3": [
+      "yul"
+    ],
+    "4": [
+      "haeon"
+    ],
+    "5": [
+      "yul"
+    ],
+    "6": [
+      "haeon"
+    ],
+    "7": [
+      "haeon"
+    ],
+    "8": [
+      "haeon"
+    ],
+    "9": [
+      "yul"
+    ],
+    "10": [
+      "yul"
+    ],
+    "11": [
+      "haeon"
+    ],
+    "12": [
+      "yul"
+    ],
+    "13": [
+      "haeon"
+    ],
+    "14": [
+      "haeon"
+    ],
+    "15": [
+      "yul"
+    ],
+    "16": [
+      "haeon"
+    ],
+    "17": [
+      "yul"
+    ],
+    "18": [
+      "haeon"
+    ],
+    "19": [
+      "yul"
+    ],
+    "20": [
+      "haeon"
+    ],
+    "21": [
+      "haeon"
+    ],
+    "22": [
+      "yul"
+    ],
+    "23": [
+      "haeon"
+    ],
+    "24": [
+      "yul"
+    ],
+    "25": [
+      "haeon"
+    ]
+  },
+  "start": {
+    "yul": {
+      "pos": [
+        -0.58,
+        0.08
+      ],
+      "yaw": 0.13
+    },
+    "haeon": {
+      "pos": [
+        0.58,
+        -0.1
+      ],
+      "yaw": -0.13
+    }
+  },
+  "titleText": {
+    "en": "UNDER PRESSURE",
+    "ko": "PV = nRT"
+  },
+  "orbs": [
+    {
+      "t0": 1.44,
+      "t1": 6.48,
+      "to": [
+        0,
+        1.46,
+        0.25
+      ],
+      "arc": 0.11,
+      "color": "white",
+      "size": 0.31,
+      "from": [
+        0,
+        1.27,
+        0.36
+      ]
+    },
+    {
+      "t0": 22.9,
+      "t1": 24.68,
+      "to": "haeon",
+      "arc": 0.08,
+      "color": "cyan",
+      "size": 0.55,
+      "from": "yul"
+    }
+  ],
+  "pvEquations": [
+    {
+      "t0": 2.76,
+      "t1": 6.48,
+      "formula": "PV = nRT",
+      "conditions": "P absolute · V volume · n moles · T in kelvin"
+    },
+    {
+      "t0": 6.9,
+      "t1": 9.36,
+      "formula": "PV = constant",
+      "conditions": "Fixed T and n"
+    },
+    {
+      "t0": 10.14,
+      "t1": 12.88,
+      "formula": "V/T = constant",
+      "conditions": "Fixed P and n"
+    },
+    {
+      "t0": 13.32,
+      "t1": 16.14,
+      "formula": "V → V/2 · P → 2P",
+      "conditions": "Fixed T and n · Same particles, more wall hits"
+    },
+    {
+      "t0": 16.94,
+      "t1": 19.48,
+      "formula": "300 K → 600 K · V → 2V",
+      "conditions": "Fixed P and n · Free loaded piston"
+    },
+    {
+      "t0": 19.98,
+      "t1": 22.9,
+      "formula": "P/T = constant",
+      "conditions": "Fixed V and n · Piston latched"
+    },
+    {
+      "t0": 23.82,
+      "t1": 24.68,
+      "formula": "n → 2n",
+      "conditions": "Fixed P and T"
+    },
+    {
+      "t0": 24.68,
+      "t1": 26.7,
+      "formula": "V/n = constant · V → 2V",
+      "conditions": "Fixed P and T · Same particle density"
+    },
+    {
+      "t0": 27.8,
+      "t1": 29.5,
+      "formula": "⟨Eₜᵣ⟩ = 3/2 k_B T",
+      "conditions": "Average translational kinetic energy"
+    },
+    {
+      "t0": 29.5,
+      "t1": 30.8,
+      "formula": "Q = mcΔT",
+      "conditions": "Sensible heating · Fixed mass and approximately constant c"
+    },
+    {
+      "t0": 30.8,
+      "t1": 31.9,
+      "formula": "W = PΔV",
+      "conditions": "Constant opposing pressure · Work by the gas is positive on expansion"
+    },
+    {
+      "t0": 32.34,
+      "t1": 35.22,
+      "formula": "ΔU = Q − W",
+      "conditions": "Q in · W out"
+    },
+    {
+      "t0": 35.22,
+      "t1": 37.3,
+      "formula": "ΔU = 0",
+      "conditions": "Isothermal ideal gas · Q = W"
+    },
+    {
+      "t0": 37.3,
+      "t1": 38.76,
+      "formula": "W = 0",
+      "conditions": "Isochoric · Fixed V"
+    },
+    {
+      "t0": 38.76,
+      "t1": 40.28,
+      "formula": "Q = 0",
+      "conditions": "Adiabatic · Insulated chamber"
+    },
+    {
+      "t0": 40.28,
+      "t1": 41.9,
+      "formula": "W > 0 · ΔU < 0 · T falls",
+      "conditions": "Insulated gas expands against a load"
+    },
+    {
+      "t0": 44.54,
+      "t1": 49.04,
+      "formula": "PV = nRT",
+      "conditions": "P absolute · V volume · n moles · T in kelvin"
+    },
+    {
+      "t0": 49.04,
+      "t1": 51.84,
+      "formula": "Boyle · P ∝ 1/V     Charles · V ∝ T",
+      "conditions": "Boyle: fixed T, n · Charles: fixed P, n"
+    }
+  ]
+}

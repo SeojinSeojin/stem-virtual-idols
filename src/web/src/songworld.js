@@ -12,6 +12,7 @@ import * as THREE from 'three';
 import { buildNT } from './props_nt.js';
 import { buildGD } from './props_gd.js';
 import { buildRL } from './props_rl.js';
+import { buildPV } from './props_pvnrt.js';
 import { NT_PANELS } from './hud_nt.js';
 import { GD_PANELS } from './hud_gd.js';
 import { RL_PANELS } from './hud_rl.js';
@@ -144,6 +145,7 @@ export class SongWorld {
     if (this.world === 'nexttoken') this.impl = buildNT(this);
     else if (this.world === 'gradient') this.impl = buildGD(this);
     else if (this.world === 'rl') this.impl = buildRL(this);
+    else if (this.world === 'pvnrt') this.impl = buildPV(this);
     for (const g of Object.values(this.sets)) { g.visible = false; this.root.add(g); }
     // words
     this.words = (sb.words || []).map((w) => ({ ...w, obj: null }));

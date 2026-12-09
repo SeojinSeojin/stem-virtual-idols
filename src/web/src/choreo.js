@@ -472,6 +472,27 @@ function evalMove(s, c, ch) {
 
 // arm overlays (seg.arms) for story props: replace only the hand targets/shapes, keep the move's body
 const ARMS = {
+  pvPress: (c) => {
+    const height = lerp(-0.12, -0.51, sstep(0.12, 1.14, c.lt));
+    return { hl: [0.27, height, 0.53], hr: [-0.22, height, 0.54], hsL: HS.open, hsR: HS.open };
+  },
+  pvOffer: (c) => {
+    const reach = sstep(0.45, 0.88, c.lt);
+    return { hl: L3([0.24, -0.62, 0.10], [0.51, -0.27, 0.47], reach), hsL: HS.soft };
+  },
+  pvReceive: (c) => {
+    const reach = sstep(0.58, 1.21, c.lt);
+    return { hr: L3([-0.24, -0.62, 0.10], [-0.51, -0.27, 0.47], reach), hsR: HS.soft };
+  },
+  pvLevel: () => ({ hr: [-0.30, -0.27, 0.56], hsR: HS.open }),
+  pvLatch: () => ({ hl: [-0.08, -0.45, 0.49], hr: [0.08, -0.59, 0.50], hsL: HS.soft, hsR: HS.soft }),
+  pvIsolate: () => ({ hl: [0.33, -0.17, 0.51], hr: [-0.33, -0.17, 0.51], hsL: HS.open, hsR: HS.open }),
+  pvFinale: (c) => {
+    const opening = 0.5 - 0.5 * Math.cos(c.lb * Math.PI);
+    const x = lerp(0.12, 0.54, opening);
+    const y = lerp(-0.45, -0.22, opening);
+    return { hl: [x, y, 0.48], hr: [-x, y, 0.48], hsL: HS.open, hsR: HS.open };
+  },
   push: () => ({ hl: [0.2, 0.12, 0.72], hr: [-0.2, 0.12, 0.72], hsL: HS.open, hsR: HS.open }),
   book: (c) => ({ hl: [0.13, -0.32, 0.5 + 0.01 * Math.sin(c.t * 1.3)], hr: [-0.13, -0.32, 0.5], hsL: HS.soft, hsR: HS.soft }),
   hold: () => ({ hl: [0.1, -0.35, 0.45], hr: [-0.1, -0.35, 0.45], hsL: HS.soft, hsR: HS.soft }),

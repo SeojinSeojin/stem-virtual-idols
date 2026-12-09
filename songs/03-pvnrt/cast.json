@@ -1,0 +1,8 @@
+{
+  "song": "03-pvnrt",
+  "mode": "duo",
+  "members": ["yul", "haeon"],
+  "center": "yul",
+  "parts": {"default": ["yul", "haeon"]},
+  "wardrobe": {"default": "stage"}
+}

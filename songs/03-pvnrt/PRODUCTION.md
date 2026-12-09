@@ -108,3 +108,22 @@ The preview set contains two 640 × 640 beauty stills, independently framed 960 
 From the repository root run `python3 -m http.server 8000 --bind 127.0.0.1` and open `http://127.0.0.1:8000/songs/03-pvnrt/review.html`. The page uses the original local MP3, storyboard cut points and synchronized display lyrics. Jump to a shot or switch the aspect ratio during playback. The cut notes show the proposed camera, acting and transition. Studio stills stand in for the performances and the environment boards give the composition plan.
 
 The [equation cues](equation-cues.json) are editorial display windows. The Boyle comparison holds across the chamber insert and reaction cuts. The kinetic-energy formula crosses the stage transition and gives way to the heat equation on the aligned delta syllable. The three zero conditions each get their own clear display window. Formula-only captions appear once on screen.
+
+## Production render
+
+The render timeline in `render-storyboard.json` is generated from the approved editorial storyboard by `src/storyboard/pvnrt.py`. The generator also writes the renderer cue file and accents. The dedicated SongWorld supplies the laboratory, molecular field, stage, chamber and process lighting. The original audio and the two approved stage VRMs are checked against the song’s manifest before encoding.
+
+After installing the repository’s Node dependencies and restoring the song and pinned cast files, run these commands from the repository root.
+
+```bash
+scripts/render_pvnrt.sh landscape
+scripts/render_pvnrt.sh portrait
+```
+
+Each command renders the complete 57.200-second sequence with its own camera framing and writes a 30 fps H.264 MP4 with the original mix encoded to AAC. The source MP3 stays byte-identical. The renderer outputs under `output/03-pvnrt/`. The body and eye performance uses the approved stage outfits in this pass. The final lighting, graphics, and three environments use the song’s palettes while preserving the frozen model materials.
+
+Generate the four separate opening camera test stills with the built character studio.
+
+```bash
+node scripts/character_preview.mjs songs/03-pvnrt/opening-blocking.json output/03-pvnrt/opening-blocking
+```
