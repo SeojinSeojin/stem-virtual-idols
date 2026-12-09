@@ -37,10 +37,10 @@
       "name": "SEOL",
       "gender": "female",
       "vrm": "assets/characters/seol/model.vrm",
-      "personality": "cool, sleek performer; precise, elegant lines (black long ponytail, blue eyes)",
+      "personality": "cool, sleek performer; precise, elegant lines (black HairSet 024 ponytail, green jewel eyes)",
       "accent": "#4a72b4",
       "height_scale": 1.0,
-      "built_by": "tools/idolforge/build_idols.py + experiments/group_refine/finalize_group.py (interim look 2026-12-09)",
+      "built_by": "tools/idolforge/build_idols.py + experiments/group_refine/finalize_group.py (HairSet 024 production candidate)",
       "outfits": {
         "stage_dress": "assets/characters/seol/outfits/stage_dress.vrm",
         "cyber_suit": "assets/characters/seol/outfits/cyber_suit.vrm",

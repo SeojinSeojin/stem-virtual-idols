@@ -1,20 +1,21 @@
 # Beauty refinement (current, 2026-12-09)
 
-BOMI's final look (owner-approved 2026-12-08) is the benchmark. HAEON and YUL are final (owner, 2026-12-09:
-"yul with 027 and haeon with 020 looks good"); SEOL is reopened for a long hairstyle and a prettier face, and her
-production files hold the interim look "b" until she is re-picked.
+BOMI’s V4 look with HairSet 023 and the HAEON and YUL looks from PR #4 remain approved.
+Main at `ae4f010` uses SEOL’s interim look b with HairSet 004 and sapphire irises. This follow-up proposes
+the owner-selected HairSet 024 with the green jewel iris treatment from the archived `seol_L024g` reference.
+The complete look is submitted for review before promotion.
 
-| | SEOL (interim) | HAEON (final) | YUL (final) |
+| | SEOL (follow-up candidate) | HAEON (final) | YUL (final) |
 |---|---|---|---|
-| Hair | VRoid HairSet 004 high ponytail, own black (to be replaced by a long style) | VRoid HairSet 020 soft tousled, own black | VRoid HairSet 027 layered, own gold |
+| Hair | VRoid HairSet 024 ponytail, own black | VRoid HairSet 020 soft tousled, own black | VRoid HairSet 027 layered, own gold |
 | Face | 60% blend toward SHINO's face (same-topology pairing) | his v3 face; mouth interior rebuilt from the base head | rebuilt on VRoid Base_Male (kai, CC0) + face_sculpt "A Soft Glamour": softer oval jaw, rounded chin, almond eyes |
-| Eyes | sapphire jewel iris, crease lines removed | warm-brown jewel iris | amber jewel iris at 0.9 size, thicker golden brows |
+| Eyes | green jewel iris, crease lines removed | warm-brown jewel iris | amber jewel iris at 0.9 size, thicker golden brows |
 | Makeup | cool rose-mauve | light natural | soft taupe, rose-beige lips (heavy black wing removed) |
 
-Build: recipes `seol_final`, `haeon_final`, `yul_final` in `experiments/group_refine/recipes.json`, applied to
+Build: recipes `seol_L024g`, `haeon_final`, `yul_final` in `experiments/group_refine/recipes.json`, applied to
 `model.vrm` and every outfit by `experiments/group_refine/finalize_group.py` (run by `scripts/build_wardrobe.sh`)
 from `identity_base.vrm` (the pre-refinement models). Hair donors are pinned in `assets/sources/*_hair_vroid*.vrm`.
-Review page and boards: `output/design_exploration/group_refine/` and the private release `group-refine-20261209`.
+The SEOL preview sheet and production candidate archive are in the [private SEOL follow-up release](https://github.com/SeojinSeojin/stem-virtual-idols-artifacts/releases/tag/seol-final-candidate-20261209). The original interim archive and comparison boards remain in `group-refine-20261209`. Frozen productions retain their existing asset pins.
 
 # Wardrobe (current, 2026-12-02)
 

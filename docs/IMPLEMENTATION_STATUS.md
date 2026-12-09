@@ -214,3 +214,8 @@ Evidence paths are under `output/01-backpropagation/` and `output/02-attention/`
   scalp likewise from V4's scalp. Rendered medians match V4 (front/side/rear hue within 2 deg, lightness within
   0.03); close-ups inspected (no grain, no dark root dashes). Not yet: spring-bone motion test, three.js MV renderer check, production promotion.
   Wavy Bob (BOOTH 2885128, old hair_presets format) not loadable via the bridge.
+
+
+## SEOL HairSet 024 follow-up
+
+Main at `ae4f010` retains HairSet 004 and sapphire irises as the interim production look. The SEOL-only follow-up uses the owner-selected HairSet 024 and the archived green-iris candidate. In the isolated follow-up worktree, the character studio rendered and we inspected 30 frames covering the main model and all four outfits, with front, three-quarter, side, full-body, blink and ee poses. Full-motion QA and approval of the complete look are pending. The private `seol-final-candidate-20261209` release stores the candidate VRMs, pinned hair donor, archive SHA-256, archive inventory and studio review sheet.

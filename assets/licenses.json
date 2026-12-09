@@ -168,7 +168,7 @@
     },
     {
       "asset": "vroid_hairset_presets",
-      "original_name": "VRoid Studio 2.14 official HairSet presets 004, 020, 027 (+ other HairSets exported for review)",
+      "original_name": "VRoid Studio 2.14 official HairSet presets 004, 020, 024, 027 (+ other HairSets exported for review)",
       "type": "hair meshes + textures inside VRoid Studio VRM exports (assets/sources/*_hair_vroid*.vrm)",
       "author": "pixiv Inc. (VRoid Studio)",
       "source_url": "VRoid Studio 2.14 preset library, exported headless via the vroid-mcp bridge (.tools/vroid)",
@@ -176,8 +176,8 @@
       "commercial_use": "allowed",
       "modification": "allowed",
       "attribution_required": false,
-      "used_for": "SEOL interim hair (004), HAEON final hair (020), YUL final hair (027); fitted by experiments/group_refine/hairfit.py (2026-12-09)",
-      "local_path": "assets/sources/seol_hair_vroid004.vrm, assets/sources/haeon_hair_vroid020.vrm, assets/sources/yul_hair_vroid027.vrm"
+      "used_for": "SEOL interim hair (004) and candidate (024), HAEON final hair (020), YUL final hair (027); fitted by experiments/group_refine/hairfit.py (2026-12-09)",
+      "local_path": "assets/sources/seol_hair_vroid004.vrm, assets/sources/seol_hair_vroid024.vrm, assets/sources/haeon_hair_vroid020.vrm, assets/sources/yul_hair_vroid027.vrm"
     }
   ],
   "rejected": [
