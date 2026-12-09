@@ -102,9 +102,10 @@ export class Prism {
       if (shot.action === 'chinSupport' && id === 'yul') {
         const headBone = s.idols.haeon.b('head');
         const chin = headBone.getWorldPosition(new THREE.Vector3()).add(
-          new THREE.Vector3(0, -0.096, -0.060).applyQuaternion(headBone.getWorldQuaternion(new THREE.Quaternion())));
+          new THREE.Vector3(0, -0.127, -0.051).applyQuaternion(headBone.getWorldQuaternion(new THREE.Quaternion())));
         const reach = new THREE.Vector3(-0.8, -0.50, 0.24).normalize();
         const wrist = chin.addScaledVector(reach, mix(0.095, 0.084, ease(u * 2)));
+        wrist.z += 0.025;
         pose.handContact = { side: 'L', wrist, fingers: reach.negate() };
       }
       if (shot.action === 'embrace') {
@@ -116,13 +117,14 @@ export class Prism {
         // Place the wrist around the partner's side while the elbow stays behind their silhouette.
         const wrist = new THREE.Vector3(sign * 0.08, otherIdol.rest.hips.y + (index === 0 ? 0.08 : 0.15), -0.13)
           .applyAxisAngle(new THREE.Vector3(0, 1, 0), turn).add(new THREE.Vector3(other.x, -0.044, other.z));
+        wrist.x += (index === 0 ? -1 : 1) * 0.016 * ease(u);
         pose.handContact = { side, wrist, fingers: new THREE.Vector3(sign * 0.82, -0.52, 0.12).normalize(),
           palm: new THREE.Vector3(0, 0, 1) };
       }
       idol.apply(pose, dt);
       if (shot.action === 'skyRecline') {
         idol.root.rotation.x = -Math.PI / 2;
-        idol.root.position.y = id === 'yul' ? 0.175 : id === 'seol' ? 0.16 : 0.155;
+        idol.root.position.y = id === 'yul' ? 0.128 : id === 'seol' ? 0.16 : 0.155;
         idol.root.position.z = idol.rest.head.y - 0.12;
         idol.root.updateMatrixWorld(true);
       }

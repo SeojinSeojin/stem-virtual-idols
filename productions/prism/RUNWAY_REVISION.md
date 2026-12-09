@@ -25,3 +25,7 @@ HAEON and YUL have straight wrists and relaxed fingers in the final campaign and
 ## Final feedback pass
 
 YUL's solo floor portrait uses a grass-green surface. In the second floor shot, SEOL and BOMI turn their faces toward each other and smile during a closer push-in. The last female two-shot is an eye-contact side embrace. YUL leans toward HAEON and uses his left hand in their chin pose. Their later paired shot is a staggered greeting to the lens. All four members stand in a shallow lineup while the camera tracks sideways, with separate portrait spacing intended to preserve all four faces.
+
+## Contact and coverage refinements
+
+YUL's grass portrait uses the ground as support with the pillow removed. In the second SEOL–BOMI floor shot, BOMI rests her hand on her own lap and SEOL tucks her inside arm to give them space. HAEON and YUL use their outside hands for the fan greeting, so both faces remain clear. The left-hand chin hold moves closer, and the back-to-back bench is narrower so the legs remain visible in the horizontal crop. The final SEOL–BOMI embrace gradually closes the space between them and lasts three frames longer. The soundtrack and total frame count are fixed.

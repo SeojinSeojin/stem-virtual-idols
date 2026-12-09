@@ -112,8 +112,13 @@ export function buildSets(scene, width, height) {
 
   const loungeBench = new THREE.Group();
   lounge.add(loungeBench);
-  box(loungeBench, standard('#766381'), [1.46, 0.28, 0.69], [0, 0.15, 0], 0.07);
-  box(loungeBench, silk('#c499b8'), [1.58, 0.19, 0.77], [0, 0.33, 0], 0.08);
+  const benchFrame = standard('#766381');
+  box(loungeBench, benchFrame, [0.84, 0.075, 0.47], [0, 0.285, 0], 0.028);
+  box(loungeBench, silk('#c499b8'), [0.94, 0.15, 0.56], [0, 0.35, 0], 0.062);
+  for (const x of [-0.34, 0.34]) {
+    for (const z of [-0.18, 0.18]) box(loungeBench, brass, [0.045, 0.26, 0.045], [x, 0.13, z], 0.018);
+  }
+
 
   const dark = groups.midnight;
   const darkPanel = standard('#262a3e', 0.44, 0.30);
@@ -206,7 +211,7 @@ export function buildSets(scene, width, height) {
       floorPortrait.visible = shot.action === 'skyRecline';
       if (floorPortrait.visible) {
         const solo = shot.cast.length === 1;
-        bluePillow.position.x = solo ? 0 : -0.29;
+        bluePillow.visible = !solo;
         rosePillow.visible = !solo;
         floorThrow.visible = !solo;
         portraitFloor.material = solo ? grass : floorFabric;

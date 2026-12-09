@@ -751,12 +751,13 @@
       "expression": "warm",
       "direction": "HAEON and YUL sit back to back and look toward opposite sides of the set",
       "landscape": {
-        "distance": 2.0,
+        "distance": 1.83,
         "azimuth": -26,
         "move": 42,
-        "fov": 33,
+        "fov": 34,
         "elevation": 12,
-        "endScale": 0.93
+        "endScale": 0.93,
+        "heightOffset": -0.08
       },
       "vertical": {
         "distance": 2.34,
@@ -782,18 +783,18 @@
       "expression": "warm",
       "direction": "YUL leans toward HAEON and gently takes his chin with his left hand",
       "landscape": {
-        "distance": 1.4,
-        "azimuth": -21,
-        "move": 31,
+        "distance": 1.23,
+        "azimuth": -15,
+        "move": 24,
         "fov": 29,
         "elevation": 6,
         "heightOffset": -0.07,
-        "endScale": 0.9
+        "endScale": 0.91
       },
       "vertical": {
-        "distance": 2.18,
-        "azimuth": -16,
-        "move": 24,
+        "distance": 1.98,
+        "azimuth": -11,
+        "move": 16,
         "fov": 31,
         "elevation": 7,
         "heightOffset": -0.13,
@@ -847,24 +848,24 @@
       "framing": "pair",
       "action": "fanWave",
       "expression": "smile",
-      "direction": "HAEON and YUL stand close and give the fans one small, staggered wave",
+      "direction": "HAEON waves with his right hand and YUL with his left, keeping both faces clear",
       "landscape": {
-        "distance": 1.65,
-        "azimuth": -13,
-        "move": 18,
+        "distance": 1.72,
+        "azimuth": -7,
+        "move": 12,
         "fov": 29,
         "elevation": 7,
         "heightOffset": -0.06,
-        "endScale": 0.89
+        "endScale": 0.92
       },
       "vertical": {
-        "distance": 2.34,
-        "azimuth": -9,
-        "move": 13,
-        "fov": 31,
+        "distance": 2.83,
+        "azimuth": -5,
+        "move": 9,
+        "fov": 36,
         "elevation": 8,
         "heightOffset": -0.13,
-        "endScale": 0.93
+        "endScale": 0.96
       }
     },
     {
@@ -992,7 +993,7 @@
     {
       "id": "P33",
       "start": 851,
-      "end": 872,
+      "end": 875,
       "audioCueSeconds": 28.366,
       "cast": [
         "seol",
@@ -1002,7 +1003,7 @@
       "framing": "pairFace",
       "action": "embrace",
       "expression": "warm",
-      "direction": "SEOL and BOMI hold a close side embrace and turn their smiles toward each other",
+      "direction": "SEOL and BOMI lean gradually closer in a side embrace and turn their smiles toward each other",
       "landscape": {
         "distance": 1.42,
         "azimuth": -13,
@@ -1034,9 +1035,9 @@
     },
     {
       "id": "P34",
-      "start": 872,
+      "start": 875,
       "end": 889,
-      "audioCueSeconds": 29.064,
+      "audioCueSeconds": 29.167,
       "cast": [
         "haeon",
         "yul"
