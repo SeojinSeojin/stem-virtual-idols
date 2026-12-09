@@ -230,6 +230,6 @@ Main at `ae4f010` retains HairSet 004 and sapphire irises as the interim product
 
 ## PRISM group teaser recovery
 
-The isolated production checkout restores the promoted SEOL, BOMI, HAEON and YUL models and wardrobes by byte checksum. See [PRISM recovery](../productions/prism/RECOVERY.md). Cast appearance, framing, and motion remain pending rendered review.
+The isolated production checkout restores the promoted SEOL, BOMI, HAEON and YUL models and wardrobes by byte checksum. See [PRISM recovery](../productions/prism/RECOVERY.md). The approved cast was inspected in front, three-quarter and full-body wardrobe frames.
 
-PRISM has a 36-shot soundtrack-aligned cut, an independent vertical layout, five editorial sets, actual scene reflections, and a production-only acting library on top of the existing VRM hinge solver. Midpoint still sheets were reviewed in both aspect ratios. The first review led to changes in shoulder spacing, peace-sign framing, collar location, and cut-time spring initialization. The changes require a second rendered review. The final P0 gates remain open.
+PRISM has a 36-shot soundtrack-aligned cut, an independent vertical layout, five editorial sets, actual scene reflections, and a production-only acting library on top of the existing VRM hinge solver. Midpoint still sheets were reviewed in both aspect ratios. The first review led to changes in shoulder spacing, peace-sign framing, collar location, and cut-time spring initialization. The revised previews and two native 4K masters were rendered. See the [PRISM quality report](../productions/prism/QUALITY.md) for coverage scans, inspected frames, remaining creative limitations, and file verification.
