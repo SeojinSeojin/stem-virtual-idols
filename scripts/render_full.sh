@@ -1,14 +1,16 @@
 #!/usr/bin/env bash
 # Resumable full-song render in independent chunks, then concat + mux original audio.
-#   scripts/render_full.sh [song] [W] [H] [layout-tag]      e.g. scripts/render_full.sh 01-backpropagation 1920 1080 full
-#   env: CHUNK (seconds, default 20), PRESET (x264 preset), STEM_GL (GL backend), START/END (smoke test range)
+#   scripts/render_full.sh [song] [W] [H] [layout-tag]      e.g. scripts/render_full.sh 01-backpropagation 2560 1440 full
+#   Default size 2560x1440 (production from 2026-12-09, docs/QUALITY_AUDIT_1440P.md); 1920 1080 still works.
+#   env: CHUNK (seconds, default 20), PRESET (x264 preset, default slow), CRF (default 15), TUNE (x264 tune, default animation), STEM_GL (GL backend),
+#        STEM_QUALITY (render profile, default hq; legacy = published 1080p look), START/END (smoke test range)
 # Completed chunks (atomic rename by render.mjs) are reused only if ffprobe confirms size and duration.
 # Every subprocess gets stdin from /dev/null, and the script is fully parsed before it runs (main() wrapper),
 # so editing it during a long render can't break the running copy.
 source "$(dirname "$0")/_common.sh"
 
 main() {
-  local SONG="${1:-01-backpropagation}" W="${2:-1920}" H="${3:-1080}" TAG="${4:-full}" CH="${CHUNK:-20}"
+  local SONG="${1:-01-backpropagation}" W="${2:-2560}" H="${3:-1440}" TAG="${4:-full}" CH="${CHUNK:-20}"
   cd "$ROOT"
   local OUT="output/$SONG"
   (cd src/web && node build.mjs) </dev/null
@@ -16,7 +18,8 @@ main() {
   ensure_wav "$SONG"
   # chunks are keyed by the exact build + storyboard + captions + assets, so a changed build never reuses stale chunks
   local KEY CDIR DUR T0 T1 N
-  KEY=$(render_key "$SONG" "$CH" "${PRESET:-medium}" "${STEM_GL:-}" "full-format-1")
+  export STEM_QUALITY="${STEM_QUALITY:-hq}"
+  KEY=$(render_key "$SONG" "$CH" "${PRESET:-slow}" "${CRF:-15}" "${TUNE:-animation}" "${STEM_GL:-}" "$STEM_QUALITY" "full-format-2-bt709")
   CDIR="$OUT/chunks_${TAG}_${W}x${H}_${KEY}"; mkdir -p "$CDIR"; log "chunk dir $CDIR"
   DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$WAV" </dev/null)
   T0="${START:-0}"; T1="${END:-$DUR}"
@@ -34,7 +37,7 @@ main() {
     else
       [ -f "$F" ] && { log "discarding invalid $F"; rm -f "$F"; }
       log "chunk $i  $S-$E"
-      node scripts/render.mjs --song "$SONG" --w "$W" --h "$H" --start "$S" --end "$E" --out "$F" ${PRESET:+--preset "$PRESET"} </dev/null \
+      node scripts/render.mjs --song "$SONG" --w "$W" --h "$H" --start "$S" --end "$E" --out "$F" --preset "${PRESET:-slow}" --crf "${CRF:-15}" --tune "${TUNE:-animation}" --quality "$STEM_QUALITY" </dev/null \
         | { grep -E "done|WARN|error" || true; }
       media_ok "$F" "$W" "$H" "$LEN" || { echo "chunk $i failed verification ($F)" >&2; rm -f "$F"; exit 1; }
     fi

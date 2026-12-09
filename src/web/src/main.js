@@ -6,6 +6,7 @@ import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPa
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
 import { BokehPass } from 'three/examples/jsm/postprocessing/BokehPass.js';
+import { SMAAPass } from 'three/examples/jsm/postprocessing/SMAAPass.js';
 import { loadIdol } from './character.js';
 import { Choreo } from './choreo.js';
 import { buildWorld, Holo } from './world.js';
@@ -31,10 +32,25 @@ const S = {}; // global state
 
 async function j(url) { const r = await fetch(url); if (!r.ok) throw new Error(url + ' ' + r.status); return r.json(); }
 
+// Render quality profiles (docs/QUALITY_AUDIT_1440P.md). 'legacy' reproduces the published 1080p look exactly.
+//  msaa: samples of the HDR scene target; a2c: alpha-to-coverage on performers' alpha-MASK materials (hair strand
+//  cards, cloth cut-outs: MSAA alone leaves their cut-out edges stair-stepped); aniso: anisotropic filtering of
+//  performer textures; bloomRef: run the bloom chain at 1080p-equivalent size so glow spread (UnrealBloom kernels
+//  are in pixels) looks the same at every output size; perfBloom: fraction of bloom kept over performers (1 = old
+//  look; <1 keeps background glow from veiling faces); smaa: post-tone-map SMAA (catches HDR-resolve edge aliasing).
+const QUALITY = {
+  legacy: { msaa: 4, a2c: false, aniso: 1, bloomRef: false, perfBloom: 1, smaa: false },
+  hq: { msaa: 8, a2c: true, aniso: 8, bloomRef: true, perfBloom: 1, smaa: false },
+  hq_face: { msaa: 8, a2c: true, aniso: 8, bloomRef: true, perfBloom: 0.45, smaa: false },
+  hq_smaa: { msaa: 8, a2c: true, aniso: 8, bloomRef: true, perfBloom: 0.45, smaa: true },
+};
+const PERF_LAYER = 3;
+
 async function init(cfg) {
   S.cfg = cfg;
   const { width: W, height: H } = cfg;
   S.W = W; S.H = H; S.layout = W > H ? 'landscape' : 'portrait';
+  S.Q = { ...(QUALITY[cfg.quality || 'legacy'] || QUALITY.legacy), ...(cfg.qualityOverride || {}) };
   const song = cfg.song;
   await document.fonts.load(`700 40px Pretendard`); await document.fonts.load(`800 40px Pretendard`); await document.fonts.load(`500 40px Pretendard`); await document.fonts.load(`600 40px Pretendard`);
   [S.beats, S.cues, S.sb, S.castAll, S.cast, S.events] = await Promise.all([
@@ -72,22 +88,29 @@ async function init(cfg) {
   // Selective bloom (threejs-postprocessing skill): performers are painted black in a bloom-only pass,
   // so skin/costumes never glow and their silhouettes occlude glow behind them; the clean scene is then
   // mixed with the bloom texture. Shallow depth of field (BokehPass) is enabled on close shots only.
-  S.bloomComposer = new EffectComposer(S.renderer, new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType }));
+  const bk = S.Q.bloomRef ? Math.min(1, 1080 / Math.min(W, H)) : 1; // bloom chain size relative to the output
+  const BW = Math.round(W * bk), BH = Math.round(H * bk);
+  S.bloomComposer = new EffectComposer(S.renderer, new THREE.WebGLRenderTarget(BW, BH, { type: THREE.HalfFloatType }));
   S.bloomComposer.renderToScreen = false;
   S.bloomComposer.addPass(new RenderPass(S.scene, S.camera));
-  S.bloom = new UnrealBloomPass(new THREE.Vector2(W, H), 0.75, 0.5, 0.92);
+  S.bloom = new UnrealBloomPass(new THREE.Vector2(BW, BH), 0.75, 0.5, 0.92);
   S.bloomComposer.addPass(S.bloom);
-  const rt = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, samples: 4 });
+  // performer coverage mask (bloom-chain size) for perfBloom < 1
+  S.perfMask = S.Q.perfBloom < 1 ? new THREE.WebGLRenderTarget(BW, BH, { samples: 4 }) : null;
+  const rt = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, samples: S.Q.msaa });
   S.composer = new EffectComposer(S.renderer, rt);
   S.composer.addPass(new RenderPass(S.scene, S.camera));
   S.composer.addPass(new ShaderPass(new THREE.ShaderMaterial({
-    uniforms: { baseTexture: { value: null }, bloomTexture: { value: S.bloomComposer.renderTarget2.texture } },
+    uniforms: { baseTexture: { value: null }, bloomTexture: { value: S.bloomComposer.renderTarget2.texture },
+      perfMask: { value: S.perfMask ? S.perfMask.texture : null }, perfKeep: { value: S.Q.perfBloom } },
+    defines: S.perfMask ? { PERF_MASK: 1 } : {},
     vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
-    fragmentShader: 'uniform sampler2D baseTexture; uniform sampler2D bloomTexture; varying vec2 vUv; void main(){ gl_FragColor = texture2D(baseTexture, vUv) + vec4(texture2D(bloomTexture, vUv).rgb, 0.0); }',
+    fragmentShader: 'uniform sampler2D baseTexture; uniform sampler2D bloomTexture; uniform sampler2D perfMask; uniform float perfKeep; varying vec2 vUv; void main(){ vec3 b = texture2D(bloomTexture, vUv).rgb;\n#ifdef PERF_MASK\n b *= mix(1.0, perfKeep, texture2D(perfMask, vUv).r);\n#endif\n gl_FragColor = texture2D(baseTexture, vUv) + vec4(b, 0.0); }',
   }), 'baseTexture'));
   S.bokeh = new BokehPass(S.scene, S.camera, { focus: 3.0, aperture: 0.002, maxblur: 0.006 });
   S.composer.addPass(S.bokeh);
   S.composer.addPass(new OutputPass());
+  if (S.Q.smaa) S.composer.addPass(new SMAAPass(W, H));
   S.darkMat = new THREE.MeshBasicMaterial({ color: 0x000000 });
   // overlay compositor
   S.out = document.createElement('canvas'); S.out.width = W; S.out.height = H;
@@ -164,9 +187,10 @@ async function init(cfg) {
     S.ws = new WebSocket(cfg.ws); S.ws.binaryType = 'arraybuffer';
     await new Promise((res, rej) => { S.ws.onopen = res; S.ws.onerror = rej; });
   }
+  applyQuality();
   const gl = S.renderer.getContext();
   const dbg = gl.getExtension('WEBGL_debug_renderer_info');
-  return { gpu: dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : 'unknown', duration: S.beats.duration, members: Object.keys(S.idols), cast: S.roleOf };
+  return { gpu: dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : 'unknown', duration: S.beats.duration, members: Object.keys(S.idols), cast: S.roleOf, quality: S.Q };
 }
 
 // ---------------- wardrobe ----------------
@@ -594,6 +618,13 @@ function renderSelective(info) {
   const saved = S.idolMeshes.map((m) => m.material);
   S.idolMeshes.forEach((m) => { m.material = Array.isArray(m.material) ? m.material.map(() => S.darkMat) : S.darkMat; });
   S.bloomComposer.render();
+  if (S.perfMask) { // white where a performer is visible; hair cards keep their texture alpha cut-out
+    const r = S.renderer, bg = S.scene.background, fog = S.scene.fog, cc = r.getClearColor(new THREE.Color()), ca = r.getClearAlpha();
+    S.idolMeshes.forEach((m, i) => { m.material = Array.isArray(saved[i]) ? saved[i].map(maskMat) : maskMat(saved[i]); });
+    S.scene.background = null; S.scene.fog = null; S.camera.layers.set(PERF_LAYER);
+    r.setRenderTarget(S.perfMask); r.setClearColor(0x000000, 1); r.clear(); r.render(S.scene, S.camera);
+    r.setRenderTarget(null); r.setClearColor(cc, ca); S.camera.layers.set(0); S.scene.background = bg; S.scene.fog = fog;
+  }
   S.idolMeshes.forEach((m, i) => { m.material = saved[i]; });
   // 2) shallow depth of field on close/medium shots aimed at performers (focus on the subject)
   const c = info.shot.cam;
@@ -607,6 +638,36 @@ function renderSelective(info) {
   }
   // 3) clean scene + bloom (+ DOF) to the canvas
   S.composer.render();
+}
+
+// white mask material per performer material: skinned/morphed like the original, cut out by its map alpha
+const MASKS = new WeakMap();
+function maskMat(m) {
+  let w = MASKS.get(m);
+  if (!w) {
+    w = new THREE.MeshBasicMaterial({ color: 0xffffff, map: m.map || null, alphaTest: m.map ? Math.max(m.alphaTest || 0, 0.5) : 0, side: m.side });
+    w.onBeforeCompile = (sh) => { sh.fragmentShader = sh.fragmentShader.replace('#include <opaque_fragment>', 'gl_FragColor = vec4(1.0);'); };
+    MASKS.set(m, w);
+  }
+  return w;
+}
+
+function applyQuality() {
+  const maxAniso = S.renderer.capabilities.getMaxAnisotropy();
+  const seen = new Set();
+  Object.values(S.wardrobe || {}).flatMap((w) => Object.values(w)).concat(Object.values(S.idols)).forEach((idol) => idol.vrm.scene.traverse((o) => {
+    if (!o.isMesh) return;
+    if (S.perfMask) o.layers.enable(PERF_LAYER);
+    for (const m of Array.isArray(o.material) ? o.material : [o.material]) {
+      if (!m || seen.has(m)) continue; seen.add(m);
+      if (S.Q.a2c && m.alphaTest > 0 && !m.transparent) m.alphaToCoverage = true;
+      if (S.Q.aniso > 1) for (const k of ['map', 'shadeMultiplyTexture', 'normalMap', 'emissiveMap', 'matcapTexture', 'rimMultiplyTexture']) {
+        const tx = m[k] || (m.uniforms && m.uniforms[k] && m.uniforms[k].value);
+        if (tx && tx.isTexture && tx.anisotropy !== Math.min(S.Q.aniso, maxAniso)) { tx.anisotropy = Math.min(S.Q.aniso, maxAniso); tx.needsUpdate = true; }
+      }
+      m.needsUpdate = true;
+    }
+  }));
 }
 
 // render one frame at time t (seconds). Sequential calls with dt = 1/fps keep springs deterministic.

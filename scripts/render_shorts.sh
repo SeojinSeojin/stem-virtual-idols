@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
-# Render portrait shorts (1080x1920) for the windows in songs/<song>/highlights.json, with original audio excerpts.
+# Render portrait shorts (default 1440x2560; 1080 1920 still works) for the windows in songs/<song>/highlights.json,
+# with original audio excerpts.
 #   scripts/render_shorts.sh [song] [W] [H]
+#   env: STEM_QUALITY (default hq), PRESET (default slow), CRF (default 15), TUNE (default animation)
 #   env: HIGHLIGHTS=<file> (default songs/<song>/highlights.json; e.g. a 2-entry file for a smoke test), OUTDIR=<dir>
 #
 # Robustness rules (a long render must not misparse or silently reuse broken files):
@@ -14,7 +16,7 @@
 source "$(dirname "$0")/_common.sh"
 
 main() {
-  local SONG="${1:-01-backpropagation}" W="${2:-1080}" H="${3:-1920}"
+  local SONG="${1:-01-backpropagation}" W="${2:-1440}" H="${3:-2560}"
   cd "$ROOT"
   ensure_wav "$SONG"
   (cd src/web && node build.mjs) </dev/null
@@ -22,7 +24,8 @@ main() {
   local HL="${HIGHLIGHTS:-songs/$SONG/highlights.json}" DEST="${OUTDIR:-output/$SONG}"
   [ -f "$HL" ] || { echo "$HL missing (no shorts defined for this song)" >&2; exit 1; }
   local KEY SDIR LIST
-  KEY=$(render_key "$SONG" "${STEM_GL:-}" "shorts-format-1")
+  export STEM_QUALITY="${STEM_QUALITY:-hq}"
+  KEY=$(render_key "$SONG" "${STEM_GL:-}" "${PRESET:-slow}" "${CRF:-15}" "${TUNE:-animation}" "$STEM_QUALITY" "shorts-format-2-bt709")
   SDIR="$DEST/shorts_${W}x${H}_${KEY}"; mkdir -p "$SDIR"; log "shorts dir $SDIR"
   LIST="$SDIR/list.tsv"
   # validated list: id, start, end, duration, label (tabs/newlines removed from labels)
@@ -62,7 +65,7 @@ PY
       if [ -f "$V" ] && ! media_ok "$V" "$W" "$H" "$DUR"; then log "discarding invalid $V"; rm -f "$V"; fi
       if [ ! -f "$V" ]; then
         log "render $ID  $S-$E  (${DUR}s)"
-        node scripts/render.mjs --song "$SONG" --w "$W" --h "$H" --start "$S" --end "$E" --out "$V" --short "$LABEL" </dev/null \
+        node scripts/render.mjs --song "$SONG" --w "$W" --h "$H" --start "$S" --end "$E" --out "$V" --short "$LABEL" --preset "${PRESET:-slow}" --crf "${CRF:-15}" --tune "${TUNE:-animation}" --quality "$STEM_QUALITY" </dev/null \
           | { grep -E "done|WARN|error" || true; }
         media_ok "$V" "$W" "$H" "$DUR" || { echo "render of $ID failed verification ($V)" >&2; rm -f "$V"; exit 1; }
       fi

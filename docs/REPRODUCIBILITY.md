@@ -36,6 +36,9 @@ Ubuntu 24.04.5, 16 vCPU, 88 GB RAM, NVIDIA L40S 46 GB, driver 580.178.04 (CUDA 1
 ## Determinism
 Frame-addressed rendering (no wall clock). Spring bones are stepped sequentially at 1/fps with 1–1.5 s warm-up before each chunk or still. The trail history is rebuilt during warm-up. Pseudo-random values come from seeded RNGs (`nn.js rng`). Chunk boundaries can show tiny spring differences, though none were observed.
 
+## Render quality and encoding
+`STEM_QUALITY` / `--quality` selects the render profile (`hq` default, `legacy` = pre-2026-12-09 look). Encodes convert RGB with the BT.709 matrix and tag BT.709 limited range. Production sizes are 2560×1440 and 1440×2560; 1920×1080 / 1080×1920 still render and verify. Audit tooling for comparisons (`output/quality-audit/scripts/`) needs only ffmpeg; the YouTube rendition download used a throwaway yt-dlp venv outside the checkout (not a project dependency).
+
 ## Original audio preservation
 Source audio is decoded once to PCM WAV (`work/<song>/audio.wav`) for analysis and muxing. Final videos mux the original audio (AAC 320 kbps), with no edits to tempo, pitch, sections or levels. Shorts use sample-accurate excerpts of the same WAV.
 

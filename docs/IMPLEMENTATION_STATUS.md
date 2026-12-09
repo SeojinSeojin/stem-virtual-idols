@@ -50,6 +50,9 @@ Evidence paths are under `output/01-backpropagation/` and `output/02-attention/`
 | RL storyboard v1 (RL-01…30, 38 shots, ~71 % bust/waist, 4 members, wardrobe casual → academy 13.886 → stage/cyber_suit 33.506) | V (preview contact sheet), I (normal-speed playback) | `src/storyboard/reinforcementlearning.py` | `output/00-reinforcementlearning/preview_v2.mp4` (640×360, original audio stream muxed, source sha256 unchanged). Final 1080p and Shorts: not rendered (waiting for owner review) |
 | Reproducibility scripts | V (Linux/L40S) | `scripts/*.sh` | `doctor.sh` passes on this machine; fresh-machine run not tested |
 
+| Render quality profiles (`hq`: MSAA 8, alpha-to-coverage on MASK hair/cloth, aniso 8, bloom at 1080p-equivalent size; `hq_face`; `legacy`) | V (frames) | `main.js QUALITY/applyQuality`, `render.mjs --quality` | `output/quality-audit/cmp_1080_profiles_f57.png`, `cmp_1440_aa_eye_2x.png`: stair-steps on hair tips gone, look unchanged (hq). hq_face changes skin warmth: owner decision |
+| 1440p production (2560×1440 / 1440×2560), CRF 15 slow tune animation, BT.709 matrix + tags | V (4.2 s smoke via wrappers) | `render_full.sh`, `render_shorts.sh`, `render.mjs`, `publishing/media.py` | qa1440.mp4 / qa-smoke.mp4 ffprobe: bt709 tags, 17.8/18.0 Mbps, pass `verify_video`; no full MV rendered at 1440p yet |
+
 ## Known bugs
 - **Coverage scan metric and cyber_suit:** the suit's shorts are painted on the body skin, so `--debugShorts` paints its visible shorts green, and every frontal shot counts as "shorts visible" (e.g. Backpropagation 919 flagged frames in the cyber phase). In normal renders these are opaque black bike shorts. Review cyber_suit frames visually instead of reading the count. A future fix: limit the debug band to the crotch and inner-thigh triangles.
 - `full_v2.mp4`: an old build containing the P0 issues. It must be re-rendered.
@@ -63,6 +66,9 @@ Evidence paths are under `output/01-backpropagation/` and `output/02-attention/`
 - Same baked motion/camera for all variants (Three.js production code → per-frame bone/morph/camera bake → Blender replay). Not watched at normal speed by the agent. D's warped VRM is **not** promoted to `assets/` (needs owner approval and a face-sheet check of all named faces).
 - Environment incident: unattended-upgrades replaced the NVIDIA userspace libraries (580.196) under the loaded 580.178 kernel module at 09:21 UTC; GPU rendering fell back to CPU until reboot. D/D2 clip timings were measured on the CPU fallback.
 
+### Video quality audit + 1440p (2026-12-09, branch quality-audit-1440p)
+- Published masters: 1080p CRF 16 (10–12 Mbps) except Superposition (960×540 / 540×960, YouTube max 480p). YouTube 1080p AV1 ≈2 Mbps measures 36 dB PSNR vs master: the main softness source. Old encodes used the BT.601 matrix untagged (hue shift on HD players); fixed.
+- Render matrix (Next Token 49.4–53.6 s, BOMI final + SEOL interim models): 1080 4.2 fps, 1440 2.2 fps, 2160 1.0 fps; renderer is CPU/readback-bound (GPU ~0%). Details and stills: `docs/QUALITY_AUDIT_1440P.md`, `output/quality-audit/` (backup release `quality-audit-20261209`).
 ### 강화학습 boys-only variant (2026-12-02, HAEON + YUL)
 - Owner request: a version with only the boys. `songs/00-reinforcementlearning-boys/` (cast haeon + yul; wardrobe casual → academy 13.886 → stage 33.506). `audio.mp3` is a relative symlink to `../00-reinforcementlearning/audio.mp3` (same immutable file, sha256 1642aacd…; restore the RL audio first).
 - Storyboard derived by `src/storyboard/duo_variant.py` from the four-member storyboard: per scene, HAEON and YUL take the roles that carry it (HAEON = explorer / the one who fails and is helped; YUL = exploiter, planner, helper). Cameras, words, rewards, gazes and sung lines are retargeted; every role switch is on a cut. Re-run it after any change to `reinforcementlearning.py`.
