@@ -1,11 +1,11 @@
 # Beauty refinement (current, 2026-12-09)
 
 BOMI’s V4 look with HairSet 023 and the HAEON and YUL looks from PR #4 remain approved.
-Main at `ae4f010` uses SEOL’s interim look b with HairSet 004 and sapphire irises. This follow-up proposes
-the owner-selected HairSet 024 with the green jewel iris treatment from the archived `seol_L024g` reference.
-The complete look is submitted for review before promotion.
+**SEOL final (owner-confirmed 2026-12-09):** HairSet 024 with the green jewel irises (`seol_L024g`) is the
+production look, replacing interim look b (HairSet 004, sapphire irises). Earlier rows that describe her with
+sapphire/blue eyes are historical.
 
-| | SEOL (follow-up candidate) | HAEON (final) | YUL (final) |
+| | SEOL (final) | HAEON (final) | YUL (final) |
 |---|---|---|---|
 | Hair | VRoid HairSet 024 ponytail, own black | VRoid HairSet 020 soft tousled, own black | VRoid HairSet 027 layered, own gold |
 | Face | 60% blend toward SHINO's face (same-topology pairing) | his v3 face; mouth interior rebuilt from the base head | rebuilt on VRoid Base_Male (kai, CC0) + face_sculpt "A Soft Glamour": softer oval jaw, rounded chin, almond eyes |

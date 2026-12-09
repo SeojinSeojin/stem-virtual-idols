@@ -51,6 +51,8 @@ Evidence paths are under `output/01-backpropagation/` and `output/02-attention/`
 | Reproducibility scripts | V (Linux/L40S) | `scripts/*.sh` | `doctor.sh` passes on this machine; fresh-machine run not tested |
 
 | Render quality profiles (`hq`: MSAA 8, alpha-to-coverage on MASK hair/cloth, aniso 8, bloom at 1080p-equivalent size; `hq_face`; `legacy`) | V (frames) | `main.js QUALITY/applyQuality`, `render.mjs --quality` | `output/quality-audit/cmp_1080_profiles_f57.png`, `cmp_1440_aa_eye_2x.png`: stair-steps on hair tips gone, look unchanged (hq). hq_face changes skin warmth: owner decision |
+| SEOL final look promoted (HairSet 024, green jewel irises; owner-confirmed 2026-12-09) | V (stills) | `assets/characters/seol/*` from release `seol-final-candidate-20261209`, `cast.json`, README | in-scene close-up `output/quality-audit/seol_check/still_52.00.png` and studio portrait/lookbook show green irises in all 4 outfits; checksums verify |
+| Native 4K production (3840×2160 / 2160×3840, CRF 14) replaces the 1440p default (owner: best quality even if slow) | I (4K landscape test window rendered; 4K vertical smoke below) | `render_full.sh`, `render_shorts.sh`, `publishing/media.py` | 2160p hq_face test render 1.0 fps |
 | 1440p production (2560×1440 / 1440×2560), CRF 15 slow tune animation, BT.709 matrix + tags | V (4.2 s smoke via wrappers) | `render_full.sh`, `render_shorts.sh`, `render.mjs`, `publishing/media.py` | qa1440.mp4 / qa-smoke.mp4 ffprobe: bt709 tags, 17.8/18.0 Mbps, pass `verify_video`; no full MV rendered at 1440p yet |
 
 ## Known bugs

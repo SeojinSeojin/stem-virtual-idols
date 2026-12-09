@@ -40,7 +40,7 @@
       "personality": "cool, sleek performer; precise, elegant lines (black HairSet 024 ponytail, green jewel eyes)",
       "accent": "#4a72b4",
       "height_scale": 1.0,
-      "built_by": "tools/idolforge/build_idols.py + experiments/group_refine/finalize_group.py (HairSet 024 production candidate)",
+      "built_by": "tools/idolforge/build_idols.py + experiments/group_refine/finalize_group.py (final look 2026-12-09: HairSet 024, green eyes)",
       "outfits": {
         "stage_dress": "assets/characters/seol/outfits/stage_dress.vrm",
         "cyber_suit": "assets/characters/seol/outfits/cyber_suit.vrm",

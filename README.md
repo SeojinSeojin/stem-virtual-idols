@@ -52,7 +52,7 @@ headless Chrome, encoding, Shorts, quality scans and off-machine backups.
 </tr>
 <tr valign="top">
 <td><b>Personality</b> bright, warm, charming; big expressive reactions<br><b>Look</b> bright-brown layered bob with soft gradation (VRoid HairSet 023), amber-chestnut jewel eyes, soft rose makeup<br><b>On stage</b> the group's centre: open gestures, playful acting beats, eureka moments</td>
-<td><b>Personality</b> cool, sleek, precise; quietly confident<br><b>Look</b> long black hair (new long style being chosen, 2026-12-09), sapphire jewel eyes<br><b>On stage</b> clean, elegant lines; takes the rap parts and the teacher role at the boards</td>
+<td><b>Personality</b> cool, sleek, precise; quietly confident<br><b>Look</b> sleek black ponytail with full soft bangs (VRoid HairSet 024), green jewel eyes (final look, owner-confirmed 2026-12-09)<br><b>On stage</b> clean, elegant lines; takes the rap parts and the teacher role at the boards</td>
 <td><b>Personality</b> warm, composed, dependable; romantic with a powerful edge<br><b>Look</b> soft tousled black hair (VRoid HairSet 020), warm-brown jewel eyes, rounder youthful face<br><b>On stage</b> grounded partner work and sincere eye contact</td>
 <td><b>Personality</b> confident, mysterious, glamorous stage presence<br><b>Look</b> layered gold hair (VRoid HairSet 027), amber jewel eyes, soft-oval "Soft Glamour" face<br><b>On stage</b> sharp accents, smirks to camera, charismatic solo hits</td>
 </tr>

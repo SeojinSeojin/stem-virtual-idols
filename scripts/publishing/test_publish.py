@@ -179,7 +179,7 @@ if __name__ == "__main__":
 
 
 class MasterResolutionTests(unittest.TestCase):
-    """1080p masters (already published) and 1440p masters (production from 2026-12-09) both verify."""
+    """1080p (already published), 1440p and 2160p (production from 2026-12-09) masters verify; others are refused."""
 
     def make(self, folder, w, h):
         import subprocess
@@ -192,8 +192,8 @@ class MasterResolutionTests(unittest.TestCase):
     def test_accepts_1080p_and_1440p_rejects_other_sizes(self):
         from media import verify_video
         with TemporaryDirectory() as folder:
-            for kind, ok, bad in (("mv", [(1920, 1080), (2560, 1440)], [(960, 540), (3840, 2160)]),
-                                  ("short", [(1080, 1920), (1440, 2560)], [(540, 960), (1920, 1080)])):
+            for kind, ok, bad in (("mv", [(1920, 1080), (2560, 1440), (3840, 2160)], [(960, 540), (1280, 720)]),
+                                  ("short", [(1080, 1920), (1440, 2560), (2160, 3840)], [(540, 960), (1920, 1080)])):
                 entry = {"id": f"t-{kind}", "kind": kind}
                 for w, h in ok:
                     self.assertGreater(verify_video(self.make(folder, w, h), entry), 0)

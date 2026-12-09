@@ -138,7 +138,14 @@ Every encode now uses `scale=out_color_matrix=bt709:out_range=tv` and tags
 `-color_primaries bt709 -color_trc bt709 -colorspace bt709 -color_range tv`. Audio is unchanged: the original WAV is
 muxed as AAC 320k with sample-accurate excerpts and no tempo, pitch or level processing.
 
-## 5. Production settings (adopted on this branch)
+## 5. Production settings
+
+**Update (owner, 2026-12-09): "make the best quality video even if it takes a long time".** The defaults are now
+native **3840×2160 / 2160×3840 at CRF 14** (slow, tune animation, `hq`). That costs 4.2× the 1080p render time and
+1.9× the 1440p time, puts uploads on YouTube's highest-bitrate (4K) ladder, and gives the small extra detail
+measured in section 2. The 1440p settings below remain valid and accepted.
+
+Settings as first adopted on this branch:
 
 - Horizontal MV: **2560×1440, 30 fps**, `STEM_QUALITY=hq`, x264 **CRF 15, preset slow, tune animation**, yuv420p
   BT.709 limited range, AAC 320k original audio. `scripts/render_full.sh` defaults.

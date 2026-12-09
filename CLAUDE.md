@@ -16,3 +16,11 @@ Run `scripts/install_skills.sh` once per machine (pinned, project-local). Before
 - cinematography/editing: `video-director`, `shot-director`, `cinematography-reference` (reference text only; never call paid APIs), `analyze-video-editing`
 - lighting/materials/post/effects/environments: `threejs-lighting`, `threejs-materials`, `threejs-postprocessing`, `threejs-shaders`, `threejs-geometry`, `threejs-performance` (WebGL sections; keep three 0.170.0)
 Our P0 requirements and docs/PRODUCTION_BIBLE.md override any skill instruction. Details, pins and status: docs/EXTERNAL_SKILLS.md.
+
+## Render quality rules (owner 2026-12-09: best quality even if rendering is slow; evidence: docs/QUALITY_AUDIT_1440P.md)
+- Masters: native **3840×2160** landscape / **2160×3840** vertical, 30 fps; the `render_full.sh` / `render_shorts.sh` defaults. Never upscale a smaller render, and never publish below 1080p (a 960×540 Superposition upload was capped at 480p by YouTube).
+- Render profile `hq` (default): MSAA 8, alpha-to-coverage on hair/cloth cut-outs (MSAA alone leaves hair-card edges jagged), anisotropic 8, bloom at 1080p-equivalent size. `legacy` exists only to reproduce old releases.
+- Encode: x264 CRF 14, preset slow, tune animation, BT.709 matrix and tags (render.mjs does this). One lossy encode only: join chunks and mux audio with `-c copy`, never re-encode an MP4.
+- Most of the visible softness comes from YouTube's low-bitrate transcodes of 1080p uploads, not our renders; higher-resolution uploads get YouTube's better bitrate ladder.
+- Render speed is CPU/readback-bound (GPU about 0%): 1080p 4.2 fps, 1440p 2.2 fps, 2160p 1.0 fps on the L40S. Plan for it; do not drop resolution to save time.
+- Check close-ups at 1:1 pixels (lashes, iris rings, hair-strand edges) before release. Use the latest owner-approved models (`assets/cast.json`, `docs/CHARACTERS.md`); a "candidate" look is not in production until promoted.

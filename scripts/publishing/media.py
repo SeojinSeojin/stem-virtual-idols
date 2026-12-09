@@ -99,9 +99,10 @@ def command(args):
     return result.stdout
 
 
-# Accepted master sizes. 1080p masters stay valid (everything published before 2026-12-09); 1440p is the
-# production size from then on (docs/QUALITY_AUDIT_1440P.md). An entry may pin one size with "resolution": [w, h].
-MASTER_SIZES = {"mv": [(2560, 1440), (1920, 1080)], "short": [(1440, 2560), (1080, 1920)]}
+# Accepted master sizes. 1080p masters stay valid (everything published before 2026-12-09); native 2160p is the
+# production size from then on, 1440p allowed (docs/QUALITY_AUDIT_1440P.md). An entry may pin one size with
+# "resolution": [w, h].
+MASTER_SIZES = {"mv": [(3840, 2160), (2560, 1440), (1920, 1080)], "short": [(2160, 3840), (1440, 2560), (1080, 1920)]}
 
 
 def expected_sizes(entry):
