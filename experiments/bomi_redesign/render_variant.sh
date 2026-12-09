@@ -10,7 +10,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"; cd "$ROOT"
 export PATH="$ROOT/.tools/node/bin:$PATH"
 V=$1; WHAT=${2:-all}; SPP=${3:-64}
-X=experiments/bomi_redesign; O=output/design_exploration/bomi_beauty_redesign/$V
+X=experiments/bomi_redesign; O=${RV_ROOT:-output/design_exploration/bomi_beauty_redesign}/$V   # RV_ROOT: other output root (group refinement)
 [ -f "$O/bomi_$V.vrm" ] || { echo "build first: .venv/bin/python $X/build_variant.py $V" >&2; exit 2; }
 .venv/bin/python - "$V" "$O" <<'EOF'
 import json, sys
@@ -21,6 +21,29 @@ RV = json.load(open("experiments/bomi_redesign/recipes.json"))["variants"]
 # vh_<donor> (VRoid hair on V4, experiments/bomi_hair/vroid_transplant.py) and v4base render with the V4 recipe
 R = RV[v] if v in RV else (RV["hair_" + v.split("_")[1]] if v.startswith("hd_") else RV["V4"])
 spec["vrm"] = f"/{o}/bomi_{v}.vrm"
+import os as _os
+if _os.environ.get("RV_EXPR"):   # expression validation (group refinement): same framing as front_cu
+    fc = next(s for s in spec["stills"]["shots"] if s["name"] == "front_cu")
+    lp = next(s for s in spec["stills"]["shots"] if s["name"] == "lips_ecu")
+    X = [("expr_neutral", {}, fc, 0), ("expr_smile", {"happy": 0.6}, fc, 0),
+         ("expr_allure", {"relaxed": 0.35, "happy": 0.15, "blink": 0.15}, fc, 0),
+         ("expr_halflid", {"blink": 0.45}, fc, 0), ("expr_closed", {"blink": 1.0}, fc, 0),
+         ("face_profile", {}, fc, 90),
+         ("mouth_aa", {"aa": 0.8}, lp, 0), ("mouth_ou", {"ou": 0.8}, lp, 0), ("mouth_ee", {"ee": 0.8}, lp, 0)]
+    for n, e, b, az in X:
+        if not any(s["name"] == n for s in spec["stills"]["shots"]):
+            spec["stills"]["shots"].append(dict(b, name=n, expr=e, az=az or b["az"]))
+# other members (group refinement): frame on their own eyes and face size; BOMI-sized faces keep the spec as is
+sys.path.insert(0, "experiments/group_refine")
+from framing import measure
+ey, fh = measure(f"{o}/bomi_{v}.vrm")
+EY_B, FH_B = 0.056619, 0.222963            # BOMI V4 (experiments/group_refine/framing.py)
+sc = fh / FH_B
+if abs(sc - 1) > 0.02 or abs(ey - EY_B) > 0.002:
+    for sh in spec["stills"]["shots"]:
+        sh["off"] = [sh["off"][0] * sc, (sh["off"][1] - EY_B) * sc + ey, sh["off"][2] * sc]
+        sh["dist"] = sh["dist"] * sc
+    spec["framing"] = {"eye_dy": round(ey, 4), "face_h": round(fh, 4), "scale": round(sc, 3)}
 spec["background"] = R.get("background", spec["background"])
 json.dump(spec, open(f"{o}/spec.json", "w"), indent=1)
 import os

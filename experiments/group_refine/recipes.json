@@ -1,0 +1,4328 @@
+{
+ "note": "group refinement recipes (experiments/group_refine/build.py)",
+ "variants": {
+  "seol_h004": {
+   "name": "SEOL",
+   "base": "assets/characters/seol/outfits/stage_dress.vrm",
+   "hair": {
+    "donor": "output/design_exploration/group_refine/donors/donor_f004.vrm",
+    "remove": [
+     "ID_Hair001.baked",
+     "ID_Ponytail"
+    ],
+    "colour_mat": "Hair_00_HAIR_01",
+    "gain": 1.0
+   }
+  },
+  "seol_h005": {
+   "name": "SEOL",
+   "base": "assets/characters/seol/outfits/stage_dress.vrm",
+   "hair": {
+    "donor": "output/design_exploration/group_refine/donors/donor_f005.vrm",
+    "remove": [
+     "ID_Hair001.baked",
+     "ID_Ponytail"
+    ],
+    "colour_mat": "Hair_00_HAIR_01",
+    "gain": 1.0
+   }
+  },
+  "seol_h007": {
+   "name": "SEOL",
+   "base": "assets/characters/seol/outfits/stage_dress.vrm",
+   "hair": {
+    "donor": "output/design_exploration/group_refine/donors/donor_f007.vrm",
+    "remove": [
+     "ID_Hair001.baked",
+     "ID_Ponytail"
+    ],
+    "colour_mat": "Hair_00_HAIR_01",
+    "gain": 1.0
+   }
+  },
+  "seol_h028": {
+   "name": "SEOL",
+   "base": "assets/characters/seol/outfits/stage_dress.vrm",
+   "hair": {
+    "donor": "output/design_exploration/group_refine/donors/donor_f028.vrm",
+    "remove": [
+     "ID_Hair001.baked",
+     "ID_Ponytail"
+    ],
+    "colour_mat": "Hair_00_HAIR_01",
+    "gain": 1.0
+   }
+  },
+  "haeon_h014": {
+   "name": "HAEON",
+   "base": "assets/characters/haeon/outfits/stage.vrm",
+   "hair": {
+    "donor": "output/design_exploration/group_refine/donors/donor_m014.vrm",
+    "remove": [
+     "ID_Hair001.baked",
+     "ID_Groom"
+    ],
+    "colour_mat": "Hair_00_HAIR",
+    "gain": 1.0
+   }
+  },
+  "haeon_h017": {
+   "name": "HAEON",
+   "base": "assets/characters/haeon/outfits/stage.vrm",
+   "hair": {
+    "donor": "output/design_exploration/group_refine/donors/donor_m017.vrm",
+    "remove": [
+     "ID_Hair001.baked",
+     "ID_Groom"
+    ],
+    "colour_mat": "Hair_00_HAIR",
+    "gain": 1.0
+   }
+  },
+  "haeon_h020": {
+   "name": "HAEON",
+   "base": "assets/characters/haeon/outfits/stage.vrm",
+   "hair": {
+    "donor": "output/design_exploration/group_refine/donors/donor_m020.vrm",
+    "remove": [
+     "ID_Hair001.baked",
+     "ID_Groom"
+    ],
+    "colour_mat": "Hair_00_HAIR",
+    "gain": 1.0
+   }
+  },
+  "haeon_h030": {
+   "name": "HAEON",
+   "base": "assets/characters/haeon/outfits/stage.vrm",
+   "hair": {
+    "donor": "output/design_exploration/group_refine/donors/donor_m030.vrm",
+    "remove": [
+     "ID_Hair001.baked",
+     "ID_Groom"
+    ],
+    "colour_mat": "Hair_00_HAIR",
+    "gain": 1.0
+   }
+  },
+  "haeon_h033": {
+   "name": "HAEON",
+   "base": "assets/characters/haeon/outfits/stage.vrm",
+   "hair": {
+    "donor": "output/design_exploration/group_refine/donors/donor_m033.vrm",
+    "remove": [
+     "ID_Hair001.baked",
+     "ID_Groom"
+    ],
+    "colour_mat": "Hair_00_HAIR",
+    "gain": 1.0
+   }
+  },
+  "haeon_h037": {
+   "name": "HAEON",
+   "base": "assets/characters/haeon/outfits/stage.vrm",
+   "hair": {
+    "donor": "output/design_exploration/group_refine/donors/donor_m037.vrm",
+    "remove": [
+     "ID_Hair001.baked",
+     "ID_Groom"
+    ],
+    "colour_mat": "Hair_00_HAIR",
+    "gain": 1.0
+   }
+  },
+  "yul_h014": {
+   "name": "YUL",
+   "base": "assets/characters/yul/outfits/stage.vrm",
+   "hair": {
+    "donor": "output/design_exploration/group_refine/donors/donor_m014.vrm",
+    "remove": [
+     "ID_Hair001.baked",
+     "ID_Groom"
+    ],
+    "colour_mat": "Hair_00_HAIR",
+    "gain": 1.0
+   }
+  },
+  "yul_h017": {
+   "name": "YUL",
+   "base": "assets/characters/yul/outfits/stage.vrm",
+   "hair": {
+    "donor": "output/design_exploration/group_refine/donors/donor_m017.vrm",
+    "remove": [
+     "ID_Hair001.baked",
+     "ID_Groom"
+    ],
+    "colour_mat": "Hair_00_HAIR",
+    "gain": 1.0
+   }
+  },
+  "yul_h020": {
+   "name": "YUL",
+   "base": "assets/characters/yul/outfits/stage.vrm",
+   "hair": {
+    "donor": "output/design_exploration/group_refine/donors/donor_m020.vrm",
+    "remove": [
+     "ID_Hair001.baked",
+     "ID_Groom"
+    ],
+    "colour_mat": "Hair_00_HAIR",
+    "gain": 1.0
+   }
+  },
+  "yul_h030": {
+   "name": "YUL",
+   "base": "assets/characters/yul/outfits/stage.vrm",
+   "hair": {
+    "donor": "output/design_exploration/group_refine/donors/donor_m030.vrm",
+    "remove": [
+     "ID_Hair001.baked",
+     "ID_Groom"
+    ],
+    "colour_mat": "Hair_00_HAIR",
+    "gain": 1.0
+   }
+  },
+  "yul_h033": {
+   "name": "YUL",
+   "base": "assets/characters/yul/outfits/stage.vrm",
+   "hair": {
+    "donor": "output/design_exploration/group_refine/donors/donor_m033.vrm",
+    "remove": [
+     "ID_Hair001.baked",
+     "ID_Groom"
+    ],
+    "colour_mat": "Hair_00_HAIR",
+    "gain": 1.0
+   }
+  },
+  "yul_h037": {
+   "name": "YUL",
+   "base": "assets/characters/yul/outfits/stage.vrm",
+   "hair": {
+    "donor": "output/design_exploration/group_refine/donors/donor_m037.vrm",
+    "remove": [
+     "ID_Hair001.baked",
+     "ID_Groom"
+    ],
+    "colour_mat": "Hair_00_HAIR",
+    "gain": 1.0
+   }
+  },
+  "seol_a": {
+   "name": "SEOL",
+   "base": "assets/characters/seol/outfits/stage_dress.vrm",
+   "hair": {
+    "donor": "output/design_exploration/group_refine/donors/donor_f004.vrm",
+    "remove": [
+     "ID_Hair001.baked",
+     "ID_Ponytail"
+    ],
+    "colour_mat": "Hair_00_HAIR_01",
+    "gain": 1.0
+   },
+   "polish": {
+    "eye_scale": 1.03,
+    "eye_scale_y": 1.02,
+    "eye_radius_mul": 2.3,
+    "iris_scale": 1.03,
+    "vline": 0.04,
+    "chin_lift": 0.0,
+    "eyeshadow": 0.35,
+    "eyeshadow_rgb": [
+     0.86,
+     0.74,
+     0.8
+    ],
+    "lower_rgb": [
+     0.78,
+     0.64,
+     0.68
+    ],
+    "blush": 0.14,
+    "blush_rgb": [
+     0.95,
+     0.66,
+     0.7
+    ],
+    "lips": 0.55,
+    "lips_rgb": [
+     0.76,
+     0.33,
+     0.42
+    ],
+    "aegyo": 0.12,
+    "lip_gloss": 0.45,
+    "lid_glitter": 0.35,
+    "iris_rgb": [
+     0.4,
+     0.6,
+     1.0
+    ],
+    "iris_amount": 0.5,
+    "eyeline_color": [
+     0.04,
+     0.04,
+     0.07
+    ],
+    "eyelash_color": [
+     0.03,
+     0.03,
+     0.05
+    ],
+    "iris_mode": "jewel2",
+    "highlight_mode": "jewel2",
+    "iris_depth": 1.0,
+    "iris_palette": {
+     "ring": "#0a1230",
+     "outer": "#1c3a7a",
+     "mid": "#3d6fc4",
+     "inner": "#1a2f66",
+     "glow": "#9fd0ff",
+     "gold": "#c8e4ff",
+     "pupil": "#050816"
+    },
+    "pupil_scale": 0.97,
+    "pupil_core": 0.7
+   },
+   "eye_refine": {
+    "lower_n": 0,
+    "iris_recess": 0.0012
+   }
+  },
+  "seol_b": {
+   "name": "SEOL",
+   "base": "assets/characters/seol/outfits/stage_dress.vrm",
+   "hair": {
+    "donor": "output/design_exploration/group_refine/donors/donor_f004.vrm",
+    "remove": [
+     "ID_Hair001.baked",
+     "ID_Ponytail"
+    ],
+    "colour_mat": "Hair_00_HAIR_01",
+    "gain": 1.0
+   },
+   "polish": {
+    "eye_scale": 1.03,
+    "eye_scale_y": 1.02,
+    "eye_radius_mul": 2.3,
+    "iris_scale": 1.03,
+    "vline": 0.04,
+    "chin_lift": 0.0,
+    "eyeshadow": 0.35,
+    "eyeshadow_rgb": [
+     0.86,
+     0.74,
+     0.8
+    ],
+    "lower_rgb": [
+     0.78,
+     0.64,
+     0.68
+    ],
+    "blush": 0.14,
+    "blush_rgb": [
+     0.95,
+     0.66,
+     0.7
+    ],
+    "lips": 0.55,
+    "lips_rgb": [
+     0.76,
+     0.33,
+     0.42
+    ],
+    "aegyo": 0.12,
+    "lip_gloss": 0.45,
+    "lid_glitter": 0.35,
+    "iris_rgb": [
+     0.4,
+     0.6,
+     1.0
+    ],
+    "iris_amount": 0.5,
+    "eyeline_color": [
+     0.04,
+     0.04,
+     0.07
+    ],
+    "eyelash_color": [
+     0.03,
+     0.03,
+     0.05
+    ],
+    "iris_mode": "jewel2",
+    "highlight_mode": "jewel2",
+    "iris_depth": 1.0,
+    "iris_palette": {
+     "ring": "#0a1230",
+     "outer": "#1c3a7a",
+     "mid": "#3d6fc4",
+     "inner": "#1a2f66",
+     "glow": "#9fd0ff",
+     "gold": "#c8e4ff",
+     "pupil": "#050816"
+    },
+    "pupil_scale": 0.97,
+    "pupil_core": 0.7
+   },
+   "eye_refine": {
+    "lower_n": 0,
+    "iris_recess": 0.0012
+   },
+   "face": {
+    "src": "assets/characters/shino/model.vrm",
+    "amount": 0.6
+   }
+  },
+  "seol_c": {
+   "name": "SEOL",
+   "base": "assets/characters/seol/outfits/stage_dress.vrm",
+   "hair": {
+    "donor": "output/design_exploration/group_refine/donors/donor_f005.vrm",
+    "remove": [
+     "ID_Hair001.baked",
+     "ID_Ponytail"
+    ],
+    "colour_mat": "Hair_00_HAIR_01",
+    "gain": 1.0
+   },
+   "polish": {
+    "eye_scale": 1.03,
+    "eye_scale_y": 1.02,
+    "eye_radius_mul": 2.3,
+    "iris_scale": 1.03,
+    "vline": 0.04,
+    "chin_lift": 0.0,
+    "eyeshadow": 0.35,
+    "eyeshadow_rgb": [
+     0.86,
+     0.74,
+     0.8
+    ],
+    "lower_rgb": [
+     0.78,
+     0.64,
+     0.68
+    ],
+    "blush": 0.14,
+    "blush_rgb": [
+     0.95,
+     0.66,
+     0.7
+    ],
+    "lips": 0.55,
+    "lips_rgb": [
+     0.76,
+     0.33,
+     0.42
+    ],
+    "aegyo": 0.12,
+    "lip_gloss": 0.45,
+    "lid_glitter": 0.35,
+    "iris_rgb": [
+     0.4,
+     0.6,
+     1.0
+    ],
+    "iris_amount": 0.5,
+    "eyeline_color": [
+     0.04,
+     0.04,
+     0.07
+    ],
+    "eyelash_color": [
+     0.03,
+     0.03,
+     0.05
+    ],
+    "iris_mode": "jewel2",
+    "highlight_mode": "jewel2",
+    "iris_depth": 1.0,
+    "iris_palette": {
+     "ring": "#0a1230",
+     "outer": "#1c3a7a",
+     "mid": "#3d6fc4",
+     "inner": "#1a2f66",
+     "glow": "#9fd0ff",
+     "gold": "#c8e4ff",
+     "pupil": "#050816"
+    },
+    "pupil_scale": 0.97,
+    "pupil_core": 0.7
+   },
+   "eye_refine": {
+    "lower_n": 0,
+    "iris_recess": 0.0012
+   }
+  },
+  "haeon_a": {
+   "name": "HAEON",
+   "base": "assets/characters/haeon/outfits/stage.vrm",
+   "hair": {
+    "donor": "output/design_exploration/group_refine/donors/donor_m014.vrm",
+    "remove": [
+     "ID_Hair001.baked",
+     "ID_Groom"
+    ],
+    "colour_mat": "Hair_00_HAIR",
+    "gain": 1.0
+   },
+   "polish": {
+    "eye_scale": 1.0,
+    "eye_scale_y": 1.0,
+    "eye_radius_mul": 2.3,
+    "iris_scale": 1.02,
+    "vline": 0.0,
+    "chin_lift": 0.0,
+    "eyeshadow": 0.12,
+    "eyeshadow_rgb": [
+     0.85,
+     0.72,
+     0.66
+    ],
+    "lower_rgb": [
+     0.8,
+     0.66,
+     0.6
+    ],
+    "blush": 0.06,
+    "blush_rgb": [
+     0.92,
+     0.66,
+     0.6
+    ],
+    "lips": 0.22,
+    "lips_rgb": [
+     0.8,
+     0.52,
+     0.5
+    ],
+    "aegyo": 0.0,
+    "lip_gloss": 0.15,
+    "lid_glitter": 0.0,
+    "iris_amount": 0.5,
+    "iris_mode": "jewel2",
+    "highlight_mode": "jewel2",
+    "iris_depth": 1.0,
+    "pupil_scale": 0.97,
+    "pupil_core": 0.7,
+    "iris_rgb": [
+     0.8,
+     0.5,
+     0.3
+    ],
+    "eyeline_color": [
+     0.08,
+     0.05,
+     0.04
+    ],
+    "eyelash_color": [
+     0.06,
+     0.04,
+     0.03
+    ],
+    "iris_palette": {
+     "ring": "#1a0d07",
+     "outer": "#4a2614",
+     "mid": "#7a4222",
+     "inner": "#3a1d0e",
+     "glow": "#d89a5e",
+     "gold": "#e0b070",
+     "pupil": "#0a0503"
+    }
+   },
+   "eye_refine": {
+    "lower_n": 0,
+    "iris_recess": 0.0012
+   },
+   "men_face": {
+    "mouth_from": "assets/sources/hairsample_male.vrm"
+   }
+  },
+  "haeon_b": {
+   "name": "HAEON",
+   "base": "assets/characters/haeon/outfits/stage.vrm",
+   "hair": {
+    "donor": "output/design_exploration/group_refine/donors/donor_m020.vrm",
+    "remove": [
+     "ID_Hair001.baked",
+     "ID_Groom"
+    ],
+    "colour_mat": "Hair_00_HAIR",
+    "gain": 1.0
+   },
+   "polish": {
+    "eye_scale": 1.0,
+    "eye_scale_y": 1.0,
+    "eye_radius_mul": 2.3,
+    "iris_scale": 1.02,
+    "vline": 0.0,
+    "chin_lift": 0.0,
+    "eyeshadow": 0.12,
+    "eyeshadow_rgb": [
+     0.85,
+     0.72,
+     0.66
+    ],
+    "lower_rgb": [
+     0.8,
+     0.66,
+     0.6
+    ],
+    "blush": 0.06,
+    "blush_rgb": [
+     0.92,
+     0.66,
+     0.6
+    ],
+    "lips": 0.22,
+    "lips_rgb": [
+     0.8,
+     0.52,
+     0.5
+    ],
+    "aegyo": 0.0,
+    "lip_gloss": 0.15,
+    "lid_glitter": 0.0,
+    "iris_amount": 0.5,
+    "iris_mode": "jewel2",
+    "highlight_mode": "jewel2",
+    "iris_depth": 1.0,
+    "pupil_scale": 0.97,
+    "pupil_core": 0.7,
+    "iris_rgb": [
+     0.8,
+     0.5,
+     0.3
+    ],
+    "eyeline_color": [
+     0.08,
+     0.05,
+     0.04
+    ],
+    "eyelash_color": [
+     0.06,
+     0.04,
+     0.03
+    ],
+    "iris_palette": {
+     "ring": "#1a0d07",
+     "outer": "#4a2614",
+     "mid": "#7a4222",
+     "inner": "#3a1d0e",
+     "glow": "#d89a5e",
+     "gold": "#e0b070",
+     "pupil": "#0a0503"
+    }
+   },
+   "eye_refine": {
+    "lower_n": 0,
+    "iris_recess": 0.0012
+   },
+   "men_face": {
+    "mouth_from": "assets/sources/hairsample_male.vrm"
+   }
+  },
+  "yul_a": {
+   "name": "YUL",
+   "base": "assets/characters/yul/outfits/stage.vrm",
+   "hair": {
+    "donor": "output/design_exploration/group_refine/donors/donor_m020.vrm",
+    "remove": [
+     "ID_Hair001.baked",
+     "ID_Groom"
+    ],
+    "colour_mat": "Hair_00_HAIR",
+    "gain": 1.0
+   },
+   "polish": {
+    "eye_scale": 1.0,
+    "eye_scale_y": 1.0,
+    "eye_radius_mul": 2.3,
+    "iris_scale": 1.02,
+    "vline": 0.0,
+    "chin_lift": 0.0,
+    "eyeshadow": 0.12,
+    "eyeshadow_rgb": [
+     0.85,
+     0.72,
+     0.66
+    ],
+    "lower_rgb": [
+     0.8,
+     0.66,
+     0.6
+    ],
+    "blush": 0.06,
+    "blush_rgb": [
+     0.92,
+     0.66,
+     0.6
+    ],
+    "lips": 0.22,
+    "lips_rgb": [
+     0.8,
+     0.52,
+     0.5
+    ],
+    "aegyo": 0.0,
+    "lip_gloss": 0.15,
+    "lid_glitter": 0.0,
+    "iris_amount": 0.5,
+    "iris_mode": "jewel2",
+    "highlight_mode": "jewel2",
+    "iris_depth": 1.0,
+    "pupil_scale": 0.97,
+    "pupil_core": 0.7,
+    "iris_rgb": [
+     1.0,
+     0.72,
+     0.3
+    ],
+    "eyeline_color": [
+     0.06,
+     0.04,
+     0.03
+    ],
+    "eyelash_color": [
+     0.05,
+     0.03,
+     0.02
+    ],
+    "iris_palette": {
+     "ring": "#2a1606",
+     "outer": "#7a4a12",
+     "mid": "#c08420",
+     "inner": "#6a3a10",
+     "glow": "#ffd070",
+     "gold": "#ffd98a",
+     "pupil": "#120a02"
+    }
+   },
+   "eye_refine": {
+    "lower_n": 0,
+    "iris_recess": 0.0012
+   }
+  },
+  "yul_b": {
+   "name": "YUL",
+   "base": "assets/characters/yul/outfits/stage.vrm",
+   "hair": {
+    "donor": "output/design_exploration/group_refine/donors/donor_m030.vrm",
+    "remove": [
+     "ID_Hair001.baked",
+     "ID_Groom"
+    ],
+    "colour_mat": "Hair_00_HAIR",
+    "gain": 1.0
+   },
+   "polish": {
+    "eye_scale": 1.0,
+    "eye_scale_y": 1.0,
+    "eye_radius_mul": 2.3,
+    "iris_scale": 1.02,
+    "vline": 0.0,
+    "chin_lift": 0.0,
+    "eyeshadow": 0.12,
+    "eyeshadow_rgb": [
+     0.85,
+     0.72,
+     0.66
+    ],
+    "lower_rgb": [
+     0.8,
+     0.66,
+     0.6
+    ],
+    "blush": 0.06,
+    "blush_rgb": [
+     0.92,
+     0.66,
+     0.6
+    ],
+    "lips": 0.22,
+    "lips_rgb": [
+     0.8,
+     0.52,
+     0.5
+    ],
+    "aegyo": 0.0,
+    "lip_gloss": 0.15,
+    "lid_glitter": 0.0,
+    "iris_amount": 0.5,
+    "iris_mode": "jewel2",
+    "highlight_mode": "jewel2",
+    "iris_depth": 1.0,
+    "pupil_scale": 0.97,
+    "pupil_core": 0.7,
+    "iris_rgb": [
+     1.0,
+     0.72,
+     0.3
+    ],
+    "eyeline_color": [
+     0.06,
+     0.04,
+     0.03
+    ],
+    "eyelash_color": [
+     0.05,
+     0.03,
+     0.02
+    ],
+    "iris_palette": {
+     "ring": "#2a1606",
+     "outer": "#7a4a12",
+     "mid": "#c08420",
+     "inner": "#6a3a10",
+     "glow": "#ffd070",
+     "gold": "#ffd98a",
+     "pupil": "#120a02"
+    }
+   },
+   "eye_refine": {
+    "lower_n": 0,
+    "iris_recess": 0.0012
+   }
+  },
+  "yul_fA": {
+   "name": "YUL",
+   "base": "assets/characters/yul/outfits/stage.vrm",
+   "hair": {
+    "donor": "output/design_exploration/group_refine/donors/donor_m020.vrm",
+    "remove": [
+     "ID_Hair001.baked",
+     "ID_Groom"
+    ],
+    "colour_mat": "Hair_00_HAIR",
+    "gain": 1.0
+   },
+   "polish": {
+    "eye_scale": 1.0,
+    "eye_scale_y": 1.0,
+    "eye_radius_mul": 2.3,
+    "iris_scale": 0.9,
+    "vline": 0.0,
+    "chin_lift": 0.0,
+    "eyeshadow": 0.06,
+    "eyeshadow_rgb": [
+     0.85,
+     0.72,
+     0.66
+    ],
+    "lower_rgb": [
+     0.8,
+     0.66,
+     0.6
+    ],
+    "blush": 0.05,
+    "blush_rgb": [
+     0.92,
+     0.66,
+     0.6
+    ],
+    "lips": 0.12,
+    "lips_rgb": [
+     0.8,
+     0.52,
+     0.5
+    ],
+    "aegyo": 0.0,
+    "lip_gloss": 0.3,
+    "lid_glitter": 0.0,
+    "iris_amount": 0.5,
+    "iris_mode": "jewel2",
+    "highlight_mode": "jewel2",
+    "iris_depth": 1.0,
+    "pupil_scale": 0.97,
+    "pupil_core": 0.7,
+    "iris_rgb": [
+     1.0,
+     0.72,
+     0.3
+    ],
+    "eyeline_color": [
+     0.16,
+     0.1,
+     0.06
+    ],
+    "eyelash_color": [
+     0.14,
+     0.09,
+     0.05
+    ],
+    "iris_palette": {
+     "ring": "#2a1606",
+     "outer": "#7a4a12",
+     "mid": "#c08420",
+     "inner": "#6a3a10",
+     "glow": "#ffd070",
+     "gold": "#ffd98a",
+     "pupil": "#120a02"
+    }
+   },
+   "eye_refine": {
+    "lower_n": 0,
+    "iris_recess": 0.0012
+   },
+   "men_face": {
+    "src": "assets/characters/kai/model.vrm",
+    "amount": 1.0,
+    "textures": true,
+    "sculpt": {
+     "face_len": 0.002,
+     "jaw": 0.01,
+     "chin_narrow": -0.12,
+     "eye_w": 1.05,
+     "eye_h": 0.95,
+     "eye_tilt": 3.0,
+     "cheek_fwd": 0.001,
+     "nose_bridge": 0.003,
+     "lower_lip": 0.0008,
+     "upper_lip": 0.0006,
+     "smirk": 0.1,
+     "skin_gain": [
+      1.012,
+      1.0,
+      0.985
+     ],
+     "skin_sat": 0.96,
+     "lip": [
+      "#d29a8c",
+      0.16,
+      0.6
+     ],
+     "liner": {
+      "thicken": 0,
+      "color": "#3a2618"
+     },
+     "makeup": {
+      "shadow": "#a88a76",
+      "alpha": 0.16,
+      "height": 0.7,
+      "outer": 0.25,
+      "outer_color": "#7e6250",
+      "lower": 0.05,
+      "lower_color": "#8a6c5a",
+      "lift": 0
+     }
+    },
+    "brow": "#7a5a32",
+    "brow_thicken": 6,
+    "brow_tilt": 2,
+    "lash": "#2e2016"
+   }
+  },
+  "yul_fB": {
+   "name": "YUL",
+   "base": "assets/characters/yul/outfits/stage.vrm",
+   "hair": {
+    "donor": "output/design_exploration/group_refine/donors/donor_m020.vrm",
+    "remove": [
+     "ID_Hair001.baked",
+     "ID_Groom"
+    ],
+    "colour_mat": "Hair_00_HAIR",
+    "gain": 1.0
+   },
+   "polish": {
+    "eye_scale": 1.0,
+    "eye_scale_y": 1.0,
+    "eye_radius_mul": 2.3,
+    "iris_scale": 0.9,
+    "vline": 0.0,
+    "chin_lift": 0.0,
+    "eyeshadow": 0.06,
+    "eyeshadow_rgb": [
+     0.85,
+     0.72,
+     0.66
+    ],
+    "lower_rgb": [
+     0.8,
+     0.66,
+     0.6
+    ],
+    "blush": 0.05,
+    "blush_rgb": [
+     0.92,
+     0.66,
+     0.6
+    ],
+    "lips": 0.12,
+    "lips_rgb": [
+     0.8,
+     0.52,
+     0.5
+    ],
+    "aegyo": 0.0,
+    "lip_gloss": 0.3,
+    "lid_glitter": 0.0,
+    "iris_amount": 0.5,
+    "iris_mode": "jewel2",
+    "highlight_mode": "jewel2",
+    "iris_depth": 1.0,
+    "pupil_scale": 0.97,
+    "pupil_core": 0.7,
+    "iris_rgb": [
+     1.0,
+     0.72,
+     0.3
+    ],
+    "eyeline_color": [
+     0.16,
+     0.1,
+     0.06
+    ],
+    "eyelash_color": [
+     0.14,
+     0.09,
+     0.05
+    ],
+    "iris_palette": {
+     "ring": "#2a1606",
+     "outer": "#7a4a12",
+     "mid": "#c08420",
+     "inner": "#6a3a10",
+     "glow": "#ffd070",
+     "gold": "#ffd98a",
+     "pupil": "#120a02"
+    }
+   },
+   "eye_refine": {
+    "lower_n": 0,
+    "iris_recess": 0.0012
+   },
+   "men_face": {
+    "src": "assets/characters/kai/model.vrm",
+    "amount": 1.0,
+    "textures": true,
+    "sculpt": {
+     "jaw": 0.015,
+     "chin_narrow": -0.18,
+     "chin_len": -0.001,
+     "eye_w": 1.08,
+     "eye_h": 1.04,
+     "eye_tilt": 0.0,
+     "cheek_out": 0.0015,
+     "cheek_fwd": 0.0015,
+     "cheek_hollow": -0.001,
+     "nose_tip": -0.0005,
+     "lower_lip": 0.0012,
+     "upper_lip": 0.0005,
+     "eye_smile": 1.1,
+     "skin_gain": [
+      1.012,
+      1.0,
+      0.985
+     ],
+     "skin_sat": 0.96,
+     "lip": [
+      "#d29a8c",
+      0.16,
+      0.6
+     ],
+     "liner": {
+      "thicken": 0,
+      "color": "#3a2618"
+     },
+     "makeup": {
+      "shadow": "#a88a76",
+      "alpha": 0.16,
+      "height": 0.7,
+      "outer": 0.25,
+      "outer_color": "#7e6250",
+      "lower": 0.05,
+      "lower_color": "#8a6c5a",
+      "lift": 0
+     }
+    },
+    "brow": "#7a5a32",
+    "brow_thicken": 6,
+    "brow_tilt": 0,
+    "lash": "#2e2016"
+   }
+  },
+  "yul_fC": {
+   "name": "YUL",
+   "base": "assets/characters/yul/outfits/stage.vrm",
+   "hair": {
+    "donor": "output/design_exploration/group_refine/donors/donor_m020.vrm",
+    "remove": [
+     "ID_Hair001.baked",
+     "ID_Groom"
+    ],
+    "colour_mat": "Hair_00_HAIR",
+    "gain": 1.0
+   },
+   "polish": {
+    "eye_scale": 1.0,
+    "eye_scale_y": 1.0,
+    "eye_radius_mul": 2.3,
+    "iris_scale": 0.9,
+    "vline": 0.0,
+    "chin_lift": 0.0,
+    "eyeshadow": 0.06,
+    "eyeshadow_rgb": [
+     0.85,
+     0.72,
+     0.66
+    ],
+    "lower_rgb": [
+     0.8,
+     0.66,
+     0.6
+    ],
+    "blush": 0.05,
+    "blush_rgb": [
+     0.92,
+     0.66,
+     0.6
+    ],
+    "lips": 0.12,
+    "lips_rgb": [
+     0.8,
+     0.52,
+     0.5
+    ],
+    "aegyo": 0.0,
+    "lip_gloss": 0.3,
+    "lid_glitter": 0.0,
+    "iris_amount": 0.5,
+    "iris_mode": "jewel2",
+    "highlight_mode": "jewel2",
+    "iris_depth": 1.0,
+    "pupil_scale": 0.97,
+    "pupil_core": 0.7,
+    "iris_rgb": [
+     1.0,
+     0.72,
+     0.3
+    ],
+    "eyeline_color": [
+     0.16,
+     0.1,
+     0.06
+    ],
+    "eyelash_color": [
+     0.14,
+     0.09,
+     0.05
+    ],
+    "iris_palette": {
+     "ring": "#2a1606",
+     "outer": "#7a4a12",
+     "mid": "#c08420",
+     "inner": "#6a3a10",
+     "glow": "#ffd070",
+     "gold": "#ffd98a",
+     "pupil": "#120a02"
+    }
+   },
+   "eye_refine": {
+    "lower_n": 0,
+    "iris_recess": 0.0012
+   },
+   "men_face": {
+    "src": "assets/characters/kai/model.vrm",
+    "amount": 1.0,
+    "textures": true,
+    "sculpt": {
+     "face_len": 0.006,
+     "chin_narrow": -0.1,
+     "chin_fwd": 0.0012,
+     "eye_w": 1.1,
+     "eye_h": 0.84,
+     "eye_tilt": 4.0,
+     "eye_outer_lift": -0.0006,
+     "nose_bridge": 0.006,
+     "cheek_hollow": 0.0012,
+     "upper_lip": 0.001,
+     "lower_lip": 0.0008,
+     "smirk": 0.3,
+     "skin_gain": [
+      1.012,
+      1.0,
+      0.985
+     ],
+     "skin_sat": 0.96,
+     "lip": [
+      "#d29a8c",
+      0.16,
+      0.6
+     ],
+     "liner": {
+      "thicken": 0,
+      "color": "#3a2618"
+     },
+     "makeup": {
+      "shadow": "#a88a76",
+      "alpha": 0.16,
+      "height": 0.7,
+      "outer": 0.25,
+      "outer_color": "#7e6250",
+      "lower": 0.05,
+      "lower_color": "#8a6c5a",
+      "lift": 0
+     }
+    },
+    "brow": "#7a5a32",
+    "brow_thicken": 6,
+    "brow_tilt": 4,
+    "lash": "#2e2016"
+   }
+  },
+  "yul_fA_h014": {
+   "name": "YUL",
+   "base": "assets/characters/yul/outfits/stage.vrm",
+   "hair": {
+    "donor": "output/design_exploration/group_refine/donors/donor_m014.vrm",
+    "remove": [
+     "ID_Hair001.baked",
+     "ID_Groom"
+    ],
+    "colour_mat": "Hair_00_HAIR",
+    "gain": 1.0
+   },
+   "polish": {
+    "eye_scale": 1.0,
+    "eye_scale_y": 1.0,
+    "eye_radius_mul": 2.3,
+    "iris_scale": 1.02,
+    "vline": 0.0,
+    "chin_lift": 0.0,
+    "eyeshadow": 0.06,
+    "eyeshadow_rgb": [
+     0.85,
+     0.72,
+     0.66
+    ],
+    "lower_rgb": [
+     0.8,
+     0.66,
+     0.6
+    ],
+    "blush": 0.05,
+    "blush_rgb": [
+     0.92,
+     0.66,
+     0.6
+    ],
+    "lips": 0.12,
+    "lips_rgb": [
+     0.8,
+     0.52,
+     0.5
+    ],
+    "aegyo": 0.0,
+    "lip_gloss": 0.3,
+    "lid_glitter": 0.0,
+    "iris_amount": 0.5,
+    "iris_mode": "jewel2",
+    "highlight_mode": "jewel2",
+    "iris_depth": 1.0,
+    "pupil_scale": 0.97,
+    "pupil_core": 0.7,
+    "iris_rgb": [
+     1.0,
+     0.72,
+     0.3
+    ],
+    "eyeline_color": [
+     0.16,
+     0.1,
+     0.06
+    ],
+    "eyelash_color": [
+     0.14,
+     0.09,
+     0.05
+    ],
+    "iris_palette": {
+     "ring": "#2a1606",
+     "outer": "#7a4a12",
+     "mid": "#c08420",
+     "inner": "#6a3a10",
+     "glow": "#ffd070",
+     "gold": "#ffd98a",
+     "pupil": "#120a02"
+    }
+   },
+   "eye_refine": {
+    "lower_n": 0,
+    "iris_recess": 0.0012
+   },
+   "men_face": {
+    "src": "assets/characters/kai/model.vrm",
+    "amount": 1.0,
+    "textures": true,
+    "sculpt": {
+     "face_len": 0.002,
+     "jaw": 0.01,
+     "chin_narrow": -0.12,
+     "eye_w": 1.05,
+     "eye_h": 0.95,
+     "eye_tilt": 3.0,
+     "cheek_fwd": 0.001,
+     "nose_bridge": 0.003,
+     "lower_lip": 0.0008,
+     "upper_lip": 0.0006,
+     "smirk": 0.1,
+     "skin_gain": [
+      1.012,
+      1.0,
+      0.985
+     ],
+     "skin_sat": 0.96,
+     "lip": [
+      "#d29a8c",
+      0.16,
+      0.6
+     ],
+     "liner": {
+      "thicken": 0,
+      "color": "#3a2618"
+     },
+     "makeup": {
+      "shadow": "#a88a76",
+      "alpha": 0.16,
+      "height": 0.7,
+      "outer": 0.25,
+      "outer_color": "#7e6250",
+      "lower": 0.05,
+      "lower_color": "#8a6c5a",
+      "lift": 0
+     }
+    },
+    "brow": "#7a5a32",
+    "brow_thicken": 3,
+    "brow_tilt": 2,
+    "lash": "#2e2016"
+   }
+  },
+  "yul_fA_h015": {
+   "name": "YUL",
+   "base": "assets/characters/yul/outfits/stage.vrm",
+   "hair": {
+    "donor": "output/design_exploration/group_refine/donors/donor_m015.vrm",
+    "remove": [
+     "ID_Hair001.baked",
+     "ID_Groom"
+    ],
+    "colour_mat": "Hair_00_HAIR",
+    "gain": 1.0
+   },
+   "polish": {
+    "eye_scale": 1.0,
+    "eye_scale_y": 1.0,
+    "eye_radius_mul": 2.3,
+    "iris_scale": 1.02,
+    "vline": 0.0,
+    "chin_lift": 0.0,
+    "eyeshadow": 0.06,
+    "eyeshadow_rgb": [
+     0.85,
+     0.72,
+     0.66
+    ],
+    "lower_rgb": [
+     0.8,
+     0.66,
+     0.6
+    ],
+    "blush": 0.05,
+    "blush_rgb": [
+     0.92,
+     0.66,
+     0.6
+    ],
+    "lips": 0.12,
+    "lips_rgb": [
+     0.8,
+     0.52,
+     0.5
+    ],
+    "aegyo": 0.0,
+    "lip_gloss": 0.3,
+    "lid_glitter": 0.0,
+    "iris_amount": 0.5,
+    "iris_mode": "jewel2",
+    "highlight_mode": "jewel2",
+    "iris_depth": 1.0,
+    "pupil_scale": 0.97,
+    "pupil_core": 0.7,
+    "iris_rgb": [
+     1.0,
+     0.72,
+     0.3
+    ],
+    "eyeline_color": [
+     0.16,
+     0.1,
+     0.06
+    ],
+    "eyelash_color": [
+     0.14,
+     0.09,
+     0.05
+    ],
+    "iris_palette": {
+     "ring": "#2a1606",
+     "outer": "#7a4a12",
+     "mid": "#c08420",
+     "inner": "#6a3a10",
+     "glow": "#ffd070",
+     "gold": "#ffd98a",
+     "pupil": "#120a02"
+    }
+   },
+   "eye_refine": {
+    "lower_n": 0,
+    "iris_recess": 0.0012
+   },
+   "men_face": {
+    "src": "assets/characters/kai/model.vrm",
+    "amount": 1.0,
+    "textures": true,
+    "sculpt": {
+     "face_len": 0.002,
+     "jaw": 0.01,
+     "chin_narrow": -0.12,
+     "eye_w": 1.05,
+     "eye_h": 0.95,
+     "eye_tilt": 3.0,
+     "cheek_fwd": 0.001,
+     "nose_bridge": 0.003,
+     "lower_lip": 0.0008,
+     "upper_lip": 0.0006,
+     "smirk": 0.1,
+     "skin_gain": [
+      1.012,
+      1.0,
+      0.985
+     ],
+     "skin_sat": 0.96,
+     "lip": [
+      "#d29a8c",
+      0.16,
+      0.6
+     ],
+     "liner": {
+      "thicken": 0,
+      "color": "#3a2618"
+     },
+     "makeup": {
+      "shadow": "#a88a76",
+      "alpha": 0.16,
+      "height": 0.7,
+      "outer": 0.25,
+      "outer_color": "#7e6250",
+      "lower": 0.05,
+      "lower_color": "#8a6c5a",
+      "lift": 0
+     }
+    },
+    "brow": "#7a5a32",
+    "brow_thicken": 3,
+    "brow_tilt": 2,
+    "lash": "#2e2016"
+   }
+  },
+  "yul_fA_h017": {
+   "name": "YUL",
+   "base": "assets/characters/yul/outfits/stage.vrm",
+   "hair": {
+    "donor": "output/design_exploration/group_refine/donors/donor_m017.vrm",
+    "remove": [
+     "ID_Hair001.baked",
+     "ID_Groom"
+    ],
+    "colour_mat": "Hair_00_HAIR",
+    "gain": 1.0
+   },
+   "polish": {
+    "eye_scale": 1.0,
+    "eye_scale_y": 1.0,
+    "eye_radius_mul": 2.3,
+    "iris_scale": 1.02,
+    "vline": 0.0,
+    "chin_lift": 0.0,
+    "eyeshadow": 0.06,
+    "eyeshadow_rgb": [
+     0.85,
+     0.72,
+     0.66
+    ],
+    "lower_rgb": [
+     0.8,
+     0.66,
+     0.6
+    ],
+    "blush": 0.05,
+    "blush_rgb": [
+     0.92,
+     0.66,
+     0.6
+    ],
+    "lips": 0.12,
+    "lips_rgb": [
+     0.8,
+     0.52,
+     0.5
+    ],
+    "aegyo": 0.0,
+    "lip_gloss": 0.3,
+    "lid_glitter": 0.0,
+    "iris_amount": 0.5,
+    "iris_mode": "jewel2",
+    "highlight_mode": "jewel2",
+    "iris_depth": 1.0,
+    "pupil_scale": 0.97,
+    "pupil_core": 0.7,
+    "iris_rgb": [
+     1.0,
+     0.72,
+     0.3
+    ],
+    "eyeline_color": [
+     0.16,
+     0.1,
+     0.06
+    ],
+    "eyelash_color": [
+     0.14,
+     0.09,
+     0.05
+    ],
+    "iris_palette": {
+     "ring": "#2a1606",
+     "outer": "#7a4a12",
+     "mid": "#c08420",
+     "inner": "#6a3a10",
+     "glow": "#ffd070",
+     "gold": "#ffd98a",
+     "pupil": "#120a02"
+    }
+   },
+   "eye_refine": {
+    "lower_n": 0,
+    "iris_recess": 0.0012
+   },
+   "men_face": {
+    "src": "assets/characters/kai/model.vrm",
+    "amount": 1.0,
+    "textures": true,
+    "sculpt": {
+     "face_len": 0.002,
+     "jaw": 0.01,
+     "chin_narrow": -0.12,
+     "eye_w": 1.05,
+     "eye_h": 0.95,
+     "eye_tilt": 3.0,
+     "cheek_fwd": 0.001,
+     "nose_bridge": 0.003,
+     "lower_lip": 0.0008,
+     "upper_lip": 0.0006,
+     "smirk": 0.1,
+     "skin_gain": [
+      1.012,
+      1.0,
+      0.985
+     ],
+     "skin_sat": 0.96,
+     "lip": [
+      "#d29a8c",
+      0.16,
+      0.6
+     ],
+     "liner": {
+      "thicken": 0,
+      "color": "#3a2618"
+     },
+     "makeup": {
+      "shadow": "#a88a76",
+      "alpha": 0.16,
+      "height": 0.7,
+      "outer": 0.25,
+      "outer_color": "#7e6250",
+      "lower": 0.05,
+      "lower_color": "#8a6c5a",
+      "lift": 0
+     }
+    },
+    "brow": "#7a5a32",
+    "brow_thicken": 3,
+    "brow_tilt": 2,
+    "lash": "#2e2016"
+   }
+  },
+  "yul_fA_h018": {
+   "name": "YUL",
+   "base": "assets/characters/yul/outfits/stage.vrm",
+   "hair": {
+    "donor": "output/design_exploration/group_refine/donors/donor_m018.vrm",
+    "remove": [
+     "ID_Hair001.baked",
+     "ID_Groom"
+    ],
+    "colour_mat": "Hair_00_HAIR",
+    "gain": 1.0
+   },
+   "polish": {
+    "eye_scale": 1.0,
+    "eye_scale_y": 1.0,
+    "eye_radius_mul": 2.3,
+    "iris_scale": 1.02,
+    "vline": 0.0,
+    "chin_lift": 0.0,
+    "eyeshadow": 0.06,
+    "eyeshadow_rgb": [
+     0.85,
+     0.72,
+     0.66
+    ],
+    "lower_rgb": [
+     0.8,
+     0.66,
+     0.6
+    ],
+    "blush": 0.05,
+    "blush_rgb": [
+     0.92,
+     0.66,
+     0.6
+    ],
+    "lips": 0.12,
+    "lips_rgb": [
+     0.8,
+     0.52,
+     0.5
+    ],
+    "aegyo": 0.0,
+    "lip_gloss": 0.3,
+    "lid_glitter": 0.0,
+    "iris_amount": 0.5,
+    "iris_mode": "jewel2",
+    "highlight_mode": "jewel2",
+    "iris_depth": 1.0,
+    "pupil_scale": 0.97,
+    "pupil_core": 0.7,
+    "iris_rgb": [
+     1.0,
+     0.72,
+     0.3
+    ],
+    "eyeline_color": [
+     0.16,
+     0.1,
+     0.06
+    ],
+    "eyelash_color": [
+     0.14,
+     0.09,
+     0.05
+    ],
+    "iris_palette": {
+     "ring": "#2a1606",
+     "outer": "#7a4a12",
+     "mid": "#c08420",
+     "inner": "#6a3a10",
+     "glow": "#ffd070",
+     "gold": "#ffd98a",
+     "pupil": "#120a02"
+    }
+   },
+   "eye_refine": {
+    "lower_n": 0,
+    "iris_recess": 0.0012
+   },
+   "men_face": {
+    "src": "assets/characters/kai/model.vrm",
+    "amount": 1.0,
+    "textures": true,
+    "sculpt": {
+     "face_len": 0.002,
+     "jaw": 0.01,
+     "chin_narrow": -0.12,
+     "eye_w": 1.05,
+     "eye_h": 0.95,
+     "eye_tilt": 3.0,
+     "cheek_fwd": 0.001,
+     "nose_bridge": 0.003,
+     "lower_lip": 0.0008,
+     "upper_lip": 0.0006,
+     "smirk": 0.1,
+     "skin_gain": [
+      1.012,
+      1.0,
+      0.985
+     ],
+     "skin_sat": 0.96,
+     "lip": [
+      "#d29a8c",
+      0.16,
+      0.6
+     ],
+     "liner": {
+      "thicken": 0,
+      "color": "#3a2618"
+     },
+     "makeup": {
+      "shadow": "#a88a76",
+      "alpha": 0.16,
+      "height": 0.7,
+      "outer": 0.25,
+      "outer_color": "#7e6250",
+      "lower": 0.05,
+      "lower_color": "#8a6c5a",
+      "lift": 0
+     }
+    },
+    "brow": "#7a5a32",
+    "brow_thicken": 3,
+    "brow_tilt": 2,
+    "lash": "#2e2016"
+   }
+  },
+  "yul_fA_h019": {
+   "name": "YUL",
+   "base": "assets/characters/yul/outfits/stage.vrm",
+   "hair": {
+    "donor": "output/design_exploration/group_refine/donors/donor_m019.vrm",
+    "remove": [
+     "ID_Hair001.baked",
+     "ID_Groom"
+    ],
+    "colour_mat": "Hair_00_HAIR",
+    "gain": 1.0
+   },
+   "polish": {
+    "eye_scale": 1.0,
+    "eye_scale_y": 1.0,
+    "eye_radius_mul": 2.3,
+    "iris_scale": 1.02,
+    "vline": 0.0,
+    "chin_lift": 0.0,
+    "eyeshadow": 0.06,
+    "eyeshadow_rgb": [
+     0.85,
+     0.72,
+     0.66
+    ],
+    "lower_rgb": [
+     0.8,
+     0.66,
+     0.6
+    ],
+    "blush": 0.05,
+    "blush_rgb": [
+     0.92,
+     0.66,
+     0.6
+    ],
+    "lips": 0.12,
+    "lips_rgb": [
+     0.8,
+     0.52,
+     0.5
+    ],
+    "aegyo": 0.0,
+    "lip_gloss": 0.3,
+    "lid_glitter": 0.0,
+    "iris_amount": 0.5,
+    "iris_mode": "jewel2",
+    "highlight_mode": "jewel2",
+    "iris_depth": 1.0,
+    "pupil_scale": 0.97,
+    "pupil_core": 0.7,
+    "iris_rgb": [
+     1.0,
+     0.72,
+     0.3
+    ],
+    "eyeline_color": [
+     0.16,
+     0.1,
+     0.06
+    ],
+    "eyelash_color": [
+     0.14,
+     0.09,
+     0.05
+    ],
+    "iris_palette": {
+     "ring": "#2a1606",
+     "outer": "#7a4a12",
+     "mid": "#c08420",
+     "inner": "#6a3a10",
+     "glow": "#ffd070",
+     "gold": "#ffd98a",
+     "pupil": "#120a02"
+    }
+   },
+   "eye_refine": {
+    "lower_n": 0,
+    "iris_recess": 0.0012
+   },
+   "men_face": {
+    "src": "assets/characters/kai/model.vrm",
+    "amount": 1.0,
+    "textures": true,
+    "sculpt": {
+     "face_len": 0.002,
+     "jaw": 0.01,
+     "chin_narrow": -0.12,
+     "eye_w": 1.05,
+     "eye_h": 0.95,
+     "eye_tilt": 3.0,
+     "cheek_fwd": 0.001,
+     "nose_bridge": 0.003,
+     "lower_lip": 0.0008,
+     "upper_lip": 0.0006,
+     "smirk": 0.1,
+     "skin_gain": [
+      1.012,
+      1.0,
+      0.985
+     ],
+     "skin_sat": 0.96,
+     "lip": [
+      "#d29a8c",
+      0.16,
+      0.6
+     ],
+     "liner": {
+      "thicken": 0,
+      "color": "#3a2618"
+     },
+     "makeup": {
+      "shadow": "#a88a76",
+      "alpha": 0.16,
+      "height": 0.7,
+      "outer": 0.25,
+      "outer_color": "#7e6250",
+      "lower": 0.05,
+      "lower_color": "#8a6c5a",
+      "lift": 0
+     }
+    },
+    "brow": "#7a5a32",
+    "brow_thicken": 3,
+    "brow_tilt": 2,
+    "lash": "#2e2016"
+   }
+  },
+  "yul_fA_h027": {
+   "name": "YUL",
+   "base": "assets/characters/yul/outfits/stage.vrm",
+   "hair": {
+    "donor": "output/design_exploration/group_refine/donors/donor_m027.vrm",
+    "remove": [
+     "ID_Hair001.baked",
+     "ID_Groom"
+    ],
+    "colour_mat": "Hair_00_HAIR",
+    "gain": 1.0
+   },
+   "polish": {
+    "eye_scale": 1.0,
+    "eye_scale_y": 1.0,
+    "eye_radius_mul": 2.3,
+    "iris_scale": 1.02,
+    "vline": 0.0,
+    "chin_lift": 0.0,
+    "eyeshadow": 0.06,
+    "eyeshadow_rgb": [
+     0.85,
+     0.72,
+     0.66
+    ],
+    "lower_rgb": [
+     0.8,
+     0.66,
+     0.6
+    ],
+    "blush": 0.05,
+    "blush_rgb": [
+     0.92,
+     0.66,
+     0.6
+    ],
+    "lips": 0.12,
+    "lips_rgb": [
+     0.8,
+     0.52,
+     0.5
+    ],
+    "aegyo": 0.0,
+    "lip_gloss": 0.3,
+    "lid_glitter": 0.0,
+    "iris_amount": 0.5,
+    "iris_mode": "jewel2",
+    "highlight_mode": "jewel2",
+    "iris_depth": 1.0,
+    "pupil_scale": 0.97,
+    "pupil_core": 0.7,
+    "iris_rgb": [
+     1.0,
+     0.72,
+     0.3
+    ],
+    "eyeline_color": [
+     0.16,
+     0.1,
+     0.06
+    ],
+    "eyelash_color": [
+     0.14,
+     0.09,
+     0.05
+    ],
+    "iris_palette": {
+     "ring": "#2a1606",
+     "outer": "#7a4a12",
+     "mid": "#c08420",
+     "inner": "#6a3a10",
+     "glow": "#ffd070",
+     "gold": "#ffd98a",
+     "pupil": "#120a02"
+    }
+   },
+   "eye_refine": {
+    "lower_n": 0,
+    "iris_recess": 0.0012
+   },
+   "men_face": {
+    "src": "assets/characters/kai/model.vrm",
+    "amount": 1.0,
+    "textures": true,
+    "sculpt": {
+     "face_len": 0.002,
+     "jaw": 0.01,
+     "chin_narrow": -0.12,
+     "eye_w": 1.05,
+     "eye_h": 0.95,
+     "eye_tilt": 3.0,
+     "cheek_fwd": 0.001,
+     "nose_bridge": 0.003,
+     "lower_lip": 0.0008,
+     "upper_lip": 0.0006,
+     "smirk": 0.1,
+     "skin_gain": [
+      1.012,
+      1.0,
+      0.985
+     ],
+     "skin_sat": 0.96,
+     "lip": [
+      "#d29a8c",
+      0.16,
+      0.6
+     ],
+     "liner": {
+      "thicken": 0,
+      "color": "#3a2618"
+     },
+     "makeup": {
+      "shadow": "#a88a76",
+      "alpha": 0.16,
+      "height": 0.7,
+      "outer": 0.25,
+      "outer_color": "#7e6250",
+      "lower": 0.05,
+      "lower_color": "#8a6c5a",
+      "lift": 0
+     }
+    },
+    "brow": "#7a5a32",
+    "brow_thicken": 3,
+    "brow_tilt": 2,
+    "lash": "#2e2016"
+   }
+  },
+  "yul_fA_h029": {
+   "name": "YUL",
+   "base": "assets/characters/yul/outfits/stage.vrm",
+   "hair": {
+    "donor": "output/design_exploration/group_refine/donors/donor_m029.vrm",
+    "remove": [
+     "ID_Hair001.baked",
+     "ID_Groom"
+    ],
+    "colour_mat": "Hair_00_HAIR",
+    "gain": 1.0
+   },
+   "polish": {
+    "eye_scale": 1.0,
+    "eye_scale_y": 1.0,
+    "eye_radius_mul": 2.3,
+    "iris_scale": 1.02,
+    "vline": 0.0,
+    "chin_lift": 0.0,
+    "eyeshadow": 0.06,
+    "eyeshadow_rgb": [
+     0.85,
+     0.72,
+     0.66
+    ],
+    "lower_rgb": [
+     0.8,
+     0.66,
+     0.6
+    ],
+    "blush": 0.05,
+    "blush_rgb": [
+     0.92,
+     0.66,
+     0.6
+    ],
+    "lips": 0.12,
+    "lips_rgb": [
+     0.8,
+     0.52,
+     0.5
+    ],
+    "aegyo": 0.0,
+    "lip_gloss": 0.3,
+    "lid_glitter": 0.0,
+    "iris_amount": 0.5,
+    "iris_mode": "jewel2",
+    "highlight_mode": "jewel2",
+    "iris_depth": 1.0,
+    "pupil_scale": 0.97,
+    "pupil_core": 0.7,
+    "iris_rgb": [
+     1.0,
+     0.72,
+     0.3
+    ],
+    "eyeline_color": [
+     0.16,
+     0.1,
+     0.06
+    ],
+    "eyelash_color": [
+     0.14,
+     0.09,
+     0.05
+    ],
+    "iris_palette": {
+     "ring": "#2a1606",
+     "outer": "#7a4a12",
+     "mid": "#c08420",
+     "inner": "#6a3a10",
+     "glow": "#ffd070",
+     "gold": "#ffd98a",
+     "pupil": "#120a02"
+    }
+   },
+   "eye_refine": {
+    "lower_n": 0,
+    "iris_recess": 0.0012
+   },
+   "men_face": {
+    "src": "assets/characters/kai/model.vrm",
+    "amount": 1.0,
+    "textures": true,
+    "sculpt": {
+     "face_len": 0.002,
+     "jaw": 0.01,
+     "chin_narrow": -0.12,
+     "eye_w": 1.05,
+     "eye_h": 0.95,
+     "eye_tilt": 3.0,
+     "cheek_fwd": 0.001,
+     "nose_bridge": 0.003,
+     "lower_lip": 0.0008,
+     "upper_lip": 0.0006,
+     "smirk": 0.1,
+     "skin_gain": [
+      1.012,
+      1.0,
+      0.985
+     ],
+     "skin_sat": 0.96,
+     "lip": [
+      "#d29a8c",
+      0.16,
+      0.6
+     ],
+     "liner": {
+      "thicken": 0,
+      "color": "#3a2618"
+     },
+     "makeup": {
+      "shadow": "#a88a76",
+      "alpha": 0.16,
+      "height": 0.7,
+      "outer": 0.25,
+      "outer_color": "#7e6250",
+      "lower": 0.05,
+      "lower_color": "#8a6c5a",
+      "lift": 0
+     }
+    },
+    "brow": "#7a5a32",
+    "brow_thicken": 3,
+    "brow_tilt": 2,
+    "lash": "#2e2016"
+   }
+  },
+  "yul_fA_h030": {
+   "name": "YUL",
+   "base": "assets/characters/yul/outfits/stage.vrm",
+   "hair": {
+    "donor": "output/design_exploration/group_refine/donors/donor_m030.vrm",
+    "remove": [
+     "ID_Hair001.baked",
+     "ID_Groom"
+    ],
+    "colour_mat": "Hair_00_HAIR",
+    "gain": 1.0
+   },
+   "polish": {
+    "eye_scale": 1.0,
+    "eye_scale_y": 1.0,
+    "eye_radius_mul": 2.3,
+    "iris_scale": 1.02,
+    "vline": 0.0,
+    "chin_lift": 0.0,
+    "eyeshadow": 0.06,
+    "eyeshadow_rgb": [
+     0.85,
+     0.72,
+     0.66
+    ],
+    "lower_rgb": [
+     0.8,
+     0.66,
+     0.6
+    ],
+    "blush": 0.05,
+    "blush_rgb": [
+     0.92,
+     0.66,
+     0.6
+    ],
+    "lips": 0.12,
+    "lips_rgb": [
+     0.8,
+     0.52,
+     0.5
+    ],
+    "aegyo": 0.0,
+    "lip_gloss": 0.3,
+    "lid_glitter": 0.0,
+    "iris_amount": 0.5,
+    "iris_mode": "jewel2",
+    "highlight_mode": "jewel2",
+    "iris_depth": 1.0,
+    "pupil_scale": 0.97,
+    "pupil_core": 0.7,
+    "iris_rgb": [
+     1.0,
+     0.72,
+     0.3
+    ],
+    "eyeline_color": [
+     0.16,
+     0.1,
+     0.06
+    ],
+    "eyelash_color": [
+     0.14,
+     0.09,
+     0.05
+    ],
+    "iris_palette": {
+     "ring": "#2a1606",
+     "outer": "#7a4a12",
+     "mid": "#c08420",
+     "inner": "#6a3a10",
+     "glow": "#ffd070",
+     "gold": "#ffd98a",
+     "pupil": "#120a02"
+    }
+   },
+   "eye_refine": {
+    "lower_n": 0,
+    "iris_recess": 0.0012
+   },
+   "men_face": {
+    "src": "assets/characters/kai/model.vrm",
+    "amount": 1.0,
+    "textures": true,
+    "sculpt": {
+     "face_len": 0.002,
+     "jaw": 0.01,
+     "chin_narrow": -0.12,
+     "eye_w": 1.05,
+     "eye_h": 0.95,
+     "eye_tilt": 3.0,
+     "cheek_fwd": 0.001,
+     "nose_bridge": 0.003,
+     "lower_lip": 0.0008,
+     "upper_lip": 0.0006,
+     "smirk": 0.1,
+     "skin_gain": [
+      1.012,
+      1.0,
+      0.985
+     ],
+     "skin_sat": 0.96,
+     "lip": [
+      "#d29a8c",
+      0.16,
+      0.6
+     ],
+     "liner": {
+      "thicken": 0,
+      "color": "#3a2618"
+     },
+     "makeup": {
+      "shadow": "#a88a76",
+      "alpha": 0.16,
+      "height": 0.7,
+      "outer": 0.25,
+      "outer_color": "#7e6250",
+      "lower": 0.05,
+      "lower_color": "#8a6c5a",
+      "lift": 0
+     }
+    },
+    "brow": "#7a5a32",
+    "brow_thicken": 3,
+    "brow_tilt": 2,
+    "lash": "#2e2016"
+   }
+  },
+  "yul_fA_h033": {
+   "name": "YUL",
+   "base": "assets/characters/yul/outfits/stage.vrm",
+   "hair": {
+    "donor": "output/design_exploration/group_refine/donors/donor_m033.vrm",
+    "remove": [
+     "ID_Hair001.baked",
+     "ID_Groom"
+    ],
+    "colour_mat": "Hair_00_HAIR",
+    "gain": 1.0
+   },
+   "polish": {
+    "eye_scale": 1.0,
+    "eye_scale_y": 1.0,
+    "eye_radius_mul": 2.3,
+    "iris_scale": 1.02,
+    "vline": 0.0,
+    "chin_lift": 0.0,
+    "eyeshadow": 0.06,
+    "eyeshadow_rgb": [
+     0.85,
+     0.72,
+     0.66
+    ],
+    "lower_rgb": [
+     0.8,
+     0.66,
+     0.6
+    ],
+    "blush": 0.05,
+    "blush_rgb": [
+     0.92,
+     0.66,
+     0.6
+    ],
+    "lips": 0.12,
+    "lips_rgb": [
+     0.8,
+     0.52,
+     0.5
+    ],
+    "aegyo": 0.0,
+    "lip_gloss": 0.3,
+    "lid_glitter": 0.0,
+    "iris_amount": 0.5,
+    "iris_mode": "jewel2",
+    "highlight_mode": "jewel2",
+    "iris_depth": 1.0,
+    "pupil_scale": 0.97,
+    "pupil_core": 0.7,
+    "iris_rgb": [
+     1.0,
+     0.72,
+     0.3
+    ],
+    "eyeline_color": [
+     0.16,
+     0.1,
+     0.06
+    ],
+    "eyelash_color": [
+     0.14,
+     0.09,
+     0.05
+    ],
+    "iris_palette": {
+     "ring": "#2a1606",
+     "outer": "#7a4a12",
+     "mid": "#c08420",
+     "inner": "#6a3a10",
+     "glow": "#ffd070",
+     "gold": "#ffd98a",
+     "pupil": "#120a02"
+    }
+   },
+   "eye_refine": {
+    "lower_n": 0,
+    "iris_recess": 0.0012
+   },
+   "men_face": {
+    "src": "assets/characters/kai/model.vrm",
+    "amount": 1.0,
+    "textures": true,
+    "sculpt": {
+     "face_len": 0.002,
+     "jaw": 0.01,
+     "chin_narrow": -0.12,
+     "eye_w": 1.05,
+     "eye_h": 0.95,
+     "eye_tilt": 3.0,
+     "cheek_fwd": 0.001,
+     "nose_bridge": 0.003,
+     "lower_lip": 0.0008,
+     "upper_lip": 0.0006,
+     "smirk": 0.1,
+     "skin_gain": [
+      1.012,
+      1.0,
+      0.985
+     ],
+     "skin_sat": 0.96,
+     "lip": [
+      "#d29a8c",
+      0.16,
+      0.6
+     ],
+     "liner": {
+      "thicken": 0,
+      "color": "#3a2618"
+     },
+     "makeup": {
+      "shadow": "#a88a76",
+      "alpha": 0.16,
+      "height": 0.7,
+      "outer": 0.25,
+      "outer_color": "#7e6250",
+      "lower": 0.05,
+      "lower_color": "#8a6c5a",
+      "lift": 0
+     }
+    },
+    "brow": "#7a5a32",
+    "brow_thicken": 3,
+    "brow_tilt": 2,
+    "lash": "#2e2016"
+   }
+  },
+  "yul_fA_h034": {
+   "name": "YUL",
+   "base": "assets/characters/yul/outfits/stage.vrm",
+   "hair": {
+    "donor": "output/design_exploration/group_refine/donors/donor_m034.vrm",
+    "remove": [
+     "ID_Hair001.baked",
+     "ID_Groom"
+    ],
+    "colour_mat": "Hair_00_HAIR",
+    "gain": 1.0
+   },
+   "polish": {
+    "eye_scale": 1.0,
+    "eye_scale_y": 1.0,
+    "eye_radius_mul": 2.3,
+    "iris_scale": 1.02,
+    "vline": 0.0,
+    "chin_lift": 0.0,
+    "eyeshadow": 0.06,
+    "eyeshadow_rgb": [
+     0.85,
+     0.72,
+     0.66
+    ],
+    "lower_rgb": [
+     0.8,
+     0.66,
+     0.6
+    ],
+    "blush": 0.05,
+    "blush_rgb": [
+     0.92,
+     0.66,
+     0.6
+    ],
+    "lips": 0.12,
+    "lips_rgb": [
+     0.8,
+     0.52,
+     0.5
+    ],
+    "aegyo": 0.0,
+    "lip_gloss": 0.3,
+    "lid_glitter": 0.0,
+    "iris_amount": 0.5,
+    "iris_mode": "jewel2",
+    "highlight_mode": "jewel2",
+    "iris_depth": 1.0,
+    "pupil_scale": 0.97,
+    "pupil_core": 0.7,
+    "iris_rgb": [
+     1.0,
+     0.72,
+     0.3
+    ],
+    "eyeline_color": [
+     0.16,
+     0.1,
+     0.06
+    ],
+    "eyelash_color": [
+     0.14,
+     0.09,
+     0.05
+    ],
+    "iris_palette": {
+     "ring": "#2a1606",
+     "outer": "#7a4a12",
+     "mid": "#c08420",
+     "inner": "#6a3a10",
+     "glow": "#ffd070",
+     "gold": "#ffd98a",
+     "pupil": "#120a02"
+    }
+   },
+   "eye_refine": {
+    "lower_n": 0,
+    "iris_recess": 0.0012
+   },
+   "men_face": {
+    "src": "assets/characters/kai/model.vrm",
+    "amount": 1.0,
+    "textures": true,
+    "sculpt": {
+     "face_len": 0.002,
+     "jaw": 0.01,
+     "chin_narrow": -0.12,
+     "eye_w": 1.05,
+     "eye_h": 0.95,
+     "eye_tilt": 3.0,
+     "cheek_fwd": 0.001,
+     "nose_bridge": 0.003,
+     "lower_lip": 0.0008,
+     "upper_lip": 0.0006,
+     "smirk": 0.1,
+     "skin_gain": [
+      1.012,
+      1.0,
+      0.985
+     ],
+     "skin_sat": 0.96,
+     "lip": [
+      "#d29a8c",
+      0.16,
+      0.6
+     ],
+     "liner": {
+      "thicken": 0,
+      "color": "#3a2618"
+     },
+     "makeup": {
+      "shadow": "#a88a76",
+      "alpha": 0.16,
+      "height": 0.7,
+      "outer": 0.25,
+      "outer_color": "#7e6250",
+      "lower": 0.05,
+      "lower_color": "#8a6c5a",
+      "lift": 0
+     }
+    },
+    "brow": "#7a5a32",
+    "brow_thicken": 3,
+    "brow_tilt": 2,
+    "lash": "#2e2016"
+   }
+  },
+  "yul_fA_h037": {
+   "name": "YUL",
+   "base": "assets/characters/yul/outfits/stage.vrm",
+   "hair": {
+    "donor": "output/design_exploration/group_refine/donors/donor_m037.vrm",
+    "remove": [
+     "ID_Hair001.baked",
+     "ID_Groom"
+    ],
+    "colour_mat": "Hair_00_HAIR",
+    "gain": 1.0
+   },
+   "polish": {
+    "eye_scale": 1.0,
+    "eye_scale_y": 1.0,
+    "eye_radius_mul": 2.3,
+    "iris_scale": 1.02,
+    "vline": 0.0,
+    "chin_lift": 0.0,
+    "eyeshadow": 0.06,
+    "eyeshadow_rgb": [
+     0.85,
+     0.72,
+     0.66
+    ],
+    "lower_rgb": [
+     0.8,
+     0.66,
+     0.6
+    ],
+    "blush": 0.05,
+    "blush_rgb": [
+     0.92,
+     0.66,
+     0.6
+    ],
+    "lips": 0.12,
+    "lips_rgb": [
+     0.8,
+     0.52,
+     0.5
+    ],
+    "aegyo": 0.0,
+    "lip_gloss": 0.3,
+    "lid_glitter": 0.0,
+    "iris_amount": 0.5,
+    "iris_mode": "jewel2",
+    "highlight_mode": "jewel2",
+    "iris_depth": 1.0,
+    "pupil_scale": 0.97,
+    "pupil_core": 0.7,
+    "iris_rgb": [
+     1.0,
+     0.72,
+     0.3
+    ],
+    "eyeline_color": [
+     0.16,
+     0.1,
+     0.06
+    ],
+    "eyelash_color": [
+     0.14,
+     0.09,
+     0.05
+    ],
+    "iris_palette": {
+     "ring": "#2a1606",
+     "outer": "#7a4a12",
+     "mid": "#c08420",
+     "inner": "#6a3a10",
+     "glow": "#ffd070",
+     "gold": "#ffd98a",
+     "pupil": "#120a02"
+    }
+   },
+   "eye_refine": {
+    "lower_n": 0,
+    "iris_recess": 0.0012
+   },
+   "men_face": {
+    "src": "assets/characters/kai/model.vrm",
+    "amount": 1.0,
+    "textures": true,
+    "sculpt": {
+     "face_len": 0.002,
+     "jaw": 0.01,
+     "chin_narrow": -0.12,
+     "eye_w": 1.05,
+     "eye_h": 0.95,
+     "eye_tilt": 3.0,
+     "cheek_fwd": 0.001,
+     "nose_bridge": 0.003,
+     "lower_lip": 0.0008,
+     "upper_lip": 0.0006,
+     "smirk": 0.1,
+     "skin_gain": [
+      1.012,
+      1.0,
+      0.985
+     ],
+     "skin_sat": 0.96,
+     "lip": [
+      "#d29a8c",
+      0.16,
+      0.6
+     ],
+     "liner": {
+      "thicken": 0,
+      "color": "#3a2618"
+     },
+     "makeup": {
+      "shadow": "#a88a76",
+      "alpha": 0.16,
+      "height": 0.7,
+      "outer": 0.25,
+      "outer_color": "#7e6250",
+      "lower": 0.05,
+      "lower_color": "#8a6c5a",
+      "lift": 0
+     }
+    },
+    "brow": "#7a5a32",
+    "brow_thicken": 3,
+    "brow_tilt": 2,
+    "lash": "#2e2016"
+   }
+  },
+  "yul_fA_s018": {
+   "name": "YUL",
+   "base": "assets/characters/yul/outfits/stage.vrm",
+   "hair": {
+    "donor": "output/design_exploration/group_refine/donors/donor_m018.vrm",
+    "remove": [
+     "ID_Hair001.baked",
+     "ID_Groom"
+    ],
+    "colour_mat": "Hair_00_HAIR",
+    "gain": 1.0,
+    "sweep": {}
+   },
+   "polish": {
+    "eye_scale": 1.0,
+    "eye_scale_y": 1.0,
+    "eye_radius_mul": 2.3,
+    "iris_scale": 1.02,
+    "vline": 0.0,
+    "chin_lift": 0.0,
+    "eyeshadow": 0.06,
+    "eyeshadow_rgb": [
+     0.85,
+     0.72,
+     0.66
+    ],
+    "lower_rgb": [
+     0.8,
+     0.66,
+     0.6
+    ],
+    "blush": 0.05,
+    "blush_rgb": [
+     0.92,
+     0.66,
+     0.6
+    ],
+    "lips": 0.12,
+    "lips_rgb": [
+     0.8,
+     0.52,
+     0.5
+    ],
+    "aegyo": 0.0,
+    "lip_gloss": 0.3,
+    "lid_glitter": 0.0,
+    "iris_amount": 0.5,
+    "iris_mode": "jewel2",
+    "highlight_mode": "jewel2",
+    "iris_depth": 1.0,
+    "pupil_scale": 0.97,
+    "pupil_core": 0.7,
+    "iris_rgb": [
+     1.0,
+     0.72,
+     0.3
+    ],
+    "eyeline_color": [
+     0.16,
+     0.1,
+     0.06
+    ],
+    "eyelash_color": [
+     0.14,
+     0.09,
+     0.05
+    ],
+    "iris_palette": {
+     "ring": "#2a1606",
+     "outer": "#7a4a12",
+     "mid": "#c08420",
+     "inner": "#6a3a10",
+     "glow": "#ffd070",
+     "gold": "#ffd98a",
+     "pupil": "#120a02"
+    }
+   },
+   "eye_refine": {
+    "lower_n": 0,
+    "iris_recess": 0.0012
+   },
+   "men_face": {
+    "src": "assets/characters/kai/model.vrm",
+    "amount": 1.0,
+    "textures": true,
+    "sculpt": {
+     "face_len": 0.002,
+     "jaw": 0.01,
+     "chin_narrow": -0.12,
+     "eye_w": 1.05,
+     "eye_h": 0.95,
+     "eye_tilt": 3.0,
+     "cheek_fwd": 0.001,
+     "nose_bridge": 0.003,
+     "lower_lip": 0.0008,
+     "upper_lip": 0.0006,
+     "smirk": 0.1,
+     "skin_gain": [
+      1.012,
+      1.0,
+      0.985
+     ],
+     "skin_sat": 0.96,
+     "lip": [
+      "#d29a8c",
+      0.16,
+      0.6
+     ],
+     "liner": {
+      "thicken": 0,
+      "color": "#3a2618"
+     },
+     "makeup": {
+      "shadow": "#a88a76",
+      "alpha": 0.16,
+      "height": 0.7,
+      "outer": 0.25,
+      "outer_color": "#7e6250",
+      "lower": 0.05,
+      "lower_color": "#8a6c5a",
+      "lift": 0
+     }
+    },
+    "brow": "#7a5a32",
+    "brow_thicken": 3,
+    "brow_tilt": 2,
+    "lash": "#2e2016"
+   }
+  },
+  "yul_fA_s020": {
+   "name": "YUL",
+   "base": "assets/characters/yul/outfits/stage.vrm",
+   "hair": {
+    "donor": "output/design_exploration/group_refine/donors/donor_m020.vrm",
+    "remove": [
+     "ID_Hair001.baked",
+     "ID_Groom"
+    ],
+    "colour_mat": "Hair_00_HAIR",
+    "gain": 1.0,
+    "sweep": {}
+   },
+   "polish": {
+    "eye_scale": 1.0,
+    "eye_scale_y": 1.0,
+    "eye_radius_mul": 2.3,
+    "iris_scale": 1.02,
+    "vline": 0.0,
+    "chin_lift": 0.0,
+    "eyeshadow": 0.06,
+    "eyeshadow_rgb": [
+     0.85,
+     0.72,
+     0.66
+    ],
+    "lower_rgb": [
+     0.8,
+     0.66,
+     0.6
+    ],
+    "blush": 0.05,
+    "blush_rgb": [
+     0.92,
+     0.66,
+     0.6
+    ],
+    "lips": 0.12,
+    "lips_rgb": [
+     0.8,
+     0.52,
+     0.5
+    ],
+    "aegyo": 0.0,
+    "lip_gloss": 0.3,
+    "lid_glitter": 0.0,
+    "iris_amount": 0.5,
+    "iris_mode": "jewel2",
+    "highlight_mode": "jewel2",
+    "iris_depth": 1.0,
+    "pupil_scale": 0.97,
+    "pupil_core": 0.7,
+    "iris_rgb": [
+     1.0,
+     0.72,
+     0.3
+    ],
+    "eyeline_color": [
+     0.16,
+     0.1,
+     0.06
+    ],
+    "eyelash_color": [
+     0.14,
+     0.09,
+     0.05
+    ],
+    "iris_palette": {
+     "ring": "#2a1606",
+     "outer": "#7a4a12",
+     "mid": "#c08420",
+     "inner": "#6a3a10",
+     "glow": "#ffd070",
+     "gold": "#ffd98a",
+     "pupil": "#120a02"
+    }
+   },
+   "eye_refine": {
+    "lower_n": 0,
+    "iris_recess": 0.0012
+   },
+   "men_face": {
+    "src": "assets/characters/kai/model.vrm",
+    "amount": 1.0,
+    "textures": true,
+    "sculpt": {
+     "face_len": 0.002,
+     "jaw": 0.01,
+     "chin_narrow": -0.12,
+     "eye_w": 1.05,
+     "eye_h": 0.95,
+     "eye_tilt": 3.0,
+     "cheek_fwd": 0.001,
+     "nose_bridge": 0.003,
+     "lower_lip": 0.0008,
+     "upper_lip": 0.0006,
+     "smirk": 0.1,
+     "skin_gain": [
+      1.012,
+      1.0,
+      0.985
+     ],
+     "skin_sat": 0.96,
+     "lip": [
+      "#d29a8c",
+      0.16,
+      0.6
+     ],
+     "liner": {
+      "thicken": 0,
+      "color": "#3a2618"
+     },
+     "makeup": {
+      "shadow": "#a88a76",
+      "alpha": 0.16,
+      "height": 0.7,
+      "outer": 0.25,
+      "outer_color": "#7e6250",
+      "lower": 0.05,
+      "lower_color": "#8a6c5a",
+      "lift": 0
+     }
+    },
+    "brow": "#7a5a32",
+    "brow_thicken": 3,
+    "brow_tilt": 2,
+    "lash": "#2e2016"
+   }
+  },
+  "yul_fA_s030": {
+   "name": "YUL",
+   "base": "assets/characters/yul/outfits/stage.vrm",
+   "hair": {
+    "donor": "output/design_exploration/group_refine/donors/donor_m030.vrm",
+    "remove": [
+     "ID_Hair001.baked",
+     "ID_Groom"
+    ],
+    "colour_mat": "Hair_00_HAIR",
+    "gain": 1.0,
+    "sweep": {}
+   },
+   "polish": {
+    "eye_scale": 1.0,
+    "eye_scale_y": 1.0,
+    "eye_radius_mul": 2.3,
+    "iris_scale": 1.02,
+    "vline": 0.0,
+    "chin_lift": 0.0,
+    "eyeshadow": 0.06,
+    "eyeshadow_rgb": [
+     0.85,
+     0.72,
+     0.66
+    ],
+    "lower_rgb": [
+     0.8,
+     0.66,
+     0.6
+    ],
+    "blush": 0.05,
+    "blush_rgb": [
+     0.92,
+     0.66,
+     0.6
+    ],
+    "lips": 0.12,
+    "lips_rgb": [
+     0.8,
+     0.52,
+     0.5
+    ],
+    "aegyo": 0.0,
+    "lip_gloss": 0.3,
+    "lid_glitter": 0.0,
+    "iris_amount": 0.5,
+    "iris_mode": "jewel2",
+    "highlight_mode": "jewel2",
+    "iris_depth": 1.0,
+    "pupil_scale": 0.97,
+    "pupil_core": 0.7,
+    "iris_rgb": [
+     1.0,
+     0.72,
+     0.3
+    ],
+    "eyeline_color": [
+     0.16,
+     0.1,
+     0.06
+    ],
+    "eyelash_color": [
+     0.14,
+     0.09,
+     0.05
+    ],
+    "iris_palette": {
+     "ring": "#2a1606",
+     "outer": "#7a4a12",
+     "mid": "#c08420",
+     "inner": "#6a3a10",
+     "glow": "#ffd070",
+     "gold": "#ffd98a",
+     "pupil": "#120a02"
+    }
+   },
+   "eye_refine": {
+    "lower_n": 0,
+    "iris_recess": 0.0012
+   },
+   "men_face": {
+    "src": "assets/characters/kai/model.vrm",
+    "amount": 1.0,
+    "textures": true,
+    "sculpt": {
+     "face_len": 0.002,
+     "jaw": 0.01,
+     "chin_narrow": -0.12,
+     "eye_w": 1.05,
+     "eye_h": 0.95,
+     "eye_tilt": 3.0,
+     "cheek_fwd": 0.001,
+     "nose_bridge": 0.003,
+     "lower_lip": 0.0008,
+     "upper_lip": 0.0006,
+     "smirk": 0.1,
+     "skin_gain": [
+      1.012,
+      1.0,
+      0.985
+     ],
+     "skin_sat": 0.96,
+     "lip": [
+      "#d29a8c",
+      0.16,
+      0.6
+     ],
+     "liner": {
+      "thicken": 0,
+      "color": "#3a2618"
+     },
+     "makeup": {
+      "shadow": "#a88a76",
+      "alpha": 0.16,
+      "height": 0.7,
+      "outer": 0.25,
+      "outer_color": "#7e6250",
+      "lower": 0.05,
+      "lower_color": "#8a6c5a",
+      "lift": 0
+     }
+    },
+    "brow": "#7a5a32",
+    "brow_thicken": 3,
+    "brow_tilt": 2,
+    "lash": "#2e2016"
+   }
+  },
+  "yul_fA_s027": {
+   "name": "YUL",
+   "base": "assets/characters/yul/outfits/stage.vrm",
+   "hair": {
+    "donor": "output/design_exploration/group_refine/donors/donor_m027.vrm",
+    "remove": [
+     "ID_Hair001.baked",
+     "ID_Groom"
+    ],
+    "colour_mat": "Hair_00_HAIR",
+    "gain": 1.0,
+    "sweep": {}
+   },
+   "polish": {
+    "eye_scale": 1.0,
+    "eye_scale_y": 1.0,
+    "eye_radius_mul": 2.3,
+    "iris_scale": 1.02,
+    "vline": 0.0,
+    "chin_lift": 0.0,
+    "eyeshadow": 0.06,
+    "eyeshadow_rgb": [
+     0.85,
+     0.72,
+     0.66
+    ],
+    "lower_rgb": [
+     0.8,
+     0.66,
+     0.6
+    ],
+    "blush": 0.05,
+    "blush_rgb": [
+     0.92,
+     0.66,
+     0.6
+    ],
+    "lips": 0.12,
+    "lips_rgb": [
+     0.8,
+     0.52,
+     0.5
+    ],
+    "aegyo": 0.0,
+    "lip_gloss": 0.3,
+    "lid_glitter": 0.0,
+    "iris_amount": 0.5,
+    "iris_mode": "jewel2",
+    "highlight_mode": "jewel2",
+    "iris_depth": 1.0,
+    "pupil_scale": 0.97,
+    "pupil_core": 0.7,
+    "iris_rgb": [
+     1.0,
+     0.72,
+     0.3
+    ],
+    "eyeline_color": [
+     0.16,
+     0.1,
+     0.06
+    ],
+    "eyelash_color": [
+     0.14,
+     0.09,
+     0.05
+    ],
+    "iris_palette": {
+     "ring": "#2a1606",
+     "outer": "#7a4a12",
+     "mid": "#c08420",
+     "inner": "#6a3a10",
+     "glow": "#ffd070",
+     "gold": "#ffd98a",
+     "pupil": "#120a02"
+    }
+   },
+   "eye_refine": {
+    "lower_n": 0,
+    "iris_recess": 0.0012
+   },
+   "men_face": {
+    "src": "assets/characters/kai/model.vrm",
+    "amount": 1.0,
+    "textures": true,
+    "sculpt": {
+     "face_len": 0.002,
+     "jaw": 0.01,
+     "chin_narrow": -0.12,
+     "eye_w": 1.05,
+     "eye_h": 0.95,
+     "eye_tilt": 3.0,
+     "cheek_fwd": 0.001,
+     "nose_bridge": 0.003,
+     "lower_lip": 0.0008,
+     "upper_lip": 0.0006,
+     "smirk": 0.1,
+     "skin_gain": [
+      1.012,
+      1.0,
+      0.985
+     ],
+     "skin_sat": 0.96,
+     "lip": [
+      "#d29a8c",
+      0.16,
+      0.6
+     ],
+     "liner": {
+      "thicken": 0,
+      "color": "#3a2618"
+     },
+     "makeup": {
+      "shadow": "#a88a76",
+      "alpha": 0.16,
+      "height": 0.7,
+      "outer": 0.25,
+      "outer_color": "#7e6250",
+      "lower": 0.05,
+      "lower_color": "#8a6c5a",
+      "lift": 0
+     }
+    },
+    "brow": "#7a5a32",
+    "brow_thicken": 3,
+    "brow_tilt": 2,
+    "lash": "#2e2016"
+   }
+  },
+  "yul_fA_g018": {
+   "name": "YUL",
+   "base": "assets/characters/yul/outfits/stage.vrm",
+   "hair": {
+    "donor": "output/design_exploration/group_refine/donors/donor_m018.vrm",
+    "remove": [
+     "ID_Hair001.baked",
+     "ID_Groom"
+    ],
+    "colour_mat": "Hair_00_HAIR",
+    "gain": 1.0,
+    "sweep": {
+     "a0": 50,
+     "keep": 0.5,
+     "lift": 0.12,
+     "half_w": 0.04,
+     "fade_w": 0.03
+    }
+   },
+   "polish": {
+    "eye_scale": 1.0,
+    "eye_scale_y": 1.0,
+    "eye_radius_mul": 2.3,
+    "iris_scale": 1.02,
+    "vline": 0.0,
+    "chin_lift": 0.0,
+    "eyeshadow": 0.06,
+    "eyeshadow_rgb": [
+     0.85,
+     0.72,
+     0.66
+    ],
+    "lower_rgb": [
+     0.8,
+     0.66,
+     0.6
+    ],
+    "blush": 0.05,
+    "blush_rgb": [
+     0.92,
+     0.66,
+     0.6
+    ],
+    "lips": 0.12,
+    "lips_rgb": [
+     0.8,
+     0.52,
+     0.5
+    ],
+    "aegyo": 0.0,
+    "lip_gloss": 0.3,
+    "lid_glitter": 0.0,
+    "iris_amount": 0.5,
+    "iris_mode": "jewel2",
+    "highlight_mode": "jewel2",
+    "iris_depth": 1.0,
+    "pupil_scale": 0.97,
+    "pupil_core": 0.7,
+    "iris_rgb": [
+     1.0,
+     0.72,
+     0.3
+    ],
+    "eyeline_color": [
+     0.16,
+     0.1,
+     0.06
+    ],
+    "eyelash_color": [
+     0.14,
+     0.09,
+     0.05
+    ],
+    "iris_palette": {
+     "ring": "#2a1606",
+     "outer": "#7a4a12",
+     "mid": "#c08420",
+     "inner": "#6a3a10",
+     "glow": "#ffd070",
+     "gold": "#ffd98a",
+     "pupil": "#120a02"
+    }
+   },
+   "eye_refine": {
+    "lower_n": 0,
+    "iris_recess": 0.0012
+   },
+   "men_face": {
+    "src": "assets/characters/kai/model.vrm",
+    "amount": 1.0,
+    "textures": true,
+    "sculpt": {
+     "face_len": 0.002,
+     "jaw": 0.01,
+     "chin_narrow": -0.12,
+     "eye_w": 1.05,
+     "eye_h": 0.95,
+     "eye_tilt": 3.0,
+     "cheek_fwd": 0.001,
+     "nose_bridge": 0.003,
+     "lower_lip": 0.0008,
+     "upper_lip": 0.0006,
+     "smirk": 0.1,
+     "skin_gain": [
+      1.012,
+      1.0,
+      0.985
+     ],
+     "skin_sat": 0.96,
+     "lip": [
+      "#d29a8c",
+      0.16,
+      0.6
+     ],
+     "liner": {
+      "thicken": 0,
+      "color": "#3a2618"
+     },
+     "makeup": {
+      "shadow": "#a88a76",
+      "alpha": 0.16,
+      "height": 0.7,
+      "outer": 0.25,
+      "outer_color": "#7e6250",
+      "lower": 0.05,
+      "lower_color": "#8a6c5a",
+      "lift": 0
+     }
+    },
+    "brow": "#7a5a32",
+    "brow_thicken": 3,
+    "brow_tilt": 2,
+    "lash": "#2e2016"
+   }
+  },
+  "yul_fA_m018": {
+   "name": "YUL",
+   "base": "assets/characters/yul/outfits/stage.vrm",
+   "hair": {
+    "donor": "output/design_exploration/group_refine/donors/donor_m018.vrm",
+    "remove": [
+     "ID_Hair001.baked",
+     "ID_Groom"
+    ],
+    "colour_mat": "Hair_00_HAIR",
+    "gain": 1.0,
+    "sweep": {
+     "a0": 42,
+     "keep": 0.45,
+     "lift": 0.16,
+     "half_w": 0.045,
+     "fade_w": 0.03,
+     "clearance": 0.008
+    }
+   },
+   "polish": {
+    "eye_scale": 1.0,
+    "eye_scale_y": 1.0,
+    "eye_radius_mul": 2.3,
+    "iris_scale": 1.02,
+    "vline": 0.0,
+    "chin_lift": 0.0,
+    "eyeshadow": 0.06,
+    "eyeshadow_rgb": [
+     0.85,
+     0.72,
+     0.66
+    ],
+    "lower_rgb": [
+     0.8,
+     0.66,
+     0.6
+    ],
+    "blush": 0.05,
+    "blush_rgb": [
+     0.92,
+     0.66,
+     0.6
+    ],
+    "lips": 0.12,
+    "lips_rgb": [
+     0.8,
+     0.52,
+     0.5
+    ],
+    "aegyo": 0.0,
+    "lip_gloss": 0.3,
+    "lid_glitter": 0.0,
+    "iris_amount": 0.5,
+    "iris_mode": "jewel2",
+    "highlight_mode": "jewel2",
+    "iris_depth": 1.0,
+    "pupil_scale": 0.97,
+    "pupil_core": 0.7,
+    "iris_rgb": [
+     1.0,
+     0.72,
+     0.3
+    ],
+    "eyeline_color": [
+     0.16,
+     0.1,
+     0.06
+    ],
+    "eyelash_color": [
+     0.14,
+     0.09,
+     0.05
+    ],
+    "iris_palette": {
+     "ring": "#2a1606",
+     "outer": "#7a4a12",
+     "mid": "#c08420",
+     "inner": "#6a3a10",
+     "glow": "#ffd070",
+     "gold": "#ffd98a",
+     "pupil": "#120a02"
+    }
+   },
+   "eye_refine": {
+    "lower_n": 0,
+    "iris_recess": 0.0012
+   },
+   "men_face": {
+    "src": "assets/characters/kai/model.vrm",
+    "amount": 1.0,
+    "textures": true,
+    "sculpt": {
+     "face_len": 0.002,
+     "jaw": 0.01,
+     "chin_narrow": -0.12,
+     "eye_w": 1.05,
+     "eye_h": 0.95,
+     "eye_tilt": 3.0,
+     "cheek_fwd": 0.001,
+     "nose_bridge": 0.003,
+     "lower_lip": 0.0008,
+     "upper_lip": 0.0006,
+     "smirk": 0.1,
+     "skin_gain": [
+      1.012,
+      1.0,
+      0.985
+     ],
+     "skin_sat": 0.96,
+     "lip": [
+      "#d29a8c",
+      0.16,
+      0.6
+     ],
+     "liner": {
+      "thicken": 0,
+      "color": "#3a2618"
+     },
+     "makeup": {
+      "shadow": "#a88a76",
+      "alpha": 0.16,
+      "height": 0.7,
+      "outer": 0.25,
+      "outer_color": "#7e6250",
+      "lower": 0.05,
+      "lower_color": "#8a6c5a",
+      "lift": 0
+     }
+    },
+    "brow": "#7a5a32",
+    "brow_thicken": 3,
+    "brow_tilt": 2,
+    "lash": "#2e2016"
+   }
+  },
+  "yul_fA_g020": {
+   "name": "YUL",
+   "base": "assets/characters/yul/outfits/stage.vrm",
+   "hair": {
+    "donor": "output/design_exploration/group_refine/donors/donor_m020.vrm",
+    "remove": [
+     "ID_Hair001.baked",
+     "ID_Groom"
+    ],
+    "colour_mat": "Hair_00_HAIR",
+    "gain": 1.0,
+    "sweep": {
+     "a0": 50,
+     "keep": 0.5,
+     "lift": 0.12,
+     "half_w": 0.04,
+     "fade_w": 0.03
+    }
+   },
+   "polish": {
+    "eye_scale": 1.0,
+    "eye_scale_y": 1.0,
+    "eye_radius_mul": 2.3,
+    "iris_scale": 1.02,
+    "vline": 0.0,
+    "chin_lift": 0.0,
+    "eyeshadow": 0.06,
+    "eyeshadow_rgb": [
+     0.85,
+     0.72,
+     0.66
+    ],
+    "lower_rgb": [
+     0.8,
+     0.66,
+     0.6
+    ],
+    "blush": 0.05,
+    "blush_rgb": [
+     0.92,
+     0.66,
+     0.6
+    ],
+    "lips": 0.12,
+    "lips_rgb": [
+     0.8,
+     0.52,
+     0.5
+    ],
+    "aegyo": 0.0,
+    "lip_gloss": 0.3,
+    "lid_glitter": 0.0,
+    "iris_amount": 0.5,
+    "iris_mode": "jewel2",
+    "highlight_mode": "jewel2",
+    "iris_depth": 1.0,
+    "pupil_scale": 0.97,
+    "pupil_core": 0.7,
+    "iris_rgb": [
+     1.0,
+     0.72,
+     0.3
+    ],
+    "eyeline_color": [
+     0.16,
+     0.1,
+     0.06
+    ],
+    "eyelash_color": [
+     0.14,
+     0.09,
+     0.05
+    ],
+    "iris_palette": {
+     "ring": "#2a1606",
+     "outer": "#7a4a12",
+     "mid": "#c08420",
+     "inner": "#6a3a10",
+     "glow": "#ffd070",
+     "gold": "#ffd98a",
+     "pupil": "#120a02"
+    }
+   },
+   "eye_refine": {
+    "lower_n": 0,
+    "iris_recess": 0.0012
+   },
+   "men_face": {
+    "src": "assets/characters/kai/model.vrm",
+    "amount": 1.0,
+    "textures": true,
+    "sculpt": {
+     "face_len": 0.002,
+     "jaw": 0.01,
+     "chin_narrow": -0.12,
+     "eye_w": 1.05,
+     "eye_h": 0.95,
+     "eye_tilt": 3.0,
+     "cheek_fwd": 0.001,
+     "nose_bridge": 0.003,
+     "lower_lip": 0.0008,
+     "upper_lip": 0.0006,
+     "smirk": 0.1,
+     "skin_gain": [
+      1.012,
+      1.0,
+      0.985
+     ],
+     "skin_sat": 0.96,
+     "lip": [
+      "#d29a8c",
+      0.16,
+      0.6
+     ],
+     "liner": {
+      "thicken": 0,
+      "color": "#3a2618"
+     },
+     "makeup": {
+      "shadow": "#a88a76",
+      "alpha": 0.16,
+      "height": 0.7,
+      "outer": 0.25,
+      "outer_color": "#7e6250",
+      "lower": 0.05,
+      "lower_color": "#8a6c5a",
+      "lift": 0
+     }
+    },
+    "brow": "#7a5a32",
+    "brow_thicken": 3,
+    "brow_tilt": 2,
+    "lash": "#2e2016"
+   }
+  },
+  "yul_fA_m020": {
+   "name": "YUL",
+   "base": "assets/characters/yul/outfits/stage.vrm",
+   "hair": {
+    "donor": "output/design_exploration/group_refine/donors/donor_m020.vrm",
+    "remove": [
+     "ID_Hair001.baked",
+     "ID_Groom"
+    ],
+    "colour_mat": "Hair_00_HAIR",
+    "gain": 1.0,
+    "sweep": {
+     "a0": 42,
+     "keep": 0.45,
+     "lift": 0.16,
+     "half_w": 0.045,
+     "fade_w": 0.03,
+     "clearance": 0.008
+    }
+   },
+   "polish": {
+    "eye_scale": 1.0,
+    "eye_scale_y": 1.0,
+    "eye_radius_mul": 2.3,
+    "iris_scale": 1.02,
+    "vline": 0.0,
+    "chin_lift": 0.0,
+    "eyeshadow": 0.06,
+    "eyeshadow_rgb": [
+     0.85,
+     0.72,
+     0.66
+    ],
+    "lower_rgb": [
+     0.8,
+     0.66,
+     0.6
+    ],
+    "blush": 0.05,
+    "blush_rgb": [
+     0.92,
+     0.66,
+     0.6
+    ],
+    "lips": 0.12,
+    "lips_rgb": [
+     0.8,
+     0.52,
+     0.5
+    ],
+    "aegyo": 0.0,
+    "lip_gloss": 0.3,
+    "lid_glitter": 0.0,
+    "iris_amount": 0.5,
+    "iris_mode": "jewel2",
+    "highlight_mode": "jewel2",
+    "iris_depth": 1.0,
+    "pupil_scale": 0.97,
+    "pupil_core": 0.7,
+    "iris_rgb": [
+     1.0,
+     0.72,
+     0.3
+    ],
+    "eyeline_color": [
+     0.16,
+     0.1,
+     0.06
+    ],
+    "eyelash_color": [
+     0.14,
+     0.09,
+     0.05
+    ],
+    "iris_palette": {
+     "ring": "#2a1606",
+     "outer": "#7a4a12",
+     "mid": "#c08420",
+     "inner": "#6a3a10",
+     "glow": "#ffd070",
+     "gold": "#ffd98a",
+     "pupil": "#120a02"
+    }
+   },
+   "eye_refine": {
+    "lower_n": 0,
+    "iris_recess": 0.0012
+   },
+   "men_face": {
+    "src": "assets/characters/kai/model.vrm",
+    "amount": 1.0,
+    "textures": true,
+    "sculpt": {
+     "face_len": 0.002,
+     "jaw": 0.01,
+     "chin_narrow": -0.12,
+     "eye_w": 1.05,
+     "eye_h": 0.95,
+     "eye_tilt": 3.0,
+     "cheek_fwd": 0.001,
+     "nose_bridge": 0.003,
+     "lower_lip": 0.0008,
+     "upper_lip": 0.0006,
+     "smirk": 0.1,
+     "skin_gain": [
+      1.012,
+      1.0,
+      0.985
+     ],
+     "skin_sat": 0.96,
+     "lip": [
+      "#d29a8c",
+      0.16,
+      0.6
+     ],
+     "liner": {
+      "thicken": 0,
+      "color": "#3a2618"
+     },
+     "makeup": {
+      "shadow": "#a88a76",
+      "alpha": 0.16,
+      "height": 0.7,
+      "outer": 0.25,
+      "outer_color": "#7e6250",
+      "lower": 0.05,
+      "lower_color": "#8a6c5a",
+      "lift": 0
+     }
+    },
+    "brow": "#7a5a32",
+    "brow_thicken": 3,
+    "brow_tilt": 2,
+    "lash": "#2e2016"
+   }
+  },
+  "yul_A027": {
+   "name": "YUL",
+   "base": "assets/characters/yul/outfits/stage.vrm",
+   "hair": {
+    "donor": "output/design_exploration/group_refine/donors/donor_m027.vrm",
+    "remove": [
+     "ID_Hair001.baked",
+     "ID_Groom"
+    ],
+    "colour_mat": "Hair_00_HAIR",
+    "gain": 1.0
+   },
+   "polish": {
+    "eye_scale": 1.0,
+    "eye_scale_y": 1.0,
+    "eye_radius_mul": 2.3,
+    "iris_scale": 0.9,
+    "vline": 0.0,
+    "chin_lift": 0.0,
+    "eyeshadow": 0.06,
+    "eyeshadow_rgb": [
+     0.85,
+     0.72,
+     0.66
+    ],
+    "lower_rgb": [
+     0.8,
+     0.66,
+     0.6
+    ],
+    "blush": 0.05,
+    "blush_rgb": [
+     0.92,
+     0.66,
+     0.6
+    ],
+    "lips": 0.12,
+    "lips_rgb": [
+     0.8,
+     0.52,
+     0.5
+    ],
+    "aegyo": 0.0,
+    "lip_gloss": 0.3,
+    "lid_glitter": 0.0,
+    "iris_amount": 0.5,
+    "iris_mode": "jewel2",
+    "highlight_mode": "jewel2",
+    "iris_depth": 1.0,
+    "pupil_scale": 0.97,
+    "pupil_core": 0.7,
+    "iris_rgb": [
+     1.0,
+     0.72,
+     0.3
+    ],
+    "eyeline_color": [
+     0.16,
+     0.1,
+     0.06
+    ],
+    "eyelash_color": [
+     0.14,
+     0.09,
+     0.05
+    ],
+    "iris_palette": {
+     "ring": "#2a1606",
+     "outer": "#7a4a12",
+     "mid": "#c08420",
+     "inner": "#6a3a10",
+     "glow": "#ffd070",
+     "gold": "#ffd98a",
+     "pupil": "#120a02"
+    }
+   },
+   "eye_refine": {
+    "lower_n": 0,
+    "iris_recess": 0.0012
+   },
+   "men_face": {
+    "src": "assets/characters/kai/model.vrm",
+    "amount": 1.0,
+    "textures": true,
+    "sculpt": {
+     "face_len": 0.002,
+     "jaw": 0.01,
+     "chin_narrow": -0.12,
+     "eye_w": 1.05,
+     "eye_h": 0.95,
+     "eye_tilt": 3.0,
+     "cheek_fwd": 0.001,
+     "nose_bridge": 0.003,
+     "lower_lip": 0.0008,
+     "upper_lip": 0.0006,
+     "smirk": 0.1,
+     "skin_gain": [
+      1.012,
+      1.0,
+      0.985
+     ],
+     "skin_sat": 0.96,
+     "lip": [
+      "#d29a8c",
+      0.16,
+      0.6
+     ],
+     "liner": {
+      "thicken": 0,
+      "color": "#3a2618"
+     },
+     "makeup": {
+      "shadow": "#a88a76",
+      "alpha": 0.16,
+      "height": 0.7,
+      "outer": 0.25,
+      "outer_color": "#7e6250",
+      "lower": 0.05,
+      "lower_color": "#8a6c5a",
+      "lift": 0
+     }
+    },
+    "brow": "#7a5a32",
+    "brow_thicken": 6,
+    "brow_tilt": 2,
+    "lash": "#2e2016"
+   }
+  },
+  "yul_A029": {
+   "name": "YUL",
+   "base": "assets/characters/yul/outfits/stage.vrm",
+   "hair": {
+    "donor": "output/design_exploration/group_refine/donors/donor_m029.vrm",
+    "remove": [
+     "ID_Hair001.baked",
+     "ID_Groom"
+    ],
+    "colour_mat": "Hair_00_HAIR",
+    "gain": 1.0
+   },
+   "polish": {
+    "eye_scale": 1.0,
+    "eye_scale_y": 1.0,
+    "eye_radius_mul": 2.3,
+    "iris_scale": 0.9,
+    "vline": 0.0,
+    "chin_lift": 0.0,
+    "eyeshadow": 0.06,
+    "eyeshadow_rgb": [
+     0.85,
+     0.72,
+     0.66
+    ],
+    "lower_rgb": [
+     0.8,
+     0.66,
+     0.6
+    ],
+    "blush": 0.05,
+    "blush_rgb": [
+     0.92,
+     0.66,
+     0.6
+    ],
+    "lips": 0.12,
+    "lips_rgb": [
+     0.8,
+     0.52,
+     0.5
+    ],
+    "aegyo": 0.0,
+    "lip_gloss": 0.3,
+    "lid_glitter": 0.0,
+    "iris_amount": 0.5,
+    "iris_mode": "jewel2",
+    "highlight_mode": "jewel2",
+    "iris_depth": 1.0,
+    "pupil_scale": 0.97,
+    "pupil_core": 0.7,
+    "iris_rgb": [
+     1.0,
+     0.72,
+     0.3
+    ],
+    "eyeline_color": [
+     0.16,
+     0.1,
+     0.06
+    ],
+    "eyelash_color": [
+     0.14,
+     0.09,
+     0.05
+    ],
+    "iris_palette": {
+     "ring": "#2a1606",
+     "outer": "#7a4a12",
+     "mid": "#c08420",
+     "inner": "#6a3a10",
+     "glow": "#ffd070",
+     "gold": "#ffd98a",
+     "pupil": "#120a02"
+    }
+   },
+   "eye_refine": {
+    "lower_n": 0,
+    "iris_recess": 0.0012
+   },
+   "men_face": {
+    "src": "assets/characters/kai/model.vrm",
+    "amount": 1.0,
+    "textures": true,
+    "sculpt": {
+     "face_len": 0.002,
+     "jaw": 0.01,
+     "chin_narrow": -0.12,
+     "eye_w": 1.05,
+     "eye_h": 0.95,
+     "eye_tilt": 3.0,
+     "cheek_fwd": 0.001,
+     "nose_bridge": 0.003,
+     "lower_lip": 0.0008,
+     "upper_lip": 0.0006,
+     "smirk": 0.1,
+     "skin_gain": [
+      1.012,
+      1.0,
+      0.985
+     ],
+     "skin_sat": 0.96,
+     "lip": [
+      "#d29a8c",
+      0.16,
+      0.6
+     ],
+     "liner": {
+      "thicken": 0,
+      "color": "#3a2618"
+     },
+     "makeup": {
+      "shadow": "#a88a76",
+      "alpha": 0.16,
+      "height": 0.7,
+      "outer": 0.25,
+      "outer_color": "#7e6250",
+      "lower": 0.05,
+      "lower_color": "#8a6c5a",
+      "lift": 0
+     }
+    },
+    "brow": "#7a5a32",
+    "brow_thicken": 6,
+    "brow_tilt": 2,
+    "lash": "#2e2016"
+   }
+  },
+  "yul_A034": {
+   "name": "YUL",
+   "base": "assets/characters/yul/outfits/stage.vrm",
+   "hair": {
+    "donor": "output/design_exploration/group_refine/donors/donor_m034.vrm",
+    "remove": [
+     "ID_Hair001.baked",
+     "ID_Groom"
+    ],
+    "colour_mat": "Hair_00_HAIR",
+    "gain": 1.0
+   },
+   "polish": {
+    "eye_scale": 1.0,
+    "eye_scale_y": 1.0,
+    "eye_radius_mul": 2.3,
+    "iris_scale": 0.9,
+    "vline": 0.0,
+    "chin_lift": 0.0,
+    "eyeshadow": 0.06,
+    "eyeshadow_rgb": [
+     0.85,
+     0.72,
+     0.66
+    ],
+    "lower_rgb": [
+     0.8,
+     0.66,
+     0.6
+    ],
+    "blush": 0.05,
+    "blush_rgb": [
+     0.92,
+     0.66,
+     0.6
+    ],
+    "lips": 0.12,
+    "lips_rgb": [
+     0.8,
+     0.52,
+     0.5
+    ],
+    "aegyo": 0.0,
+    "lip_gloss": 0.3,
+    "lid_glitter": 0.0,
+    "iris_amount": 0.5,
+    "iris_mode": "jewel2",
+    "highlight_mode": "jewel2",
+    "iris_depth": 1.0,
+    "pupil_scale": 0.97,
+    "pupil_core": 0.7,
+    "iris_rgb": [
+     1.0,
+     0.72,
+     0.3
+    ],
+    "eyeline_color": [
+     0.16,
+     0.1,
+     0.06
+    ],
+    "eyelash_color": [
+     0.14,
+     0.09,
+     0.05
+    ],
+    "iris_palette": {
+     "ring": "#2a1606",
+     "outer": "#7a4a12",
+     "mid": "#c08420",
+     "inner": "#6a3a10",
+     "glow": "#ffd070",
+     "gold": "#ffd98a",
+     "pupil": "#120a02"
+    }
+   },
+   "eye_refine": {
+    "lower_n": 0,
+    "iris_recess": 0.0012
+   },
+   "men_face": {
+    "src": "assets/characters/kai/model.vrm",
+    "amount": 1.0,
+    "textures": true,
+    "sculpt": {
+     "face_len": 0.002,
+     "jaw": 0.01,
+     "chin_narrow": -0.12,
+     "eye_w": 1.05,
+     "eye_h": 0.95,
+     "eye_tilt": 3.0,
+     "cheek_fwd": 0.001,
+     "nose_bridge": 0.003,
+     "lower_lip": 0.0008,
+     "upper_lip": 0.0006,
+     "smirk": 0.1,
+     "skin_gain": [
+      1.012,
+      1.0,
+      0.985
+     ],
+     "skin_sat": 0.96,
+     "lip": [
+      "#d29a8c",
+      0.16,
+      0.6
+     ],
+     "liner": {
+      "thicken": 0,
+      "color": "#3a2618"
+     },
+     "makeup": {
+      "shadow": "#a88a76",
+      "alpha": 0.16,
+      "height": 0.7,
+      "outer": 0.25,
+      "outer_color": "#7e6250",
+      "lower": 0.05,
+      "lower_color": "#8a6c5a",
+      "lift": 0
+     }
+    },
+    "brow": "#7a5a32",
+    "brow_thicken": 6,
+    "brow_tilt": 2,
+    "lash": "#2e2016"
+   }
+  },
+  "yul_Ag020": {
+   "name": "YUL",
+   "base": "assets/characters/yul/outfits/stage.vrm",
+   "hair": {
+    "donor": "output/design_exploration/group_refine/donors/donor_m020.vrm",
+    "remove": [
+     "ID_Hair001.baked",
+     "ID_Groom"
+    ],
+    "colour_mat": "Hair_00_HAIR",
+    "gain": 1.0,
+    "sweep": {
+     "a0": 50,
+     "keep": 0.5,
+     "lift": 0.12,
+     "half_w": 0.04,
+     "fade_w": 0.03
+    }
+   },
+   "polish": {
+    "eye_scale": 1.0,
+    "eye_scale_y": 1.0,
+    "eye_radius_mul": 2.3,
+    "iris_scale": 0.9,
+    "vline": 0.0,
+    "chin_lift": 0.0,
+    "eyeshadow": 0.06,
+    "eyeshadow_rgb": [
+     0.85,
+     0.72,
+     0.66
+    ],
+    "lower_rgb": [
+     0.8,
+     0.66,
+     0.6
+    ],
+    "blush": 0.05,
+    "blush_rgb": [
+     0.92,
+     0.66,
+     0.6
+    ],
+    "lips": 0.12,
+    "lips_rgb": [
+     0.8,
+     0.52,
+     0.5
+    ],
+    "aegyo": 0.0,
+    "lip_gloss": 0.3,
+    "lid_glitter": 0.0,
+    "iris_amount": 0.5,
+    "iris_mode": "jewel2",
+    "highlight_mode": "jewel2",
+    "iris_depth": 1.0,
+    "pupil_scale": 0.97,
+    "pupil_core": 0.7,
+    "iris_rgb": [
+     1.0,
+     0.72,
+     0.3
+    ],
+    "eyeline_color": [
+     0.16,
+     0.1,
+     0.06
+    ],
+    "eyelash_color": [
+     0.14,
+     0.09,
+     0.05
+    ],
+    "iris_palette": {
+     "ring": "#2a1606",
+     "outer": "#7a4a12",
+     "mid": "#c08420",
+     "inner": "#6a3a10",
+     "glow": "#ffd070",
+     "gold": "#ffd98a",
+     "pupil": "#120a02"
+    }
+   },
+   "eye_refine": {
+    "lower_n": 0,
+    "iris_recess": 0.0012
+   },
+   "men_face": {
+    "src": "assets/characters/kai/model.vrm",
+    "amount": 1.0,
+    "textures": true,
+    "sculpt": {
+     "face_len": 0.002,
+     "jaw": 0.01,
+     "chin_narrow": -0.12,
+     "eye_w": 1.05,
+     "eye_h": 0.95,
+     "eye_tilt": 3.0,
+     "cheek_fwd": 0.001,
+     "nose_bridge": 0.003,
+     "lower_lip": 0.0008,
+     "upper_lip": 0.0006,
+     "smirk": 0.1,
+     "skin_gain": [
+      1.012,
+      1.0,
+      0.985
+     ],
+     "skin_sat": 0.96,
+     "lip": [
+      "#d29a8c",
+      0.16,
+      0.6
+     ],
+     "liner": {
+      "thicken": 0,
+      "color": "#3a2618"
+     },
+     "makeup": {
+      "shadow": "#a88a76",
+      "alpha": 0.16,
+      "height": 0.7,
+      "outer": 0.25,
+      "outer_color": "#7e6250",
+      "lower": 0.05,
+      "lower_color": "#8a6c5a",
+      "lift": 0
+     }
+    },
+    "brow": "#7a5a32",
+    "brow_thicken": 6,
+    "brow_tilt": 2,
+    "lash": "#2e2016"
+   }
+  },
+  "haeon_c": {
+   "name": "HAEON",
+   "base": "assets/characters/haeon/outfits/stage.vrm",
+   "hair": {
+    "donor": "output/design_exploration/group_refine/donors/donor_m030.vrm",
+    "remove": [
+     "ID_Hair001.baked",
+     "ID_Groom"
+    ],
+    "colour_mat": "Hair_00_HAIR",
+    "gain": 1.0
+   },
+   "polish": {
+    "eye_scale": 1.0,
+    "eye_scale_y": 1.0,
+    "eye_radius_mul": 2.3,
+    "iris_scale": 1.02,
+    "vline": 0.0,
+    "chin_lift": 0.0,
+    "eyeshadow": 0.12,
+    "eyeshadow_rgb": [
+     0.85,
+     0.72,
+     0.66
+    ],
+    "lower_rgb": [
+     0.8,
+     0.66,
+     0.6
+    ],
+    "blush": 0.06,
+    "blush_rgb": [
+     0.92,
+     0.66,
+     0.6
+    ],
+    "lips": 0.22,
+    "lips_rgb": [
+     0.8,
+     0.52,
+     0.5
+    ],
+    "aegyo": 0.0,
+    "lip_gloss": 0.15,
+    "lid_glitter": 0.0,
+    "iris_amount": 0.5,
+    "iris_mode": "jewel2",
+    "highlight_mode": "jewel2",
+    "iris_depth": 1.0,
+    "pupil_scale": 0.97,
+    "pupil_core": 0.7,
+    "iris_rgb": [
+     0.8,
+     0.5,
+     0.3
+    ],
+    "eyeline_color": [
+     0.08,
+     0.05,
+     0.04
+    ],
+    "eyelash_color": [
+     0.06,
+     0.04,
+     0.03
+    ],
+    "iris_palette": {
+     "ring": "#1a0d07",
+     "outer": "#4a2614",
+     "mid": "#7a4222",
+     "inner": "#3a1d0e",
+     "glow": "#d89a5e",
+     "gold": "#e0b070",
+     "pupil": "#0a0503"
+    }
+   },
+   "eye_refine": {
+    "lower_n": 0,
+    "iris_recess": 0.0012
+   },
+   "men_face": {
+    "mouth_from": "assets/sources/hairsample_male.vrm"
+   }
+  },
+  "yul_dbg_face": {
+   "name": "YUL",
+   "base": "assets/characters/yul/outfits/stage.vrm",
+   "hair": {
+    "donor": "output/design_exploration/group_refine/donors/donor_m020.vrm",
+    "remove": [
+     "ID_Hair001.baked",
+     "ID_Groom"
+    ],
+    "colour_mat": "Hair_00_HAIR",
+    "gain": 1.0
+   },
+   "men_face": {
+    "src": "assets/characters/kai/model.vrm",
+    "amount": 1.0,
+    "textures": true,
+    "sculpt": {
+     "face_len": 0.002,
+     "jaw": 0.01,
+     "chin_narrow": -0.12,
+     "eye_w": 1.05,
+     "eye_h": 0.95,
+     "eye_tilt": 3.0,
+     "cheek_fwd": 0.001,
+     "nose_bridge": 0.003,
+     "lower_lip": 0.0008,
+     "upper_lip": 0.0006,
+     "smirk": 0.1,
+     "skin_gain": [
+      1.012,
+      1.0,
+      0.985
+     ],
+     "skin_sat": 0.96,
+     "lip": [
+      "#d29a8c",
+      0.16,
+      0.6
+     ],
+     "liner": {
+      "thicken": 0,
+      "color": "#3a2618"
+     },
+     "makeup": {
+      "shadow": "#a88a76",
+      "alpha": 0.16,
+      "height": 0.7,
+      "outer": 0.25,
+      "outer_color": "#7e6250",
+      "lower": 0.05,
+      "lower_color": "#8a6c5a",
+      "lift": 0
+     }
+    },
+    "brow": "#7a5a32",
+    "brow_thicken": 6,
+    "brow_tilt": 2,
+    "lash": "#2e2016"
+   }
+  },
+  "yul_dbg_xfer": {
+   "name": "YUL",
+   "base": "assets/characters/yul/outfits/stage.vrm",
+   "hair": {
+    "donor": "output/design_exploration/group_refine/donors/donor_m020.vrm",
+    "remove": [
+     "ID_Hair001.baked",
+     "ID_Groom"
+    ],
+    "colour_mat": "Hair_00_HAIR",
+    "gain": 1.0
+   },
+   "men_face": {
+    "src": "assets/characters/kai/model.vrm",
+    "amount": 1.0,
+    "textures": true,
+    "brow": "#7a5a32",
+    "brow_thicken": 6,
+    "brow_tilt": 2,
+    "lash": "#2e2016"
+   }
+  }
+ }
+}

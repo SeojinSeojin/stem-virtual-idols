@@ -168,7 +168,8 @@ async function simulate(seqName, tStart, tEnd, camFn, onFrame) {
     const t = i / fps;
     camFn(t);
     const pose = idol.choreo.pose(t, { E: 0.7, portrait: false });
-    pose.expr = { ...(pose.expr || {}), ...singMouth(t, spec.sing || []), blink: L.forceBlink ?? idol.blinkAt(t) };
+    pose.expr = L.forceExpr ? { ...L.forceExpr, blink: L.forceExpr.blink ?? L.forceBlink ?? 0 }   // validation: exact expression
+      : { ...(pose.expr || {}), ...singMouth(t, spec.sing || []), blink: L.forceBlink ?? idol.blinkAt(t) };
     pose.look = lookTarget();
     idol.apply(pose, i === 0 ? 1 / fps : 1 / fps);
     idol.root.updateMatrixWorld(true);
@@ -228,6 +229,7 @@ window.LAB = {
   async still(shotIdx, { image = true, bake = false } = {}) {
     const st = L.spec.stills, shot = st.shots[shotIdx];
     L.forceBlink = shot.blink ?? null;   // validation shots: closed / lowered lids
+    L.forceExpr = shot.expr ?? null;     // validation shots: smile / visemes (replaces the choreography's face)
     let res = {};
     await simulate(st.seq, st.t, st.t, () => { placeCam(camFrom(shot, L.idol), shot, shot.dist); }, (t) => {
       placeCam(camFrom(shot, L.idol), shot, shot.dist); // final framing from the settled pose

@@ -31,9 +31,11 @@ def _skin_height(g, me, P):
     return float(P[I, 1].max() - P[I, 1].min())
 
 
-def transfer(g, src_path, copy_textures=True, log=print, amount=1.0, texture_keys=None):
+def transfer(g, src_path, copy_textures=True, log=print, amount=1.0, texture_keys=None, same_topology=False):
     """amount < 1 blends between the destination and source face (geometry and morphs); texture_keys, if given,
-    copies only the face materials whose name contains one of these keys (e.g. ['EyeIris', 'FaceEyelash'])."""
+    copies only the face materials whose name contains one of these keys (e.g. ['EyeIris', 'FaceEyelash']).
+    same_topology=True pairs vertices by index when both faces have the same vertex order (off by default so
+    existing production builds stay byte-identical)."""
     src = GLB(src_path)
     med, nd = _face(g); mes, ns = _face(src)
     Pd, Nd, UVd, *_ = prim_geometry(g, med['primitives'][0])
@@ -50,6 +52,10 @@ def transfer(g, src_path, copy_textures=True, log=print, amount=1.0, texture_key
         d, j = cKDTree(UVs[Ib]).query(UVd[Ia])
         ok = (d < 1e-4) & (mp[Ia] < 0)
         mp[Ia[ok]] = Ib[j[ok]]
+    if same_topology and len(Pd) == len(Ps) and np.abs(UVd - UVs).max() < 1e-6:
+        # identical vertex order (e.g. two M00 faces): pair by index. UV matching alone is ambiguous where UVs are
+        # shared (160 of the 384 mouth vertices: upper/lower teeth) and scrambles the teeth into shards.
+        mp = np.arange(len(Pd))
     hit = mp >= 0
     Pt = (Ps - Hs) * k + Hd                                        # source face in destination head space
     D = np.zeros_like(Pd)
