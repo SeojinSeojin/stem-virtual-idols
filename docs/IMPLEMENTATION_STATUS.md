@@ -227,3 +227,7 @@ Evidence paths are under `output/01-backpropagation/` and `output/02-attention/`
 ## SEOL HairSet 024 follow-up
 
 Main at `ae4f010` retains HairSet 004 and sapphire irises as the interim production look. The SEOL-only follow-up uses the owner-selected HairSet 024 and the archived green-iris candidate. In the isolated follow-up worktree, the character studio rendered and we inspected 30 frames covering the main model and all four outfits, with front, three-quarter, side, full-body, blink and ee poses. Full-motion QA and approval of the complete look are pending. The private `seol-final-candidate-20261209` release stores the candidate VRMs, pinned hair donor, archive SHA-256, archive inventory and studio review sheet.
+
+## PRISM group teaser recovery
+
+The isolated production checkout restores the promoted SEOL, BOMI, HAEON and YUL models and wardrobes by byte checksum. See [PRISM recovery](../productions/prism/RECOVERY.md). Cast appearance, framing, and motion remain pending rendered review.
