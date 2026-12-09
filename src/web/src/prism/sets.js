@@ -64,6 +64,17 @@ export function buildSets(scene, width, height) {
     bevelPanel(groups.crystal, i % 2 ? silver : whiteLight, x - 0.33, 1.9, -3.59, 0.023, 4.4, 0, 0.23);
   }
 
+  const floorPortrait = new THREE.Group();
+  groups.crystal.add(floorPortrait);
+  box(floorPortrait, silk('#e6e8f2'), [1.78, 0.035, 2.70], [0, 0.015, 0.65], 0.017);
+  box(floorPortrait, silk('#b9c4df'), [0.43, 0.083, 0.36], [-0.29, 0.056, -0.14], 0.039)
+    .rotation.y = -0.09;
+  box(floorPortrait, silk('#e7c4d1'), [0.43, 0.083, 0.36], [0.29, 0.056, -0.14], 0.039)
+    .rotation.y = 0.09;
+
+  box(floorPortrait, silk('#ded6e8'), [1.45, 0.065, 1.45], [0, 0.24, 1.27], 0.031)
+    .rotation.y = -0.045;
+
   const lounge = groups.lounge;
   const pinkPlaster = standard('#bc839f', 0.62);
   for (let i = -4; i <= 4; i++) {
@@ -162,13 +173,17 @@ export function buildSets(scene, width, height) {
         rim.color.set(palette.rim);
         vanity.visible = active === 'mirror';
       }
+      floorPortrait.visible = shot.action === 'skyRecline';
       loungeSofa.visible = ['sofa', 'groupSofa'].includes(shot.action);
       darkSeat.visible = shot.framing === 'seat';
     },
     floorShadows(marks) {
       shadows.forEach((shadow, i) => {
         shadow.visible = i < marks.length && !marks[i].seated;
-        if (shadow.visible) shadow.position.set(marks[i].x, 0.005, marks[i].z);
+        if (shadow.visible) {
+          shadow.position.set(marks[i].x, marks[i].reclining ? 0.033 : 0.005, marks[i].z);
+          shadow.scale.set(marks[i].reclining ? 0.71 : 1, marks[i].reclining ? 2.8 : 1, 1);
+        }
       });
     },
   };

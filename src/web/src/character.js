@@ -248,10 +248,10 @@ export class Idol {
     // arms IK (targets relative to current shoulder position in char-local axes)
     for (const side of ['L', 'R']) {
       const S = side === 'L' ? 'left' : 'right';
-      const walkArm = pose.walkArms?.[side];
-      if (walkArm) {
-        this.setBoneEuler(S + 'UpperArm', walkArm.upper);
-        this.setBoneEuler(S + 'LowerArm', walkArm.lower);
+      const authoredArm = pose.armPose?.[side];
+      if (authoredArm) {
+        this.setBoneEuler(S + 'UpperArm', authoredArm.upper);
+        this.setBoneEuler(S + 'LowerArm', authoredArm.lower);
       } else {
         const sh = this.b(S + 'UpperArm').getWorldPosition(V());
         let rel = side === 'L' ? pose.hl : pose.hr;
@@ -291,7 +291,7 @@ export class Idol {
         if (behind > 0.5) this.qaShoulder = (this.qaShoulder || 0) + 1;
       }
       // wrist: slight natural bend
-      this.setBoneEuler(S + 'Hand', [0, 0, (side === 'L' ? -1 : 1) * (walkArm ? 0.035 : (pose.wrist || 0.1))]);
+      this.setBoneEuler(S + 'Hand', [0, 0, (side === 'L' ? -1 : 1) * (authoredArm ? 0.035 : (pose.wrist || 0.1))]);
       this.handShape(S, side === 'L' ? pose.hsL : pose.hsR);
     }
     // legs IK to planted feet

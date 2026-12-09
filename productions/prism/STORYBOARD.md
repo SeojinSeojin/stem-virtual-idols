@@ -6,14 +6,14 @@ All cuts, aspect-specific lenses, action cues and cast changes live in [shots.js
 
 | Frames | Sequence | Picture direction |
 |---|---|---|
-| 0–70 | Opening montage | Four rapid beauty portraits. Crystal highlights, rose light, midnight blue and champagne amber. |
-| 71–182 | SEOL | Mirror preparation, over-the-shoulder profile and a gradual smile. A longer silhouette shot carries her name. |
-| 183–294 | BOMI | A cheek-side peace sign, flower pose, soft closed-eye smile and a pink editorial portrait. |
-| 295–420 | HAEON | Seated portrait, separate side profile and a warm eye-level close-up. End with his full-length reveal. |
-| 421–539 | YUL | Amber iris detail, mirror preparation, a deliberate turn and full-length editorial pose. |
-| 540–665 | SEOL and BOMI | Shoulder-level approach, exchanged looks, a shared mirror and a playful matching pose. |
-| 666–777 | HAEON and YUL | Sofa portrait, close shoulder composition, glance and side-by-side fashion walk. |
-| 778–930 | Group montage | Sofa campaign composition, separate reaction inserts, runway and a four-member full-length shot. |
+| 0–52 | Opening montage | Four fast beauty portraits ending with a push into YUL’s centered amber eyes. |
+| 53–140 | SEOL | Reflective thinking gesture, ponytail profile and an elegant walk with her name. |
+| 141–217 | BOMI | A cheek-side peace sign, flower pose, closed-eye smile and a pink editorial portrait. |
+| 218–308 | HAEON | A seated portrait, side profile, warm close-up and a short walk. |
+| 309–406 | YUL | Amber-eye close-up, slow turn and two relaxed fashion portraits. |
+| 407–570 | SEOL and BOMI | A closer glance, overhead floor portraits with BOMI reaching up, then a playful contrast between BOMI’s peace sign and SEOL’s thinking pose. |
+| 571–728 | HAEON and YUL | Sofa portrait, close shoulder composition, glance and side-by-side fashion walk. |
+| 729–930 | Group montage | Sofa campaign composition, reaction inserts, runway and a four-member full-length shot. |
 | 931–1019 | Final portrait | Hold the distinct group expressions through a measured dolly-in. Reveal STEM POP at frame 994, on the last detected accent. |
 
 In portrait, stagger the group in depth and tighten the vertical arrangement. Favor stacked heads in pairs, hold face sharpness and reserve room below the final faces for the wordmark. Landscape keeps the pairs readable as adjacent silhouettes.

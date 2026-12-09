@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { loadIdol } from '../character.js';
-import { blocking, ease, poseFor, radians } from './acting.js';
+import { blocking, ease, poseFor, radians, walkDistance } from './acting.js';
 import { buildSets } from './sets.js';
 
 const mix = THREE.MathUtils.lerp;
@@ -80,7 +80,19 @@ export class Prism {
       gaze.updateMatrixWorld();
       const previous = idol.qaShoulder || 0;
       const previousClamp = idol.qaArm || 0;
-      idol.apply(poseFor(idol, mark, shot, index, time, u, gaze), dt);
+      const pose = poseFor(idol, mark, shot, index, time, u, gaze);
+      if (shot.action === 'skyRecline') {
+        // Pose and step the VRM in its upright rig space, then stage it along the studio floor.
+        gaze.position.set(mark.x + (id === 'seol' ? 0.22 : -0.24), idol.rest.head.y + 0.30, 3);
+        gaze.updateMatrixWorld();
+      }
+      idol.apply(pose, dt);
+      if (shot.action === 'skyRecline') {
+        idol.root.rotation.x = -Math.PI / 2;
+        idol.root.position.y = id === 'seol' ? 0.16 : 0.155;
+        idol.root.position.z = idol.rest.head.y - 0.12;
+        idol.root.updateMatrixWorld(true);
+      }
       if ((idol.qaArm || 0) > previousClamp) {
         const counts = (s.qa.armLimitedByMove ||= {});
         counts[shot.action] = (counts[shot.action] || 0) + idol.qaArm - previousClamp;
@@ -89,8 +101,21 @@ export class Prism {
         (s.qa.shoulderTimes ||= []).push([+time.toFixed(3), id, shot.action]);
       }
     });
+    if (shot.centerEyes && !s.cfg.camOverride) {
+      const idol = s.idols[shot.cast[0]];
+      const left = idol.b('leftEye');
+      const right = idol.b('rightEye');
+      if (left && right) {
+        const center = left.getWorldPosition(new THREE.Vector3()).lerp(right.getWorldPosition(new THREE.Vector3()), 0.5);
+        center.add(new THREE.Vector3(-0.012, -0.013, 0));
+        s.camera.lookAt(center);
+      }
+    }
     this.sets.floorShadows(shot.cast.map((id, i) => ({
-      ...marks[i], x: s.idols[id].root.position.x, z: s.idols[id].root.position.z,
+      ...marks[i],
+      x: s.idols[id].root.position.x,
+      z: shot.action === 'skyRecline' ? 0.25 : s.idols[id].root.position.z,
+      reclining: shot.action === 'skyRecline',
     })));
     s.bloom.strength = shot.set === 'crystal' ? 0.12 : 0.21;
     s.bloom.threshold = 0.98;
@@ -99,6 +124,22 @@ export class Prism {
   placeCamera(shot, marks, vertical, u, time) {
     const s = this.state;
     const cam = { ...shot[vertical ? 'vertical' : 'landscape'], ...s.cfg.camOverride };
+    s.camera.up.set(0, 1, 0);
+    if (shot.action === 'skyRecline') {
+      s.camera.up.set(0, 0, -1);
+      s.camera.fov = cam.fov;
+      s.camera.updateProjectionMatrix();
+      const pitch = radians(cam.elevation);
+      const yaw = radians(cam.azimuth);
+      const distance = cam.distance - 0.07 * ease(u);
+      const centerDepth = shot.id === 'P22' ? -0.13 : -0.20;
+      const focus = new THREE.Vector3(0, 0.16, centerDepth + (vertical ? 0.07 : 0));
+      const position = focus.clone().add(new THREE.Vector3(Math.sin(yaw) * Math.cos(pitch),
+        Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch)).multiplyScalar(distance));
+      s.camera.position.copy(position);
+      s.camera.lookAt(focus);
+      return position;
+    }
     const heights = shot.cast.map((id, i) => {
       const idol = s.idols[id];
       return idol.rest.head.y + (marks[i].seated ? 0.47 - idol.rest.hips.y : -0.043);
@@ -112,8 +153,8 @@ export class Prism {
       pair: face - 0.12, pairFace: face + 0.075, pairFull: 0.87,
       group: face - 0.16, groupFull: 0.86, hero: face - (vertical ? 0.06 : 0.13),
     };
-    center.y = targetHeight[shot.framing];
-    if (shot.action === 'runway') center.z += 0.43 * (time - shot.start / 30) - 0.20;
+    center.y = targetHeight[shot.framing] + (cam.heightOffset ?? 0);
+    if (shot.action === 'runway') center.z += walkDistance(time - shot.start / 30 + 0.05 * (marks.length - 1));
     if (shot.framing === 'mirror' || shot.action === 'mirrorPair') {
       center.x = shot.cast.length === 1 ? -0.15 : -0.03;
       center.z = -0.66;
@@ -121,7 +162,7 @@ export class Prism {
     if (Array.isArray(cam.target)) center.set(...cam.target);
     const lensYaw = radians((cam.az ?? cam.azimuth) + cam.move * ease(u));
     const pitch = radians(cam.el ?? cam.elevation);
-    const distance = (cam.dist ?? cam.distance) * mix(1.025, shot.framing === 'hero' ? 0.91 : 0.98, ease(u));
+    const distance = (cam.dist ?? cam.distance) * mix(1.025, cam.endScale ?? (shot.framing === 'hero' ? 0.91 : 0.98), ease(u));
     const position = center.clone().add(new THREE.Vector3(Math.sin(lensYaw) * Math.cos(pitch),
       Math.sin(pitch), Math.cos(lensYaw) * Math.cos(pitch)).multiplyScalar(distance));
     if (shot.framing === 'mirror' || shot.action === 'mirrorPair') position.x += vertical ? 0.39 : 0.53;
