@@ -562,7 +562,7 @@
       "framing": "skyRecline",
       "action": "skyRecline",
       "expression": "cool",
-      "direction": "YUL reclines with one hand beside his hair and holds a quiet gaze for his name reveal",
+      "direction": "YUL reclines on grass-green ground with one hand beside his hair",
       "landscape": {
         "distance": 1.33,
         "azimuth": 157,
@@ -675,20 +675,22 @@
       "framing": "skyRecline",
       "action": "skyRecline",
       "expression": "soft",
-      "direction": "Closer overhead view follows their eyes as BOMI\u2019s hand settles",
+      "direction": "SEOL and BOMI turn on their pillows, exchange smiles and fill the frame during a slow push-in",
       "landscape": {
         "distance": 1.34,
         "azimuth": 163,
         "move": 0,
         "fov": 35,
-        "elevation": 79
+        "elevation": 79,
+        "endScale": 0.85
       },
       "vertical": {
         "distance": 2.19,
         "azimuth": 174,
         "move": 0,
         "fov": 34,
-        "elevation": 82
+        "elevation": 82,
+        "endScale": 0.9
       },
       "faces": {
         "seol": {
@@ -697,7 +699,7 @@
         },
         "bomi": {
           "from": "curious",
-          "to": "closedSmile"
+          "to": "smile"
         }
       }
     },
@@ -778,7 +780,7 @@
       "framing": "pairFace",
       "action": "chinSupport",
       "expression": "warm",
-      "direction": "YUL lightly holds HAEON\u2019s chin as they meet each other\u2019s eyes",
+      "direction": "YUL leans toward HAEON and gently takes his chin with his left hand",
       "landscape": {
         "distance": 1.4,
         "azimuth": -21,
@@ -842,25 +844,27 @@
         "yul"
       ],
       "set": "midnight",
-      "framing": "pairFull",
-      "action": "runway",
-      "expression": "warm",
-      "direction": "HAEON and YUL walk side by side",
+      "framing": "pair",
+      "action": "fanWave",
+      "expression": "smile",
+      "direction": "HAEON and YUL stand close and give the fans one small, staggered wave",
       "landscape": {
-        "distance": 3.43,
-        "azimuth": 10,
-        "move": -5,
-        "fov": 32,
-        "elevation": 8,
-        "endScale": 0.94
+        "distance": 1.65,
+        "azimuth": -13,
+        "move": 18,
+        "fov": 29,
+        "elevation": 7,
+        "heightOffset": -0.06,
+        "endScale": 0.89
       },
       "vertical": {
-        "distance": 3.92,
-        "azimuth": 7.199999999999999,
-        "move": -3.25,
-        "fov": 34,
-        "elevation": 9,
-        "endScale": 0.96
+        "distance": 2.34,
+        "azimuth": -9,
+        "move": 13,
+        "fov": 31,
+        "elevation": 8,
+        "heightOffset": -0.13,
+        "endScale": 0.93
       }
     },
     {
@@ -962,23 +966,27 @@
         "yul"
       ],
       "set": "crystal",
-      "framing": "groupFull",
-      "action": "runway",
+      "framing": "group",
+      "action": "groupSlide",
       "expression": "soft",
-      "direction": "Four-member runway",
+      "direction": "Four members hold individual poses while the camera slides laterally past the lineup",
       "landscape": {
-        "distance": 4.6,
-        "azimuth": -7,
-        "move": 5,
-        "fov": 31,
-        "elevation": 9
+        "distance": 3.28,
+        "azimuth": 0,
+        "move": 0,
+        "truck": 1.08,
+        "fov": 32,
+        "elevation": 9,
+        "endScale": 0.98
       },
       "vertical": {
-        "distance": 4.7,
-        "azimuth": -5.04,
-        "move": 3.25,
-        "fov": 34,
-        "elevation": 10
+        "distance": 4.21,
+        "azimuth": 0,
+        "move": 0,
+        "truck": 0.64,
+        "fov": 40,
+        "elevation": 9,
+        "endScale": 1
       }
     },
     {

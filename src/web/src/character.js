@@ -250,6 +250,7 @@ export class Idol {
       const S = side === 'L' ? 'left' : 'right';
       const authoredArm = pose.armPose?.[side];
       const contact = pose.handContact?.side === side ? pose.handContact : null;
+      const greeting = pose.greetingHand?.side === side ? pose.greetingHand : null;
       if (authoredArm) {
         this.setBoneEuler(S + 'UpperArm', authoredArm.upper);
         this.setBoneEuler(S + 'LowerArm', authoredArm.lower);
@@ -297,20 +298,23 @@ export class Idol {
       }
       // wrist: slight natural bend
       this.setBoneEuler(S + 'Hand', [0, 0, (side === 'L' ? -1 : 1) * (authoredArm ? (authoredArm.wrist ?? 0.035) : (pose.wrist || 0.1))]);
-      if (contact) {
+      const aim = contact || greeting;
+      if (aim) {
         const hand = this.b(S + 'Hand');
         const fingerAxis = this.b(S + 'MiddleProximal').position.clone().normalize();
         const localSide = fingerAxis.clone().cross(new THREE.Vector3(0, -1, 0)).normalize();
         const localUp = localSide.clone().cross(fingerAxis);
         const forearm = hand.getWorldPosition(V()).sub(this.b(S + 'LowerArm').getWorldPosition(V())).normalize();
-        const bend = forearm.angleTo(contact.fingers);
-        const desired = new THREE.Quaternion().setFromUnitVectors(forearm, contact.fingers);
-        const worldAxis = forearm.applyQuaternion(new THREE.Quaternion().slerp(desired, Math.min(1, 0.35 / bend)));
-        const worldSide = worldAxis.clone().cross(new THREE.Vector3(0, 1, 0)).normalize();
+        const bend = forearm.angleTo(aim.fingers);
+        const desired = new THREE.Quaternion().setFromUnitVectors(forearm, aim.fingers);
+        const worldAxis = forearm.applyQuaternion(new THREE.Quaternion().slerp(desired, Math.min(1, (greeting ? 0.44 : 0.35) / bend)));
+        const worldSide = worldAxis.clone().cross(aim.palm ?? new THREE.Vector3(0, 1, 0)).normalize();
         const worldUp = worldSide.clone().cross(worldAxis);
         const basis = new THREE.Matrix4().makeBasis(worldAxis, worldUp, worldSide)
           .multiply(new THREE.Matrix4().makeBasis(fingerAxis, localUp, localSide).transpose());
-        this.orientEnd(S + 'Hand', new THREE.Quaternion().setFromRotationMatrix(basis));
+        const orientation = new THREE.Quaternion().setFromRotationMatrix(basis);
+        if (greeting) orientation.copy(hand.getWorldQuaternion(new THREE.Quaternion()).slerp(orientation, greeting.weight));
+        this.orientEnd(S + 'Hand', orientation);
       }
       this.handShape(S, side === 'L' ? pose.hsL : pose.hsR);
     }
