@@ -190,5 +190,38 @@
       529
     ],
     "title_frame": 994
+  },
+  "latest_revision": {
+    "render_source": "f741eb062c46927aa3ce4fd9394d76879360ac7f",
+    "cache_key": "23be4f53bb",
+    "preview_assets": [
+      "prism-preview-horizontal-latest.mp4",
+      "prism-preview-vertical-latest.mp4"
+    ],
+    "master_assets": [
+      "prism_horizontal_latest.mp4",
+      "prism_vertical_latest.mp4"
+    ],
+    "source_chunks": [
+      {
+        "from_frame": 0,
+        "to_frame_exclusive": 240,
+        "source_revision": "7020193",
+        "cache_key": "d37c18ed3f"
+      },
+      {
+        "from_frame": 240,
+        "to_frame_exclusive": 960,
+        "source_revision": "f741eb062c46927aa3ce4fd9394d76879360ac7f"
+      },
+      {
+        "from_frame": 960,
+        "to_frame_exclusive": 1020,
+        "source_revision": "c2474c19614e0c953ba77ea5ca01d491d2c43fe1"
+      }
+    ],
+    "opening_montage_end_frame": 53,
+    "solo_introductions_end_frame": 407,
+    "title_frame": 994
   }
 }
