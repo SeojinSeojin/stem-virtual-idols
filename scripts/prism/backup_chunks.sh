@@ -1,10 +1,12 @@
 #!/usr/bin/env bash
-# Copy complete, atomically named chunks to private releases. Run serially with other manifest writers.
+# Copy complete, atomically named chunks to private releases.
 source "$(dirname "$0")/../_common.sh"
 cd "$ROOT"
 tag=prism-group-teaser-20261209
 shopt -s nullglob
 mkdir -p backups/prism-chunks
+exec 9>backups/.prism-release.lock
+flock 9
 for dir in output/00-debut/chunks_prism_*; do
   files=()
   for chunk in "$dir"/chunk_*.mp4; do
