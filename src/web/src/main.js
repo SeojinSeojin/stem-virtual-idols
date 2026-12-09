@@ -20,6 +20,7 @@ import { Spectacle } from './spectacle.js';
 import { ATTN_PANELS } from './hud_attn.js';
 import { TokenWorld } from './tokenworld.js';
 import { SongWorld, SONG_PANELS } from './songworld.js';
+import { Prism } from './prism/prism.js';
 Object.assign(PANELS, ATTN_PANELS, SONG_PANELS);
 
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
@@ -53,13 +54,9 @@ async function init(cfg) {
   S.Q = { ...(QUALITY[cfg.quality || 'legacy'] || QUALITY.legacy), ...(cfg.qualityOverride || {}) };
   const song = cfg.song;
   await document.fonts.load(`700 40px Pretendard`); await document.fonts.load(`800 40px Pretendard`); await document.fonts.load(`500 40px Pretendard`); await document.fonts.load(`600 40px Pretendard`);
-  [S.beats, S.cues, S.sb, S.castAll, S.cast, S.events] = await Promise.all([
-    j(`/songs/${song}/beats.json`), j(`/output/${song}/cues.json`), j(`/songs/${song}/storyboard.json`), j('/assets/cast.json'), j(`/songs/${song}/cast.json`), j(`/songs/${song}/events.json`),
-  ]);
+  const prism = song === '00-debut';
+  S.prism = null;
   S.qa = { camClamped: 0, armLimited: 0, frames: 0 };
-  // environment clock: almost freezes during musical pauses (suspended particles), normal otherwise
-  { const ev = S.events.events, N = Math.ceil((S.beats.duration + 2) * 100); S.envClock = new Float32Array(N + 1); let acc = 0;
-    for (let i = 0; i <= N; i++) { const tt = i / 100; const pz = ev.find((e) => (e.type === 'pause' || e.type === 'stop') && tt >= e.t && tt < (e.end ?? e.t + 1.5)); acc += (pz ? 0.1 : 1) / 100; S.envClock[i] = acc; } }
   // renderer
   const canvas = document.createElement('canvas');
   S.renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', preserveDrawingBuffer: true });
@@ -69,22 +66,6 @@ async function init(cfg) {
   S.scene = new THREE.Scene();
   S.camera = new THREE.PerspectiveCamera(35, W / H, 0.05, 900);
   S.scene.add(S.camera);
-  S.world = buildWorld(S.scene);
-  S.env = new Environment(S.scene);
-  // set pieces for the rotating sets
-  S.setP = {};
-  S.setP.cove = new THREE.Mesh(new THREE.CircleGeometry(70, 96), new THREE.MeshStandardMaterial({ color: '#f4f1f8', roughness: 0.42, metalness: 0.0 }));
-  S.setP.cove.rotation.x = -Math.PI / 2; S.setP.cove.position.y = 0.002; S.scene.add(S.setP.cove);
-  const radial = (() => { const cv = document.createElement('canvas'); cv.width = cv.height = 128; const g = cv.getContext('2d'); const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(cv); })();
-  S.setP.shadows = {};
-  S.setP.pool = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: radial, color: new THREE.Color('#ffd6ea').multiplyScalar(0.9), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false }));
-  S.setP.pool.rotation.x = -Math.PI / 2; S.setP.pool.position.y = 0.01; S.setP.pool.scale.setScalar(5); S.scene.add(S.setP.pool);
-  S.setP.cone = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 2.6, 16, 32, 1, true), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, toneMapped: false,
-    uniforms: { col: { value: new THREE.Color('#ffe2f0') } }, vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
-    fragmentShader: 'varying vec2 vUv; uniform vec3 col; void main(){ float a = pow(clamp(1.0 - vUv.y, 0.0, 1.0), 2.4) * 0.045; gl_FragColor = vec4(col*a, 1.0);}' }));
-  S.scene.add(S.setP.cone);
-  S.setP.walls = [0, 1, 2].map((i) => { const h = new Holo(1024, 640, 5.2); h.mesh.position.set(-6.5 + i * 6.5, 3.2, -6 + Math.abs(i - 1) * 1.6); h.mesh.rotation.y = (1 - i) * 0.45; S.scene.add(h.mesh); return h; });
-  S.fx = new FX(S.scene);
   // Selective bloom (threejs-postprocessing skill): performers are painted black in a bloom-only pass,
   // so skin/costumes never glow and their silhouettes occlude glow behind them; the clean scene is then
   // mixed with the bloom texture. Shallow depth of field (BokehPass) is enabled on close shots only.
@@ -116,6 +97,42 @@ async function init(cfg) {
   S.out = document.createElement('canvas'); S.out.width = W; S.out.height = H;
   S.ctx = S.out.getContext('2d', { willReadFrequently: true });
   document.body.appendChild(S.out);
+  if (prism) {
+    const timeline = await j('/productions/prism/shots.json');
+    S.beats = { duration: timeline.frames / timeline.fps };
+    S.prism = new Prism(S, timeline);
+    await S.prism.load();
+    S.roleOf = Object.fromEntries(Object.keys(S.wardrobe).map((id) => [id, id]));
+  } else {
+    await initSong(cfg);
+  }
+  return finishInit(cfg);
+}
+
+async function initSong(cfg) {
+  const { song } = cfg;
+  [S.beats, S.cues, S.sb, S.castAll, S.cast, S.events] = await Promise.all([
+    j(`/songs/${song}/beats.json`), j(`/output/${song}/cues.json`), j(`/songs/${song}/storyboard.json`), j('/assets/cast.json'), j(`/songs/${song}/cast.json`), j(`/songs/${song}/events.json`),
+  ]);
+  // environment clock: almost freezes during musical pauses (suspended particles), normal otherwise
+  { const ev = S.events.events, N = Math.ceil((S.beats.duration + 2) * 100); S.envClock = new Float32Array(N + 1); let acc = 0;
+    for (let i = 0; i <= N; i++) { const tt = i / 100; const pz = ev.find((e) => (e.type === 'pause' || e.type === 'stop') && tt >= e.t && tt < (e.end ?? e.t + 1.5)); acc += (pz ? 0.1 : 1) / 100; S.envClock[i] = acc; } }
+  S.world = buildWorld(S.scene);
+  S.env = new Environment(S.scene);
+  // set pieces for the rotating sets
+  S.setP = {};
+  S.setP.cove = new THREE.Mesh(new THREE.CircleGeometry(70, 96), new THREE.MeshStandardMaterial({ color: '#f4f1f8', roughness: 0.42, metalness: 0.0 }));
+  S.setP.cove.rotation.x = -Math.PI / 2; S.setP.cove.position.y = 0.002; S.scene.add(S.setP.cove);
+  const radial = (() => { const cv = document.createElement('canvas'); cv.width = cv.height = 128; const g = cv.getContext('2d'); const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(cv); })();
+  S.setP.shadows = {};
+  S.setP.pool = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: radial, color: new THREE.Color('#ffd6ea').multiplyScalar(0.9), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false }));
+  S.setP.pool.rotation.x = -Math.PI / 2; S.setP.pool.position.y = 0.01; S.setP.pool.scale.setScalar(5); S.scene.add(S.setP.pool);
+  S.setP.cone = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 2.6, 16, 32, 1, true), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, toneMapped: false,
+    uniforms: { col: { value: new THREE.Color('#ffe2f0') } }, vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
+    fragmentShader: 'varying vec2 vUv; uniform vec3 col; void main(){ float a = pow(clamp(1.0 - vUv.y, 0.0, 1.0), 2.4) * 0.045; gl_FragColor = vec4(col*a, 1.0);}' }));
+  S.scene.add(S.setP.cone);
+  S.setP.walls = [0, 1, 2].map((i) => { const h = new Holo(1024, 640, 5.2); h.mesh.position.set(-6.5 + i * 6.5, 3.2, -6 + Math.abs(i - 1) * 1.6); h.mesh.rotation.y = (1 - i) * 0.45; S.scene.add(h.mesh); return h; });
+  S.fx = new FX(S.scene);
   // science (needed by choreography for the slide path)
   S.hist = trainHistory(40, 0.6);
   S.gd = gdPath([-3.4, 2.1], 0.55, 40);
@@ -182,6 +199,9 @@ async function init(cfg) {
   const orbCore = new THREE.Mesh(new THREE.SphereGeometry(0.075, 24, 12), new THREE.MeshBasicMaterial({ color: new THREE.Color('#ff5fa2').multiplyScalar(3), toneMapped: false }));
   const orbHalo = new THREE.Sprite(new THREE.SpriteMaterial({ map: S.world.net.nodes[0][0].halo.material.map, color: '#ff5fa2', transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }));
   orbHalo.scale.setScalar(0.6); S.orb.add(orbCore, orbHalo); S.orb.visible = false; S.scene.add(S.orb);
+}
+
+async function finishInit(cfg) {
   S.lastT = null;
   if (cfg.ws) {
     S.ws = new WebSocket(cfg.ws); S.ws.binaryType = 'arraybuffer';
@@ -190,7 +210,7 @@ async function init(cfg) {
   applyQuality();
   const gl = S.renderer.getContext();
   const dbg = gl.getExtension('WEBGL_debug_renderer_info');
-  return { gpu: dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : 'unknown', duration: S.beats.duration, members: Object.keys(S.idols), cast: S.roleOf, quality: S.Q };
+  return { gpu: dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : 'unknown', duration: S.beats.duration, members: Object.keys(S.wardrobe), cast: S.roleOf, quality: S.Q, drawingBuffer: S.renderer.getDrawingBufferSize(new THREE.Vector2()).toArray() };
 }
 
 // ---------------- wardrobe ----------------
@@ -614,9 +634,10 @@ function composite(t, info) {
 
 function renderSelective(info) {
   // 1) bloom-only pass with performers painted black
-  if (!S.idolMeshes) { S.idolMeshes = []; Object.values(S.idols).forEach((i) => i.vrm.scene.traverse((o) => { if (o.isMesh) S.idolMeshes.push(o); })); }
+  if (!S.idolMeshes) { S.idolMeshes = []; (S.prism ? Object.values(S.wardrobe).flatMap(Object.values) : Object.values(S.idols)).forEach((i) => i.vrm.scene.traverse((o) => { if (o.isMesh) S.idolMeshes.push(o); })); }
   const saved = S.idolMeshes.map((m) => m.material);
   S.idolMeshes.forEach((m) => { m.material = Array.isArray(m.material) ? m.material.map(() => S.darkMat) : S.darkMat; });
+  if (S.prism) S.prism.sets.mirror.visible = false;
   S.bloomComposer.render();
   if (S.perfMask) { // white where a performer is visible; hair cards keep their texture alpha cut-out
     const r = S.renderer, bg = S.scene.background, fog = S.scene.fog, cc = r.getClearColor(new THREE.Color()), ca = r.getClearAlpha();
@@ -627,8 +648,9 @@ function renderSelective(info) {
   }
   S.idolMeshes.forEach((m, i) => { m.material = saved[i]; });
   // 2) shallow depth of field on close/medium shots aimed at performers (focus on the subject)
+  if (S.prism) S.prism.sets.mirror.visible = true;
   const c = info.shot.cam;
-  const close = typeof c.target === 'string' && !c.target.startsWith('valley') && (c.dist ?? 4) <= 3.2 && !S.cfg.camOverride;
+  const close = !S.prism && typeof c.target === 'string' && !c.target.startsWith('valley') && (c.dist ?? 4) <= 3.2 && !S.cfg.camOverride;
   S.bokeh.enabled = close;
   if (close) {
     const a = anchor(c.target);
@@ -674,15 +696,23 @@ function applyQuality() {
 async function frame(t, opts = {}) {
   const dt = S.lastT === null ? 1 / 30 : clamp(t - S.lastT, 0, 0.1) || 1 / 30;
   S.lastT = t;
-  dressAt(t);
-  const info = update(t, dt);
-  poseAll(t, dt);
-  S.songWorld.post(t, { setName: S.setName, camera: S.camera, bp: info.bp, idols: S.idols, hide: !!S.cfg.debugShorts });
-  S.fx.update(t, S.idols, { orbs: S.sb.orbs, camera: S.camera });
-  S.qa.frames++;
-  if (opts.warm) return;
-  renderSelective(info);
-  composite(t, info);
+  if (S.prism) {
+    S.prism.update(t, dt);
+    S.qa.frames++;
+    if (opts.warm) return;
+    renderSelective({ shot: { cam: {} } });
+    S.prism.composite(t);
+  } else {
+    dressAt(t);
+    const info = update(t, dt);
+    poseAll(t, dt);
+    S.songWorld.post(t, { setName: S.setName, camera: S.camera, bp: info.bp, idols: S.idols, hide: !!S.cfg.debugShorts });
+    S.fx.update(t, S.idols, { orbs: S.sb.orbs, camera: S.camera });
+    S.qa.frames++;
+    if (opts.warm) return;
+    renderSelective(info);
+    composite(t, info);
+  }
   if (S.ws) {
     const img = S.ctx.getImageData(0, 0, S.W, S.H);
     while (S.ws.bufferedAmount > 64 * 1024 * 1024) await new Promise((r) => setTimeout(r, 2));

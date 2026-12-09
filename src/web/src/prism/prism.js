@@ -1,0 +1,163 @@
+import * as THREE from 'three';
+import { loadIdol } from '../character.js';
+import { blocking, ease, poseFor, radians } from './acting.js';
+import { buildSets } from './sets.js';
+
+const mix = THREE.MathUtils.lerp;
+const accents = { seol: '#cbe0ff', bomi: '#ffd9ea', haeon: '#deeafa', yul: '#ffe3b3' };
+
+export class Prism {
+  constructor(state, timeline) {
+    this.state = state;
+    this.timeline = timeline;
+    this.sets = buildSets(state.scene, state.W, state.H);
+    this.gazes = new Map();
+  }
+
+  async load() {
+    const s = this.state;
+    s.wardrobe = {};
+    s.idols = {};
+    for (const [index, [id, outfits]] of Object.entries(this.timeline.wardrobe).entries()) {
+      s.wardrobe[id] = {};
+      for (const outfit of new Set(Object.values(outfits))) {
+        const idol = await loadIdol(`/assets/generated/prism/${id}/outfits/${outfit}.vrm`, {
+          id, seed: 13 + index * 19, female: ['seol', 'bomi'].includes(id), debugShorts: !!s.cfg.debugShorts, resetSpringsInPose: true,
+        });
+        idol.character = id;
+        idol.outfit = outfit;
+        s.wardrobe[id][outfit] = idol;
+        s.scene.add(idol.root);
+        idol.root.visible = false;
+      }
+      this.gazes.set(id, new THREE.Object3D());
+    }
+  }
+
+  update(time, dt) {
+    const s = this.state;
+    const { timeline } = this;
+    const frame = Math.min(timeline.frames - 1, Math.floor(time * timeline.fps + 1e-6));
+    const shot = timeline.shots.find(({ start, end }) => start <= frame && frame < end);
+    const u = THREE.MathUtils.clamp((time * timeline.fps - shot.start) / (shot.end - shot.start), 0, 1);
+    const vertical = s.layout === 'portrait';
+    const marks = blocking(shot, vertical);
+    const changed = this.shot !== shot;
+    if (changed) {
+      for (const idol of Object.values(s.idols)) idol.root.visible = false;
+      s.idols = {};
+      const night = ['midnight', 'prism'].includes(shot.set);
+      shot.cast.forEach((id) => {
+        const outfit = timeline.wardrobe[id][night ? 'night' : 'day'];
+        const idol = s.wardrobe[id][outfit];
+        idol.root.visible = true;
+        idol._forceReset = true;
+        s.idols[id] = idol;
+      });
+    }
+    this.shot = shot;
+    this.u = u;
+    this.sets.select(shot);
+    const cameraPos = this.placeCamera(shot, marks, vertical, u, time);
+    shot.cast.forEach((id, index) => {
+      const idol = s.idols[id];
+      const gaze = this.gazes.get(id);
+      const mark = marks[index];
+      const partnerIndex = index % 2 === 0 ? index + 1 : index - 1;
+      const partner = marks[partnerIndex];
+      const looksAtPartner = partner && ['nearShoulder', 'sofa', 'shoulder', 'groupSofa', 'hero'].includes(shot.action);
+      gaze.position.copy(cameraPos);
+      if (looksAtPartner) {
+        const partnerIdol = s.idols[shot.cast[partnerIndex]];
+        const partnerHeight = partner.seated ? 0.47 - partnerIdol.rest.hips.y : 0;
+        const face = new THREE.Vector3(partner.x, partnerIdol.rest.head.y + partnerHeight + 0.075, partner.z + 0.06);
+        const strength = shot.action === 'hero' ? Math.sin(Math.PI * u) * 0.93 : 0.94;
+        gaze.position.lerp(face, strength);
+      }
+      if (shot.framing === 'mirror' || shot.action === 'mirrorPair') {
+        gaze.position.set(mark.x, idol.rest.head.y + 0.07, -0.9);
+      }
+      gaze.updateMatrixWorld();
+      const previous = idol.qaShoulder || 0;
+      idol.apply(poseFor(idol, mark, shot, index, time, u, gaze), dt);
+      if ((idol.qaShoulder || 0) > previous) {
+        (s.qa.shoulderTimes ||= []).push([+time.toFixed(3), id, shot.action]);
+      }
+    });
+    this.sets.floorShadows(shot.cast.map((id, i) => ({
+      ...marks[i], x: s.idols[id].root.position.x, z: s.idols[id].root.position.z,
+    })));
+    s.bloom.strength = shot.set === 'crystal' ? 0.12 : 0.21;
+    s.bloom.threshold = 0.98;
+  }
+
+  placeCamera(shot, marks, vertical, u, time) {
+    const s = this.state;
+    const cam = { ...shot[vertical ? 'vertical' : 'landscape'], ...s.cfg.camOverride };
+    const heights = shot.cast.map((id, i) => {
+      const idol = s.idols[id];
+      return idol.rest.head.y + (marks[i].seated ? 0.47 - idol.rest.hips.y : -0.043);
+    });
+    const center = marks.reduce((acc, mark) => acc.add(new THREE.Vector3(mark.x, 0, mark.z)),
+      new THREE.Vector3()).multiplyScalar(1 / marks.length);
+    const face = heights.reduce((a, b) => a + b, 0) / heights.length;
+    const targetHeight = {
+      eyes: face + 0.091, face: face + 0.052, bust: face - 0.13,
+      full: 0.90, mirror: face - 0.08, seat: face - 0.17,
+      pair: face - 0.12, pairFace: face + 0.075, pairFull: 0.87,
+      group: face - 0.16, groupFull: 0.86, hero: face - (vertical ? 0.06 : 0.13),
+    };
+    center.y = targetHeight[shot.framing];
+    if (shot.action === 'runway') center.z += 0.43 * (time - shot.start / 30) - 0.20;
+    if (shot.framing === 'mirror' || shot.action === 'mirrorPair') {
+      center.x = shot.cast.length === 1 ? -0.15 : -0.03;
+      center.z = -0.66;
+    }
+    if (Array.isArray(cam.target)) center.set(...cam.target);
+    const lensYaw = radians((cam.az ?? cam.azimuth) + cam.move * ease(u));
+    const pitch = radians(cam.el ?? cam.elevation);
+    const distance = (cam.dist ?? cam.distance) * mix(1.025, shot.framing === 'hero' ? 0.91 : 0.98, ease(u));
+    const position = center.clone().add(new THREE.Vector3(Math.sin(lensYaw) * Math.cos(pitch),
+      Math.sin(pitch), Math.cos(lensYaw) * Math.cos(pitch)).multiplyScalar(distance));
+    if (shot.framing === 'mirror' || shot.action === 'mirrorPair') position.x += vertical ? 0.39 : 0.53;
+    if (position.y < 1.15) {
+      position.y = 1.15;
+      s.qa.camClamped++;
+    }
+    s.camera.position.copy(position);
+    s.camera.fov = cam.fov;
+    s.camera.updateProjectionMatrix();
+    s.camera.lookAt(center);
+    return position;
+  }
+
+  composite(time) {
+    const { state: s, shot, u, timeline } = this;
+    const ctx = s.ctx;
+    ctx.drawImage(s.renderer.domElement, 0, 0);
+    if (s.cfg.noHud || s.cfg.debugShorts) return;
+    const portrait = s.layout === 'portrait';
+    const scale = Math.min(s.W, s.H);
+    const titleU = (time * timeline.fps - timeline.titleFrame) / 6;
+    const hero = titleU >= 0;
+    if (!shot.title && !hero) return;
+    ctx.save();
+    ctx.globalAlpha = hero ? mix(0.38, 1, ease(titleU)) : ease(u * 7) * ease((1 - u) * 8);
+    ctx.textAlign = hero || portrait ? 'center' : 'left';
+    ctx.textBaseline = 'middle';
+    const x = hero || portrait ? s.W * 0.5 : s.W * 0.095;
+    const y = s.H * (hero ? (portrait ? 0.79 : 0.85) : 0.83);
+    ctx.shadowColor = '#130e25';
+    ctx.shadowBlur = scale * 0.019;
+    ctx.fillStyle = hero ? '#fff4f0' : accents[shot.cast[0]];
+    ctx.font = `800 ${Math.round(scale * (hero ? 0.097 : 0.055))}px Pretendard`;
+    ctx.letterSpacing = `${scale * (hero ? 0.009 : 0.017)}px`;
+    ctx.fillText(hero ? 'STEM POP' : shot.title, x, y);
+    if (hero) {
+      ctx.font = `600 ${Math.round(scale * 0.023)}px Pretendard`;
+      ctx.letterSpacing = `${scale * 0.01}px`;
+      ctx.fillText('PRISM', x, y + scale * 0.082);
+    }
+    ctx.restore();
+  }
+}

@@ -312,7 +312,12 @@ export class Idol {
       if (pose.look) { this.vrm.lookAt.target = pose.look; this.vrm.lookAt.autoUpdate = true; }
       else this.vrm.lookAt.target = null;
     }
-    if (jumped && this.vrm.springBoneManager) { this.vrm.scene.updateMatrixWorld(true); this.vrm.springBoneManager.reset(); } // cut/teleport: no skirt whip
+    if (jumped && this.vrm.springBoneManager) {
+      // Use the incoming pose for a staged cut instead of the outgoing raw bone transforms.
+      if (this.cfg.resetSpringsInPose) this.vrm.humanoid.update();
+      this.vrm.scene.updateMatrixWorld(true);
+      this.vrm.springBoneManager.reset();
+    }
     this.vrm.update(dt);
     this.face.update(pose.expr, swapped ? 1 : dt); // after vrm.update so the presets cannot overwrite the morphs
   }

@@ -14,12 +14,18 @@ main() {
   cd "$ROOT"
   local OUT="output/$SONG"
   (cd src/web && node build.mjs) </dev/null
-  scripts/build_wardrobe.sh --if-missing </dev/null
+  if [ "$SONG" != 00-debut ]; then
+    scripts/build_wardrobe.sh --if-missing </dev/null
+  fi
   ensure_wav "$SONG"
   # chunks are keyed by the exact build + storyboard + captions + assets, so a changed build never reuses stale chunks
   local KEY CDIR DUR T0 T1 N
   export STEM_QUALITY="${STEM_QUALITY:-hq}"
-  KEY=$(render_key "$SONG" "$CH" "${PRESET:-slow}" "${CRF:-14}" "${TUNE:-animation}" "${STEM_GL:-}" "$STEM_QUALITY" "full-format-2-bt709")
+  local production_key=()
+  if [ "$SONG" = 00-debut ]; then
+    production_key=("$(sha256 productions/prism/shots.json)")
+  fi
+  KEY=$(render_key "$SONG" "$CH" "${PRESET:-slow}" "${CRF:-14}" "${TUNE:-animation}" "${STEM_GL:-}" "$STEM_QUALITY" "full-format-2-bt709" "${production_key[@]}")
   CDIR="$OUT/chunks_${TAG}_${W}x${H}_${KEY}"; mkdir -p "$CDIR"; log "chunk dir $CDIR"
   DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$WAV" </dev/null)
   T0="${START:-0}"; T1="${END:-$DUR}"
