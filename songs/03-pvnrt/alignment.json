@@ -1,0 +1,1211 @@
+{
+  "audio_used": "work/03-pvnrt/demucs/htdemucs/audio/vocals.wav",
+  "model": "large-v3",
+  "method": "Transcript-guided lyric alignment with stable-ts (Whisper forced alignment).\n\nMethod (documented for the confidence values):\n  * The known lyrics are force-aligned to the Demucs-separated vocal stem with\n    stable_whisper `model.align(..., original_split=True)` so each lyric line\n    becomes one segment.\n  * Word confidence = Whisper's token probability for that word under forced\n    decoding (stable-ts `word.probability`).\n  * Line confidence = mean word probability of the line.\n  * A line is flagged `needs_review` if: confidence < 0.35, duration < 0.35 s\n    or > 9 s, words implausibly dense (> 9 syllable-ish chars/s for Korean-heavy\n    lines is not used; we use > 7 words/s), it overlaps the previous line, or it\n    starts before the previous line.\n  * A free transcription of the same stem is stored for side-by-side review.",
+  "lines": [
+    {
+      "line_id": 0,
+      "section": "hook",
+      "section_label": "Hook - Catchy Chant",
+      "stanza": 1,
+      "original": "피 브이 equals 엔 알 티",
+      "start": 0.0,
+      "end": 3.08,
+      "confidence": 0.438,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "피",
+          "start": 0.0,
+          "end": 0.42,
+          "probability": 0.002
+        },
+        {
+          "word": "브이",
+          "start": 0.42,
+          "end": 0.98,
+          "probability": 0.566
+        },
+        {
+          "word": "equals",
+          "start": 1.64,
+          "end": 1.74,
+          "probability": 0.058
+        },
+        {
+          "word": "엔",
+          "start": 1.74,
+          "end": 2.42,
+          "probability": 0.494
+        },
+        {
+          "word": "알",
+          "start": 2.42,
+          "end": 2.76,
+          "probability": 0.814
+        },
+        {
+          "word": "티",
+          "start": 2.76,
+          "end": 3.08,
+          "probability": 0.697
+        }
+      ],
+      "aligned_start": 0.0,
+      "aligned_end": 3.08,
+      "display_end": 3.09
+    },
+    {
+      "line_id": 1,
+      "section": "hook",
+      "section_label": "Hook - Catchy Chant",
+      "stanza": 1,
+      "original": "압력, 부피, 몰수, 절대온도 티",
+      "start": 3.14,
+      "end": 6.14,
+      "confidence": 0.524,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "압력,",
+          "start": 3.14,
+          "end": 3.86,
+          "probability": 0.952
+        },
+        {
+          "word": "부피,",
+          "start": 3.86,
+          "end": 4.14,
+          "probability": 0.406
+        },
+        {
+          "word": "몰수,",
+          "start": 4.24,
+          "end": 4.52,
+          "probability": 0.58
+        },
+        {
+          "word": "절대온도",
+          "start": 4.64,
+          "end": 5.76,
+          "probability": 0.449
+        },
+        {
+          "word": "티",
+          "start": 5.76,
+          "end": 6.14,
+          "probability": 0.231
+        }
+      ],
+      "aligned_start": 3.14,
+      "aligned_end": 6.14,
+      "display_end": 6.43
+    },
+    {
+      "line_id": 2,
+      "section": "hook",
+      "section_label": "Hook - Catchy Chant",
+      "stanza": 1,
+      "original": "온도 고정, 피 브이 일정",
+      "start": 6.48,
+      "end": 9.2,
+      "confidence": 0.788,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "온도",
+          "start": 6.48,
+          "end": 6.9,
+          "probability": 0.982
+        },
+        {
+          "word": "고정,",
+          "start": 6.9,
+          "end": 7.58,
+          "probability": 0.92
+        },
+        {
+          "word": "피",
+          "start": 8.0,
+          "end": 8.1,
+          "probability": 0.141
+        },
+        {
+          "word": "브이",
+          "start": 8.1,
+          "end": 8.64,
+          "probability": 0.981
+        },
+        {
+          "word": "일정",
+          "start": 8.64,
+          "end": 9.2,
+          "probability": 0.916
+        }
+      ],
+      "aligned_start": 6.48,
+      "aligned_end": 9.2,
+      "display_end": 9.31
+    },
+    {
+      "line_id": 3,
+      "section": "hook",
+      "section_label": "Hook - Catchy Chant",
+      "stanza": 1,
+      "original": "압력 고정, 브이 over 티 일정",
+      "start": 9.36,
+      "end": 12.74,
+      "confidence": 0.73,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "압력",
+          "start": 9.36,
+          "end": 10.14,
+          "probability": 0.993
+        },
+        {
+          "word": "고정,",
+          "start": 10.14,
+          "end": 10.9,
+          "probability": 0.971
+        },
+        {
+          "word": "브이",
+          "start": 10.9,
+          "end": 11.18,
+          "probability": 0.649
+        },
+        {
+          "word": "over",
+          "start": 11.18,
+          "end": 11.44,
+          "probability": 0.0
+        },
+        {
+          "word": "티",
+          "start": 11.44,
+          "end": 11.7,
+          "probability": 0.813
+        },
+        {
+          "word": "일정",
+          "start": 11.7,
+          "end": 12.74,
+          "probability": 0.955
+        }
+      ],
+      "aligned_start": 9.36,
+      "aligned_end": 12.74,
+      "display_end": 12.83
+    },
+    {
+      "line_id": 4,
+      "section": "verse",
+      "section_label": "Verse - Rhythmic Rap",
+      "stanza": 3,
+      "original": "좁아지는 공간, 잦아지는 충돌",
+      "start": 12.88,
+      "end": 14.52,
+      "confidence": 0.905,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "좁아지는",
+          "start": 12.88,
+          "end": 13.32,
+          "probability": 0.987
+        },
+        {
+          "word": "공간,",
+          "start": 13.32,
+          "end": 13.74,
+          "probability": 0.992
+        },
+        {
+          "word": "잦아지는",
+          "start": 13.74,
+          "end": 14.14,
+          "probability": 0.802
+        },
+        {
+          "word": "충돌",
+          "start": 14.14,
+          "end": 14.52,
+          "probability": 0.841
+        }
+      ],
+      "aligned_start": 12.88,
+      "aligned_end": 14.52,
+      "display_end": 14.59
+    },
+    {
+      "line_id": 5,
+      "section": "verse",
+      "section_label": "Verse - Rhythmic Rap",
+      "stanza": 3,
+      "original": "벽을 때리는 분자, 높아지는 압력",
+      "start": 14.64,
+      "end": 16.1,
+      "confidence": 0.728,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "벽을",
+          "start": 14.64,
+          "end": 14.78,
+          "probability": 0.676
+        },
+        {
+          "word": "때리는",
+          "start": 14.78,
+          "end": 15.06,
+          "probability": 0.995
+        },
+        {
+          "word": "분자,",
+          "start": 15.06,
+          "end": 15.3,
+          "probability": 0.028
+        },
+        {
+          "word": "높아지는",
+          "start": 15.38,
+          "end": 15.76,
+          "probability": 0.94
+        },
+        {
+          "word": "압력",
+          "start": 15.76,
+          "end": 16.1,
+          "probability": 1.0
+        }
+      ],
+      "aligned_start": 14.64,
+      "aligned_end": 16.1,
+      "display_end": 16.09
+    },
+    {
+      "line_id": 6,
+      "section": "verse",
+      "section_label": "Verse - Rhythmic Rap",
+      "stanza": 3,
+      "original": "뜨거워질수록 빨라지는 운동",
+      "start": 16.14,
+      "end": 17.56,
+      "confidence": 0.95,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "뜨거워질수록",
+          "start": 16.14,
+          "end": 16.94,
+          "probability": 0.916
+        },
+        {
+          "word": "빨라지는",
+          "start": 16.94,
+          "end": 17.26,
+          "probability": 0.937
+        },
+        {
+          "word": "운동",
+          "start": 17.26,
+          "end": 17.56,
+          "probability": 0.996
+        }
+      ],
+      "aligned_start": 16.14,
+      "aligned_end": 17.56,
+      "display_end": 17.71
+    },
+    {
+      "line_id": 7,
+      "section": "verse",
+      "section_label": "Verse - Rhythmic Rap",
+      "stanza": 3,
+      "original": "같은 압력 지키려 커지는 부피",
+      "start": 17.76,
+      "end": 19.4,
+      "confidence": 0.858,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "같은",
+          "start": 17.76,
+          "end": 18.02,
+          "probability": 0.972
+        },
+        {
+          "word": "압력",
+          "start": 18.06,
+          "end": 18.28,
+          "probability": 0.972
+        },
+        {
+          "word": "지키려",
+          "start": 18.28,
+          "end": 18.7,
+          "probability": 0.504
+        },
+        {
+          "word": "커지는",
+          "start": 18.7,
+          "end": 19.06,
+          "probability": 0.972
+        },
+        {
+          "word": "부피",
+          "start": 19.06,
+          "end": 19.4,
+          "probability": 0.869
+        }
+      ],
+      "aligned_start": 17.76,
+      "aligned_end": 19.4,
+      "display_end": 19.43
+    },
+    {
+      "line_id": 8,
+      "section": "verse",
+      "section_label": "Verse - Rhythmic Rap",
+      "stanza": 3,
+      "original": "부피를 막으면 압력이 상승",
+      "start": 19.48,
+      "end": 21.22,
+      "confidence": 0.932,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "부피를",
+          "start": 19.48,
+          "end": 19.98,
+          "probability": 0.908
+        },
+        {
+          "word": "막으면",
+          "start": 19.98,
+          "end": 20.34,
+          "probability": 0.837
+        },
+        {
+          "word": "압력이",
+          "start": 20.34,
+          "end": 20.84,
+          "probability": 0.987
+        },
+        {
+          "word": "상승",
+          "start": 20.84,
+          "end": 21.22,
+          "probability": 0.996
+        }
+      ],
+      "aligned_start": 19.48,
+      "aligned_end": 21.22,
+      "display_end": 21.21
+    },
+    {
+      "line_id": 9,
+      "section": "verse",
+      "section_label": "Verse - Rhythmic Rap",
+      "stanza": 3,
+      "original": "피 over 티, 일정한 비율",
+      "start": 21.26,
+      "end": 22.8,
+      "confidence": 0.44,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "피",
+          "start": 21.26,
+          "end": 21.38,
+          "probability": 0.063
+        },
+        {
+          "word": "over",
+          "start": 21.42,
+          "end": 21.62,
+          "probability": 0.011
+        },
+        {
+          "word": "티,",
+          "start": 21.62,
+          "end": 21.8,
+          "probability": 0.141
+        },
+        {
+          "word": "일정한",
+          "start": 21.9,
+          "end": 22.4,
+          "probability": 0.994
+        },
+        {
+          "word": "비율",
+          "start": 22.4,
+          "end": 22.8,
+          "probability": 0.989
+        }
+      ],
+      "aligned_start": 21.26,
+      "aligned_end": 22.8,
+      "display_end": 22.85
+    },
+    {
+      "line_id": 10,
+      "section": "verse",
+      "section_label": "Verse - Rhythmic Rap",
+      "stanza": 3,
+      "original": "같은 압력, 온도, 분자가 두 배",
+      "start": 22.9,
+      "end": 24.58,
+      "confidence": 0.83,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "같은",
+          "start": 22.9,
+          "end": 23.06,
+          "probability": 0.961
+        },
+        {
+          "word": "압력,",
+          "start": 23.06,
+          "end": 23.46,
+          "probability": 0.999
+        },
+        {
+          "word": "온도,",
+          "start": 23.46,
+          "end": 23.74,
+          "probability": 0.998
+        },
+        {
+          "word": "분자가",
+          "start": 23.82,
+          "end": 24.18,
+          "probability": 0.472
+        },
+        {
+          "word": "두",
+          "start": 24.18,
+          "end": 24.36,
+          "probability": 0.554
+        },
+        {
+          "word": "배",
+          "start": 24.36,
+          "end": 24.58,
+          "probability": 0.996
+        }
+      ],
+      "aligned_start": 22.9,
+      "aligned_end": 24.58,
+      "display_end": 24.63
+    },
+    {
+      "line_id": 11,
+      "section": "verse",
+      "section_label": "Verse - Rhythmic Rap",
+      "stanza": 3,
+      "original": "부피도 두 배, 아보가드로 법칙",
+      "start": 24.68,
+      "end": 26.32,
+      "confidence": 0.705,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "부피도",
+          "start": 24.68,
+          "end": 25.02,
+          "probability": 0.988
+        },
+        {
+          "word": "두",
+          "start": 25.02,
+          "end": 25.18,
+          "probability": 0.97
+        },
+        {
+          "word": "배,",
+          "start": 25.18,
+          "end": 25.42,
+          "probability": 0.997
+        },
+        {
+          "word": "아보가드로",
+          "start": 25.48,
+          "end": 26.0,
+          "probability": 0.562
+        },
+        {
+          "word": "법칙",
+          "start": 26.0,
+          "end": 26.32,
+          "probability": 0.009
+        }
+      ],
+      "aligned_start": 24.68,
+      "aligned_end": 26.32,
+      "display_end": 26.65
+    },
+    {
+      "line_id": 12,
+      "section": "verse",
+      "section_label": "Verse - Rhythmic Rap",
+      "stanza": 3,
+      "original": "평균 운동 에너지, 이분의 삼 케이 비 티",
+      "start": 26.7,
+      "end": 28.94,
+      "confidence": 0.628,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "평균",
+          "start": 26.7,
+          "end": 27.02,
+          "probability": 0.976
+        },
+        {
+          "word": "운동",
+          "start": 27.02,
+          "end": 27.26,
+          "probability": 0.6
+        },
+        {
+          "word": "에너지,",
+          "start": 27.26,
+          "end": 27.78,
+          "probability": 0.886
+        },
+        {
+          "word": "이분의",
+          "start": 27.8,
+          "end": 28.2,
+          "probability": 0.634
+        },
+        {
+          "word": "삼",
+          "start": 28.2,
+          "end": 28.34,
+          "probability": 0.827
+        },
+        {
+          "word": "케이",
+          "start": 28.34,
+          "end": 28.6,
+          "probability": 0.326
+        },
+        {
+          "word": "비",
+          "start": 28.6,
+          "end": 28.76,
+          "probability": 0.655
+        },
+        {
+          "word": "티",
+          "start": 28.76,
+          "end": 28.94,
+          "probability": 0.117
+        }
+      ],
+      "aligned_start": 26.7,
+      "aligned_end": 28.94,
+      "display_end": 29.01
+    },
+    {
+      "line_id": 13,
+      "section": "formula_rap",
+      "section_label": "Formula Rap",
+      "stanza": 5,
+      "original": "큐는 엠 씨 델타 티",
+      "start": 29.06,
+      "end": 30.32,
+      "confidence": 0.302,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": true,
+      "review_reasons": [
+        "low_confidence"
+      ],
+      "words": [
+        {
+          "word": "큐는",
+          "start": 29.06,
+          "end": 29.18,
+          "probability": 0.445
+        },
+        {
+          "word": "엠",
+          "start": 29.18,
+          "end": 29.44,
+          "probability": 0.287
+        },
+        {
+          "word": "씨",
+          "start": 29.44,
+          "end": 29.5,
+          "probability": 0.049
+        },
+        {
+          "word": "델타",
+          "start": 29.5,
+          "end": 29.92,
+          "probability": 0.73
+        },
+        {
+          "word": "티",
+          "start": 30.14,
+          "end": 30.32,
+          "probability": 0.0
+        }
+      ],
+      "aligned_start": 29.06,
+      "aligned_end": 30.32,
+      "display_end": 30.27
+    },
+    {
+      "line_id": 14,
+      "section": "formula_rap",
+      "section_label": "Formula Rap",
+      "stanza": 5,
+      "original": "등압의 일은 피 델타 브이",
+      "start": 30.32,
+      "end": 31.78,
+      "confidence": 0.474,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "등압의",
+          "start": 30.32,
+          "end": 30.8,
+          "probability": 0.278
+        },
+        {
+          "word": "일은",
+          "start": 30.8,
+          "end": 31.0,
+          "probability": 0.529
+        },
+        {
+          "word": "피",
+          "start": 31.0,
+          "end": 31.1,
+          "probability": 0.06
+        },
+        {
+          "word": "델타",
+          "start": 31.1,
+          "end": 31.52,
+          "probability": 0.842
+        },
+        {
+          "word": "브이",
+          "start": 31.52,
+          "end": 31.78,
+          "probability": 0.661
+        }
+      ],
+      "aligned_start": 30.32,
+      "aligned_end": 31.78,
+      "display_end": 31.85
+    },
+    {
+      "line_id": 15,
+      "section": "formula_rap",
+      "section_label": "Formula Rap",
+      "stanza": 5,
+      "original": "델타 유 equals 큐 minus 더블유",
+      "start": 31.9,
+      "end": 33.92,
+      "confidence": 0.438,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "델타",
+          "start": 31.9,
+          "end": 32.34,
+          "probability": 0.969
+        },
+        {
+          "word": "유",
+          "start": 32.34,
+          "end": 32.54,
+          "probability": 0.654
+        },
+        {
+          "word": "equals",
+          "start": 32.54,
+          "end": 32.92,
+          "probability": 0.009
+        },
+        {
+          "word": "큐",
+          "start": 32.96,
+          "end": 33.14,
+          "probability": 0.487
+        },
+        {
+          "word": "minus",
+          "start": 33.14,
+          "end": 33.38,
+          "probability": 0.152
+        },
+        {
+          "word": "더블유",
+          "start": 33.38,
+          "end": 33.92,
+          "probability": 0.354
+        }
+      ],
+      "aligned_start": 31.9,
+      "aligned_end": 33.92,
+      "display_end": 33.91
+    },
+    {
+      "line_id": 16,
+      "section": "formula_rap",
+      "section_label": "Formula Rap",
+      "stanza": 5,
+      "original": "받은 열에서 한 일을 빼",
+      "start": 33.96,
+      "end": 35.12,
+      "confidence": 0.719,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "받은",
+          "start": 33.96,
+          "end": 34.18,
+          "probability": 0.912
+        },
+        {
+          "word": "열에서",
+          "start": 34.18,
+          "end": 34.48,
+          "probability": 0.485
+        },
+        {
+          "word": "한",
+          "start": 34.5,
+          "end": 34.7,
+          "probability": 0.915
+        },
+        {
+          "word": "일을",
+          "start": 34.7,
+          "end": 34.98,
+          "probability": 0.615
+        },
+        {
+          "word": "빼",
+          "start": 34.98,
+          "end": 35.12,
+          "probability": 0.67
+        }
+      ],
+      "aligned_start": 33.96,
+      "aligned_end": 35.12,
+      "display_end": 35.17
+    },
+    {
+      "line_id": 17,
+      "section": "formula_rap",
+      "section_label": "Formula Rap",
+      "stanza": 5,
+      "original": "등온이면 이상 기체 델타 유 제로",
+      "start": 35.22,
+      "end": 37.22,
+      "confidence": 0.789,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "등온이면",
+          "start": 35.22,
+          "end": 35.7,
+          "probability": 0.722
+        },
+        {
+          "word": "이상",
+          "start": 35.7,
+          "end": 35.9,
+          "probability": 0.525
+        },
+        {
+          "word": "기체",
+          "start": 35.9,
+          "end": 36.24,
+          "probability": 0.661
+        },
+        {
+          "word": "델타",
+          "start": 36.24,
+          "end": 36.7,
+          "probability": 0.903
+        },
+        {
+          "word": "유",
+          "start": 36.7,
+          "end": 36.8,
+          "probability": 0.94
+        },
+        {
+          "word": "제로",
+          "start": 36.8,
+          "end": 37.22,
+          "probability": 0.984
+        }
+      ],
+      "aligned_start": 35.22,
+      "aligned_end": 37.22,
+      "display_end": 37.25
+    },
+    {
+      "line_id": 18,
+      "section": "formula_rap",
+      "section_label": "Formula Rap",
+      "stanza": 5,
+      "original": "등적이면 한 일이 제로",
+      "start": 37.3,
+      "end": 38.62,
+      "confidence": 0.793,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "등적이면",
+          "start": 37.3,
+          "end": 37.88,
+          "probability": 0.664
+        },
+        {
+          "word": "한",
+          "start": 37.88,
+          "end": 38.08,
+          "probability": 0.798
+        },
+        {
+          "word": "일이",
+          "start": 38.08,
+          "end": 38.26,
+          "probability": 0.717
+        },
+        {
+          "word": "제로",
+          "start": 38.26,
+          "end": 38.62,
+          "probability": 0.994
+        }
+      ],
+      "aligned_start": 37.3,
+      "aligned_end": 38.62,
+      "display_end": 38.71
+    },
+    {
+      "line_id": 19,
+      "section": "formula_rap",
+      "section_label": "Formula Rap",
+      "stanza": 5,
+      "original": "단열이면 열의 출입 제로",
+      "start": 38.76,
+      "end": 40.2,
+      "confidence": 0.675,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "단열이면",
+          "start": 38.76,
+          "end": 39.36,
+          "probability": 0.947
+        },
+        {
+          "word": "열의",
+          "start": 39.36,
+          "end": 39.72,
+          "probability": 0.836
+        },
+        {
+          "word": "출입",
+          "start": 39.72,
+          "end": 39.88,
+          "probability": 0.286
+        },
+        {
+          "word": "제로",
+          "start": 39.88,
+          "end": 40.2,
+          "probability": 0.631
+        }
+      ],
+      "aligned_start": 38.76,
+      "aligned_end": 40.2,
+      "display_end": 40.23
+    },
+    {
+      "line_id": 20,
+      "section": "formula_rap",
+      "section_label": "Formula Rap",
+      "stanza": 5,
+      "original": "단열 팽창, 온도는 아래로",
+      "start": 40.28,
+      "end": 41.8,
+      "confidence": 0.905,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "단열",
+          "start": 40.28,
+          "end": 40.62,
+          "probability": 0.959
+        },
+        {
+          "word": "팽창,",
+          "start": 40.62,
+          "end": 40.98,
+          "probability": 0.671
+        },
+        {
+          "word": "온도는",
+          "start": 41.04,
+          "end": 41.36,
+          "probability": 0.996
+        },
+        {
+          "word": "아래로",
+          "start": 41.36,
+          "end": 41.8,
+          "probability": 0.994
+        }
+      ],
+      "aligned_start": 40.28,
+      "aligned_end": 41.8,
+      "display_end": 41.85
+    },
+    {
+      "line_id": 21,
+      "section": "final_hook",
+      "section_label": "Final Hook",
+      "stanza": 7,
+      "original": "피 브이 equals 엔 알 티",
+      "start": 41.9,
+      "end": 45.82,
+      "confidence": 0.528,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "피",
+          "start": 41.9,
+          "end": 43.12,
+          "probability": 0.007
+        },
+        {
+          "word": "브이",
+          "start": 43.12,
+          "end": 43.86,
+          "probability": 0.955
+        },
+        {
+          "word": "equals",
+          "start": 43.86,
+          "end": 44.54,
+          "probability": 0.286
+        },
+        {
+          "word": "엔",
+          "start": 44.54,
+          "end": 45.18,
+          "probability": 0.456
+        },
+        {
+          "word": "알",
+          "start": 45.18,
+          "end": 45.48,
+          "probability": 0.688
+        },
+        {
+          "word": "티",
+          "start": 45.48,
+          "end": 45.82,
+          "probability": 0.775
+        }
+      ],
+      "aligned_start": 41.9,
+      "aligned_end": 45.82,
+      "display_end": 46.01
+    },
+    {
+      "line_id": 22,
+      "section": "final_hook",
+      "section_label": "Final Hook",
+      "stanza": 7,
+      "original": "압력, 부피, 몰수, 절대온도 티",
+      "start": 46.06,
+      "end": 48.9,
+      "confidence": 0.37,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "압력,",
+          "start": 46.06,
+          "end": 46.56,
+          "probability": 0.504
+        },
+        {
+          "word": "부피,",
+          "start": 46.86,
+          "end": 47.0,
+          "probability": 0.109
+        },
+        {
+          "word": "몰수,",
+          "start": 47.0,
+          "end": 47.3,
+          "probability": 0.884
+        },
+        {
+          "word": "절대온도",
+          "start": 47.38,
+          "end": 48.54,
+          "probability": 0.345
+        },
+        {
+          "word": "티",
+          "start": 48.54,
+          "end": 48.9,
+          "probability": 0.006
+        }
+      ],
+      "aligned_start": 46.06,
+      "aligned_end": 48.9,
+      "display_end": 48.99
+    },
+    {
+      "line_id": 23,
+      "section": "final_hook",
+      "section_label": "Final Hook",
+      "stanza": 7,
+      "original": "보일은 곱하고, 샤를은 나눠",
+      "start": 49.04,
+      "end": 51.72,
+      "confidence": 0.478,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "보일은",
+          "start": 49.04,
+          "end": 49.74,
+          "probability": 0.409
+        },
+        {
+          "word": "곱하고,",
+          "start": 49.74,
+          "end": 50.44,
+          "probability": 0.821
+        },
+        {
+          "word": "샤를은",
+          "start": 50.52,
+          "end": 51.08,
+          "probability": 0.219
+        },
+        {
+          "word": "나눠",
+          "start": 51.08,
+          "end": 51.72,
+          "probability": 0.465
+        }
+      ],
+      "aligned_start": 49.04,
+      "aligned_end": 51.72,
+      "display_end": 51.79
+    },
+    {
+      "line_id": 24,
+      "section": "final_hook",
+      "section_label": "Final Hook",
+      "stanza": 7,
+      "original": "고정된 조건부터 기억해 둬",
+      "start": 51.84,
+      "end": 55.96,
+      "confidence": 0.88,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "고정된",
+          "start": 51.84,
+          "end": 52.92,
+          "probability": 0.945
+        },
+        {
+          "word": "조건부터",
+          "start": 52.92,
+          "end": 53.9,
+          "probability": 0.991
+        },
+        {
+          "word": "기억해",
+          "start": 53.9,
+          "end": 55.46,
+          "probability": 0.593
+        },
+        {
+          "word": "둬",
+          "start": 55.46,
+          "end": 55.96,
+          "probability": 0.991
+        }
+      ],
+      "aligned_start": 51.84,
+      "aligned_end": 55.96,
+      "display_end": 56.56
+    }
+  ],
+  "unlisted_vocals": [],
+  "qc": "Cross-check alignment.json against measured vocal activity (beats.json).\n\n* If a line starts inside a no-vocal region, snap its start to the first vocal frame\n  within the line and flag `start_snapped_to_vocal_onset`.\n* Report vocal regions (>= 1.5 s) not covered by any lyric line as `unlisted_vocals`\n  (ad-libs / repetitions Suno sang that are not in lyrics.txt).\n* Lines with end-of-line gaps are extended up to 0.6 s (bounded by the next line) for\n  subtitle display; raw alignment values are kept as `aligned_start/aligned_end`."
+}

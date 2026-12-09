@@ -1,0 +1,86 @@
+[
+  {
+    "name": "yul-beauty",
+    "bg": "#1b1924",
+    "chars": [
+      {
+        "url": "/assets/characters/yul/outfits/stage.vrm",
+        "yaw": -18,
+        "face": "allure"
+      }
+    ],
+    "cam": {
+      "target": "face",
+      "yaw": 9,
+      "pitch": 4,
+      "zoom": 1.1
+    }
+  },
+  {
+    "name": "haeon-beauty",
+    "bg": "#162136",
+    "chars": [
+      {
+        "url": "/assets/characters/haeon/outfits/stage.vrm",
+        "yaw": 17,
+        "face": "smile"
+      }
+    ],
+    "cam": {
+      "target": "face",
+      "yaw": -6,
+      "pitch": 4,
+      "zoom": 1.1
+    }
+  },
+  {
+    "name": "duet-landscape",
+    "w": 960,
+    "h": 540,
+    "bg": "#161b2a",
+    "chars": [
+      {
+        "url": "/assets/characters/yul/outfits/stage.vrm",
+        "x": -0.4,
+        "yaw": -12
+      },
+      {
+        "url": "/assets/characters/haeon/outfits/stage.vrm",
+        "x": 0.4,
+        "yaw": 12
+      }
+    ],
+    "cam": {
+      "target": "pair",
+      "yaw": 6,
+      "pitch": 4,
+      "zoom": 0.84
+    }
+  },
+  {
+    "name": "duet-portrait",
+    "w": 540,
+    "h": 960,
+    "bg": "#161b2a",
+    "chars": [
+      {
+        "url": "/assets/characters/yul/outfits/stage.vrm",
+        "x": -0.4,
+        "z": 0.22,
+        "yaw": -8
+      },
+      {
+        "url": "/assets/characters/haeon/outfits/stage.vrm",
+        "x": 0.4,
+        "z": -0.15,
+        "yaw": 12
+      }
+    ],
+    "cam": {
+      "target": "pair",
+      "yaw": 10,
+      "pitch": 3,
+      "zoom": 1.16
+    }
+  }
+]

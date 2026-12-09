@@ -1,0 +1,99 @@
+1
+00:00:00,000 --> 00:00:03,080
+PV = nRT
+
+2
+00:00:03,140 --> 00:00:06,140
+Pressure, volume, moles, absolute temperature T
+
+3
+00:00:06,480 --> 00:00:09,200
+At fixed temperature, PV stays constant
+
+4
+00:00:09,360 --> 00:00:12,740
+At fixed pressure, V/T stays constant
+
+5
+00:00:12,880 --> 00:00:14,520
+Less space, more frequent collisions
+
+6
+00:00:14,640 --> 00:00:16,100
+Molecules strike the walls and pressure rises
+
+7
+00:00:16,140 --> 00:00:17,560
+The hotter it gets, the faster the motion
+
+8
+00:00:17,760 --> 00:00:19,400
+Volume grows while pressure stays the same
+
+9
+00:00:19,480 --> 00:00:21,220
+Hold volume fixed and pressure rises
+
+10
+00:00:21,260 --> 00:00:22,800
+P/T, a constant ratio
+
+11
+00:00:22,900 --> 00:00:24,580
+Same pressure and temperature, twice the molecules
+
+12
+00:00:24,680 --> 00:00:26,320
+Twice the volume too, Avogadro’s law
+
+13
+00:00:26,700 --> 00:00:28,940
+Average kinetic energy, 3/2 k_B T
+
+14
+00:00:29,060 --> 00:00:30,320
+Q = mcΔT
+
+15
+00:00:30,320 --> 00:00:31,780
+At constant pressure, W = PΔV
+
+16
+00:00:31,900 --> 00:00:33,920
+ΔU = Q − W
+
+17
+00:00:33,960 --> 00:00:35,120
+Subtract work done from heat received
+
+18
+00:00:35,220 --> 00:00:37,220
+Isothermal ideal gas, ΔU = 0
+
+19
+00:00:37,300 --> 00:00:38,620
+At constant volume, boundary work W = 0
+
+20
+00:00:38,760 --> 00:00:40,200
+Adiabatic means Q = 0
+
+21
+00:00:40,280 --> 00:00:41,800
+In adiabatic expansion, temperature drops
+
+22
+00:00:41,900 --> 00:00:45,820
+PV = nRT
+
+23
+00:00:46,060 --> 00:00:48,900
+Pressure, volume, moles, absolute temperature T
+
+24
+00:00:49,040 --> 00:00:51,720
+Boyle: multiply. Charles: divide
+
+25
+00:00:51,840 --> 00:00:55,960
+Remember which conditions stay fixed

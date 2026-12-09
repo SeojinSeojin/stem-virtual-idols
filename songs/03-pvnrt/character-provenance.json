@@ -1,0 +1,27 @@
+{
+  "source_commit": "5e22cb13ed8273bed7ec7a506e46006217d5ce36",
+  "release": "group-refine-20261209",
+  "archive": "group-final-production-20261209.tar",
+  "archive_sha256": "0e7d893fd3340d2053186634fb93ce00e898c412321e6fe7e2cd9826491b3c07",
+  "models": {
+    "assets/characters/haeon/model.vrm": "d4ba1790de82b4fe31e5100fca356d222a6869b79c4638def7ec3e7b2118c12e",
+    "assets/characters/yul/model.vrm": "a3536b3a7342b06fb4b633dfba4088cec15294f3d92a9612c283313409c8bae4",
+    "assets/characters/haeon/identity_base.vrm": "19d338bdf1cdc1be2ab841e958051aeea716e6cb8c3a5cc855110df418d59711",
+    "assets/characters/yul/identity_base.vrm": "a9dd4416071df9948ebe1b4c8dff05731422e82dcaec2c83e05ef491923b6b6f",
+    "assets/characters/haeon/outfits/academy.vrm": "d7181e54b576e7cdf8ad37e7bc7a275554ba95f6117d6a815dc39c25d6f9d70a",
+    "assets/characters/haeon/outfits/casual.vrm": "99e890db3c79224ad69a4c480848981cd95ca7db1078a05688e91c665afeab53",
+    "assets/characters/haeon/outfits/stage.vrm": "7e545e45561f65b029a28967df872571ef5fe651dcbbf983ef56d677fd9f8283",
+    "assets/characters/yul/outfits/academy.vrm": "3dbd10440887c938eaa6067891135bc6acc0607a035b715c923c4895cc7038b7",
+    "assets/characters/yul/outfits/casual.vrm": "5a89177c0bae70c81bc9dbbf7a66f7957e40889433aaab437e693435d211130a",
+    "assets/characters/yul/outfits/stage.vrm": "ca70c4f65ea59b1c3d29ce4e862cc4371d858741429c4d63272442341d0f424c"
+  },
+  "comparison_archive": {
+    "name": "group-refine-renders-20261209.tar",
+    "sha256": "a9b396d40b215b22851cfa71a216ba306ba5e7252e59afef05d0113912c3d970",
+    "inspected_boards": {
+      "expressions.jpg": "3933b6f9d0dc6b8d4e29381e2755e725a3c1fec28578b6c6f303c80848e035af",
+      "hair_board.jpg": "ad72288134334808b67cc6d43de2efac778badd7180d4e309a0e7a3d81d98789",
+      "production_check.jpg": "557fcf8c70699924ebff3749c2691248a3733beba982203f7d9d9cfbbde6c2fd"
+    }
+  }
+}

@@ -1,0 +1,1230 @@
+{
+  "title": "UNDER PRESSURE — PV = nRT",
+  "status": "lyric_anchored_review_draft",
+  "audio": {
+    "status": "analyzed_pending_playback_review",
+    "duration_s": 57.24,
+    "decoded_duration_s": 57.2,
+    "bpm": 152.0,
+    "beats_s": [
+      0.418,
+      0.766,
+      1.091,
+      1.44,
+      1.834,
+      2.229,
+      2.624,
+      3.019,
+      3.413,
+      3.808,
+      4.18,
+      4.598,
+      5.016,
+      5.387,
+      5.782,
+      6.177,
+      6.571,
+      6.92,
+      7.291,
+      7.663,
+      8.034,
+      8.382,
+      8.754,
+      9.149,
+      9.543,
+      9.938,
+      10.333,
+      10.728,
+      11.122,
+      11.517,
+      11.912,
+      12.307,
+      12.678,
+      13.096,
+      13.491,
+      13.886,
+      14.28,
+      14.675,
+      15.093,
+      15.488,
+      15.882,
+      16.277,
+      16.672,
+      17.067,
+      17.461,
+      17.856,
+      18.251,
+      18.646,
+      19.04,
+      19.435,
+      19.83,
+      20.225,
+      20.619,
+      21.014,
+      21.409,
+      21.804,
+      22.198,
+      22.593,
+      22.988,
+      23.382,
+      23.777,
+      24.172,
+      24.567,
+      24.961,
+      25.379,
+      25.774,
+      26.169,
+      26.564,
+      26.958,
+      27.353,
+      27.748,
+      28.143,
+      28.537,
+      28.932,
+      29.327,
+      29.722,
+      30.116,
+      30.534,
+      30.929,
+      31.324,
+      31.718,
+      32.113,
+      32.508,
+      32.903,
+      33.297,
+      33.692,
+      34.087,
+      34.482,
+      34.876,
+      35.271,
+      35.666,
+      36.061,
+      36.455,
+      36.873,
+      37.268,
+      37.64,
+      38.058,
+      38.452,
+      38.847,
+      39.242,
+      39.636,
+      40.031,
+      40.426,
+      40.797,
+      41.215,
+      41.61,
+      42.005,
+      42.4,
+      42.794,
+      43.189,
+      43.584,
+      43.979,
+      44.373,
+      44.768,
+      45.186,
+      45.581,
+      45.976,
+      46.37,
+      46.765,
+      47.16,
+      47.554,
+      47.949,
+      48.344,
+      48.739,
+      49.133,
+      49.528,
+      49.923,
+      50.318,
+      50.736,
+      51.13,
+      51.525,
+      51.92,
+      52.315,
+      52.709,
+      53.104,
+      53.499,
+      53.894,
+      54.288,
+      54.66,
+      55.055,
+      55.426
+    ],
+    "downbeats_s": [
+      0.766,
+      2.229,
+      3.808,
+      5.387,
+      6.92,
+      8.382,
+      9.938,
+      11.517,
+      13.096,
+      14.675,
+      16.277,
+      17.856,
+      19.435,
+      21.014,
+      22.593,
+      24.172,
+      25.774,
+      27.353,
+      28.932,
+      30.534,
+      32.113,
+      33.692,
+      35.271,
+      36.873,
+      38.452,
+      40.031,
+      41.61,
+      43.189,
+      44.768,
+      46.37,
+      47.949,
+      49.528,
+      51.13,
+      52.709,
+      54.288
+    ],
+    "accents": [
+      {
+        "t": 2.23,
+        "bar": 1,
+        "type": "vocal_in"
+      },
+      {
+        "t": 6.92,
+        "bar": 4,
+        "type": "drop_or_entrance",
+        "delta": 0.26
+      },
+      {
+        "t": 11.52,
+        "bar": 7,
+        "type": "break_low_end_drop",
+        "low": 0.15
+      },
+      {
+        "t": 14.68,
+        "bar": 9,
+        "type": "drop_or_entrance",
+        "delta": 0.35
+      },
+      {
+        "t": 27.35,
+        "bar": 17,
+        "type": "break_low_end_drop",
+        "low": 0.0
+      },
+      {
+        "t": 28.93,
+        "bar": 18,
+        "type": "drop_or_entrance",
+        "delta": 0.48
+      },
+      {
+        "t": 30.53,
+        "bar": 19,
+        "type": "drop_or_entrance",
+        "delta": 0.37
+      },
+      {
+        "t": 41.61,
+        "bar": 26,
+        "type": "break_low_end_drop",
+        "low": 0.16
+      },
+      {
+        "t": 43.19,
+        "bar": 27,
+        "type": "drop_or_entrance",
+        "delta": 0.32
+      },
+      {
+        "t": 43.19,
+        "bar": 27,
+        "type": "vocal_out"
+      },
+      {
+        "t": 44.77,
+        "bar": 28,
+        "type": "drop_or_entrance",
+        "delta": 0.53
+      },
+      {
+        "t": 46.37,
+        "bar": 29,
+        "type": "vocal_in"
+      },
+      {
+        "t": 54.29,
+        "bar": 34,
+        "type": "vocal_out"
+      },
+      {
+        "t": 12.2,
+        "end": 13.5,
+        "type": "instrumental_pause"
+      },
+      {
+        "t": 24.8,
+        "end": 26.1,
+        "type": "instrumental_pause"
+      },
+      {
+        "t": 27.8,
+        "end": 28.1,
+        "type": "instrumental_pause"
+      },
+      {
+        "t": 28.2,
+        "end": 28.5,
+        "type": "instrumental_pause"
+      },
+      {
+        "t": 28.6,
+        "end": 29.1,
+        "type": "instrumental_pause"
+      },
+      {
+        "t": 42.1,
+        "end": 43.6,
+        "type": "instrumental_pause"
+      }
+    ],
+    "vocal_structure": {
+      "hook": [
+        0,
+        6.14
+      ],
+      "hook_conditions": [
+        6.48,
+        12.74
+      ],
+      "verse": [
+        12.88,
+        28.94
+      ],
+      "formula_rap": [
+        29.06,
+        41.8
+      ],
+      "final_hook": [
+        41.9,
+        55.96
+      ],
+      "performer_assignment": "Foreground visual lead only. Singer identity and vocal layering require playback confirmation."
+    },
+    "sha256": "d07aba61e7b08b959bd5d33e59268374880af543c2d56d96b7990bec0196f45d",
+    "downbeat_reliability_z": 1.8
+  },
+  "lyrics_source": "Owner-supplied songs/03-pvnrt/lyrics.txt. Raw phonetics retained for alignment, display fields use mathematical notation.",
+  "lyrics": [
+    {
+      "id": 1,
+      "ko": "피 브이 equals 엔 알 티",
+      "en": "P V equals n R T",
+      "start_s": 0.0,
+      "end_s": 3.08,
+      "screen_ko": "PV = nRT",
+      "screen_en": "PV = nRT",
+      "alignment_confidence": 0.438,
+      "review_reasons": [
+        "weak_first_phoneme_and_equals"
+      ]
+    },
+    {
+      "id": 2,
+      "ko": "압력, 부피, 몰수, 절대온도 티",
+      "en": "Pressure, volume, moles, absolute temperature T",
+      "start_s": 3.14,
+      "end_s": 6.14,
+      "screen_ko": "압력, 부피, 몰수, 절대온도 T",
+      "screen_en": "Pressure, volume, moles, absolute temperature T",
+      "alignment_confidence": 0.524,
+      "review_reasons": []
+    },
+    {
+      "id": 3,
+      "ko": "온도 고정, 피 브이 일정",
+      "en": "At fixed temperature, P V stays constant",
+      "start_s": 6.48,
+      "end_s": 9.2,
+      "screen_ko": "온도 고정, PV 일정",
+      "screen_en": "At fixed temperature, PV stays constant",
+      "alignment_confidence": 0.788,
+      "review_reasons": []
+    },
+    {
+      "id": 4,
+      "ko": "압력 고정, 브이 over 티 일정",
+      "en": "At fixed pressure, V over T stays constant",
+      "start_s": 9.36,
+      "end_s": 12.74,
+      "screen_ko": "압력 고정, V/T 일정",
+      "screen_en": "At fixed pressure, V/T stays constant",
+      "alignment_confidence": 0.73,
+      "review_reasons": []
+    },
+    {
+      "id": 5,
+      "ko": "좁아지는 공간, 잦아지는 충돌",
+      "en": "Less space, more frequent collisions",
+      "start_s": 12.88,
+      "end_s": 14.52,
+      "screen_ko": "좁아지는 공간, 잦아지는 충돌",
+      "screen_en": "Less space, more frequent collisions",
+      "alignment_confidence": 0.905,
+      "review_reasons": []
+    },
+    {
+      "id": 6,
+      "ko": "벽을 때리는 분자, 높아지는 압력",
+      "en": "Molecules strike the walls and pressure rises",
+      "start_s": 14.64,
+      "end_s": 16.1,
+      "screen_ko": "벽을 때리는 분자, 높아지는 압력",
+      "screen_en": "Molecules strike the walls and pressure rises",
+      "alignment_confidence": 0.728,
+      "review_reasons": []
+    },
+    {
+      "id": 7,
+      "ko": "뜨거워질수록 빨라지는 운동",
+      "en": "The hotter it gets, the faster the motion",
+      "start_s": 16.14,
+      "end_s": 17.56,
+      "screen_ko": "뜨거워질수록 빨라지는 운동",
+      "screen_en": "The hotter it gets, the faster the motion",
+      "alignment_confidence": 0.95,
+      "review_reasons": []
+    },
+    {
+      "id": 8,
+      "ko": "같은 압력 지키려 커지는 부피",
+      "en": "Volume grows while pressure stays the same",
+      "start_s": 17.76,
+      "end_s": 19.4,
+      "screen_ko": "같은 압력 지키려 커지는 부피",
+      "screen_en": "Volume grows while pressure stays the same",
+      "alignment_confidence": 0.858,
+      "review_reasons": []
+    },
+    {
+      "id": 9,
+      "ko": "부피를 막으면 압력이 상승",
+      "en": "Hold volume fixed and pressure rises",
+      "start_s": 19.48,
+      "end_s": 21.22,
+      "screen_ko": "부피를 막으면 압력이 상승",
+      "screen_en": "Hold volume fixed and pressure rises",
+      "alignment_confidence": 0.932,
+      "review_reasons": []
+    },
+    {
+      "id": 10,
+      "ko": "피 over 티, 일정한 비율",
+      "en": "P over T, a constant ratio",
+      "start_s": 21.26,
+      "end_s": 22.8,
+      "screen_ko": "P/T, 일정한 비율",
+      "screen_en": "P/T, a constant ratio",
+      "alignment_confidence": 0.44,
+      "review_reasons": [
+        "weak_ratio_syllables"
+      ]
+    },
+    {
+      "id": 11,
+      "ko": "같은 압력, 온도, 분자가 두 배",
+      "en": "Same pressure and temperature, twice the molecules",
+      "start_s": 22.9,
+      "end_s": 24.58,
+      "screen_ko": "같은 압력, 온도, 분자가 두 배",
+      "screen_en": "Same pressure and temperature, twice the molecules",
+      "alignment_confidence": 0.83,
+      "review_reasons": []
+    },
+    {
+      "id": 12,
+      "ko": "부피도 두 배, 아보가드로 법칙",
+      "en": "Twice the volume too, Avogadro’s law",
+      "start_s": 24.68,
+      "end_s": 26.32,
+      "screen_ko": "부피도 두 배, 아보가드로 법칙",
+      "screen_en": "Twice the volume too, Avogadro’s law",
+      "alignment_confidence": 0.705,
+      "review_reasons": []
+    },
+    {
+      "id": 13,
+      "ko": "평균 운동 에너지, 이분의 삼 케이 비 티",
+      "en": "Average kinetic energy, three halves k_B T",
+      "start_s": 26.7,
+      "end_s": 28.94,
+      "screen_ko": "평균 운동 에너지, 3/2 k_B T",
+      "screen_en": "Average kinetic energy, 3/2 k_B T",
+      "alignment_confidence": 0.628,
+      "review_reasons": [
+        "check_fraction_end_against_independent_transcript"
+      ]
+    },
+    {
+      "id": 14,
+      "ko": "큐는 엠 씨 델타 티",
+      "en": "Q equals m c delta T",
+      "start_s": 29.06,
+      "end_s": 30.32,
+      "screen_ko": "Q = mcΔT",
+      "screen_en": "Q = mcΔT",
+      "alignment_confidence": 0.302,
+      "review_reasons": [
+        "check_Q_and_final_T",
+        "low_confidence"
+      ]
+    },
+    {
+      "id": 15,
+      "ko": "등압의 일은 피 델타 브이",
+      "en": "At constant pressure, work is P delta V",
+      "start_s": 30.32,
+      "end_s": 31.78,
+      "screen_ko": "등압에서 W = PΔV",
+      "screen_en": "At constant pressure, W = PΔV",
+      "alignment_confidence": 0.474,
+      "review_reasons": []
+    },
+    {
+      "id": 16,
+      "ko": "델타 유 equals 큐 minus 더블유",
+      "en": "Delta U equals Q minus W",
+      "start_s": 31.9,
+      "end_s": 33.92,
+      "screen_ko": "ΔU = Q − W",
+      "screen_en": "ΔU = Q − W",
+      "alignment_confidence": 0.438,
+      "review_reasons": [
+        "weak_english_operator_syllables"
+      ]
+    },
+    {
+      "id": 17,
+      "ko": "받은 열에서 한 일을 빼",
+      "en": "Subtract work done from heat received",
+      "start_s": 33.96,
+      "end_s": 35.12,
+      "screen_ko": "받은 열에서 한 일을 빼",
+      "screen_en": "Subtract work done from heat received",
+      "alignment_confidence": 0.719,
+      "review_reasons": []
+    },
+    {
+      "id": 18,
+      "ko": "등온이면 이상 기체 델타 유 제로",
+      "en": "Isothermal ideal gas, delta U is zero",
+      "start_s": 35.22,
+      "end_s": 37.22,
+      "screen_ko": "등온이면 이상 기체 ΔU = 0",
+      "screen_en": "Isothermal ideal gas, ΔU = 0",
+      "alignment_confidence": 0.789,
+      "review_reasons": []
+    },
+    {
+      "id": 19,
+      "ko": "등적이면 한 일이 제로",
+      "en": "At constant volume, boundary work is zero",
+      "start_s": 37.3,
+      "end_s": 38.62,
+      "screen_ko": "등적이면 W = 0",
+      "screen_en": "At constant volume, boundary work W = 0",
+      "alignment_confidence": 0.793,
+      "review_reasons": []
+    },
+    {
+      "id": 20,
+      "ko": "단열이면 열의 출입 제로",
+      "en": "Adiabatic means zero heat transfer",
+      "start_s": 38.76,
+      "end_s": 40.2,
+      "screen_ko": "단열이면 Q = 0",
+      "screen_en": "Adiabatic means Q = 0",
+      "alignment_confidence": 0.675,
+      "review_reasons": []
+    },
+    {
+      "id": 21,
+      "ko": "단열 팽창, 온도는 아래로",
+      "en": "In adiabatic expansion, temperature drops",
+      "start_s": 40.28,
+      "end_s": 41.8,
+      "screen_ko": "단열 팽창, 온도는 아래로",
+      "screen_en": "In adiabatic expansion, temperature drops",
+      "alignment_confidence": 0.905,
+      "review_reasons": []
+    },
+    {
+      "id": 22,
+      "ko": "피 브이 equals 엔 알 티",
+      "en": "P V equals n R T",
+      "start_s": 41.9,
+      "end_s": 45.82,
+      "screen_ko": "PV = nRT",
+      "screen_en": "PV = nRT",
+      "alignment_confidence": 0.528,
+      "review_reasons": [
+        "weak_first_phoneme_during_break"
+      ]
+    },
+    {
+      "id": 23,
+      "ko": "압력, 부피, 몰수, 절대온도 티",
+      "en": "Pressure, volume, moles, absolute temperature T",
+      "start_s": 46.06,
+      "end_s": 48.9,
+      "screen_ko": "압력, 부피, 몰수, 절대온도 T",
+      "screen_en": "Pressure, volume, moles, absolute temperature T",
+      "alignment_confidence": 0.37,
+      "review_reasons": [
+        "weak_variables"
+      ]
+    },
+    {
+      "id": 24,
+      "ko": "보일은 곱하고, 샤를은 나눠",
+      "en": "Boyle: multiply. Charles: divide",
+      "start_s": 49.04,
+      "end_s": 51.72,
+      "screen_ko": "보일은 곱하고, 샤를은 나눠",
+      "screen_en": "Boyle: multiply. Charles: divide",
+      "alignment_confidence": 0.478,
+      "review_reasons": [
+        "check_ASR_disagreement_on_law_names"
+      ]
+    },
+    {
+      "id": 25,
+      "ko": "고정된 조건부터 기억해 둬",
+      "en": "Remember which conditions stay fixed",
+      "start_s": 51.84,
+      "end_s": 55.96,
+      "screen_ko": "고정된 조건부터 기억해 둬",
+      "screen_en": "Remember which conditions stay fixed",
+      "alignment_confidence": 0.88,
+      "review_reasons": []
+    }
+  ],
+  "shots": [
+    {
+      "sequence": "A",
+      "lyric_anchor": "1",
+      "featured": "YUL",
+      "environment": "Lab",
+      "framing": "CU",
+      "camera": "Eye macro, short lateral slide",
+      "expression": "Half-lidded gaze lifts on onset",
+      "interaction": "Glances to HAEON’s side",
+      "choreography": "Practically still, shoulder breath",
+      "science": "Amber iris reflects a suspended sphere",
+      "effect": "Sphere only",
+      "accuracy": "Decorative sphere distinct from data particles",
+      "transition": "Catchlight match to HAEON",
+      "portrait": "Single eye centered high; reserve bottom for lyric",
+      "lyric_ids": [
+        1
+      ],
+      "id": "01",
+      "start_s": 0,
+      "end_s": 0.766
+    },
+    {
+      "sequence": "A",
+      "lyric_anchor": "1",
+      "featured": "HAEON",
+      "environment": "Lab",
+      "framing": "CU",
+      "camera": "Reverse eye macro, locked",
+      "expression": "Warm direct gaze softens",
+      "interaction": "Returns YUL’s glance across the sphere",
+      "choreography": "Tiny chin turn, eyes lead",
+      "science": "Silver catchlight crosses iris",
+      "effect": "Sphere edges pick up cool light",
+      "accuracy": "Stay on same side of duet axis",
+      "transition": "Cut at the 1.440 beat, leading the uncertain equals alignment",
+      "portrait": "Single eye high, mirrored look room",
+      "lyric_ids": [
+        1
+      ],
+      "id": "02",
+      "start_s": 0.766,
+      "end_s": 1.44
+    },
+    {
+      "sequence": "A",
+      "lyric_anchor": "1–2",
+      "featured": "Both",
+      "environment": "Lab",
+      "framing": "M",
+      "camera": "Medium two-shot, subtle orbit",
+      "expression": "YUL poised; HAEON focused then smiles",
+      "interaction": "Hands approach sphere from either side",
+      "choreography": "YUL marks P and V, HAEON answers n R T; both level wrists for equals",
+      "science": "Five engraved tiles dock into crystal",
+      "effect": "PV = nRT sets by the final T and stays readable through the variable definitions",
+      "accuracy": "Use absolute pressure and kelvin; R is the gas constant",
+      "transition": "Glass edge matches piston flange",
+      "portrait": "Stack offset shoulders, formula above chest and clear of hands",
+      "lyric_ids": [
+        1,
+        2
+      ],
+      "id": "03",
+      "start_s": 1.44,
+      "end_s": 6.48
+    },
+    {
+      "sequence": "A",
+      "lyric_anchor": "3–4",
+      "featured": "Both",
+      "environment": "Lab",
+      "framing": "M",
+      "camera": "Paired waist-up, one rack from YUL to HAEON",
+      "expression": "Competitive glance then mutual nod",
+      "interaction": "Each takes one chamber; movement answered by partner",
+      "choreography": "Cross forearms below face for product, split into high/low palms for ratio",
+      "science": "Two chambers with distinct lock icons",
+      "effect": "PV constant / V/T constant, sequential",
+      "accuracy": "Boyle fixed T,n; Charles fixed P,n",
+      "transition": "Match inward palm to compression lever",
+      "portrait": "Place chambers in vertical depth, highlight one at a time",
+      "lyric_ids": [
+        3,
+        4
+      ],
+      "id": "04",
+      "start_s": 6.48,
+      "end_s": 12.88
+    },
+    {
+      "sequence": "B",
+      "lyric_anchor": "5",
+      "featured": "YUL",
+      "environment": "Lab",
+      "framing": "M",
+      "camera": "Three-quarter waist-up, slight push",
+      "expression": "Confident smirk turns to concentration",
+      "interaction": "HAEON steadies station at edge",
+      "choreography": "Plant before controlled forearm press; elbow stays soft",
+      "science": "Transparent piston compresses gas through a thermostatted sleeve",
+      "effect": "V → V/2; fixed T,n badges",
+      "accuracy": "Use slow idealized compression with thermal reservoir",
+      "transition": "Lens passes visually through wall via match cut",
+      "portrait": "Lever and face vertically separated",
+      "lyric_ids": [
+        5
+      ],
+      "id": "05",
+      "start_s": 12.88,
+      "end_s": 14.14
+    },
+    {
+      "sequence": "B",
+      "lyric_anchor": "5–6",
+      "featured": "None",
+      "environment": "Molecular",
+      "framing": "X",
+      "camera": "Locked macro on registered before/after boundaries",
+      "expression": "—",
+      "interaction": "—",
+      "choreography": "—",
+      "science": "Same trajectories strike closer walls more often",
+      "effect": "V/2, 2P; projected wall-hit marks",
+      "accuracy": "Same count and speed distribution; compare equal observation windows",
+      "transition": "Impact streak matches HAEON catchlight",
+      "portrait": "Stack before/after chamber views with matching depth cues",
+      "lyric_ids": [
+        5,
+        6
+      ],
+      "id": "06",
+      "start_s": 14.14,
+      "end_s": 15.093
+    },
+    {
+      "sequence": "B",
+      "lyric_anchor": "6",
+      "featured": "HAEON",
+      "environment": "Lab",
+      "framing": "CU",
+      "camera": "OTS past YUL’s shoulder, short push",
+      "expression": "One brow lifts, then amused eye-smile",
+      "interaction": "Acknowledges YUL; offers heat-control wand below frame across the next two shots",
+      "choreography": "Transfer starts below frame; release after contact",
+      "science": "Pressure gauge edge in foreground",
+      "effect": "2P and constant T,n retained from insert",
+      "accuracy": "Gauge indicates absolute pressure ratio",
+      "transition": "Cut at wand pickup",
+      "portrait": "Keep foreground shoulder at one edge and gauge opposite",
+      "lyric_ids": [
+        6
+      ],
+      "id": "07",
+      "start_s": 15.093,
+      "end_s": 15.76
+    },
+    {
+      "sequence": "B",
+      "lyric_anchor": "6–7",
+      "featured": "YUL",
+      "environment": "Lab",
+      "framing": "CU",
+      "camera": "Three-quarter beauty, locked",
+      "expression": "Smirk opens into curious partner look",
+      "interaction": "Nods permission and yields station",
+      "choreography": "Weight releases from press stance",
+      "science": "Warm glass reflection from sleeve",
+      "effect": "Compression labels fade before heating accents",
+      "accuracy": "Distinct apparatus for heating",
+      "transition": "Eyeline carries into HAEON entrance; read as a brief reaction insert",
+      "portrait": "Face centered above departing hand",
+      "lyric_ids": [
+        6,
+        7
+      ],
+      "id": "08",
+      "start_s": 15.76,
+      "end_s": 16.14
+    },
+    {
+      "sequence": "C",
+      "lyric_anchor": "7–8",
+      "featured": "HAEON",
+      "environment": "Lab",
+      "framing": "M",
+      "camera": "Profile waist-up, short lateral track",
+      "expression": "Inventive concentration and a small smile",
+      "interaction": "Steps into same station as YUL withdraws",
+      "choreography": "Wand arcs to heater ring; palm follows piston upward",
+      "science": "Loaded piston rises freely as heat enters",
+      "effect": "300 K → 600 K; V → 2V",
+      "accuracy": "Fixed external load, quasistatic ideal gas with fixed n; do not imply constant molecule speed",
+      "transition": "Rising piston provides upward wipe",
+      "portrait": "Piston alongside face with vertical travel room",
+      "lyric_ids": [
+        7,
+        8
+      ],
+      "id": "09",
+      "start_s": 16.14,
+      "end_s": 17.76
+    },
+    {
+      "sequence": "C",
+      "lyric_anchor": "8",
+      "featured": "YUL",
+      "environment": "Lab",
+      "framing": "F",
+      "camera": "Diagonal full-body, world-fixed",
+      "expression": "Surprise softens into a laugh",
+      "interaction": "Gives HAEON space as chamber rises",
+      "choreography": "One planted backward step; HAEON answers with outward sweep",
+      "science": "Expansion mapped to duet spacing",
+      "effect": "V/T constant",
+      "accuracy": "Fixed P,n; equation remains level across cut",
+      "transition": "Match expanded palm to rigid chamber lock",
+      "portrait": "Stagger in depth; both feet visible above caption zone",
+      "lyric_ids": [
+        8
+      ],
+      "id": "10",
+      "start_s": 17.76,
+      "end_s": 19.48
+    },
+    {
+      "sequence": "C",
+      "lyric_anchor": "9–10",
+      "featured": "YUL",
+      "environment": "Lab",
+      "framing": "CU",
+      "camera": "Close portrait, rack from latch to face",
+      "expression": "Half-lidded focus, then knowing smile",
+      "interaction": "Takes over by engaging the rigid lock; HAEON observes",
+      "choreography": "Finger marks latch then relaxes",
+      "science": "Rigid chamber cap holds while pressure dial rises",
+      "effect": "P/T constant; V,n lock icons",
+      "accuracy": "Fixed V,n; display slower and faster ensembles at two kelvin states",
+      "transition": "Circular dial matches molecule capsule",
+      "portrait": "Face above latch, equation in opposite side of center column",
+      "lyric_ids": [
+        9,
+        10
+      ],
+      "id": "11",
+      "start_s": 19.48,
+      "end_s": 22.9
+    },
+    {
+      "sequence": "D",
+      "lyric_anchor": "11",
+      "featured": "Both",
+      "environment": "Lab",
+      "framing": "M",
+      "camera": "Waist-up lateral slide across capsule handoff",
+      "expression": "Playful shared glance",
+      "interaction": "HAEON opens transfer port, YUL feeds capsule",
+      "choreography": "Palms meet at shared object; release on HAEON contact",
+      "science": "Measured extra gas admitted under a loaded piston",
+      "effect": "n → 2n",
+      "accuracy": "Same gas, equilibrated at same P,T",
+      "transition": "Glass collar opens into matching second volume segment",
+      "portrait": "Transfer takes place in center lane beneath faces",
+      "lyric_ids": [
+        11
+      ],
+      "id": "12",
+      "start_s": 22.9,
+      "end_s": 24.68
+    },
+    {
+      "sequence": "D",
+      "lyric_anchor": "12",
+      "featured": "Both",
+      "environment": "Lab",
+      "framing": "CU",
+      "camera": "Intimate close two-shot, locked",
+      "expression": "HAEON’s closed-eye smile resolves into eye contact; YUL grins",
+      "interaction": "Their eyes follow chamber top then meet",
+      "choreography": "Complementary outward gesture below chin line",
+      "science": "Volume expands with amount at fixed density",
+      "effect": "V → 2V; V/n constant",
+      "accuracy": "V and N double together; equal density, same speed distribution",
+      "transition": "A particle highlight grows into molecular world",
+      "portrait": "Stack faces diagonally, remove near-lens glass",
+      "lyric_ids": [
+        12
+      ],
+      "id": "13",
+      "start_s": 24.68,
+      "end_s": 26.7
+    },
+    {
+      "sequence": "E",
+      "lyric_anchor": "13",
+      "featured": "Both",
+      "environment": "Molecular",
+      "framing": "F",
+      "camera": "Full-body quarter orbit, both feet grounded",
+      "expression": "HAEON curious; YUL answers with a small anticipatory smile",
+      "interaction": "Alternate rhythmic lead in one shared phrase",
+      "choreography": "Opposite torso rotations, open elbows, palms track trajectories",
+      "science": "Heterogeneous velocities across equal-mass particles",
+      "effect": "⟨Eₜᵣ⟩ in build; no wrong fraction shown",
+      "accuracy": "Trails describe individual tracks rather than decorative orbitals; temperature sets ensemble mean",
+      "transition": "Rotation carries to YUL close-up",
+      "portrait": "Full-body diagonal blocking, sparse trails above them",
+      "lyric_ids": [
+        13
+      ],
+      "id": "14",
+      "start_s": 26.7,
+      "end_s": 27.8
+    },
+    {
+      "sequence": "E",
+      "lyric_anchor": "13",
+      "featured": "HAEON",
+      "environment": "Molecular",
+      "framing": "CU",
+      "camera": "Beauty portrait, shallow push",
+      "expression": "Direct gaze and small eyebrow accent",
+      "interaction": "Completes YUL’s outward cue with a quiet wrist accent and meets the lens",
+      "choreography": "Completes orbit gesture and lets arm settle",
+      "science": "Matched cool and warm ensembles pass behind face",
+      "effect": "⟨Eₜᵣ⟩ = ³⁄₂ kᵦT",
+      "accuracy": "Render typeset k_B and average translational label; same-mass speed scales as sqrt(T)",
+      "transition": "One fading trail becomes the heat path around HAEON on stage",
+      "portrait": "Equation in headroom or along shoulder, away from eye",
+      "lyric_ids": [
+        13
+      ],
+      "id": "15",
+      "start_s": 27.8,
+      "end_s": 28.932
+    },
+    {
+      "sequence": "F",
+      "lyric_anchor": "13–14",
+      "featured": "HAEON",
+      "environment": "Stage",
+      "framing": "CU",
+      "camera": "Three-quarter close-up, rack from thermometer to face",
+      "expression": "Careful study then relaxed resolve",
+      "interaction": "Takes thermal lead while YUL readies work station",
+      "choreography": "Draws a heat path with palm below frame",
+      "science": "Heat crosses boundary into weighed sample",
+      "effect": "Q = mcΔT",
+      "accuracy": "Fixed mass, single phase, sensible heating, nearly constant c for the specified process",
+      "transition": "Thermometer rise matches piston rise; keep the kinetic-energy label visible into the handoff until the Q cue",
+      "portrait": "Thermometer low to one side, face high opposite",
+      "lyric_ids": [
+        13,
+        14
+      ],
+      "id": "16",
+      "start_s": 28.932,
+      "end_s": 30.32
+    },
+    {
+      "sequence": "F",
+      "lyric_anchor": "15",
+      "featured": "YUL",
+      "environment": "Stage",
+      "framing": "M",
+      "camera": "Waist-up side dolly following rising piston",
+      "expression": "Confident, checks HAEON’s response",
+      "interaction": "Uses partner’s heat cue to show rising load",
+      "choreography": "Palm follows rod without touching; other hand marks baseline",
+      "science": "Gas lifts an external load",
+      "effect": "W = PΔV",
+      "accuracy": "Constant resisting P and quasistatic expansion; W positive for system work out",
+      "transition": "Rod line becomes outgoing mechanical-work arrow",
+      "portrait": "Show whole vertical load path alongside torso",
+      "lyric_ids": [
+        15
+      ],
+      "id": "17",
+      "start_s": 30.32,
+      "end_s": 31.9
+    },
+    {
+      "sequence": "F",
+      "lyric_anchor": "16–17",
+      "featured": "Both",
+      "environment": "Stage",
+      "framing": "M",
+      "camera": "Paired bust-up, locked for equation read",
+      "expression": "Brief concentration then mutual understanding",
+      "interaction": "HAEON receives Q, YUL follows endpoint of W",
+      "choreography": "One palm feeds inward, other guides outward, chest-level hold",
+      "science": "Heat enters, a separate mechanical path lifts load, gas glow indicates ΔU",
+      "effect": "ΔU = Q − W; Q in / W out",
+      "accuracy": "Closed gas, chosen example Q > W > 0; U glow tracks ΔU",
+      "transition": "Keep chamber silhouette and equation baseline through cut",
+      "portrait": "Put input/output arrows at opposite heights, away from both faces",
+      "lyric_ids": [
+        16,
+        17
+      ],
+      "id": "18",
+      "start_s": 31.9,
+      "end_s": 35.22
+    },
+    {
+      "sequence": "G",
+      "lyric_anchor": "18",
+      "featured": "HAEON",
+      "environment": "Stage",
+      "framing": "CU",
+      "camera": "Front close-up, locked",
+      "expression": "Composed gaze",
+      "interaction": "YUL’s load hand just visible at lower edge",
+      "choreography": "Flat palm indicates thermostat setpoint",
+      "science": "Thermostat pulses while piston continues rising",
+      "effect": "T constant; ΔU = 0",
+      "accuracy": "Ideal gas; heat in balances work out during expansion",
+      "transition": "Hard cut on next zero-condition onset",
+      "portrait": "Thermostat and zero badge in lower middle above captions",
+      "lyric_ids": [
+        18
+      ],
+      "id": "19",
+      "start_s": 35.22,
+      "end_s": 37.3
+    },
+    {
+      "sequence": "G",
+      "lyric_anchor": "19",
+      "featured": "YUL",
+      "environment": "Stage",
+      "framing": "CU",
+      "camera": "Three-quarter close-up, locked",
+      "expression": "Focused brow settle",
+      "interaction": "HAEON passes latch control",
+      "choreography": "Low crossed wrists stop, elbows relaxed",
+      "science": "Latch prevents piston motion",
+      "effect": "V constant; W = 0",
+      "accuracy": "Boundary work zero, even if heat enters and P changes",
+      "transition": "Latch sound accent if present; otherwise use vocal onset",
+      "portrait": "Lock icon near shoulder, low wrists clear subtitle lane",
+      "lyric_ids": [
+        19
+      ],
+      "id": "20",
+      "start_s": 37.3,
+      "end_s": 38.76
+    },
+    {
+      "sequence": "G",
+      "lyric_anchor": "20",
+      "featured": "Both",
+      "environment": "Stage",
+      "framing": "M",
+      "camera": "Bust two-shot, tiny push",
+      "expression": "Together turn curious gaze toward insulation",
+      "interaction": "Mirror each other without touching",
+      "choreography": "Palms close outward-facing like insulating panels",
+      "science": "Insulation wraps chamber exterior",
+      "effect": "Q = 0",
+      "accuracy": "Thermal boundary blocked; mechanical work remains possible",
+      "transition": "Carry closed panels into piston release shot",
+      "portrait": "Panels occupy upper edges, midline clear",
+      "lyric_ids": [
+        20
+      ],
+      "id": "21",
+      "start_s": 38.76,
+      "end_s": 40.28
+    },
+    {
+      "sequence": "G",
+      "lyric_anchor": "21",
+      "featured": "HAEON",
+      "environment": "Stage",
+      "framing": "CU",
+      "camera": "Face to chamber rack, stable axis",
+      "expression": "Eyes widen then settle as blue reflection reaches iris",
+      "interaction": "HAEON releases loaded piston; YUL tracks it in foreground",
+      "choreography": "Opening palm releases stop; eyes track upward",
+      "science": "Expanding insulated gas lifts load while motion slows",
+      "effect": "W > 0; ΔU < 0; T falls",
+      "accuracy": "Loaded expansion, no heat transfer; use reversible ideal-gas adiabatic curve in animation",
+      "transition": "Cool blue edge joins final stage architecture",
+      "portrait": "Keep eye and piston on different heights; hold cooling cue",
+      "lyric_ids": [
+        21
+      ],
+      "id": "22",
+      "start_s": 40.28,
+      "end_s": 41.9
+    },
+    {
+      "sequence": "H",
+      "lyric_anchor": "22",
+      "featured": "Both",
+      "environment": "Stage",
+      "framing": "F",
+      "camera": "Frontal diagonal full-body, short dolly",
+      "expression": "Direct performance gaze",
+      "interaction": "Synchronized entrance with alternating hand lead",
+      "choreography": "Compression, expansion, equals palms and shared hold",
+      "science": "Crystalline arches echo apparatus stroke",
+      "effect": "PV = nRT hero lockup",
+      "accuracy": "Retain defined physical cues on background instruments",
+      "transition": "Carry formula without resetting into closer frame",
+      "portrait": "Depth stagger, formula above both shoulders",
+      "lyric_ids": [
+        22
+      ],
+      "id": "23",
+      "start_s": 41.9,
+      "end_s": 46.06
+    },
+    {
+      "sequence": "H",
+      "lyric_anchor": "23",
+      "featured": "Both",
+      "environment": "Stage",
+      "framing": "M",
+      "camera": "Bust two-shot, shallow lateral glide",
+      "expression": "Amused glance, then direct address",
+      "interaction": "Trade accent on each variable pair",
+      "choreography": "YUL crosses product, HAEON marks ratio; wrists remain below cheek",
+      "science": "Gauges, temperature badges and moving pistons bracket them",
+      "effect": "P, V, n, T definitions; kelvin",
+      "accuracy": "P absolute, V spatial volume, n moles",
+      "transition": "Freeze lateral glide before graph comparison",
+      "portrait": "Use a single center formula and side labels sequentially",
+      "lyric_ids": [
+        23
+      ],
+      "id": "24",
+      "start_s": 46.06,
+      "end_s": 49.04
+    },
+    {
+      "sequence": "H",
+      "lyric_anchor": "24",
+      "featured": "Both",
+      "environment": "Stage",
+      "framing": "F",
+      "camera": "Grounded full-body diagonal, locked; trace both curves on one field",
+      "expression": "Proud and relaxed",
+      "interaction": "Present opposite sides of unified stage then face in",
+      "choreography": "YUL traces bent forearm arc; HAEON tilts rising diagonal",
+      "science": "Boyle hyperbola and Charles straight line appear on one held field",
+      "effect": "P vs V at fixed T,n; V vs T(K) at fixed P,n",
+      "accuracy": "Positive domain; Charles guide may extrapolate toward origin without depicting real gas at 0 K",
+      "transition": "End on aligned shoulder axis for portrait match",
+      "portrait": "Stack graph miniatures above the pair; keep axes labeled",
+      "lyric_ids": [
+        24
+      ],
+      "id": "25",
+      "start_s": 49.04,
+      "end_s": 51.84
+    },
+    {
+      "sequence": "H",
+      "lyric_anchor": "25",
+      "featured": "Both",
+      "environment": "Stage",
+      "framing": "CU",
+      "camera": "Close paired ending portrait, subtle approach settles",
+      "expression": "Shared soft smile then strong direct gaze",
+      "interaction": "Eyes meet before turning toward camera together",
+      "choreography": "Exhale, open shoulders and land in steady pose",
+      "science": "Lock badges echo the first prism",
+      "effect": "Fixed-condition badges in headroom; final pose held only through the source tail",
+      "accuracy": "Prioritize last lyric and eyes; formula already established",
+      "transition": "Hard end with source tail",
+      "portrait": "Offset eyelines vertically and leave title-free face space",
+      "lyric_ids": [
+        25
+      ],
+      "id": "26",
+      "start_s": 51.84,
+      "end_s": 57.2
+    }
+  ],
+  "formats": [
+    {
+      "width": 1920,
+      "height": 1080,
+      "fps": 30
+    },
+    {
+      "width": 1080,
+      "height": 1920,
+      "fps": 30
+    }
+  ],
+  "framing_legend": {
+    "CU": "facial close-up",
+    "M": "bust or waist-up",
+    "F": "full body",
+    "X": "science insert"
+  },
+  "distribution": {
+    "shot_counts": {
+      "CU": 12,
+      "M": 9,
+      "X": 1,
+      "F": 4
+    },
+    "screen_seconds": {
+      "CU": 20.967,
+      "M": 25.5,
+      "X": 0.953,
+      "F": 9.78
+    }
+  }
+}

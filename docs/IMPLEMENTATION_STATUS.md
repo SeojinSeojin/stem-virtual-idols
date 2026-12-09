@@ -141,3 +141,7 @@ Evidence paths are under `output/01-backpropagation/` and `output/02-attention/`
 - Local verification covers release checksums, audiovisual decoding, both subtitle tracks and Short window
   timing, thumbnail composition, and upload recovery simulations. See [YouTube publishing](YOUTUBE_PUBLISHING.md)
   for the test results and setup. The private Next Token pilot processed successfully and both caption tracks are serving. The recovery run set the custom thumbnail on the original video. The owner then approved public scheduling.
+
+## UNDER PRESSURE — PV = nRT
+
+Storyboard development is isolated on `production/pv-nrt-male-duet`. See [the production packet](../songs/03-pvnrt/PRODUCTION.md) for cast provenance, both aspect ratios, shot timing, physics acceptance and render review. Final production motion, Q1/Q2 and full-length playback remain pending.

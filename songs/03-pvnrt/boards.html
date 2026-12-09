@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Under Pressure · Composition boards</title>
+<style>
+*{box-sizing:border-box} body{margin:0;background:#090f18;color:#f2efeb;font:16px/1.55 system-ui,sans-serif}
+main{max-width:1160px;margin:auto;padding:clamp(20px,5vw,66px)} h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.05;margin:0} h1{font-size:clamp(38px,7vw,88px)} h2{font-size:clamp(26px,4vw,46px)} p{max-width:73ch;color:#c5d0de}
+section{margin:58px 0}.views{display:grid;grid-template-columns:3.16fr 1fr;gap:16px;align-items:center}
+figure{margin:0} canvas{width:100%;height:auto;display:block;border:1px solid #4b535f;border-radius:4px}
+figcaption{font-size:12px;color:#b3c1d2;margin:6px 0}.chips{display:flex;flex-wrap:wrap;gap:12px;margin:23px 0 0}.chip{border:1px solid #384456;border-radius:2px;padding:3px 10px;font-size:13px}.chip:before{content:"";display:inline-block;background:var(--c);width:12px;height:12px;margin-right:8px;vertical-align:middle}
+</style>
+<main>
+<header><h1>Under Pressure</h1><p>PV = nRT · Six composition studies for the YUL and HAEON duet. Warm and cool silhouettes mark the two performers. The dashed guide marks caption space.</p></header>
+<div class="chips">
+<span class="chip" style="--c:#dec49a">Champagne</span><span class="chip" style="--c:#d08c45">Amber</span><span class="chip" style="--c:#eae8e2">Pearl</span><span class="chip" style="--c:#14233c">Midnight</span><span class="chip" style="--c:#aabccb">Silver</span><span class="chip" style="--c:#d7f0f4">Crystal</span>
+</div>
+<section>
+<h2>Crystal Laboratory</h2>
+<p>Shots 03–05 and 09–11. Eye-level three-quarter light catches the chamber edges. Keep faces outside bright reflection bands. The loaded piston shows stroke in full, with the active ratio anchored above the action.</p>
+<div class="views"><figure><canvas width="960" height="540" data-set="lab" aria-label="Landscape lab. Faces bracket a central piston."></canvas><figcaption>Landscape · faces flank the apparatus</figcaption></figure><figure><canvas width="304" height="540" data-set="lab" aria-label="Portrait lab. Staggered faces frame the piston stroke."></canvas><figcaption>Portrait · depth stagger</figcaption></figure></div>
+</section>
+<section>
+<h2>Molecular World</h2>
+<p>Shots 06 and 14–15. The macro insert registers chamber boundaries. The hero kinetic shot separates particle paths and comparison markers from the faces and reserves a clean equation band.</p>
+<div class="views"><figure><canvas width="960" height="540" data-set="micro" aria-label="Landscape molecular scene with trajectories behind each performer."></canvas><figcaption>Landscape · lateral trajectory field</figcaption></figure><figure><canvas width="304" height="540" data-set="micro" aria-label="Portrait molecular scene with trajectories at the margins."></canvas><figcaption>Portrait · edge trails</figcaption></figure></div>
+</section>
+<section>
+<h2>Thermodynamic Stage</h2>
+<p>Shots 18 and 23–26. Gold and silver edge light wrap a dark faceted arch. A heat path enters the gas and a separate work path exits toward the load. The climax uses the same arch around the central formula.</p>
+<div class="views"><figure><canvas width="960" height="540" data-set="stage" aria-label="Landscape stage with balanced performers and central formula."></canvas><figcaption>Landscape · performance symmetry</figcaption></figure><figure><canvas width="304" height="540" data-set="stage" aria-label="Portrait stage with offset depths and formula in headroom."></canvas><figcaption>Portrait · formula above the pair</figcaption></figure></div>
+</section>
+</main>
+<script>
+for (const canvas of document.querySelectorAll('canvas')) {
+  const ctx = canvas.getContext('2d');
+  const w = canvas.width, h = canvas.height, vertical = w < h;
+  const set = canvas.dataset.set;
+  const glow = ctx.createRadialGradient(w * .5, h * .42, 10, w * .5, h * .42, h * .68);
+  glow.addColorStop(0, {lab:'#465c64',micro:'#253259',stage:'#35314d'}[set]);
+  glow.addColorStop(1, '#0a111b');
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, w, h);
+  function path(points, color, width = 1, fill) {
+    ctx.beginPath();
+    points.forEach(([x,y],i) => i ? ctx.lineTo(x*w,y*h) : ctx.moveTo(x*w,y*h));
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    if (fill) { ctx.closePath(); ctx.fillStyle = fill; ctx.fill(); }
+    ctx.stroke();
+  }
+  function orb(x,y,r,light,dark) {
+    const g = ctx.createRadialGradient(x*w-r*.35,y*h-r*.4,1,x*w,y*h,r);
+    g.addColorStop(0,light); g.addColorStop(1,dark);
+    ctx.beginPath(); ctx.arc(x*w,y*h,r,0,Math.PI*2); ctx.fillStyle=g; ctx.fill();
+  }
+  function person(x,y,scale,warm) {
+    const metal = warm ? '#c9985d' : '#a6c4dc';
+    const base = warm ? '#42303a' : '#293f56';
+    const s = scale * h / w;
+    path([[x-.15*s,y+.34*scale],[x-.12*s,y+.16*scale],[x-.047*s,y+.105*scale],
+      [x+.047*s,y+.105*scale],[x+.12*s,y+.16*scale],[x+.15*s,y+.34*scale]],metal,1.4,base);
+    orb(x,y+.038*scale, h*.07*scale,warm?'#f4d1a2':'#efd6c7','#8a645e');
+    path([[x-.067*s,y+.036*scale],[x-.06*s,y-.017*scale],[x+.014*s,y-.036*scale],
+      [x+.056*s,y-.01*scale],[x+.067*s,y+.04*scale],[x+.02*s,y+.005*scale],
+      [x-.02*s,y+.035*scale]],metal,1,warm?'#bc884a':'#142130');
+    path([[x-.044*s,y+.041*scale],[x-.017*s,y+.045*scale]],'#291d22',1.3);
+    path([[x+.015*s,y+.044*scale],[x+.04*s,y+.04*scale]],'#291d22',1.3);
+  }
+  if (set === 'lab') {
+    for (const side of [-1,1]) {
+      path([[.5+side*.46,.11],[.5+side*.31,.08],[.5+side*.31,.67],[.5+side*.49,.8]],'#7ca1a9',2,'#718f981f');
+      path([[.5+side*.43,.15],[.5+side*.43,.69]],'#759da7',1);
+    }
+    const b = vertical ? .12 : .086;
+    path([[.5-b,.4],[.5+b,.4],[.5+b,.7],[.5-b,.7]],'#bde4eb',2,'#a9d1d23b');
+    path([[.5-b,.48],[.5+b,.48],[.5+b,.52],[.5-b,.52]],'#f0eeeb',2,'#9ba8bc');
+    path([[.5,.33],[.5,.48]],'#ebf6fa',4);
+    for (let i=0;i<16;i++) orb(.5+b*(.82-1.66*((i*17%23)/23)),.54+.138*((i*13%19)/19),2.5,'#fff4cb','#c78f5c');
+  }
+  if (set === 'micro') {
+    for (let i=0;i<19;i++) {
+      const x = (i*37%97)/97, y = .2 + (i*29%61)/123;
+      path([[x-.08,y+.04],[x-.035,y+.015],[x,y],[x+.03,y-.04]],i%2?'#d89f685f':'#91c7e685',1.5);
+      orb(x+.03,y-.04,3+i%3,i%2?'#fff1cc':'#e4f3ff',i%2?'#a9683b':'#4971b4');
+    }
+  }
+  if (set === 'stage') {
+    for (const k of [0,1,2]) {
+      const inset=k*.034;
+      path([[.05+inset,.74],[.12+inset,.27],[.31+inset,.085],[.69-inset,.085],[.88-inset,.27],[.95-inset,.74]],['#c4a1b7','#788ab4','#72829d'][k],k===0?2:1);
+    }
+    path([[.08,.7],[.36,.63],[.48,.63]],'#e0a462',2);
+    path([[.52,.63],[.64,.63],[.91,.7]],'#a0d7eb',2);
+    orb(.5,.63,vertical?10:18,'#f5ebca','#738aa5');
+  }
+  const y = set === 'stage' ? .36 : .29;
+  person(vertical?.31:.25, y, vertical?.73:1.04,true);
+  person(vertical?.72:.75, y+(vertical?.105:.02), vertical?.69:1.02,false);
+  const label = {lab:'V / T = constant',micro:'⟨Eₜᵣ⟩ = ³⁄₂ k_B T',stage:'PV = nRT'}[set];
+  ctx.font = `${vertical?21:34}px Georgia`; ctx.fillStyle='#f4f1e6'; ctx.textAlign='center';
+  ctx.fillText(label,w/2,h*(set==='stage'?.22:.17));
+  ctx.setLineDash([5,5]);
+  const cy=vertical?.79:.89;
+  path([[.1,cy],[.9,cy],[.9,cy+.07],[.1,cy+.07],[.1,cy]],'#b2bbc7a8',1);
+  ctx.font = '12px system-ui'; ctx.fillStyle='#c9d4de'; ctx.fillText('CAPTION SAFE AREA',w/2,h*(cy+.045));
+}
+</script>
+</html>
