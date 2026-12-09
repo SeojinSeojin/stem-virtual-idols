@@ -68,8 +68,8 @@ export function blocking(shot, vertical) {
     { x: 0.19, z: 0.04, yaw: -32 },
   ];
   if (action === 'fanWave') return [
-    { x: -0.225, z: vertical ? -0.07 : 0.02, yaw: 9 },
-    { x: 0.225, z: vertical ? 0.13 : -0.02, yaw: -9 },
+    { x: -0.315, z: -0.015, yaw: 5 },
+    { x: 0.315, z: 0.035, yaw: -5 },
   ];
   if (action === 'partnerEditorial') return [
     { x: -0.26, z: vertical ? -0.13 : 0.07, yaw: -10 },
@@ -199,7 +199,7 @@ export function poseFor(idol, mark, shot, index, time, u, gaze) {
   const stagePortrait = ['campaign', 'hero'].includes(action);
   const stagePose = male && (stagePortrait || ['partnerEditorial', 'groupSlide'].includes(action));
   const insideArmTuck = shot.id === 'P23' && id === 'seol' ? radians(15) : 0;
-  const armDrop = radians(stagePose ? (id === 'haeon' ? 71 : 70) : male ? 69 : 63);
+  const armDrop = radians(stagePose ? (id === 'haeon' ? 71 : 70) : greeting ? 81 : male ? 69 : 63);
   const stableArms = travel || editorialArms || stagePose ||
     (action === 'skyRecline' && id === 'seol');
   const stageOffset = stagePose && id === 'yul' ? 0.035 : 0;

@@ -851,22 +851,22 @@
       "expression": "smile",
       "direction": "HAEON waves with his right hand and YUL with his left, keeping both faces clear",
       "landscape": {
-        "distance": 1.72,
-        "azimuth": -7,
-        "move": 12,
+        "distance": 1.91,
+        "azimuth": -4,
+        "move": 7,
         "fov": 29,
         "elevation": 7,
         "heightOffset": -0.06,
-        "endScale": 0.92
+        "endScale": 0.98
       },
       "vertical": {
-        "distance": 2.83,
-        "azimuth": -5,
-        "move": 9,
+        "distance": 3.82,
+        "azimuth": -3,
+        "move": 5,
         "fov": 36,
         "elevation": 8,
         "heightOffset": -0.13,
-        "endScale": 0.96
+        "endScale": 0.98
       }
     },
     {
