@@ -133,3 +133,7 @@ Publishing uses the separately pinned dependencies in `config/publishing/require
 the tracked Pretendard font, and private Release assets. The release catalog pins approved video and caption
 inputs. Preserve the private artifact repository's `youtube-publishing/manifest.json` and its git history
 with the release backups. See [YouTube publishing](YOUTUBE_PUBLISHING.md) for the dry run and rollout.
+
+### SEOL HairSet 024 follow-up
+
+On `production/seol-final`, run `scripts/restore_release.sh` followed by `scripts/checksums.sh verify`. The manifest restores the PR #4 assets first, then overlays the SEOL candidate model, four outfits and HairSet 024 donor from the private `seol-final-candidate-20261209` release. That release has a SHA-256 file, an archive inventory and the studio review sheet. For a SEOL-only rebuild in an isolated checkout, stage the pre-final SEOL outfits from `group-pre-final-production-20261209.tar` into `assets/characters/seol/outfits/`, then run `.venv/bin/python experiments/group_refine/finalize_group.py --only seol` and verify the asset hashes. SEOL’s pre-final identity base and source Shino model come from the existing core restoration. Use the original frozen checkout and asset manifest for any active render.
