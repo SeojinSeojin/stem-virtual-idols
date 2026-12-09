@@ -21,3 +21,7 @@ SEOL closes her solo at 3.87–4.70 seconds with a head dip, a close push-in, an
 ## Stage and male pair revision
 
 HAEON and YUL have straight wrists and relaxed fingers in the final campaign and logo portraits. The lounge sequence uses a moving bench shot with both members seated back to back and their gazes directed apart. In the following close-up, YUL supports HAEON's chin with a bounded wrist angle as they trade a glance. The last standing two-shots have opposite-direction camera passes and distinct camera-directed poses.
+
+## Final feedback pass
+
+YUL's solo floor portrait uses a grass-green surface. In the second floor shot, SEOL and BOMI turn their faces toward each other and smile during a closer push-in. The last female two-shot is an eye-contact side embrace. YUL leans toward HAEON and uses his left hand in their chin pose. Their later paired shot is a staggered greeting to the lens. All four members stand in a shallow lineup while the camera tracks sideways, with separate portrait spacing intended to preserve all four faces.

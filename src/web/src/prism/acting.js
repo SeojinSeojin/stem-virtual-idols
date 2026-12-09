@@ -62,6 +62,10 @@ export function blocking(shot, vertical) {
     { x: 0.26, z: -0.025, yaw: -37 },
     { x: -0.255, z: 0.015, yaw: 49 },
   ];
+  if (action === 'embrace') return [
+    { x: -0.19, z: -0.055, yaw: 30 },
+    { x: 0.19, z: 0.04, yaw: -32 },
+  ];
   if (action === 'fanWave') return [
     { x: -0.225, z: vertical ? -0.07 : 0.02, yaw: 9 },
     { x: 0.225, z: vertical ? 0.13 : -0.02, yaw: -9 },
@@ -143,12 +147,13 @@ export function poseFor(idol, mark, shot, index, time, u, gaze) {
   const pulse = Math.sin(time * 2.5 + index * 1.21);
   const partner = shot.cast.length > 1;
   const headYaw = shot.id === 'P23' ? (index === 0 ? 1 : -1) * mix(0.07, 0.50, ease(u * 1.22)) :
+    action === 'embrace' ? (index === 0 ? 1 : -1) * mix(0.18, 0.36, ease(u)) :
     action === 'chinSupport' ? (index === 0 ? -0.23 : 0.13) :
     action === 'backToBack' ? (index === 0 ? 0.10 : -0.15) :
     action === 'turn' ? mix(-0.13, 0.20, ease(u)) :
     partner && ['nearShoulder', 'shoulder', 'sofa', 'hero', 'groupSofa'].includes(action)
       ? (index % 2 === 0 ? 1 : -1) * 0.28 * Math.sin(Math.PI * u) : 0.04 * pulse;
-  const leaning = ['nearShoulder', 'sofa'].includes(action);
+  const leaning = ['nearShoulder', 'sofa', 'embrace'].includes(action);
   const headRoll = (leaning ? (index === 0 ? -0.055 : 0.16) : id === 'bomi' ? 0.09 : -0.03)
     + (action === 'tilt' ? 0.13 * ease(u) : 0) + pulse * 0.009 + 0.075 * wink;
   const gestureName = action === 'fanWave' ? 'greet' : action === 'skyRecline' && id === 'yul' ? 'headRest' :
@@ -197,11 +202,12 @@ export function poseFor(idol, mark, shot, index, time, u, gaze) {
     (action === 'skyRecline' && id === 'seol');
   const stageOffset = stagePose && id === 'yul' ? 0.035 : 0;
   const swing = travel ? Math.cos(gait - 0.22) * 0.135 : 0.014 * pulse;
-  const leftContact = action === 'chinSupport' && id === 'yul';
+  const leftContact = (action === 'chinSupport' && id === 'yul') || (action === 'embrace' && id === 'seol');
+  const embraceRight = action === 'embrace' && id === 'bomi';
   const soloHandGesture = ['hairBrush', 'headRest'].includes(gestureName);
-  const armPose = stableArms || soloHandGesture || action === 'chinSupport' || greeting ? {
+  const armPose = stableArms || soloHandGesture || action === 'chinSupport' || greeting || action === 'embrace' ? {
     L: leftContact || leftWave ? undefined : { upper: [swing + stageOffset, 0, -armDrop], lower: [0, radians(-12) * idol.mirror, 0], wrist: stagePose ? 0 : undefined },
-    R: soloHandGesture || rightWave ? undefined :
+    R: soloHandGesture || rightWave || embraceRight ? undefined :
       { upper: [-swing - stageOffset, 0, armDrop - (editorialArms ? radians(3) : 0)],
           lower: [0, radians(12) * idol.mirror, 0], wrist: stagePose ? 0 : undefined },
   } : undefined;
@@ -222,8 +228,8 @@ export function poseFor(idol, mark, shot, index, time, u, gaze) {
       [action === 'backToBack' ? -0.035 : mark.seated ? 0.065 : 0.02, 0, -0.035],
     chest: [-0.014 * pulse, 0, leaning ? (index === 0 ? -0.04 : 0.075) : 0.015],
     neck: [0, headYaw * 0.34, 0], head: [action === 'hair' ? 0.08 : gestureName === 'think' ? 0.035 * ease(u) : dip, headYaw, headRoll],
-    hl: left, hr: [-right[0], right[1], right[2]], pl: forwardElbows ? [0.26, -0.12, 1] : [1, -0.7, -0.08],
-    pr: forwardElbows ? [-0.26, -0.12, 1] : [-1, -0.7, -0.08],
+    hl: left, hr: [-right[0], right[1], right[2]], pl: action === 'embrace' ? [0.75, -0.42, -0.30] : forwardElbows ? [0.26, -0.12, 1] : [1, -0.7, -0.08],
+    pr: action === 'embrace' ? [-0.75, -0.42, -0.30] : forwardElbows ? [-0.26, -0.12, 1] : [-1, -0.7, -0.08],
     hsL: leftContact ? [0.30, 0.18, 0.27, 0.40, 0.51] : greeting && !leftWave ? restingFingers : gesture.fingersL || restingFingers,
     hsR: greeting && !rightWave ? restingFingers : gesture.fingersR || restingFingers,
     wrist: 0.045,

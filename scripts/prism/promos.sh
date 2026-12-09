@@ -32,7 +32,7 @@ for pair in seol=3.48 haeon=8.90 yul=12.22; do
   mv "$out/portrait/$(printf 'still_%.2f.png' "$t")" "$out/portrait/${pair%=*}-full.png"
 done
 still_batch 3840 2160 "$out/landscape" \
-  seol-bomi=14.37 seol-bomi-sky=16.85 haeon-yul=21.23 group-sofa=24.82 group-campaign=30.40 group-hero=33.60
+  seol-bomi=14.37 seol-bomi-sky=16.85 seol-bomi-embrace=28.70 haeon-yul=21.23 group-sofa=24.82 group-campaign=30.40 group-hero=33.60
 for form in group-hero group-campaign group-sofa; do
   ffmpeg -nostdin -v error -y -i "$out/landscape/$form.png" -vf "scale=1280:720:flags=lanczos" \
     -frames:v 1 -threads 1 "$out/thumbnails/$form.png"

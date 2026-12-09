@@ -1000,35 +1000,35 @@
       ],
       "set": "crystal",
       "framing": "pairFace",
-      "action": "nearShoulder",
-      "expression": "smile",
-      "direction": "Girls share the frame",
+      "action": "embrace",
+      "expression": "warm",
+      "direction": "SEOL and BOMI hold a close side embrace and turn their smiles toward each other",
       "landscape": {
-        "distance": 1.3,
-        "azimuth": 9,
-        "move": -5,
+        "distance": 1.42,
+        "azimuth": -13,
+        "move": 22,
         "fov": 29,
-        "elevation": 5,
-        "heightOffset": -0.04,
-        "endScale": 0.94
+        "elevation": 7,
+        "heightOffset": -0.115,
+        "endScale": 0.93
       },
       "vertical": {
-        "distance": 2.08,
-        "azimuth": 5.8500000000000005,
-        "move": -4,
-        "fov": 30,
-        "elevation": 5,
-        "heightOffset": -0.13,
-        "endScale": 0.96
+        "distance": 2.14,
+        "azimuth": -12,
+        "move": 18,
+        "fov": 31,
+        "elevation": 8,
+        "heightOffset": -0.155,
+        "endScale": 0.94
       },
       "faces": {
         "seol": {
-          "from": "neutral",
-          "to": "smile"
+          "from": "soft",
+          "to": "warm"
         },
         "bomi": {
-          "from": "soft",
-          "to": "smile"
+          "from": "smile",
+          "to": "warm"
         }
       }
     },

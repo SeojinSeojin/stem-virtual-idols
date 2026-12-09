@@ -65,14 +65,14 @@ export class Prism {
       const mark = marks[index];
       const partnerIndex = index % 2 === 0 ? index + 1 : index - 1;
       const partner = marks[partnerIndex];
-      const looksAtPartner = partner && ['nearShoulder', 'chinSupport', 'sofa', 'shoulder', 'groupSofa', 'hero'].includes(shot.action);
+      const looksAtPartner = partner && ['nearShoulder', 'chinSupport', 'embrace', 'sofa', 'shoulder', 'groupSofa', 'hero'].includes(shot.action);
       gaze.position.copy(cameraPos);
       if (looksAtPartner) {
         const partnerIdol = s.idols[shot.cast[partnerIndex]];
         const partnerHeight = partner.seated ? 0.47 - partnerIdol.rest.hips.y : 0;
         const face = new THREE.Vector3(partner.x, partnerIdol.rest.head.y + partnerHeight + 0.075, partner.z + 0.06);
         const strength = shot.action === 'hero' ? Math.sin(Math.PI * u) * 0.93 :
-          shot.action === 'chinSupport' ? 1 : 0.94;
+          ['chinSupport', 'embrace'].includes(shot.action) ? 1 : 0.94;
         gaze.position.lerp(face, strength);
       }
       if (shot.framing === 'mirror' || shot.action === 'mirrorPair') {
@@ -106,6 +106,18 @@ export class Prism {
         const reach = new THREE.Vector3(-0.8, -0.50, 0.24).normalize();
         const wrist = chin.addScaledVector(reach, mix(0.095, 0.084, ease(u * 2)));
         pose.handContact = { side: 'L', wrist, fingers: reach.negate() };
+      }
+      if (shot.action === 'embrace') {
+        const side = id === 'seol' ? 'L' : 'R';
+        const sign = side === 'L' ? 1 : -1;
+        const other = marks[1 - index];
+        const otherIdol = s.idols[shot.cast[1 - index]];
+        const turn = radians(other.yaw);
+        // Place the wrist around the partner's side while the elbow stays behind their silhouette.
+        const wrist = new THREE.Vector3(sign * 0.08, otherIdol.rest.hips.y + (index === 0 ? 0.08 : 0.15), -0.13)
+          .applyAxisAngle(new THREE.Vector3(0, 1, 0), turn).add(new THREE.Vector3(other.x, -0.044, other.z));
+        pose.handContact = { side, wrist, fingers: new THREE.Vector3(sign * 0.82, -0.52, 0.12).normalize(),
+          palm: new THREE.Vector3(0, 0, 1) };
       }
       idol.apply(pose, dt);
       if (shot.action === 'skyRecline') {
