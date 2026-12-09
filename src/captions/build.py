@@ -20,6 +20,7 @@ def build(song_dir, out_dir):
     ov_p = song / "alignment_overrides.json"
     ov = json.loads(ov_p.read_text()) if ov_p.exists() else {}
     ext = {e["line_id"]: e["display_end"] for e in ov.get("extend_display", [])}
+    display_starts = ov.get("display_start", {})
     # retime: lines the forced aligner placed wrongly (QC low confidence) moved to manually located vocals
     for rt in ov.get("retime", []):
         for l in al:
@@ -42,12 +43,18 @@ def build(song_dir, out_dir):
     for a, b in zip(cues, cues[1:]):  # no overlaps
         a["end"] = round(min(a["end"], b["start"] - 0.04), 3)
 
-    (out / "cues.json").write_text(json.dumps(cues, ensure_ascii=False, indent=1))
+    for cue in cues:
+        start = display_starts.get(str(cue["line_id"]))
+        if start is not None:
+            if not cue["start"] <= start < cue["end"]:
+                raise ValueError(f"Invalid subtitle display start for line {cue['line_id']}")
+            cue["display_start"] = start
+
     for c in cues:  # Korean track = the original lyric verbatim (never re-translated); English = translation
         c["ko_display"] = c["original"]
     (out / "cues.json").write_text(json.dumps(cues, ensure_ascii=False, indent=1))
     for lang in ("ko_display", "english"):
-        srt = [f"{i}\n{ts(c['start'])} --> {ts(c['end'])}\n{c[lang]}\n" for i, c in enumerate(cues, 1)]
+        srt = [f"{i}\n{ts(c.get('display_start', c['start']))} --> {ts(c['end'])}\n{c[lang]}\n" for i, c in enumerate(cues, 1)]
         (out / f"subtitles-{lang[:2] if lang == 'english' else 'ko'}.srt").write_text("\n".join(srt), encoding="utf-8")
     print(f"{len(cues)} cues -> {out}")
 

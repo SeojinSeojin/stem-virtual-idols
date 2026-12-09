@@ -454,5 +454,34 @@
       "title": "강화학습: 상태, 행동, 정책과 탐험 | 남돌 듀엣",
       "description": "하온과 율의 노래로 듣는 강화학습의 상태, 행동, 정책과 탐험입니다.\n\n출연: HAEON, YUL\n음악: STEM POP (Suno AI) | 3D 애니메이션: Three.js / VRM\n프로젝트: https://github.com/SeojinSeojin/stem-virtual-idols\n\n#STEMPOP #Kpop #ReinforcementLearning #Shorts"
     }
+  },
+  "superposition-mv": {
+    "title": "Quantum Superposition: Qubits, Measurement & Interference | K-pop",
+    "description": "BOMI sings about quantum superposition in Korean and English. Follow a qubit from complex amplitudes and measurement probabilities to relative phase, interference and the Hadamard gate.",
+    "thumbnail": "QUANTUM\nSUPERPOSITION",
+    "accent": "#b9a1f4",
+    "members": [
+      "BOMI"
+    ],
+    "keywords": [
+      "quantum superposition",
+      "qubit",
+      "quantum measurement",
+      "quantum interference",
+      "Hadamard gate",
+      "K-pop",
+      "양자 중첩",
+      "큐비트"
+    ],
+    "hashtags": [
+      "#STEMPOP",
+      "#Kpop",
+      "#QuantumSuperposition"
+    ],
+    "made_for_kids": false,
+    "ko": {
+      "title": "양자 중첩: 큐비트, 측정 확률, 양자 간섭 | K-pop",
+      "description": "보미와 함께 큐비트의 복소수 진폭, 측정 확률, 상대적 위상과 간섭, 아다마르 게이트를 노래로 만나보세요.\n\n출연: BOMI\n음악: STEM POP (Suno AI) | 3D 애니메이션: Three.js / VRM\n\n#STEMPOP #Kpop #양자중첩"
+    }
   }
 }

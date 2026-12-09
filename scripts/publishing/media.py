@@ -108,6 +108,7 @@ def verify_video(path, entry):
     size = (video["width"], video["height"])
     expected = (1080, 1920) if entry["kind"] == "short" else (1920, 1080)
     duration = float(probe["format"]["duration"])
+    expected = tuple(entry.get("resolution", expected))
     if (size != expected or not math.isfinite(duration) or duration <= 0
             or abs(float(video["duration"]) - duration) > 0.12
             or abs(float(audio["duration"]) - duration) > 0.12):
@@ -152,7 +153,7 @@ def captions(entry, duration, out):
     tracks = {"original": [], "english": []}
     previous = 0
     for cue in cues:
-        first, last = cue["start"], cue["end"]
+        first, last = cue.get("display_start", cue["start"]), cue["end"]
         if not (math.isfinite(first) and math.isfinite(last) and 0 <= first < last):
             raise ValueError(f"Invalid cue {cue['line_id']} in {entry['song']}")
         if "window" not in entry and (first >= duration or last > duration + 0.12):

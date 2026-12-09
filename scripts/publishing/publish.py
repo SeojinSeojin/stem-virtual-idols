@@ -348,7 +348,7 @@ def publish(entry, metadata, args, yt, journal, slot, pilot=False):
             record["playlist_status"] = "unconfigured"
         record["upload_status"] = "ready"
         journal.save()
-    if not pilot:
+    if not pilot and slot is not None:
         configure_publication(yt, journal, record, slot,
                               allow_republish=sha == journal.data["pilot_sha256"])
     print(f"{entry['id']} {record['upload_status']}. Video URL is in the private manifest.")
@@ -356,13 +356,15 @@ def publish(entry, metadata, args, yt, journal, slot, pilot=False):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=("dry-run", "private-pilot", "scheduled", "check-auth", "resume-pilot"))
-    parser.add_argument("--only", help="Prepare only this video ID in dry-run")
+    parser.add_argument("mode", choices=("dry-run", "private-pilot", "publish-now", "scheduled", "check-auth", "resume-pilot"))
+    parser.add_argument("--only", help="Select one video ID for dry-run or publish-now")
     parser.add_argument("--work", type=Path, default=ROOT / "work/youtube/prepared")
     parser.add_argument("--cache", type=Path, default=ROOT / "work/youtube/cache")
     args = parser.parse_args()
-    if args.only and args.mode != "dry-run":
-        parser.error("--only requires dry-run")
+    if args.only and args.mode not in {"dry-run", "publish-now"}:
+        parser.error("--only requires dry-run or publish-now")
+    if args.mode == "publish-now" and not args.only:
+        parser.error("publish-now requires --only")
     if args.mode == "scheduled" and (not load("releases.json")["publication_enabled"]
                                      or os.getenv("PUBLISH_ENABLED") != "true"):
         print("Automatic publishing is disabled")
@@ -382,7 +384,10 @@ def main():
         return
     config = load("releases.json")
     metadata = load("metadata.json")
-    entries = discover(config["approved"])
+    approved = config["approved"]
+    if args.only:
+        approved = [entry for entry in approved if entry["id"] == args.only]
+    entries = discover(approved)
     if len({entry["sha256"] for entry in entries.values()}) != len(entries):
         raise ValueError("Duplicate approved asset checksums under different video IDs")
     if args.mode == "dry-run":
@@ -402,6 +407,27 @@ def main():
     journal.data["channel_id"] = yt.channel
     records = journal.data["videos"]
     pilot_sha = journal.data["pilot_sha256"]
+    if args.mode == "publish-now":
+        entry = entries[args.only]
+        record = records.get(entry["sha256"])
+        if record and record["upload_status"] == "public":
+            if yt.video(record["youtube_video_id"])["status"]["privacyStatus"] != "public":
+                raise ValueError("The prior publication is no longer public")
+            print("Verified the existing public upload")
+            return
+        if record and record["upload_status"] in {"runner_scheduled", "scheduled"}:
+            raise ValueError("The approved master already has a publication slot")
+        publish(entry, metadata[args.only], args, yt, journal, slot=None)
+        record = records[entry["sha256"]]
+        now = datetime.now(timezone.utc)
+        if not record.get("publication_time"):
+            record["publication_time"] = now.isoformat()
+            journal.save()
+        publish_due_reissue(yt, journal, record, now)
+        if record["upload_status"] != "public":
+            raise ValueError("YouTube did not confirm public visibility")
+        print("Verified public visibility for the processed upload")
+        return
     if args.mode == "resume-pilot":
         record = records.get(pilot_sha, {})
         video_id = record.get("youtube_video_id")

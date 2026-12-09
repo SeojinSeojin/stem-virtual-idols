@@ -475,6 +475,37 @@
           2
         ]
       ]
+    },
+    {
+      "id": "superposition-mv",
+      "song": "03-superposition",
+      "kind": "mv",
+      "version": 1,
+      "release": "superposition-20261208",
+      "asset": "03-superposition.landscape.mp4",
+      "sha256": "ab6336aacc2116f436dffcd28a46e4bba05732286440b857570ad61df87c83c3",
+      "caption_sha256": "928a3d09388819942210c58537049b9550799be4ec7592eec46fbd3df1427e47",
+      "resolution": [
+        960,
+        540
+      ],
+      "frames": [
+        [
+          2.87,
+          "right",
+          4
+        ],
+        [
+          23.87,
+          "right",
+          3
+        ],
+        [
+          25.73,
+          "left",
+          2
+        ]
+      ]
     }
   ],
   "launch_slots": {
