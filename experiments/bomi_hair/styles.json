@@ -1,0 +1,128 @@
+{
+ "note": "BOMI hairstyle exploration on the V4 face. Units metres; *_y absolute heights except root/hairline/bang_root (relative to head centre). Face looks toward -z.",
+ "defaults": {
+  "seed": 7,
+  "part_x": 0.0,
+  "part_sweep": 1.0,
+  "asym": 0.0,
+  "seg": 0.008,
+  "max_len": 0.42,
+  "end_y_front": 1.37,
+  "end_y_back": 1.385,
+  "end_jitter": 0.006,
+  "root_min_y": -0.06,
+  "hairline_y": 0.075,
+  "off_shell": 0.003,
+  "off_mid": 0.0065,
+  "off_fine": 0.0095,
+  "hang_off": 0.004,
+  "scalp_drop": 0.0,
+  "flare": 0.12,
+  "curl": 0.8,
+  "curl_len": 0.05,
+  "wave": 0.0,
+  "wave_len": 0.06,
+  "n_shell": 220,
+  "n_mid": 260,
+  "n_fine": 420,
+  "w_shell": 0.017,
+  "w_mid": 0.011,
+  "w_fine": 0.0055,
+  "taper_shell": 0.5,
+  "taper_mid": 0.3,
+  "taper_fine": 0.12,
+  "cup": 0.15,
+  "n_bang": 44,
+  "w_bang": 0.005,
+  "bang_y": 1.49,
+  "bang_jitter": 0.006,
+  "bang_len": 0.13,
+  "bang_root_y": [
+   0.055,
+   0.12
+  ],
+  "bang_center_x": 0.0,
+  "bang_halfwidth": 0.05,
+  "bang_sweep": 0.25,
+  "half_up": false,
+  "hi_v": 0.22,
+  "col": {
+   "base": "#a77c5c",
+   "shade": "#6b4632",
+   "tip": "#c9a07c",
+   "hi": "#ecd3b5",
+   "shell": "#5e3c2a",
+   "shade_mul": "#bf9a92"
+  }
+ },
+ "styles": {
+  "H1": {
+   "name": "Wispy C-Curl Bob",
+   "curl": 0.95,
+   "n_bang": 48,
+   "bang_sweep": 0.3
+  },
+  "H2": {
+   "name": "Side-Swept Layered Bob",
+   "part_x": 0.032,
+   "asym": 0.025,
+   "end_y_front": 1.345,
+   "end_y_back": 1.4,
+   "curl": 0.45,
+   "n_bang": 38,
+   "bang_center_x": -0.005,
+   "bang_halfwidth": 0.055,
+   "sweep_x": -0.9,
+   "bang_y": 1.44,
+   "bang_len": 0.17,
+   "bang_sweep": 0.0,
+   "seed": 11,
+   "col": {
+    "base": "#9c7256",
+    "shade": "#5f3d2c",
+    "tip": "#c39a78",
+    "hi": "#e8cdb0",
+    "shell": "#54362a",
+    "shade_mul": "#b8928c"
+   }
+  },
+  "H3": {
+   "name": "Soft Wavy Lob",
+   "part_x": 0.012,
+   "end_y_front": 1.235,
+   "end_y_back": 1.215,
+   "max_len": 0.6,
+   "curl": 0.35,
+   "curl_len": 0.04,
+   "wave": 0.55,
+   "wave_len": 0.065,
+   "n_bang": 32,
+   "bang_sweep": 0.85,
+   "bang_y": 1.47,
+   "bang_len": 0.15,
+   "seed": 13,
+   "flare": 0.08,
+   "col": {
+    "base": "#b08868",
+    "shade": "#72503a",
+    "tip": "#d2ae8a",
+    "hi": "#f0dcc2",
+    "shell": "#64442f",
+    "shade_mul": "#c4a29a"
+   }
+  },
+  "H4": {
+   "name": "Half-Up Idol Bob",
+   "curl": 0.75,
+   "half_up": true,
+   "half_up_y": 0.055,
+   "gather_at": [
+    0.0,
+    0.045,
+    0.105
+   ],
+   "n_bang": 36,
+   "seed": 17
+  }
+ }
+}

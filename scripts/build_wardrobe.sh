@@ -13,5 +13,12 @@ if [ "${1:-}" = "--if-missing" ]; then
   log "building $miss missing wardrobe outfit(s)"
 fi
 "$PY" tools/idolforge/wardrobe.py
-[ -f assets/characters/haeon/model.vrm ] && [ -f assets/characters/yul/model.vrm ] || "$PY" tools/idolforge/men.py
+# BOMI final look (owner-approved 2026-12-08): V4 face + hair A on model.vrm and every outfit, + champagne_diva
+"$PY" experiments/bomi_hair/finalize_bomi.py
+# male identities (pre-final): men.py writes model.vrm, kept as identity_base.vrm
+for c in haeon yul; do
+  [ -f assets/characters/$c/identity_base.vrm ] || { "$PY" tools/idolforge/men.py --only $c && cp assets/characters/$c/model.vrm assets/characters/$c/identity_base.vrm; }
+done
 "$PY" tools/idolforge/wardrobe_men.py
+# SEOL / HAEON / YUL final looks (owner-approved 2026-12-09): new faces, eyes, makeup and VRoid hair on model.vrm and every outfit
+"$PY" experiments/group_refine/finalize_group.py

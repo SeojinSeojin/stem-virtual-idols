@@ -1,0 +1,227 @@
+{
+ "note": "Clean idol eye direction (owner feedback 2026-12-08: no muddy/smoky shadow, refined lashes first). Multiply colours are tints; screen colours add light. o_* = layer opacity; 0 switches a layer off.",
+ "defaults": {
+  "closed_lid": 1.0,
+  "o_lid_base": 0.4,
+  "o_lid_outer": 0.18,
+  "o_crease": 0.0,
+  "o_lashline": 0.3,
+  "o_lower": 0.18,
+  "o_aegyo_shadow": 0.0,
+  "o_aegyo": 0.25,
+  "o_lid_hi": 0.2,
+  "o_inner": 0.35,
+  "o_blush": 0.24,
+  "o_skin_hi": 0.3,
+  "wing_root": 1.12,
+  "wing_len": 0.016,
+  "wing_lift": 0.007,
+  "wing_w": 0.0032,
+  "wing_alpha": 0.7,
+  "lower_lashes": 7,
+  "lower_len": 0.009,
+  "lash_strands": 72,
+  "lash_len": 0.22,
+  "lash_w": 2.0,
+  "lash_seed": 4,
+  "liner_inner_soft": 0.35,
+  "liner_gamma": 0.85,
+  "brow_hairs": 160,
+  "blush_out": 0.02,
+  "blush_v": 0.622,
+  "blush_rx": 0.075,
+  "blush_ry": 0.04,
+  "lips": 0.6,
+  "lip_gloss": 0.55,
+  "cupid": 0.35,
+  "shimmer_density": 0.0,
+  "palette": {
+   "liner": "#2b1810",
+   "lash": "#24140f",
+   "brow_inner": "#a77a5a",
+   "brow_tail": "#6e4630"
+  },
+  "lower_alpha": 0.55,
+  "lash_fill": 0.92,
+  "lash_root": 3.2,
+  "liner_th_in": 2.0,
+  "liner_th_out": 5.5,
+  "lash_body": 0.28
+ },
+ "looks": {
+  "rose_quartz": {
+   "title": "Rose Quartz",
+   "mood": "dusty rose, rosy taupe, translucent pink pearl; romantic and subtly sensual",
+   "blush_out": 0.03,
+   "blush_v": 0.615,
+   "palette": {
+    "lid_base": "#e9b5b2",
+    "lid_outer": "#d27f7f",
+    "crease": "#9e423e",
+    "lashline": "#7f1a22",
+    "lower": "#7f1a22",
+    "aegyo_shadow": "#b96662",
+    "pearl": "#87606c",
+    "lid_hi": "#8d6972",
+    "inner": "#9f8184",
+    "blush": "#e87886",
+    "skin_hi": "#5a4848",
+    "glitter": [
+     "#ffd9e4",
+     "#fff0f4",
+     "#ffe2d6"
+    ],
+    "lip_inner": [
+     0.8,
+     0.3,
+     0.38
+    ],
+    "lip_outer": [
+     0.96,
+     0.7,
+     0.72
+    ],
+    "liner": "#2e1814",
+    "lash": "#24120f",
+    "brow_inner": "#9a7064",
+    "brow_tail": "#5e3a32"
+   },
+   "lash_strands": 72,
+   "wing_len": 0.015
+  },
+  "champagne_crystal": {
+   "title": "Champagne Crystal",
+   "mood": "milk-tea brown, champagne gold, ivory pearl; elegant and softly glamorous",
+   "blush_out": 0.04,
+   "blush_v": 0.612,
+   "lips": 0.62,
+   "palette": {
+    "lid_base": "#e8c7a3",
+    "lid_outer": "#c08e54",
+    "crease": "#7f460c",
+    "lashline": "#541a00",
+    "lower": "#541a00",
+    "aegyo_shadow": "#b57f58",
+    "pearl": "#877860",
+    "lid_hi": "#9f8760",
+    "inner": "#a29078",
+    "blush": "#e4866d",
+    "skin_hi": "#605442",
+    "glitter": [
+     "#ffe9c0",
+     "#fff6e2",
+     "#ffd8a8"
+    ],
+    "lip_inner": [
+     0.72,
+     0.27,
+     0.3
+    ],
+    "lip_outer": [
+     0.93,
+     0.66,
+     0.62
+    ],
+    "liner": "#22120a",
+    "lash": "#1a0e0a",
+    "brow_inner": "#7a5440",
+    "brow_tail": "#4a2c1c"
+   },
+   "lash_strands": 78,
+   "lash_fill": 0.97,
+   "wing_len": 0.02,
+   "wing_lift": 0.009,
+   "liner_th_out": 6.0,
+   "o_lid_hi": 0.28
+  },
+  "peach_moonlight": {
+   "title": "Peach Moonlight",
+   "mood": "peach coral, warm beige, opalescent pink shimmer; fresh and radiant",
+   "wing_alpha": 0.55,
+   "blush_out": 0.01,
+   "blush_v": 0.628,
+   "blush_rx": 0.085,
+   "lips": 0.55,
+   "palette": {
+    "lid_base": "#f2c0a1",
+    "lid_outer": "#e48e62",
+    "crease": "#b95429",
+    "lashline": "#9c300c",
+    "lower": "#9c300c",
+    "aegyo_shadow": "#cb785b",
+    "pearl": "#8a6f6c",
+    "lid_hi": "#90786c",
+    "inner": "#9f8a84",
+    "blush": "#f2785b",
+    "skin_hi": "#604e45",
+    "glitter": [
+     "#ffdcd0",
+     "#e8f0ff",
+     "#fff0dc"
+    ],
+    "lip_inner": [
+     0.9,
+     0.42,
+     0.42
+    ],
+    "lip_outer": [
+     0.99,
+     0.74,
+     0.7
+    ],
+    "liner": "#3a2016",
+    "lash": "#2a160f",
+    "brow_inner": "#a77a5a",
+    "brow_tail": "#6e4630"
+   },
+   "lash_strands": 66,
+   "lash_fill": 0.88,
+   "wing_len": 0.01,
+   "liner_th_out": 4.5,
+   "o_aegyo": 0.3,
+   "o_blush": 0.28
+  },
+  "amethyst_veil": {
+   "title": "Amethyst Veil",
+   "mood": "muted mauve, lavender pearl, soft cool-brown shading; dreamy and mysterious",
+   "blush_out": 0.03,
+   "blush_v": 0.618,
+   "lips": 0.5,
+   "palette": {
+    "lid_base": "#ddc0dd",
+    "lid_outer": "#b586b5",
+    "crease": "#622c5b",
+    "lashline": "#49133e",
+    "lower": "#49133e",
+    "aegyo_shadow": "#a37495",
+    "pearl": "#756984",
+    "lid_hi": "#7e7290",
+    "inner": "#8d849c",
+    "blush": "#e47f9c",
+    "skin_hi": "#544e60",
+    "glitter": [
+     "#e8e0ff",
+     "#ffe0f0",
+     "#e0f4ff"
+    ],
+    "lip_inner": [
+     0.88,
+     0.44,
+     0.55
+    ],
+    "lip_outer": [
+     0.99,
+     0.76,
+     0.8
+    ],
+    "liner": "#2a1a20",
+    "lash": "#1e1216",
+    "brow_inner": "#8a7480",
+    "brow_tail": "#5a4652"
+   },
+   "lash_strands": 74,
+   "wing_len": 0.017,
+   "o_lid_base": 0.45
+  }
+ }
+}

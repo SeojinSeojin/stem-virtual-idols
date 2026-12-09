@@ -57,6 +57,12 @@ Evidence paths are under `output/01-backpropagation/` and `output/02-attention/`
 - `armLimited` counts are high (the limiter actively clamps). Poses are clamped, not authored to be in range.
 
 ## Evidence log
+### BOMI visual pipeline comparison (2026-12-08, branch experiment/bomi-pipeline; production untouched)
+- Experiment only: no production renderer, asset or song changed. Report: `output/experiments/bomi_pipeline_comparison/REPORT.md`, machine summary `summary.json`, code `experiments/bomi_pipeline/` (`run_all.sh`).
+- Variants rendered and inspected as stills + 2 fps strips (`comparison_board.jpg`, `motion_board.jpg`, `comparison_motion_ABCD.mp4`): A current Three.js look, B improved Three.js lighting/post, C Blender 5.2.5 EEVEE with a MToon port, D Blender-upgraded BOMI (portable VRM upgrade + Blender-only shading), D2 the upgraded VRM in the production Three.js renderer. E (Unreal) blocked: no Epic-linked account on this machine.
+- Same baked motion/camera for all variants (Three.js production code → per-frame bone/morph/camera bake → Blender replay). Not watched at normal speed by the agent. D's warped VRM is **not** promoted to `assets/` (needs owner approval and a face-sheet check of all named faces).
+- Environment incident: unattended-upgrades replaced the NVIDIA userspace libraries (580.196) under the loaded 580.178 kernel module at 09:21 UTC; GPU rendering fell back to CPU until reboot. D/D2 clip timings were measured on the CPU fallback.
+
 ### 강화학습 boys-only variant (2026-12-02, HAEON + YUL)
 - Owner request: a version with only the boys. `songs/00-reinforcementlearning-boys/` (cast haeon + yul; wardrobe casual → academy 13.886 → stage 33.506). `audio.mp3` is a relative symlink to `../00-reinforcementlearning/audio.mp3` (same immutable file, sha256 1642aacd…; restore the RL audio first).
 - Storyboard derived by `src/storyboard/duo_variant.py` from the four-member storyboard: per scene, HAEON and YUL take the roles that carry it (HAEON = explorer / the one who fails and is helped; YUL = exploiter, planner, helper). Cameras, words, rewards, gazes and sung lines are retargeted; every role switch is on a cut. Re-run it after any change to `reinforcementlearning.py`.
@@ -141,3 +147,70 @@ Evidence paths are under `output/01-backpropagation/` and `output/02-attention/`
 - Local verification covers release checksums, audiovisual decoding, both subtitle tracks and Short window
   timing, thumbnail composition, and upload recovery simulations. See [YouTube publishing](YOUTUBE_PUBLISHING.md)
   for the test results and setup. The private Next Token pilot processed successfully and both caption tracks are serving. The recovery run set the custom thumbnail on the original video. The owner then approved public scheduling.
+
+### HAEON + YUL FINAL LOOKS in production; SEOL interim (2026-12-09)
+- Owner: "yul with 027 and haeon with 020 looks good". assets/characters/{haeon,yul}/model.vrm and every outfit carry
+  the final look; built by experiments/group_refine/finalize_group.py (recipes haeon_final / yul_final), run by
+  scripts/build_wardrobe.sh after wardrobe_men.py, which now reads assets/characters/<id>/identity_base.vrm (pre-final).
+  HAEON: VRoid HairSet 020 in his black, warm-brown jewel iris, mouth interior rebuilt (teeth fix). YUL: face rebuilt on
+  VRoid Base_Male (kai) + face_sculpt "A Soft Glamour" (54/54 morphs re-derived), soft makeup, amber iris 0.9, thicker
+  brows, VRoid HairSet 027 in his gold.
+- SEOL: production holds interim look b (HairSet 004 ponytail + SHINO face blend 0.6 + sapphire jewel iris); owner
+  reopened her (long hair, prettier face). 15 long VRoid hairstyles rendered (output/design_exploration/group_refine/final/seol_long_hair.jpg); waiting for the pick.
+- Verified by inspecting rendered frames: Blender beauty stills of all 13 production files (final/production_check.jpg);
+  front/three-quarter/waist-up/full-body/eye/closed-eye shots; expression shots (smile, allure, half-lid, closed,
+  profile, visemes aa/ee/ou) and neutral-light fronts (final/expressions.jpg). Teeth clean in every viseme. Scalp ray test
+  0 skin hits (HAEON, YUL). Finalize is deterministic (two runs byte-identical) and refuses already-final inputs.
+- Bug found and fixed: face_transfer's UV-only matching scrambled the mouth interior (160/384 mouth verts share UVs);
+  opt-in same_topology pairing (production default unchanged). BOMI's approved model shows mild teeth faceting from
+  the same cause: NOT changed (approved asset); fix only with owner approval.
+- Pre-final files: output/production_backup/group_pre_final_20261209 + private release group-refine-20261209
+  (pre-final production, final production, VRoid donors, renders). Review page: claude.ai artifact 2b8bEtGfDyP5GT7J2edrxM.
+
+### BOMI FINAL LOOK in production (2026-12-08, owner: "it is the final version of bomi")
+- assets/characters/bomi/model.vrm and outfits/{stage_dress,cyber_suit,academy,casual}.vrm now carry the final look
+  (V4 face + hair A = VRoid HairSet 023 in V4's hair colour); new outfit outfits/champagne_diva.vrm = the approved
+  review model (cyber suit graded to champagne by recipe V4). Built by experiments/bomi_hair/finalize_bomi.py, which
+  scripts/build_wardrobe.sh runs after wardrobe.py (wardrobe now reads assets/characters/bomi/identity_base.vrm = the
+  pre-final identity). Pre-final files: output/production_backup/bomi_pre_final_20261208 + release
+  bomi-vroid-hair-20261208 (bomi-pre-final-production-20261208.tar).
+- Verified: face/hair/scalp identical to the approved model in every file (head-relative positions <= 2e-6 m,
+  textures/materials bit-identical); Blender 5-view stills of identity, stage_dress, academy, casual inspected; MV
+  renderer (three.js) close-ups during the song 02 dance (stage_dress + cyber_suit, 4 angles) inspected: hair holds
+  shape, no face/shoulder clipping. QA line: camClamped 0, shorts present for bomi stage_dress/cyber_suit.
+- Fixed during promotion: BOMI's scalp shell poked through hair A at two upper-back spots (dark diamond in the MV
+  renderer) -> scalp painted in the hair's colours + head shell (scalp + skull skin, never the face) tucked 1.5 mm
+  under the hair's inner surface; ray test: 0 rays reach scalp/skull in all six files. The casual outfit's larger
+  donor skull also poked through the OLD bob (3970 rays, pre-existing) and is fixed by the same tuck.
+- Not verified: casual/academy in the MV renderer (song 00-nexttoken lacks output/00-nexttoken/cues.json on this
+  machine; unrelated to BOMI), full-length renders (not requested).
+
+### BOMI beauty redesign + hairstyle exploration (2026-12-08, branch experiment/bomi-hairstyles)
+- V4 "Champagne Diva" selected as main BOMI candidate (production model untouched). Verified on Blender renders
+  (inspected): jewel2 iris, pupil 97% + darker core, closed-lid crease line removed, down-gaze iris poke-through
+  fixed (iris recessed 1.2 mm), painted lower lashes removed. Boards: output/design_exploration/bomi_beauty_redesign/V4_*.jpg.
+- Rejected: layered eye-makeup looks (makeup.py), crown-fill strands on the current bob (wrong side at first; owner
+  then asked for entirely new hairstyles).
+- Rejected by owner: procedural hair (hairgen.py H1-H4) and HairDeck GPU hair cards (hd_H1_s0..s3); flat paper
+  strands, holes, low volume. Do not return to procedural hair generation.
+- Professional VRoid hair fitted on V4 (owner review pending, nothing finalized): VRoid Studio 2.14.0 runs headless on
+  the server (Wine 9.0 + Xvfb :77, vroid-mcp bridge v0.15.0 on 127.0.0.1:7811; setup under .tools/vroid, gitignored).
+  Donor VRMs (temporary default female + hairstyle, VRM 0.x, hair cross-section on) in
+  output/design_exploration/bomi_beauty_redesign/vroid_donors/: official HairSet 002/022/023/031 (VRoid guidelines:
+  commercial use + modification OK) and Healthy Bob 01/02 by Bultmehr (BOOTH 7013317: personal commercial/YouTube OK,
+  modification OK, no redistribution). experiments/bomi_hair/vroid_transplant.py moves only the hair mesh + spring
+  chains (ops.transplant, new copy_chain filter for J_Sec_Hair* chains) and the scalp texture onto a copy of V4,
+  bright milk-tea brown root->tip ombre; face/eyes/lashes/makeup/body untouched -> vh_<donor>/. 5-view Blender
+  renders inspected: 023/031/002/022 clean (no scalp gaps, full volume; tiny dark speck at the upper-left rear of
+  023/031 to check); Healthy Bob has a crown gap + jagged top-back edge (hairline texture not applied) - not ready.
+  Spring-bone motion not yet tested. Review page https://claude.ai/artifact/Qzp13SU54Vj7tsuaez7zhn; backup release
+  bomi-vroid-hair-20261208.
+- APPROVED by owner 2026-12-08 ("perfect"): A in V4 baseline colour. Owner selected A (VRoid HairSet 023, vh_vroid023) and asked for a darker colour matching the eyes: amber-brown ombre
+  (texture hue ~35 -> rendered hair hue 28 vs iris 30, measured on renders; roots kept well above near-black after
+  the owner found earlier dark roots too dark). Verified on Blender stills (5 hair views, eye ECU, close-ups,
+  waist-up, full body). Superseded the same day: owner asked for V4's baseline hair colour instead. Now
+  vroid_transplant.py transfers V4's bob texture colour distribution by luminance rank (smoothed along strands,
+  darkest 10% skipped, gain 1.18 for the VRoid hair's deeper self-shadow) and copies V4's bob MToon colours/shading;
+  scalp likewise from V4's scalp. Rendered medians match V4 (front/side/rear hue within 2 deg, lightness within
+  0.03); close-ups inspected (no grain, no dark root dashes). Not yet: spring-bone motion test, three.js MV renderer check, production promotion.
+  Wavy Bob (BOOTH 2885128, old hair_presets format) not loadable via the bridge.

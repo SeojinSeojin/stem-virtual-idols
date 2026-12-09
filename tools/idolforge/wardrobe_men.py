@@ -48,7 +48,7 @@ OUTFITS = {
 # per member, per outfit. Colours are design choices from the owner's brief (docs/CHARACTERS.md).
 LOOKS = {
     'haeon': dict(
-        identity='assets/characters/haeon/model.vrm', hair=['Hair001.baked', 'Groom'], scalp='#0d0d10',
+        identity='assets/characters/haeon/identity_base.vrm', hair=['Hair001.baked', 'Groom'], scalp='#0d0d10',
         stage=dict(base='#bcd2ee', damask='#a6c0e4', placket='#1d2a4f', trim='#e9ecf2', thread='#f4f1e8',
                    gem='#2f5ea8', buttons='#dfe4ec', cuff='#1d2a4f', sparkle='#7f9cc8',
                    collar='#f7f8fb', tie='#2f5ea8', tie_pattern='#c9d0dc',
@@ -60,7 +60,7 @@ LOOKS = {
                     slacks=[(0, '#20283a'), (0.6, '#39445e'), (1, '#6a7894')], metal='#d9dde6', pendant='#2f5ea8'),
     ),
     'yul': dict(
-        identity='assets/characters/yul/model.vrm', hair=['Hair001.baked', 'Groom'], scalp='#c99a48',
+        identity='assets/characters/yul/identity_base.vrm', hair=['Hair001.baked', 'Groom'], scalp='#c99a48',
         stage=dict(base='#6e1730', damask='#8e2742', placket='#121014', trim='#e2c37c', thread='#e2c37c',
                    gem='#1f8a5c', buttons='#e8cf8e', cuff='#121014', sparkle='#8a6a3a',
                    collar='#141216', tie='#4a2a6e', tie_pattern='#e2c37c',
