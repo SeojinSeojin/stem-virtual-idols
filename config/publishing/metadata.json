@@ -456,37 +456,43 @@
     }
   },
   "under-pressure-pvnrt": {
-    "title": "PV = nRT | Ideal Gas Laws & Thermodynamics (K-pop Study Song)",
-    "description": "YUL and HAEON put the ideal gas law to work in a crystal laboratory. Learn Boyle’s law, Charles’s law, Avogadro’s law, molecular kinetic energy, and the first law of thermodynamics with a Korean-English STEM POP duet.\n\n00:00 Ideal gas law\n00:12 Compression and Boyle’s law\n00:16 Heating and Charles’s law\n00:19 Pressure law\n00:22 Avogadro’s law\n00:26 Molecular kinetic energy\n00:28 Heat, work and internal energy\n00:35 Isothermal, isochoric and adiabatic processes\n00:41 Final hook\n\nMusic: STEM POP (Suno AI) | 3D animation: Three.js / VRM\nProject: https://github.com/SeojinSeojin/stem-virtual-idols",
+    "title": "Ideal Gas Law PV = nRT Song | Boyle's, Charles's & Avogadro's Laws in 1 Minute",
+    "description": "Learn the ideal gas law PV = nRT in one minute with YUL and HAEON. See why PV stays constant when T is fixed (Boyle's law), why V/T stays constant when P is fixed (Charles's law), the pressure law, Avogadro's law, molecular kinetic energy and the first law of thermodynamics, each derived on screen from PV = nRT.\n\n00:00 Ideal gas law PV = nRT\n00:12 Boyle's, Charles's and Avogadro's laws\n00:26 Kinetic energy and the first law\n00:41 Every formula, one more time",
     "thumbnail": "PV = nRT",
-    "accent": "#ffe8c2",
+    "accent": "#ffe14d",
     "members": [
       "YUL",
       "HAEON"
     ],
     "keywords": [
-      "ideal gas law",
-      "PV = nRT",
-      "Boyle’s law",
-      "Charles’s law",
-      "Avogadro’s law",
-      "kinetic theory",
-      "first law of thermodynamics",
-      "K-pop study song",
+      "이상기체방정식",
       "이상 기체 상태 방정식",
+      "PV=nRT",
+      "PV = nRT",
+      "기체 법칙",
       "보일 법칙",
       "샤를 법칙",
-      "열역학 제1법칙"
+      "아보가드로 법칙",
+      "중학교 과학",
+      "과학 노래",
+      "공식 암기송",
+      "ideal gas law",
+      "Boyle's law",
+      "Charles's law",
+      "Avogadro's law",
+      "first law of thermodynamics",
+      "K-pop study song"
     ],
     "hashtags": [
-      "#STEMPOP",
-      "#이상기체",
-      "#IdealGasLaw"
+      "#이상기체방정식",
+      "#PVnRT",
+      "#과학송",
+      "#STEMPOP"
     ],
     "made_for_kids": false,
     "ko": {
-      "title": "PV = nRT | 보일·샤를 법칙과 열역학 공식 암기송",
-      "description": "율(YUL)과 해온(HAEON)이 크리스털 실험실에서 이상 기체의 변화를 살펴봅니다. 보일·샤를 법칙, 아보가드로 법칙, 분자의 평균 병진 운동 에너지, 열역학 제1법칙을 노래로 정리하는 고등학교 물리 공식 암기송입니다.\n\n00:00 이상 기체 상태 방정식\n00:12 보일 법칙\n00:16 샤를 법칙\n00:19 압력 법칙\n00:22 아보가드로 법칙\n00:26 분자 운동 에너지\n00:28 열·일·내부 에너지\n00:35 등온·등적·단열 과정\n00:41 마지막 후렴\n\n음악: STEM POP (Suno AI) | 3D 애니메이션: Three.js / VRM\n프로젝트: https://github.com/SeojinSeojin/stem-virtual-idols"
+      "title": "이상기체방정식 PV=nRT 노래로 1분 만에 외우기 | 보일 법칙 샤를 법칙 아보가드로 법칙",
+      "description": "PV=nRT, 처음 배우면 헷갈리죠? 율과 해온의 노래 한 곡이면 1분 만에 외워져요!\n\n✔ 온도(T)가 고정되면 PV가 일정 (보일 법칙)\n✔ 압력(P)이 고정되면 V/T가 일정 (샤를 법칙)\n✔ 부피(V)가 고정되면 P/T가 일정\n✔ 압력과 온도가 같으면 V/n이 일정 (아보가드로 법칙)\n✔ 평균 운동 에너지, Q = mcΔT, W = PΔV, ΔU = Q − W까지\n\n모든 법칙을 이상기체방정식 PV=nRT에서 바로 끌어내니까, 어떤 조건이 고정됐는지만 기억하면 돼요. 기체가 압축되고 뜨거워질 때 분자가 어떻게 움직이는지도 눈으로 확인해 보세요.\n\n00:00 이상기체방정식 PV=nRT\n00:12 보일 법칙, 샤를 법칙, 아보가드로 법칙\n00:26 운동 에너지와 열역학 제1법칙\n00:41 공식 총정리\n\n출연: 율(YUL), 해온(HAEON)\n음악: STEM POP (Suno AI) | 3D 애니메이션: Three.js / VRM\n\n#이상기체방정식 #PVnRT #과학송 #STEMPOP"
     }
   }
 }

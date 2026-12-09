@@ -11,10 +11,11 @@ on:
           - dry-run
           - check-auth
           - private-pilot
+          - publish-now
           - resume-pilot
           - scheduled
       video_id:
-        description: Optional video ID for dry-run
+        description: Video ID for dry-run or publish-now
         required: false
         type: string
   schedule:
@@ -34,7 +35,11 @@ concurrency:
 
 jobs:
   publish:
-    if: github.ref == 'refs/heads/main' && (github.event_name != 'schedule' || vars.PUBLISH_ENABLED == 'true' || (github.event.schedule == '23 2,8,14,20 * * *' && vars.PILOT_RETRY_UNTIL != ''))
+    if: >-
+      github.event_name == 'workflow_dispatch' &&
+      github.ref == 'refs/heads/upload/under-pressure-mv-20261215' &&
+      (inputs.mode == 'publish-now' || inputs.mode == 'dry-run') &&
+      inputs.video_id == 'under-pressure-pvnrt'
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:

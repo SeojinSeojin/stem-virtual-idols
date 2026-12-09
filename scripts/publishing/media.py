@@ -141,7 +141,42 @@ def caption_input_hash(entry):
     return inputs.hexdigest()
 
 
+def srt_seconds(stamp):
+    match = re.fullmatch(r"(\d+):(\d\d):(\d\d),(\d\d\d)", stamp.strip())
+    if not match:
+        raise ValueError(f"Invalid SRT time {stamp!r}")
+    h, m, sec, ms = map(int, match.groups())
+    return h * 3600 + m * 60 + sec + ms / 1000
+
+
+def srt_captions(entry, duration, out):
+    """Use the song's reviewed SRT files, pinned by checksum, as the caption tracks."""
+    counts = {}
+    for field, spec in entry["caption_srt"].items():
+        source = ROOT / spec["path"]
+        if field not in {"original", "english"} or digest(source) != spec["sha256"]:
+            raise ValueError(f"Caption source changed for {entry['id']}; verify against the exact render")
+        blocks = source.read_text(encoding="utf-8").strip().split("\n\n")
+        previous = 0
+        for block in blocks:
+            lines = block.split("\n")
+            if len(lines) < 3 or "-->" not in lines[1]:
+                raise ValueError(f"Malformed {field} caption block in {entry['id']}")
+            first, last = (srt_seconds(t) for t in lines[1].split("-->"))
+            if (len(lines) < 3 or not 0 <= first < last or first < previous - 1e-6
+                    or last > duration + 0.12 or "\ufffd" in block):
+                raise ValueError(f"Invalid {field} caption at {lines[1]}")
+            previous = last
+        (out / f"{field}.srt").write_text("\n\n".join(blocks) + "\n", encoding="utf-8")
+        counts[field] = len(blocks)
+    if set(counts) != {"original", "english"}:
+        raise ValueError("Both caption tracks are required")
+    return counts
+
+
 def captions(entry, duration, out):
+    if "caption_srt" in entry:
+        return srt_captions(entry, duration, out)
     song = ROOT / "songs" / entry["song"]
     if caption_input_hash(entry) != entry["caption_sha256"]:
         raise ValueError(f"Caption source changed for {entry['id']}; verify against the exact render")
@@ -231,7 +266,27 @@ def decorate(image, label, accent, side):
     return image.convert("RGB")
 
 
+def approved_thumbnail(entry, out):
+    """Download the owner-approved designed thumbnail from the entry's release."""
+    spec = entry["thumbnail_asset"]
+    with tempfile.TemporaryDirectory() as staging:
+        gh("release", "download", entry["release"], "-R", ARTIFACT_REPO,
+           "--pattern", spec["name"], "--dir", staging)
+        candidate = Path(staging) / spec["name"]
+        if digest(candidate) != spec["sha256"]:
+            raise ValueError(f"SHA-256 mismatch for {spec['name']}")
+        with Image.open(candidate) as image:
+            size = image.size
+        portrait = entry["kind"] == "short"
+        if (size[0] * 9 != size[1] * 16 and not portrait) or candidate.stat().st_size > 2_000_000:
+            raise ValueError("Approved thumbnail must be 16:9 and under 2 MB")
+        shutil.copyfile(candidate, out / "thumbnail.jpg")
+    return None
+
+
 def thumbnail(path, entry, metadata, duration, out):
+    if "thumbnail_asset" in entry:
+        return approved_thumbnail(entry, out)
     portrait = entry["kind"] == "short"
     size = (1080, 1920) if portrait else (1280, 720)
     reviewed = entry.get("frames", [])
