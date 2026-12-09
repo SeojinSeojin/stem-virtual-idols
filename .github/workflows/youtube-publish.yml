@@ -38,7 +38,8 @@ jobs:
     if: >-
       github.event_name == 'workflow_dispatch' &&
       github.ref == 'refs/heads/upload/superposition-mv-20261208' &&
-      inputs.mode == 'publish-now' && inputs.video_id == 'superposition-mv'
+      inputs.mode == 'publish-now' &&
+      (inputs.video_id == 'superposition-mv' || inputs.video_id == 'superposition-portrait')
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:

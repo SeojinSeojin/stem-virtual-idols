@@ -506,6 +506,37 @@
           2
         ]
       ]
+    },
+    {
+      "id": "superposition-portrait",
+      "song": "03-superposition",
+      "kind": "short",
+      "version": 1,
+      "release": "superposition-20261208",
+      "asset": "03-superposition.portrait.mp4",
+      "sha256": "0e45c96e3d392df70e115fde5bf8c28634333131a58cadcbcb4a652850afe859",
+      "caption_sha256": "928a3d09388819942210c58537049b9550799be4ec7592eec46fbd3df1427e47",
+      "resolution": [
+        540,
+        960
+      ],
+      "frames": [
+        [
+          2.87,
+          "right",
+          4
+        ],
+        [
+          23.87,
+          "right",
+          3
+        ],
+        [
+          27.4,
+          "left",
+          2
+        ]
+      ]
     }
   ],
   "launch_slots": {

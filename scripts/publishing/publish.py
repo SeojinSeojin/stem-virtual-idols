@@ -423,10 +423,22 @@ def main():
         if not record.get("publication_time"):
             record["publication_time"] = now.isoformat()
             journal.save()
-        publish_due_reissue(yt, journal, record, now)
-        if record["upload_status"] != "public":
+        video_id = record["youtube_video_id"]
+        status = yt.video(video_id)["status"]
+        if status["privacyStatus"] == "private" and not status.get("publishAt"):
+            update = publication_status(status, "public")
+            status = yt.call("PUT", "videos", {"id": video_id, "status": update},
+                             retry=False, part="status").get("status", {})
+        for _ in range(12):
+            if status.get("privacyStatus") == "public":
+                record["upload_status"] = "public"
+                journal.save()
+                print("Verified public visibility for the processed upload")
+                break
+            time.sleep(5)
+            status = yt.video(video_id)["status"]
+        else:
             raise ValueError("YouTube did not confirm public visibility")
-        print("Verified public visibility for the processed upload")
         return
     if args.mode == "resume-pilot":
         record = records.get(pilot_sha, {})
