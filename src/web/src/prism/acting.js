@@ -7,6 +7,7 @@ const mix = THREE.MathUtils.lerp;
 const vectorMix = (a, b, u) => a.map((v, i) => mix(v, b[i], u));
 const rest = [0.21, -0.93, 0.10];
 const relaxed = [0.25, 0.25, 0.32, 0.38, 0.45];
+const openAtSide = [0.18, 0.05, 0.08, 0.12, 0.16];
 const peace = [0.55, 0.04, 0.07, 0.95, 0.95];
 const open = [0.36, 0.16, 0.20, 0.27, 0.37];
 
@@ -107,7 +108,11 @@ export function poseFor(idol, mark, shot, index, time, u, gaze) {
     finalFace === 'closedSmile' ? 'smile' : 'neutral';
   const face = expression(openingFace, finalFace, ease((u - 0.12) / 0.68));
   const forwards = Math.sin(walkTime * 2 * Math.PI / 1.16);
-  const armRest = mark.seated ? [0.11, -0.59, 0.39] : rest;
+  const male = id === 'haeon' || id === 'yul';
+  const forwardElbows = male && !mark.seated && !['chin', 'hair', 'fold'].includes(action);
+  const standingArms = forwardElbows ? [0.24, -0.945, 0.12] : rest;
+  const armRest = mark.seated ? [0.11, -0.59, 0.39] : standingArms;
+  const restingFingers = forwardElbows ? openAtSide : relaxed;
   const left = vectorMix(armRest, gesture.left || armRest, amount);
   const right = vectorMix(armRest, gesture.right || armRest, amount);
   if (travel) {
@@ -121,8 +126,9 @@ export function poseFor(idol, mark, shot, index, time, u, gaze) {
     hipRot: [0, 0, 0.025], spine: [mark.seated ? 0.065 : 0.02, 0, -0.035],
     chest: [-0.014 * pulse, 0, leaning ? (index === 0 ? -0.04 : 0.075) : 0.015],
     neck: [0, headYaw * 0.34, 0], head: [action === 'hair' ? 0.08 : 0, headYaw, headRoll],
-    hl: left, hr: [-right[0], right[1], right[2]], pl: [1, -0.7, -0.08], pr: [-1, -0.7, -0.08],
-    hsL: gesture.fingersL || relaxed, hsR: gesture.fingersR || relaxed, wrist: 0.045,
+    hl: left, hr: [-right[0], right[1], right[2]], pl: forwardElbows ? [0.26, -0.12, 1] : [1, -0.7, -0.08],
+    pr: forwardElbows ? [-0.26, -0.12, 1] : [-1, -0.7, -0.08],
+    hsL: gesture.fingersL || restingFingers, hsR: gesture.fingersR || restingFingers, wrist: 0.045,
     feet: { L: plantedFoot('L', idol, mark, baseYaw, walkTime, travel), R: plantedFoot('R', idol, mark, baseYaw, walkTime, travel) },
     expr: { ...face, blink: idol.blinkAt(time) }, look: gaze,
   };
