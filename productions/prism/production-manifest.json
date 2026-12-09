@@ -241,5 +241,23 @@
     ],
     "promotional_asset": "prism-promotional-portraits-polish.tar",
     "qa_asset": "prism-polish-qa.tar"
+  },
+  "backdrop_revision": {
+    "render_source": "0178fa17f58dbd0ab0600bad76a565977a3dccf2",
+    "cache_key": "82e4309fe4",
+    "base_cache_key": "fa809e87f3",
+    "changed_shot": "P27",
+    "from_frame": 656,
+    "to_frame_exclusive": 686,
+    "master_verification": "master-verification-backdrop.json",
+    "master_assets": [
+      "prism_horizontal_backdrop.mp4",
+      "prism_vertical_backdrop.mp4"
+    ],
+    "preview_assets": [
+      "prism-preview-horizontal-backdrop.mp4",
+      "prism-preview-vertical-backdrop.mp4"
+    ],
+    "qa_asset": "prism-backdrop-qa.tar"
   }
 }

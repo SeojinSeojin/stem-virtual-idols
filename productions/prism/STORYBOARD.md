@@ -12,7 +12,7 @@ All cuts, aspect-specific lenses, action cues and cast changes live in [shots.js
 | 218–308 | HAEON | A seated portrait, side profile, warm close-up and a hair brush with a small smile. |
 | 309–406 | YUL | Amber-eye close-up, slow turn, relaxed stance and a reclining portrait with one hand beside his hair. |
 | 407–570 | SEOL and BOMI | A closer glance, overhead floor portraits with BOMI reaching up, then a playful contrast between BOMI’s peace sign and SEOL’s thinking pose. |
-| 571–728 | HAEON and YUL | A moving bench portrait with opposite gazes, a left-hand chin hold, a fashion orbit, and two small waves to fans. |
+| 571–728 | HAEON and YUL | A moving bench portrait with opposite gazes, a left-hand chin hold, a fashion orbit against a plain midnight backdrop, and two small waves to fans. |
 | 729–930 | Group montage | Sofa campaign composition, reaction inserts, a camera slide across the standing members, a close embrace, and a four-member full-length shot. |
 | 931–1019 | Final portrait | Hold the distinct group expressions through a measured dolly-in. Reveal STEM POP at frame 994, on the last detected accent. |
 

@@ -36,3 +36,5 @@ The final render cache key `90cb61e867` was reproduced in a separate worktree wi
 ## Polished cut
 
 Use source `28ba4d9538e78c116c5cc8c649aac5afbeb9bd68` and cache key `fa809e87f3`. The private release includes all five hashed chunks per layout with the original cache paths. After restoring the inputs and downloading and inspecting those chunk archives as above, use the same render commands with output names `prism_horizontal_polish` and `prism_vertical_polish`. The release QA archive contains chunk checksums, contact sheets, and logs for the separately rendered replacement frames. The [master verification](master-verification-polish.json) records the delivered file hashes.
+
+The P27 backdrop update uses source `0178fa17f58dbd0ab0600bad76a565977a3dccf2` and cache key `82e4309fe4`. Use output names `prism_horizontal_backdrop` and `prism_vertical_backdrop` with the same chunked recovery workflow. [Master hashes](master-verification-backdrop.json) and privately archived QA cover the 30 replacement frames in each layout.
