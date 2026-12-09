@@ -235,14 +235,28 @@ export class Prism {
     const y = s.H * (hero ? (portrait ? 0.79 : 0.85) : 0.83);
     ctx.shadowColor = '#130e25';
     ctx.shadowBlur = scale * 0.019;
-    ctx.fillStyle = hero ? '#fff4f0' : accents[shot.cast[0]];
-    ctx.font = `800 ${Math.round(scale * (hero ? 0.097 : 0.055))}px Pretendard`;
-    ctx.letterSpacing = `${scale * (hero ? 0.009 : 0.017)}px`;
-    ctx.fillText(hero ? 'STEM POP' : shot.title, x, y);
+    ctx.font = `800 ${Math.round(scale * (hero ? 0.097 : 0.092))}px Pretendard`;
+    ctx.letterSpacing = `${scale * (hero ? 0.009 : 0.012)}px`;
     if (hero) {
+      ctx.fillStyle = '#fff4f0';
+      ctx.fillText('STEM POP', x, y);
       ctx.font = `600 ${Math.round(scale * 0.023)}px Pretendard`;
       ctx.letterSpacing = `${scale * 0.01}px`;
       ctx.fillText('PRISM', x, y + scale * 0.082);
+    } else {
+      const accent = accents[shot.cast[0]];
+      const width = ctx.measureText(shot.title).width;
+      const left = portrait ? x - width / 2 : x;
+      const glint = left + width * mix(-0.20, 1.20, ease((u - 0.12) / 0.68));
+      const band = scale * 0.062;
+      const foil = ctx.createLinearGradient(glint - band, y + band * 0.6, glint + band, y - band * 0.6);
+      foil.addColorStop(0, accent);
+      foil.addColorStop(0.34, accent);
+      foil.addColorStop(0.50, '#ffffff');
+      foil.addColorStop(0.66, accent);
+      foil.addColorStop(1, accent);
+      ctx.fillStyle = foil;
+      ctx.fillText(shot.title, x, y);
     }
     ctx.restore();
   }
