@@ -1,0 +1,178 @@
+{
+  "git_base": "9fd9b371bc1bd45f1a1a85f1ceff519280b8ec01",
+  "render_source": "17ccfec00efdec83e0e9e38672855cf8f0d08c85",
+  "branch": "production/prism-group-teaser",
+  "private_repository": "SeojinSeojin/stem-virtual-idols-artifacts",
+  "production_release": "prism-group-teaser-20261209",
+  "recovery_inputs": {
+    "bomi": {
+      "release": "bomi-vroid-hair-20261208",
+      "asset": "bomi-final-production-20261208.tar",
+      "archive_sha256": "c5ab955ed566fb771eefd96510c1409073cd9a8a78799ed0e4dfdf111f5df1f4"
+    },
+    "haeon": {
+      "release": "group-refine-20261209",
+      "asset": "group-final-production-20261209.tar",
+      "archive_sha256": "0e7d893fd3340d2053186634fb93ce00e898c412321e6fe7e2cd9826491b3c07"
+    },
+    "yul": {
+      "release": "group-refine-20261209",
+      "asset": "group-final-production-20261209.tar",
+      "archive_sha256": "0e7d893fd3340d2053186634fb93ce00e898c412321e6fe7e2cd9826491b3c07"
+    },
+    "seol": {
+      "release": "seol-final-candidate-20261209",
+      "asset": "seol-024-production-candidate.tar",
+      "archive_sha256": "52773246ce57ecdd49de21d142d23d3cc0b5ff6c4975ee324e39564ccb2d5484"
+    },
+    "audio": {
+      "release": "song-inputs-new",
+      "asset": "00-debut.audio.mp3",
+      "archive_sha256": "d24530328725b7e33d78065b572012053e22f4cba755f293c510345b43523829"
+    }
+  },
+  "frozen_models_and_wardrobe": [
+    {
+      "path": "assets/generated/prism/bomi/model.vrm",
+      "member": "bomi",
+      "archive_entry": "assets/characters/bomi/model.vrm",
+      "sha256": "465eb3a428b9034b845c0e8389c3b8e985bac2a208f2fb361fbcf175917c4666"
+    },
+    {
+      "path": "assets/generated/prism/haeon/model.vrm",
+      "member": "haeon",
+      "archive_entry": "assets/characters/haeon/model.vrm",
+      "sha256": "d4ba1790de82b4fe31e5100fca356d222a6869b79c4638def7ec3e7b2118c12e"
+    },
+    {
+      "path": "assets/generated/prism/seol/model.vrm",
+      "member": "seol",
+      "archive_entry": "assets/characters/seol/model.vrm",
+      "sha256": "66ffc54a212a93687b7d7915063772dbe829b630ac1d9bca8af2ecc797e52220"
+    },
+    {
+      "path": "assets/generated/prism/yul/model.vrm",
+      "member": "yul",
+      "archive_entry": "assets/characters/yul/model.vrm",
+      "sha256": "a3536b3a7342b06fb4b633dfba4088cec15294f3d92a9612c283313409c8bae4"
+    },
+    {
+      "path": "assets/generated/prism/bomi/outfits/academy.vrm",
+      "member": "bomi",
+      "archive_entry": "assets/characters/bomi/outfits/academy.vrm",
+      "sha256": "1c6e97666761f1e4d7532d42421c8f284f60e9348bc6874dc70f05573aaabf1b"
+    },
+    {
+      "path": "assets/generated/prism/bomi/outfits/casual.vrm",
+      "member": "bomi",
+      "archive_entry": "assets/characters/bomi/outfits/casual.vrm",
+      "sha256": "7005edb6361a5c94a61dae6832274e73be57638764912d7eb31c81db48a323ab"
+    },
+    {
+      "path": "assets/generated/prism/bomi/outfits/champagne_diva.vrm",
+      "member": "bomi",
+      "archive_entry": "assets/characters/bomi/outfits/champagne_diva.vrm",
+      "sha256": "8e77f6a32e5a694173e3320e51a74ad01330f4a9616d3f30709ea0a8565b3d43"
+    },
+    {
+      "path": "assets/generated/prism/bomi/outfits/cyber_suit.vrm",
+      "member": "bomi",
+      "archive_entry": "assets/characters/bomi/outfits/cyber_suit.vrm",
+      "sha256": "1c720991d3e40330af16d61d3ed0caf28f8a922a4001b4d58a0233100c4a2d1f"
+    },
+    {
+      "path": "assets/generated/prism/bomi/outfits/stage_dress.vrm",
+      "member": "bomi",
+      "archive_entry": "assets/characters/bomi/outfits/stage_dress.vrm",
+      "sha256": "c864f14f8ef8cf53e71516ee7f9a2fb88d0940f34e2601a38a869c81328320d3"
+    },
+    {
+      "path": "assets/generated/prism/haeon/outfits/academy.vrm",
+      "member": "haeon",
+      "archive_entry": "assets/characters/haeon/outfits/academy.vrm",
+      "sha256": "d7181e54b576e7cdf8ad37e7bc7a275554ba95f6117d6a815dc39c25d6f9d70a"
+    },
+    {
+      "path": "assets/generated/prism/haeon/outfits/casual.vrm",
+      "member": "haeon",
+      "archive_entry": "assets/characters/haeon/outfits/casual.vrm",
+      "sha256": "99e890db3c79224ad69a4c480848981cd95ca7db1078a05688e91c665afeab53"
+    },
+    {
+      "path": "assets/generated/prism/haeon/outfits/stage.vrm",
+      "member": "haeon",
+      "archive_entry": "assets/characters/haeon/outfits/stage.vrm",
+      "sha256": "7e545e45561f65b029a28967df872571ef5fe651dcbbf983ef56d677fd9f8283"
+    },
+    {
+      "path": "assets/generated/prism/seol/outfits/academy.vrm",
+      "member": "seol",
+      "archive_entry": "assets/characters/seol/outfits/academy.vrm",
+      "sha256": "556a5a52e7b396bc18d5fbe1281ede1b8592fb1d04f3781acb13d6cd70dcc6cf"
+    },
+    {
+      "path": "assets/generated/prism/seol/outfits/casual.vrm",
+      "member": "seol",
+      "archive_entry": "assets/characters/seol/outfits/casual.vrm",
+      "sha256": "1b1f61099d3f91486b5233fbf5c83b7e51af35241f473f664764e7146417240b"
+    },
+    {
+      "path": "assets/generated/prism/seol/outfits/cyber_suit.vrm",
+      "member": "seol",
+      "archive_entry": "assets/characters/seol/outfits/cyber_suit.vrm",
+      "sha256": "ec82a0be811b5c41cfbc1a4eab07203ef8c44d013a3e8b75d5f54007f66df12e"
+    },
+    {
+      "path": "assets/generated/prism/seol/outfits/stage_dress.vrm",
+      "member": "seol",
+      "archive_entry": "assets/characters/seol/outfits/stage_dress.vrm",
+      "sha256": "2a2ac1d61fe7ade865db88e9e3a672f2f1fbf76f6b34fd19f8ec281f5c920ff5"
+    },
+    {
+      "path": "assets/generated/prism/yul/outfits/academy.vrm",
+      "member": "yul",
+      "archive_entry": "assets/characters/yul/outfits/academy.vrm",
+      "sha256": "3dbd10440887c938eaa6067891135bc6acc0607a035b715c923c4895cc7038b7"
+    },
+    {
+      "path": "assets/generated/prism/yul/outfits/casual.vrm",
+      "member": "yul",
+      "archive_entry": "assets/characters/yul/outfits/casual.vrm",
+      "sha256": "5a89177c0bae70c81bc9dbbf7a66f7957e40889433aaab437e693435d211130a"
+    },
+    {
+      "path": "assets/generated/prism/yul/outfits/stage.vrm",
+      "member": "yul",
+      "archive_entry": "assets/characters/yul/outfits/stage.vrm",
+      "sha256": "ca70c4f65ea59b1c3d29ce4e862cc4371d858741429c4d63272442341d0f424c"
+    }
+  ],
+  "source_audio_path": "songs/00-debut/audio.mp3",
+  "source_audio_decoded_samples_per_channel": 1632000,
+  "source_audio_sample_rate": 48000,
+  "render": {
+    "cache_key": "90cb61e867",
+    "chunk_seconds": 8,
+    "fps": 30,
+    "frames": 1020,
+    "horizontal": [
+      3840,
+      2160
+    ],
+    "vertical": [
+      2160,
+      3840
+    ],
+    "profile": "hq_face",
+    "gl": "vulkan",
+    "encoder": "libx264",
+    "crf": 14,
+    "preset": "slow",
+    "tune": "animation",
+    "color": "BT.709 limited",
+    "node": "22.11.0",
+    "three": "0.170.0",
+    "nvidia_driver": "580.178.04",
+    "ffmpeg": "6.1.1-3ubuntu5"
+  }
+}
