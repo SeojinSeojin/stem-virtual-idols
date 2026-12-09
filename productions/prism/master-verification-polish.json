@@ -1,0 +1,62 @@
+[
+  {
+    "file": "output/00-debut/prism_horizontal_polish.mp4",
+    "sha256": "fd1ab681946eba6ebfbba7a33330ac9962688f5ab0f670f979866571e111e393",
+    "source_audio_sha256": "d24530328725b7e33d78065b572012053e22f4cba755f293c510345b43523829",
+    "size": [
+      3840,
+      2160
+    ],
+    "fps": 30,
+    "frames": 1020,
+    "duration": 34,
+    "color": {
+      "color_space": "bt709",
+      "color_transfer": "bt709",
+      "color_primaries": "bt709",
+      "color_range": "tv"
+    },
+    "decoded_audio_samples_per_channel": 1632256,
+    "audio_correlation_per_four_seconds": [
+      0.9999351,
+      0.9998349,
+      0.9996171,
+      0.9998061,
+      0.9996837,
+      0.9995498,
+      0.9999565,
+      0.9998675,
+      0.9996167
+    ]
+  },
+  {
+    "file": "output/00-debut/prism_vertical_polish.mp4",
+    "sha256": "d30da9203739a331dc343291bcf8bbc1b6052ba96884b16b45596a65804c639f",
+    "source_audio_sha256": "d24530328725b7e33d78065b572012053e22f4cba755f293c510345b43523829",
+    "size": [
+      2160,
+      3840
+    ],
+    "fps": 30,
+    "frames": 1020,
+    "duration": 34,
+    "color": {
+      "color_space": "bt709",
+      "color_transfer": "bt709",
+      "color_primaries": "bt709",
+      "color_range": "tv"
+    },
+    "decoded_audio_samples_per_channel": 1632256,
+    "audio_correlation_per_four_seconds": [
+      0.9999351,
+      0.9998349,
+      0.9996171,
+      0.9998061,
+      0.9996837,
+      0.9995498,
+      0.9999565,
+      0.9998675,
+      0.9996167
+    ]
+  }
+]

@@ -223,5 +223,23 @@
     "opening_montage_end_frame": 53,
     "solo_introductions_end_frame": 407,
     "title_frame": 994
+  },
+  "polish_revision": {
+    "render_source": "28ba4d9538e78c116c5cc8c649aac5afbeb9bd68",
+    "cache_key": "fa809e87f3",
+    "base_cache_key": "23be4f53bb",
+    "embrace_extension_frames": 3,
+    "total_frames": 1020,
+    "master_verification": "master-verification-polish.json",
+    "master_assets": [
+      "prism_horizontal_polish.mp4",
+      "prism_vertical_polish.mp4"
+    ],
+    "preview_assets": [
+      "prism-preview-horizontal-polish.mp4",
+      "prism-preview-vertical-polish.mp4"
+    ],
+    "promotional_asset": "prism-promotional-portraits-polish.tar",
+    "qa_asset": "prism-polish-qa.tar"
   }
 }
