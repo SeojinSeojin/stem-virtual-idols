@@ -358,9 +358,29 @@ def publish(entry, metadata, args, yt, journal, slot, pilot=False, private_only=
     print(f"{entry['id']} {record['upload_status']}. Video URL is in the private manifest.")
 
 
+def make_prism_public(yt, journal, entry):
+    record = journal.data["videos"][entry["sha256"]]
+    video_id = record["youtube_video_id"]
+    video = yt.video(video_id)
+    marker = "stempop-sha256-" + entry["sha256"]
+    if marker not in video["snippet"].get("tags", []):
+        raise ValueError("Cannot verify the uploaded PRISM master")
+    status = video["status"]
+    if status["uploadStatus"] != "processed" or status.get("publishAt"):
+        raise ValueError("Expected a processed and unscheduled PRISM upload")
+    if status["privacyStatus"] != "public":
+        yt.call("PUT", "videos", {"id": video_id, "status": publication_status(status, "public")},
+                retry=False, part="status")
+    if yt.video(video_id)["status"]["privacyStatus"] != "public":
+        raise ValueError("YouTube did not confirm public visibility")
+    record["upload_status"] = "public"
+    journal.save()
+    print(f"Verified public PRISM upload: {record['video_url']}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=("dry-run", "private-pilot", "scheduled", "check-auth", "resume-pilot", "private-prism"))
+    parser.add_argument("mode", choices=("dry-run", "private-pilot", "scheduled", "check-auth", "resume-pilot", "private-prism", "public-prism"))
     parser.add_argument("--only", help="Prepare only this video ID in dry-run")
     parser.add_argument("--work", type=Path, default=ROOT / "work/youtube/prepared")
     parser.add_argument("--cache", type=Path, default=ROOT / "work/youtube/cache")
@@ -384,7 +404,7 @@ def main():
         yt = YouTube()
         print(f"Verified channel and caption-management scope for {yt.channel}")
         return
-    if args.mode == "private-prism":
+    if args.mode in {"private-prism", "public-prism"}:
         spec = load("prism-private.json")
         yt = YouTube()
         journal = Journal()
@@ -392,6 +412,14 @@ def main():
             raise ValueError("The manifest belongs to another YouTube channel")
         journal.data["channel_id"] = yt.channel
         entry = spec["entry"]
+        if args.mode == "public-prism":
+            make_prism_public(yt, journal, entry)
+            vertical = spec["vertical"]
+            metadata = {**spec["metadata"], "title": "STEM POP – PRISM | Official Debut Teaser (Vertical 4K)"}
+            if journal.data["videos"].get(vertical["sha256"], {}).get("upload_status") != "public":
+                publish(vertical, metadata, args, yt, journal, None, private_only=True)
+            make_prism_public(yt, journal, vertical)
+            return
         publish(entry, spec["metadata"], args, yt, journal, None, private_only=True)
         record = journal.data["videos"][entry["sha256"]]
         video = yt.video(record["youtube_video_id"])
