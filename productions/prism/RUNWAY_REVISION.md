@@ -35,3 +35,7 @@ The polished masters each contain 1,020 frames at 30 fps, tagged BT.709, at nati
 ## Midnight backdrop after the chin hold
 
 P27 (21.87–22.87 seconds) uses the plain midnight backdrop in both layouts. The slanted panels and illuminated trim are hidden for this orbit.
+
+## Fan greeting and individual names
+
+P28 keeps the outside-hand waves, gives the two performers more shoulder clearance, and lowers each resting arm closer to its own side. The camera keeps a gentler orbit and uses more room around the performers, especially in portrait. The four name cards use larger type with a short diagonal highlight in each member's accent color.

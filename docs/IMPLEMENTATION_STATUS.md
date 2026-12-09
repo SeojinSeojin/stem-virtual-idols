@@ -241,3 +241,5 @@ The subsequent PRISM revision shortened the introductory section, centered YUL's
 The polished PRISM masters incorporate the narrower bench, separated floor poses, outside-hand greeting, and a gradually closer embrace extended by three frames. Both native 4K layouts were checked against rendered contact sheets and verified for frame count, BT.709 tags, soundtrack alignment, and file checksums. See the [polished master verification](../productions/prism/master-verification-polish.json).
 
 The P27 orbit immediately after the chin hold uses a plain midnight backdrop in both layouts. Rendered frames across the orbit were inspected, and packet hashes confirm that only frames 656–685 changed in both masters.
+
+The P28 wave spacing and resting arms were checked in native render samples in both layouts. The four larger name cards and their diagonal highlights were checked in rendered horizontal and vertical stills.

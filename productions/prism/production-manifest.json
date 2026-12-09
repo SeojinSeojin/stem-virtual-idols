@@ -259,5 +259,27 @@
       "prism-preview-vertical-backdrop.mp4"
     ],
     "qa_asset": "prism-backdrop-qa.tar"
+  },
+  "final_revision": {
+    "render_source": "e045517d5045ae991676ff29ac42b04e0e57cf7e",
+    "cache_key": "83b341b0c8",
+    "base_cache_key": "82e4309fe4",
+    "changed_shots": [
+      "P08",
+      "P12",
+      "P16",
+      "P20",
+      "P28"
+    ],
+    "master_verification": "master-verification-final.json",
+    "master_assets": [
+      "prism_horizontal_final.mp4",
+      "prism_vertical_final.mp4"
+    ],
+    "preview_assets": [
+      "prism-preview-horizontal-final.mp4",
+      "prism-preview-vertical-final.mp4"
+    ],
+    "qa_asset": "prism-final-qa.tar"
   }
 }
