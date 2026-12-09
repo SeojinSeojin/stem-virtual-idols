@@ -3,11 +3,13 @@
 source "$(dirname "$0")/../_common.sh"
 cd "$ROOT"
 tag=prism-group-teaser-20261209
+cache_key="${1:-}"
 shopt -s nullglob
 mkdir -p backups/prism-chunks
 exec 9>backups/.prism-release.lock
 flock 9
 for dir in output/00-debut/chunks_prism_*; do
+  [[ -z "$cache_key" || "$dir" == *_"$cache_key" ]] || continue
   files=()
   for chunk in "$dir"/chunk_*.mp4; do
     [[ "$chunk" != *.part.mp4 ]] || continue

@@ -174,5 +174,21 @@
     "three": "0.170.0",
     "nvidia_driver": "580.178.04",
     "ffmpeg": "6.1.1-3ubuntu5"
+  },
+  "editorial_revision": {
+    "render_source": "8e4e385fe22b5863e056beac46ec5d4aef8dbc49",
+    "cache_key": "3885ee22fb",
+    "shot_list": "productions/prism/shots.json",
+    "preview_assets": [
+      "prism-preview-horizontal-editorial.mp4",
+      "prism-preview-vertical-editorial.mp4"
+    ],
+    "frames": 1020,
+    "solo_introductions_end_frame": 407,
+    "bomi_seol_sky_sequence": [
+      449,
+      529
+    ],
+    "title_frame": 994
   }
 }
