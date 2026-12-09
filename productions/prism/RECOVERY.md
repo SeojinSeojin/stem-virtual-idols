@@ -6,6 +6,6 @@ Run `scripts/prism/restore.sh` from the production checkout after authenticating
 
 The original inputs already have private off-host copies at the exact references in the manifest. The restored production copies are read-only. Re-running restoration verifies any existing copies before reuse.
 
-The recovery host has an L40S with driver 580.178.04. Its NCSU VCL reservation deadline was unavailable from the host. Review the reservation in the VCL dashboard before starting a long render.
+The recovery host has an L40S with driver 580.178.04. The privileged VCL reservation record listed an end of December 10, 2026 at 00:30 Eastern.
 
-Current gate is approved-cast portrait verification. The PRISM scene timeline, animatic, coverage and anatomy review, and final masters have yet to be produced.
+The approved base-model front and three-quarter portraits and four sample wardrobe renders were inspected. The first SEOL preview encountered a Chrome context loss and was replaced with a successful rerun. The PRISM scene timeline, animatic, coverage and anatomy review, and final masters have yet to be produced.

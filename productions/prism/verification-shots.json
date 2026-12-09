@@ -1,0 +1,170 @@
+[
+  {
+    "name": "seol-front",
+    "bg": "#cbd6ef",
+    "chars": [
+      {
+        "url": "/assets/generated/prism/seol/model.vrm"
+      }
+    ],
+    "cam": {
+      "target": "face",
+      "yaw": 0,
+      "pitch": 2
+    }
+  },
+  {
+    "name": "seol-three-quarter",
+    "bg": "#cbd6ef",
+    "chars": [
+      {
+        "url": "/assets/generated/prism/seol/model.vrm"
+      }
+    ],
+    "cam": {
+      "target": "face",
+      "yaw": 30,
+      "pitch": 2
+    }
+  },
+  {
+    "name": "seol-wardrobe",
+    "bg": "#cbd6ef",
+    "chars": [
+      {
+        "url": "/assets/generated/prism/seol/outfits/cyber_suit.vrm"
+      }
+    ],
+    "cam": {
+      "target": "full",
+      "yaw": 12,
+      "pitch": 7
+    }
+  },
+  {
+    "name": "bomi-front",
+    "bg": "#f0d7e4",
+    "chars": [
+      {
+        "url": "/assets/generated/prism/bomi/model.vrm"
+      }
+    ],
+    "cam": {
+      "target": "face",
+      "yaw": 0,
+      "pitch": 2
+    }
+  },
+  {
+    "name": "bomi-three-quarter",
+    "bg": "#f0d7e4",
+    "chars": [
+      {
+        "url": "/assets/generated/prism/bomi/model.vrm"
+      }
+    ],
+    "cam": {
+      "target": "face",
+      "yaw": 30,
+      "pitch": 2
+    }
+  },
+  {
+    "name": "bomi-wardrobe",
+    "bg": "#f0d7e4",
+    "chars": [
+      {
+        "url": "/assets/generated/prism/bomi/outfits/champagne_diva.vrm"
+      }
+    ],
+    "cam": {
+      "target": "full",
+      "yaw": 12,
+      "pitch": 7
+    }
+  },
+  {
+    "name": "haeon-front",
+    "bg": "#c7d1e2",
+    "chars": [
+      {
+        "url": "/assets/generated/prism/haeon/model.vrm"
+      }
+    ],
+    "cam": {
+      "target": "face",
+      "yaw": 0,
+      "pitch": 2
+    }
+  },
+  {
+    "name": "haeon-three-quarter",
+    "bg": "#c7d1e2",
+    "chars": [
+      {
+        "url": "/assets/generated/prism/haeon/model.vrm"
+      }
+    ],
+    "cam": {
+      "target": "face",
+      "yaw": 30,
+      "pitch": 2
+    }
+  },
+  {
+    "name": "haeon-wardrobe",
+    "bg": "#c7d1e2",
+    "chars": [
+      {
+        "url": "/assets/generated/prism/haeon/outfits/stage.vrm"
+      }
+    ],
+    "cam": {
+      "target": "full",
+      "yaw": 12,
+      "pitch": 7
+    }
+  },
+  {
+    "name": "yul-front",
+    "bg": "#e0cdb4",
+    "chars": [
+      {
+        "url": "/assets/generated/prism/yul/model.vrm"
+      }
+    ],
+    "cam": {
+      "target": "face",
+      "yaw": 0,
+      "pitch": 2
+    }
+  },
+  {
+    "name": "yul-three-quarter",
+    "bg": "#e0cdb4",
+    "chars": [
+      {
+        "url": "/assets/generated/prism/yul/model.vrm"
+      }
+    ],
+    "cam": {
+      "target": "face",
+      "yaw": 30,
+      "pitch": 2
+    }
+  },
+  {
+    "name": "yul-wardrobe",
+    "bg": "#e0cdb4",
+    "chars": [
+      {
+        "url": "/assets/generated/prism/yul/outfits/stage.vrm"
+      }
+    ],
+    "cam": {
+      "target": "full",
+      "yaw": 12,
+      "pitch": 7
+    }
+  }
+]
