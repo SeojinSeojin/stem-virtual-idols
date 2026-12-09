@@ -40,3 +40,5 @@ Use source `28ba4d9538e78c116c5cc8c649aac5afbeb9bd68` and cache key `fa809e87f3`
 The P27 backdrop update uses source `0178fa17f58dbd0ab0600bad76a565977a3dccf2` and cache key `82e4309fe4`. Use output names `prism_horizontal_backdrop` and `prism_vertical_backdrop` with the same chunked recovery workflow. [Master hashes](master-verification-backdrop.json) and privately archived QA cover the 30 replacement frames in each layout.
 
 The final name and wave revision uses source `e045517d5045ae991676ff29ac42b04e0e57cf7e` and cache key `83b341b0c8`. Restore the five chunks per layout from the private release and use the same render commands with output names `prism_horizontal_final` and `prism_vertical_final`. The [final master verification](master-verification-final.json) and QA archive document the output hashes and the closed GOPs replaced since the backdrop cut.
+
+The PRISM release retains only the final horizontal and vertical standalone MP4 masters. Earlier preview and master URLs in the revision history are archival references. The storyboard, QA, promotional and resumable render archives remain in the private release.
