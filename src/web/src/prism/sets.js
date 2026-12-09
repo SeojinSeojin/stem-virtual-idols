@@ -121,11 +121,13 @@ export function buildSets(scene, width, height) {
 
 
   const dark = groups.midnight;
+  const midnightPanels = new THREE.Group();
+  dark.add(midnightPanels);
   const darkPanel = standard('#262a3e', 0.44, 0.30);
   for (let i = -5; i <= 5; i++) {
     const x = i * 0.73;
-    bevelPanel(dark, darkPanel, x, 2.2, -3.35, 0.59, 4.9, 0.14, -0.13);
-    bevelPanel(dark, i % 3 ? brass : peachLight, x + 0.31, 2.2, -3.27, 0.023, 4.9, 0, -0.13);
+    bevelPanel(midnightPanels, darkPanel, x, 2.2, -3.35, 0.59, 4.9, 0.14, -0.13);
+    bevelPanel(midnightPanels, i % 3 ? brass : peachLight, x + 0.31, 2.2, -3.27, 0.023, 4.9, 0, -0.13);
   }
   const darkSeat = new THREE.Group();
   dark.add(darkSeat);
@@ -218,6 +220,7 @@ export function buildSets(scene, width, height) {
       }
       loungeBench.visible = shot.action === 'backToBack';
       loungeSofa.visible = ['sofa', 'groupSofa'].includes(shot.action);
+      midnightPanels.visible = !shot.cleanBackdrop;
       darkSeat.visible = shot.framing === 'seat';
     },
     floorShadows(marks) {

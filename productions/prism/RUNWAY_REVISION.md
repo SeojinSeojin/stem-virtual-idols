@@ -31,3 +31,7 @@ YUL's solo floor portrait uses a grass-green surface. In the second floor shot, 
 YUL's grass portrait uses the ground as support with the pillow removed. In the second SEOL–BOMI floor shot, BOMI rests her hand on her own lap and SEOL tucks her inside arm to give them space. HAEON and YUL use their outside hands for the fan greeting, so both faces remain clear. The left-hand chin hold moves closer, and the back-to-back bench is narrower so the legs remain visible in the horizontal crop. The final SEOL–BOMI embrace gradually closes the space between them and lasts three frames longer. The soundtrack and total frame count are fixed.
 
 The polished masters each contain 1,020 frames at 30 fps, tagged BT.709, at native 3840 × 2160 and 2160 × 3840. Master contact sheets were inspected in both layouts. The P33 embrace gains 0.10 seconds from P34 and the teaser runs 34.00 seconds. The private release includes both masters, matching full-length previews, the refreshed portraits and thumbnails, and QA evidence with chunk checksums and replacement render logs.
+
+## Midnight backdrop after the chin hold
+
+P27 (21.87–22.87 seconds) uses the plain midnight backdrop in both layouts. The slanted panels and illuminated trim are hidden for this orbit.

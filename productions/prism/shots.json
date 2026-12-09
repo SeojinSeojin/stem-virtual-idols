@@ -804,6 +804,7 @@
     },
     {
       "id": "P27",
+      "cleanBackdrop": true,
       "start": 656,
       "end": 686,
       "audioCueSeconds": 21.85,
