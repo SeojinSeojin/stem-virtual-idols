@@ -5,6 +5,7 @@ A crystal sphere passes between two performers and becomes a lab sample, a windo
 - [Shot list and lyric timing](STORYBOARD.md)
 - [Machine-readable shot and caption plan](storyboard.json)
 - [Composition boards](boards.html)
+- [Timed storyboard playback](review.html)
 - [Character provenance and checksums](character-provenance.json)
 
 ## Audio and edit
@@ -101,3 +102,9 @@ node scripts/character_preview.mjs songs/03-pvnrt/preview-shots.json output/03-p
 Recomputed analysis stays separate from editorial shot starts and reviewed caption fields in `storyboard.json`. To update the packet after a timing review, apply the approved lyric and cut adjustments there and rerun the export. The FFmpeg output above is a decoded analysis copy. A local ignored `audio.mp3` symlink can point to `pvnrt.mp3` for the repository's standard render path.
 
 The preview set contains two 640 × 640 beauty stills, independently framed 960 × 540 and 540 × 960 pair blocking stills, and an image of the six schematic composition panels. The measured first four-still studio run took 9.2 s including browser startup on this host with an NVIDIA L40S. These studio renders use the shipped stage outfits and simplified lighting. The costume proposals, scientific scenery and choreography are storyboard designs.
+
+### Timing review
+
+From the repository root run `python3 -m http.server 8000 --bind 127.0.0.1` and open `http://127.0.0.1:8000/songs/03-pvnrt/review.html`. The page uses the original local MP3, storyboard cut points and synchronized display lyrics. Jump to a shot or switch the aspect ratio during playback. The cut notes show the proposed camera, acting and transition. Studio stills stand in for the performances and the environment boards give the composition plan.
+
+The [equation cues](equation-cues.json) are editorial display windows. The Boyle comparison holds across the chamber insert and reaction cuts. The kinetic-energy formula crosses the stage transition and gives way to the heat equation on the aligned delta syllable. The three zero conditions each get their own clear display window. Formula-only captions appear once on screen.

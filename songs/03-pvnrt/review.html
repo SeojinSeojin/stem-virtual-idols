@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Under Pressure · Storyboard playback</title>
+<link rel="stylesheet" href="./review.css">
+<main>
+  <header>
+    <h1>Under Pressure <span>PV = nRT</span></h1>
+    <p>YUL &amp; HAEON · Storyboard playback</p>
+  </header>
+  <nav aria-label="Related files">
+    <a href="./STORYBOARD.md">Shot list</a>
+    <a href="./boards.html">Environment boards</a>
+  </nav>
+
+  <p id="status" role="status">Loading the storyboard…</p>
+  <section class="review" aria-label="Playback" hidden>
+    <div class="controls">
+      <audio controls preload="metadata" aria-label="Original Under Pressure audio"></audio>
+      <fieldset>
+        <legend>Frame</legend>
+        <label><input type="radio" name="aspect" value="landscape" checked> Landscape</label>
+        <label><input type="radio" name="aspect" value="portrait"> Portrait</label>
+      </fieldset>
+    </div>
+    <div class="workspace">
+      <figure>
+        <div class="stage" data-aspect="landscape" data-set="Lab">
+          <img id="reference" alt="">
+          <div class="equation" hidden><span id="formula"></span><small id="conditions"></small></div>
+          <div class="captions"><div id="korean" lang="ko"></div><div id="english"></div></div>
+        </div>
+        <figcaption id="reference-label">Studio stills stand in for the cast during timing review.</figcaption>
+      </figure>
+      <aside>
+        <p id="timing"></p>
+        <h2 id="shot"></h2>
+        <dl id="notes"></dl>
+      </aside>
+    </div>
+    <ol id="cuts" aria-label="Jump to shot"></ol>
+  </section>
+</main>
+<script type="module" src="./review.mjs"></script>
+</html>

@@ -145,3 +145,5 @@ Evidence paths are under `output/01-backpropagation/` and `output/02-attention/`
 ## UNDER PRESSURE — PV = nRT
 
 Storyboard development is isolated on `production/pv-nrt-male-duet`. See [the production packet](../songs/03-pvnrt/PRODUCTION.md) for cast provenance, both aspect ratios, shot timing, physics acceptance and render review. Final production motion, Q1/Q2 and full-length playback remain pending.
+
+The PV = nRT branch now has an audio-synchronized storyboard review page. Equation holds, cut notes and bilingual captions can be reviewed against the original track in both frame ratios. The page uses the studio references for timing review.
