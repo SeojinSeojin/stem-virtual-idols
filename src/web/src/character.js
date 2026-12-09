@@ -248,33 +248,39 @@ export class Idol {
     // arms IK (targets relative to current shoulder position in char-local axes)
     for (const side of ['L', 'R']) {
       const S = side === 'L' ? 'left' : 'right';
-      const sh = this.b(S + 'UpperArm').getWorldPosition(V());
-      let rel = side === 'L' ? pose.hl : pose.hr;
-      // anatomical range: express the hand direction in the torso's (yawed) frame and keep it from
-      // going far behind the body or deep across it; backward pointing must come from torso rotation.
-      {
-        const th = (pose.hipRot[1] || 0) + (pose.spine[1] || 0) + (pose.chest[1] || 0);
-        const c = Math.cos(th), sn = Math.sin(th), m = Math.hypot(...rel);
-        let xt = rel[0] * c - rel[2] * sn, zt = rel[0] * sn + rel[2] * c;
-        const sgn = side === 'L' ? 1 : -1;
-        let lim = false;
-        const zlim = rel[1] < -0.6 * m ? -0.55 : -0.38; // low hands may sit a little behind the hips
-        if (zt < zlim * m) { zt = zlim * m; lim = true; }
-        if (xt * sgn < -0.5 * m) { xt = -0.5 * m * sgn; lim = true; }
-        if (lim) {
-          this.qaArm = (this.qaArm || 0) + 1;
-          const nx = xt * c + zt * sn, nz = -xt * sn + zt * c;
-          const k = m / Math.max(1e-6, Math.hypot(nx, rel[1], nz));
-          rel = [nx * k, rel[1] * k, nz * k];
+      const walkArm = pose.walkArms?.[side];
+      if (walkArm) {
+        this.setBoneEuler(S + 'UpperArm', walkArm.upper);
+        this.setBoneEuler(S + 'LowerArm', walkArm.lower);
+      } else {
+        const sh = this.b(S + 'UpperArm').getWorldPosition(V());
+        let rel = side === 'L' ? pose.hl : pose.hr;
+        // anatomical range: express the hand direction in the torso's (yawed) frame and keep it from
+        // going far behind the body or deep across it; backward pointing must come from torso rotation.
+        {
+          const th = (pose.hipRot[1] || 0) + (pose.spine[1] || 0) + (pose.chest[1] || 0);
+          const c = Math.cos(th), sn = Math.sin(th), m = Math.hypot(...rel);
+          let xt = rel[0] * c - rel[2] * sn, zt = rel[0] * sn + rel[2] * c;
+          const sgn = side === 'L' ? 1 : -1;
+          let lim = false;
+          const zlim = rel[1] < -0.6 * m ? -0.55 : -0.38; // low hands may sit a little behind the hips
+          if (zt < zlim * m) { zt = zlim * m; lim = true; }
+          if (xt * sgn < -0.5 * m) { xt = -0.5 * m * sgn; lim = true; }
+          if (lim) {
+            this.qaArm = (this.qaArm || 0) + 1;
+            const nx = xt * c + zt * sn, nz = -xt * sn + zt * c;
+            const k = m / Math.max(1e-6, Math.hypot(nx, rel[1], nz));
+            rel = [nx * k, rel[1] * k, nz * k];
+          }
         }
+        const tgt = sh.clone().add(this.dirWorld([rel[0] * this.mirror ** 0, rel[1], rel[2]]).multiplyScalar(Math.hypot(...rel) * this.armLen));
+        // elbow guide vectors follow the torso's yaw (they are authored relative to the torso, not the root)
+        const thP = (pose.hipRot[1] || 0) + (pose.spine[1] || 0) + (pose.chest[1] || 0);
+        const pv = side === 'L' ? pose.pl : pose.pr;
+        const cP = Math.cos(thP), sP = Math.sin(thP);
+        const pole = this.dirWorld([pv[0] * cP + pv[2] * sP, pv[1], -pv[0] * sP + pv[2] * cP]);
+        this.solve2(S + 'UpperArm', S + 'LowerArm', S + 'Hand', tgt, pole, new THREE.Vector3(0, 0, 1));
       }
-      const tgt = sh.clone().add(this.dirWorld([rel[0] * this.mirror ** 0, rel[1], rel[2]]).multiplyScalar(Math.hypot(...rel) * this.armLen));
-      // elbow guide vectors follow the torso's yaw (they are authored relative to the torso, not the root)
-      const thP = (pose.hipRot[1] || 0) + (pose.spine[1] || 0) + (pose.chest[1] || 0);
-      const pv = side === 'L' ? pose.pl : pose.pr;
-      const cP = Math.cos(thP), sP = Math.sin(thP);
-      const pole = this.dirWorld([pv[0] * cP + pv[2] * sP, pv[1], -pv[0] * sP + pv[2] * cP]);
-      this.solve2(S + 'UpperArm', S + 'LowerArm', S + 'Hand', tgt, pole, new THREE.Vector3(0, 0, 1));
       {
         const e = this.b(S + 'LowerArm').getWorldPosition(V()).sub(this.b(S + 'UpperArm').getWorldPosition(V())).normalize();
         const chestQ = this.b('chest').getWorldQuaternion(new THREE.Quaternion());
@@ -285,7 +291,7 @@ export class Idol {
         if (behind > 0.5) this.qaShoulder = (this.qaShoulder || 0) + 1;
       }
       // wrist: slight natural bend
-      this.setBoneEuler(S + 'Hand', [0, 0, (side === 'L' ? -1 : 1) * (pose.wrist || 0.1)]);
+      this.setBoneEuler(S + 'Hand', [0, 0, (side === 'L' ? -1 : 1) * (walkArm ? 0.035 : (pose.wrist || 0.1))]);
       this.handShape(S, side === 'L' ? pose.hsL : pose.hsR);
     }
     // legs IK to planted feet

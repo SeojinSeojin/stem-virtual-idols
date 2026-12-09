@@ -119,7 +119,15 @@ export function poseFor(idol, mark, shot, index, time, u, gaze) {
     left[2] += forwards * 0.095;
     right[2] -= forwards * 0.095;
   }
+  // Start from the studio's relaxed arm pose and swing through the shoulder.
+  // A fixed, shallow elbow bend keeps the wrist roll independent of stride length.
+  const armDrop = radians(id === 'seol' ? 62 : 68);
+  const walkArms = travel && ['haeon', 'seol'].includes(id) ? {
+    L: { upper: [forwards * 0.095, 0, -armDrop], lower: [0, radians(-12) * idol.mirror, 0] },
+    R: { upper: [-forwards * 0.095, 0, armDrop], lower: [0, radians(12) * idol.mirror, 0] },
+  } : undefined;
   return {
+    walkArms,
     root: [mark.x + Math.sin(baseYaw) * distance, mark.z + Math.cos(baseYaw) * distance], yaw,
     hipY: mark.seated ? 0.47 - idol.rest.hips.y : -0.044 + 0.005 * pulse,
     hipX: (index % 2 ? -1 : 1) * 0.014,
