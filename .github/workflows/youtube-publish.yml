@@ -11,6 +11,7 @@ on:
           - dry-run
           - check-auth
           - private-pilot
+          - private-prism
           - resume-pilot
           - scheduled
       video_id:
@@ -34,7 +35,7 @@ concurrency:
 
 jobs:
   publish:
-    if: github.ref == 'refs/heads/main' && (github.event_name != 'schedule' || vars.PUBLISH_ENABLED == 'true' || (github.event.schedule == '23 2,8,14,20 * * *' && vars.PILOT_RETRY_UNTIL != ''))
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'schedule' || vars.PUBLISH_ENABLED == 'true' || (github.event.schedule == '23 2,8,14,20 * * *' && vars.PILOT_RETRY_UNTIL != '')) || (github.ref == 'refs/heads/production/prism-group-teaser' && github.event_name == 'workflow_dispatch' && inputs.mode == 'private-prism')
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:

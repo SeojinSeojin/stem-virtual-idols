@@ -24,8 +24,9 @@ def load(name):
 
 def video_body(entry, metadata, marker):
     title = metadata["title"]
+    music_credit = "STEM POP instrumental" if entry.get("instrumental") else "STEM POP (AI-generated music, made with Suno)"
     description = (f"{metadata['description']}\n\nPerformers • {', '.join(metadata['members'])}\n"
-                   "Music • STEM POP (AI-generated music, made with Suno)\n"
+                   f"Music • {music_credit}\n"
                    "Animation • STEM POP (Three.js / VRM; VRoid Project sample bases)\n"
                    "Project • https://github.com/SeojinSeojin/stem-virtual-idols\n\n"
                    + " ".join(metadata["hashtags"]))
@@ -37,6 +38,8 @@ def video_body(entry, metadata, marker):
                         "categoryId": "10", "defaultLanguage": "en", "defaultAudioLanguage": "ko"},
             "status": {"privacyStatus": "private", "containsSyntheticMedia": True,
                        "selfDeclaredMadeForKids": metadata["made_for_kids"]}}
+    if entry.get("instrumental"):
+        body["snippet"].pop("defaultAudioLanguage")
     if "ko" in metadata:
         localized = metadata["ko"]
         if (not 0 < len(localized["title"]) <= 100 or len(localized["description"].encode()) > 5000
@@ -167,7 +170,7 @@ def prepare(entry, metadata, work, cache):
     out.mkdir(parents=True, exist_ok=True)
     path = download(entry, cache)
     duration = verify_video(path, entry)
-    counts = captions(entry, duration, out)
+    counts = {} if entry.get("instrumental") else captions(entry, duration, out)
     selected = thumbnail(path, entry, metadata, duration, out)
     body = video_body(entry, metadata, "stempop-sha256-" + entry["sha256"])
     (out / "metadata.json").write_text(json.dumps(body, ensure_ascii=False, indent=2) + "\n",
@@ -294,7 +297,7 @@ def publish_due_reissue(yt, journal, record, now):
     journal.save()
 
 
-def publish(entry, metadata, args, yt, journal, slot, pilot=False):
+def publish(entry, metadata, args, yt, journal, slot, pilot=False, private_only=False):
     entries = journal.data["videos"]
     sha = entry["sha256"]
     record = entries.get(sha)
@@ -334,21 +337,22 @@ def publish(entry, metadata, args, yt, journal, slot, pilot=False):
             yt.verify_processing(video_id)
             record["upload_status"] = "processed"
             journal.save()
-        register_captions(yt, journal, record, out)
+        if not entry.get("instrumental"):
+            register_captions(yt, journal, record, out)
         if record["thumbnail_status"] != "set":
             yt.thumbnail(video_id, out / "thumbnail.jpg")
             record["thumbnail_status"] = "set"
             journal.save()
         playlist = os.getenv("YOUTUBE_SHORTS_PLAYLIST_ID" if entry["kind"] == "short"
                              else "YOUTUBE_MV_PLAYLIST_ID")
-        if playlist and record["playlist_status"] != playlist:
+        if not private_only and playlist and record["playlist_status"] != playlist:
             yt.playlist(video_id, playlist)
             record["playlist_status"] = playlist
         if record["playlist_status"] == "pending":
             record["playlist_status"] = "unconfigured"
         record["upload_status"] = "ready"
         journal.save()
-    if not pilot:
+    if not pilot and not private_only:
         configure_publication(yt, journal, record, slot,
                               allow_republish=sha == journal.data["pilot_sha256"])
     print(f"{entry['id']} {record['upload_status']}. Video URL is in the private manifest.")
@@ -356,7 +360,7 @@ def publish(entry, metadata, args, yt, journal, slot, pilot=False):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=("dry-run", "private-pilot", "scheduled", "check-auth", "resume-pilot"))
+    parser.add_argument("mode", choices=("dry-run", "private-pilot", "scheduled", "check-auth", "resume-pilot", "private-prism"))
     parser.add_argument("--only", help="Prepare only this video ID in dry-run")
     parser.add_argument("--work", type=Path, default=ROOT / "work/youtube/prepared")
     parser.add_argument("--cache", type=Path, default=ROOT / "work/youtube/cache")
@@ -379,6 +383,21 @@ def main():
     if args.mode == "check-auth":
         yt = YouTube()
         print(f"Verified channel and caption-management scope for {yt.channel}")
+        return
+    if args.mode == "private-prism":
+        spec = load("prism-private.json")
+        yt = YouTube()
+        journal = Journal()
+        if journal.data["channel_id"] not in (None, yt.channel):
+            raise ValueError("The manifest belongs to another YouTube channel")
+        journal.data["channel_id"] = yt.channel
+        entry = spec["entry"]
+        publish(entry, spec["metadata"], args, yt, journal, None, private_only=True)
+        record = journal.data["videos"][entry["sha256"]]
+        video = yt.video(record["youtube_video_id"])
+        if video["status"]["privacyStatus"] != "private" or video["status"].get("publishAt"):
+            raise ValueError("PRISM upload was expected to be private and unscheduled")
+        print(f"Verified private PRISM upload: {record['video_url']}")
         return
     config = load("releases.json")
     metadata = load("metadata.json")

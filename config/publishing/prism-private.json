@@ -1,0 +1,61 @@
+{
+  "entry": {
+    "id": "prism-debut-teaser",
+    "song": "00-debut",
+    "version": 1,
+    "kind": "mv",
+    "release": "prism-group-teaser-20261209",
+    "asset": "prism_horizontal_final.mp4",
+    "sha256": "06996b6be6afc44e0b4c0e41558fd4f5809ad8f1379e39cd1f55ff7f45957a32",
+    "resolution": [
+      3840,
+      2160
+    ],
+    "instrumental": true,
+    "frames": [
+      [
+        24.8,
+        "left",
+        0.3
+      ],
+      [
+        30.33,
+        "left",
+        0.8
+      ],
+      [
+        32.5,
+        "left",
+        1.0
+      ]
+    ]
+  },
+  "metadata": {
+    "title": "STEM POP – PRISM | Official Debut Teaser (4K)",
+    "description": "Meet SEOL, BOMI, HAEON and YUL in PRISM, the official STEM POP debut teaser.",
+    "members": [
+      "SEOL",
+      "BOMI",
+      "HAEON",
+      "YUL"
+    ],
+    "hashtags": [
+      "#STEMPOP",
+      "#PRISM",
+      "#VirtualIdol"
+    ],
+    "keywords": [
+      "STEM POP",
+      "PRISM",
+      "virtual idols",
+      "SEOL",
+      "BOMI",
+      "HAEON",
+      "YUL",
+      "debut teaser"
+    ],
+    "made_for_kids": false,
+    "thumbnail": "PRISM",
+    "accent": "#d4caff"
+  }
+}
