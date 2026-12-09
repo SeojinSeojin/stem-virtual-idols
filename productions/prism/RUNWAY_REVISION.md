@@ -17,3 +17,7 @@ The [horizontal preview](https://github.com/SeojinSeojin/stem-virtual-idols-arti
 ## Final solo endings and two-shot framing
 
 SEOL closes her solo at 3.87–4.70 seconds with a head dip, a close push-in, and a calibrated single-eye closure. HAEON closes his solo at 9.37–10.30 seconds with a small downward hair brush and a smile. YUL closes his solo at 12.63–13.57 seconds on the studio floor with his hand beside his hair. Both aspect ratios use closer compositions for the paired reactions. The walking two-shot retains the feet.
+
+## Stage and male pair revision
+
+HAEON and YUL have straight wrists and relaxed fingers in the final campaign and logo portraits. The lounge sequence uses a moving bench shot with both members seated back to back and their gazes directed apart. In the following close-up, YUL supports HAEON's chin with a bounded wrist angle as they trade a glance. The last standing two-shots have opposite-direction camera passes and distinct camera-directed poses.

@@ -65,17 +65,23 @@ export class Prism {
       const mark = marks[index];
       const partnerIndex = index % 2 === 0 ? index + 1 : index - 1;
       const partner = marks[partnerIndex];
-      const looksAtPartner = partner && ['nearShoulder', 'sofa', 'shoulder', 'groupSofa', 'hero'].includes(shot.action);
+      const looksAtPartner = partner && ['nearShoulder', 'chinSupport', 'sofa', 'shoulder', 'groupSofa', 'hero'].includes(shot.action);
       gaze.position.copy(cameraPos);
       if (looksAtPartner) {
         const partnerIdol = s.idols[shot.cast[partnerIndex]];
         const partnerHeight = partner.seated ? 0.47 - partnerIdol.rest.hips.y : 0;
         const face = new THREE.Vector3(partner.x, partnerIdol.rest.head.y + partnerHeight + 0.075, partner.z + 0.06);
-        const strength = shot.action === 'hero' ? Math.sin(Math.PI * u) * 0.93 : 0.94;
+        const strength = shot.action === 'hero' ? Math.sin(Math.PI * u) * 0.93 :
+          shot.action === 'chinSupport' ? 1 : 0.94;
         gaze.position.lerp(face, strength);
       }
       if (shot.framing === 'mirror' || shot.action === 'mirrorPair') {
         gaze.position.set(mark.x, idol.rest.head.y + 0.07, -0.9);
+      }
+      if (shot.action === 'backToBack') {
+        const direction = index === 0 ? -1 : 1;
+        gaze.position.set(mark.x + direction * 2.7, idol.rest.head.y + 0.54 - idol.rest.hips.y,
+          mark.z + (index === 0 ? 0.42 : -0.33));
       }
       gaze.updateMatrixWorld();
       const previous = idol.qaShoulder || 0;
@@ -85,6 +91,14 @@ export class Prism {
         // Pose and step the VRM in its upright rig space, then stage it along the studio floor.
         gaze.position.set(mark.x + (id === 'seol' ? 0.22 : -0.24), idol.rest.head.y + 0.30, 3);
         gaze.updateMatrixWorld();
+      }
+      if (shot.action === 'chinSupport' && id === 'yul') {
+        const headBone = s.idols.haeon.b('head');
+        const chin = headBone.getWorldPosition(new THREE.Vector3()).add(
+          new THREE.Vector3(0, -0.096, -0.060).applyQuaternion(headBone.getWorldQuaternion(new THREE.Quaternion())));
+        const reach = new THREE.Vector3(0.8, -0.50, 0.24).normalize();
+        const wrist = chin.addScaledVector(reach, mix(0.095, 0.084, ease(u * 2)));
+        pose.handContact = { side: 'R', wrist, fingers: reach.negate() };
       }
       idol.apply(pose, dt);
       if (shot.action === 'skyRecline') {

@@ -53,6 +53,18 @@ export function blocking(shot, vertical) {
     { x: vertical ? -0.24 : -0.29, z: 0, yaw: 6 },
     { x: vertical ? 0.24 : 0.29, z: 0, yaw: -7 },
   ];
+  if (action === 'backToBack') return [
+    { x: -0.155, z: -0.028, yaw: -88, seated: true },
+    { x: 0.155, z: 0.028, yaw: 88, seated: true },
+  ];
+  if (action === 'chinSupport') return [
+    { x: -0.265, z: -0.025, yaw: 33 },
+    { x: 0.26, z: 0.015, yaw: -38 },
+  ];
+  if (action === 'partnerEditorial') return [
+    { x: -0.26, z: vertical ? -0.13 : 0.07, yaw: -10 },
+    { x: 0.26, z: vertical ? 0.16 : -0.07, yaw: 9 },
+  ];
   if (cast.length === 2) {
     const close = ['nearShoulder', 'shoulder'].includes(action);
     const spacing = close ? (vertical ? 0.185 : 0.205) :
@@ -120,7 +132,9 @@ export function poseFor(idol, mark, shot, index, time, u, gaze) {
   const dip = action === 'winkNod' ? 0.105 * Math.sin(Math.PI * ease(u)) : 0;
   const pulse = Math.sin(time * 2.5 + index * 1.21);
   const partner = shot.cast.length > 1;
-  const headYaw = action === 'turn' ? mix(-0.13, 0.20, ease(u)) :
+  const headYaw = action === 'chinSupport' ? (index === 0 ? 0.26 : -0.24) :
+    action === 'backToBack' ? (index === 0 ? 0.10 : -0.15) :
+    action === 'turn' ? mix(-0.13, 0.20, ease(u)) :
     partner && ['nearShoulder', 'shoulder', 'sofa', 'hero', 'groupSofa'].includes(action)
       ? (index % 2 === 0 ? 1 : -1) * 0.28 * Math.sin(Math.PI * u) : 0.04 * pulse;
   const leaning = ['nearShoulder', 'sofa'].includes(action);
@@ -146,7 +160,7 @@ export function poseFor(idol, mark, shot, index, time, u, gaze) {
   const forwardElbows = male && !mark.seated && !['chin', 'hair', 'hairBrush', 'skyRecline', 'fold'].includes(action);
   const standingArms = forwardElbows ? [0.24, -0.945, 0.12] : rest;
   const armRest = mark.seated ? [0.11, -0.59, 0.39] : standingArms;
-  const restingFingers = forwardElbows ? openAtSide : relaxed;
+  const restingFingers = forwardElbows && !['campaign', 'hero'].includes(action) ? openAtSide : relaxed;
   const left = vectorMix(armRest, gesture.left || armRest, amount);
   const right = vectorMix(armRest, gesture.right || armRest, amount);
   if (action === 'hairBrush') {
@@ -157,28 +171,35 @@ export function poseFor(idol, mark, shot, index, time, u, gaze) {
   // Start from the studio's relaxed arm pose and swing through the shoulder.
   // A fixed, shallow elbow bend keeps the wrist roll independent of stride length.
   const editorialArms = id === 'yul' && (action === 'editorial' || (action === 'turn' && shot.set === 'prism'));
-  const armDrop = radians(male ? 69 : 63);
-  const stableArms = travel || editorialArms ||
+  const stagePortrait = ['campaign', 'hero'].includes(action);
+  const stagePose = male && (stagePortrait || action === 'partnerEditorial');
+  const armDrop = radians(stagePose ? (id === 'haeon' ? 71 : 70) : male ? 69 : 63);
+  const stableArms = travel || editorialArms || stagePose ||
     (action === 'skyRecline' && id === 'seol');
+  const stageOffset = stagePose && id === 'yul' ? 0.035 : 0;
   const swing = travel ? Math.cos(gait - 0.22) * 0.135 : 0.014 * pulse;
-  const soloHandGesture = ['hairBrush', 'headRest'].includes(gestureName);
-  const armPose = stableArms || soloHandGesture ? {
-    L: { upper: [swing, 0, -armDrop], lower: [0, radians(-12) * idol.mirror, 0] },
+  const soloHandGesture = ['hairBrush', 'headRest'].includes(gestureName) ||
+    (action === 'chinSupport' && id === 'yul');
+  const armPose = stableArms || soloHandGesture || (action === 'chinSupport' && id === 'haeon') ? {
+    L: { upper: [swing + stageOffset, 0, -armDrop], lower: [0, radians(-12) * idol.mirror, 0], wrist: stagePose ? 0 : undefined },
     R: soloHandGesture ? undefined :
-      { upper: [-swing, 0, armDrop - (editorialArms ? radians(3) : 0)], lower: [0, radians(12) * idol.mirror, 0] },
+      { upper: [-swing - stageOffset, 0, armDrop - (editorialArms ? radians(3) : 0)],
+          lower: [0, radians(12) * idol.mirror, 0], wrist: stagePose ? 0 : undefined },
   } : undefined;
   return {
     armPose,
     root: [mark.x + Math.sin(baseYaw) * distance, mark.z + Math.cos(baseYaw) * distance], yaw,
     hipY: mark.seated ? 0.47 - idol.rest.hips.y :
-      travel ? -0.021 + 0.006 * Math.cos(2 * gait) : -0.044 + 0.005 * pulse,
+      travel ? -0.021 + 0.006 * Math.cos(2 * gait) :
+        stagePortrait ? -0.014 + 0.002 * pulse : -0.044 + 0.005 * pulse,
     hipX: travel ? 0.012 * Math.sin(gait) : (index % 2 ? -1 : 1) * 0.014,
-    hipRot: [0, 0, 0.025], spine: [mark.seated ? 0.065 : 0.02, 0, -0.035],
+    hipRot: [0, 0, 0.025], spine: [action === 'backToBack' ? -0.035 : mark.seated ? 0.065 : 0.02, 0, -0.035],
     chest: [-0.014 * pulse, 0, leaning ? (index === 0 ? -0.04 : 0.075) : 0.015],
     neck: [0, headYaw * 0.34, 0], head: [action === 'hair' ? 0.08 : gestureName === 'think' ? 0.035 * ease(u) : dip, headYaw, headRoll],
     hl: left, hr: [-right[0], right[1], right[2]], pl: forwardElbows ? [0.26, -0.12, 1] : [1, -0.7, -0.08],
     pr: forwardElbows ? [-0.26, -0.12, 1] : [-1, -0.7, -0.08],
-    hsL: gesture.fingersL || restingFingers, hsR: gesture.fingersR || restingFingers, wrist: 0.045,
+    hsL: gesture.fingersL || restingFingers, hsR: action === 'chinSupport' && id === 'yul' ? [0.30, 0.18, 0.27, 0.40, 0.51] :
+      gesture.fingersR || restingFingers, wrist: 0.045,
     feet: { L: plantedFoot('L', idol, mark, baseYaw, walkTime, travel), R: plantedFoot('R', idol, mark, baseYaw, walkTime, travel) },
     expr: { ...face, blink: action === 'winkNod' ? 0 : idol.blinkAt(time), authoredWinkL: wink }, look: gaze,
   };

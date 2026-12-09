@@ -249,12 +249,17 @@ export class Idol {
     for (const side of ['L', 'R']) {
       const S = side === 'L' ? 'left' : 'right';
       const authoredArm = pose.armPose?.[side];
+      const contact = pose.handContact?.side === side ? pose.handContact : null;
       if (authoredArm) {
         this.setBoneEuler(S + 'UpperArm', authoredArm.upper);
         this.setBoneEuler(S + 'LowerArm', authoredArm.lower);
       } else {
         const sh = this.b(S + 'UpperArm').getWorldPosition(V());
         let rel = side === 'L' ? pose.hl : pose.hr;
+        if (contact) {
+          rel = contact.wrist.clone().sub(sh).applyQuaternion(this.root.quaternion.clone().invert())
+            .divideScalar(this.armLen).toArray();
+        }
         // anatomical range: express the hand direction in the torso's (yawed) frame and keep it from
         // going far behind the body or deep across it; backward pointing must come from torso rotation.
         {
@@ -291,7 +296,22 @@ export class Idol {
         if (behind > 0.5) this.qaShoulder = (this.qaShoulder || 0) + 1;
       }
       // wrist: slight natural bend
-      this.setBoneEuler(S + 'Hand', [0, 0, (side === 'L' ? -1 : 1) * (authoredArm ? 0.035 : (pose.wrist || 0.1))]);
+      this.setBoneEuler(S + 'Hand', [0, 0, (side === 'L' ? -1 : 1) * (authoredArm ? (authoredArm.wrist ?? 0.035) : (pose.wrist || 0.1))]);
+      if (contact) {
+        const hand = this.b(S + 'Hand');
+        const fingerAxis = this.b(S + 'MiddleProximal').position.clone().normalize();
+        const localSide = fingerAxis.clone().cross(new THREE.Vector3(0, -1, 0)).normalize();
+        const localUp = localSide.clone().cross(fingerAxis);
+        const forearm = hand.getWorldPosition(V()).sub(this.b(S + 'LowerArm').getWorldPosition(V())).normalize();
+        const bend = forearm.angleTo(contact.fingers);
+        const desired = new THREE.Quaternion().setFromUnitVectors(forearm, contact.fingers);
+        const worldAxis = forearm.applyQuaternion(new THREE.Quaternion().slerp(desired, Math.min(1, 0.35 / bend)));
+        const worldSide = worldAxis.clone().cross(new THREE.Vector3(0, 1, 0)).normalize();
+        const worldUp = worldSide.clone().cross(worldAxis);
+        const basis = new THREE.Matrix4().makeBasis(worldAxis, worldUp, worldSide)
+          .multiply(new THREE.Matrix4().makeBasis(fingerAxis, localUp, localSide).transpose());
+        this.orientEnd(S + 'Hand', new THREE.Quaternion().setFromRotationMatrix(basis));
+      }
       this.handShape(S, side === 'L' ? pose.hsL : pose.hsR);
     }
     // legs IK to planted feet

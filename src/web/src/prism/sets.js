@@ -85,6 +85,11 @@ export function buildSets(scene, width, height) {
   lounge.add(loungeSofa);
   sofa(loungeSofa, 1.9, 0, -0.16, '#af7294');
 
+  const loungeBench = new THREE.Group();
+  lounge.add(loungeBench);
+  box(loungeBench, standard('#766381'), [1.46, 0.28, 0.69], [0, 0.15, 0], 0.07);
+  box(loungeBench, silk('#c499b8'), [1.58, 0.19, 0.77], [0, 0.33, 0], 0.08);
+
   const dark = groups.midnight;
   const darkPanel = standard('#262a3e', 0.44, 0.30);
   for (let i = -5; i <= 5; i++) {
@@ -179,6 +184,7 @@ export function buildSets(scene, width, height) {
         bluePillow.position.x = solo ? 0 : -0.29;
         rosePillow.visible = !solo;
       }
+      loungeBench.visible = shot.action === 'backToBack';
       loungeSofa.visible = ['sofa', 'groupSofa'].includes(shot.action);
       darkSeat.visible = shot.framing === 'seat';
     },
