@@ -230,20 +230,25 @@
       "zone": "city",
       "set": "pvLab",
       "cam": {
-        "target": "group:1.02",
-        "az": 10,
-        "el": 9,
-        "dist": 4.25,
-        "fov": 36,
+        "target": [
+          -0.06,
+          1.4,
+          -0.13
+        ],
+        "az": 4,
+        "el": 6,
+        "dist": 2.88,
+        "fov": 37,
         "shake": 0,
         "to": {
-          "az": 5
+          "dist": 2.76
         },
         "p": {
-          "dist": 4.75,
-          "fov": 44,
+          "az": 3,
+          "dist": 3.92,
+          "fov": 43,
           "to": {
-            "az": 16
+            "dist": 3.8
           }
         }
       },
@@ -729,39 +734,72 @@
       {
         "t0": 0,
         "t1": 0.766,
-        "move": "idle",
+        "move": "pvHold",
         "face": "cool",
-        "ground": "sw"
+        "ground": "sw",
+        "pvActing": {
+          "action": "acknowledge",
+          "side": 1,
+          "start": 0.1,
+          "hit": 0.48,
+          "hold": 0.58,
+          "end": 0.75
+        },
+        "look": "haeon"
       },
       {
         "t0": 0.766,
         "t1": 1.44,
-        "move": "idle",
-        "face": "soft",
-        "ground": "sw"
-      },
-      {
-        "t0": 1.44,
-        "t1": 6.48,
-        "move": "idle",
-        "face": "proud",
-        "ground": "sw",
-        "arms": "hold"
-      },
-      {
-        "t0": 6.48,
-        "t1": 12.88,
-        "move": "idle",
+        "move": "pvHold",
         "face": "soft",
         "ground": "sw",
         "look": "haeon"
       },
       {
+        "t0": 1.44,
+        "t1": 6.48,
+        "move": "pvHold",
+        "face": "proud",
+        "ground": "sw",
+        "pvActing": {
+          "action": "offer",
+          "side": 1,
+          "start": 0.21,
+          "hit": 0.96,
+          "hold": 1.84,
+          "end": 2.91
+        }
+      },
+      {
+        "t0": 6.48,
+        "t1": 12.88,
+        "move": "pvHold",
+        "face": "soft",
+        "ground": "sw",
+        "pvActing": {
+          "action": "inspect",
+          "side": 1,
+          "start": 0.36,
+          "hit": 1.02,
+          "hold": 2.13,
+          "end": 3.09
+        },
+        "look": "haeon"
+      },
+      {
         "t0": 12.88,
         "t1": 14.14,
-        "move": "idle",
+        "move": "pvHold",
         "face": "determined",
         "ground": "sw",
+        "pvActing": {
+          "action": "work",
+          "side": 1,
+          "start": 0.05,
+          "hit": 0.42,
+          "hold": 1.12,
+          "end": 1.25
+        },
         "arms": "pvPress",
         "at": [
           -0.65,
@@ -777,7 +815,7 @@
       {
         "t0": 14.14,
         "t1": 15.093,
-        "move": "idle",
+        "move": "pvHold",
         "face": "soft",
         "ground": "sw",
         "at": [
@@ -789,7 +827,7 @@
       {
         "t0": 15.093,
         "t1": 15.76,
-        "move": "idle",
+        "move": "pvHold",
         "face": "proud",
         "ground": "sw",
         "look": "haeon"
@@ -797,17 +835,33 @@
       {
         "t0": 15.76,
         "t1": 16.14,
-        "move": "idle",
+        "move": "pvHold",
         "face": "thoughtful",
         "ground": "sw",
+        "pvActing": {
+          "action": "acknowledge",
+          "side": 1,
+          "start": 0,
+          "hit": 0.15,
+          "hold": 0.28,
+          "end": 0.46
+        },
         "look": "haeon"
       },
       {
         "t0": 16.14,
         "t1": 17.76,
-        "move": "idle",
+        "move": "pvHold",
         "face": "curious",
         "ground": "sw",
+        "pvActing": {
+          "action": "inspect",
+          "side": 1,
+          "start": 0.28,
+          "hit": 0.7,
+          "hold": 1.21,
+          "end": 1.67
+        },
         "lookAt": [
           0,
           1.25,
@@ -817,22 +871,34 @@
       {
         "t0": 17.76,
         "t1": 19.48,
-        "move": "idle",
+        "move": "pvHold",
         "face": [
           [
             0,
             "curious"
           ],
           [
-            0.39,
+            0.4,
+            "surprised"
+          ],
+          [
+            0.82,
             "aha"
           ],
           [
-            0.88,
+            1.34,
             "warm"
           ]
         ],
         "ground": "sw",
+        "pvActing": {
+          "action": "recoil",
+          "side": 1,
+          "start": 0.11,
+          "hit": 0.43,
+          "hold": 0.74,
+          "end": 1.3
+        },
         "lookAt": [
           0,
           1.25,
@@ -842,9 +908,17 @@
       {
         "t0": 19.48,
         "t1": 22.9,
-        "move": "idle",
+        "move": "pvHold",
         "face": "determined",
         "ground": "sw",
+        "pvActing": {
+          "action": "work",
+          "side": 1,
+          "start": 0.04,
+          "hit": 0.54,
+          "hold": 1.07,
+          "end": 2.11
+        },
         "arms": "pvLatch",
         "lookAt": [
           0,
@@ -855,9 +929,17 @@
       {
         "t0": 22.9,
         "t1": 24.68,
-        "move": "idle",
+        "move": "pvHold",
         "face": "soft",
         "ground": "sw",
+        "pvActing": {
+          "action": "offer",
+          "side": 1,
+          "start": 0.03,
+          "hit": 0.31,
+          "hold": 0.68,
+          "end": 1.13
+        },
         "lookAt": [
           0,
           1.25,
@@ -867,31 +949,55 @@
       {
         "t0": 24.68,
         "t1": 26.7,
-        "move": "idle",
+        "move": "pvHold",
         "face": "warm",
         "ground": "sw",
+        "pvActing": {
+          "action": "inspect",
+          "side": 1,
+          "start": 0.05,
+          "hit": 0.6,
+          "hold": 1.15,
+          "end": 1.75
+        },
         "look": "haeon"
       },
       {
         "t0": 26.7,
         "t1": 27.8,
-        "move": "idle",
+        "move": "pvHold",
         "face": "proud",
-        "ground": "sw"
+        "ground": "sw",
+        "pvActing": {
+          "action": "guide",
+          "side": 1,
+          "start": 0.04,
+          "hit": 0.37,
+          "hold": 0.7,
+          "end": 1.1
+        }
       },
       {
         "t0": 27.8,
         "t1": 28.932,
-        "move": "idle",
+        "move": "pvHold",
         "face": "soft",
         "ground": "sw"
       },
       {
         "t0": 28.932,
         "t1": 30.32,
-        "move": "idle",
+        "move": "pvHold",
         "face": "curious",
         "ground": "sw",
+        "pvActing": {
+          "action": "inspect",
+          "side": 1,
+          "start": 0.13,
+          "hit": 0.45,
+          "hold": 0.82,
+          "end": 1.38
+        },
         "lookAt": [
           0,
           1.25,
@@ -901,9 +1007,17 @@
       {
         "t0": 30.32,
         "t1": 31.9,
-        "move": "idle",
+        "move": "pvHold",
         "face": "proud",
         "ground": "sw",
+        "pvActing": {
+          "action": "guide",
+          "side": 1,
+          "start": 0.08,
+          "hit": 0.48,
+          "hold": 0.9,
+          "end": 1.5
+        },
         "lookAt": [
           0,
           1.25,
@@ -913,16 +1027,33 @@
       {
         "t0": 31.9,
         "t1": 35.22,
-        "move": "idle",
+        "move": "pvHold",
         "face": "determined",
-        "ground": "sw"
+        "ground": "sw",
+        "pvActing": {
+          "action": "acknowledge",
+          "side": 1,
+          "start": 0.32,
+          "hit": 0.87,
+          "hold": 1.64,
+          "end": 2.31
+        },
+        "look": "haeon"
       },
       {
         "t0": 35.22,
         "t1": 37.3,
-        "move": "idle",
+        "move": "pvHold",
         "face": "curious",
         "ground": "sw",
+        "pvActing": {
+          "action": "inspect",
+          "side": 1,
+          "start": 0.06,
+          "hit": 0.53,
+          "hold": 0.93,
+          "end": 1.75
+        },
         "lookAt": [
           0,
           1.25,
@@ -932,9 +1063,17 @@
       {
         "t0": 37.3,
         "t1": 38.76,
-        "move": "idle",
+        "move": "pvHold",
         "face": "determined",
         "ground": "sw",
+        "pvActing": {
+          "action": "work",
+          "side": 1,
+          "start": 0.03,
+          "hit": 0.38,
+          "hold": 0.79,
+          "end": 1.45
+        },
         "arms": "pvLatch",
         "lookAt": [
           0,
@@ -945,9 +1084,17 @@
       {
         "t0": 38.76,
         "t1": 40.28,
-        "move": "idle",
+        "move": "pvHold",
         "face": "thoughtful",
         "ground": "sw",
+        "pvActing": {
+          "action": "inspect",
+          "side": 1,
+          "start": 0.23,
+          "hit": 0.7,
+          "hold": 1.14,
+          "end": 1.5
+        },
         "lookAt": [
           0,
           1.25,
@@ -957,9 +1104,17 @@
       {
         "t0": 40.28,
         "t1": 41.9,
-        "move": "idle",
+        "move": "pvHold",
         "face": "curious",
         "ground": "sw",
+        "pvActing": {
+          "action": "recoil",
+          "side": 1,
+          "start": 0.38,
+          "hit": 0.61,
+          "hold": 1.04,
+          "end": 1.52
+        },
         "lookAt": [
           0,
           1.25,
@@ -969,16 +1124,44 @@
       {
         "t0": 41.9,
         "t1": 46.06,
-        "move": "idle",
+        "move": "goto",
         "face": "proud",
-        "ground": "sw"
+        "ground": "sw",
+        "pvActing": {
+          "action": "acknowledge",
+          "side": 1,
+          "start": 1.2,
+          "hit": 1.82,
+          "hold": 2.49,
+          "end": 3.07
+        },
+        "at": [
+          -0.57,
+          -0.65
+        ],
+        "to": [
+          -0.47,
+          0.12
+        ],
+        "yaw": 0.13,
+        "endYaw": 0.13,
+        "stride": 0.27,
+        "look": "haeon"
       },
       {
         "t0": 46.06,
         "t1": 49.04,
-        "move": "idle",
+        "move": "pvHold",
         "face": "cool",
         "ground": "sw",
+        "pvActing": {
+          "action": "collar",
+          "side": 1,
+          "start": 0.12,
+          "hit": 0.53,
+          "hold": 0.85,
+          "end": 1.52
+        },
         "at": [
           -0.28,
           0.085
@@ -992,9 +1175,17 @@
       {
         "t0": 49.04,
         "t1": 51.84,
-        "move": "idle",
+        "move": "pvHold",
         "face": "proud",
         "ground": "sw",
+        "pvActing": {
+          "action": "guide",
+          "side": 1,
+          "start": 0.3,
+          "hit": 0.75,
+          "hold": 1.36,
+          "end": 2.13
+        },
         "at": [
           -0.48,
           0.08
@@ -1003,7 +1194,7 @@
       {
         "t0": 51.84,
         "t1": 57.2,
-        "move": "idle",
+        "move": "pvHold",
         "face": [
           [
             0,
@@ -1019,6 +1210,14 @@
           ]
         ],
         "ground": "sw",
+        "pvActing": {
+          "action": "acknowledge",
+          "side": 1,
+          "start": 0.04,
+          "hit": 0.46,
+          "hold": 0.84,
+          "end": 1.41
+        },
         "at": [
           -0.255,
           0.13
@@ -1034,38 +1233,85 @@
       {
         "t0": 0,
         "t1": 0.766,
-        "move": "idle",
+        "move": "pvHold",
         "face": "soft",
-        "ground": "sw"
+        "ground": "sw",
+        "look": "yul"
       },
       {
         "t0": 0.766,
         "t1": 1.44,
-        "move": "idle",
+        "move": "pvHold",
         "face": "curious",
-        "ground": "sw"
+        "ground": "sw",
+        "pvActing": {
+          "action": "acknowledge",
+          "side": -1,
+          "start": 0.08,
+          "hit": 0.36,
+          "hold": 0.5,
+          "end": 0.65
+        },
+        "look": "yul"
       },
       {
         "t0": 1.44,
         "t1": 6.48,
-        "move": "idle",
+        "move": "pvHold",
         "face": "warm",
-        "ground": "sw"
+        "ground": "sw",
+        "pvActing": {
+          "action": "inspect",
+          "side": -1,
+          "start": 0.76,
+          "hit": 1.48,
+          "hold": 2.16,
+          "end": 3.24
+        }
       },
       {
         "t0": 6.48,
         "t1": 12.88,
-        "move": "idle",
+        "move": "pvHold",
         "face": "thoughtful",
         "ground": "sw",
+        "pvActing": {
+          "action": "offer",
+          "side": -1,
+          "start": 2.4,
+          "hit": 3.08,
+          "hold": 4.1,
+          "end": 4.74
+        },
         "look": "yul"
       },
       {
         "t0": 12.88,
         "t1": 14.14,
-        "move": "idle",
-        "face": "curious",
+        "move": "pvHold",
+        "face": [
+          [
+            0,
+            "curious"
+          ],
+          [
+            0.78,
+            "surprised"
+          ],
+          [
+            1.2,
+            "aha"
+          ]
+        ],
         "ground": "sw",
+        "pvActing": {
+          "action": "recoil",
+          "side": -1,
+          "start": 0.6,
+          "hit": 0.87,
+          "hold": 1.21,
+          "end": 1.54
+        },
         "lookAt": [
           0,
           1.25,
@@ -1075,14 +1321,23 @@
       {
         "t0": 14.14,
         "t1": 15.093,
-        "move": "idle",
-        "face": "curious",
+        "move": "pvHold",
+        "face": [
+          [
+            0,
+            "aha"
+          ],
+          [
+            0.48,
+            "warm"
+          ]
+        ],
         "ground": "sw"
       },
       {
         "t0": 15.093,
         "t1": 15.76,
-        "move": "idle",
+        "move": "pvHold",
         "face": [
           [
             0,
@@ -1094,12 +1349,20 @@
           ]
         ],
         "ground": "sw",
+        "pvActing": {
+          "action": "acknowledge",
+          "side": -1,
+          "start": 0.02,
+          "hit": 0.26,
+          "hold": 0.5,
+          "end": 0.86
+        },
         "look": "yul"
       },
       {
         "t0": 15.76,
         "t1": 16.14,
-        "move": "idle",
+        "move": "pvHold",
         "face": "soft",
         "ground": "sw",
         "look": "yul"
@@ -1107,9 +1370,17 @@
       {
         "t0": 16.14,
         "t1": 17.76,
-        "move": "idle",
+        "move": "pvHold",
         "face": "determined",
         "ground": "sw",
+        "pvActing": {
+          "action": "work",
+          "side": -1,
+          "start": 0.02,
+          "hit": 0.36,
+          "hold": 1.12,
+          "end": 1.53
+        },
         "arms": "pvLevel",
         "at": [
           0.68,
@@ -1126,9 +1397,17 @@
       {
         "t0": 17.76,
         "t1": 19.48,
-        "move": "idle",
+        "move": "pvHold",
         "face": "proud",
         "ground": "sw",
+        "pvActing": {
+          "action": "guide",
+          "side": -1,
+          "start": 0.24,
+          "hit": 0.64,
+          "hold": 1.32,
+          "end": 1.6
+        },
         "at": [
           0.58,
           -0.1
@@ -1143,9 +1422,17 @@
       {
         "t0": 19.48,
         "t1": 22.9,
-        "move": "idle",
+        "move": "pvHold",
         "face": "curious",
         "ground": "sw",
+        "pvActing": {
+          "action": "inspect",
+          "side": -1,
+          "start": 0.38,
+          "hit": 0.96,
+          "hold": 1.62,
+          "end": 2.42
+        },
         "lookAt": [
           0,
           1.25,
@@ -1155,9 +1442,17 @@
       {
         "t0": 22.9,
         "t1": 24.68,
-        "move": "idle",
+        "move": "pvHold",
         "face": "warm",
         "ground": "sw",
+        "pvActing": {
+          "action": "inspect",
+          "side": -1,
+          "start": 0.44,
+          "hit": 0.99,
+          "hold": 1.52,
+          "end": 1.92
+        },
         "lookAt": [
           0,
           1.25,
@@ -1167,31 +1462,63 @@
       {
         "t0": 24.68,
         "t1": 26.7,
-        "move": "idle",
+        "move": "pvHold",
         "face": "smile",
         "ground": "sw",
+        "pvActing": {
+          "action": "acknowledge",
+          "side": -1,
+          "start": 0.48,
+          "hit": 0.86,
+          "hold": 1.25,
+          "end": 1.94
+        },
         "look": "yul"
       },
       {
         "t0": 26.7,
         "t1": 27.8,
-        "move": "idle",
+        "move": "pvHold",
         "face": "thoughtful",
-        "ground": "sw"
+        "ground": "sw",
+        "pvActing": {
+          "action": "inspect",
+          "side": -1,
+          "start": 0.1,
+          "hit": 0.44,
+          "hold": 0.72,
+          "end": 1.16
+        }
       },
       {
         "t0": 27.8,
         "t1": 28.932,
-        "move": "idle",
+        "move": "pvHold",
         "face": "proud",
-        "ground": "sw"
+        "ground": "sw",
+        "pvActing": {
+          "action": "acknowledge",
+          "side": -1,
+          "start": 0.13,
+          "hit": 0.47,
+          "hold": 0.73,
+          "end": 1.15
+        }
       },
       {
         "t0": 28.932,
         "t1": 30.32,
-        "move": "idle",
+        "move": "pvHold",
         "face": "determined",
         "ground": "sw",
+        "pvActing": {
+          "action": "guide",
+          "side": -1,
+          "start": 0.06,
+          "hit": 0.37,
+          "hold": 0.72,
+          "end": 1.39
+        },
         "arms": "pvLevel",
         "lookAt": [
           0,
@@ -1202,9 +1529,17 @@
       {
         "t0": 30.32,
         "t1": 31.9,
-        "move": "idle",
+        "move": "pvHold",
         "face": "curious",
         "ground": "sw",
+        "pvActing": {
+          "action": "inspect",
+          "side": -1,
+          "start": 0.25,
+          "hit": 0.7,
+          "hold": 1.17,
+          "end": 1.5
+        },
         "lookAt": [
           0,
           1.25,
@@ -1214,16 +1549,33 @@
       {
         "t0": 31.9,
         "t1": 35.22,
-        "move": "idle",
+        "move": "pvHold",
         "face": "soft",
-        "ground": "sw"
+        "ground": "sw",
+        "pvActing": {
+          "action": "acknowledge",
+          "side": -1,
+          "start": 0.61,
+          "hit": 1.1,
+          "hold": 1.8,
+          "end": 2.52
+        },
+        "look": "yul"
       },
       {
         "t0": 35.22,
         "t1": 37.3,
-        "move": "idle",
+        "move": "pvHold",
         "face": "determined",
         "ground": "sw",
+        "pvActing": {
+          "action": "guide",
+          "side": -1,
+          "start": 0.18,
+          "hit": 0.56,
+          "hold": 1.35,
+          "end": 1.98
+        },
         "arms": "pvLevel",
         "lookAt": [
           0,
@@ -1234,9 +1586,17 @@
       {
         "t0": 37.3,
         "t1": 38.76,
-        "move": "idle",
+        "move": "pvHold",
         "face": "soft",
         "ground": "sw",
+        "pvActing": {
+          "action": "inspect",
+          "side": -1,
+          "start": 0.22,
+          "hit": 0.64,
+          "hold": 1.03,
+          "end": 1.4
+        },
         "lookAt": [
           0,
           1.25,
@@ -1246,9 +1606,17 @@
       {
         "t0": 38.76,
         "t1": 40.28,
-        "move": "idle",
+        "move": "pvHold",
         "face": "determined",
         "ground": "sw",
+        "pvActing": {
+          "action": "offer",
+          "side": -1,
+          "start": 0.04,
+          "hit": 0.43,
+          "hold": 0.93,
+          "end": 1.45
+        },
         "lookAt": [
           0,
           1.25,
@@ -1258,9 +1626,17 @@
       {
         "t0": 40.28,
         "t1": 41.9,
-        "move": "idle",
+        "move": "pvHold",
         "face": "curious",
         "ground": "sw",
+        "pvActing": {
+          "action": "guide",
+          "side": -1,
+          "start": 0.12,
+          "hit": 0.45,
+          "hold": 1.12,
+          "end": 1.56
+        },
         "lookAt": [
           0,
           1.25,
@@ -1270,16 +1646,44 @@
       {
         "t0": 41.9,
         "t1": 46.06,
-        "move": "idle",
+        "move": "goto",
         "face": "warm",
-        "ground": "sw"
+        "ground": "sw",
+        "pvActing": {
+          "action": "acknowledge",
+          "side": -1,
+          "start": 1.63,
+          "hit": 2.21,
+          "hold": 2.77,
+          "end": 3.47
+        },
+        "at": [
+          0.57,
+          -0.82
+        ],
+        "to": [
+          0.47,
+          -0.04
+        ],
+        "yaw": -0.13,
+        "endYaw": -0.13,
+        "stride": 0.27,
+        "look": "yul"
       },
       {
         "t0": 46.06,
         "t1": 49.04,
-        "move": "idle",
+        "move": "pvHold",
         "face": "soft",
         "ground": "sw",
+        "pvActing": {
+          "action": "acknowledge",
+          "side": -1,
+          "start": 0.12,
+          "hit": 0.51,
+          "hold": 0.83,
+          "end": 1.36
+        },
         "at": [
           0.28,
           -0.13
@@ -1293,9 +1697,17 @@
       {
         "t0": 49.04,
         "t1": 51.84,
-        "move": "idle",
+        "move": "pvHold",
         "face": "smile",
         "ground": "sw",
+        "pvActing": {
+          "action": "acknowledge",
+          "side": -1,
+          "start": 0.61,
+          "hit": 1.0,
+          "hold": 1.78,
+          "end": 2.35
+        },
         "at": [
           0.48,
           -0.1
@@ -1304,7 +1716,7 @@
       {
         "t0": 51.84,
         "t1": 57.2,
-        "move": "idle",
+        "move": "pvHold",
         "face": [
           [
             0,
@@ -1320,6 +1732,14 @@
           ]
         ],
         "ground": "sw",
+        "pvActing": {
+          "action": "acknowledge",
+          "side": -1,
+          "start": 0.12,
+          "hit": 0.57,
+          "hold": 0.93,
+          "end": 1.55
+        },
         "at": [
           0.255,
           -0.16

@@ -4,5 +4,5 @@
   "members": ["yul", "haeon"],
   "center": "yul",
   "parts": {"default": ["yul", "haeon"]},
-  "wardrobe": {"default": "stage"}
+  "wardrobe": {"default": "academy"}
 }

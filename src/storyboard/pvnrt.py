@@ -28,6 +28,9 @@ def camera(shot, n):
     if n == 5:
         return cam([-.15, 1.35, .03], 12, 9, 2.85, 37, shake=0,
                    to={"az": 5}, p={"dist": 3.98, "fov": 45, "to": {"az": 2}})
+    if n == 10:
+        return cam([-.06, 1.40, -.13], 4, 6, 2.88, 37, shake=0, to={"dist": 2.76},
+                   p={"az": 3, "dist": 3.92, "fov": 43, "to": {"dist": 3.80}})
     if n == 9:
         return cam([.13, 1.34, .03], -11, 8, 2.75, 37, shake=0,
                    to={"az": -4}, p={"dist": 3.95, "fov": 45, "to": {"az": 1}})
@@ -62,20 +65,51 @@ def camera(shot, n):
 # Each performer has independent reach, anticipation and reaction beats.
 # Existing joint-constrained arm overlays carry the object and zero-condition cues.
 ACTIONS = (
-    ("idle/cool", "idle/soft"), ("idle/soft", "idle/curious"),
-    ("idle/proud/hold", "idle/warm"), ("idle/soft", "idle/thoughtful"),
-    ("idle/determined/pvPress", "idle/curious"), ("idle/soft", "idle/curious"),
-    ("idle/proud", "idle/warm"), ("idle/thoughtful", "idle/soft"),
-    ("idle/curious", "idle/determined/pvLevel"), ("idle/curious", "idle/proud"),
-    ("idle/determined/pvLatch", "idle/curious"), ("idle/soft", "idle/warm"),
-    ("idle/warm", "idle/smile"), ("idle/proud", "idle/thoughtful"),
-    ("idle/soft", "idle/proud"), ("idle/curious", "idle/determined/pvLevel"),
-    ("idle/proud", "idle/curious"), ("idle/determined", "idle/soft"),
-    ("idle/curious", "idle/determined/pvLevel"), ("idle/determined/pvLatch", "idle/soft"),
-    ("idle/thoughtful", "idle/determined"), ("idle/curious", "idle/curious"),
-    ("idle/proud", "idle/warm"), ("idle/cool", "idle/soft"),
-    ("idle/proud", "idle/smile"), ("idle/soft", "idle/warm"),
+    ("pvHold/cool", "pvHold/soft"), ("pvHold/soft", "pvHold/curious"),
+    ("pvHold/proud", "pvHold/warm"), ("pvHold/soft", "pvHold/thoughtful"),
+    ("pvHold/determined/pvPress", "pvHold/curious"), ("pvHold/soft", "pvHold/curious"),
+    ("pvHold/proud", "pvHold/warm"), ("pvHold/thoughtful", "pvHold/soft"),
+    ("pvHold/curious", "pvHold/determined/pvLevel"), ("pvHold/curious", "pvHold/proud"),
+    ("pvHold/determined/pvLatch", "pvHold/curious"), ("pvHold/soft", "pvHold/warm"),
+    ("pvHold/warm", "pvHold/smile"), ("pvHold/proud", "pvHold/thoughtful"),
+    ("pvHold/soft", "pvHold/proud"), ("pvHold/curious", "pvHold/determined/pvLevel"),
+    ("pvHold/proud", "pvHold/curious"), ("pvHold/determined", "pvHold/soft"),
+    ("pvHold/curious", "pvHold/determined/pvLevel"), ("pvHold/determined/pvLatch", "pvHold/soft"),
+    ("pvHold/thoughtful", "pvHold/determined"), ("pvHold/curious", "pvHold/curious"),
+    ("pvHold/proud", "pvHold/warm"), ("pvHold/cool", "pvHold/soft"),
+    ("pvHold/proud", "pvHold/smile"), ("pvHold/soft", "pvHold/warm"),
 )
+
+
+# Each cue has one motivated action, timed in seconds from the shot cut.
+# The two leads' reactions are offset so the eye has a clear subject to follow.
+ACTING = {
+    1: (("acknowledge", .10, .48, .58, .75), None),
+    2: (None, ("acknowledge", .08, .36, .50, .65)),
+    3: (("offer", .21, .96, 1.84, 2.91), ("inspect", .76, 1.48, 2.16, 3.24)),
+    4: (("inspect", .36, 1.02, 2.13, 3.09), ("offer", 2.40, 3.08, 4.1, 4.74)),
+    5: (("work", .05, .42, 1.12, 1.25), ("recoil", .60, .87, 1.21, 1.54)),
+    7: (None, ("acknowledge", .02, .26, .50, .86)),
+    8: (("acknowledge", 0, .15, .28, .46), None),
+    9: (("inspect", .28, .70, 1.21, 1.67), ("work", .02, .36, 1.12, 1.53)),
+    10: (("recoil", .11, .43, .74, 1.30), ("guide", .24, .64, 1.32, 1.60)),
+    11: (("work", .04, .54, 1.07, 2.11), ("inspect", .38, .96, 1.62, 2.42)),
+    12: (("offer", .03, .31, .68, 1.13), ("inspect", .44, .99, 1.52, 1.92)),
+    13: (("inspect", .05, .60, 1.15, 1.75), ("acknowledge", .48, .86, 1.25, 1.94)),
+    14: (("guide", .04, .37, .70, 1.10), ("inspect", .10, .44, .72, 1.16)),
+    15: (None, ("acknowledge", .13, .47, .73, 1.15)),
+    16: (("inspect", .13, .45, .82, 1.38), ("guide", .06, .37, .72, 1.39)),
+    17: (("guide", .08, .48, .90, 1.50), ("inspect", .25, .70, 1.17, 1.50)),
+    18: (("acknowledge", .32, .87, 1.64, 2.31), ("acknowledge", .61, 1.10, 1.80, 2.52)),
+    19: (("inspect", .06, .53, .93, 1.75), ("guide", .18, .56, 1.35, 1.98)),
+    20: (("work", .03, .38, .79, 1.45), ("inspect", .22, .64, 1.03, 1.40)),
+    21: (("inspect", .23, .70, 1.14, 1.50), ("offer", .04, .43, .93, 1.45)),
+    22: (("recoil", .38, .61, 1.04, 1.52), ("guide", .12, .45, 1.12, 1.56)),
+    23: (("acknowledge", 1.20, 1.82, 2.49, 3.07), ("acknowledge", 1.63, 2.21, 2.77, 3.47)),
+    24: (("collar", .12, .53, .85, 1.52), ("acknowledge", .12, .51, .83, 1.36)),
+    25: (("guide", .30, .75, 1.36, 2.13), ("acknowledge", .61, 1.00, 1.78, 2.35)),
+    26: (("acknowledge", .04, .46, .84, 1.41), ("acknowledge", .12, .57, .93, 1.55)),
+}
 
 
 
@@ -90,9 +124,19 @@ def main():
         for member, action in zip(CAST, ACTIONS[idx - 1], strict=True):
             move, face, *arms = action.split("/")
             segment = dict(t0=t0, t1=t1, move=move, face=face, ground="sw")
+            action_plan = ACTING.get(idx, (None, None))[CAST.index(member)]
+            if action_plan:
+                name, start, hit, hold, end = action_plan
+                segment["pvActing"] = dict(action=name, side=1 if member == "yul" else -1,
+                                           start=start, hit=hit, hold=hold, end=end)
             if arms:
                 segment["arms"] = arms[0]
             partner = "haeon" if member == "yul" else "yul"
+            if idx == 23:
+                mark = [-.57, -.65] if member == "yul" else [.57, -.82]
+                finish = [-.47, .12] if member == "yul" else [.47, -.04]
+                yaw = .13 if member == "yul" else -.13
+                segment.update(move="goto", at=mark, to=finish, yaw=yaw, endYaw=yaw, stride=.27)
             if idx == 24:
                 segment["at"] = [-.28, .085] if member == "yul" else [.28, -.13]
                 segment["look"] = partner
@@ -106,6 +150,10 @@ def main():
                 segment["face"] = [[0, "soft"], [0.64, "warm"], [1.45, "proud" if member == "yul" else "smile"]]
             if idx == 5 and member == "yul":
                 segment.update(at=[-.65, -.04], yaw=.72)
+            if idx == 5 and member == "haeon":
+                segment["face"] = [[0, "curious"], [.78, "surprised"], [1.20, "aha"]]
+            if idx == 6 and member == "haeon":
+                segment["face"] = [[0, "aha"], [.48, "warm"]]
             if idx == 6 and member == "yul":
                 segment.update(at=[-.58, .08], yaw=.13)
             if idx == 9 and member == "haeon":
@@ -113,10 +161,10 @@ def main():
             if idx == 10 and member == "haeon":
                 segment.update(at=[.58, -.10], yaw=-.13)
             if idx == 10 and member == "yul":
-                segment["face"] = [[0, "curious"], [0.39, "aha"], [0.88, "warm"]]
+                segment["face"] = [[0, "curious"], [0.40, "surprised"], [0.82, "aha"], [1.34, "warm"]]
             if idx == 7 and member == "haeon":
                 segment["face"] = [[0, "curious"], [0.35, "warm"]]
-            if idx in (4, 7, 8, 13):
+            if idx in (1, 2, 4, 7, 8, 13, 18, 23):
                 segment["look"] = partner
             if idx in (5, 9, 10, 11, 12, 16, 17, 19, 20, 21, 22):
                 segment["lookAt"] = [0, 1.25, -.25]

@@ -7,6 +7,7 @@
 import * as THREE from 'three';
 import { FootPlan } from './character.js';
 import { faceAt } from './face.js';
+import { applyPVActing } from './acting_pvnrt.js';
 
 const smooth = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
 const sstep = (a, b, x) => smooth((x - a) / (b - a));
@@ -458,6 +459,7 @@ const DEFAULT_FACE = {
 function evalMove(s, c, ch) {
   const R = ROUTINES[s.move];
   const base = R ? routinePose(R, s, c, ch) : (MOVES[s.move] || MOVES.idle)(c);
+  if (s.pvActing) applyPVActing(base, s.pvActing, c.lt);
   if (s.expr) base.expr = { ...base.expr, ...s.expr };
   if (s.arms && ARMS[s.arms]) { const A = ARMS[s.arms](c); for (const k of Object.keys(A)) base[k] = A[k]; }
   // named face (or face timeline [[t, name], ...]) -> face-rig channels + a small head tilt
@@ -782,6 +784,7 @@ export const MOVES = {
     return addG(P({ hl, hr, hsL: k2 === 1 ? HS.open : HS.point, hsR: k2 === 2 ? HS.open : HS.soft, pl: POLE.down, pr: M(POLE.down),
       chest: [0, port ? 0.05 : 0.22, 0], head: [port ? -0.25 : -0.02, k2 === 0 ? (port ? 0.05 : 0.45) : 0.08, 0.05], expr: c.seg.expr || { happy: 0.35 } }), groove(c, 0.35));
   },
+  pvHold: (c) => P({ chest: [0.009 * Math.sin(c.t * 2.15 + (c.seg.pvActing?.side ?? 0)), 0, 0] }),
   idle: (c) => addG(P({ head: [0, 0.05 * Math.sin(c.t * 0.6), 0.03] }), groove(c, 0.3)),
   walk: (c) => addG(P({ ...walkArms(c, 1.1), chest: [0.04, 0, 0], expr: { happy: 0.3 } }), groove(c, 0.5)),
   backwalk: (c) => addG(P({ ...walkArms(c, 0.7), spine: [-0.06, 0, 0], expr: {} }), groove(c, 0.4)),

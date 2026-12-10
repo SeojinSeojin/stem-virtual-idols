@@ -243,3 +243,9 @@ The compression native 4K benchmark confirmed a 3840 × 2160 scene target and ca
 MSAA 8. The follow-up pose changes use held, asymmetric acting, controls on the apparatus,
 and a partner-to-lens gaze cue. Full-motion and release qualification are tracked in the
 [song production packet](../songs/03-pvnrt/PRODUCTION.md).
+
+Preview feedback shifted the duet to the approved academy uniforms and replaced rhythmic
+idle motion with individually timed actions. HAEON recoils on the Boyle piston stroke
+and YUL reacts to the heated piston. The pair inspects the sample, trades reactions,
+walks into the final stage, and turns from partner to camera. The revised previews and
+native masters are tracked in the private final production release.

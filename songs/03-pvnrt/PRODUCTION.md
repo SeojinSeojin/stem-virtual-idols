@@ -32,13 +32,11 @@ Use owner-approved YUL HairSet 027 in gold with the soft-glamour oval face, ambe
 
 The approval and build are recorded in [the character-development commit](https://github.com/SeojinSeojin/stem-virtual-idols/commit/5e22cb13ed8273bed7ec7a506e46006217d5ce36). The final models and the comparison renders are in the [private group-refinement release](https://github.com/SeojinSeojin/stem-virtual-idols-artifacts/releases/tag/group-refine-20261209).
 
-| | Lab and molecular continuity | Thermodynamic Stage | Palette |
-|---|---|---|---|
-| YUL | Champagne satin stand collar, opaque charcoal trousers, brushed amber clasp. Molecular light skims the same garment. | Stage preset silhouette, proposed garment-only champagne-gold panels over espresso and dark wine. | Champagne **#DEC49A**, amber **#D08C45**, espresso **#221A1B** |
-| HAEON | Pearl structured jacket, midnight tapered trousers, dull silver closure. | Stage preset silhouette, proposed garment-only pearl jacquard over midnight tailoring. | Pearl **#EAE8E2**, midnight **#14233C**, silver **#AABCCB** |
-| Shared | Clear glass against smoky blue-black, a trace of lilac at grazing angles. | Same crystal bevel and metal collars in larger architectural forms. | Glass **#D7F0F4**, smoke **#101924**, lilac **#ABA8D5** |
-
-First costume pass can use pinned stage VRMs as fit references. Recolor garment materials on song-local copies or narrowly scoped material instances after a coverage review. Avoid colored face lighting strong enough to change iris or skin identity.
+Both performers wear their owner-approved academy uniforms across the lab, molecular and
+performance sets. This follows the owner’s preview feedback and uses the same frozen
+academy VRMs as the PRISM wardrobe. YUL wears burgundy and gold over a white shirt.
+HAEON wears deep blue and silver-blue over a white shirt. The outfits use the existing
+tailored trousers. Environmental lighting provides the champagne, pearl and midnight accents.
 
 ## Acting and rehearsals
 
@@ -120,7 +118,7 @@ scripts/render_pvnrt.sh landscape
 scripts/render_pvnrt.sh portrait
 ```
 
-Each command renders the complete 57.200-second sequence at native 4K with its own camera framing. Eight-second H.264 chunks use CRF 14, slow, animation tune and BT.709, and are joined by stream copy. The audio is lossless ALAC verified against the original mix decoded to 24-bit PCM. The source MP3 stays byte-identical. The renderer outputs under `output/03-pvnrt/`. The body and eye performance uses the approved stage outfits in this pass. The final lighting, graphics, and three environments use the song’s palettes while preserving the frozen model materials.
+Each command renders the complete 57.200-second sequence at native 4K with its own camera framing. Eight-second H.264 chunks use CRF 14, slow, animation tune and BT.709, and are joined by stream copy. The audio is lossless ALAC verified against the original mix decoded to 24-bit PCM. The source MP3 stays byte-identical. The renderer outputs under `output/03-pvnrt/`. The body and eye performance uses the approved academy outfits throughout. The final lighting, graphics, and three environments use the song’s palettes while preserving the frozen model materials.
 
 Generate the four separate opening camera test stills with the built character studio.
 
