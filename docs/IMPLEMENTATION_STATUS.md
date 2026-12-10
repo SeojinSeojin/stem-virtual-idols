@@ -249,3 +249,10 @@ idle motion with individually timed actions. HAEON recoils on the Boyle piston s
 and YUL reacts to the heated piston. The pair inspects the sample, trades reactions,
 walks into the final stage, and turns from partner to camera. The revised previews and
 native masters are tracked in the private final production release.
+
+The final academy cut rendered to both native 4K layouts. The 26-shot decoded preview
+review, eight motion samples per acting beat, and native close-ups were inspected.
+Every final chunk reported HQ native canvas and scene target dimensions with zero
+camera clamps, arm-limit triggers or shoulder-behind flags. Both full masters decoded
+at 30 fps for 1,716 picture frames and their 24-bit decoded audio matched the source.
+[Final private artifact release](https://github.com/SeojinSeojin/stem-virtual-idols-artifacts/releases/tag/under-pressure-pvnrt-final-20261210)
