@@ -29,7 +29,13 @@ scripts/render_pvnrt.sh landscape
 scripts/render_pvnrt.sh portrait
 ```
 
-Use the production commit and the same GL backend to reproduce the input cache keys. Each
+Render source `76582be3e927c2b2a7d318ed8ddd52412464f535` produces landscape cache key
+`09f3e6981f` and portrait key `63e53d07c9` using the default ANGLE/Vulkan backend.
+A clean worktree reproduced both keys after restoring the frozen inputs and rebuilding with
+Three.js 0.170.0, Node 22.11.0 and Puppeteer 23.10.4. Set `PVNRT_JOBS=3` to render three
+independent chunks per layout on the L40S host. Job count does not enter the cache key.
+Two opening chunks from the preceding revision have distinct cache keys
+`59855422cd` and `6f08df7a11`. Each
 chunk tar has the original repository-relative path and the renderer log. Use
 `gh release download` on the private production release to retrieve the matching chunk
 archives. Verify each SHA-256 against the GitHub release asset digest, inspect the two
