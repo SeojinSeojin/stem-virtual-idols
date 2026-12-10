@@ -24,18 +24,17 @@ clock and regenerates the existing renderer timeline from the 26-shot list. The 
 the decoded sound as lossless 24-bit ALAC. The original MP3 remains the source of record.
 
 ```bash
-export PVNRT_BACKUP_TAG=under-pressure-pvnrt-native-4k-20261210
+export PVNRT_BACKUP_TAG=under-pressure-pvnrt-final-20261210
 scripts/render_pvnrt.sh landscape
 scripts/render_pvnrt.sh portrait
 ```
 
-Render source `76582be3e927c2b2a7d318ed8ddd52412464f535` produces landscape cache key
-`09f3e6981f` and portrait key `63e53d07c9` using the default ANGLE/Vulkan backend.
+Render source `8119b92b86ec3393de93ec87578fd26d0ea92046` produces landscape cache key
+`0add336a0a` and portrait key `05288a3976` using the default ANGLE/Vulkan backend.
 A clean worktree reproduced both keys after restoring the frozen inputs and rebuilding with
-Three.js 0.170.0, Node 22.11.0 and Puppeteer 23.10.4. Set `PVNRT_JOBS=3` to render three
+Three.js 0.170.0, Node 22.11.0 and Puppeteer 23.10.4. Set `PVNRT_JOBS=4` to render four
 independent chunks per layout on the L40S host. Job count does not enter the cache key.
-Two opening chunks from the preceding revision have distinct cache keys
-`59855422cd` and `6f08df7a11`. Each
+The preceding costume and acting cut remains in the earlier private checkpoint release. Its landscape and portrait caches are `09f3e6981f` and `63e53d07c9`. Each
 chunk tar has the original repository-relative path and the renderer log. Use
 `gh release download` on the private production release to retrieve the matching chunk
 archives. Verify each SHA-256 against the GitHub release asset digest, inspect the two
