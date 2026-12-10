@@ -99,6 +99,18 @@ def command(args):
     return result.stdout
 
 
+# Accepted master sizes. 1080p masters stay valid (everything published before 2026-12-09); native 2160p is the
+# production size from then on, 1440p allowed (docs/QUALITY_AUDIT_1440P.md). An entry may pin one size with
+# "resolution": [w, h].
+MASTER_SIZES = {"mv": [(3840, 2160), (2560, 1440), (1920, 1080)], "short": [(2160, 3840), (1440, 2560), (1080, 1920)]}
+
+
+def expected_sizes(entry):
+    if entry.get("resolution"):
+        return [tuple(entry["resolution"])]
+    return MASTER_SIZES["short" if entry["kind"] == "short" else "mv"]
+
+
 def verify_video(path, entry):
     probe = json.loads(command(["ffprobe", "-v", "error", "-show_streams", "-show_format",
                                 "-of", "json", str(path)]))
@@ -106,9 +118,8 @@ def verify_video(path, entry):
     video, = [s for s in streams if s["codec_type"] == "video"]
     audio, = [s for s in streams if s["codec_type"] == "audio"]
     size = (video["width"], video["height"])
-    expected = (1080, 1920) if entry["kind"] == "short" else (1920, 1080)
     duration = float(probe["format"]["duration"])
-    if (size != expected or not math.isfinite(duration) or duration <= 0
+    if (size not in expected_sizes(entry) or not math.isfinite(duration) or duration <= 0
             or abs(float(video["duration"]) - duration) > 0.12
             or abs(float(audio["duration"]) - duration) > 0.12):
         raise ValueError(f"Invalid video dimensions or A/V durations for {entry['id']}")

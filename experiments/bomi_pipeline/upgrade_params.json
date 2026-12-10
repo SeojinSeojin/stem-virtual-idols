@@ -1,0 +1,15 @@
+{
+ "eye_scale": 1.08,
+ "eye_radius_mul": 2.4,
+ "iris_scale": 1.08,
+ "vline": 0.06,
+ "chin_lift": 0.004,
+ "hair_volume": 1.03,
+ "hair_crown_lift": 0.003,
+ "hair_curl": 0.045,
+ "eyeshadow": 0.5,
+ "blush": 0.3,
+ "lips": 0.32,
+ "eye_scale_y": 1.16,
+ "shading": {}
+}

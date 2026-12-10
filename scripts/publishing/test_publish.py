@@ -176,3 +176,30 @@ class PublishingTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class MasterResolutionTests(unittest.TestCase):
+    """1080p (already published), 1440p and 2160p (production from 2026-12-09) masters verify; others are refused."""
+
+    def make(self, folder, w, h):
+        import subprocess
+        path = Path(folder) / f"{w}x{h}.mp4"
+        subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-f", "lavfi", "-i", f"color=c=gray:s={w}x{h}:r=30:d=1",
+                        "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo", "-t", "1", "-c:v", "libx264", "-preset",
+                        "ultrafast", "-c:a", "aac", "-shortest", str(path)], check=True)
+        return path
+
+    def test_accepts_1080p_and_1440p_rejects_other_sizes(self):
+        from media import verify_video
+        with TemporaryDirectory() as folder:
+            for kind, ok, bad in (("mv", [(1920, 1080), (2560, 1440), (3840, 2160)], [(960, 540), (1280, 720)]),
+                                  ("short", [(1080, 1920), (1440, 2560), (2160, 3840)], [(540, 960), (1920, 1080)])):
+                entry = {"id": f"t-{kind}", "kind": kind}
+                for w, h in ok:
+                    self.assertGreater(verify_video(self.make(folder, w, h), entry), 0)
+                for w, h in bad:
+                    with self.assertRaises(ValueError):
+                        verify_video(self.make(folder, w, h), entry)
+            pinned = {"id": "pinned", "kind": "mv", "resolution": [1920, 1080]}
+            with self.assertRaises(ValueError):
+                verify_video(self.make(folder, 2560, 1440), pinned)

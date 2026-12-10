@@ -209,11 +209,13 @@ def copy_material(dst, src, mi, prefix, recolor=None, tex_cache=None):
 
 
 def transplant(dst, src, src_mesh, prim_ids, fmap, mesh_name, prefix='X_', recolor=None, head='J_Bip_C_Head',
-               prim_fmap=None, log=print):
+               prim_fmap=None, log=print, copy_chain=None):
     """Copy hair-like primitives (skinned to `head` and to their own spring-bone chains) from src into dst.
     fmap(P[n,3], N[n,3]) -> (P', N') maps src rest world space to dst rest world space.
     prim_fmap: optional {prim_id: fn(P,N)->(P,N)} applied after fmap (per-primitive deformation; bones follow
-    only the global fmap, so use it for shape tweaks near the scalp, e.g. bang styling)."""
+    only the global fmap, so use it for shape tweaks near the scalp, e.g. bang styling).
+    copy_chain: optional fn(node_name) -> True for head children whose subtree is copied as hair chains (default: names
+    not starting with 'J_'; VRoid 2.x exports name them J_Sec_Hair*, so pass e.g. lambda n: n.startswith('J_Sec_')))."""
     sj = src.j; dj = dst.j
     Ws = src.world_matrices(); Wd = dst.world_matrices()
     smi = src.mesh_index(src_mesh)
@@ -232,7 +234,8 @@ def transplant(dst, src, src_mesh, prim_ids, fmap, mesh_name, prefix='X_', recol
     copy_nodes = []
     for c in ch.get(shead, []):
         st = subtree(src, c, ch)
-        if used & set(st) and not sj['nodes'][c]['name'].startswith('J_'): copy_nodes += st
+        is_chain = copy_chain(sj['nodes'][c]['name']) if copy_chain else not sj['nodes'][c]['name'].startswith('J_')
+        if used & set(st) and is_chain: copy_nodes += st
     copy_set = set(copy_nodes)
     # map other used joints by name
     name_map = {}

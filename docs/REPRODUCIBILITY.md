@@ -17,6 +17,10 @@ Ubuntu 24.04.5, 16 vCPU, 88 GB RAM, NVIDIA L40S 46 GB, driver 580.178.04 (CUDA 1
 - `scripts/qa_video.sh`, `scripts/render_shorts.sh`: written. To be run on the final build.
 - `scripts/build_wardrobe.sh` (SEOL/BOMI outfits, `tools/idolforge/wardrobe.py`): **tested**. Byte-identical on rebuild (numpy 1.26.4, Pillow 13.0.0). Inputs: the stock donors (AvatarSample_G = hana, F = vita) plus the SEOL/BOMI models from the private release; all are checksum-pinned. `render_full.sh`/`render_shorts.sh` build missing outfits automatically. `doctor.sh` checks they exist, and `checksums.sh verify` checks their hashes.
 
+- SEOL/HAEON/YUL final looks (`experiments/group_refine/finalize_group.py`, run by `scripts/build_wardrobe.sh`): **tested**, deterministic (two runs byte-identical). Inputs (private release `group-refine-20261209`, checksum-pinned): `assets/characters/<id>/identity_base.vrm` (pre-refinement identities; the wardrobe builders read them), `assets/sources/{seol_hair_vroid004,haeon_hair_vroid020,yul_hair_vroid027}.vrm` (VRoid Studio 2.14 HairSet exports), plus `assets/characters/{kai,shino}/model.vrm` and `assets/sources/hairsample_male.vrm`. Recipes: `experiments/group_refine/recipes.json`. Refuses already-final inputs.
+- BOMI final look (`experiments/bomi_hair/finalize_bomi.py`, run by `scripts/build_wardrobe.sh`): **tested**, deterministic. Inputs (private release, checksum-pinned): `assets/characters/bomi/identity_base.vrm` (pre-final identity) and `assets/sources/bomi_hair_vroid023.vrm` (VRoid Studio 2.14 export of official HairSet 023, made headless under Wine with the vroid-mcp bridge; not needed to rebuild). Needs numpy, Pillow, scipy from `.venv`. Refuses already-final inputs (rebuild via build_wardrobe.sh).
+- BOMI pipeline experiment (`experiments/bomi_pipeline/run_all.sh`): **tested** on this machine (2026-12-08). Adds Blender 5.2.5 LTS, downloaded into `.tools/blender5` and verified by SHA-256 inside the script (not needed for production renders). The Blender side uses only the built-in glTF importer (no add-ons). The upgraded VRM needs only numpy and Pillow from `.venv`. Render machines should not auto-upgrade NVIDIA userspace packages: a library/kernel-module mismatch silently drops EEVEE and Chrome to CPU rendering.
+
 ## Intended (untested) portability
 - macOS Apple Silicon: Homebrew + Node arm64 + torch MPS/CPU; Chrome Metal via `STEM_GL=default`.
 - CPU-only Linux: SwiftShader rendering (doctor warns about it; very slow); CPU torch for analysis.
@@ -31,6 +35,9 @@ Ubuntu 24.04.5, 16 vCPU, 88 GB RAM, NVIDIA L40S 46 GB, driver 580.178.04 (CUDA 1
 
 ## Determinism
 Frame-addressed rendering (no wall clock). Spring bones are stepped sequentially at 1/fps with 1–1.5 s warm-up before each chunk or still. The trail history is rebuilt during warm-up. Pseudo-random values come from seeded RNGs (`nn.js rng`). Chunk boundaries can show tiny spring differences, though none were observed.
+
+## Render quality and encoding
+`STEM_QUALITY` / `--quality` selects the render profile (`hq` default, `legacy` = pre-2026-12-09 look). Encodes convert RGB with the BT.709 matrix and tag BT.709 limited range. Production sizes are 2560×1440 and 1440×2560; 1920×1080 / 1080×1920 still render and verify. Audit tooling for comparisons (`output/quality-audit/scripts/`) needs only ffmpeg; the YouTube rendition download used a throwaway yt-dlp venv outside the checkout (not a project dependency).
 
 ## Original audio preservation
 Source audio is decoded once to PCM WAV (`work/<song>/audio.wav`) for analysis and muxing. Final videos mux the original audio (AAC 320 kbps), with no edits to tempo, pitch, sections or levels. Shorts use sample-accurate excerpts of the same WAV.
@@ -126,3 +133,7 @@ Publishing uses the separately pinned dependencies in `config/publishing/require
 the tracked Pretendard font, and private Release assets. The release catalog pins approved video and caption
 inputs. Preserve the private artifact repository's `youtube-publishing/manifest.json` and its git history
 with the release backups. See [YouTube publishing](YOUTUBE_PUBLISHING.md) for the dry run and rollout.
+
+### SEOL HairSet 024 follow-up
+
+On `production/seol-final`, run `scripts/restore_release.sh` followed by `scripts/checksums.sh verify`. The manifest restores the PR #4 assets first, then overlays the SEOL candidate model, four outfits and HairSet 024 donor from the private `seol-final-candidate-20261209` release. That release has a SHA-256 file, an archive inventory and the studio review sheet. For a SEOL-only rebuild in an isolated checkout, stage the pre-final SEOL outfits from `group-pre-final-production-20261209.tar` into `assets/characters/seol/outfits/`, then run `.venv/bin/python experiments/group_refine/finalize_group.py --only seol` and verify the asset hashes. SEOL’s pre-final identity base and source Shino model come from the existing core restoration. Use the original frozen checkout and asset manifest for any active render.

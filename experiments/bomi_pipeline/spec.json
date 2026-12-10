@@ -1,0 +1,128 @@
+{
+  "note": "Shared test spec for the BOMI pipeline comparison. Every variant renders exactly these poses, expressions and cameras: the Three.js lab evaluates them with the production choreography/face/spring code and bakes bones, morphs and cameras per frame for Blender.",
+  "character": "bomi",
+  "vrm": "/assets/characters/bomi/outfits/stage_dress.vrm",
+  "fps": 30,
+  "bpm": 112,
+  "background": {
+    "top": "#efe9f6",
+    "bottom": "#fbf8fd",
+    "floor": "#f1ecf5"
+  },
+  "stills": {
+    "w": 1080,
+    "h": 1350,
+    "t": 2.6,
+    "seq": "portrait",
+    "shots": [
+      {
+        "name": "front_cu",
+        "target": "head",
+        "off": [
+          0,
+          0.04,
+          0
+        ],
+        "az": 0,
+        "el": 2,
+        "fov": 24,
+        "dist": 1.02
+      },
+      {
+        "name": "three_quarter_cu",
+        "target": "head",
+        "off": [
+          0,
+          0.04,
+          0
+        ],
+        "az": 32,
+        "el": 3,
+        "fov": 24,
+        "dist": 1.02
+      },
+      {
+        "name": "waist",
+        "target": "head",
+        "off": [
+          0,
+          -0.21,
+          0
+        ],
+        "az": 10,
+        "el": 3,
+        "fov": 28,
+        "dist": 1.45
+      }
+    ]
+  },
+  "clip": {
+    "w": 1080,
+    "h": 1350,
+    "t0": 2.0,
+    "t1": 7.0,
+    "seq": "dance",
+    "cam": {
+      "target": "head",
+      "off": [
+        0,
+        -0.24,
+        0
+      ],
+      "az": 6,
+      "el": 3,
+      "fov": 30,
+      "dist0": 1.95,
+      "dist1": 1.7,
+      "follow": 3.0
+    }
+  },
+  "sequences": {
+    "portrait": [
+      {
+        "t0": 0,
+        "t1": 6,
+        "move": "idle",
+        "face": "smile"
+      }
+    ],
+    "dance": [
+      {
+        "t0": 0,
+        "t1": 2.4,
+        "move": "sway8",
+        "face": "soft"
+      },
+      {
+        "t0": 2.4,
+        "t1": 4.3,
+        "move": "groove8",
+        "face": "smile"
+      },
+      {
+        "t0": 4.3,
+        "t1": 5.6,
+        "move": "wave8",
+        "yaw": 0.75,
+        "face": "bright"
+      },
+      {
+        "t0": 5.6,
+        "t1": 7.4,
+        "move": "sway8",
+        "yaw": 0,
+        "face": "playful"
+      }
+    ]
+  },
+  "sing": [
+    [
+      2.55,
+      4.15
+    ],
+    [
+      5.75,
+      6.85
+    ]
+  ]
+}

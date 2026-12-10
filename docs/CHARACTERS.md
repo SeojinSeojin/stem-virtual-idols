@@ -1,3 +1,22 @@
+# Beauty refinement (current, 2026-12-09)
+
+BOMI’s V4 look with HairSet 023 and the HAEON and YUL looks from PR #4 remain approved.
+**SEOL final (owner-confirmed 2026-12-09):** HairSet 024 with the green jewel irises (`seol_L024g`) is the
+production look, replacing interim look b (HairSet 004, sapphire irises). Earlier rows that describe her with
+sapphire/blue eyes are historical.
+
+| | SEOL (final) | HAEON (final) | YUL (final) |
+|---|---|---|---|
+| Hair | VRoid HairSet 024 ponytail, own black | VRoid HairSet 020 soft tousled, own black | VRoid HairSet 027 layered, own gold |
+| Face | 60% blend toward SHINO's face (same-topology pairing) | his v3 face; mouth interior rebuilt from the base head | rebuilt on VRoid Base_Male (kai, CC0) + face_sculpt "A Soft Glamour": softer oval jaw, rounded chin, almond eyes |
+| Eyes | green jewel iris, crease lines removed | warm-brown jewel iris | amber jewel iris at 0.9 size, thicker golden brows |
+| Makeup | cool rose-mauve | light natural | soft taupe, rose-beige lips (heavy black wing removed) |
+
+Build: recipes `seol_L024g`, `haeon_final`, `yul_final` in `experiments/group_refine/recipes.json`, applied to
+`model.vrm` and every outfit by `experiments/group_refine/finalize_group.py` (run by `scripts/build_wardrobe.sh`)
+from `identity_base.vrm` (the pre-refinement models). Hair donors are pinned in `assets/sources/*_hair_vroid*.vrm`.
+The SEOL preview sheet and production candidate archive are in the [private SEOL follow-up release](https://github.com/SeojinSeojin/stem-virtual-idols-artifacts/releases/tag/seol-final-candidate-20261209). The original interim archive and comparison boards remain in `group-refine-20261209`. Frozen productions retain their existing asset pins.
+
 # Wardrobe (current, 2026-12-02)
 
 Owner direction: use attractive preset idol outfits instead of forcing custom designs that look awkward, with

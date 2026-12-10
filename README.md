@@ -51,10 +51,10 @@ headless Chrome, encoding, Shorts, quality scans and off-machine backups.
 <td align="center" width="25%"><img src="docs/showcase/members/yul.webp" width="220" alt="YUL portrait"><br><b>YUL</b> · 율<br><sub>signature colour <code>#8c1f3c</code> burgundy</sub></td>
 </tr>
 <tr valign="top">
-<td><b>Personality</b> bright, warm, charming; big expressive reactions<br><b>Look</b> light-brown C-curl bob, centre-parted curled bangs, warm chestnut eyes<br><b>On stage</b> the group's centre: open gestures, playful acting beats, eureka moments</td>
-<td><b>Personality</b> cool, sleek, precise; quietly confident<br><b>Look</b> long black high ponytail, full blunt bangs, sapphire-blue eyes<br><b>On stage</b> clean, elegant lines; takes the rap parts and the teacher role at the boards</td>
-<td><b>Personality</b> warm, composed, dependable; romantic with a powerful edge<br><b>Look</b> soft side-parted black hair, warm brown eyes, rounder youthful face<br><b>On stage</b> grounded partner work and sincere eye contact</td>
-<td><b>Personality</b> confident, mischievous, mature stage presence<br><b>Look</b> golden wavy swept-back pompadour, amber cat-like eyes, defined jaw<br><b>On stage</b> sharp accents, smirks to camera, charismatic solo hits</td>
+<td><b>Personality</b> bright, warm, charming; big expressive reactions<br><b>Look</b> bright-brown layered bob with soft gradation (VRoid HairSet 023), amber-chestnut jewel eyes, soft rose makeup<br><b>On stage</b> the group's centre: open gestures, playful acting beats, eureka moments</td>
+<td><b>Personality</b> cool, sleek, precise; quietly confident<br><b>Look</b> sleek black ponytail with full soft bangs (VRoid HairSet 024), green jewel eyes (final look, owner-confirmed 2026-12-09)<br><b>On stage</b> clean, elegant lines; takes the rap parts and the teacher role at the boards</td>
+<td><b>Personality</b> warm, composed, dependable; romantic with a powerful edge<br><b>Look</b> soft tousled black hair (VRoid HairSet 020), warm-brown jewel eyes, rounder youthful face<br><b>On stage</b> grounded partner work and sincere eye contact</td>
+<td><b>Personality</b> confident, mysterious, glamorous stage presence<br><b>Look</b> layered gold hair (VRoid HairSet 027), amber jewel eyes, soft-oval "Soft Glamour" face<br><b>On stage</b> sharp accents, smirks to camera, charismatic solo hits</td>
 </tr>
 <tr>
 <td><sub>Outfits: casual · academy · stage dress · cyber suit</sub></td>
@@ -72,9 +72,23 @@ headless Chrome, encoding, Shorts, quality scans and off-machine backups.
 </table>
 
 All four are VRM 0.x models built by our own code (`tools/idolforge/`) from license-cleared VRoid Project
-sample avatars: faces are sculpted and re-derived (all expression morphs preserved), hair is re-groomed and
-recoloured, and every outfit is fitted by a head swap that keeps each idol's own face, hair, eyes and height.
-Details: [docs/CHARACTERS.md](docs/CHARACTERS.md).
+sample avatars: faces are sculpted and re-derived (all expression morphs preserved), and every outfit is fitted by
+a head swap that keeps each idol's own face, hair, eyes and height. Details: [docs/CHARACTERS.md](docs/CHARACTERS.md).
+
+**Beauty refinement (December 2026).** BOMI's approved final look is the group's quality benchmark, and the other
+members were brought up to it:
+
+- **Hair.** Hairstyles are VRoid Studio's official HairSet presets (commercial use allowed for exported models),
+  exported headless under Wine and fitted onto each idol with their own hair colour, spring chains and a scalp
+  tucked under the strands so no gaps show (`experiments/group_refine/hairfit.py`, ray-tested).
+- **Faces and eyes.** Layered jewel irises with limbal rings and highlights, light makeup per member, no crease
+  lines on closed eyelids. YUL's face is rebuilt on VRoid's CC0 male base and sculpted softer; all 54 expression
+  shapes are re-derived through the same deformation, so blinking and lip-sync still work.
+- **Mouths.** A face-transfer bug scrambled the teeth (upper and lower teeth share texture coordinates). It is
+  fixed by pairing identical topologies vertex by vertex, and HAEON's teeth are rebuilt from his base head.
+- **Reproducible.** `scripts/build_wardrobe.sh` rebuilds every outfit, then applies the final looks
+  (`experiments/bomi_hair/finalize_bomi.py`, `experiments/group_refine/finalize_group.py`); two runs are
+  byte-identical. Models live in the private artifact release, not in Git.
 
 ---
 

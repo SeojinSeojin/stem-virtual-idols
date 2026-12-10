@@ -1,0 +1,248 @@
+{
+ "note": "BOMI beauty redesign: presentation stills (no animation). Same pose, expression and cameras for every variant; each recipe overrides the background. Lenses ~100 mm equivalent for close-ups, ~85 mm for the waist-up shot; eye-level or higher cameras only (Q1).",
+ "character": "bomi",
+ "vrm": "/assets/characters/bomi/outfits/stage_dress.vrm",
+ "fps": 30,
+ "bpm": 112,
+ "background": {
+  "top": "#efe9f6",
+  "bottom": "#fbf8fd",
+  "floor": "#f1ecf5"
+ },
+ "stills": {
+  "w": 1080,
+  "h": 1350,
+  "t": 2.6,
+  "seq": "portrait",
+  "shots": [
+   {
+    "name": "front_cu",
+    "target": "head",
+    "off": [
+     0,
+     0.035,
+     0
+    ],
+    "az": 0,
+    "el": 3,
+    "fov": 20,
+    "dist": 1.22
+   },
+   {
+    "name": "three_quarter_cu",
+    "target": "head",
+    "off": [
+     0,
+     0.035,
+     0
+    ],
+    "az": 30,
+    "el": 4,
+    "fov": 20,
+    "dist": 1.22
+   },
+   {
+    "name": "waist_up",
+    "target": "head",
+    "off": [
+     0,
+     -0.2,
+     0
+    ],
+    "az": 14,
+    "el": 4,
+    "fov": 22,
+    "dist": 1.75
+   },
+   {
+    "name": "full_body",
+    "target": "head",
+    "off": [
+     0,
+     -0.6,
+     0
+    ],
+    "az": 16,
+    "el": 5,
+    "fov": 21,
+    "dist": 4.3
+   },
+   {
+    "name": "eyes_ecu",
+    "target": "head",
+    "off": [
+     0,
+     0.048,
+     0
+    ],
+    "az": 0,
+    "el": 2,
+    "fov": 6.8,
+    "dist": 1.2
+   },
+   {
+    "name": "lips_ecu",
+    "target": "head",
+    "off": [
+     0,
+     -0.001,
+     0
+    ],
+    "az": 8,
+    "el": 2,
+    "fov": 5.5,
+    "dist": 1.2
+   },
+   {
+    "name": "gaze_down",
+    "target": "head",
+    "off": [
+     0,
+     0.05,
+     0
+    ],
+    "az": 12,
+    "el": 7,
+    "fov": 11,
+    "dist": 1.2,
+    "gaze": [
+     0,
+     -0.5,
+     0.32
+    ],
+    "blink": 0.45
+   },
+   {
+    "name": "eyes_closed",
+    "target": "head",
+    "off": [
+     0,
+     0.05,
+     0
+    ],
+    "az": 0,
+    "el": 5,
+    "fov": 11,
+    "dist": 1.2,
+    "blink": 1.0
+   },
+   {
+    "name": "eyes_half",
+    "target": "head",
+    "off": [
+     0,
+     0.048,
+     0
+    ],
+    "az": 0,
+    "el": 2,
+    "fov": 6.8,
+    "dist": 1.2,
+    "blink": 0.5
+   },
+   {
+    "name": "eyes_closed_ecu",
+    "target": "head",
+    "off": [
+     0,
+     0.046,
+     0
+    ],
+    "az": 0,
+    "el": 3,
+    "fov": 6.8,
+    "dist": 1.2,
+    "blink": 1.0
+   },
+   {
+    "name": "hair_top",
+    "target": "head",
+    "off": [
+     0,
+     0.09,
+     0
+    ],
+    "az": 0,
+    "el": 22,
+    "fov": 13,
+    "dist": 1.5
+   },
+   {
+    "name": "hs_front",
+    "target": "head",
+    "off": [
+     0,
+     -0.03,
+     0
+    ],
+    "az": 0,
+    "el": 3,
+    "fov": 24,
+    "dist": 1.4
+   },
+   {
+    "name": "hs_34",
+    "target": "head",
+    "off": [
+     0,
+     -0.03,
+     0
+    ],
+    "az": 35,
+    "el": 4,
+    "fov": 24,
+    "dist": 1.4
+   },
+   {
+    "name": "hs_side",
+    "target": "head",
+    "off": [
+     0,
+     -0.03,
+     0
+    ],
+    "az": 90,
+    "el": 3,
+    "fov": 24,
+    "dist": 1.4
+   },
+   {
+    "name": "hs_top",
+    "target": "head",
+    "off": [
+     0,
+     0.04,
+     0
+    ],
+    "az": 0,
+    "el": 28,
+    "fov": 20,
+    "dist": 1.4
+   },
+   {
+    "name": "hs_rear",
+    "target": "head",
+    "off": [
+     0,
+     -0.03,
+     0
+    ],
+    "az": 180,
+    "el": 4,
+    "fov": 24,
+    "dist": 1.4
+   }
+  ]
+ },
+ "sequences": {
+  "portrait": [
+   {
+    "t0": 0,
+    "t1": 6,
+    "move": "idle",
+    "face": "smile"
+   }
+  ]
+ },
+ "sing": []
+}
