@@ -64,7 +64,7 @@ ACTIONS = (
     ("idle/determined/pvPress", "idle/curious"), ("idle/soft", "idle/curious"),
     ("idle/proud", "idle/warm"), ("idle/thoughtful", "idle/soft"),
     ("idle/curious", "idle/determined/pvLevel"), ("idle/curious", "idle/proud"),
-    ("idle/determined/pvLatch", "idle/curious"), ("idle/soft/pvOffer", "idle/warm/pvReceive"),
+    ("idle/determined/pvLatch", "idle/curious"), ("idle/soft", "idle/warm"),
     ("idle/warm", "idle/smile"), ("idle/proud", "idle/thoughtful"),
     ("idle/soft", "idle/proud"), ("idle/curious", "idle/determined/pvLevel"),
     ("idle/proud", "idle/curious"), ("idle/determined", "idle/soft"),
@@ -107,9 +107,9 @@ def main():
                 segment["face"] = [[0, "curious"], [0.39, "aha"], [0.88, "warm"]]
             if idx == 7 and member == "haeon":
                 segment["face"] = [[0, "curious"], [0.35, "warm"]]
-            if idx in (4, 7, 8, 12, 13):
+            if idx in (4, 7, 8, 13):
                 segment["look"] = partner
-            if idx in (5, 9, 10, 11, 16, 17, 19, 20, 21, 22):
+            if idx in (5, 9, 10, 11, 12, 16, 17, 19, 20, 21, 22):
                 segment["lookAt"] = [0, 1.25, -.25]
             choreo[member].append(segment)
     cues = {line["id"]: line for line in story["lyrics"]}
@@ -135,7 +135,7 @@ def main():
     ]
     orbs = [
         dict(t0=1.44, t1=6.48, from_=[0, 1.27, .36], to=[0, 1.46, .25], arc=.11, color="white", size=.31),
-        dict(t0=22.9, t1=24.68, from_="yul", to="haeon", arc=.08, color="cyan", size=.55),
+        dict(t0=22.9, t1=24.68, from_=[-.35, 1.19, .12], to=[.27, 1.25, -.17], arc=.13, color="cyan", size=.43),
     ]
     for orb in orbs:
         orb["from"] = orb.pop("from_")

@@ -851,8 +851,11 @@
         "move": "idle",
         "face": "soft",
         "ground": "sw",
-        "arms": "pvOffer",
-        "look": "haeon"
+        "lookAt": [
+          0,
+          1.25,
+          -0.25
+        ]
       },
       {
         "t0": 24.68,
@@ -1135,8 +1138,11 @@
         "move": "idle",
         "face": "warm",
         "ground": "sw",
-        "arms": "pvReceive",
-        "look": "yul"
+        "lookAt": [
+          0,
+          1.25,
+          -0.25
+        ]
       },
       {
         "t0": 24.68,
@@ -1411,11 +1417,19 @@
     {
       "t0": 22.9,
       "t1": 24.68,
-      "to": "haeon",
-      "arc": 0.08,
+      "to": [
+        0.27,
+        1.25,
+        -0.17
+      ],
+      "arc": 0.13,
       "color": "cyan",
-      "size": 0.55,
-      "from": "yul"
+      "size": 0.43,
+      "from": [
+        -0.35,
+        1.19,
+        0.12
+      ]
     }
   ],
   "pvEquations": [

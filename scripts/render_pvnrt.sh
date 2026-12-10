@@ -5,6 +5,7 @@
 source "$(dirname "$0")/_common.sh"
 cd "$ROOT"
 
+main() {
 FORMAT="${1:-landscape}"
 case "$FORMAT" in
   landscape) W=3840; H=2160 ;;
@@ -91,3 +92,7 @@ python3 scripts/verify_pvnrt.py "$DELIVERY.part.mp4" "$W" "$H" > "$DELIVERY.veri
 mv "$DELIVERY.part.mp4" "$DELIVERY"
 mv "$DELIVERY.verification.json.tmp" "$DELIVERY.verification.json"
 ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,color_space:format=duration -of compact "$DELIVERY"
+}
+
+main "$@"
+exit
