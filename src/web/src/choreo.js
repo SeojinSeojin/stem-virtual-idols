@@ -790,7 +790,7 @@ export const MOVES = {
   walk: (c) => addG(P({ ...walkArms(c, 1.1), chest: [0.04, 0, 0], expr: { happy: 0.3 } }), groove(c, 0.5)),
   backwalk: (c) => addG(P({ ...walkArms(c, 0.7), spine: [-0.06, 0, 0], expr: {} }), groove(c, 0.4)),
   tiptoe: (c) => addG(P({ hl: [0.3, -0.55, 0.45], hr: [-0.3, -0.55, 0.45], hsL: HS.claw, hsR: HS.claw, spine: [0.12, 0, 0], head: [0.15, 0.15 * Math.sin(c.t * 2), 0], expr: { sad: 0.35 } }), groove(c, 0.2)),
-  goto: (c) => addG(P({ ...walkArms(c, 1.0), expr: c.seg.expr || { happy: 0.3 } }), groove(c, 0.4)),
+  goto: (c) => addG(P({ ...walkArms(c, c.seg.stepArms ?? 1.0), expr: c.seg.expr || { happy: 0.3 } }), groove(c, 0.4)),
   leap: (c) => {
     const air = c.low.swingL >= 0 && c.low.swingR >= 0 ? Math.sin(c.low.swingL * Math.PI) : 0;
     return P({ hl: [0.5, -0.4 + 1.2 * air, 0.4], hr: [-0.5, -0.4 + 1.2 * air, 0.4], hsL: HS.open, hsR: HS.open, spine: [0.15 * (1 - air), 0, 0], head: [-0.1 * air, 0, 0], hipY: -0.12 * (1 - air), expr: { surprised: 0.3 + 0.5 * air, happy: 0.3 } });

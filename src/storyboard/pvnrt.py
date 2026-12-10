@@ -146,7 +146,7 @@ def main():
             if idx == 25:
                 mark = [-.48, -.12] if member == "yul" else [.48, -.30]
                 finish = [-.38, .10] if member == "yul" else [.38, -.07]
-                segment.update(move="goto", at=mark, to=finish, stride=.15)
+                segment.update(move="goto", at=mark, to=finish, stride=.15, stepArms=.15)
                 if member == "haeon":
                     segment["pvActing"].update(action="collar", side=1)
 

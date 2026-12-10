@@ -49,7 +49,7 @@ includes its own master verification and recovery manifest. The revision begins 
 shot at 49.04 seconds. Its lens-point cue takes the word onset of 기억해 from the frozen
 alignment. YUL reaches the gesture at 53.900 s and HAEON reaches it at 54.060 s.
 
-For the landscape key `3620fd1ce4` and portrait key `0d7930c4b5`, use the revision
+For the landscape key `b727dad4b6` and portrait key `a2f6c1bc1f`, use the revision
 manifest to restore the 48 s and 56 s chunks from the hook release. Copy the first six
 picture chunks and their logs from the matching academy caches into the new cache
 directories. Re-run the normal wrappers to assemble and verify the revised masters.
