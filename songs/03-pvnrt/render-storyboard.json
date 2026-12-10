@@ -1175,7 +1175,7 @@
       {
         "t0": 49.04,
         "t1": 51.84,
-        "move": "pvHold",
+        "move": "goto",
         "face": "proud",
         "ground": "sw",
         "pvActing": {
@@ -1188,8 +1188,13 @@
         },
         "at": [
           -0.48,
-          0.08
-        ]
+          -0.12
+        ],
+        "to": [
+          -0.38,
+          0.1
+        ],
+        "stride": 0.15
       },
       {
         "t0": 51.84,
@@ -1226,7 +1231,15 @@
         "lookToLens": [
           0.45,
           1.12
-        ]
+        ],
+        "pvLensPoint": {
+          "action": "lensPoint",
+          "side": 1,
+          "start": 1.72,
+          "hit": 2.06,
+          "hold": 2.92,
+          "end": 3.61
+        }
       }
     ],
     "haeon": [
@@ -1697,12 +1710,12 @@
       {
         "t0": 49.04,
         "t1": 51.84,
-        "move": "pvHold",
+        "move": "goto",
         "face": "smile",
         "ground": "sw",
         "pvActing": {
-          "action": "acknowledge",
-          "side": -1,
+          "action": "collar",
+          "side": 1,
           "start": 0.61,
           "hit": 1.0,
           "hold": 1.78,
@@ -1710,8 +1723,13 @@
         },
         "at": [
           0.48,
-          -0.1
-        ]
+          -0.3
+        ],
+        "to": [
+          0.38,
+          -0.07
+        ],
+        "stride": 0.15
       },
       {
         "t0": 51.84,
@@ -1748,7 +1766,15 @@
         "lookToLens": [
           0.56,
           1.23
-        ]
+        ],
+        "pvLensPoint": {
+          "action": "lensPoint",
+          "side": -1,
+          "start": 1.88,
+          "hit": 2.22,
+          "hold": 3.08,
+          "end": 3.77
+        }
       }
     ]
   },

@@ -404,6 +404,7 @@ function poseAll(t, dt) {
         amount: smooth(clamp(local / .43)) * smooth(clamp((1.48 - local) / .48)),
       };
     }
+    if (pose.lensPoint) pose.lensPoint.target = S.camera.position;
     const prevSh = idol.qaShoulder || 0;
     idol.apply(pose, dt);
     if ((idol.qaShoulder || 0) > prevSh) (S.qa.shoulderTimes = S.qa.shoulderTimes || []).push([+t.toFixed(2), id, idol.choreo.segs[idol.choreo.segAt(t)].move]);

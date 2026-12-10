@@ -460,6 +460,7 @@ function evalMove(s, c, ch) {
   const R = ROUTINES[s.move];
   const base = R ? routinePose(R, s, c, ch) : (MOVES[s.move] || MOVES.idle)(c);
   if (s.pvActing) applyPVActing(base, s.pvActing, c.lt);
+  if (s.pvLensPoint) applyPVActing(base, s.pvLensPoint, c.lt);
   if (s.expr) base.expr = { ...base.expr, ...s.expr };
   if (s.arms && ARMS[s.arms]) { const A = ARMS[s.arms](c); for (const k of Object.keys(A)) base[k] = A[k]; }
   // named face (or face timeline [[t, name], ...]) -> face-rig channels + a small head tilt

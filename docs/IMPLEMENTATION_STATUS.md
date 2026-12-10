@@ -256,3 +256,10 @@ Every final chunk reported HQ native canvas and scene target dimensions with zer
 camera clamps, arm-limit triggers or shoulder-behind flags. Both full masters decoded
 at 30 fps for 1,716 picture frames and their 24-bit decoded audio matched the source.
 [Final private artifact release](https://github.com/SeojinSeojin/stem-virtual-idols-artifacts/releases/tag/under-pressure-pvnrt-final-20261210)
+
+The hook choreography revision adds two planted traveling steps and a uniform adjustment
+in shot 25. In shot 26, YUL reaches the lens-directed index point on the aligned onset of
+기억해 at 53.900 s. HAEON answers 0.160 s later. The inner arms keep both gestures in the
+portrait frame. The edit returns both hands to rest before the final pose. The revision's
+first affected frame is in the 48–56 s chunk. Both layouts reuse the academy master's
+first six chunks. The changed chunks are stored in the private hook choreography release.

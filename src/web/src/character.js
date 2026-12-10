@@ -292,6 +292,17 @@ export class Idol {
       // wrist: slight natural bend
       this.setBoneEuler(S + 'Hand', [0, 0, (side === 'L' ? -1 : 1) * (pose.wrist || 0.1)]);
       this.handShape(S, side === 'L' ? pose.hsL : pose.hsR);
+      if (pose.lensPoint?.side === side && pose.lensPoint.target) {
+        const indexBase = this.b(S + 'IndexProximal')?.getWorldPosition(V());
+        const indexTip = this.b(S + 'IndexDistal')?.getWorldPosition(V());
+        if (indexBase && indexTip) {
+          const fingerDir = indexTip.sub(indexBase).normalize();
+          const lensDir = pose.lensPoint.target.clone().sub(indexBase).normalize();
+          const correction = new THREE.Quaternion().setFromUnitVectors(fingerDir, lensDir);
+          const limited = new THREE.Quaternion().rotateTowards(correction, .55 * pose.lensPoint.amount);
+          this.orientEnd(S + 'Hand', limited.multiply(this.b(S + 'Hand').getWorldQuaternion(new THREE.Quaternion())));
+        }
+      }
     }
     // legs IK to planted feet
     const yawQ = _q2.setFromEuler(new THREE.Euler(0, pose.yaw, 0));

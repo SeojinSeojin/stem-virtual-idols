@@ -115,6 +115,8 @@ ACTING = {
 
 def main():
     story = read("storyboard.json")
+    alignment = read("alignment.json")["lines"]
+    remember = next(word for line in alignment for word in line["words"] if word["word"] == "기억해")
     shots = []
     choreo = {member: [] for member in CAST}
     for idx, shot in enumerate(story["shots"], 1):
@@ -142,12 +144,21 @@ def main():
                 segment["look"] = partner
                 segment["lookToLens"] = [.36, .98] if member == "yul" else [.57, 1.18]
             if idx == 25:
-                segment["at"] = [-.48, .08] if member == "yul" else [.48, -.10]
+                mark = [-.48, -.12] if member == "yul" else [.48, -.30]
+                finish = [-.38, .10] if member == "yul" else [.38, -.07]
+                segment.update(move="goto", at=mark, to=finish, stride=.15)
+                if member == "haeon":
+                    segment["pvActing"].update(action="collar", side=1)
+
             if idx == 26:
                 segment["at"] = [-.255, .13] if member == "yul" else [.255, -.16]
                 segment["look"] = partner
                 segment["lookToLens"] = [0.45, 1.12] if member == "yul" else [0.56, 1.23]
                 segment["face"] = [[0, "soft"], [0.64, "warm"], [1.45, "proud" if member == "yul" else "smile"]]
+                hit = remember["start"] - t0 + (0 if member == "yul" else .16)
+                segment["pvLensPoint"] = dict(action="lensPoint", side=1 if member == "yul" else -1,
+                                              start=round(hit - .34, 3), hit=round(hit, 3),
+                                              hold=round(hit + .86, 3), end=round(hit + 1.55, 3))
             if idx == 5 and member == "yul":
                 segment.update(at=[-.65, -.04], yaw=.72)
             if idx == 5 and member == "haeon":
@@ -170,7 +181,7 @@ def main():
                 segment["lookAt"] = [0, 1.25, -.25]
             choreo[member].append(segment)
     cues = {line["id"]: line for line in story["lyrics"]}
-    words = {line["line_id"] + 1: line["words"] for line in read("alignment.json")["lines"]}
+    words = {line["line_id"] + 1: line["words"] for line in alignment}
     caption_track = [
         dict(line_id=idx, start=line["start_s"], end=line["end_s"], sung_end=line["end_s"],
              original=line["screen_ko"], english=line["screen_en"], words=words[idx])

@@ -41,3 +41,15 @@ archives. Verify each SHA-256 against the GitHub release asset digest, inspect t
 member names with `tar -tf`, then use `tar -xf` in the worktree. Repeat the render commands to
 reuse complete chunks and fill gaps. The masters are stream-copied from compatible H.264
 chunks and independently checked by `scripts/verify_pvnrt.py`.
+
+## Hook choreography revision
+
+The private [hook choreography release](https://github.com/SeojinSeojin/stem-virtual-idols-artifacts/releases/tag/under-pressure-hook-choreography-20261210)
+includes its own master verification and recovery manifest. The revision begins with the
+shot at 49.04 seconds. Its lens-point cue takes the word onset of 기억해 from the frozen
+alignment. YUL reaches the gesture at 53.900 s and HAEON reaches it at 54.060 s.
+
+For the landscape key `3620fd1ce4` and portrait key `0d7930c4b5`, use the revision
+manifest to restore the 48 s and 56 s chunks from the hook release. Copy the first six
+picture chunks and their logs from the matching academy caches into the new cache
+directories. Re-run the normal wrappers to assemble and verify the revised masters.
