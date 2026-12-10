@@ -32,16 +32,19 @@ def camera(shot, n):
         return cam([.13, 1.34, .03], -11, 8, 2.75, 37, shake=0,
                    to={"az": -4}, p={"dist": 3.95, "fov": 45, "to": {"az": 1}})
     if n == 6:
-        return cam([0, 1.28, -.40], 8, 12, 2.5, 37, shake=0,
-                   p={"dist": 3.85, "fov": 46})
+        return cam([0, 1.18, -.40], 4, 10, 1.29, 36, shake=0,
+                   p={"dist": 1.70, "fov": 39})
     if n in (11, 16, 17, 19, 20, 22):
         side = -.21 if featured == "yul" else .21
         az = -8 if featured == "yul" else 8
         return cam([side, 1.36, -.19], az, 8, 2.78, 35, shake=0,
-                   p={"target": [side * .65, 1.33, -.26], "dist": 3.5, "fov": 41})
+                   p={"target": [side * .24, 1.32, -.26], "dist": 4.02, "fov": 43})
     if shot["framing"] == "F":
         return cam("group:1.02", -8 if n % 2 else 10, 9, 4.25, 36, shake=0,
                    to={"az": 5}, p={"dist": 4.75, "fov": 44, "to": {"az": 16}})
+    if n == 24:
+        return cam("group:1.53", -9, 5, 2.08, 36, shake=0, to={"dist": 1.97},
+                   p={"az": -6, "dist": 2.73, "fov": 40, "to": {"dist": 2.59}})
     if n == 26:
         return cam("group:1.54", 5, 4, 1.76, 31, shake=0, to={"dist": 1.64},
                    p={"dist": 2.54, "fov": 38, "to": {"dist": 2.39}})
@@ -90,6 +93,12 @@ def main():
             if arms:
                 segment["arms"] = arms[0]
             partner = "haeon" if member == "yul" else "yul"
+            if idx == 24:
+                segment["at"] = [-.28, .085] if member == "yul" else [.28, -.13]
+                segment["look"] = partner
+                segment["lookToLens"] = [.36, .98] if member == "yul" else [.57, 1.18]
+            if idx == 25:
+                segment["at"] = [-.48, .08] if member == "yul" else [.48, -.10]
             if idx == 26:
                 segment["at"] = [-.255, .13] if member == "yul" else [.255, -.16]
                 segment["look"] = partner

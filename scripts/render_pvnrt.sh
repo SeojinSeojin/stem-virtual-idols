@@ -53,8 +53,11 @@ KEY=$(render_key "$SONG" "$DURATION" "$CHUNK" "$W" "$H" "${STEM_GL:-}" hq pvnrt-
   "$(sha256 "songs/$SONG/render-storyboard.json")" "$(sha256 "$SOURCE")")
 CACHE="$OUT/chunks_pvnrt_${FORMAT}_${W}x${H}_$KEY"
 mkdir -p "$CACHE"
-: > "$CACHE/list.txt.tmp"
-for ((start=0; start<${DURATION%.*}; start+=CHUNK)); do
+JOBS=${PVNRT_JOBS:-1}
+[[ "$JOBS" =~ ^[1-8]$ ]] || { echo "PVNRT_JOBS must be 1 through 8" >&2; exit 2; }
+
+render_chunk() {
+  local start="$1" end len file chunk
   end=$((start+CHUNK))
   if ((end > ${DURATION%.*})); then end=$DURATION; fi
   len=$(awk -v start="$start" -v end="$end" 'BEGIN {print end-start}')
@@ -62,11 +65,11 @@ for ((start=0; start<${DURATION%.*}; start+=CHUNK)); do
   chunk="$CACHE/$file"
   if ! media_ok "$chunk" "$W" "$H" "$len"; then
     node scripts/render.mjs --song "$SONG" --w "$W" --h "$H" --fps 30 --start "$start" --end "$end" \
-      --preset slow --crf 14 --tune animation --quality hq --out "$chunk" </dev/null | tee "$CACHE/$file.log"
-    media_ok "$chunk" "$W" "$H" "$len"
+      --preset slow --crf 14 --tune animation --quality hq --out "$chunk" </dev/null | tee "$CACHE/$file.log" || return
+    media_ok "$chunk" "$W" "$H" "$len" || return
   fi
   if [[ "$MODE" == master && -n "${PVNRT_BACKUP_TAG:-}" ]]; then
-    python3 - "$CACHE/$file.log" "$W" "$H" <<'PYLOG'
+    python3 - "$CACHE/$file.log" "$W" "$H" <<'PYLOG' || return
 import json, sys
 from pathlib import Path
 log = Path(sys.argv[1]).read_text()
@@ -80,7 +83,28 @@ assert "NVIDIA" in info["gpu"], info
 PYLOG
     scripts/backup_pvnrt_chunk.sh "$PVNRT_BACKUP_TAG" "$chunk"
   fi
-  printf "file '%s'\n" "$file" >> "$CACHE/list.txt.tmp"
+}
+
+worker() {
+  local start
+  for ((start=$1 * CHUNK; start<${DURATION%.*}; start+=CHUNK * JOBS)); do
+    render_chunk "$start" || return
+  done
+}
+
+pids=()
+for ((worker_index=0; worker_index<JOBS; worker_index++)); do
+  worker "$worker_index" &
+  pids+=("$!")
+done
+failed=0
+for pid in "${pids[@]}"; do
+  wait "$pid" || failed=1
+done
+[[ "$failed" == 0 ]] || exit 1
+: > "$CACHE/list.txt.tmp"
+for ((start=0; start<${DURATION%.*}; start+=CHUNK)); do
+  printf "file 'chunk_%03d.mp4'\n" "$start" >> "$CACHE/list.txt.tmp"
 done
 mv "$CACHE/list.txt.tmp" "$CACHE/list.txt"
 DELIVERY="$OUT/under-pressure.$FORMAT.mp4"

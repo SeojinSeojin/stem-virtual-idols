@@ -261,6 +261,9 @@ export function buildPV(world) {
       if (stageCrystal) {
         stageCrystal.visible = t >= 41.9;
         stageCrystal.rotation.set(.28, t * .34, -.22);
+        const equationWindow = ramp(t, 44.25, 44.54) * (1 - ramp(t, 51.55, 51.84));
+        stageCrystal.position.y = 2.32 - .19 * equationWindow;
+        stageCrystal.position.x = .68 * equationWindow;
       }
       const state = gasState(t);
       const height = HEIGHT * state.volume;
