@@ -235,3 +235,11 @@ The PV = nRT production branch has a generated 26-shot render timeline, independ
 ## SEOL HairSet 024 follow-up
 
 Main at `ae4f010` retains HairSet 004 and sapphire irises as the interim production look. The SEOL-only follow-up uses the owner-selected HairSet 024 and the archived green-iris candidate. In the isolated follow-up worktree, the character studio rendered and we inspected 30 frames covering the main model and all four outfits, with front, three-quarter, side, full-body, blink and ee poses. Full-motion QA and approval of the complete look are pending. The private `seol-final-candidate-20261209` release stores the candidate VRMs, pinned hair donor, archive SHA-256, archive inventory and studio review sheet.
+
+### UNDER PRESSURE native 4K recovery
+
+Recovered the archived approved male asset set and soundtrack into an isolated worktree.
+The compression native 4K benchmark confirmed a 3840 × 2160 scene target and canvas at HQ
+MSAA 8. The follow-up pose changes use held, asymmetric acting, controls on the apparatus,
+and a partner-to-lens gaze cue. Full-motion and release qualification are tracked in the
+[song production packet](../songs/03-pvnrt/PRODUCTION.md).

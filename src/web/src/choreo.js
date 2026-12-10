@@ -472,10 +472,7 @@ function evalMove(s, c, ch) {
 
 // arm overlays (seg.arms) for story props: replace only the hand targets/shapes, keep the move's body
 const ARMS = {
-  pvPress: (c) => {
-    const height = lerp(-0.12, -0.51, sstep(0.12, 1.14, c.lt));
-    return { hl: [0.27, height, 0.53], hr: [-0.22, height, 0.54], hsL: HS.open, hsR: HS.open };
-  },
+  pvPress: () => ({ hsL: HS.soft }),
   pvOffer: (c) => {
     const reach = sstep(0.45, 0.88, c.lt);
     return { hl: L3([0.24, -0.62, 0.10], [0.51, -0.27, 0.47], reach), hsL: HS.soft };

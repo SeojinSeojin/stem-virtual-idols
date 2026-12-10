@@ -26,7 +26,7 @@ function plot(ctx, x, y, width, height, scale, charles) {
   ctx.font = `600 ${16 * scale}px ${FONT}`;
   ctx.fillStyle = "#eaf2fb";
   ctx.textAlign = "left";
-  ctx.fillText(charles ? "V" : "P", -4 * scale, 5 * scale);
+  ctx.fillText(charles ? "V" : "P abs.", -4 * scale, 5 * scale);
   ctx.textAlign = "right";
   ctx.fillText(charles ? "T (K)" : "V", width + 2 * scale, height + 6 * scale);
   ctx.restore();

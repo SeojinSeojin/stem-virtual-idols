@@ -35,7 +35,7 @@ function drawRich(ctx, text, terms, x, y, color, accent) {
 }
 function measureRich(ctx, text) { return ctx.measureText(text).width; }
 
-export function drawSubtitle(ctx, W, H, cue, t, place = 'bl', layout = 'landscape') {
+export function drawSubtitle(ctx, W, H, cue, t, place = 'bl', layout = 'landscape', lower = false) {
   if (!cue) return;
   const s = layout === 'portrait' ? W / 1080 : H / 1080;
   const fin = clamp((t - cue.start) / 0.18), fout = clamp((cue.end - t) / 0.18);
@@ -50,7 +50,7 @@ export function drawSubtitle(ctx, W, H, cue, t, place = 'bl', layout = 'landscap
   const bw = Math.max(kw, ew);
   const margin = (layout === 'portrait' ? 70 : 110) * s;
   let x, yK, yE;
-  const bottom = layout === 'portrait' ? H - 430 * s : H - 92 * s; // portrait: avoid platform UI
+  const bottom = layout === 'portrait' ? H - (lower ? 356 : 430) * s : H - (lower ? 43 : 92) * s; // portrait: avoid platform UI
   yE = bottom; yK = bottom - eSize * s * 1.45;
   if (place === 'tc') { yK = (layout === 'portrait' ? 330 : 120) * s; yE = yK + eSize * s * 1.45; }
   if (!en) yK = place === 'tc' ? yK : yE;

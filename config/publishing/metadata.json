@@ -454,5 +454,39 @@
       "title": "강화학습: 상태, 행동, 정책과 탐험 | 남돌 듀엣",
       "description": "하온과 율의 노래로 듣는 강화학습의 상태, 행동, 정책과 탐험입니다.\n\n출연: HAEON, YUL\n음악: STEM POP (Suno AI) | 3D 애니메이션: Three.js / VRM\n프로젝트: https://github.com/SeojinSeojin/stem-virtual-idols\n\n#STEMPOP #Kpop #ReinforcementLearning #Shorts"
     }
+  },
+  "under-pressure-pvnrt": {
+    "title": "PV = nRT | Ideal Gas Laws & Thermodynamics (K-pop Study Song)",
+    "description": "YUL and HAEON put the ideal gas law to work in a crystal laboratory. Learn Boyle’s law, Charles’s law, Avogadro’s law, molecular kinetic energy, and the first law of thermodynamics with a Korean-English STEM POP duet.\n\n00:00 Ideal gas law\n00:12 Compression and Boyle’s law\n00:16 Heating and Charles’s law\n00:19 Pressure law\n00:22 Avogadro’s law\n00:26 Molecular kinetic energy\n00:28 Heat, work and internal energy\n00:35 Isothermal, isochoric and adiabatic processes\n00:41 Final hook\n\nMusic: STEM POP (Suno AI) | 3D animation: Three.js / VRM\nProject: https://github.com/SeojinSeojin/stem-virtual-idols",
+    "thumbnail": "PV = nRT",
+    "accent": "#ffe8c2",
+    "members": [
+      "YUL",
+      "HAEON"
+    ],
+    "keywords": [
+      "ideal gas law",
+      "PV = nRT",
+      "Boyle’s law",
+      "Charles’s law",
+      "Avogadro’s law",
+      "kinetic theory",
+      "first law of thermodynamics",
+      "K-pop study song",
+      "이상 기체 상태 방정식",
+      "보일 법칙",
+      "샤를 법칙",
+      "열역학 제1법칙"
+    ],
+    "hashtags": [
+      "#STEMPOP",
+      "#이상기체",
+      "#IdealGasLaw"
+    ],
+    "made_for_kids": false,
+    "ko": {
+      "title": "PV = nRT | 보일·샤를 법칙과 열역학 공식 암기송",
+      "description": "율(YUL)과 해온(HAEON)이 크리스털 실험실에서 이상 기체의 변화를 살펴봅니다. 보일·샤를 법칙, 아보가드로 법칙, 분자의 평균 병진 운동 에너지, 열역학 제1법칙을 노래로 정리하는 고등학교 물리 공식 암기송입니다.\n\n00:00 이상 기체 상태 방정식\n00:12 보일 법칙\n00:16 샤를 법칙\n00:19 압력 법칙\n00:22 아보가드로 법칙\n00:26 분자 운동 에너지\n00:28 열·일·내부 에너지\n00:35 등온·등적·단열 과정\n00:41 마지막 후렴\n\n음악: STEM POP (Suno AI) | 3D 애니메이션: Three.js / VRM\n프로젝트: https://github.com/SeojinSeojin/stem-virtual-idols"
+    }
   }
 }

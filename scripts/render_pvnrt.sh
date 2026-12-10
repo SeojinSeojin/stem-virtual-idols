@@ -7,9 +7,16 @@ cd "$ROOT"
 
 FORMAT="${1:-landscape}"
 case "$FORMAT" in
-  landscape) W=1920; H=1080 ;;
-  portrait) W=1080; H=1920 ;;
-  *) printf 'Usage: %s landscape|portrait\n' "$0" >&2; exit 2 ;;
+  landscape) W=3840; H=2160 ;;
+  portrait) W=2160; H=3840 ;;
+  *) printf 'Usage: %s landscape|portrait [master|preview]\n' "$0" >&2; exit 2 ;;
+esac
+
+MODE=${2:-master}
+case "$MODE" in
+  master) ;;
+  preview) W=$((W / 6)); H=$((H / 6)) ;;
+  *) echo "Expected master or preview" >&2; exit 2 ;;
 esac
 
 SONG=03-pvnrt
@@ -30,22 +37,57 @@ def require_digest(path, want):
         raise SystemExit(f"Checksum mismatch: {path}")
 
 require_digest(source, storyboard["audio"]["sha256"])
-for member in ("yul", "haeon"):
-    path = f"assets/characters/{member}/outfits/stage.vrm"
-    require_digest(path, manifest["models"][path])
+for path, digest in manifest["models"].items():
+    require_digest(path, digest)
 print(storyboard["audio"]["decoded_duration_s"])
 PY
 )
 python3 src/storyboard/pvnrt.py
 (cd src/web && node build.mjs)
 mkdir -p "$OUT"
-PICTURE="$OUT/under-pressure.$FORMAT.video.mp4"
+exec 9>"$OUT/.$FORMAT-$MODE.lock"
+flock 9
+CHUNK=8
+KEY=$(render_key "$SONG" "$DURATION" "$CHUNK" "$W" "$H" "${STEM_GL:-}" hq pvnrt-bt709-v1 \
+  "$(sha256 "songs/$SONG/render-storyboard.json")" "$(sha256 "$SOURCE")")
+CACHE="$OUT/chunks_pvnrt_${FORMAT}_${W}x${H}_$KEY"
+mkdir -p "$CACHE"
+: > "$CACHE/list.txt.tmp"
+for ((start=0; start<${DURATION%.*}; start+=CHUNK)); do
+  end=$((start+CHUNK))
+  if ((end > ${DURATION%.*})); then end=$DURATION; fi
+  len=$(awk -v start="$start" -v end="$end" 'BEGIN {print end-start}')
+  file=$(printf 'chunk_%03d.mp4' "$start")
+  chunk="$CACHE/$file"
+  if ! media_ok "$chunk" "$W" "$H" "$len"; then
+    node scripts/render.mjs --song "$SONG" --w "$W" --h "$H" --fps 30 --start "$start" --end "$end" \
+      --preset slow --crf 14 --tune animation --quality hq --out "$chunk" </dev/null | tee "$CACHE/$file.log"
+    media_ok "$chunk" "$W" "$H" "$len"
+  fi
+  if [[ "$MODE" == master && -n "${PVNRT_BACKUP_TAG:-}" ]]; then
+    python3 - "$CACHE/$file.log" "$W" "$H" <<'PYLOG'
+import json, sys
+from pathlib import Path
+log = Path(sys.argv[1]).read_text()
+info = json.loads(next(line.removeprefix("renderer: ") for line in log.splitlines()
+                       if line.startswith("renderer: ")))
+size = [int(sys.argv[2]), int(sys.argv[3])]
+assert info["canvas"] == info["sceneTarget"] == size, info
+assert info["maxSamples"] >= 8 and info["quality"]["msaa"] == 8, info
+assert info["quality"]["a2c"] and info["quality"]["aniso"] == 8, info
+assert "NVIDIA" in info["gpu"], info
+PYLOG
+    scripts/backup_pvnrt_chunk.sh "$PVNRT_BACKUP_TAG" "$chunk"
+  fi
+  printf "file '%s'\n" "$file" >> "$CACHE/list.txt.tmp"
+done
+mv "$CACHE/list.txt.tmp" "$CACHE/list.txt"
 DELIVERY="$OUT/under-pressure.$FORMAT.mp4"
-node scripts/render.mjs --song "$SONG" --w "$W" --h "$H" --fps 30 --start 0 --end "$DURATION" \
-  --preset "${PRESET:-fast}" --crf 16 --out "$PICTURE" </dev/null
-media_ok "$PICTURE" "$W" "$H" "$DURATION"
-ffmpeg -nostdin -v error -y -i "$PICTURE" -i "$SOURCE" -map 0:v:0 -map 1:a:0 \
-  -c:v copy -c:a aac -b:a 320k -t "$DURATION" -movflags +faststart "$DELIVERY.part.mp4"
-media_ok "$DELIVERY.part.mp4" "$W" "$H" "$DURATION" audio
+if [[ "$MODE" == preview ]]; then DELIVERY="$OUT/under-pressure.$FORMAT.preview.mp4"; fi
+ffmpeg -nostdin -v error -xerror -y -f concat -safe 0 -i "$CACHE/list.txt" -i "$SOURCE" \
+  -map 0:v:0 -map 1:a:0 -c:v copy -c:a alac -sample_fmt s32p -movflags +faststart "$DELIVERY.part.mp4"
+media_ok "$DELIVERY.part.mp4" "$W" "$H" "$DURATION"
+python3 scripts/verify_pvnrt.py "$DELIVERY.part.mp4" "$W" "$H" > "$DELIVERY.verification.json.tmp"
 mv "$DELIVERY.part.mp4" "$DELIVERY"
-ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate:format=duration -of compact "$DELIVERY"
+mv "$DELIVERY.verification.json.tmp" "$DELIVERY.verification.json"
+ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,color_space:format=duration -of compact "$DELIVERY"

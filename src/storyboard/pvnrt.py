@@ -25,15 +25,26 @@ def camera(shot, n):
         az = 9 if n == 1 else -9
         return cam(f"{featured}:eyes", az, 3, .51, 25, shake=0,
                    to={"az": az * .65}, p={"dist": .76, "fov": 29})
+    if n == 5:
+        return cam([-.15, 1.35, .03], 12, 9, 2.85, 37, shake=0,
+                   to={"az": 5}, p={"dist": 3.98, "fov": 45, "to": {"az": 2}})
+    if n == 9:
+        return cam([.13, 1.34, .03], -11, 8, 2.75, 37, shake=0,
+                   to={"az": -4}, p={"dist": 3.95, "fov": 45, "to": {"az": 1}})
     if n == 6:
         return cam([0, 1.28, -.40], 8, 12, 2.5, 37, shake=0,
                    p={"dist": 3.85, "fov": 46})
+    if n in (11, 16, 17, 19, 20, 22):
+        side = -.21 if featured == "yul" else .21
+        az = -8 if featured == "yul" else 8
+        return cam([side, 1.36, -.19], az, 8, 2.78, 35, shake=0,
+                   p={"target": [side * .65, 1.33, -.26], "dist": 3.5, "fov": 41})
     if shot["framing"] == "F":
         return cam("group:1.02", -8 if n % 2 else 10, 9, 4.25, 36, shake=0,
                    to={"az": 5}, p={"dist": 4.75, "fov": 44, "to": {"az": 16}})
     if n == 26:
-        return cam("group:1.55", 5, 5, 2.16, 30, shake=0, to={"dist": 2.00},
-                   p={"dist": 2.95, "fov": 39, "to": {"dist": 2.72}})
+        return cam("group:1.54", 5, 4, 1.76, 31, shake=0, to={"dist": 1.64},
+                   p={"dist": 2.54, "fov": 38, "to": {"dist": 2.39}})
     if paired:
         return cam("group:1.38", -7 if n % 2 else 8, 7, 3.1, 35, shake=0,
                    p={"dist": 4.12, "fov": 44})
@@ -48,20 +59,21 @@ def camera(shot, n):
 # Each performer has independent reach, anticipation and reaction beats.
 # Existing joint-constrained arm overlays carry the object and zero-condition cues.
 ACTIONS = (
-    ("idle/soft", "idle/soft"), ("idle/soft", "idle/soft"),
-    ("sway8/proud/hold", "sway8/smile/palmup"), ("idle/determined/book", "idle/curious/stream"),
+    ("idle/cool", "idle/soft"), ("idle/soft", "idle/curious"),
+    ("idle/proud/hold", "idle/warm"), ("idle/soft", "idle/thoughtful"),
     ("idle/determined/pvPress", "idle/curious"), ("idle/soft", "idle/curious"),
-    ("idle/proud", "idle/smile/offer"), ("idle/curious/hold", "idle/soft"),
-    ("idle/curious", "idle/determined/palmup"), ("balance/surprised", "idle/proud/stream"),
-    ("idle/determined/tap", "idle/curious"), ("idle/soft/pvOffer", "idle/smile/pvReceive"),
-    ("idle/laugh/stream", "idle/smile/stream"), ("sway8/proud/globe", "sway8/smile/globe"),
-    ("idle/soft", "idle/proud/palmup"), ("idle/curious", "idle/determined/stream"),
-    ("idle/proud/palmup", "idle/curious"), ("idle/determined/place", "idle/soft/offer"),
+    ("idle/proud", "idle/warm"), ("idle/thoughtful", "idle/soft"),
+    ("idle/curious", "idle/determined/pvLevel"), ("idle/curious", "idle/proud"),
+    ("idle/determined/pvLatch", "idle/curious"), ("idle/soft/pvOffer", "idle/warm/pvReceive"),
+    ("idle/warm", "idle/smile"), ("idle/proud", "idle/thoughtful"),
+    ("idle/soft", "idle/proud"), ("idle/curious", "idle/determined/pvLevel"),
+    ("idle/proud", "idle/curious"), ("idle/determined", "idle/soft"),
     ("idle/curious", "idle/determined/pvLevel"), ("idle/determined/pvLatch", "idle/soft"),
-    ("idle/determined/pvIsolate", "idle/determined/pvIsolate"), ("idle/curious", "idle/surprised/place"),
-    ("sway8/proud/pvFinale", "sway8/smile/pvFinale"), ("idle/soft/hold", "idle/smile/palmup"),
-    ("sway8/proud/place", "sway8/smile/stream"), ("idle/relieved", "idle/smile"),
+    ("idle/thoughtful", "idle/determined"), ("idle/curious", "idle/curious"),
+    ("idle/proud", "idle/warm"), ("idle/cool", "idle/soft"),
+    ("idle/proud", "idle/smile"), ("idle/soft", "idle/warm"),
 )
+
 
 
 def main():
@@ -71,17 +83,33 @@ def main():
     for idx, shot in enumerate(story["shots"], 1):
         t0, t1 = shot["start_s"], shot["end_s"]
         shots.append(dict(t0=t0, t1=t1, zone="city", set=f"pv{shot['environment']}",
-                          cam=camera(shot, idx), sub="bc"))
+                          cam=camera(shot, idx), sub="bc", captionLower=idx in (1, 2)))
         for member, action in zip(CAST, ACTIONS[idx - 1], strict=True):
             move, face, *arms = action.split("/")
             segment = dict(t0=t0, t1=t1, move=move, face=face, ground="sw")
             if arms:
                 segment["arms"] = arms[0]
+            partner = "haeon" if member == "yul" else "yul"
             if idx == 26:
-                segment["at"] = [-.32, .18] if member == "yul" else [.32, -.22]
+                segment["at"] = [-.255, .13] if member == "yul" else [.255, -.16]
+                segment["look"] = partner
+                segment["lookToLens"] = [0.45, 1.12] if member == "yul" else [0.56, 1.23]
+                segment["face"] = [[0, "soft"], [0.64, "warm"], [1.45, "proud" if member == "yul" else "smile"]]
+            if idx == 5 and member == "yul":
+                segment.update(at=[-.65, -.04], yaw=.72)
+            if idx == 6 and member == "yul":
+                segment.update(at=[-.58, .08], yaw=.13)
+            if idx == 9 and member == "haeon":
+                segment.update(at=[.68, -.035], yaw=-.76, contact="heater")
+            if idx == 10 and member == "haeon":
+                segment.update(at=[.58, -.10], yaw=-.13)
+            if idx == 10 and member == "yul":
+                segment["face"] = [[0, "curious"], [0.39, "aha"], [0.88, "warm"]]
+            if idx == 7 and member == "haeon":
+                segment["face"] = [[0, "curious"], [0.35, "warm"]]
             if idx in (4, 7, 8, 12, 13):
-                segment["look"] = "haeon" if member == "yul" else "yul"
-            if idx in (5, 9, 11, 16, 17, 19, 20, 21, 22):
+                segment["look"] = partner
+            if idx in (5, 9, 10, 11, 16, 17, 19, 20, 21, 22):
                 segment["lookAt"] = [0, 1.25, -.25]
             choreo[member].append(segment)
     cues = {line["id"]: line for line in story["lyrics"]}

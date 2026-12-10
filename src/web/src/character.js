@@ -250,6 +250,11 @@ export class Idol {
       const S = side === 'L' ? 'left' : 'right';
       const sh = this.b(S + 'UpperArm').getWorldPosition(V());
       let rel = side === 'L' ? pose.hl : pose.hr;
+      if (pose.handContact?.side === side) {
+        const { point, amount } = pose.handContact;
+        const local = V(...point).sub(sh).applyQuaternion(r.quaternion.clone().invert()).divideScalar(this.armLen);
+        rel = rel.map((value, i) => THREE.MathUtils.lerp(value, local.getComponent(i), amount));
+      }
       // anatomical range: express the hand direction in the torso's (yawed) frame and keep it from
       // going far behind the body or deep across it; backward pointing must come from torso rotation.
       {

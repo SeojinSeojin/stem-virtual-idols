@@ -21,6 +21,7 @@ import { ATTN_PANELS } from './hud_attn.js';
 import { TokenWorld } from './tokenworld.js';
 import { SongWorld, SONG_PANELS } from './songworld.js';
 import { drawPVEquation } from './hud_pvnrt.js';
+import { compressionGrip, heaterGrip } from './props_pvnrt.js';
 Object.assign(PANELS, ATTN_PANELS, SONG_PANELS);
 
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
@@ -191,7 +192,9 @@ async function init(cfg) {
   applyQuality();
   const gl = S.renderer.getContext();
   const dbg = gl.getExtension('WEBGL_debug_renderer_info');
-  return { gpu: dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : 'unknown', duration: S.beats.duration, members: Object.keys(S.idols), cast: S.roleOf, quality: S.Q };
+  return { gpu: dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : 'unknown', duration: S.beats.duration, members: Object.keys(S.idols), cast: S.roleOf, quality: S.Q,
+    canvas: [S.out.width, S.out.height], sceneTarget: [rt.width, rt.height], bloomTarget: [BW, BH],
+    maxSamples: S.renderer.capabilities.maxSamples };
 }
 
 // ---------------- wardrobe ----------------
@@ -376,9 +379,31 @@ function poseAll(t, dt) {
     const cs = idol.choreo.segs[idol.choreo.segAt(t)];
     pose.look = cs.look && S.idols[cs.look] ? S.idols[cs.look].b('head') : S.camera;
     if (!cs.look && !cs.lookAt && !sing.includes(id) && sing.length === 1 && S.idols[sing[0]] && sing[0] !== id) pose.look = S.idols[sing[0]].b('head');
+    if (cs.lookToLens && pose.look !== S.camera) {
+      const [start, end] = cs.lookToLens;
+      const blend = smooth(clamp((t - cs.t0 - start) / (end - start)));
+      idol._lensBlend = idol._lensBlend || new THREE.Object3D();
+      pose.look.getWorldPosition(idol._lensBlend.position);
+      idol._lensBlend.position.lerp(S.camera.position, blend);
+      idol._lensBlend.updateMatrixWorld();
+      pose.look = idol._lensBlend;
+    }
     if (cs.lookAt) { idol._lookObj = idol._lookObj || new THREE.Object3D(); idol._lookObj.position.set(...cs.lookAt); idol._lookObj.updateMatrixWorld(); pose.look = idol._lookObj; }
     const shot = at(S.sb.shots, t);
     if (shot && shot.lookAway && shot.lookAway.includes(id)) pose.look = null;
+    if (cs.arms === 'pvPress') {
+      pose.handContact = {
+        side: 'L', point: compressionGrip(t),
+        amount: smooth(clamp((t - cs.t0) / .32)),
+      };
+    }
+    if (cs.contact === 'heater') {
+      const local = t - cs.t0;
+      pose.handContact = {
+        side: 'R', point: heaterGrip,
+        amount: smooth(clamp(local / .43)) * smooth(clamp((1.48 - local) / .48)),
+      };
+    }
     const prevSh = idol.qaShoulder || 0;
     idol.apply(pose, dt);
     if ((idol.qaShoulder || 0) > prevSh) (S.qa.shoulderTimes = S.qa.shoulderTimes || []).push([+t.toFixed(2), id, idol.choreo.segs[idol.choreo.segAt(t)].move]);
@@ -596,7 +621,7 @@ function composite(t, info) {
   const cue = cueAt(t);
   if (!S.cfg.noHud && S.sb.pvEquations) drawPVEquation(ctx, W, H, at(S.sb.pvEquations, t), cue, port);
   const place = (ins && ia > 0.3) ? (teach && !port ? 'br' : 'bc') : (shot.sub || 'bl');
-  if (!S.cfg.noHud) drawSubtitle(ctx, W, H, cue, t, place, S.layout);
+  if (!S.cfg.noHud) drawSubtitle(ctx, W, H, cue, t, place, S.layout, shot.captionLower);
   // transitions: flash / fade at shot boundaries
   for (const tr of S.sb.flashes || []) {
     const d = t - tr.t;
