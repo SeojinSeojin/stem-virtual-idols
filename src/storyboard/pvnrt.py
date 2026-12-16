@@ -50,25 +50,31 @@ def camera(shot, n):
                    to={"target": "group:1.52"},
                    p={"dist": 4.12, "fov": 44, "target": "group:1.00", "to": {"target": "group:1.20"}})
     if n == 5:
-        return cam([-.15, 1.35, .03], 12, 9, 2.85, 37, shake=0,
+        return cam([-.15, 1.05, .03], 12, 9, 3.31, 37, shake=0,
                    to={"az": 5}, p={"dist": 3.98, "fov": 45, "to": {"az": 2}})
     if n == 10:
-        return cam([-.06, 1.40, -.13], 4, 6, 2.88, 37, shake=0, to={"dist": 2.76},
+        return cam([-.06, 1.06, -.13], 4, 6, 3.42, 37, shake=0, to={"dist": 3.32},
                    p={"az": 3, "dist": 3.92, "fov": 43, "to": {"dist": 3.80}})
     if n == 9:
-        return cam([.13, 1.34, .03], -11, 8, 2.75, 37, shake=0,
+        return cam([.13, 1.06, .03], -11, 8, 3.35, 37, shake=0,
                    to={"az": -4}, p={"dist": 3.95, "fov": 45, "to": {"az": 1}})
     if n == 6:
         return cam([0, 1.18, -.40], 4, 10, 1.29, 36, shake=0,
                    p={"dist": 1.70, "fov": 39})
     if n == 11:
-        return cam("group:1.38", -5, 7, 3.58, 36, shake=0,
-                   p={"dist": 4.65, "fov": 44})
-    if n in (16, 17, 19, 20, 22):
+        return cam("group:1.02", -5, 7, 4.08, 36, shake=0,
+                   p={"dist": 4.65, "fov": 44, "target": "group:.98"})
+    if n == 15:
+        return cam("haeon:1.23", -16, 7, 2.17, 35, shake=0, offset=[.23, 0, 0],
+                   p={"dist": 2.66, "fov": 39, "offset": [0, 0, 0]})
+    if n in (16, 17):
+        return cam("group:.97", 6 if n == 16 else -6, 7, 3.32, 36, shake=0,
+                   p={"dist": 4.78, "fov": 44, "target": "group:.89"})
+    if n in (19, 20, 22):
         side = -.21 if featured == "yul" else .21
         az = -8 if featured == "yul" else 8
-        return cam([side, 1.36, -.19], az, 8, 2.78, 35, shake=0,
-                   p={"target": [side * .24, 1.32, -.26], "dist": 4.02, "fov": 43})
+        return cam([side, 1.07, -.19], az, 8, 3.32, 35, shake=0,
+                   p={"target": [side * .24, 1.04, -.26], "dist": 4.02, "fov": 43})
     if n == 23:
         # Put the letter signs above the centered lyric as the duet advances.
         return cam("group:.80", -8, 9, 3.91, 35, shake=0, to={"az": 5, "dist": 3.65},
@@ -83,7 +89,7 @@ def camera(shot, n):
         return cam("group:1.54", 5, 4, 1.76, 31, shake=0, to={"dist": 1.64},
                    p={"dist": 2.54, "fov": 38, "to": {"dist": 2.39}})
     if paired:
-        return cam("group:1.38", -7 if n % 2 else 8, 7, 3.1, 35, shake=0,
+        return cam("group:1.03", -7 if n % 2 else 8, 7, 3.38, 36, shake=0,
                    p={"dist": 4.12, "fov": 44})
     az = 11 if featured == "yul" else -11
     if shot["framing"] == "CU" and n not in (19, 20, 22):
@@ -103,7 +109,7 @@ ACTIONS = (
     ("pvHold/curious", "pvHold/determined/pvLevel"), ("pvHold/curious", "pvHold/proud"),
     ("pvHold/determined/pvLatch", "pvHold/curious"), ("pvHold/soft", "pvHold/warm"),
     ("pvHold/warm", "pvHold/smile"), ("pvHold/proud", "pvHold/thoughtful"),
-    ("pvHold/soft", "pvHold/proud"), ("pvHold/curious", "pvHold/determined/pvLevel"),
+    ("pvHold/soft", "pvHold/proud"), ("pvHold/proud", "pvHold/smile"),
     ("pvHold/proud", "pvHold/curious"), ("pvHold/determined", "pvHold/soft"),
     ("pvHold/curious", "pvHold/determined/pvLevel"), ("pvHold/determined/pvLatch", "pvHold/soft"),
     ("pvHold/thoughtful", "pvHold/determined"), ("pvHold/curious", "pvHold/curious"),
@@ -126,8 +132,6 @@ ACTING = {
     13: (("inspect", .05, .60, 1.15, 1.75), ("acknowledge", .48, .86, 1.25, 1.94)),
     14: (("guide", .04, .37, .70, 1.10), ("inspect", .10, .44, .72, 1.16)),
     15: (None, ("acknowledge", .13, .47, .73, 1.15)),
-    16: (("inspect", .13, .45, .82, 1.38), ("guide", .06, .37, .72, 1.39)),
-    17: (("guide", .08, .48, .90, 1.50), ("inspect", .25, .70, 1.17, 1.50)),
     18: (("acknowledge", .32, .87, 1.64, 2.31), ("acknowledge", .61, 1.10, 1.80, 2.52)),
     19: (("inspect", .06, .53, .93, 1.75), ("guide", .18, .56, 1.35, 1.98)),
     20: (("work", .03, .38, .79, 1.45), ("inspect", .22, .64, 1.03, 1.40)),
@@ -153,6 +157,15 @@ def main():
     molecules = phrase("분자가 두 배")
     volume = phrase("부피도 두 배")
     energy = phrase("운동 에너지")
+    heat = phrase("큐는 엠 씨")
+    work = phrase("등압의 일은")
+    formula_steps = {
+        16: [[heat["큐는"]["start"], "Q"], [heat["엠"]["start"] + .10, "m"],
+             [heat["씨"]["start"] + .04, "c"], [heat["델타"]["start"] + .21, "delta"],
+             [heat["티"]["start"], "T"]],
+        17: [[work["일은"]["start"] - .08, "W"], [work["피"]["start"], "P"],
+             [work["델타"]["start"] + .14, "delta"], [work["브이"]["start"] + .04, "V"]],
+    }
     chants = [line["words"] for line in alignment if "equals" in line["original"]]
     definitions = [line["words"] for line in alignment if "절대온도" in line["original"]]
     accents = {
@@ -238,7 +251,9 @@ def main():
                 segment["face"] = "proud" if member == "yul" else "smile"
             if idx in (4, 7, 8, 13, 18):
                 segment["look"] = partner
-            if idx in (5, 9, 10, 11, 12, 16, 17, 19, 20, 21, 22):
+            if idx in formula_steps:
+                segment["pvFormula"] = formula_steps[idx]
+            if idx in (5, 9, 10, 11, 12, 19, 20, 21, 22):
                 segment["lookAt"] = [0, 1.25, -.25]
             if idx in (3, 24):
                 words_for_shot = definitions[0 if idx == 3 else 1]

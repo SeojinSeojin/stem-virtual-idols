@@ -57,7 +57,7 @@ function definitionStrip(ctx, width, height, portrait, scale, times, t) {
   ctx.restore();
 }
 
-export function drawPVEquation(ctx, width, height, cue, lyric, portrait, t) {
+export function drawPVEquation(ctx, width, height, cue, portrait, t) {
   if (!cue) return;
   const scale = portrait ? width / 1080 : height / 1080;
   if (cue.definitions) {
@@ -65,28 +65,48 @@ export function drawPVEquation(ctx, width, height, cue, lyric, portrait, t) {
     if (t > cue.definitions[0] - .12) definitionStrip(ctx, width, height, portrait, scale, cue.definitions, t);
     return;
   }
-  const header = height * (portrait ? .093 : .105);
-  const isGraph = cue.formula.startsWith("Boyle");
-  const duplicate = lyric && cue.formula === lyric.original;
+  const center = width / 2;
+  const graph = cue.formula.startsWith("Boyle");
+  const lines = graph ? cue.formula.split(/ {2,}/) : [cue.formula];
+  // Clear the center for the piston insert and the following reaction close-ups.
+  const insert = cue.formula.startsWith("V → V/2") && t >= 14.14;
+  const limit = insert ? 103 : portrait ? 182 : 204;
   ctx.save();
   ctx.textAlign = "center";
   ctx.shadowColor = "#040815";
-  ctx.shadowBlur = 14 * scale;
-  const center = width / 2;
-  const formulaY = header + 50 * scale;
-  if (!duplicate) {
-    ctx.fillStyle = "#ffe8c2";
-    const size = cue.formula === "PV = nRT" ? 138 : isGraph ? 63 : 92;
-    ctx.font = `700 ${size * scale}px ${FONT}`;
-    const fit = Math.min(1, width * .90 / ctx.measureText(cue.formula).width);
-    ctx.font = `700 ${size * scale * fit}px ${FONT}`;
-    ctx.fillText(cue.formula, center, formulaY, width * .90);
-  }
-  const conditionY = duplicate ? header + 23 * scale : formulaY + 44 * scale;
-  ctx.fillStyle = "#e6f1fa";
-  ctx.font = `600 ${26 * scale}px ${FONT}`;
-  ctx.fillText(cue.conditions, center, conditionY, width * .86);
-  if (isGraph) {
+  ctx.shadowBlur = 15 * scale;
+  ctx.lineJoin = "round";
+  ctx.strokeStyle = "rgba(6, 4, 20, .72)";
+  ctx.font = `800 ${limit * scale}px ${FONT}`;
+  const longest = Math.max(...lines.map(line => ctx.measureText(line).width));
+  const size = limit * scale * Math.min(1, width * .91 / longest);
+  const mid = height * (insert ? .108 : .535);
+  ctx.font = `800 ${size}px ${FONT}`;
+  ctx.lineWidth = size * .056;
+  ctx.fillStyle = "#ffe8c2";
+  lines.forEach((line, i) => {
+    const y = mid + size * (.36 + (i - (lines.length - 1) / 2) * 1.05);
+    // Typeset the Boltzmann constant with a true lowered capital B.
+    const pieces = line.split(/(_B)/);
+    const font = part => `800 ${part === "_B" ? size * .62 : size}px ${FONT}`;
+    const runs = pieces.map(part => {
+      ctx.font = font(part);
+      const text = part === "_B" ? "B" : part;
+      return { text, width: ctx.measureText(text).width, font: ctx.font, y: y + (part === "_B" ? size * .16 : 0) };
+    });
+    let x = center - runs.reduce((sum, run) => sum + run.width, 0) / 2;
+    for (const run of runs) {
+      ctx.font = run.font;
+      ctx.strokeText(run.text, x + run.width / 2, run.y);
+      ctx.fillText(run.text, x + run.width / 2, run.y);
+      x += run.width;
+    }
+  });
+  const conditionY = height * (insert ? .20 : portrait ? .11 : .068);
+  ctx.fillStyle = "#f0f6ff";
+  ctx.font = `600 ${32 * scale}px ${FONT}`;
+  ctx.fillText(cue.conditions, center, conditionY, width * .89);
+  if (graph) {
     const chartW = 178 * scale;
     const chartH = 83 * scale;
     plot(ctx, center - chartW - 29 * scale, conditionY + 26 * scale, chartW, chartH, scale, false);

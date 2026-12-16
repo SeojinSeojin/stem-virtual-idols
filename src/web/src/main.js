@@ -622,9 +622,11 @@ function composite(t, info) {
     ctx.restore();
   }
   const cue = cueAt(t);
-  if (!S.cfg.noHud && S.sb.pvEquations) drawPVEquation(ctx, W, H, at(S.sb.pvEquations, t), cue, port, t);
+  const equation = at(S.sb.pvEquations, t);
+  if (!S.cfg.noHud && equation) drawPVEquation(ctx, W, H, equation, port, t);
   const place = (ins && ia > 0.3) ? (teach && !port ? 'br' : 'bc') : (shot.sub || 'bl');
-  if (!S.cfg.noHud) drawSubtitle(ctx, W, H, cue, t, place, S.layout, shot.captionLower);
+  const repeatsFormula = equation && !equation.definitions && cue?.original === equation.formula;
+  if (!S.cfg.noHud && !repeatsFormula) drawSubtitle(ctx, W, H, cue, t, place, S.layout, shot.captionLower);
   // transitions: flash / fade at shot boundaries
   for (const tr of S.sb.flashes || []) {
     const d = t - tr.t;

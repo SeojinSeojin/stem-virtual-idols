@@ -367,3 +367,18 @@ knees and formula section. Every-frame scans at 640×360 and 360×640 for
 41.60–46.70 s reported zero coverage hits, camera clamps, arm limits and
 shoulders behind, with peak flexion 125°. The debug scan hides scenery
 and cannot validate lighting. The 4K masters remain the earlier cut.
+
+### Heat and work hand dance and centered formulas
+
+Shot 16 uses a rounded Q, paired downward m, cupped c, joined index fingers
+for Δ and the chant T. Shot 17 uses a double V for W, then P, the same Δ
+and the open V. Both retain the beat-driven sway. The first T-to-W pickup
+triggered shoulder flags. A chest-height preparation cleared the transition
+in both short scans. Inspected the formula holds in both layouts, including
+the revised Δ at landscape resolution. The quick m and c are stylized beats.
+
+The rendered equation track now starts Q, W and ΔU at 29.06, 30.32 and
+31.90 s with the lyric changes. Formula-only captions use the central graphic
+once. The compression relation moves above the piston at 14.14 s for the
+insert and reaction close-ups. The bilingual lyrics and definition strip
+remain in place. Sampled every formula in both layouts. No new 4K export.

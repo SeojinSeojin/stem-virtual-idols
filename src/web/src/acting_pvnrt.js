@@ -88,6 +88,40 @@ const letters = [
   [[-.16, -.07, .58], [.16, -.32, .49], open, point],
 ];
 
+// Formula rap uses short, held silhouettes. Each pose has two wrist targets,
+// two finger shapes and two elbow guides, in the same order as the chant.
+const downL = [-.12, -.95, -.12], downR = [.12, -.95, -.12];
+const flatL = [1, .02, -.12], flatR = [-1, .02, -.12];
+const formulaShapes = {
+  Q: [[-.12, -.24, .55], [.12, .01, .55], cup, cup, flatL, flatR],
+  m: [[.07, -.33, .55], [-.07, -.33, .55], cup, cup, [.8,.24,-.1], [-.8,.24,-.1]],
+  c: [[-.12, .01, .52], [.09, -.33, .57], cup, open, flatL, flatR],
+  delta: [[-.116, -.11, .53], [.116, -.11, .53], point, point, [.52,-.83,-.14], [-.52,-.83,-.14]],
+  T: [...letters[5], flatL, downR],
+  W: [[-.085, .02, .49], [.085, .02, .49], peace, peace, downL, downR],
+  P: [...letters[0], [.64,-.22,-.12], downR],
+  V: [...letters[1], downL, downR],
+};
+
+function formulaDance(pose, steps, t) {
+  const [first, sign] = steps[0];
+  const weight = ramp(t, first - .26, first);
+  let shape = formulaShapes[sign];
+  for (const [hit, symbol] of steps.slice(1)) {
+    const u = ramp(t, hit - .155, hit);
+    shape = shape.map((part, i) => mix(part, formulaShapes[symbol][i], u));
+  }
+  // Keep the forearms in front of the chest during the T-to-W pickup.
+  const ready = [[.04, -.47, .54], [-.04, -.47, .54], soft, soft, downL, downR];
+  for (const [i, key] of ['hl', 'hr', 'hsL', 'hsR', 'pl', 'pr'].entries()) {
+    pose[key] = mix(ready[i], shape[i], weight);
+  }
+  const delta = steps.find(([, symbol]) => symbol === 'delta')[0];
+  const dip = ramp(t, delta - .18, delta) * (1 - ramp(t, delta, delta + .23));
+  pose.hipY -= .045 * dip;
+  pose.head[0] += .085 * dip;
+}
+
 export function dancePV(pose, { t, b, seg }) {
   // Pose defaults share their neutral arrays across characters and frames.
   pose.spine = pose.spine.slice();
@@ -110,6 +144,7 @@ export function dancePV(pose, { t, b, seg }) {
   pose.chest[2] += .043 * follow;
   pose.head[0] += .054 * pulse;
   pose.head[2] -= .074 * Math.cos(phase - .8) * strength;
+  if (seg.pvFormula) formulaDance(pose, seg.pvFormula, t);
   const definitions = seg.pvDefinitions;
   if (!chant && !definitions) return;
 

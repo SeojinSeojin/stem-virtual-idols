@@ -235,11 +235,11 @@
       "zone": "city",
       "set": "pvLab",
       "cam": {
-        "target": "group:1.38",
+        "target": "group:1.03",
         "az": 8,
         "el": 7,
-        "dist": 3.1,
-        "fov": 35,
+        "dist": 3.38,
+        "fov": 36,
         "shake": 0,
         "p": {
           "dist": 4.12,
@@ -257,12 +257,12 @@
       "cam": {
         "target": [
           -0.15,
-          1.35,
+          1.05,
           0.03
         ],
         "az": 12,
         "el": 9,
-        "dist": 2.85,
+        "dist": 3.31,
         "fov": 37,
         "shake": 0,
         "to": {
@@ -363,12 +363,12 @@
       "cam": {
         "target": [
           0.13,
-          1.34,
+          1.06,
           0.03
         ],
         "az": -11,
         "el": 8,
-        "dist": 2.75,
+        "dist": 3.35,
         "fov": 37,
         "shake": 0,
         "to": {
@@ -393,16 +393,16 @@
       "cam": {
         "target": [
           -0.06,
-          1.4,
+          1.06,
           -0.13
         ],
         "az": 4,
         "el": 6,
-        "dist": 2.88,
+        "dist": 3.42,
         "fov": 37,
         "shake": 0,
         "to": {
-          "dist": 2.76
+          "dist": 3.32
         },
         "p": {
           "az": 3,
@@ -422,15 +422,16 @@
       "zone": "city",
       "set": "pvLab",
       "cam": {
-        "target": "group:1.38",
+        "target": "group:1.02",
         "az": -5,
         "el": 7,
-        "dist": 3.58,
+        "dist": 4.08,
         "fov": 36,
         "shake": 0,
         "p": {
           "dist": 4.65,
-          "fov": 44
+          "fov": 44,
+          "target": "group:.98"
         }
       },
       "sub": "bc",
@@ -442,11 +443,11 @@
       "zone": "city",
       "set": "pvLab",
       "cam": {
-        "target": "group:1.38",
+        "target": "group:1.03",
         "az": 8,
         "el": 7,
-        "dist": 3.1,
-        "fov": 35,
+        "dist": 3.38,
+        "fov": 36,
         "shake": 0,
         "p": {
           "dist": 4.12,
@@ -462,11 +463,11 @@
       "zone": "city",
       "set": "pvLab",
       "cam": {
-        "target": "group:1.38",
+        "target": "group:1.03",
         "az": -7,
         "el": 7,
-        "dist": 3.1,
-        "fov": 35,
+        "dist": 3.38,
+        "fov": 36,
         "shake": 0,
         "p": {
           "dist": 4.12,
@@ -508,21 +509,25 @@
       "zone": "city",
       "set": "pvMolecular",
       "cam": {
-        "target": "haeon:face",
-        "az": -11,
-        "el": 3,
-        "dist": 0.95,
-        "fov": 31,
+        "target": "haeon:1.23",
+        "az": -16,
+        "el": 7,
+        "dist": 2.17,
+        "fov": 35,
         "shake": 0,
-        "to": {
-          "dist": 0.91
-        },
+        "offset": [
+          0.23,
+          0,
+          0
+        ],
         "p": {
-          "dist": 1.17,
-          "fov": 32,
-          "to": {
-            "dist": 1.12
-          }
+          "dist": 2.66,
+          "fov": 39,
+          "offset": [
+            0,
+            0,
+            0
+          ]
         }
       },
       "sub": "bc",
@@ -534,24 +539,16 @@
       "zone": "city",
       "set": "pvStage",
       "cam": {
-        "target": [
-          0.21,
-          1.36,
-          -0.19
-        ],
-        "az": 8,
-        "el": 8,
-        "dist": 2.78,
-        "fov": 35,
+        "target": "group:.97",
+        "az": 6,
+        "el": 7,
+        "dist": 3.32,
+        "fov": 36,
         "shake": 0,
         "p": {
-          "target": [
-            0.05039999999999999,
-            1.32,
-            -0.26
-          ],
-          "dist": 4.02,
-          "fov": 43
+          "dist": 4.78,
+          "fov": 44,
+          "target": "group:.89"
         }
       },
       "sub": "bc",
@@ -563,24 +560,16 @@
       "zone": "city",
       "set": "pvStage",
       "cam": {
-        "target": [
-          -0.21,
-          1.36,
-          -0.19
-        ],
-        "az": -8,
-        "el": 8,
-        "dist": 2.78,
-        "fov": 35,
+        "target": "group:.97",
+        "az": -6,
+        "el": 7,
+        "dist": 3.32,
+        "fov": 36,
         "shake": 0,
         "p": {
-          "target": [
-            -0.05039999999999999,
-            1.32,
-            -0.26
-          ],
-          "dist": 4.02,
-          "fov": 43
+          "dist": 4.78,
+          "fov": 44,
+          "target": "group:.89"
         }
       },
       "sub": "bc",
@@ -592,11 +581,11 @@
       "zone": "city",
       "set": "pvStage",
       "cam": {
-        "target": "group:1.38",
+        "target": "group:1.03",
         "az": 8,
         "el": 7,
-        "dist": 3.1,
-        "fov": 35,
+        "dist": 3.38,
+        "fov": 36,
         "shake": 0,
         "p": {
           "dist": 4.12,
@@ -614,18 +603,18 @@
       "cam": {
         "target": [
           0.21,
-          1.36,
+          1.07,
           -0.19
         ],
         "az": 8,
         "el": 8,
-        "dist": 2.78,
+        "dist": 3.32,
         "fov": 35,
         "shake": 0,
         "p": {
           "target": [
             0.05039999999999999,
-            1.32,
+            1.04,
             -0.26
           ],
           "dist": 4.02,
@@ -643,18 +632,18 @@
       "cam": {
         "target": [
           -0.21,
-          1.36,
+          1.07,
           -0.19
         ],
         "az": -8,
         "el": 8,
-        "dist": 2.78,
+        "dist": 3.32,
         "fov": 35,
         "shake": 0,
         "p": {
           "target": [
             -0.05039999999999999,
-            1.32,
+            1.04,
             -0.26
           ],
           "dist": 4.02,
@@ -670,11 +659,11 @@
       "zone": "city",
       "set": "pvStage",
       "cam": {
-        "target": "group:1.38",
+        "target": "group:1.03",
         "az": -7,
         "el": 7,
-        "dist": 3.1,
-        "fov": 35,
+        "dist": 3.38,
+        "fov": 36,
         "shake": 0,
         "p": {
           "dist": 4.12,
@@ -692,18 +681,18 @@
       "cam": {
         "target": [
           0.21,
-          1.36,
+          1.07,
           -0.19
         ],
         "az": 8,
         "el": 8,
-        "dist": 2.78,
+        "dist": 3.32,
         "fov": 35,
         "shake": 0,
         "p": {
           "target": [
             0.05039999999999999,
-            1.32,
+            1.04,
             -0.26
           ],
           "dist": 4.02,
@@ -1187,21 +1176,30 @@
         "t0": 28.932,
         "t1": 30.32,
         "move": "pvHold",
-        "face": "curious",
+        "face": "proud",
         "ground": "sw",
-        "pvActing": {
-          "action": "inspect",
-          "side": 1,
-          "start": 0.13,
-          "hit": 0.45,
-          "hold": 0.82,
-          "end": 1.38
-        },
         "pvGroove": 0.76,
-        "lookAt": [
-          0,
-          1.25,
-          -0.25
+        "pvFormula": [
+          [
+            29.06,
+            "Q"
+          ],
+          [
+            29.28,
+            "m"
+          ],
+          [
+            29.48,
+            "c"
+          ],
+          [
+            29.71,
+            "delta"
+          ],
+          [
+            30.14,
+            "T"
+          ]
         ]
       },
       {
@@ -1210,19 +1208,24 @@
         "move": "pvHold",
         "face": "proud",
         "ground": "sw",
-        "pvActing": {
-          "action": "guide",
-          "side": 1,
-          "start": 0.08,
-          "hit": 0.48,
-          "hold": 0.9,
-          "end": 1.5
-        },
         "pvGroove": 0.76,
-        "lookAt": [
-          0,
-          1.25,
-          -0.25
+        "pvFormula": [
+          [
+            30.720000000000002,
+            "W"
+          ],
+          [
+            31.0,
+            "P"
+          ],
+          [
+            31.240000000000002,
+            "delta"
+          ],
+          [
+            31.56,
+            "V"
+          ]
         ]
       },
       {
@@ -1783,22 +1786,30 @@
         "t0": 28.932,
         "t1": 30.32,
         "move": "pvHold",
-        "face": "determined",
+        "face": "smile",
         "ground": "sw",
-        "pvActing": {
-          "action": "guide",
-          "side": -1,
-          "start": 0.06,
-          "hit": 0.37,
-          "hold": 0.72,
-          "end": 1.39
-        },
-        "arms": "pvLevel",
         "pvGroove": 0.76,
-        "lookAt": [
-          0,
-          1.25,
-          -0.25
+        "pvFormula": [
+          [
+            29.06,
+            "Q"
+          ],
+          [
+            29.28,
+            "m"
+          ],
+          [
+            29.48,
+            "c"
+          ],
+          [
+            29.71,
+            "delta"
+          ],
+          [
+            30.14,
+            "T"
+          ]
         ]
       },
       {
@@ -1807,19 +1818,24 @@
         "move": "pvHold",
         "face": "curious",
         "ground": "sw",
-        "pvActing": {
-          "action": "inspect",
-          "side": -1,
-          "start": 0.25,
-          "hit": 0.7,
-          "hold": 1.17,
-          "end": 1.5
-        },
         "pvGroove": 0.76,
-        "lookAt": [
-          0,
-          1.25,
-          -0.25
+        "pvFormula": [
+          [
+            30.720000000000002,
+            "W"
+          ],
+          [
+            31.0,
+            "P"
+          ],
+          [
+            31.240000000000002,
+            "delta"
+          ],
+          [
+            31.56,
+            "V"
+          ]
         ]
       },
       {
@@ -2248,24 +2264,24 @@
     },
     {
       "t0": 27.8,
-      "t1": 29.5,
+      "t1": 29.06,
       "formula": "⟨Eₜᵣ⟩ = 3/2 k_B T",
       "conditions": "Average translational kinetic energy"
     },
     {
-      "t0": 29.5,
-      "t1": 30.8,
+      "t0": 29.06,
+      "t1": 30.32,
       "formula": "Q = mcΔT",
       "conditions": "Fixed mass · Single phase · Constant P and cₚ"
     },
     {
-      "t0": 30.8,
+      "t0": 30.32,
       "t1": 31.9,
       "formula": "W = PΔV",
       "conditions": "Constant absolute P = Pₑₓₜ · Expansion does positive work"
     },
     {
-      "t0": 32.34,
+      "t0": 31.9,
       "t1": 35.22,
       "formula": "ΔU = Q − W",
       "conditions": "Heat in 5 · Work out 2 · Internal energy gain 3"
