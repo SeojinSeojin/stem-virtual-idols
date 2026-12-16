@@ -140,8 +140,8 @@ mv("seol", 9.02, W(3, 1) - 0.05, "idle", yaw=0.2, face="smile", look="bomi")
 mv("seol", W(3, 1) - 0.05, 11.6, "present", side="L", target=[0.0, 0.55, -0.6], face=[[0, "proud"], [1.0, "smile"]])
 mv("bomi", 9.02, W(3, 3) - 0.05, "idle", yaw=-0.2, face="curious", look="seol")
 mv("bomi", W(3, 3) - 0.05, 11.6, "present", target=[1.2, 1.45, -0.6], face=[[0, "aha"], [0.3, "bright"]])
-shot(9.02, 10.12, CRY, MCU("seol", az=14, el=3, dist=1.3, fov=31, offset=[-0.42, -0.1, 0], p={"offset": [0, -0.3, 0], "dist": 1.6}), kind="cu", sub="bl")
-shot(10.12, 11.6, CRY, MCU("bomi", az=-16, el=3, dist=1.3, fov=31, offset=[-0.42, -0.1, 0], p={"offset": [0, -0.3, 0], "dist": 1.6}), kind="cu", sub="bl")
+shot(9.02, 10.12, CRY, MCU("seol", az=14, el=3, dist=1.3, fov=31, offset=[-0.42, -0.1, 0], p={"offset": [0, -0.04, 0], "dist": 1.75}), kind="cu", sub="bl")
+shot(10.12, 11.6, CRY, MCU("bomi", az=-16, el=3, dist=1.3, fov=31, offset=[-0.42, -0.1, 0], p={"offset": [0, -0.04, 0], "dist": 1.75}), kind="cu", sub="bl")
 # build 11.6-12.94: recap card + the first half of the hook (sin up, cos down), mirrored
 mood(11.6, "tr_build", 0.8)
 card("trio", 11.62, 12.92, side="c", y=0.06, at={"rows": 11.62}, p={"y": 0.1})
@@ -175,7 +175,7 @@ TAB = {"h0": angs[0], "h1": angs[1], "h2": angs[2], "sin": L(5), "sin0": sinT[0]
 mv("bomi", 14.66, 16.68, "count", counts=[[sinT[0] - 14.66 - 0.06, 1, 0], [sinT[1] - 14.66 - 0.06, 2, 1], [sinT[2] - 14.66 - 0.06, 3, 2]], face=[[0, "bright"], [1.0, "excited"]])
 mv("seol", 14.66, 16.68, "idle", face="smile", look="bomi")
 for k, deg in enumerate((30, 45, 60)): ev("portal", sinT[k], 16.68, deg=deg, side="opp")
-shot(14.66, 16.68, HAL, MCU("bomi", az=10, el=3, dist=1.35, fov=32, offset=[0.42, 0.0, 0], p={"offset": [0, -0.3, 0], "dist": 1.6}), kind="cu", sub="bl")
+shot(14.66, 16.68, HAL, MCU("bomi", az=10, el=3, dist=1.35, fov=32, offset=[0.42, 0.0, 0], p={"offset": [0, -0.04, 0], "dist": 1.75}), kind="cu", sub="bl")
 # cos: 3, 2, 1 falling (SEOL), the reversal arrow on "거꾸로"
 cosT = [W(6, 1), W(6, 2) + 0.18, W(6, 3)]
 TAB.update({"cos": L(6), "cos0": cosT[0], "cos1": cosT[1], "cos2": cosT[2], "rev": W(6, 3)})   # 30° → 60°: √3, √2, √1 (SEOL counts 3-2-1)
@@ -183,7 +183,7 @@ mv("seol", 16.68, 18.08, "count", side="L", counts=[[cosT[0] - 16.68 - 0.05, 3, 
 mv("bomi", 16.68, 18.08, "idle", face="curious", look="seol")
 mood(17.0, "tr_hush", 0.4)
 for k, deg in enumerate((30, 45, 60)): ev("portal", cosT[k], 18.08, deg=deg, side="adj")
-shot(16.68, 18.08, HAL, MCU("seol", az=-12, el=3, dist=1.35, fov=32, offset=[0.42, 0.0, 0], p={"offset": [0, -0.3, 0], "dist": 1.6}), kind="cu", sub="bl")
+shot(16.68, 18.08, HAL, MCU("seol", az=-12, el=3, dist=1.35, fov=32, offset=[0.42, 0.0, 0], p={"offset": [0, -0.04, 0], "dist": 1.75}), kind="cu", sub="bl")
 # ÷ 2: V-signs on "이로", the /2 appears on "나눠"; "that's the rule" to the lens
 TAB.update({"div": W(7, 2)})
 both(18.08, W(7, 1) - 0.05, "idle", face="bright")
@@ -256,7 +256,7 @@ mv("seol", 29.14, W(10, 5) - 0.1, "idle", face="smile", look="bomi")
 mv("bomi", W(10, 5) - 0.1, 31.44, "idle", arms="one", face="bright")
 mv("seol", W(10, 5) - 0.1, 31.44, "idle", arms="oneL", face="bright")
 flashes.append({"t": W(10, 5), "color": "#ffffff", "amt": 0.18, "decay": 8})
-shot(29.14, 30.36, STG, MCU("bomi", az=-14, el=3, dist=1.25, fov=30, offset=[0.4, -0.1, 0], p={"offset": [0, -0.3, 0]}), kind="cu", sub="bl")
+shot(29.14, 30.36, STG, MCU("bomi", az=-14, el=3, dist=1.25, fov=30, offset=[0.4, -0.1, 0], p={"offset": [0, -0.04, 0], "dist": 1.65}), kind="cu", sub="bl")
 shot(30.36, 31.44, STG, WIDE("group:1.2", az=0, el=14, dist=7.0, fov=40, to={"el": 22, "dist": 6.2}, shake=0.1, p={"dist": 9.6, "to": {"dist": 8.8}}), kind="full", sub="bc")
 singers["10"] = ["bomi", "seol"]
 
