@@ -318,3 +318,8 @@ Every-frame scans at 640×360 and 360×640 over 0–6.8, 19.48–28.1 and
 45.9–49.4 s now report zero camera clamps, arm limits, shoulder-behind flags
 and coverage hits. Maximum elbow flexion was 134°. These checks cover the
 revised movement ranges only. Full-length 4K review remains pending.
+
+Inspected the transition from title to definitions at 3.05, 3.10, 3.14,
+45.88, 46.01 and 46.10 s. The Korean symbol guide now fades in directly
+without an intervening header flash. The lyric gesture excerpts at 19.4–27.9 s
+decoded to 255 frames per layout and matched the source PCM excerpt exactly.

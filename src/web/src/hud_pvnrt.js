@@ -34,7 +34,7 @@ function plot(ctx, x, y, width, height, scale, charles) {
 
 // Keep each definition directly under its symbol, including the unsung constant.
 function definitionStrip(ctx, width, height, portrait, scale, times, t) {
-  const [p, v, n, temp] = times;
+  const [, v, n, temp] = times;
   const active = t < v ? 'P' : t < n ? 'V' : t < temp ? 'n' : 'T';
   const labels = ['절대압력', '부피', '', '몰수', '기체 상수', '절대온도 (K)'];
   const gap = (portrait ? 165 : 206) * scale;
@@ -43,7 +43,7 @@ function definitionStrip(ctx, width, height, portrait, scale, times, t) {
   ctx.textAlign = 'center';
   ctx.shadowColor = '#040815';
   ctx.shadowBlur = 10 * scale;
-  ctx.globalAlpha = Math.min(1, (t - p) / .1);
+  ctx.globalAlpha = Math.min(1, (t - times[0] + .12) / .12);
   [...'PV=nRT'].forEach((letter, i) => {
     const x = width / 2 + (i - 2.5) * gap;
     const lit = letter === active;
@@ -60,8 +60,9 @@ function definitionStrip(ctx, width, height, portrait, scale, times, t) {
 export function drawPVEquation(ctx, width, height, cue, lyric, portrait, t) {
   if (!cue) return;
   const scale = portrait ? width / 1080 : height / 1080;
-  if (cue.definitions && t >= cue.definitions[0]) {
-    definitionStrip(ctx, width, height, portrait, scale, cue.definitions, t);
+  if (cue.definitions) {
+    // Avoid flashing a second formula in the gap between sung lines.
+    if (t > cue.definitions[0] - .12) definitionStrip(ctx, width, height, portrait, scale, cue.definitions, t);
     return;
   }
   const header = height * (portrait ? .093 : .105);
