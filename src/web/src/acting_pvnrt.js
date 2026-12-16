@@ -74,3 +74,65 @@ export function applyPVActing(pose, cue, t) {
   }
   return pose;
 }
+
+// Shoulder-relative wrist targets. A vertical stem and cupped hand for P,
+// two peace signs, parallel forearms, an arch, a diagonal kick-out and a T.
+const peace = [.72, 0, 0, 1, 1];
+const cup = [.5, .36, .42, .5, .55];
+const letters = [
+  [[-.104, .018, .54], [.16, -.21, .49], cup, point],
+  [[.19, .16, .44], [-.19, .16, .44], peace, peace],
+  [[-.22, -.08, .58], [.22, -.42, .58], open, open],
+  [[-.042, -.10, .49], [.042, -.10, .49], cup, cup],
+  [[.26, -.44, .54], [.18, -.13, .51], point, point],
+  [[-.16, -.07, .58], [.16, -.32, .49], open, point],
+];
+
+export function danceHook(pose, { t, b, seg }) {
+  const side = seg.pvGroove;
+  // Pose defaults share their neutral arrays across characters and frames.
+  pose.spine = pose.spine.slice();
+  pose.chest = pose.chest.slice();
+  pose.head = pose.head.slice();
+  const opening = seg.pvLetters;
+  const weight = opening ? 1 - ramp(t, 5.87, 6.46)
+    : ramp(t, 41.9, 42.26) * (1 - ramp(t, 52.2, 53.45));
+  if (!weight) return;
+  // Load the knee on each beat. Shoulders answer the pelvis a few frames later.
+  const phase = Math.PI * b;
+  const swing = Math.cos(phase) * weight;
+  const follow = Math.cos(phase - .48) * weight;
+  const pulse = (.5 + .5 * Math.cos(2 * phase)) * weight;
+  const drive = opening ? 1 : .66;
+  pose.hipX += .078 * swing * drive;
+  pose.hipY -= (.043 * pulse + .01 * weight) * drive;
+  pose.hipRot = [.025 * pulse, .17 * swing * drive, -.097 * swing * drive];
+  pose.spine[1] -= .13 * follow * drive;
+  pose.spine[2] += .157 * follow * drive;
+  pose.chest[2] += .043 * follow;
+  pose.head[0] += .054 * pulse;
+  pose.head[2] -= .074 * Math.cos(phase - .8) * weight;
+  if (!opening) return;
+
+  const [, v, equals, n, r, end] = opening;
+  // Let the two bars form in the long gap before the short "equals" syllable.
+  const hits = [0, v + .04, equals - .27, n + .08, r + .03, end + .04];
+  // Turn the forearm across the chest by lifting the elbow, keeping wrists neutral.
+  const bars = [[.68, 0], [0, 0], [1, 1], [.44, .44], [0, 0], [1, 0]];
+  let [left, right] = bars[0];
+  let shape = letters[0];
+  for (let i = 1; i < hits.length; i++) {
+    const u = ramp(t, hits[i] - (i === 2 ? .32 : .22), hits[i]);
+    [left, right] = mix([left, right], bars[i], u);
+    shape = shape.map((a, j) => mix(a, letters[i][j], u));
+  }
+  const release = ramp(t, end + .31, end + .69);
+  const pump = side * Math.cos(phase - .34);
+  const groove = [[.24, -.49 + .29 * pump, .47], [-.24, -.49 - .29 * pump, .47], soft, soft];
+  for (const [i, key] of ['hl', 'hr', 'hsL', 'hsR'].entries()) {
+    pose[key] = mix(pose[key], mix(shape[i], groove[i], release), weight);
+  }
+  const pole = (s, bar) => mix([-.12 * s, -.95, -.12], [s, .02, -.12], bar * (1 - release));
+  pose.pl = mix(pose.pl, pole(1, left), weight);
+  pose.pr = mix(pose.pr, pole(-1, right), weight);
+}

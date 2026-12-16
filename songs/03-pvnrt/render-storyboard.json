@@ -8,18 +8,18 @@
       "zone": "city",
       "set": "pvLab",
       "cam": {
-        "target": "yul:eyes",
+        "target": "yul:1.41",
         "az": 9,
-        "el": 3,
-        "dist": 0.51,
-        "fov": 25,
+        "el": 6,
+        "dist": 1.73,
+        "fov": 32,
         "shake": 0,
         "to": {
           "az": 5.8500000000000005
         },
         "p": {
-          "dist": 0.76,
-          "fov": 29
+          "dist": 2.08,
+          "fov": 38
         }
       },
       "sub": "bc",
@@ -31,18 +31,18 @@
       "zone": "city",
       "set": "pvLab",
       "cam": {
-        "target": "haeon:eyes",
+        "target": "haeon:1.41",
         "az": -9,
-        "el": 3,
-        "dist": 0.51,
-        "fov": 25,
+        "el": 6,
+        "dist": 1.73,
+        "fov": 32,
         "shake": 0,
         "to": {
           "az": -5.8500000000000005
         },
         "p": {
-          "dist": 0.76,
-          "fov": 29
+          "dist": 2.08,
+          "fov": 38
         }
       },
       "sub": "bc",
@@ -735,25 +735,33 @@
         "t0": 0,
         "t1": 0.766,
         "move": "pvHold",
-        "face": "cool",
+        "face": "proud",
         "ground": "sw",
-        "pvActing": {
-          "action": "acknowledge",
-          "side": 1,
-          "start": 0.1,
-          "hit": 0.48,
-          "hold": 0.58,
-          "end": 0.75
-        },
-        "look": "haeon"
+        "pvGroove": 1,
+        "pvLetters": [
+          0.0,
+          0.42,
+          1.64,
+          1.74,
+          2.42,
+          2.76
+        ]
       },
       {
         "t0": 0.766,
         "t1": 1.44,
         "move": "pvHold",
-        "face": "soft",
+        "face": "proud",
         "ground": "sw",
-        "look": "haeon"
+        "pvGroove": 1,
+        "pvLetters": [
+          0.0,
+          0.42,
+          1.64,
+          1.74,
+          2.42,
+          2.76
+        ]
       },
       {
         "t0": 1.44,
@@ -761,14 +769,15 @@
         "move": "pvHold",
         "face": "proud",
         "ground": "sw",
-        "pvActing": {
-          "action": "offer",
-          "side": 1,
-          "start": 0.21,
-          "hit": 0.96,
-          "hold": 1.84,
-          "end": 2.91
-        }
+        "pvGroove": 1,
+        "pvLetters": [
+          0.0,
+          0.42,
+          1.64,
+          1.74,
+          2.42,
+          2.76
+        ]
       },
       {
         "t0": 6.48,
@@ -1146,6 +1155,7 @@
         "yaw": 0.13,
         "endYaw": 0.13,
         "stride": 0.27,
+        "pvGroove": 1,
         "look": "haeon"
       },
       {
@@ -1170,7 +1180,8 @@
         "lookToLens": [
           0.36,
           0.98
-        ]
+        ],
+        "pvGroove": 1
       },
       {
         "t0": 49.04,
@@ -1195,7 +1206,8 @@
           0.1
         ],
         "stride": 0.15,
-        "stepArms": 0.15
+        "stepArms": 0.15,
+        "pvGroove": 1
       },
       {
         "t0": 51.84,
@@ -1240,7 +1252,8 @@
           "hit": 2.06,
           "hold": 2.92,
           "end": 3.61
-        }
+        },
+        "pvGroove": 1
       }
     ],
     "haeon": [
@@ -1248,40 +1261,49 @@
         "t0": 0,
         "t1": 0.766,
         "move": "pvHold",
-        "face": "soft",
+        "face": "smile",
         "ground": "sw",
-        "look": "yul"
+        "pvGroove": -1,
+        "pvLetters": [
+          0.0,
+          0.42,
+          1.64,
+          1.74,
+          2.42,
+          2.76
+        ]
       },
       {
         "t0": 0.766,
         "t1": 1.44,
         "move": "pvHold",
-        "face": "curious",
+        "face": "smile",
         "ground": "sw",
-        "pvActing": {
-          "action": "acknowledge",
-          "side": -1,
-          "start": 0.08,
-          "hit": 0.36,
-          "hold": 0.5,
-          "end": 0.65
-        },
-        "look": "yul"
+        "pvGroove": -1,
+        "pvLetters": [
+          0.0,
+          0.42,
+          1.64,
+          1.74,
+          2.42,
+          2.76
+        ]
       },
       {
         "t0": 1.44,
         "t1": 6.48,
         "move": "pvHold",
-        "face": "warm",
+        "face": "smile",
         "ground": "sw",
-        "pvActing": {
-          "action": "inspect",
-          "side": -1,
-          "start": 0.76,
-          "hit": 1.48,
-          "hold": 2.16,
-          "end": 3.24
-        }
+        "pvGroove": -1,
+        "pvLetters": [
+          0.0,
+          0.42,
+          1.64,
+          1.74,
+          2.42,
+          2.76
+        ]
       },
       {
         "t0": 6.48,
@@ -1682,6 +1704,7 @@
         "yaw": -0.13,
         "endYaw": -0.13,
         "stride": 0.27,
+        "pvGroove": -1,
         "look": "yul"
       },
       {
@@ -1706,7 +1729,8 @@
         "lookToLens": [
           0.57,
           1.18
-        ]
+        ],
+        "pvGroove": -1
       },
       {
         "t0": 49.04,
@@ -1731,7 +1755,8 @@
           -0.07
         ],
         "stride": 0.15,
-        "stepArms": 0.15
+        "stepArms": 0.15,
+        "pvGroove": -1
       },
       {
         "t0": 51.84,
@@ -1776,7 +1801,8 @@
           "hit": 2.22,
           "hold": 3.08,
           "end": 3.77
-        }
+        },
+        "pvGroove": -1
       }
     ]
   },

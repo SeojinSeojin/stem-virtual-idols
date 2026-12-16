@@ -278,3 +278,20 @@ shoulder-behind counters were zero. The landscape subtitles overlap the pointing
 hands at 53.90. Review that overlap in motion before any new release. No visual
 edits or full renders were made. The global doctor still reports missing inputs
 for other songs, other cast assets and the optional analysis environment.
+
+### PV = nRT dance study, December 15
+
+The opening now uses waist-up singles into the lab duet. YUL and HAEON mark
+P, V, equals, n, R and T with a shoulder-relative phrase, then trade forearm
+accents over alternating knee bends and weight shifts. The reprise adds a
+lighter hip and shoulder counter-rotation under the existing steps, fading
+before the lens point. The equation lyric is 106 design pixels, with a gold
+accent following the recorded word starts. Its separate header is 96 pixels.
+
+Inspected both layouts at the sign holds and sampled the return at 43.12,
+46.90 and 50.40 s. The V reads most clearly. P, n and R are stylized cues
+that depend on the visible formula. Both 640×360 and 360×640 every-frame
+scans over 0–6.80 and 41.90–53.80 s reported zero coverage hits, camera
+clamps, arm limits or shoulders behind the body. Peak elbow flexion was
+125° and 131° respectively. The male academy outfits have no shorts
+counter. These are review checks only. The previous 4K masters are unchanged.

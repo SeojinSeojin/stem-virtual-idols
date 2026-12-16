@@ -23,8 +23,8 @@ def camera(shot, n):
     paired = featured in ("both", "none")
     if n in (1, 2):
         az = 9 if n == 1 else -9
-        return cam(f"{featured}:eyes", az, 3, .51, 25, shake=0,
-                   to={"az": az * .65}, p={"dist": .76, "fov": 29})
+        return cam(f"{featured}:1.41", az, 6, 1.73, 32, shake=0,
+                   to={"az": az * .65}, p={"dist": 2.08, "fov": 38})
     if n == 5:
         return cam([-.15, 1.35, .03], 12, 9, 2.85, 37, shake=0,
                    to={"az": 5}, p={"dist": 3.98, "fov": 45, "to": {"az": 2}})
@@ -84,9 +84,6 @@ ACTIONS = (
 # Each cue has one motivated action, timed in seconds from the shot cut.
 # The two leads' reactions are offset so the eye has a clear subject to follow.
 ACTING = {
-    1: (("acknowledge", .10, .48, .58, .75), None),
-    2: (None, ("acknowledge", .08, .36, .50, .65)),
-    3: (("offer", .21, .96, 1.84, 2.91), ("inspect", .76, 1.48, 2.16, 3.24)),
     4: (("inspect", .36, 1.02, 2.13, 3.09), ("offer", 2.40, 3.08, 4.1, 4.74)),
     5: (("work", .05, .42, 1.12, 1.25), ("recoil", .60, .87, 1.21, 1.54)),
     7: (None, ("acknowledge", .02, .26, .50, .86)),
@@ -175,7 +172,12 @@ def main():
                 segment["face"] = [[0, "curious"], [0.40, "surprised"], [0.82, "aha"], [1.34, "warm"]]
             if idx == 7 and member == "haeon":
                 segment["face"] = [[0, "curious"], [0.35, "warm"]]
-            if idx in (1, 2, 4, 7, 8, 13, 18, 23):
+            if idx <= 3 or idx >= 23:
+                segment["pvGroove"] = 1 if member == "yul" else -1
+            if idx <= 3:
+                segment["pvLetters"] = [word["start"] for word in alignment[0]["words"]]
+                segment["face"] = "proud" if member == "yul" else "smile"
+            if idx in (4, 7, 8, 13, 18, 23):
                 segment["look"] = partner
             if idx in (5, 9, 10, 11, 12, 16, 17, 19, 20, 21, 22):
                 segment["lookAt"] = [0, 1.25, -.25]

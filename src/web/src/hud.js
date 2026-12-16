@@ -44,7 +44,7 @@ export function drawSubtitle(ctx, W, H, cue, t, place = 'bl', layout = 'landscap
   const ko = cue.original;
   const norm = (x) => (x || '').toLowerCase().replace(/[^a-z]/g, '');
   const en = norm(cue.english) === norm(cue.original) ? '' : cue.english;
-  const kSize = layout === 'portrait' ? 54 : 50, eSize = layout === 'portrait' ? 36 : 33;
+  const kSize = ko === 'PV = nRT' ? 106 : layout === 'portrait' ? 54 : 50, eSize = layout === 'portrait' ? 36 : 33;
   f(ctx, 700, s, kSize); const kw = measureRich(ctx, ko);
   f(ctx, 500, s, eSize); const ew = measureRich(ctx, en);
   const bw = Math.max(kw, ew);
@@ -62,7 +62,9 @@ export function drawSubtitle(ctx, W, H, cue, t, place = 'bl', layout = 'landscap
   // no backing box: legibility from a soft dark halo + thin outline
   ctx.shadowColor = 'rgba(4,2,16,0.85)'; ctx.shadowBlur = 16 * s; ctx.shadowOffsetY = 2 * s;
   ctx.lineJoin = 'round'; ctx.strokeStyle = 'rgba(6,4,20,0.55)'; ctx.lineWidth = 5 * s;
-  const terms = cue.highlight_terms || [];
+  const chant = ko === 'PV = nRT' && cue.words?.length === 6;
+  const active = chant && cue.words.findLastIndex(word => t >= word.start);
+  const terms = chant && active >= 0 ? ['PV=nRT'[active]] : cue.highlight_terms || [];
   f(ctx, 700, s, kSize);
   drawRich(ctx, ko, terms, place === 'bc' || place === 'tc' || layout === 'portrait' ? (W - kw) / 2 : place === 'br' ? W - margin - kw : x, yK + dy, COL.white, COL.gold);
   f(ctx, 500, s, eSize);
