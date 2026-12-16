@@ -1,20 +1,78 @@
 [
-  {"start_s":2.76,"end_s":6.48,"text":"PV = nRT","conditions":"P absolute · V volume · n moles · T in kelvin"},
-  {"start_s":6.9,"end_s":9.36,"text":"PV = constant","conditions":"Fixed T and n"},
-  {"start_s":10.14,"end_s":12.88,"text":"V/T = constant","conditions":"Fixed P and n"},
-  {"start_s":13.32,"end_s":16.14,"text":"V → V/2 · P → 2P","conditions":"Fixed T and n · Same particles, more wall hits"},
-  {"start_s":16.94,"end_s":19.48,"text":"300 K → 600 K · V → 2V","conditions":"Fixed P and n · Free loaded piston"},
-  {"start_s":19.98,"end_s":22.9,"text":"P/T = constant","conditions":"Fixed V and n · 300 K → 600 K · P → 2P"},
-  {"start_s":23.82,"end_s":24.68,"text":"n → 2n","conditions":"Fixed P and T"},
-  {"start_s":24.68,"end_s":26.7,"text":"V/n = constant · V → 2V","conditions":"Fixed P and T · Same particle density"},
-  {"start_s":27.8,"end_s":29.06,"text":"⟨Eₜᵣ⟩ = 3/2 k_B T","conditions":"Average translational kinetic energy"},
-  {"start_s":29.06,"end_s":30.32,"text":"Q = mcΔT","conditions":"Fixed mass · Single phase · Constant P and cₚ"},
-  {"start_s":30.32,"end_s":31.9,"text":"W = PΔV","conditions":"Constant absolute P = Pₑₓₜ · Expansion does positive work"},
-  {"start_s":31.9,"end_s":35.22,"text":"ΔU = Q − W","conditions":"Heat in 5 · Work out 2 · Internal energy gain 3"},
-  {"start_s":35.22,"end_s":37.3,"text":"ΔU = 0","conditions":"Isothermal ideal gas · Q = W"},
-  {"start_s":37.3,"end_s":38.76,"text":"W = 0","conditions":"Isochoric · Fixed V"},
-  {"start_s":38.76,"end_s":40.28,"text":"Q = 0","conditions":"Adiabatic · Insulated chamber"},
-  {"start_s":40.28,"end_s":41.9,"text":"W > 0 · ΔU < 0 · T falls","conditions":"Insulated gas expands against a load"},
-  {"start_s":44.54,"end_s":49.04,"text":"PV = nRT","conditions":"P absolute · V volume · n moles · T in kelvin"},
-  {"start_s":49.04,"end_s":51.84,"text":"Boyle · P ∝ 1/V     Charles · V ∝ T","conditions":"Boyle: fixed T, n · Charles: fixed P, n"}
+  {"start_s":2.76,"end_s":6.48,"text":"PV = nRT","note":"Definition strip under the sung symbols"},
+  {"start_s":6.9,"end_s":9.36,"note":"Boyle: n and R are constants, T is fixed, so PV is constant","lines":[
+    {"row":"main","tokens":[["PV","hi",null,8.0]," = ",["nR","const","상수",7.12],["T","fixed","고정",6.9]]},
+    {"row":"result","from":8.64,"tokens":["PV = ",["일정","hi"]],"tone":"result"},
+    {"row":"note","from":8.74,"tone":"note","weight":700,"sparkle":false,"tokens":["n, R은 상수이고 온도 T도 고정이니까"]}
+  ]},
+  {"start_s":10.14,"end_s":12.88,"note":"Charles: divide by P and T","lines":[
+    {"row":"main","to":10.9,"tokens":[["P","fixed","고정",10.14],"V = ",["nR","const","상수",10.36],"T"]},
+    {"row":"main","from":10.9,"tokens":[["V/T","hi",null,11.0]," = ",["nR","const","상수"],"/",["P","fixed","고정"]]},
+    {"row":"result","from":11.7,"tokens":["V/T = ",["일정","hi"]],"tone":"result"},
+    {"row":"note","from":11.8,"tone":"note","weight":700,"sparkle":false,"tokens":["n, R은 상수이고 압력 P도 고정이니까"]}
+  ]},
+  {"start_s":19.98,"end_s":22.9,"note":"Pressure law","lines":[
+    {"row":"main","to":21.26,"tokens":["P",["V","fixed","고정",19.98]," = ",["nR","const","상수",20.2],"T"]},
+    {"row":"main","from":21.26,"tokens":[["P/T","hi",null,21.3]," = ",["nR","const","상수"],"/",["V","fixed","고정"]]},
+    {"row":"result","from":21.9,"tokens":["P/T = ",["일정","hi"]],"tone":"result"},
+    {"row":"note","from":22.0,"tone":"note","weight":700,"sparkle":false,"tokens":["n, R은 상수이고 부피 V도 고정이니까"]}
+  ]},
+  {"start_s":22.9,"end_s":26.7,"note":"Avogadro","lines":[
+    {"row":"main","to":24.18,"tokens":[["P","fixed","고정",23.06],"V = n",["R","const","상수",23.6],["T","fixed","고정",23.46]]},
+    {"row":"main","from":24.18,"to":25.48,"tokens":[["V/n","hi",null,24.25]," = ",["R","const","상수"],["T","fixed","고정"],"/",["P","fixed","고정"]]},
+    {"row":"result","from":25.02,"tokens":["V/n = ",["일정","hi"]],"tone":"result"},
+    {"row":"main","from":25.48,"tone":"head","glow":"#ffd36a","tokens":["아보가드로 법칙"]},
+    {"row":"note","from":25.12,"tone":"note","weight":700,"sparkle":false,"tokens":["압력, 온도가 같으면 분자 수에 부피가 비례"]}
+  ]},
+  {"start_s":27.8,"end_s":29.06,"note":"Kinetic energy","lines":[
+    {"row":"main","tokens":["⟨E⟩ = 3/2 k_B ",["T","hi","절대온도",28.76]]},
+    {"row":"note","from":27.9,"tone":"note","weight":700,"sparkle":false,"tokens":["분자 하나의 평균 운동 에너지"]}
+  ]},
+  {"start_s":29.06,"end_s":30.32,"text":"Q = mcΔT","note":"Heat","lines":[
+    {"row":"main","tokens":[["Q","hi","열",29.06]," = ",["m","const","질량",29.18],["c","const","비열",29.44],["ΔT","fixed","온도 변화",29.6]]}
+  ]},
+  {"start_s":30.32,"end_s":31.9,"note":"Work","lines":[
+    {"row":"main","tokens":[["W","hi","한 일",30.8]," = ",["P","const","압력",31.0],["ΔV","fixed","부피 변화",31.2]]},
+    {"row":"note","from":30.4,"tone":"note","weight":700,"sparkle":false,"tokens":["압력이 일정할 때 (등압)"]}
+  ]},
+  {"start_s":31.9,"end_s":35.22,"text":"ΔU = Q − W","note":"First law","lines":[
+    {"row":"main","keepOut":true,"tokens":[["ΔU","hi","내부 에너지 변화",31.9]," = ",["Q","hi","받은 열",32.96]," − ",["W","hi","한 일",33.38]]}
+  ]},
+  {"start_s":35.22,"end_s":37.3,"note":"Isothermal","lines":[
+    {"row":"main","keepIn":true,"keepOut":true,"tokens":[["ΔU","zero","= 0",36.24]," = Q − W"]},
+    {"row":"result","from":36.8,"tokens":[["ΔU = 0","zero"]],"tone":"result"},
+    {"row":"note","from":35.22,"size":64,"tone":"cond","tokens":["등온 (온도 일정)"]}
+  ]},
+  {"start_s":37.3,"end_s":38.76,"note":"Isochoric","lines":[
+    {"row":"main","keepIn":true,"keepOut":true,"tokens":["ΔU = Q − ",["W","zero","= 0",38.08]]},
+    {"row":"result","from":38.26,"tokens":[["W = 0","zero"]],"tone":"result"},
+    {"row":"note","from":37.3,"size":64,"tone":"cond","tokens":["등적 (부피 일정)"]}
+  ]},
+  {"start_s":38.76,"end_s":40.28,"note":"Adiabatic","lines":[
+    {"row":"main","keepIn":true,"keepOut":true,"tokens":["ΔU = ",["Q","zero","= 0",39.36]," − W"]},
+    {"row":"result","from":39.88,"tokens":[["Q = 0","zero"]],"tone":"result"},
+    {"row":"note","from":38.76,"size":64,"tone":"cond","tokens":["단열 (열 출입 없음)"]}
+  ]},
+  {"start_s":40.28,"end_s":41.9,"note":"Adiabatic expansion","lines":[
+    {"row":"main","keepIn":true,"tokens":["ΔU = ",["Q","zero","= 0"]," − ",["W","hi","> 0",40.62]]},
+    {"row":"result","from":41.04,"tokens":[["ΔU < 0","cool"]],"tone":"result"},
+    {"row":"note","from":40.28,"size":64,"tone":"cond","tokens":["단열 팽창하면 온도가 내려가요"]}
+  ]},
+  {"start_s":44.54,"end_s":49.04,"text":"PV = nRT","note":"Definition strip under the sung symbols"},
+  {"start_s":49.04,"end_s":51.84,"kind":"laws","columns":[
+    {"from":49.04,"name":"보일","formula":["PV = ",["일정","hi"]],"cond":"T 고정"},
+    {"from":50.52,"name":"샤를","formula":["V/T = ",["일정","hi"]],"cond":"P 고정"}
+  ]},
+  {"start_s":51.84,"end_s":57.2,"kind":"summary","title":"PV = nRT","stress":52.92,"step":0.2,"fadeOut":56.55,"rows":[
+    ["T 고정","PV = 일정"],
+    ["P 고정","V/T = 일정"],
+    ["V 고정","P/T = 일정"],
+    ["P, T 고정","V/n = 일정"],
+    ["운동 에너지","⟨E⟩ = 3/2 k_B T"],
+    ["열과 일","Q = mcΔT,  W = PΔV"],
+    ["제1법칙","ΔU = Q − W"],
+    ["등온","ΔU = 0"],
+    ["등적","W = 0"],
+    ["단열","Q = 0"]
+  ]}
 ]

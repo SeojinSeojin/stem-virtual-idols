@@ -805,7 +805,194 @@
           "to": {
             "dist": 2.39
           }
-        }
+        },
+        "cuts": [
+          {
+            "t0": 51.84,
+            "t1": 52.71,
+            "cam": {
+              "target": "yul:face",
+              "az": 24,
+              "el": 5,
+              "dist": 1.02,
+              "fov": 30,
+              "shake": 0,
+              "offset": [
+                0.31,
+                -0.02,
+                0
+              ],
+              "to": {
+                "az": 10,
+                "dist": 0.8976000000000001
+              },
+              "p": {
+                "dist": 1.3056,
+                "fov": 36,
+                "offset": [
+                  0,
+                  -0.3,
+                  0
+                ],
+                "to": {
+                  "az": 10,
+                  "dist": 1.1832
+                }
+              }
+            }
+          },
+          {
+            "t0": 52.71,
+            "t1": 53.5,
+            "cam": {
+              "target": "haeon:face",
+              "az": 26,
+              "el": 5,
+              "dist": 1.02,
+              "fov": 30,
+              "shake": 0,
+              "offset": [
+                -0.31,
+                -0.02,
+                0
+              ],
+              "to": {
+                "az": 14,
+                "dist": 0.8976000000000001
+              },
+              "p": {
+                "dist": 1.3056,
+                "fov": 36,
+                "offset": [
+                  0,
+                  -0.3,
+                  0
+                ],
+                "to": {
+                  "az": 14,
+                  "dist": 1.1832
+                }
+              }
+            }
+          },
+          {
+            "t0": 53.5,
+            "t1": 55.05,
+            "cam": {
+              "target": "group:1.54",
+              "az": 0,
+              "el": 4,
+              "dist": 1.22,
+              "fov": 31,
+              "shake": 0,
+              "to": {
+                "dist": 1.14
+              },
+              "p": {
+                "dist": 2.2,
+                "fov": 38,
+                "offset": [
+                  0,
+                  -0.3,
+                  0
+                ],
+                "to": {
+                  "dist": 2.05
+                }
+              }
+            }
+          },
+          {
+            "t0": 55.05,
+            "t1": 55.82,
+            "cam": {
+              "target": "yul:face",
+              "az": -26,
+              "el": 5,
+              "dist": 0.94,
+              "fov": 30,
+              "shake": 0,
+              "offset": [
+                0.31,
+                -0.02,
+                0
+              ],
+              "to": {
+                "az": -36,
+                "dist": 0.8271999999999999
+              },
+              "p": {
+                "dist": 1.2032,
+                "fov": 36,
+                "offset": [
+                  0,
+                  -0.3,
+                  0
+                ],
+                "to": {
+                  "az": -36,
+                  "dist": 1.0903999999999998
+                }
+              }
+            }
+          },
+          {
+            "t0": 55.82,
+            "t1": 56.6,
+            "cam": {
+              "target": "haeon:face",
+              "az": 14,
+              "el": 5,
+              "dist": 0.94,
+              "fov": 30,
+              "shake": 0,
+              "offset": [
+                -0.31,
+                -0.02,
+                0
+              ],
+              "to": {
+                "az": 28,
+                "dist": 0.8271999999999999
+              },
+              "p": {
+                "dist": 1.2032,
+                "fov": 36,
+                "offset": [
+                  0,
+                  -0.3,
+                  0
+                ],
+                "to": {
+                  "az": 28,
+                  "dist": 1.0903999999999998
+                }
+              }
+            }
+          },
+          {
+            "t0": 56.6,
+            "t1": 57.2,
+            "cam": {
+              "target": "group:1.54",
+              "az": 0,
+              "el": 4,
+              "dist": 1.45,
+              "fov": 31,
+              "shake": 0,
+              "to": {
+                "dist": 1.95
+              },
+              "p": {
+                "dist": 2.3,
+                "fov": 38,
+                "to": {
+                  "dist": 2.75
+                }
+              }
+            }
+          }
+        ]
       },
       "sub": "bc",
       "captionLower": false
@@ -939,13 +1126,47 @@
         "pvActing": {
           "action": "inspect",
           "side": 1,
-          "start": 0.36,
-          "hit": 1.02,
-          "hold": 2.13,
-          "end": 3.09
+          "start": 0.05,
+          "hit": 0.35,
+          "hold": 0.85,
+          "end": 1.2
         },
         "pvGroove": 1.0,
-        "look": "haeon"
+        "look": "haeon",
+        "pvFormula": [
+          [
+            6.48,
+            "rest"
+          ],
+          [
+            7.98,
+            "P"
+          ],
+          [
+            8.32,
+            "V"
+          ],
+          [
+            9.25,
+            "rest"
+          ],
+          [
+            10.950000000000001,
+            "V"
+          ],
+          [
+            11.26,
+            "over"
+          ],
+          [
+            11.51,
+            "T"
+          ],
+          [
+            12.25,
+            "rest"
+          ]
+        ]
       },
       {
         "t0": 12.88,
@@ -1161,16 +1382,24 @@
         "pvAccent": {
           "side": 1,
           "run": 27.02,
-          "finish": 27.78
+          "finish": 28.94,
+          "rate": 3.3
         }
       },
       {
         "t0": 27.8,
         "t1": 28.932,
         "move": "pvHold",
-        "face": "soft",
+        "face": "determined",
         "ground": "sw",
-        "pvGroove": 1.0
+        "pvGroove": 0.35,
+        "pvAccent": {
+          "side": 1,
+          "run": 27.02,
+          "finish": 28.94,
+          "rate": 3.3,
+          "from": 26.7
+        }
       },
       {
         "t0": 28.932,
@@ -1234,16 +1463,42 @@
         "move": "pvHold",
         "face": "determined",
         "ground": "sw",
-        "pvActing": {
-          "action": "acknowledge",
-          "side": 1,
-          "start": 0.32,
-          "hit": 0.87,
-          "hold": 1.64,
-          "end": 2.31
-        },
         "pvGroove": 1.0,
-        "look": "haeon"
+        "look": "haeon",
+        "pvFormula": [
+          [
+            31.9,
+            "rest"
+          ],
+          [
+            31.95,
+            "delta"
+          ],
+          [
+            32.400000000000006,
+            "U"
+          ],
+          [
+            32.64,
+            "equals"
+          ],
+          [
+            33.0,
+            "Q"
+          ],
+          [
+            33.22,
+            "minus"
+          ],
+          [
+            33.5,
+            "W"
+          ],
+          [
+            34.47,
+            "rest"
+          ]
+        ]
       },
       {
         "t0": 35.22,
@@ -1251,15 +1506,25 @@
         "move": "pvHold",
         "face": "curious",
         "ground": "sw",
-        "pvActing": {
-          "action": "inspect",
-          "side": 1,
-          "start": 0.06,
-          "hit": 0.53,
-          "hold": 0.93,
-          "end": 1.75
-        },
         "pvGroove": 1.0,
+        "pvFormula": [
+          [
+            35.22,
+            "rest"
+          ],
+          [
+            36.28,
+            "delta"
+          ],
+          [
+            36.720000000000006,
+            "U"
+          ],
+          [
+            36.919999999999995,
+            "zero"
+          ]
+        ],
         "lookAt": [
           0,
           1.25,
@@ -1272,16 +1537,25 @@
         "move": "pvHold",
         "face": "determined",
         "ground": "sw",
-        "pvActing": {
-          "action": "work",
-          "side": 1,
-          "start": 0.03,
-          "hit": 0.38,
-          "hold": 0.79,
-          "end": 1.45
-        },
-        "arms": "pvLatch",
         "pvGroove": 0.76,
+        "pvFormula": [
+          [
+            37.3,
+            "zero"
+          ],
+          [
+            37.42,
+            "rest"
+          ],
+          [
+            38.1,
+            "W"
+          ],
+          [
+            38.36,
+            "zero"
+          ]
+        ],
         "lookAt": [
           0,
           1.25,
@@ -1294,15 +1568,25 @@
         "move": "pvHold",
         "face": "thoughtful",
         "ground": "sw",
-        "pvActing": {
-          "action": "inspect",
-          "side": 1,
-          "start": 0.23,
-          "hit": 0.7,
-          "hold": 1.14,
-          "end": 1.5
-        },
         "pvGroove": 1.0,
+        "pvFormula": [
+          [
+            38.76,
+            "zero"
+          ],
+          [
+            38.88,
+            "rest"
+          ],
+          [
+            39.4,
+            "Q"
+          ],
+          [
+            39.95,
+            "zero"
+          ]
+        ],
         "lookAt": [
           0,
           1.25,
@@ -1520,15 +1804,49 @@
         "face": "thoughtful",
         "ground": "sw",
         "pvActing": {
-          "action": "offer",
+          "action": "acknowledge",
           "side": -1,
-          "start": 2.4,
-          "hit": 3.08,
-          "hold": 4.1,
-          "end": 4.74
+          "start": 2.95,
+          "hit": 3.2,
+          "hold": 3.5,
+          "end": 3.9
         },
         "pvGroove": 1.0,
-        "look": "yul"
+        "look": "yul",
+        "pvFormula": [
+          [
+            6.48,
+            "rest"
+          ],
+          [
+            7.98,
+            "P"
+          ],
+          [
+            8.32,
+            "V"
+          ],
+          [
+            9.25,
+            "rest"
+          ],
+          [
+            10.950000000000001,
+            "V"
+          ],
+          [
+            11.26,
+            "over"
+          ],
+          [
+            11.51,
+            "T"
+          ],
+          [
+            12.25,
+            "rest"
+          ]
+        ]
       },
       {
         "t0": 12.88,
@@ -1758,24 +2076,24 @@
         "pvAccent": {
           "side": -1,
           "run": 27.02,
-          "finish": 27.78
+          "finish": 28.94,
+          "rate": 3.3
         }
       },
       {
         "t0": 27.8,
         "t1": 28.932,
         "move": "pvHold",
-        "face": "proud",
+        "face": "determined",
         "ground": "sw",
-        "pvActing": {
-          "action": "acknowledge",
+        "pvGroove": 0.35,
+        "pvAccent": {
           "side": -1,
-          "start": 0.13,
-          "hit": 0.47,
-          "hold": 0.73,
-          "end": 1.15
-        },
-        "pvGroove": 1.0
+          "run": 27.02,
+          "finish": 28.94,
+          "rate": 3.3,
+          "from": 26.7
+        }
       },
       {
         "t0": 28.932,
@@ -1839,16 +2157,42 @@
         "move": "pvHold",
         "face": "soft",
         "ground": "sw",
-        "pvActing": {
-          "action": "acknowledge",
-          "side": -1,
-          "start": 0.61,
-          "hit": 1.1,
-          "hold": 1.8,
-          "end": 2.52
-        },
         "pvGroove": 1.0,
-        "look": "yul"
+        "look": "yul",
+        "pvFormula": [
+          [
+            31.9,
+            "rest"
+          ],
+          [
+            31.95,
+            "delta"
+          ],
+          [
+            32.400000000000006,
+            "U"
+          ],
+          [
+            32.64,
+            "equals"
+          ],
+          [
+            33.0,
+            "Q"
+          ],
+          [
+            33.22,
+            "minus"
+          ],
+          [
+            33.5,
+            "W"
+          ],
+          [
+            34.47,
+            "rest"
+          ]
+        ]
       },
       {
         "t0": 35.22,
@@ -1856,16 +2200,25 @@
         "move": "pvHold",
         "face": "determined",
         "ground": "sw",
-        "pvActing": {
-          "action": "guide",
-          "side": -1,
-          "start": 0.18,
-          "hit": 0.56,
-          "hold": 1.35,
-          "end": 1.98
-        },
-        "arms": "pvLevel",
         "pvGroove": 1.0,
+        "pvFormula": [
+          [
+            35.22,
+            "rest"
+          ],
+          [
+            36.28,
+            "delta"
+          ],
+          [
+            36.720000000000006,
+            "U"
+          ],
+          [
+            36.919999999999995,
+            "zero"
+          ]
+        ],
         "lookAt": [
           0,
           1.25,
@@ -1878,15 +2231,25 @@
         "move": "pvHold",
         "face": "soft",
         "ground": "sw",
-        "pvActing": {
-          "action": "inspect",
-          "side": -1,
-          "start": 0.22,
-          "hit": 0.64,
-          "hold": 1.03,
-          "end": 1.4
-        },
         "pvGroove": 0.76,
+        "pvFormula": [
+          [
+            37.3,
+            "zero"
+          ],
+          [
+            37.42,
+            "rest"
+          ],
+          [
+            38.1,
+            "W"
+          ],
+          [
+            38.36,
+            "zero"
+          ]
+        ],
         "lookAt": [
           0,
           1.25,
@@ -1899,15 +2262,25 @@
         "move": "pvHold",
         "face": "determined",
         "ground": "sw",
-        "pvActing": {
-          "action": "offer",
-          "side": -1,
-          "start": 0.04,
-          "hit": 0.43,
-          "hold": 0.93,
-          "end": 1.45
-        },
         "pvGroove": 1.0,
+        "pvFormula": [
+          [
+            38.76,
+            "zero"
+          ],
+          [
+            38.88,
+            "rest"
+          ],
+          [
+            39.4,
+            "Q"
+          ],
+          [
+            39.95,
+            "zero"
+          ]
+        ],
         "lookAt": [
           0,
           1.25,
@@ -2201,7 +2574,6 @@
       "t0": 2.76,
       "t1": 6.48,
       "formula": "PV = nRT",
-      "conditions": "P absolute · V volume · n moles · T in kelvin",
       "definitions": [
         3.14,
         3.86,
@@ -2213,98 +2585,600 @@
     {
       "t0": 6.9,
       "t1": 9.36,
-      "formula": "PV = constant",
-      "conditions": "Fixed T and n"
+      "lines": [
+        {
+          "row": "main",
+          "tokens": [
+            [
+              "PV",
+              "hi",
+              null,
+              8.0
+            ],
+            " = ",
+            [
+              "nR",
+              "const",
+              "상수",
+              7.12
+            ],
+            [
+              "T",
+              "fixed",
+              "고정",
+              6.9
+            ]
+          ]
+        },
+        {
+          "row": "result",
+          "from": 8.64,
+          "tokens": [
+            "PV = ",
+            [
+              "일정",
+              "hi"
+            ]
+          ],
+          "tone": "result"
+        },
+        {
+          "row": "note",
+          "from": 8.74,
+          "tone": "note",
+          "weight": 700,
+          "sparkle": false,
+          "tokens": [
+            "n, R은 상수이고 온도 T도 고정이니까"
+          ]
+        }
+      ]
     },
     {
       "t0": 10.14,
       "t1": 12.88,
-      "formula": "V/T = constant",
-      "conditions": "Fixed P and n"
-    },
-    {
-      "t0": 13.32,
-      "t1": 16.14,
-      "formula": "V → V/2 · P → 2P",
-      "conditions": "Fixed T and n · Same particles, more wall hits"
-    },
-    {
-      "t0": 16.94,
-      "t1": 19.48,
-      "formula": "300 K → 600 K · V → 2V",
-      "conditions": "Fixed P and n · Free loaded piston"
+      "lines": [
+        {
+          "row": "main",
+          "to": 10.9,
+          "tokens": [
+            [
+              "P",
+              "fixed",
+              "고정",
+              10.14
+            ],
+            "V = ",
+            [
+              "nR",
+              "const",
+              "상수",
+              10.36
+            ],
+            "T"
+          ]
+        },
+        {
+          "row": "main",
+          "from": 10.9,
+          "tokens": [
+            [
+              "V/T",
+              "hi",
+              null,
+              11.0
+            ],
+            " = ",
+            [
+              "nR",
+              "const",
+              "상수"
+            ],
+            "/",
+            [
+              "P",
+              "fixed",
+              "고정"
+            ]
+          ]
+        },
+        {
+          "row": "result",
+          "from": 11.7,
+          "tokens": [
+            "V/T = ",
+            [
+              "일정",
+              "hi"
+            ]
+          ],
+          "tone": "result"
+        },
+        {
+          "row": "note",
+          "from": 11.8,
+          "tone": "note",
+          "weight": 700,
+          "sparkle": false,
+          "tokens": [
+            "n, R은 상수이고 압력 P도 고정이니까"
+          ]
+        }
+      ]
     },
     {
       "t0": 19.98,
       "t1": 22.9,
-      "formula": "P/T = constant",
-      "conditions": "Fixed V and n · 300 K → 600 K · P → 2P"
+      "lines": [
+        {
+          "row": "main",
+          "to": 21.26,
+          "tokens": [
+            "P",
+            [
+              "V",
+              "fixed",
+              "고정",
+              19.98
+            ],
+            " = ",
+            [
+              "nR",
+              "const",
+              "상수",
+              20.2
+            ],
+            "T"
+          ]
+        },
+        {
+          "row": "main",
+          "from": 21.26,
+          "tokens": [
+            [
+              "P/T",
+              "hi",
+              null,
+              21.3
+            ],
+            " = ",
+            [
+              "nR",
+              "const",
+              "상수"
+            ],
+            "/",
+            [
+              "V",
+              "fixed",
+              "고정"
+            ]
+          ]
+        },
+        {
+          "row": "result",
+          "from": 21.9,
+          "tokens": [
+            "P/T = ",
+            [
+              "일정",
+              "hi"
+            ]
+          ],
+          "tone": "result"
+        },
+        {
+          "row": "note",
+          "from": 22.0,
+          "tone": "note",
+          "weight": 700,
+          "sparkle": false,
+          "tokens": [
+            "n, R은 상수이고 부피 V도 고정이니까"
+          ]
+        }
+      ]
     },
     {
-      "t0": 23.82,
-      "t1": 24.68,
-      "formula": "n → 2n",
-      "conditions": "Fixed P and T"
-    },
-    {
-      "t0": 24.68,
+      "t0": 22.9,
       "t1": 26.7,
-      "formula": "V/n = constant · V → 2V",
-      "conditions": "Fixed P and T · Same particle density"
+      "lines": [
+        {
+          "row": "main",
+          "to": 24.18,
+          "tokens": [
+            [
+              "P",
+              "fixed",
+              "고정",
+              23.06
+            ],
+            "V = n",
+            [
+              "R",
+              "const",
+              "상수",
+              23.6
+            ],
+            [
+              "T",
+              "fixed",
+              "고정",
+              23.46
+            ]
+          ]
+        },
+        {
+          "row": "main",
+          "from": 24.18,
+          "to": 25.48,
+          "tokens": [
+            [
+              "V/n",
+              "hi",
+              null,
+              24.25
+            ],
+            " = ",
+            [
+              "R",
+              "const",
+              "상수"
+            ],
+            [
+              "T",
+              "fixed",
+              "고정"
+            ],
+            "/",
+            [
+              "P",
+              "fixed",
+              "고정"
+            ]
+          ]
+        },
+        {
+          "row": "result",
+          "from": 25.02,
+          "tokens": [
+            "V/n = ",
+            [
+              "일정",
+              "hi"
+            ]
+          ],
+          "tone": "result"
+        },
+        {
+          "row": "main",
+          "from": 25.48,
+          "tone": "head",
+          "glow": "#ffd36a",
+          "tokens": [
+            "아보가드로 법칙"
+          ]
+        },
+        {
+          "row": "note",
+          "from": 25.12,
+          "tone": "note",
+          "weight": 700,
+          "sparkle": false,
+          "tokens": [
+            "압력, 온도가 같으면 분자 수에 부피가 비례"
+          ]
+        }
+      ]
     },
     {
       "t0": 27.8,
       "t1": 29.06,
-      "formula": "⟨Eₜᵣ⟩ = 3/2 k_B T",
-      "conditions": "Average translational kinetic energy"
+      "lines": [
+        {
+          "row": "main",
+          "tokens": [
+            "⟨E⟩ = 3/2 k_B ",
+            [
+              "T",
+              "hi",
+              "절대온도",
+              28.76
+            ]
+          ]
+        },
+        {
+          "row": "note",
+          "from": 27.9,
+          "tone": "note",
+          "weight": 700,
+          "sparkle": false,
+          "tokens": [
+            "분자 하나의 평균 운동 에너지"
+          ]
+        }
+      ]
     },
     {
       "t0": 29.06,
       "t1": 30.32,
-      "formula": "Q = mcΔT",
-      "conditions": "Fixed mass · Single phase · Constant P and cₚ"
+      "lines": [
+        {
+          "row": "main",
+          "tokens": [
+            [
+              "Q",
+              "hi",
+              "열",
+              29.06
+            ],
+            " = ",
+            [
+              "m",
+              "const",
+              "질량",
+              29.18
+            ],
+            [
+              "c",
+              "const",
+              "비열",
+              29.44
+            ],
+            [
+              "ΔT",
+              "fixed",
+              "온도 변화",
+              29.6
+            ]
+          ]
+        }
+      ],
+      "formula": "Q = mcΔT"
     },
     {
       "t0": 30.32,
       "t1": 31.9,
-      "formula": "W = PΔV",
-      "conditions": "Constant absolute P = Pₑₓₜ · Expansion does positive work"
+      "lines": [
+        {
+          "row": "main",
+          "tokens": [
+            [
+              "W",
+              "hi",
+              "한 일",
+              30.8
+            ],
+            " = ",
+            [
+              "P",
+              "const",
+              "압력",
+              31.0
+            ],
+            [
+              "ΔV",
+              "fixed",
+              "부피 변화",
+              31.2
+            ]
+          ]
+        },
+        {
+          "row": "note",
+          "from": 30.4,
+          "tone": "note",
+          "weight": 700,
+          "sparkle": false,
+          "tokens": [
+            "압력이 일정할 때 (등압)"
+          ]
+        }
+      ]
     },
     {
       "t0": 31.9,
       "t1": 35.22,
-      "formula": "ΔU = Q − W",
-      "conditions": "Heat in 5 · Work out 2 · Internal energy gain 3"
+      "lines": [
+        {
+          "row": "main",
+          "keepOut": true,
+          "tokens": [
+            [
+              "ΔU",
+              "hi",
+              "내부 에너지 변화",
+              31.9
+            ],
+            " = ",
+            [
+              "Q",
+              "hi",
+              "받은 열",
+              32.96
+            ],
+            " − ",
+            [
+              "W",
+              "hi",
+              "한 일",
+              33.38
+            ]
+          ]
+        }
+      ],
+      "formula": "ΔU = Q − W"
     },
     {
       "t0": 35.22,
       "t1": 37.3,
-      "formula": "ΔU = 0",
-      "conditions": "Isothermal ideal gas · Q = W"
+      "lines": [
+        {
+          "row": "main",
+          "keepIn": true,
+          "keepOut": true,
+          "tokens": [
+            [
+              "ΔU",
+              "zero",
+              "= 0",
+              36.24
+            ],
+            " = Q − W"
+          ]
+        },
+        {
+          "row": "result",
+          "from": 36.8,
+          "tokens": [
+            [
+              "ΔU = 0",
+              "zero"
+            ]
+          ],
+          "tone": "result"
+        },
+        {
+          "row": "note",
+          "from": 35.22,
+          "size": 64,
+          "tone": "cond",
+          "tokens": [
+            "등온 (온도 일정)"
+          ]
+        }
+      ]
     },
     {
       "t0": 37.3,
       "t1": 38.76,
-      "formula": "W = 0",
-      "conditions": "Isochoric · Fixed V"
+      "lines": [
+        {
+          "row": "main",
+          "keepIn": true,
+          "keepOut": true,
+          "tokens": [
+            "ΔU = Q − ",
+            [
+              "W",
+              "zero",
+              "= 0",
+              38.08
+            ]
+          ]
+        },
+        {
+          "row": "result",
+          "from": 38.26,
+          "tokens": [
+            [
+              "W = 0",
+              "zero"
+            ]
+          ],
+          "tone": "result"
+        },
+        {
+          "row": "note",
+          "from": 37.3,
+          "size": 64,
+          "tone": "cond",
+          "tokens": [
+            "등적 (부피 일정)"
+          ]
+        }
+      ]
     },
     {
       "t0": 38.76,
       "t1": 40.28,
-      "formula": "Q = 0",
-      "conditions": "Adiabatic · Insulated chamber"
+      "lines": [
+        {
+          "row": "main",
+          "keepIn": true,
+          "keepOut": true,
+          "tokens": [
+            "ΔU = ",
+            [
+              "Q",
+              "zero",
+              "= 0",
+              39.36
+            ],
+            " − W"
+          ]
+        },
+        {
+          "row": "result",
+          "from": 39.88,
+          "tokens": [
+            [
+              "Q = 0",
+              "zero"
+            ]
+          ],
+          "tone": "result"
+        },
+        {
+          "row": "note",
+          "from": 38.76,
+          "size": 64,
+          "tone": "cond",
+          "tokens": [
+            "단열 (열 출입 없음)"
+          ]
+        }
+      ]
     },
     {
       "t0": 40.28,
       "t1": 41.9,
-      "formula": "W > 0 · ΔU < 0 · T falls",
-      "conditions": "Insulated gas expands against a load"
+      "lines": [
+        {
+          "row": "main",
+          "keepIn": true,
+          "tokens": [
+            "ΔU = ",
+            [
+              "Q",
+              "zero",
+              "= 0"
+            ],
+            " − ",
+            [
+              "W",
+              "hi",
+              "> 0",
+              40.62
+            ]
+          ]
+        },
+        {
+          "row": "result",
+          "from": 41.04,
+          "tokens": [
+            [
+              "ΔU < 0",
+              "cool"
+            ]
+          ],
+          "tone": "result"
+        },
+        {
+          "row": "note",
+          "from": 40.28,
+          "size": 64,
+          "tone": "cond",
+          "tokens": [
+            "단열 팽창하면 온도가 내려가요"
+          ]
+        }
+      ]
     },
     {
       "t0": 44.54,
       "t1": 49.04,
       "formula": "PV = nRT",
-      "conditions": "P absolute · V volume · n moles · T in kelvin",
       "definitions": [
         46.06,
         46.86,
@@ -2316,8 +3190,84 @@
     {
       "t0": 49.04,
       "t1": 51.84,
-      "formula": "Boyle · P ∝ 1/V     Charles · V ∝ T",
-      "conditions": "Boyle: fixed T, n · Charles: fixed P, n"
+      "kind": "laws",
+      "columns": [
+        {
+          "from": 49.04,
+          "name": "보일",
+          "formula": [
+            "PV = ",
+            [
+              "일정",
+              "hi"
+            ]
+          ],
+          "cond": "T 고정"
+        },
+        {
+          "from": 50.52,
+          "name": "샤를",
+          "formula": [
+            "V/T = ",
+            [
+              "일정",
+              "hi"
+            ]
+          ],
+          "cond": "P 고정"
+        }
+      ]
+    },
+    {
+      "t0": 51.84,
+      "t1": 57.2,
+      "kind": "summary",
+      "title": "PV = nRT",
+      "stress": 52.92,
+      "step": 0.2,
+      "fadeOut": 56.55,
+      "rows": [
+        [
+          "T 고정",
+          "PV = 일정"
+        ],
+        [
+          "P 고정",
+          "V/T = 일정"
+        ],
+        [
+          "V 고정",
+          "P/T = 일정"
+        ],
+        [
+          "P, T 고정",
+          "V/n = 일정"
+        ],
+        [
+          "운동 에너지",
+          "⟨E⟩ = 3/2 k_B T"
+        ],
+        [
+          "열과 일",
+          "Q = mcΔT,  W = PΔV"
+        ],
+        [
+          "제1법칙",
+          "ΔU = Q − W"
+        ],
+        [
+          "등온",
+          "ΔU = 0"
+        ],
+        [
+          "등적",
+          "W = 0"
+        ],
+        [
+          "단열",
+          "Q = 0"
+        ]
+      ]
     }
   ]
 }

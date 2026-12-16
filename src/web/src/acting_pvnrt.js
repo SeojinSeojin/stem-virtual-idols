@@ -101,9 +101,52 @@ const formulaShapes = {
   W: [[-.085, .02, .49], [.085, .02, .49], peace, peace, downL, downR],
   P: [...letters[0], [.64,-.22,-.12], downR],
   V: [...letters[1], downL, downR],
+  // Owner 2026-12-15 additions. U: parallel upright forearms, palms facing.
+  U: [[-.035, -.10, .47], [.035, -.10, .47], open, open, downL, downR],
+  equals: [...letters[2], flatL, flatR],
+  // One forearm across the chest; the other hand drops to the hip.
+  minus: [[-.21, -.09, .58], [-.03, -.46, .50], open, soft, flatL, downR],
+  over: [[-.22, .03, .58], [-.03, -.46, .50], open, soft, flatL, downR],
+  // Level ring of both arms in front of the chest.
+  zero: [[-.15, -.02, .52], [.15, -.02, .52], cup, cup, [.75, -.55, -.15], [-.75, -.55, -.15]],
 };
 
+// Steps that include "rest" enter from and return to the groove.
+function softFormula(pose, steps, t) {
+  const signs = steps.filter(([, symbol]) => symbol !== 'rest');
+  let active = steps[0][1] === 'rest' ? 0 : 1;
+  let shape = formulaShapes[signs[0][1]];
+  let resting = active === 0;
+  for (const [i, [hit, symbol]] of steps.entries()) {
+    if (symbol === 'rest') {
+      if (i > 0) active *= 1 - ramp(t, hit - .05, hit + .30);
+      resting = true;
+      continue;
+    }
+    if (resting) active += (1 - active) * ramp(t, hit - .32, hit - .02);
+    resting = false;
+    const u = ramp(t, hit - .155, hit);
+    shape = shape.map((part, j) => mix(part, formulaShapes[symbol][j], u));
+  }
+  for (const [i, key] of ['hl', 'hr', 'hsL', 'hsR', 'pl', 'pr'].entries()) {
+    pose[key] = mix(pose[key], shape[i], active);
+  }
+  // Entering or leaving a sign, lead the wrists and elbows forward so the
+  // straight blend to a hanging arm never swings the upper arm backward.
+  const arc = Math.sin(Math.PI * active);
+  pose.hl = [pose.hl[0], pose.hl[1], pose.hl[2] + .22 * arc];
+  pose.hr = [pose.hr[0], pose.hr[1], pose.hr[2] + .22 * arc];
+  pose.pl = [pose.pl[0], pose.pl[1], pose.pl[2] + .35 * arc];
+  pose.pr = [pose.pr[0], pose.pr[1], pose.pr[2] + .35 * arc];
+  for (const [hit, symbol] of signs) {
+    // A small knee accent lands each sign.
+    const dip = ramp(t, hit - .14, hit) * (1 - ramp(t, hit, hit + .2));
+    pose.hipY -= (symbol === 'delta' ? .04 : .022) * dip * active;
+  }
+}
+
 function formulaDance(pose, steps, t) {
+  if (steps.some(([, symbol]) => symbol === 'rest')) return softFormula(pose, steps, t);
   const [first, sign] = steps[0];
   const weight = ramp(t, first - .26, first);
   let shape = formulaShapes[sign];
@@ -265,9 +308,14 @@ export function accentLyric(pose, { t, seg }, cue) {
     pose.hipX -= s * .048 * hit;
     pose.hipY -= .038 * Math.sin(Math.PI * hit);
   } else if (run) {
-    // Three alternating high knees with the opposite hand driving forward.
-    const weight = ramp(t, seg.t0, run - .06) * (1 - ramp(t, finish - .15, seg.t1));
-    const step = 3 * clamp((t - (run - .15)) / (finish - run + .15));
+    // Alternating high knees with the opposite hand driving forward. With a
+    // rate the run continues across the cut into the 3/2 k_B T close-up.
+    const begin = cue.from ?? seg.t0;
+    const weight = cue.rate
+      ? ramp(t, begin, Math.max(begin + .05, run - .06)) * (1 - ramp(t, finish - .15, finish))
+      : ramp(t, seg.t0, run - .06) * (1 - ramp(t, finish - .15, seg.t1));
+    const step = cue.rate ? cue.rate * Math.max(0, t - (run - .15))
+      : 3 * clamp((t - (run - .15)) / (finish - run + .15));
     const stride = side * Math.sin(Math.PI * step);
     const lift = stride * stride;
     for (const s of [1, -1]) {

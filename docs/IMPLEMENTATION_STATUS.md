@@ -403,3 +403,38 @@ No master replacement.
 Added native 1080p review mode to the existing chunk renderer and a
 digest-checked cache restore for scene 701f800. See songs/03-pvnrt/RECOVERY.md.
 The frozen inputs matched the recovery archive. No scene or audio changes.
+
+### PV = nRT owner formula review • 2026-12-15
+
+Owner feedback on the formula beats, applied to the generator, HUD, chamber and gestures:
+
+- **Gas laws (6.9–12.9, 19.98–26.7 s).** Bare "PV = constant" and the "Fixed T and n"
+  header are removed. The center shows PV = nRT with constant and fixed symbols tagged
+  상수/고정, rewrites it when the lyric does (V/T = nR/P, P/T = nR/V, V/n = RT/P), then
+  shows "… = 일정" with the reason ("n, R은 상수이고 T도 고정이니까").
+  아보가드로 법칙 replaces the derivation line when the lyric names it.
+- **Compression (12.9–16.1 s).** The V/2 and 2P text is removed. A glowing gas volume
+  shrinks with flaring edges and piston glints, and a dashed ghost keeps the start
+  volume. The squeeze runs to 14.52 s so the close-up shows it moving.
+- **Temperature.** Gas, molecules and the kinetic field run cyan → red as T rises
+  and turn blue in adiabatic cooling. Fading ghost dots trail each molecule, longer at
+  higher T. Speed stays √T. The 300 K → 600 K center text is removed.
+- **Hand signs.** P, V, over, T on the two law lines; Δ, U, =, Q, −, W on the first
+  law; Δ U 0, W 0, Q 0 on the zero conditions (new U, =, −, over and 0 shapes). The
+  run continues through 3/2 k_B T.
+- **Zeros (35.2–41.9 s).** ΔU = Q − W stays in the center with the zero term tagged
+  "= 0". The result (ΔU = 0, W = 0, Q = 0, ΔU < 0) sits under it, with the condition
+  (등온, 등적, 단열) beneath.
+- **Finale (51.84–57.2 s).** Six beat-timed camera cuts (YUL, HAEON, two-shot for the
+  lens point, YUL, HAEON, pull-back) around a centered card listing every formula in
+  the song, condition first. The condition column brightens on 조건부터.
+- **All center formulas.** Colored halo, a light band sweeping across the glyphs,
+  twinkling glints on the text outline (never over a symbol), and a soft dark pool
+  behind for focus.
+
+Inspected 1080p landscape and portrait stills at every changed beat, plus side-camera
+stills of the sign transitions. QA over 1,820 simulated frames matches the previous
+scene: 0 shoulder-behind events, 0 arm limits and 0 camera clamps, with a 134° elbow
+maximum. A first pass showed 28 shoulder-behind frames on the sign release; it was fixed
+with a forward wrist and elbow arc. No 4K master replacement yet; full playback review
+of the new 1080p review encodes is pending with the owner.

@@ -105,7 +105,10 @@ The preview set contains two 640 × 640 beauty stills, independently framed 960 
 
 From the repository root run `python3 -m http.server 8000 --bind 127.0.0.1` and open `http://127.0.0.1:8000/songs/03-pvnrt/review.html`. The page uses the original local MP3, storyboard cut points and synchronized display lyrics. Jump to a shot or switch the aspect ratio during playback. The cut notes show the proposed camera, acting and transition. Studio stills stand in for the performances and the environment boards give the composition plan.
 
-The [equation cues](equation-cues.json) are editorial display windows. The Boyle comparison holds across the chamber insert and reaction cuts. The kinetic-energy formula crosses the stage transition and gives way to the heat equation on the aligned delta syllable. The three zero conditions each get their own clear display window. Formula-only captions appear once on screen.
+The [equation cues](equation-cues.json) are editorial display windows. The Boyle comparison holds across the chamber insert and reaction cuts. The kinetic-energy formula crosses the stage transition and gives way to the heat equation on the aligned delta syllable. The three zero conditions each get their own clear display window. Formula-only captions appear once on screen. After the December 15 owner review each gas law is derived on screen from PV = nRT,
+with constants and fixed variables tagged, and the zero conditions keep ΔU = Q − W in
+the center with the zeroed term marked. The finale summarizes every formula in the song,
+condition first.
 
 ## Production render
 

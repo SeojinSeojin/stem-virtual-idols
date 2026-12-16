@@ -37,6 +37,28 @@ def definition_cuts(words, end):
     return cuts
 
 
+def finale_cuts(pair, start, end):
+    # Owner 2026-12-15: fast face cuts on the beat while the summary holds the center.
+    # Faces sit on the side thirds (landscape) or above the card (portrait).
+    def face(member, az, swing, dist=1.02):
+        side = .31 if member == "yul" else -.31
+        return cam(f"{member}:face", az, 5, dist, 30, shake=0, offset=[side, -.02, 0],
+                   to={"az": az + swing, "dist": dist * .88},
+                   p={"dist": dist * 1.28, "fov": 36, "offset": [0, -.30, 0],
+                      "to": {"az": az + swing, "dist": dist * 1.16}})
+    plan = (
+        (start, 52.71, face("yul", 24, -14)),
+        (52.71, 53.50, face("haeon", 26, -12)),
+        (53.50, 55.05, cam("group:1.54", 0, 4, 1.22, 31, shake=0, to={"dist": 1.14},
+                           p={"dist": 2.2, "fov": 38, "offset": [0, -.30, 0], "to": {"dist": 2.05}})),
+        (55.05, 55.82, face("yul", -26, -10, .94)),
+        (55.82, 56.60, face("haeon", 14, 14, .94)),
+        (56.60, end, cam("group:1.54", 0, 4, 1.45, 31, shake=0, to={"dist": 1.95},
+                         p={"dist": 2.3, "fov": 38, "to": {"dist": 2.75}})),
+    )
+    return [dict(t0=a, t1=b, cam=lens) for a, b, lens in plan]
+
+
 def camera(shot, n):
     featured = shot["featured"].lower()
     paired = featured in ("both", "none")
@@ -122,7 +144,8 @@ ACTIONS = (
 # Each cue has one motivated action, timed in seconds from the shot cut.
 # The two leads' reactions are offset so the eye has a clear subject to follow.
 ACTING = {
-    4: (("inspect", .36, 1.02, 2.13, 3.09), ("offer", 2.40, 3.08, 4.1, 4.74)),
+    # The P, V and V-over-T hand signs take the sung symbols. Act around them.
+    4: (("inspect", .05, .35, .85, 1.2), ("acknowledge", 2.95, 3.2, 3.5, 3.9)),
     5: (("work", .05, .42, 1.12, 1.25), ("recoil", .60, .87, 1.21, 1.54)),
     7: (None, ("acknowledge", .02, .26, .50, .86)),
     8: (("acknowledge", 0, .15, .28, .46), None),
@@ -132,11 +155,6 @@ ACTING = {
     12: (("offer", .03, .31, .68, 1.13), ("inspect", .44, .99, 1.52, 1.92)),
     13: (("inspect", .05, .60, 1.15, 1.75), ("acknowledge", .48, .86, 1.25, 1.94)),
     14: (("guide", .04, .37, .70, 1.10), ("inspect", .10, .44, .72, 1.16)),
-    15: (None, ("acknowledge", .13, .47, .73, 1.15)),
-    18: (("acknowledge", .32, .87, 1.64, 2.31), ("acknowledge", .61, 1.10, 1.80, 2.52)),
-    19: (("inspect", .06, .53, .93, 1.75), ("guide", .18, .56, 1.35, 1.98)),
-    20: (("work", .03, .38, .79, 1.45), ("inspect", .22, .64, 1.03, 1.40)),
-    21: (("inspect", .23, .70, 1.14, 1.50), ("offer", .04, .43, .93, 1.45)),
     22: (("recoil", .38, .61, 1.04, 1.52), ("guide", .12, .45, 1.12, 1.56)),
     24: (("collar", .12, .53, .85, 1.52), ("acknowledge", .12, .51, .83, 1.36)),
     25: (("guide", .30, .75, 1.36, 2.13), ("acknowledge", .61, 1.00, 1.78, 2.35)),
@@ -167,6 +185,27 @@ def main():
         17: [[work["일은"]["start"] - .08, "W"], [work["피"]["start"], "P"],
              [work["델타"]["start"] + .14, "delta"], [work["브이"]["start"] + .04, "V"]],
     }
+    # Owner 2026-12-15: sung letters and numbers are signed with the hands.
+    # A leading "rest" lets the signs enter from, and return to, the groove.
+    boyle, charles = phrase("피 브이 일정"), phrase("브이 over 티")
+    first_law = phrase("델타 유 equals")
+    zero_u, zero_w, zero_q = phrase("델타 유 제로"), phrase("일이 제로"), phrase("출입 제로")
+    formula_steps |= {
+        4: [[6.48, "rest"], [boyle["피"]["start"] - .02, "P"], [boyle["브이"]["start"] + .22, "V"],
+            [boyle["일정"]["end"] + .05, "rest"], [charles["브이"]["start"] + .05, "V"],
+            [charles["over"]["start"] + .08, "over"], [charles["티"]["start"] + .07, "T"],
+            [charles["일정"]["start"] + .55, "rest"]],
+        18: [[31.9, "rest"], [first_law["델타"]["start"] + .05, "delta"], [first_law["유"]["start"] + .06, "U"],
+             [first_law["equals"]["start"] + .10, "equals"], [first_law["큐"]["start"] + .04, "Q"],
+             [first_law["minus"]["start"] + .08, "minus"], [first_law["더블유"]["start"] + .12, "W"],
+             [first_law["더블유"]["end"] + .55, "rest"]],
+        19: [[35.22, "rest"], [zero_u["델타"]["start"] + .04, "delta"], [zero_u["유"]["start"] + .02, "U"],
+             [zero_u["제로"]["start"] + .12, "zero"]],
+        20: [[37.3, "zero"], [37.42, "rest"], [zero_w["일이"]["start"] + .02, "W"],
+             [zero_w["제로"]["start"] + .10, "zero"]],
+        21: [[38.76, "zero"], [38.88, "rest"], [zero_q["열의"]["start"] + .04, "Q"],
+             [zero_q["제로"]["start"] + .07, "zero"]],
+    }
     chants = [line["words"] for line in alignment if "equals" in line["original"]]
     definitions = [line["words"] for line in alignment if "절대온도" in line["original"]]
     accents = {
@@ -174,7 +213,9 @@ def main():
                  reverse=ratio["비율"]["start"], finish=ratio["비율"]["end"]),
         12: dict(two=molecules["두"]["start"], finish=molecules["배"]["end"]),
         13: dict(outside=True, two=volume["두"]["start"], finish=volume["배"]["end"]),
-        14: dict(run=energy["운동"]["start"], finish=energy["에너지"]["end"]),
+        # Owner 2026-12-15: keep running through the 3/2 k_B T formula.
+        14: dict(run=energy["운동"]["start"], finish=energy["티"]["end"], rate=3.3),
+        15: dict(run=energy["운동"]["start"], finish=energy["티"]["end"], rate=3.3, **{"from": 26.7}),
     }
     shots = []
     choreo = {member: [] for member in CAST}
@@ -184,6 +225,8 @@ def main():
                           cam=camera(shot, idx), sub="bc", captionLower=idx in (1, 2, 23)))
         if idx == 3:
             shots[-1]["cam"]["cuts"] = definition_cuts(definitions[0], t1)
+        if idx == 26:
+            shots[-1]["cam"]["cuts"] = finale_cuts(dict(shots[-1]["cam"]), t0, t1)
         for member, action in zip(CAST, ACTIONS[idx - 1], strict=True):
             move, face, *arms = action.split("/")
             segment = dict(t0=t0, t1=t1, move=move, face=face, ground="sw")
@@ -238,7 +281,7 @@ def main():
             segment["pvGroove"] = 1.0
             if segment.get("contact") or segment.get("arms") == "pvPress":
                 segment["pvGroove"] = .38
-            elif idx == 14:
+            elif idx in (14, 15):
                 segment["pvGroove"] = .35  # running already shifts the support foot
             elif idx in (23, 25, 26):
                 segment["pvGroove"] = .67
@@ -252,6 +295,7 @@ def main():
                 segment["look"] = partner
             if idx in formula_steps:
                 segment["pvFormula"] = formula_steps[idx]
+                segment.pop("arms", None)
             if idx in (5, 9, 10, 11, 12, 19, 20, 21, 22):
                 segment["lookAt"] = [0, 1.25, -.25]
             if idx in (3, 24):
@@ -259,10 +303,10 @@ def main():
                 segment["pvDefinitions"] = [w["start"] for w in words_for_shot]
             if idx in accents:
                 segment["pvAccent"] = dict(side=1 if member == "yul" else -1, **accents[idx])
-                if idx in (12, 13, 14):
-                    segment["face"] = "smile" if idx != 14 else "determined"
-                if idx == 14:
-                    segment.pop("pvActing")
+                if idx in (12, 13, 14, 15):
+                    segment["face"] = "smile" if idx < 14 else "determined"
+                if idx in (14, 15):
+                    segment.pop("pvActing", None)
             choreo[member].append(segment)
     cues = {line["id"]: line for line in story["lyrics"]}
     words = {line["line_id"] + 1: line["words"] for line in alignment}
@@ -291,9 +335,14 @@ def main():
     ]
     for orb in orbs:
         orb["from"] = orb.pop("from_")
-    tags = [dict(t0=c["start_s"], t1=c["end_s"], formula=c["text"], conditions=c["conditions"])
-            for c in read("equation-cues.json")]
-    for tag, line in zip((tag for tag in tags if tag["formula"] == "PV = nRT"), definitions, strict=True):
+    tags = []
+    for c in read("equation-cues.json"):
+        tag = dict(t0=c["start_s"], t1=c["end_s"])
+        tag |= {k: v for k, v in c.items() if k not in ("start_s", "end_s", "note", "text")}
+        if "text" in c:
+            tag["formula"] = c["text"]
+        tags.append(tag)
+    for tag, line in zip((tag for tag in tags if tag.get("formula") == "PV = nRT"), definitions, strict=True):
         tag["definitions"] = [w["start"] for w in line]
     timeline = dict(
         world="pvnrt", duration=story["audio"]["decoded_duration_s"], shots=shots, moods=moods,

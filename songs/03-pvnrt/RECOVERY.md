@@ -8,6 +8,12 @@ hip rhythm, alternating definition shots and rap lights. Review P versus R
 legibility and light intensity with the owner before a new 4K export.
 The December 10 masters below predate this edit.
 
+**December 15 owner formula review.** The working tree after `7d05f00` applies the
+owner's formula feedback (derivation tags, glowing formulas, hand signs, heat colors,
+the shrinking gas volume and the finale summary with fast face cuts). See the last
+entry in `docs/IMPLEMENTATION_STATUS.md`. The 701f800 review chunks no longer match:
+render fresh review encodes with `scripts/render_pvnrt.sh {landscape,portrait} review`.
+
 In a fresh Linux workspace with authenticated GitHub CLI access to both
 repositories, run the following. Use Python 3.12 and FFmpeg. The global
 doctor also checks unrelated songs and optional transcription tools.

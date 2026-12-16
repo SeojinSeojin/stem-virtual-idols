@@ -194,6 +194,16 @@ function makeSet(root, kind) {
   }
 }
 
+// Temperature reads as color: cool blue below the start, cyan at the start
+// and red as the gas heats (owner 2026-12-15).
+const COLD = new THREE.Color("#4f86ff"), CALM = new THREE.Color("#7fd6ff"), HOT = new THREE.Color("#ff3b24");
+const PARTICLE = new THREE.Color("#f5bf96"), PARTICLE_HOT = new THREE.Color("#ff7a45").multiplyScalar(1.6);
+export function heatColor(temperature, target = new THREE.Color()) {
+  if (temperature < 1) return target.copy(CALM).lerp(COLD, Math.min(1, (1 - temperature) * 3));
+  return target.copy(CALM).lerp(HOT, Math.min(1, (temperature - 1) * 1.6));
+}
+const heat = (temperature) => Math.min(1, Math.max(0, (temperature - 1) * 1.6));
+
 function randomSequence(seed) {
   return () => {
     seed = (Math.imul(1664525, seed) + 1013904223) >>> 0;
@@ -203,7 +213,8 @@ function randomSequence(seed) {
 
 export function gasState(t) {
   if (t < 12.88) return { volume: 1, temperature: 1, count: 24, mode: "idle" };
-  if (t < 16.14) return { volume: 1 - .5 * ramp(t, 13.20, 14.14), temperature: 1, count: 24, mode: "compression" };
+  // Owner 2026-12-15: the squeeze runs into the chamber close-up so it reads.
+  if (t < 16.14) return { volume: 1 - .5 * ramp(t, 13.20, 14.52), temperature: 1, count: 24, mode: "compression" };
   if (t < 19.48) {
     const temperature = 1 + ramp(t, 16.57, 18.54);
     return { volume: temperature, temperature, count: 24, mode: "heat" };
@@ -301,7 +312,38 @@ function chamber(root) {
     warmFlow.push(mesh(flow, new THREE.OctahedronGeometry(.019), light(GOLD, 1.5)));
     workFlow.push(mesh(flow, new THREE.OctahedronGeometry(.018), light(SILVER, 1.35)));
   }
-  return { shell, glass, piston, linkage, needle, jacket, lock, heater, button, conduit, interior, warmFlow, workFlow };
+  // A glowing gas volume whose height is V, plus a dashed ghost of the start volume.
+  const gas = mesh(shell, new THREE.BoxGeometry(WIDTH - .02, 1, DEPTH - .02).translate(0, .5, 0),
+    new THREE.MeshBasicMaterial({ color: CALM, transparent: true, opacity: .14, depthWrite: false,
+      blending: THREE.AdditiveBlending, toneMapped: false }));
+  const glowEdges = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(WIDTH, 1, DEPTH).translate(0, .5, 0)),
+    new THREE.LineBasicMaterial({ color: CALM, transparent: true, opacity: 0, depthWrite: false, toneMapped: false }));
+  shell.add(glowEdges);
+  const ghostGeo = new THREE.EdgesGeometry(new THREE.BoxGeometry(WIDTH + .012, HEIGHT, DEPTH + .012).translate(0, HEIGHT / 2, 0));
+  const ghost = new THREE.LineSegments(ghostGeo, new THREE.LineDashedMaterial({
+    color: "#f3f7ff", dashSize: .025, gapSize: .018, transparent: true, opacity: .75, depthWrite: false, toneMapped: false }));
+  ghost.computeLineDistances();
+  shell.add(ghost);
+  const glints = new THREE.Group();
+  shell.add(glints);
+  const glintGeo = new THREE.OctahedronGeometry(.016);
+  glintGeo.scale(1, 2.4, 1);
+  for (let i = 0; i < 18; i++) {
+    const g = mesh(glints, glintGeo, light(i % 3 ? "#fff4d6" : "#bfefff", 2.2));
+    const edge = i % 4, u = ((i * .618) % 1) - .5;
+    g.userData.home = edge < 2 ? [u * WIDTH, 0, (edge ? 1 : -1) * DEPTH / 2] : [(edge === 2 ? 1 : -1) * WIDTH / 2, 0, u * DEPTH];
+    g.userData.phase = i * 2.39;
+  }
+  // Motion trails: fading ghost dots at earlier instants of the same path.
+  const trails = new THREE.Group();
+  shell.add(trails);
+  const trailGeo = new THREE.SphereGeometry(.011, 8, 6);
+  const trailMats = [.5, .32, .18, .09].map((opacity) => new THREE.MeshBasicMaterial({
+    color: PARTICLE.clone(), transparent: true, opacity, depthWrite: false, toneMapped: false }));
+  trails.userData.dots = trailMats.map((m) => Array.from({ length: 48 }, () => mesh(trails, trailGeo, m)));
+  trails.userData.mats = trailMats;
+  return { shell, glass, piston, linkage, needle, jacket, lock, heater, button, conduit, interior, warmFlow, workFlow,
+    gas, glowEdges, ghost, glints, trails };
 }
 
 function particles(parent, size) {
@@ -310,7 +352,7 @@ function particles(parent, size) {
   const sample = randomSequence(2048);
   const normal = () => Math.sqrt(-2 * Math.log(sample())) * Math.cos(2 * PI * sample());
   const geometry = new THREE.SphereGeometry(size, 12, 8);
-  const material = new THREE.MeshBasicMaterial({ color: "#f5bf96", toneMapped: false });
+  const material = new THREE.MeshBasicMaterial({ color: PARTICLE.clone(), toneMapped: false });
   return Array.from({ length: 48 }, () => ({
     mesh: mesh(group, geometry, material),
     material,
@@ -404,7 +446,43 @@ export function buildPV(world) {
         item.interior.material.color.set(state.mode === "insulated" ? "#80b7f1" : "#edb17f");
         item.interior.scale.setScalar(Math.sqrt(state.temperature));
         const recent = state.mode === "compression" ? samples[Math.round((t - .10) / step)] : undefined;
-        placeParticles(item.points, phase, [WIDTH - .028, height - .028, DEPTH - .028], [0, height / 2, 0], state.count, recent);
+        const dims = [WIDTH - .028, height - .028, DEPTH - .028];
+        placeParticles(item.points, phase, dims, [0, height / 2, 0], state.count, recent);
+        const hot = heat(state.temperature);
+        const tint = heatColor(state.temperature);
+        item.points[0].material.color.copy(PARTICLE).lerp(PARTICLE_HOT, hot);
+        item.interior.material.color.copy(tint);
+        item.gas.scale.y = height;
+        item.gas.material.color.copy(tint);
+        // Compression: edges flare and glints ride the piston rim as it falls.
+        const squeeze = state.mode === "compression" ? ramp(t, 13.0, 13.25) * (1 - ramp(t, 15.4, 16.1)) : 0;
+        const moving = state.mode === "compression" ? Math.sin(PI * ramp(t, 13.20, 14.52)) : 0;
+        item.gas.material.opacity = .09 + .12 * squeeze + .07 * hot + .04 * Math.abs(1 - state.volume);
+        item.glowEdges.scale.y = height;
+        item.glowEdges.material.color.copy(tint).lerp(new THREE.Color("#ffffff"), .45 * squeeze);
+        item.glowEdges.material.opacity = Math.min(1, .9 * squeeze + .7 * hot
+          + (state.temperature < 1 ? (1 - state.temperature) * 2 : 0));
+        item.ghost.visible = Math.abs(state.volume - 1) > .015;
+        item.ghost.material.opacity = .65 * Math.min(1, Math.abs(state.volume - 1) * 8);
+        item.glints.visible = squeeze > 0;
+        item.glints.children.forEach((g) => {
+          const [x, , z] = g.userData.home;
+          const tw = Math.pow(Math.max(0, Math.sin(t * 9 + g.userData.phase)), 3);
+          g.position.set(x, height + .02, z);
+          g.scale.setScalar((.25 + 1.1 * tw) * squeeze * (.6 + .6 * moving));
+        });
+        // Short tracks show speed: longer and redder as the gas heats.
+        const { dots, mats } = item.trails.userData;
+        dots.forEach((row, k) => {
+          const before = samples[Math.max(0, Math.round((t - .03 * (k + 1)) / step))];
+          mats[k].color.copy(PARTICLE).lerp(PARTICLE_HOT, hot);
+          row.forEach((dot, i) => {
+            const { position, velocity } = item.points[i];
+            dot.visible = i < state.count;
+            if (dot.visible) dot.position.set(...position.map((x, axis) =>
+              [0, height / 2, 0][axis] + (bounce(x + velocity[axis] * before[axis]) - .5) * dims[axis]));
+          });
+        });
         const heating = ["heat", "work", "isothermal", "lock"].includes(state.mode)
           && (key !== "pvLab" || state.mode !== "heat" || state.temperature > 1);
         const doingWork = (state.mode === "work" && t < 34.94)
@@ -431,6 +509,10 @@ export function buildPV(world) {
           const travel = samples[Math.round(t / step)][0] * WIDTH;
           const past = samples[Math.round((t - .11) / step)][0] * WIDTH;
           placeParticles(points, dims.map((d) => travel / d), dims, center, 48);
+          const hot = heat(state.temperature);
+          points[0].material.color.copy(PARTICLE).lerp(PARTICLE_HOT, hot);
+          streaks.material.color.set("#86c4de").lerp(HOT, hot);
+          streaks.material.opacity = .45 + .3 * hot;
           points.forEach(({ mesh, position, velocity }, i) => {
             positions.setXYZ(2 * i, mesh.position.x, mesh.position.y, mesh.position.z);
             positions.setXYZ(2 * i + 1, ...position.map((x, j) =>
