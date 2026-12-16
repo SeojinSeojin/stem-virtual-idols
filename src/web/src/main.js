@@ -595,7 +595,7 @@ function composite(t, info) {
   }
   const cue = cueAt(t);
   const place = (ins && ia > 0.3) ? (teach && !port ? 'br' : 'bc') : (shot.sub || 'bl');
-  if (!S.cfg.noHud) drawSubtitle(ctx, W, H, cue, t, place, S.layout);
+  if (!S.cfg.noHud && !S.cfg.noSubs) drawSubtitle(ctx, W, H, cue, t, place, S.layout);   // noSubs: promo stills with math cards only
   // transitions: flash / fade at shot boundaries
   for (const tr of S.sb.flashes || []) {
     const d = t - tr.t;

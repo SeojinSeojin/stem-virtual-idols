@@ -74,9 +74,10 @@ function mathTile(expr, colorName, glass = true) {
   const g0 = document.createElement('canvas').getContext('2d'); const L = lay(g0, node, size, { color: col, a: 1, w: 800 });
   const W = Math.ceil(Math.max(L.w + 120, glass ? 260 : 120)), H = Math.ceil(L.a + L.d + 110);
   const tex = textTex(`trm|${expr}|${col}|${glass}`, W, H, (c) => {
-    if (glass) { c.fillStyle = 'rgba(16,16,44,0.62)'; c.beginPath(); c.roundRect(6, 6, W - 12, H - 12, 40); c.fill(); c.strokeStyle = col; c.lineWidth = 7; c.shadowColor = col; c.shadowBlur = 22; c.stroke(); c.shadowBlur = 0; }
+    if (glass) { c.fillStyle = 'rgba(14,12,40,0.9)';   // near-opaque ink glass: readable on the pearl-white hall too
+      c.beginPath(); c.roundRect(6, 6, W - 12, H - 12, 40); c.fill(); c.strokeStyle = col; c.lineWidth = 7; c.shadowColor = col; c.shadowBlur = 22; c.stroke(); c.shadowBlur = 0; }
     const L2 = lay(c, node, size, { color: col, a: 1, w: 800, glow: 0.6 }); L2.draw((W - L2.w) / 2, H / 2 + (L2.a - L2.d) / 2);
-    const L3 = lay(c, node, size, { color: 'rgba(255,255,255,0.55)', a: 1, w: 800 }); L3.draw((W - L3.w) / 2, H / 2 + (L3.a - L3.d) / 2);
+    const L3 = lay(c, node, size, { color: 'rgba(255,255,255,0.35)', a: 1, w: 800 }); L3.draw((W - L3.w) / 2, H / 2 + (L3.a - L3.d) / 2);
   });
   return [tex, W / H];
 }
@@ -343,10 +344,10 @@ export function buildTrig(W) {
     if (w.kind !== 'math') return null;
     const [tex, aspect] = mathTile(w.expr ?? w.text, w.color, w.glass !== false);
     const h = w.size || 0.32;
-    const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, toneMapped: false, side: THREE.DoubleSide });
+    const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, toneMapped: false, fog: false, side: THREE.DoubleSide });
     const m = new THREE.Mesh(new THREE.PlaneGeometry(h * aspect, h), mat);
     const g = new THREE.Group(); g.add(m);
-    const hl = halo(TILECOL[w.color] || '#ffffff', h * 2.4, 0.35); hl.position.z = -0.02; g.add(hl); g.userData.halo = hl;
+    const hl = halo(TILECOL[w.color] || '#ffffff', h * 2.4, w.set === 'tr_hall' ? 0.12 : 0.35); hl.position.z = -0.02; g.add(hl); g.userData.halo = hl;
     g.userData.mat = mat; g.userData.base = new THREE.Color(1, 1, 1);
     return g;
   }
