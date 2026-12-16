@@ -36,7 +36,7 @@ const HIPF = [0.36, -0.5, 0.22];
 const POLE = { out: [0.92, -0.25, -0.22], down: [0.3, -0.9, -0.2], back: [0.4, -0.3, -0.9], up: [0.5, 0.5, -0.6], fwd: [0.4, -0.5, 0.6] };
 export const HS = { // finger curls [thumb, index, middle, ring, little]
   relax: [0.25, 0.25, 0.32, 0.38, 0.45], open: [0.0, 0.02, 0.02, 0.04, 0.06], fist: [0.8, 1, 1, 1, 1],
-  point: [0.7, 0, 1, 1, 1], peace: [0.75, 0, 0, 1, 1], soft: [0.15, 0.12, 0.18, 0.24, 0.3], claw: [0.3, 0.55, 0.55, 0.55, 0.55],
+  point: [0.7, 0, 1, 1, 1], peace: [0.75, 0, 0, 1, 1], three: [0.8, 0, 0, 0, 1], soft: [0.15, 0.12, 0.18, 0.24, 0.3], claw: [0.3, 0.55, 0.55, 0.55, 0.55],
 };
 // key helper: k(beat, {l, r, lp, rp, ls, rs, sp, ch, hd, hy, hr, hx, e})
 const k = (b, o) => ({ b, ...o });
@@ -158,6 +158,25 @@ export const ROUTINES = {
       k(5, { l: [0.55, 0.62, 0.45], r: M([0.82, 0.05, 0.5]), ls: 'open', rs: 'open', ch: [-0.06, -0.1, -0.05], hd: [-0.05, -0.1, 0] }),
       k(6, { l: A.OVER, r: M([0.55, 0.62, 0.45]), ls: 'open', rs: 'open', ch: [-0.12, 0, 0], hd: [-0.12, 0, 0] }),
       k(7, { l: A.UP, r: M(A.UP), ls: 'open', rs: 'open', ch: [-0.16, 0, 0], hd: [-0.18, 0, 0], hy: 0.02, e: 'flow' }),
+    ],
+  },
+  // SIGNATURE hook for "UP & DOWN (삼각함수)": sin goes up, cos goes down, tan is the slope between them.
+  // 1 sin hand index up beside the shoulder, 2 it rises up-and-out (UP), 3 the other hand palm-down at the chest,
+  // 4 it presses down-and-out with a knee dip (DOWN), 5 both arms make one diagonal line through the body (the
+  // hypotenuse / slope = tan), 6 the diagonal flips, 7 hands gather into a small triangle in front of the chest,
+  // 8 cute hit: index beside the cheek, head tilt. Partner dances it mirrored (mirror: true) so the duo is symmetric.
+  updown8: {
+    n: 8, travel: [0, 0],
+    steps: [[0, 'R', [-0.3, 0.04]], [2, 'L', [0.3, 0.04]], [4, 'R', [-0.16, 0.18]], [6, 'L', [0.14, 0.18]]],
+    keys: [
+      k(0, { l: HIPF, r: [-0.22, 0.3, 0.46], ls: 'relax', rs: 'point', lp: POLE.out, rp: M(POLE.down), ch: [0, -0.1, 0], hd: [0, -0.1, 0.06], hx: -0.03 }),
+      k(1, { l: HIPF, r: [-0.42, 0.84, 0.3], ls: 'relax', rs: 'point', lp: POLE.out, rp: M(POLE.out), ch: [-0.1, -0.12, -0.04], sp: [-0.04, 0, 0], hd: [-0.16, -0.12, 0.04], hy: 0.0 }),
+      k(2, { l: [0.12, -0.08, 0.62], r: M(A.CHEST), ls: 'open', rs: 'soft', lp: POLE.down, rp: M(POLE.down), ch: [0.04, 0.1, 0], hd: [0.04, 0.1, -0.04], hx: 0.03 }),
+      k(3, { l: [0.5, -0.62, 0.42], r: M(HIPF), ls: 'open', rs: 'relax', lp: POLE.down, rp: M(POLE.out), ch: [0.12, 0.12, 0.04], sp: [0.06, 0, 0], hd: [0.14, 0.1, 0], hy: -0.055 }),
+      k(4, { l: [0.62, -0.55, 0.3], r: [-0.62, 0.62, 0.26], ls: 'open', rs: 'open', lp: POLE.down, rp: M(POLE.down), ch: [-0.04, 0, -0.08], hd: [-0.04, 0, -0.06], hy: -0.03 }),
+      k(5, { l: [0.62, 0.62, 0.26], r: [-0.62, -0.55, 0.3], ls: 'open', rs: 'open', lp: POLE.down, rp: M(POLE.down), ch: [-0.04, 0, 0.08], hd: [-0.04, 0, 0.06], hy: -0.03 }),
+      k(6, { l: [-0.14, -0.16, 0.62], r: M([-0.14, -0.16, 0.62]), ls: 'claw', rs: 'claw', lp: POLE.down, rp: M(POLE.down), ch: [0.08, 0, 0], hd: [0.06, 0, 0], hy: -0.035 }),
+      k(7, { l: HIPF, r: [-0.12, 0.3, 0.42], ls: 'relax', rs: 'point', lp: POLE.out, rp: M(POLE.down), hr: [0, 0, 0.06], hd: [0, 0.1, 0.16], hx: -0.04 }),
     ],
   },
   rap8: {
@@ -454,6 +473,7 @@ const DEFAULT_FACE = {
   shy: 'shy', flustered: [[0, 'flustered'], [1.0, 'shy']], proud: 'proud', relief: 'relieved', amazed: 'amazed', curious: 'curious',
   recover: [[0, 'flustered'], [0.5, 'laugh'], [1.1, 'shy']], react: 'warm', balance: [[0, 'surprised'], [0.9, 'relieved']],
   boardWow: [[0, 'surprised'], [0.9, 'amazed']], boardCheer: 'excited', hwaiting: [[0, 'curious'], [0.5, 'determined']], boardNod: [[0, 'thoughtful'], [0.8, 'proud']], groove8: 'smile', rlexplore8: [[0, 'curious'], [1.6, 'determined'], [2.5, 'bright']], rlreturn8: [[0, 'determined'], [2.0, 'excited']], victory4: 'laugh', wave8: 'smile', sway8: 'soft',
+  updown8: [[0, 'bright'], [1.6, 'cool'], [2.6, 'playful']], count: 'bright', angleArm: 'proud', trace: 'smile', present: 'smile', sinUp: [[0, 'determined'], [0.4, 'excited']], cosDown: [[0, 'cool'], [1.0, 'soft']],
 };
 function evalMove(s, c, ch) {
   const R = ROUTINES[s.move];
@@ -492,6 +512,16 @@ const ARMS = {
   palmup: () => ({ hr: [-0.18, -0.2, 0.55], hsR: HS.open }),
   wait: () => ({ hr: [-0.34, -0.16, 0.6], hsR: HS.open, hl: [0.16, -0.62, 0.2], hsL: HS.soft }),
   catch: () => ({ hl: [0.08, -0.05, 0.55], hr: [-0.08, -0.05, 0.55], hsL: HS.open, hsR: HS.open }),
+  // trig: layered hands (numerator high / denominator low), V-sign "2" by the cheek, index "1", small triangle
+  numer: () => ({ hr: [-0.1, 0.16, 0.62], hsR: HS.open, hl: HIPF, hsL: HS.relax }),
+  denom: () => ({ hl: [0.1, -0.34, 0.58], hsL: HS.open, hr: M(HIPF), hsR: HS.relax }),
+  vsign: () => ({ hr: [-0.16, 0.3, 0.44], hsR: HS.peace, hl: HIPF, hsL: HS.relax }),
+  vsignL: () => ({ hl: [0.16, 0.3, 0.44], hsL: HS.peace, hr: M(HIPF), hsR: HS.relax }),
+  one: () => ({ hr: [-0.1, 0.12, 0.6], hsR: HS.point, hl: HIPF, hsL: HS.relax }),
+  oneL: () => ({ hl: [0.1, 0.12, 0.6], hsL: HS.point, hr: M(HIPF), hsR: HS.relax }),
+  tri: () => ({ hl: [-0.14, -0.12, 0.64], hr: M([-0.14, -0.12, 0.64]), hsL: HS.claw, hsR: HS.claw }),
+  upR: () => ({ hr: [-0.42, 0.84, 0.28], hsR: HS.point, hl: HIPF, hsL: HS.relax }),
+  downL: () => ({ hl: [0.5, -0.62, 0.42], hsL: HS.open, hr: M(HIPF), hsR: HS.relax }),
 };
 const DEF = {
   hl: [0.15, -0.95, 0.05], hr: [-0.15, -0.95, 0.05], pl: [0.6, -0.3, -0.7], pr: [-0.6, -0.3, -0.7],
@@ -588,7 +618,92 @@ function env3(c, rise = 0.35, settle = 0.3) {
   const d = c.seg.t1 - c.seg.t0, lt = c.lt;
   return Math.min(sstep(0, rise, lt), 1 - sstep(d - settle, d, lt));
 }
+// mirror a pose left <-> right (moves authored for the right hand; seg.side === 'L' uses the left)
+function mirrorPose(p) {
+  const o = { ...p };
+  o.hl = M(p.hr); o.hr = M(p.hl); o.pl = M(p.pr); o.pr = M(p.pl); o.hsL = p.hsR; o.hsR = p.hsL;
+  for (const key of ['spine', 'chest', 'neck', 'head', 'hipRot']) if (p[key]) o[key] = [p[key][0], -p[key][1], -p[key][2]];
+  o.hipX = -(p.hipX || 0);
+  return o;
+}
+// piecewise keys [[lt, value], ...] -> index of the active key and the eased blend from the previous one
+function keyAt(keys, lt, d = 0.16) {
+  let i = 0; for (let j = 0; j < keys.length; j++) if (lt >= keys[j][0]) i = j;
+  const u = i === 0 ? sstep(0, d, lt - keys[0][0]) : sstep(0, d, lt - keys[i][0]);
+  return [i, u];
+}
+const COUNT_LV = [[-0.2, 0.04, 0.58], [-0.26, 0.38, 0.48], [-0.3, 0.7, 0.36]]; // right hand: chin, eye, above the head (outside the face)
+const COUNT_HS = [null, HS.point, HS.peace, HS.three];
+const trigMoves = {
+  // finger counting beside the face: seg.counts [[lt, n (1..3), level (0..2)], ...]; rising levels = sin ↑, falling = cos ↓
+  count: (c) => {
+    const ks = c.seg.counts || [[0, 1, 0]];
+    const [i, u] = keyAt(ks, c.lt, 0.12);
+    const prev = ks[Math.max(0, i - 1)], cur = ks[i];
+    const lv = L3(COUNT_LV[prev[2]], COUNT_LV[cur[2]], i === 0 ? 1 : u);
+    const pre = i === 0 ? sstep(0, 0.2, c.lt) : 1;
+    const hr = H3([-0.15, -0.95, 0.05], lv, pre);
+    const lvl = lerp(prev[2], cur[2], i === 0 ? 1 : u);
+    const hit = Math.exp(-Math.max(0, c.lt - cur[0]) * 8);
+    let p = P({ hr, pr: M(POLE.down), hsR: COUNT_HS[cur[1]] || HS.point, hl: HIPF, pl: POLE.out, hsL: HS.relax,
+      head: [-0.06 * lvl + 0.04, -0.12, 0.1 + 0.03 * hit], chest: [-0.03 * lvl, -0.08, 0], spine: [-0.02 * lvl, 0, 0], hipY: -0.05 + 0.025 * lvl - 0.02 * hit, wrist: 0.2, expr: c.seg.expr || { happy: 0.5 } });
+    p = addG(p, groove(c, 0.35));
+    return c.seg.side === 'L' ? mirrorPose(p) : p;
+  },
+  // the arm is the hypotenuse: raised out to the side at θ degrees. seg.angles [[lt, deg], ...]
+  angleArm: (c) => {
+    const ks = c.seg.angles || [[0, 30]];
+    const [i, u] = keyAt(ks, c.lt, 0.18);
+    const d0 = i === 0 ? -60 : ks[i - 1][1], d1 = ks[i][1], deg = lerp(d0, d1, u) * Math.PI / 180;
+    const hr = [-Math.cos(deg) * 0.9, Math.sin(deg) * 0.9, 0.3];
+    let p = P({ hr, pr: M(POLE.down), hsR: HS.open, hl: HIPF, pl: POLE.out, hsL: HS.relax, chest: [0, -0.06, 0.05 * Math.sin(deg)], head: [-0.04, -0.22, 0.06], hipX: 0.03, wrist: 0.05, expr: c.seg.expr || { happy: 0.5 } });
+    p = addG(p, groove(c, 0.3));
+    return c.seg.side === 'L' ? mirrorPose(p) : p;
+  },
+  // follow a triangle side with a pointing hand: seg.path [[x,y,z], [x,y,z]] (world), seg.u [u0, u1] (fraction of the segment)
+  trace: (c) => {
+    const d = c.seg.t1 - c.seg.t0, [u0, u1] = c.seg.u || [0.15, 0.85];
+    const u = smooth((c.lt / d - u0) / (u1 - u0));
+    const [a, b] = c.seg.path; const tgt = L3(a, b, u);
+    const side = c.seg.side || 'R';
+    const tw = turnToward(c, tgt, side);
+    const lift = sstep(0, 0.25, c.lt);
+    const rest = side === 'R' ? [-0.2, -0.5, 0.55] : [0.2, -0.5, 0.55];
+    const hand = H3(rest, tw.v, lift);
+    const p = P({ [side === 'R' ? 'hr' : 'hl']: hand, [side === 'R' ? 'pr' : 'pl']: side === 'R' ? [-0.4, -0.85, -0.2] : [0.4, -0.85, -0.2],
+      [side === 'R' ? 'hl' : 'hr']: side === 'R' ? HIPF : M(HIPF), [side === 'R' ? 'pl' : 'pr']: side === 'R' ? POLE.out : M(POLE.out),
+      [side === 'R' ? 'hsR' : 'hsL']: HS.point, [side === 'R' ? 'hsL' : 'hsR']: HS.relax, ...tw.rot, expr: c.seg.expr || { happy: 0.45 } });
+    return addG(p, groove(c, 0.3));
+  },
+  // open palm presenting toward a world target (softer than point)
+  present: (c) => {
+    const side = c.seg.side || 'R', tw = c.seg.target ? turnToward(c, c.seg.target, side) : { v: side === 'R' ? [-0.55, -0.1, 0.75] : [0.55, -0.1, 0.75], rot: {} };
+    const e = sstep(0, 0.3, c.lt), v = H3(side === 'R' ? [-0.2, -0.85, 0.2] : [0.2, -0.85, 0.2], [tw.v[0] * 0.92, tw.v[1] - 0.12, tw.v[2] * 0.92], e);
+    const p = P({ [side === 'R' ? 'hr' : 'hl']: v, [side === 'R' ? 'hl' : 'hr']: side === 'R' ? HIPF : M(HIPF), [side === 'R' ? 'hsR' : 'hsL']: HS.open, pl: POLE.out, pr: M(POLE.out), ...tw.rot, expr: c.seg.expr || { happy: 0.5 } });
+    return addG(p, groove(c, 0.35));
+  },
+  // "사인은 up": anticipation dip, then the sin hand sweeps up-and-out, chest lifts, eyes follow the hand up
+  sinUp: (c) => {
+    const d = c.seg.t1 - c.seg.t0, a = sstep(0, 0.22, c.lt), r = sstep(0.18, Math.min(0.9, d * 0.6), c.lt);
+    const hr = H3(H3([-0.15, -0.95, 0.05], [-0.18, -0.3, 0.55], a), [-0.42, 0.86, 0.26], r);
+    let p = P({ hr, pr: M(POLE.out), hsR: HS.point, hl: L3(A.DOWN, [0.42, -0.42, 0.42], r), pl: POLE.down, hsL: HS.open,
+      chest: [-0.12 * r, -0.08 * r, -0.04 * r], spine: [-0.05 * r + 0.06 * a * (1 - r), 0, 0], head: [-0.26 * r + 0.08 * a * (1 - r), -0.1 * r, 0.05 * r], hipY: -0.07 * a * (1 - r), expr: c.seg.expr || { happy: 0.7 } });
+    p = addG(p, groove(c, 0.25));
+    return c.seg.side === 'L' ? mirrorPose(p) : p;
+  },
+  // "코사인은 down": the cos hand rises to the shoulder, then presses down-and-out with a slow knee dip; eyes follow
+  // the hand down, then come back to the lens (seg.lookUp: lt when the head returns)
+  cosDown: (c) => {
+    const d = c.seg.t1 - c.seg.t0, a = sstep(0, 0.25, c.lt), r = sstep(0.2, Math.min(1.4, d * 0.6), c.lt), back = sstep(c.seg.lookUp ?? d * 0.75, (c.seg.lookUp ?? d * 0.75) + 0.5, c.lt);
+    const hr = H3(H3([-0.15, -0.95, 0.05], [-0.25, 0.2, 0.5], a), [-0.5, -0.6, 0.42], r);
+    let p = P({ hr, pr: M(POLE.down), hsR: HS.open, hl: L3(A.DOWN, M([-0.32, -0.36, 0.5]).map((v, i) => (i === 0 ? -v : v)), 0.0), pl: POLE.out, hsL: HS.relax,
+      chest: [0.06 * r, -0.06 * r, 0.03 * r], spine: [0.05 * r * (1 - back), 0, 0], head: [(0.22 * r) * (1 - back) - 0.02 * back, -0.08 * r, 0.08 * back], hipY: -0.13 * r, expr: c.seg.expr || { happy: 0.4 } });
+    p = addG(p, groove(c, 0.15));
+    return c.seg.side === 'L' ? mirrorPose(p) : p;
+  },
+};
 export const MOVES = {
+  ...trigMoves,
   // thinking: fist to temple (or chin), head tilts, eyes look up; breathes while holding
   think: (c) => {
     const e = env3(c, 0.45, 0.35), chin = c.seg.chin;

@@ -12,11 +12,13 @@ import * as THREE from 'three';
 import { buildNT } from './props_nt.js';
 import { buildGD } from './props_gd.js';
 import { buildRL } from './props_rl.js';
+import { buildTrig } from './props_trig.js';
 import { NT_PANELS } from './hud_nt.js';
 import { GD_PANELS } from './hud_gd.js';
 import { RL_PANELS } from './hud_rl.js';
+import { TRIG_PANELS, drawTrigCards } from './hud_trig.js';
 
-export const SONG_PANELS = { ...NT_PANELS, ...GD_PANELS, ...RL_PANELS };
+export const SONG_PANELS = { ...NT_PANELS, ...GD_PANELS, ...RL_PANELS, ...TRIG_PANELS };
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const smooth = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
@@ -144,6 +146,7 @@ export class SongWorld {
     if (this.world === 'nexttoken') this.impl = buildNT(this);
     else if (this.world === 'gradient') this.impl = buildGD(this);
     else if (this.world === 'rl') this.impl = buildRL(this);
+    else if (this.world === 'trig') this.impl = buildTrig(this);
     for (const g of Object.values(this.sets)) { g.visible = false; this.root.add(g); }
     // words
     this.words = (sb.words || []).map((w) => ({ ...w, obj: null }));
@@ -159,6 +162,10 @@ export class SongWorld {
   get enabled() { return !!this.impl; }
   owns(setName) { return !!this.sets[setName]; }
   envSet(setName) { return this.envMap[setName]; }
+  // sets that reuse main.js's reflective stage floor instead of drawing their own ground
+  stageFloor(setName) { return !!(this.floorMap && this.floorMap[setName]); }
+  // song-specific 2-D overlay (math cards), drawn by main.js composite() under the subtitles
+  drawHud(ctx, W, H, t, layout) { if (this.world === 'trig') drawTrigCards(ctx, W, H, t, this.sb.mcards, layout); }
   bloomThreshold(setName) { return this.bloomMap[setName]; }
   // terrain under the feet (world x, z) for the active set
   groundAt(x, z) { return this.impl && this.impl.ground ? this.impl.ground(this.active, x, z) : 0; }
@@ -182,6 +189,7 @@ export class SongWorld {
   }
 
   makeWord(w) {
+    if (this.impl && this.impl.makeWord) { const g = this.impl.makeWord(w); if (g) { this.wordRoot.add(g); return g; } }
     const col = SWCOL[w.color] || w.color || SWCOL.amber;
     let tex, aspect, h = w.size || 0.16, additive = false;
     if (w.kind === 'card') { [tex, aspect] = cardTex(w.text, w.sub, col); h = w.size || 0.5; }

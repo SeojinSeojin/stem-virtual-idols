@@ -1,0 +1,17 @@
+{
+ "note": "Curated musical event timeline for UP & DOWN (삼각함수). Measured from the Demucs stems at 0.1-0.2 s resolution (instrumental RMS E, <150 Hz L, >4 kHz H, vocal V; per-song normalised) plus events.py candidates and the forced alignment. 152 BPM, beat 0.395 s, bar 1.58 s. Interpretations are the agent's creative judgment, not ground truth.",
+ "events": [
+  {"t": 0.0, "end": 11.6, "type": "intro_hook", "intensity": 0.35, "note": "sparse airy hook: plucks and pads, no kick or bass (L ~ 0); vocal from 0.34"},
+  {"t": 11.6, "end": 12.9, "type": "build", "note": "hats rise (H 0.4 -> 1.0) and a bass fill under the end of the tangent line"},
+  {"t": 13.2, "type": "drop", "intensity": 0.7, "note": "kick + bass enter (E 0.7, L 0.6) for the counting rap"},
+  {"t": 17.0, "end": 18.3, "type": "pause", "intensity": 0.35, "note": "texture thins (E 0.1-0.3, no kick) under '그 순서를 거꾸로'"},
+  {"t": 18.4, "type": "accent", "note": "kick returns on '이로 나눠'"},
+  {"t": 19.6, "type": "drop", "intensity": 0.6, "note": "final hook entrance (E 0.55, L 0.4); kicks thicken over 21.6-24.6"},
+  {"t": 21.6, "end": 24.8, "type": "build", "note": "four-on-the-floor builds (L every beat from 22.4)"},
+  {"t": 24.8, "type": "drop", "intensity": 0.85, "note": "full energy (E 0.75-0.8, L 1.0) from the identity line"},
+  {"t": 34.4, "end": 36.2, "type": "pause", "intensity": 1.0, "note": "FULL STOP: instrumental silent; '코사인은 down' sung nearly a cappella, 'down' held to ~36.1"},
+  {"t": 36.3, "type": "accent", "note": "final stab 1 of 3 (also 36.6, 36.9); silence from 37.1; file ends 37.36"},
+  {"t": 36.6, "type": "accent", "note": "final stab 2"},
+  {"t": 36.9, "type": "accent", "note": "final stab 3"}
+ ]
+}

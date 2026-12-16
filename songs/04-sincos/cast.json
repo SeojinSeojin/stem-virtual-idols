@@ -1,0 +1,18 @@
+{
+ "song": "04-sincos",
+ "title": "UP & DOWN (삼각함수)",
+ "mode": "female_duo",
+ "members": ["bomi", "seol"],
+ "center": "bomi",
+ "roles": "BOMI owns sine (높이, rose, UP); SEOL owns cosine (밑변, sky blue, DOWN); tangent (gold) is their duet. Line split is an artistic assignment, not singer detection.",
+ "voice_analysis": "pYIN on the Demucs vocal stem (16 kHz): median F0 331 Hz (hook), 275 Hz (melodic rap), 295 Hz (final hook); 0-3.5% of voiced frames below 165 Hz. Consistent with female vocals; pitch cannot establish singer identity or count.",
+ "parts": {"default": ["bomi", "seol"]},
+ "wardrobe": {
+  "default": "stage_dress",
+  "note": "Sparkling pastel idol dresses in each member's colourway (BOMI rose/cream, SEOL cobalt/sky/periwinkle): matches the blue/white/silver/pink brief. Changes land on set-change cuts (renderer enforces cuts).",
+  "changes": [
+   {"t": 12.94, "outfit": "cyber_suit", "why": "counting rap: the special-angle memory hall (sleek geometric suits against the pearl-white set)"},
+   {"t": 19.58, "outfit": "stage_dress", "why": "final hook: back to the sparkling dresses on the UP & DOWN stage"}
+  ]
+ }
+}

@@ -418,7 +418,7 @@ function update(t, dt) {
   S.setName = setName;
   const lightFloor = setName === 'white' || setName === 'pink';
   const swSet = S.songWorld.owns(setName);
-  const ownFloor = swSet || ['classroom', 'garden', 'library', 'theatre', 'prism', 'layers', 'dawn'].includes(setName);
+  const ownFloor = (swSet && !S.songWorld.stageFloor(setName)) || ['classroom', 'garden', 'library', 'theatre', 'prism', 'layers', 'dawn'].includes(setName);
   w.floor.visible = !valley && !lightFloor && !ownFloor; w.net.group.visible = !valley && !['black', 'white', 'classroom', 'garden'].includes(setName) && S.sb.world !== 'attention' && !swSet && S.sb.world !== 'nexttoken' && S.sb.world !== 'gradient';
   S.setP.cove.visible = lightFloor; S.setP.cove.material.color.set(setName === 'pink' ? '#ffd3e6' : '#f4f1f8');
   const gc = V(); Object.values(S.idols).forEach((i) => gc.add(i.root.position)); gc.multiplyScalar(1 / Object.keys(S.idols).length);
@@ -581,7 +581,8 @@ function composite(t, info) {
     const bh = H * 0.11 * smooth(a);
     ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, bh); ctx.fillRect(0, H - bh, W, bh);
   }
-  if (!S.cfg.noHud) for (const ti of [S.sb.title, ...(S.sb.titles || [])]) if (ti) drawTitle(ctx, W, H, t, ti.t0, ti.t1, S.layout, S.sb.titleText);
+  if (!S.cfg.noHud) S.songWorld.drawHud(ctx, W, H, t, S.layout);   // song overlays (math cards), under titles and subtitles
+  if (!S.cfg.noHud) for (const ti of [S.sb.title, ...(S.sb.titles || [])]) if (ti) drawTitle(ctx, W, H, t, ti.t0, ti.t1, S.layout, S.sb.titleText, ti);
   if (!(port && ia > 0.05) && !S.cfg.noHud) drawTag(ctx, W, H, at(S.sb.tags || [], t), t, S.layout);
   if (S.cfg.short) {  // shorts header in the top safe area
     const sc = W / 1080;

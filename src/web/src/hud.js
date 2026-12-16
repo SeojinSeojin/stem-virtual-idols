@@ -91,17 +91,18 @@ export function drawTag(ctx, W, H, tag, t, layout) {
 
 // Opening title: stacked, letter-spaced; sharpens in from a soft blur, holds, then leaves with a gentle
 // scale-up + blur dissolve while the scene emerges.
-export function drawTitle(ctx, W, H, t, t0, t1, layout, text = { en: 'BACKPROPAGATION', ko: '역전파' }) {
+// opt (optional): { y: centre as a fraction of H, inD / outD: entrance / exit seconds, hold: true = no exit (ends on it) }
+export function drawTitle(ctx, W, H, t, t0, t1, layout, text = { en: 'BACKPROPAGATION', ko: '역전파' }, opt = {}) {
   if (t < t0 || t > t1) return;
   const s = layout === 'portrait' ? W / 1080 : H / 1080;
-  const inD = 1.0, outD = 1.1;
-  const ui = clamp((t - t0) / inD), uo = clamp((t - (t1 - outD)) / outD);
+  const inD = opt.inD ?? 1.0, outD = opt.outD ?? 1.1;
+  const ui = clamp((t - t0) / inD), uo = opt.hold ? 0 : clamp((t - (t1 - outD)) / outD);
   const eIn = 1 - Math.pow(1 - ui, 3), eOut = uo * uo;
   const a = eIn * (1 - eOut);
   if (a <= 0.001) return;
   const scale = 1.04 - 0.04 * eIn + 0.07 * eOut;
   const blur = (1 - eIn) * 10 + eOut * 14;
-  const cy = layout === 'portrait' ? H * 0.42 : H * 0.44;
+  const cy = H * ((layout === 'portrait' ? opt.py : opt.y) ?? (layout === 'portrait' ? 0.42 : 0.44));
   ctx.save();
   ctx.globalAlpha = a;
   ctx.translate(W / 2, cy); ctx.scale(scale, scale); ctx.translate(-W / 2, -cy);

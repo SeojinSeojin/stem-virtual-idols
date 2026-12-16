@@ -1,0 +1,8 @@
+{
+ "method": "Curated per docs/SINCOS_DIRECTION.md. The song is only 37.4 s, so the vertical deliverable is the full song (render_full.sh 2160x3840). The windows below are optional extra shorts cut at set changes.",
+ "highlights": [
+  {"id": "sincos-full", "kind": "full", "start": 0.0, "end": 37.36, "duration": 37.36, "label": "Whole song: definitions, special angles, tan = sin/cos, identity, UP & DOWN"},
+  {"id": "sincos-definitions", "kind": "story", "start": 0.0, "end": 12.94, "duration": 12.94, "label": "sin / cos / tan definitions on the crystal stage"},
+  {"id": "sincos-updown", "kind": "chorus", "start": 19.58, "end": 37.36, "duration": 17.78, "label": "tan = sin/cos, sin² + cos² = 1, sine up / cosine down finale"}
+ ]
+}

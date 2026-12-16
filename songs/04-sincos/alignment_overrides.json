@@ -1,0 +1,4 @@
+{
+ "note": "Display-only extension: the last word 'down' is held a cappella until ~36.1 s (vocal stem RMS; the instrumental is silent 34.4-36.2 s). Sung timing in alignment.json is unchanged.",
+ "extend_display": [{"line_id": 11, "display_end": 36.15}]
+}

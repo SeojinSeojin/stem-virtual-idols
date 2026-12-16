@@ -1,0 +1,47 @@
+1
+00:00:00,340 --> 00:00:03,230
+Trig functions: sine, cosine, tangent
+
+2
+00:00:03,280 --> 00:00:06,250
+Sine is the height over the hypotenuse
+
+3
+00:00:06,300 --> 00:00:08,970
+Cosine is the base over the hypotenuse
+
+4
+00:00:09,020 --> 00:00:12,890
+Tangent is the height over the base
+
+5
+00:00:12,940 --> 00:00:14,610
+Thirty, forty-five, sixty degrees
+
+6
+00:00:14,660 --> 00:00:16,630
+Sine goes root one, root two, root three
+
+7
+00:00:16,680 --> 00:00:18,030
+Cosine runs that order in reverse
+
+8
+00:00:18,080 --> 00:00:19,530
+Divide each one by two, that's the rule
+
+9
+00:00:19,580 --> 00:00:22,110
+Sine divided by cosine is tangent
+
+10
+00:00:22,160 --> 00:00:25,330
+Root three over three, one, root three
+
+11
+00:00:25,380 --> 00:00:31,390
+Sine squared plus cosine squared is one
+
+12
+00:00:31,440 --> 00:00:36,150
+In acute angles, sine goes up and cosine goes down
