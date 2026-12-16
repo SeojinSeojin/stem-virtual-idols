@@ -53,3 +53,13 @@ For the landscape key `b727dad4b6` and portrait key `a2f6c1bc1f`, use the revisi
 manifest to restore the 48 s and 56 s chunks from the hook release. Copy the first six
 picture chunks and their logs from the matching academy caches into the new cache
 directories. Re-run the normal wrappers to assemble and verify the revised masters.
+
+### Automatic hook cache recovery
+
+After restoring the song inputs, run `python3 scripts/restore_pvnrt_chunks.py` from
+the repository root. The hook release now contains all 16 archives, including the
+12 reused academy chunks. The script checks the pinned manifest, archive hashes,
+exact picture and log member names, and picture hashes. It places both files in
+the revised cache directories without replacing existing files. A mismatch stops
+recovery. Inspect any conflicting file before moving it aside and retrying.
+This command does not launch a render or assemble a master.
