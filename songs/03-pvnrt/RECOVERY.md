@@ -13,6 +13,10 @@ owner's formula feedback (derivation tags, glowing formulas, hand signs, heat co
 the shrinking gas volume and the finale summary with fast face cuts). See the last
 entry in `docs/IMPLEMENTATION_STATUS.md`. The 701f800 review chunks no longer match:
 render fresh review encodes with `scripts/render_pvnrt.sh {landscape,portrait} review`.
+The [private formula review release](https://github.com/SeojinSeojin/stem-virtual-idols-artifacts/releases/tag/pvnrt-formula-review-573c9b5)
+holds the 1080p review encodes of `573c9b5`, their verification JSON and all 16 picture chunks
+(landscape cache `b17b944165`, portrait cache `bc37639059`). Each chunk tar has the
+repository-relative chunk and its renderer log; check the asset digest before extracting.
 
 In a fresh Linux workspace with authenticated GitHub CLI access to both
 repositories, run the following. Use Python 3.12 and FFmpeg. The global
