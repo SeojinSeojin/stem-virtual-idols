@@ -97,6 +97,59 @@ function verseScenery(root, kind) {
   return hall;
 }
 
+// Narrow shafts of haze behind the performers. The lamps chase in eighth
+// notes, but each bank has a soft decay and the face lights stay constant.
+function rapLights(root, kind) {
+  const rig = new THREE.Group();
+  root.add(rig);
+  const palette = kind === "Stage" ? ["#66f5ff", "#bb93ff", "#57baff"]
+    : kind === "Lab" ? ["#ffd278", "#ff9551", "#ffa87d"] : ["#8edaff", "#c3b3ff", "#83eeff"];
+  const geometry = new THREE.PlaneGeometry(.8, 4.6);
+  geometry.translate(0, 2.3, 0);
+  const lamps = [];
+  for (const side of [-1, 1]) {
+    for (let i = 0; i < 3; i++) {
+      const material = new THREE.ShaderMaterial({
+        uniforms: { tint: { value: new THREE.Color(palette[i]) }, power: { value: 0 } },
+        transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false,
+        vertexShader: `
+          varying vec2 vUv;
+          void main() {
+            vUv = uv;
+            gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.);
+          }`,
+        fragmentShader: `
+          varying vec2 vUv;
+          uniform vec3 tint;
+          uniform float power;
+          void main() {
+            float y = vUv.y;
+            float x = (vUv.x - .5) / (.05 + .38 * y);
+            float beam = exp(-5. * x*x) + .5 * exp(-80. * x*x);
+            float fade = (1. - smoothstep(.42, 1., y)) * (1. - .68*y);
+            gl_FragColor = vec4(tint, beam * fade * power);
+            #include <colorspace_fragment>
+          }`,
+      });
+      const beam = mesh(rig, geometry, material, side * (.82 + .46*i), .06, -1.86 - .32*i);
+      lamps.push({ beam, side, i });
+    }
+  }
+  return (t, beat) => {
+    rig.visible = t >= 12.88 && t < 41.9;
+    if (!rig.visible) return;
+    const envelope = ramp(t, 12.88, 13.08) * (1 - ramp(t, 41.62, 41.9));
+    for (const { beam, side, i } of lamps) {
+      const clock = beat - (side < 0 ? 0 : .5) - i * .12;
+      const phase = clock - Math.floor(clock);
+      const pulse = Math.exp(-5.4 * phase) + .85 * ramp(phase, .84, 1);
+      const sweep = Math.sin(beat * PI / 2 + i * .61);
+      beam.rotation.z = side * (.08 - .14*i + .26 * sweep);
+      beam.material.uniforms.power.value = envelope * (.09 + .85 * pulse);
+    }
+  };
+}
+
 function makeSet(root, kind) {
   const floor = mesh(root, new THREE.CircleGeometry(18, 80), std(kind === "Stage" ? "#181627" : "#253444", .26, .48));
   floor.rotation.x = -PI / 2;
@@ -289,6 +342,7 @@ export function buildPV(world) {
     world.bloomMap[key] = 1.12;
     makeSet(root, kind);
     const item = chamber(root);
+    item.lights = rapLights(root, kind);
     item.points = particles(item.shell, .013);
     chambers[key] = item;
     if (kind === "Molecular") {
@@ -315,9 +369,10 @@ export function buildPV(world) {
   }
 
   return {
-    update(key, t) {
+    update(key, t, { idols }) {
       if (!chambers[key]) return;
       const item = chambers[key];
+      item.lights(t, idols.yul.choreo.beatF(t));
       const { hall, wings, stageCrystal } = world.sets[key].userData;
       hall.visible = t >= 12.88 && t < 41.9 && (t < 26.7 || key === "pvStage");
       wings.visible = !hall.visible;

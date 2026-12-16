@@ -355,3 +355,15 @@ onsets at 41.90, 43.12, 43.86, 44.54, 45.18 and 45.48 s. The forward
 steps continue beneath the signs. Reframed shot 23 to clear the central
 equation and held the T through the cut into the Korean definitions.
 Inspected the six holds and transition samples in both layouts.
+
+### Rap lighting and final chant review
+
+Six local beam fixtures chase the song's recorded beat grid from 12.88
+through 41.90 s. Alternating half-beats pass across the copper, molecular
+and indigo sets with separate colors. The beams sit behind the performers.
+There is no added global exposure modulation or full-screen strobe.
+Inspected samples in both layouts including the piston close-up, high
+knees and formula section. Every-frame scans at 640×360 and 360×640 for
+41.60–46.70 s reported zero coverage hits, camera clamps, arm limits and
+shoulders behind, with peak flexion 125°. The debug scan hides scenery
+and cannot validate lighting. The 4K masters remain the earlier cut.
