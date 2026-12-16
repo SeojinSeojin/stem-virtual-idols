@@ -93,7 +93,7 @@ export function dancePV(pose, { t, b, seg }) {
   pose.spine = pose.spine.slice();
   pose.chest = pose.chest.slice();
   pose.head = pose.head.slice();
-  const opening = seg.pvLetters;
+  const chant = seg.pvLetters;
   // The half-time sway runs across cuts. Add a quick rebound on alternate
   // backbeats and settle only in the last half-second of the outro.
   const phase = Math.PI * b;
@@ -111,14 +111,16 @@ export function dancePV(pose, { t, b, seg }) {
   pose.head[0] += .054 * pulse;
   pose.head[2] -= .074 * Math.cos(phase - .8) * strength;
   const definitions = seg.pvDefinitions;
-  if (!opening && !definitions) return;
+  if (!chant && !definitions) return;
 
   // Each key is [arrival, letter shape]. Keep the same silhouettes on the
   // Korean definitions, with a second T accent on the final sung syllable.
   const keys = [];
-  if (opening) {
-    const [, v, equals, n, r, end] = opening;
-    keys.push([0, 0], [v + .04, 1], [equals - .27, 2], [n + .08, 3], [r + .03, 4], [end + .04, 5]);
+  if (chant) {
+    const [p, v, equals, n, r, end] = chant;
+    // Only the opening needs anticipation for the very short equals syllable.
+    const barsAt = n - equals < .25 ? equals - .27 : equals + .03;
+    keys.push([p, 0], [v + .04, 1], [barsAt, 2], [n + .08, 3], [r + .03, 4], [end + .04, 5]);
   }
   if (definitions) {
     const [p, v, n, temp, tee] = definitions;
@@ -137,8 +139,9 @@ export function dancePV(pose, { t, b, seg }) {
     [left, right] = mix([left, right], bars[index], u);
     shape = shape.map((a, j) => mix(a, letters[index][j], u));
   }
-  const armWeight = opening ? 1 - ramp(t, 5.87, 6.46) : ramp(t, seg.t0, seg.t0 + .22) *
-    (1 - ramp(t, seg.t1 - .29, seg.t1));
+  // Keep the T through the cut. The segment blend carries it straight into P.
+  const armWeight = !definitions ? 1 : chant ? 1 - ramp(t, 5.87, 6.46)
+    : 1 - ramp(t, seg.t1 - .29, seg.t1);
   for (const [i, key] of ['hl', 'hr', 'hsL', 'hsR'].entries()) {
     pose[key] = mix(pose[key], shape[i], armWeight);
   }

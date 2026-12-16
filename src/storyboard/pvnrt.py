@@ -69,6 +69,10 @@ def camera(shot, n):
         az = -8 if featured == "yul" else 8
         return cam([side, 1.36, -.19], az, 8, 2.78, 35, shake=0,
                    p={"target": [side * .24, 1.32, -.26], "dist": 4.02, "fov": 43})
+    if n == 23:
+        # Put the letter signs above the centered lyric as the duet advances.
+        return cam("group:.80", -8, 9, 3.91, 35, shake=0, to={"az": 5, "dist": 3.65},
+                   p={"target": "group:.76", "dist": 4.52, "fov": 44, "to": {"az": 8, "dist": 4.35}})
     if shot["framing"] == "F":
         return cam("group:1.02", -8 if n % 2 else 10, 9, 4.25, 36, shake=0,
                    to={"az": 5}, p={"dist": 4.75, "fov": 44, "to": {"az": 16}})
@@ -129,7 +133,6 @@ ACTING = {
     20: (("work", .03, .38, .79, 1.45), ("inspect", .22, .64, 1.03, 1.40)),
     21: (("inspect", .23, .70, 1.14, 1.50), ("offer", .04, .43, .93, 1.45)),
     22: (("recoil", .38, .61, 1.04, 1.52), ("guide", .12, .45, 1.12, 1.56)),
-    23: (("acknowledge", 1.20, 1.82, 2.49, 3.07), ("acknowledge", 1.63, 2.21, 2.77, 3.47)),
     24: (("collar", .12, .53, .85, 1.52), ("acknowledge", .12, .51, .83, 1.36)),
     25: (("guide", .30, .75, 1.36, 2.13), ("acknowledge", .61, 1.00, 1.78, 2.35)),
     26: (("acknowledge", .04, .46, .84, 1.41), ("acknowledge", .12, .57, .93, 1.55)),
@@ -150,6 +153,7 @@ def main():
     molecules = phrase("분자가 두 배")
     volume = phrase("부피도 두 배")
     energy = phrase("운동 에너지")
+    chants = [line["words"] for line in alignment if "equals" in line["original"]]
     definitions = [line["words"] for line in alignment if "절대온도" in line["original"]]
     accents = {
         11: dict(rise=rise["start"], peak=rise["end"], sweep=ratio["일정한"]["start"],
@@ -228,10 +232,11 @@ def main():
                 segment["pvGroove"] = .67
             elif idx in (5, 6, 9, 11, 16, 17, 20, 22):
                 segment["pvGroove"] = .76
-            if idx <= 3:
-                segment["pvLetters"] = [word["start"] for word in alignment[0]["words"]]
+            if idx <= 3 or idx == 23:
+                chant = chants[0 if idx <= 3 else -1]
+                segment["pvLetters"] = [word["start"] for word in chant]
                 segment["face"] = "proud" if member == "yul" else "smile"
-            if idx in (4, 7, 8, 13, 18, 23):
+            if idx in (4, 7, 8, 13, 18):
                 segment["look"] = partner
             if idx in (5, 9, 10, 11, 12, 16, 17, 19, 20, 21, 22):
                 segment["lookAt"] = [0, 1.25, -.25]

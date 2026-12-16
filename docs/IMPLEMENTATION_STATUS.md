@@ -347,3 +347,11 @@ Both reported zero coverage hits, camera clamps, arm limits and shoulders
 behind, with peak elbow flexion 134°. The academy models have no shorts
 counter. No new 4K master has been rendered. Review excerpts and scan logs
 are stored in the private release `pvnrt-relay-20261215`.
+
+### Final chant dance
+
+The final chant now reuses all six opening shapes with its own recorded
+onsets at 41.90, 43.12, 43.86, 44.54, 45.18 and 45.48 s. The forward
+steps continue beneath the signs. Reframed shot 23 to clear the central
+equation and held the T through the cut into the Korean definitions.
+Inspected the six holds and transition samples in both layouts.
