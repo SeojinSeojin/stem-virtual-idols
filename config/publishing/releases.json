@@ -475,6 +475,50 @@
           2
         ]
       ]
+    },
+    {
+      "id": "under-pressure-pvnrt",
+      "song": "03-pvnrt",
+      "kind": "mv",
+      "version": 1,
+      "release": "under-pressure-pvnrt-final-004d868",
+      "asset": "under-pressure.landscape.mp4",
+      "sha256": "385ff1ca485959f50c63295ae9de044c6fd01061eaf7f9bc4cf3dba876262153",
+      "resolution": [
+        3840,
+        2160
+      ],
+      "caption_srt": {
+        "original": {
+          "path": "songs/03-pvnrt/subtitles-ko.srt",
+          "sha256": "03d9c5cdb7a78beb697b5f9777c3c067a7891f8979a994ba69c8ba50f22f31d1"
+        },
+        "english": {
+          "path": "songs/03-pvnrt/subtitles-en.srt",
+          "sha256": "508f07e5a96fd027e4f24683c68718bb43f7f73a509ec570632426a58fe0737f"
+        }
+      },
+      "thumbnail_asset": {
+        "name": "under-pressure.thumbnail.jpg",
+        "sha256": "7f0848e0b5d2c9265660ed1e448bd9f8d4062715bf5f41e3c3d967163be6bb27"
+      },
+      "frames": [
+        [
+          2.9,
+          "left",
+          4
+        ],
+        [
+          25.9,
+          "left",
+          3
+        ],
+        [
+          53.1,
+          "right",
+          3
+        ]
+      ]
     }
   ],
   "launch_slots": {
