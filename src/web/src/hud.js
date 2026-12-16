@@ -35,6 +35,108 @@ function drawRich(ctx, text, terms, x, y, color, accent) {
 }
 function measureRich(ctx, text) { return ctx.measureText(text).width; }
 
+// PV = nRT chant (owner 2026-12-15: make it catch the eye). Each letter pops
+// and bursts into glints as it is sung; the line carries a gold halo, a light
+// band sweeping across the glyphs and twinkles on its outline.
+function chantStar(ctx, x, y, r) {
+  ctx.beginPath();
+  for (let i = 0; i < 8; i++) {
+    const a = i * Math.PI / 4, d = i % 2 ? r * .22 : r;
+    ctx.lineTo(x + Math.cos(a) * d, y + Math.sin(a) * d);
+  }
+  ctx.closePath(); ctx.fill();
+}
+function drawChant(ctx, text, hits, t, cx, baseline, size, s) {
+  const slots = { 0: 0, 1: 1, 3: 2, 5: 3, 6: 4, 7: 5 };  // character -> sung word
+  const chars = [...text];
+  ctx.font = `800 ${size}px ${FONT}`;
+  const widths = chars.map((c) => ctx.measureText(c).width);
+  const total = widths.reduce((a, b) => a + b, 0);
+  const left = cx - total / 2;
+  const mid = baseline - size * .36;
+  const pulse = .5 + .5 * Math.sin(t * 6.4);
+  ctx.save();
+  ctx.shadowOffsetY = 0;
+  // Warm bloom behind the whole line.
+  const halo = ctx.createRadialGradient(cx, mid, 0, cx, mid, total * .62);
+  halo.addColorStop(0, `rgba(255, 196, 110, ${.16 + .05 * pulse})`);
+  halo.addColorStop(1, 'rgba(255, 196, 110, 0)');
+  ctx.fillStyle = halo;
+  ctx.save(); ctx.translate(cx, mid); ctx.scale(1, .42); ctx.translate(-cx, -mid);
+  ctx.fillRect(cx - total, mid - total, total * 2, total * 2); ctx.restore();
+  let x = left;
+  const centers = [];
+  chars.forEach((c, i) => {
+    const w = widths[i];
+    centers.push(x + w / 2);
+    if (c === ' ') { x += w; return; }
+    const slot = slots[i];
+    const hit = slot === undefined ? Infinity : hits[slot];
+    const since = t - hit;
+    const sung = since >= 0;
+    const current = sung && (slot === 5 || t < hits[slot + 1]);
+    const pop = sung ? Math.exp(-7 * since) : 0;
+    const k = 1 + .32 * pop;
+    ctx.save();
+    ctx.translate(x + w / 2, baseline - size * .3);
+    ctx.scale(k, k);
+    ctx.translate(-(x + w / 2), -(baseline - size * .3));
+    const color = current ? '#ffd66e' : sung ? '#fff1d2' : '#f4f2ff';
+    ctx.shadowColor = current ? `rgba(255, 196, 90, ${.85 + .15 * pulse})` : `rgba(255, 214, 150, ${sung ? .6 : .35})`;
+    ctx.shadowBlur = size * (current ? .30 + .10 * pulse : .16);
+    ctx.fillStyle = color;
+    ctx.fillText(c, x, baseline);
+    ctx.shadowBlur = 0; ctx.shadowColor = 'transparent';
+    ctx.lineWidth = size * .04; ctx.strokeStyle = 'rgba(6,4,20,.6)';
+    ctx.strokeText(c, x, baseline);
+    ctx.fillText(c, x, baseline);
+    ctx.restore();
+    // Burst of glints flying out from the letter on its beat.
+    if (sung && since < .5) {
+      const u = since / .5;
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.globalAlpha = 1 - u;
+      ctx.fillStyle = '#fff3cf';
+      for (let j = 0; j < 8; j++) {
+        // Fan up and down only, so no glint crosses the neighbouring "=".
+        const a = (j < 4 ? -1 : 1) * Math.PI * (.22 + .56 * (j % 4) / 3);
+        const r = size * (.28 + .55 * Math.sqrt(u));
+        chantStar(ctx, x + w / 2 + Math.cos(a) * r, mid + Math.sin(a) * r * .8, size * .07 * (1 - .5 * u));
+      }
+      ctx.restore();
+    }
+    x += w;
+  });
+  // A light band sweeps across the glyphs.
+  const sweep = ((t * .7) % 1.4) - .2;
+  if (sweep > -.1 && sweep < 1.1) {
+    const band = ctx.createLinearGradient(left, 0, left + total, 0);
+    const at = Math.min(1, Math.max(0, sweep));
+    band.addColorStop(0, 'rgba(255,255,255,0)');
+    band.addColorStop(Math.max(0, at - .08), 'rgba(255,255,255,0)');
+    band.addColorStop(at, 'rgba(255,255,255,.8)');
+    band.addColorStop(Math.min(1, at + .08), 'rgba(255,255,255,0)');
+    band.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = band;
+    ctx.fillText(text, left, baseline);
+  }
+  // Twinkles on the outline of the line, never over a glyph.
+  ctx.globalCompositeOperation = 'lighter';
+  for (let i = 0; i < 9; i++) {
+    const h = (v) => { const q = Math.sin(v * 127.1 + 311.7) * 43758.5453; return q - Math.floor(q); };
+    const tw = Math.pow(Math.max(0, Math.sin(t * (2.4 + 1.5 * h(i + .3)) + 6.28 * h(i + .7))), 5);
+    if (tw < .02) continue;
+    const top = i % 2 === 0;
+    const px = left - size * .15 + h(i) * (total + size * .3);
+    const py = top ? mid - size * .72 : mid + size * .62;
+    ctx.globalAlpha = tw;
+    ctx.fillStyle = i % 3 ? '#fff6dc' : '#cfeeff';
+    chantStar(ctx, px, py, size * (.06 + .04 * h(i + .9)) * (.6 + .4 * tw));
+  }
+  ctx.restore();
+}
+
 export function drawSubtitle(ctx, W, H, cue, t, place = 'bl', layout = 'landscape', lower = false) {
   if (!cue) return;
   const s = layout === 'portrait' ? W / 1080 : H / 1080;
@@ -71,7 +173,8 @@ export function drawSubtitle(ctx, W, H, cue, t, place = 'bl', layout = 'landscap
   const active = chant && cue.words.findLastIndex(word => t >= word.start);
   const terms = chant && active >= 0 ? ['PV=nRT'[active]] : cue.highlight_terms || [];
   f(ctx, 700, s, kSize);
-  drawRich(ctx, ko, terms, place === 'bc' || place === 'tc' || layout === 'portrait' ? (W - kw) / 2 : place === 'br' ? W - margin - kw : x, yK + dy, COL.white, COL.gold);
+  if (chant) drawChant(ctx, ko, cue.words.map((w) => w.start), t, W / 2, yK + dy, kSize * s, s);
+  else drawRich(ctx, ko, terms, place === 'bc' || place === 'tc' || layout === 'portrait' ? (W - kw) / 2 : place === 'br' ? W - margin - kw : x, yK + dy, COL.white, COL.gold);
   f(ctx, 500, s, eSize);
   drawRich(ctx, en, terms, place === 'bc' || place === 'tc' || layout === 'portrait' ? (W - ew) / 2 : place === 'br' ? W - margin - ew : x, yE + dy, 'rgba(235,232,255,0.92)', COL.gold);
   ctx.restore();

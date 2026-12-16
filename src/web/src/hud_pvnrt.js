@@ -230,15 +230,32 @@ function definitionStrip(ctx, width, height, portrait, scale, times, t) {
   ctx.save();
   ctx.textAlign = 'center';
   ctx.globalAlpha = alpha;
+  const starts = { P: times[0], V: v, n, T: temp };
+  const pulse = .5 + .5 * Math.sin(t * 6.4);
   [...'PV=nRT'].forEach((letter, i) => {
     const x = width / 2 + (i - 2.5) * gap;
     const lit = letter === active;
-    const size = (lit ? 114 : 96) * scale;
+    const pop = lit ? Math.exp(-7 * Math.max(0, t - starts[letter])) : 0;
+    const size = (lit ? 114 : 96) * scale * (1 + .25 * pop);
     ctx.font = `800 ${size}px ${FONT}`;
-    ctx.shadowColor = lit ? 'rgba(255, 207, 110, .9)' : 'rgba(255, 232, 194, .5)';
-    ctx.shadowBlur = size * (lit ? .32 : .16);
+    // Two glow passes so the strip reads over bright set lights.
     ctx.fillStyle = lit ? '#ffcf6e' : '#f4f7ff';
+    ctx.shadowColor = lit ? `rgba(255, 196, 90, ${.8 + .2 * pulse})` : 'rgba(255, 226, 180, .55)';
+    ctx.shadowBlur = size * (lit ? .42 + .12 * pulse : .22);
     ctx.fillText(letter, x, y);
+    ctx.shadowBlur = size * (lit ? .16 : .08);
+    ctx.fillText(letter, x, y);
+    ctx.shadowColor = 'transparent';
+    ctx.lineWidth = size * .04;
+    ctx.strokeStyle = 'rgba(6, 4, 20, .6)';
+    ctx.strokeText(letter, x, y);
+    ctx.fillText(letter, x, y);
+    const sweep = ((t * .7 + i * .06) % 1.4) - .2;
+    if (Math.abs(sweep - i / 5) < .12) {
+      ctx.fillStyle = `rgba(255, 255, 255, ${.75 * (1 - Math.abs(sweep - i / 5) / .12)})`;
+      ctx.fillText(letter, x, y);
+    }
+    ctx.fillStyle = lit ? '#ffcf6e' : '#f4f7ff';
     ctx.shadowColor = '#040815';
     ctx.shadowBlur = 10 * scale;
     if (lit) ctx.fillRect(x - gap * .32, y + 10 * scale, gap * .64, 4 * scale);
