@@ -91,7 +91,13 @@ Evidence paths are under `output/01-backpropagation/` and `output/02-attention/`
 - **Deliverables** (`output/04-sincos/`):
   - 720p motion preview `preview.mp4`: watched as frame strips, not at normal speed.
   - Thumbnails ×3 and promo ×12 (V).
-  - 4K masters `full.mp4` / `vertical.mp4`: see the render log entry below once written.
+  - **Masters** (hq, x264 CRF 14 slow / animation, BT.709, original audio muxed with `-c copy` for video; duration 37.367 s vs audio 37.360 s; no black segments):
+    - `full.mp4`: 3840×2160, 97 MB.
+    - `vertical.mp4`: 2160×3840.
+    - Both are backed up to the artifacts release `sincos-20261216` and verified.
+  - **Checked:** contact sheets for both masters (V) and a 1:1 4K close-up of SEOL at 35.8 (lashes, iris, hair edges) (V).
+  - **Vertical v1 rejected:** the cards covered faces at 9.4 / 29.6. The portrait-only (`p`) camera offsets were fixed and the vertical re-rendered. The horizontal master is unaffected: the storyboard diff touched only `p` fields.
+  - **Not done:** neither master has been watched at normal speed with audio by a human.
 
 ### BOMI visual pipeline comparison (2026-12-08, branch experiment/bomi-pipeline; production untouched)
 - Experiment only: no production renderer, asset or song changed. Report: `output/experiments/bomi_pipeline_comparison/REPORT.md`, machine summary `summary.json`, code `experiments/bomi_pipeline/` (`run_all.sh`).

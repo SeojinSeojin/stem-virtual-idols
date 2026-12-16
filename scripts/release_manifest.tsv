@@ -52,3 +52,5 @@ song-inputs-new	04-sincos.audio.mp3	8f9480d604c42cdfc75ce42a3032862cb01863e99b5e
 song-inputs-new	04-sincos.lyrics.txt	f9bafde5c07eba2283d8361bbd1b910d6978c9cfcc3ffd31b251dbe1a098c22b	song	core	original upload (immutable)
 sincos-20261216	sincos-stills-20261216.tar	652ae2b6c1dd964d579f58b61dd34f6b5eb71d0d7a2335fe0aeeedf389b0290d	tar	media	04-sincos thumbnails, promo stills, QA scans, math checklist, subtitles
 sincos-20261216	sincos-preview-720p.mp4	b972ddc439889f0fea1c96d9b50f3cdd68a8b664c674ba7ac04fed56c2b3fa39	file	media	04-sincos 720p motion preview (not a release master)
+sincos-20261216	04-sincos-full-3840x2160.mp4	3e98b3cc0177e8fdf658c59ece5c473894c1fc0a926e36eb35f9acfc90c89292	file	media	04-sincos UP & DOWN horizontal master 3840x2160
+sincos-20261216	04-sincos-vertical-2160x3840.mp4	2093af4e1a0dfbf1c65c3e65933727eeeb8e8867a38532d10c358be3a8239c12	file	media	04-sincos UP & DOWN vertical master 2160x3840
