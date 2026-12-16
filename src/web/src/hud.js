@@ -46,6 +46,12 @@ function chantStar(ctx, x, y, r) {
   }
   ctx.closePath(); ctx.fill();
 }
+// Opaque colour mix: a translucent white overlay leaves the glyph see-through
+// in the composited frame, so the shine brightens each glyph's own fill.
+function whiten(hex, u) {
+  const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+  return `rgb(${c.map((v) => Math.round(v + (255 - v) * u)).join(',')})`;
+}
 function drawChant(ctx, text, hits, t, cx, baseline, size, s) {
   const slots = { 0: 0, 1: 1, 3: 2, 5: 3, 6: 4, 7: 5 };  // character -> sung word
   const chars = [...text];
@@ -55,6 +61,9 @@ function drawChant(ctx, text, hits, t, cx, baseline, size, s) {
   const left = cx - total / 2;
   const mid = baseline - size * .36;
   const pulse = .5 + .5 * Math.sin(t * 6.4);
+  // A light band sweeps across the glyphs.
+  const sweep = ((t * .7) % 1.4) - .2;
+  const shine = (cxChar) => Math.max(0, 1 - Math.abs((cxChar - left) / total - sweep) / .09);
   ctx.save();
   ctx.shadowOffsetY = 0;
   // Warm bloom behind the whole line.
@@ -81,7 +90,7 @@ function drawChant(ctx, text, hits, t, cx, baseline, size, s) {
     ctx.translate(x + w / 2, baseline - size * .3);
     ctx.scale(k, k);
     ctx.translate(-(x + w / 2), -(baseline - size * .3));
-    const color = current ? '#ffd66e' : sung ? '#fff1d2' : '#f4f2ff';
+    const color = whiten(current ? '#ffd66e' : sung ? '#fff1d2' : '#f4f2ff', .9 * shine(x + w / 2));
     ctx.shadowColor = current ? `rgba(255, 196, 90, ${.85 + .15 * pulse})` : `rgba(255, 214, 150, ${sung ? .6 : .35})`;
     ctx.shadowBlur = size * (current ? .30 + .10 * pulse : .16);
     ctx.fillStyle = color;
@@ -108,19 +117,6 @@ function drawChant(ctx, text, hits, t, cx, baseline, size, s) {
     }
     x += w;
   });
-  // A light band sweeps across the glyphs.
-  const sweep = ((t * .7) % 1.4) - .2;
-  if (sweep > -.1 && sweep < 1.1) {
-    const band = ctx.createLinearGradient(left, 0, left + total, 0);
-    const at = Math.min(1, Math.max(0, sweep));
-    band.addColorStop(0, 'rgba(255,255,255,0)');
-    band.addColorStop(Math.max(0, at - .08), 'rgba(255,255,255,0)');
-    band.addColorStop(at, 'rgba(255,255,255,.8)');
-    band.addColorStop(Math.min(1, at + .08), 'rgba(255,255,255,0)');
-    band.addColorStop(1, 'rgba(255,255,255,0)');
-    ctx.fillStyle = band;
-    ctx.fillText(text, left, baseline);
-  }
   // Twinkles on the outline of the line, never over a glyph.
   ctx.globalCompositeOperation = 'lighter';
   for (let i = 0; i < 9; i++) {

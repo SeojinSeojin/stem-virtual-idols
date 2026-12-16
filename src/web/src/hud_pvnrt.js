@@ -13,7 +13,7 @@ const hash = (i) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return
 const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
 function mixColor(a, b, u) {
   const [x, y] = [rgb(a), rgb(b)];
-  return `rgb(${x.map((v, i) => Math.round(v + (y[i] - v) * u)).join(",")})`;
+  return "#" + x.map((v, i) => Math.round(v + (y[i] - v) * u).toString(16).padStart(2, "0")).join("");
 }
 const rgba = (hex, a) => `rgba(${rgb(hex).join(",")},${a})`;
 
@@ -115,12 +115,16 @@ function drawLine(ctx, line, t, cx, y, size, scale, alpha, maxWidth, seed) {
   ctx.globalAlpha = alpha;
   ctx.textAlign = "left";
   ctx.lineJoin = "round";
+  // A light band sweeps across the glyphs, as an opaque brightening of each
+  // glyph's fill (a translucent overlay leaves the glyph see-through).
+  const sweep = ((t * .55 + hash(seed)) % 1.5) - .25;
   let x = left;
   for (const tok of tokens) {
     const width = tok.runs.reduce((s, r) => s + r.width, 0);
     const on = tok.tone ? (tok.at == null ? 1 : smooth((t - tok.at + .12) / .24)) : 0;
     const toneHex = TONES[tok.tone] || base;
-    const color = mixColor(base, toneHex, on);
+    const lit = Math.max(0, 1 - Math.abs((x + width / 2 - left) / total - sweep) / .1);
+    const color = mixColor(mixColor(base, toneHex, on), "#ffffff", .85 * lit);
     const glowHex = tok.tone ? toneHex : (line.glow || base);
     let rx = x;
     for (const run of tok.runs) {
@@ -152,24 +156,6 @@ function drawLine(ctx, line, t, cx, y, size, scale, alpha, maxWidth, seed) {
       ctx.restore();
     }
     x += width;
-  }
-  // A light band sweeps across the glyphs only (gradient fill on the text).
-  const sweep = ((t * .55 + hash(seed)) % 1.5) - .25;
-  const band = ctx.createLinearGradient(left - size, 0, left + total + size, 0);
-  const at = clamp01(sweep);
-  band.addColorStop(0, "rgba(255,255,255,0)");
-  band.addColorStop(Math.max(0, at - .09), "rgba(255,255,255,0)");
-  band.addColorStop(at, "rgba(255,255,255,.85)");
-  band.addColorStop(Math.min(1, at + .09), "rgba(255,255,255,0)");
-  band.addColorStop(1, "rgba(255,255,255,0)");
-  if (sweep > -.1 && sweep < 1.1) {
-    ctx.fillStyle = band;
-    x = left;
-    for (const tok of tokens) for (const run of tok.runs) {
-      ctx.font = run.font;
-      ctx.fillText(run.text, x, baseline + run.dy);
-      x += run.width;
-    }
   }
   ctx.restore();
   if (line.sparkle !== false) {
@@ -238,8 +224,11 @@ function definitionStrip(ctx, width, height, portrait, scale, times, t) {
     const pop = lit ? Math.exp(-7 * Math.max(0, t - starts[letter])) : 0;
     const size = (lit ? 114 : 96) * scale * (1 + .25 * pop);
     ctx.font = `800 ${size}px ${FONT}`;
-    // Two glow passes so the strip reads over bright set lights.
-    ctx.fillStyle = lit ? '#ffcf6e' : '#f4f7ff';
+    // Two glow passes so the strip reads over bright set lights. The sweep
+    // brightens each letter's own fill.
+    const sweep = ((t * .7) % 1.4) - .2;
+    const shine = Math.max(0, 1 - Math.abs(sweep - i / 5) / .12);
+    ctx.fillStyle = mixColor(lit ? '#ffcf6e' : '#f4f7ff', '#ffffff', .85 * shine);
     ctx.shadowColor = lit ? `rgba(255, 196, 90, ${.8 + .2 * pulse})` : 'rgba(255, 226, 180, .55)';
     ctx.shadowBlur = size * (lit ? .42 + .12 * pulse : .22);
     ctx.fillText(letter, x, y);
@@ -250,11 +239,6 @@ function definitionStrip(ctx, width, height, portrait, scale, times, t) {
     ctx.strokeStyle = 'rgba(6, 4, 20, .6)';
     ctx.strokeText(letter, x, y);
     ctx.fillText(letter, x, y);
-    const sweep = ((t * .7 + i * .06) % 1.4) - .2;
-    if (Math.abs(sweep - i / 5) < .12) {
-      ctx.fillStyle = `rgba(255, 255, 255, ${.75 * (1 - Math.abs(sweep - i / 5) / .12)})`;
-      ctx.fillText(letter, x, y);
-    }
     ctx.fillStyle = lit ? '#ffcf6e' : '#f4f7ff';
     ctx.shadowColor = '#040815';
     ctx.shadowBlur = 10 * scale;
