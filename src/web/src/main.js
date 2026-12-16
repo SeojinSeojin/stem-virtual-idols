@@ -308,6 +308,8 @@ function anchor(spec) {
   return V(r.x, r.y + +(part || 1.0), r.z);
 }
 function shotCamera(shot, t) {
+  // Camera-only cuts keep the parent performance and set on their original clocks.
+  if (shot.cam.cuts) shot = at(shot.cam.cuts, t) || shot;
   const u = smooth((t - shot.t0) / (shot.t1 - shot.t0));
   const port = S.layout === 'portrait';
   const c = { ...shot.cam, ...(port && shot.cam.p ? shot.cam.p : {}) };

@@ -18,6 +18,25 @@ def write(path, payload):
     path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
+def definition_cuts(words, end):
+    # The sung 티 sustains the temperature sign. Stay with HAEON for that syllable.
+    pressure, volume, amount, temperature, _ = [word["start"] for word in words]
+    cuts = []
+    for start, stop, member, angle, distance, finish in (
+        (pressure, volume, "yul", 13, 1.91, 1.84),
+        (volume, amount, "haeon", -10, 1.97, 1.97),
+        (amount, temperature, "yul", 6, 1.82, 1.82),
+        (temperature, end, "haeon", -6, 1.93, 1.86),
+    ):
+        lens = cam(f"{member}:1.45", angle, 6, distance, 34, shake=0,
+                   offset=[-.08 if member == "yul" else .22, 0, 0],
+                   to={"dist": finish, "az": angle * .76 if distance != finish else angle},
+                   p={"dist": 2.34, "fov": 39, "offset": [0 if member == "yul" else .065, 0, 0],
+                      "to": {"dist": 2.34 + finish - distance}})
+        cuts.append(dict(t0=start, t1=stop, cam=lens))
+    return cuts
+
+
 def camera(shot, n):
     featured = shot["featured"].lower()
     paired = featured in ("both", "none")
@@ -145,6 +164,8 @@ def main():
         t0, t1 = shot["start_s"], shot["end_s"]
         shots.append(dict(t0=t0, t1=t1, zone="city", set=f"pv{shot['environment']}",
                           cam=camera(shot, idx), sub="bc", captionLower=idx in (1, 2)))
+        if idx == 3:
+            shots[-1]["cam"]["cuts"] = definition_cuts(definitions[0], t1)
         for member, action in zip(CAST, ACTIONS[idx - 1], strict=True):
             move, face, *arms = action.split("/")
             segment = dict(t0=t0, t1=t1, move=move, face=face, ground="sw")

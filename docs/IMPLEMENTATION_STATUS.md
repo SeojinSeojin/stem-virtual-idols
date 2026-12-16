@@ -323,3 +323,11 @@ Inspected the transition from title to definitions at 3.05, 3.10, 3.14,
 45.88, 46.01 and 46.10 s. The Korean symbol guide now fades in directly
 without an intervening header flash. The lyric gesture excerpts at 19.4–27.9 s
 decoded to 255 frames per layout and matched the source PCM excerpt exactly.
+
+### First definition camera relay
+
+The first pressure, volume, amount and absolute-temperature word onsets
+now cut to YUL, HAEON, YUL and HAEON respectively. The temperature shot
+holds through the sung T. Camera-only edits preserve the parent shot clock,
+hand poses and second definition duet. Inspected horizontal and vertical
+framing at the word boundaries. The original 26 performance sections remain.
