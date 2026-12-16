@@ -263,3 +263,18 @@ in shot 25. In shot 26, YUL reaches the lens-directed index point on the aligned
 portrait frame. The edit returns both hands to rest before the final pose. The revision's
 first affected frame is in the 48–56 s chunk. Both layouts reuse the academy master's
 first six chunks. The changed chunks are stored in the private hook choreography release.
+
+### PV = nRT recovery audit, December 15
+
+Recovered the hook release at source `5fa83c4`. All 71 downloaded assets matched
+GitHub digests. Both full decodes matched the archived verification reports,
+including 1,716 frames and the original decoded PCM hash per layout. Regenerated
+the cues and reproduced both hook cache keys. Restored all 16 picture chunks and
+logs with `scripts/restore_pvnrt_chunks.py` and repeated the restore successfully.
+
+Inspected new L40S HQ stills at 53.90 and 54.06 seconds landscape and 53.90
+portrait. Both academy performers loaded. Sampled camera, arm-limit and
+shoulder-behind counters were zero. The landscape subtitles overlap the pointing
+hands at 53.90. Review that overlap in motion before any new release. No visual
+edits or full renders were made. The global doctor still reports missing inputs
+for other songs, other cast assets and the optional analysis environment.
