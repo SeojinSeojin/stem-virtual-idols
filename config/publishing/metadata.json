@@ -494,5 +494,46 @@
       "title": "이상기체방정식 PV=nRT 노래로 1분 만에 외우기 | 보일 법칙 샤를 법칙 아보가드로 법칙",
       "description": "PV=nRT, 처음 배우면 헷갈리죠? 율과 해온의 노래 한 곡이면 1분 만에 외워져요!\n\n✔ 온도(T)가 고정되면 PV가 일정 (보일 법칙)\n✔ 압력(P)이 고정되면 V/T가 일정 (샤를 법칙)\n✔ 부피(V)가 고정되면 P/T가 일정\n✔ 압력과 온도가 같으면 V/n이 일정 (아보가드로 법칙)\n✔ 평균 운동 에너지, Q = mcΔT, W = PΔV, ΔU = Q − W까지\n\n모든 법칙을 이상기체방정식 PV=nRT에서 바로 끌어내니까, 어떤 조건이 고정됐는지만 기억하면 돼요. 기체가 압축되고 뜨거워질 때 분자가 어떻게 움직이는지도 눈으로 확인해 보세요.\n\n00:00 이상기체방정식 PV=nRT\n00:12 보일 법칙, 샤를 법칙, 아보가드로 법칙\n00:26 운동 에너지와 열역학 제1법칙\n00:41 공식 총정리\n\n출연: 율(YUL), 해온(HAEON)\n음악: STEM POP (Suno AI) | 3D 애니메이션: Three.js / VRM\n\n#이상기체방정식 #PVnRT #과학송 #STEMPOP"
     }
+  },
+  "under-pressure-pvnrt-short": {
+    "accent": "#ffe14d",
+    "description": "The ideal gas law PV = nRT in one minute with YUL and HAEON: Boyle's, Charles's and Avogadro's laws, kinetic energy and the first law of thermodynamics, each derived from PV = nRT.\n\nFull music video: https://youtu.be/OzfLQWDBtzU",
+    "hashtags": [
+      "#이상기체방정식",
+      "#PVnRT",
+      "#과학송",
+      "#STEMPOP",
+      "#Shorts"
+    ],
+    "keywords": [
+      "이상기체방정식",
+      "이상 기체 상태 방정식",
+      "PV=nRT",
+      "PV = nRT",
+      "기체 법칙",
+      "보일 법칙",
+      "샤를 법칙",
+      "아보가드로 법칙",
+      "중학교 과학",
+      "과학 노래",
+      "공식 암기송",
+      "ideal gas law",
+      "Boyle's law",
+      "Charles's law",
+      "Avogadro's law",
+      "first law of thermodynamics",
+      "K-pop study song"
+    ],
+    "ko": {
+      "title": "이상기체방정식 PV=nRT 1분 암기송 | 보일·샤를·아보가드로 법칙 #Shorts",
+      "description": "PV=nRT, 율과 해온의 노래 한 곡이면 1분 만에 외워져요!\n\n✔ 보일 법칙 · 샤를 법칙 · 아보가드로 법칙\n✔ 평균 운동 에너지, Q = mcΔT, W = PΔV, ΔU = Q − W\n\n전체 뮤직비디오: https://youtu.be/OzfLQWDBtzU\n\n출연: 율(YUL), 해온(HAEON)\n음악: STEM POP (Suno AI) | 3D 애니메이션: Three.js / VRM\n\n#이상기체방정식 #PVnRT #과학송 #STEMPOP #Shorts"
+    },
+    "made_for_kids": false,
+    "members": [
+      "YUL",
+      "HAEON"
+    ],
+    "thumbnail": "PV = nRT",
+    "title": "Ideal Gas Law PV = nRT in 1 Minute | Boyle's, Charles's & Avogadro's Laws #Shorts"
   }
 }
