@@ -58,7 +58,7 @@ export function drawSubtitle(ctx, W, H, cue, t, place = 'bl', layout = 'landscap
   yE = bottom; yK = bottom - eSize * s * 1.45;
   if (place === 'tc') { yK = (layout === 'portrait' ? 330 : 120) * s; yE = yK + eSize * s * 1.45; }
   if (!en) yK = place === 'tc' ? yK : yE;
-  if (equation) yK = H * (lower || cue.start === 0 ? .555 : .5) + kSize * s * .36;
+  if (equation) yK = H * (lower && cue.start > 0 ? (portrait ? .615 : .565) : .555) + kSize * s * .36;
   if (place === 'bc' || place === 'tc' || layout === 'portrait') x = (W - bw) / 2; else if (place === 'br') x = W - margin - bw; else x = margin;
   const dy = (1 - ease(fin)) * 10 * s;
   ctx.save();

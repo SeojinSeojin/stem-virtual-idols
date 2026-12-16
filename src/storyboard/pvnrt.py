@@ -77,8 +77,9 @@ def camera(shot, n):
                    p={"target": [side * .24, 1.04, -.26], "dist": 4.02, "fov": 43})
     if n == 23:
         # Put the letter signs above the centered lyric as the duet advances.
-        return cam("group:.80", -8, 9, 3.91, 35, shake=0, to={"az": 5, "dist": 3.65},
-                   p={"target": "group:.76", "dist": 4.52, "fov": 44, "to": {"az": 8, "dist": 4.35}})
+        return cam("group:.84", -6, 9, 4.98, 37, shake=0, to={"az": 4, "dist": 4.92},
+                   p={"target": "group:.64", "dist": 7.92, "fov": 49,
+                      "to": {"az": 4, "dist": 8.58}})
     if shot["framing"] == "F":
         return cam("group:1.02", -8 if n % 2 else 10, 9, 4.25, 36, shake=0,
                    to={"az": 5}, p={"dist": 4.75, "fov": 44, "to": {"az": 16}})
@@ -180,7 +181,7 @@ def main():
     for idx, shot in enumerate(story["shots"], 1):
         t0, t1 = shot["start_s"], shot["end_s"]
         shots.append(dict(t0=t0, t1=t1, zone="city", set=f"pv{shot['environment']}",
-                          cam=camera(shot, idx), sub="bc", captionLower=idx in (1, 2)))
+                          cam=camera(shot, idx), sub="bc", captionLower=idx in (1, 2, 23)))
         if idx == 3:
             shots[-1]["cam"]["cuts"] = definition_cuts(definitions[0], t1)
         for member, action in zip(CAST, ACTIONS[idx - 1], strict=True):
@@ -195,10 +196,8 @@ def main():
                 segment["arms"] = arms[0]
             partner = "haeon" if member == "yul" else "yul"
             if idx == 23:
-                mark = [-.57, -.65] if member == "yul" else [.57, -.82]
-                finish = [-.47, .12] if member == "yul" else [.47, -.04]
-                yaw = .13 if member == "yul" else -.13
-                segment.update(move="goto", at=mark, to=finish, yaw=yaw, endYaw=yaw, stride=.27)
+                side = -1 if member == "yul" else 1
+                segment.update(at=[side * .91, -.42], yaw=0, pvBody=side)
             if idx == 24:
                 segment["at"] = [-.38, .085] if member == "yul" else [.38, -.13]
                 segment["look"] = partner

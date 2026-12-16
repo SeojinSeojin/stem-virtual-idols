@@ -382,3 +382,18 @@ The rendered equation track now starts Q, W and ΔU at 29.06, 30.32 and
 once. The compression relation moves above the piston at 14.14 s for the
 insert and reaction close-ups. The bilingual lyrics and definition strip
 remain in place. Sampled every formula in both layouts. No new 4K export.
+
+### PV = nRT hook variation • 2026-12-15
+
+The opening retains the finger signs. Shot 23 (41.90–46.06 s) answers
+with overhead P, open V, parallel forearms, rounded n, an R lean and
+outward step, then a horizontal T. P and R are dance silhouettes with
+the highlighted lyric as a reading aid. Both performers fold their arms
+in before the closer definition shot. The large formula sits just below
+center to clear the arm line.
+
+Inspected sampled frames in both layouts through the cut. Every frame
+from 41.6 to 46.7 s scanned at 640×360 and 360×640 with zero visible
+shorts, arm limits, shoulder-behind events or camera clamps. Review
+excerpts and scans belong to private release pvnrt-body-chant-20261215.
+No master replacement.

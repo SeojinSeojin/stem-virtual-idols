@@ -708,28 +708,28 @@
       "zone": "city",
       "set": "pvStage",
       "cam": {
-        "target": "group:.80",
-        "az": -8,
+        "target": "group:.84",
+        "az": -6,
         "el": 9,
-        "dist": 3.91,
-        "fov": 35,
+        "dist": 4.98,
+        "fov": 37,
         "shake": 0,
         "to": {
-          "az": 5,
-          "dist": 3.65
+          "az": 4,
+          "dist": 4.92
         },
         "p": {
-          "target": "group:.76",
-          "dist": 4.52,
-          "fov": 44,
+          "target": "group:.64",
+          "dist": 7.92,
+          "fov": 49,
           "to": {
-            "az": 8,
-            "dist": 4.35
+            "az": 4,
+            "dist": 8.58
           }
         }
       },
       "sub": "bc",
-      "captionLower": false
+      "captionLower": true
     },
     {
       "t0": 46.06,
@@ -1333,20 +1333,15 @@
       {
         "t0": 41.9,
         "t1": 46.06,
-        "move": "goto",
+        "move": "pvHold",
         "face": "proud",
         "ground": "sw",
         "at": [
-          -0.57,
-          -0.65
+          -0.91,
+          -0.42
         ],
-        "to": [
-          -0.47,
-          0.12
-        ],
-        "yaw": 0.13,
-        "endYaw": 0.13,
-        "stride": 0.27,
+        "yaw": 0,
+        "pvBody": -1,
         "pvGroove": 0.67,
         "pvLetters": [
           41.9,
@@ -1943,20 +1938,15 @@
       {
         "t0": 41.9,
         "t1": 46.06,
-        "move": "goto",
+        "move": "pvHold",
         "face": "smile",
         "ground": "sw",
         "at": [
-          0.57,
-          -0.82
+          0.91,
+          -0.42
         ],
-        "to": [
-          0.47,
-          -0.04
-        ],
-        "yaw": -0.13,
-        "endYaw": -0.13,
-        "stride": 0.27,
+        "yaw": 0,
+        "pvBody": 1,
         "pvGroove": 0.67,
         "pvLetters": [
           41.9,

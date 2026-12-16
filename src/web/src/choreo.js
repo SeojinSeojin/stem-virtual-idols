@@ -261,7 +261,19 @@ export class Choreo {
       const bts = this.beatsIn(s.t0, s.t1);
       const sw = bl * 0.5;
       const R = ROUTINES[s.move];
-      if (R) {
+      if (s.pvBody) {
+        // Travel into P, open the stance on V and step out on the R diagonal.
+        const out = s.pvBody, outside = out > 0 ? 'L' : 'R', inside = out > 0 ? 'R' : 'L';
+        const step = (beat, foot, x, z) => P.step(bts[beat] - .16, .23, foot, W(out * x, z, s.at), .074);
+        step(1, outside, stc, .25);
+        step(2, inside, -stc, .43);
+        step(3, outside, .28, .45);
+        step(5, inside, -.045, .45);
+        step(7, outside, .16, .45);
+        step(8, outside, .36, .48);
+        step(9, inside, .06, .48);
+        P.cur.pos = W(out * .21, .48, s.at);
+      } else if (R) {
         // routine footwork relative to a travelling home; cycle anchored at segment start beat
         const b0 = this.beatF(s.t0 + 1e-3), bStart = Math.round(b0 + (s.phase || 0));
         let home = P.cur.pos.slice();

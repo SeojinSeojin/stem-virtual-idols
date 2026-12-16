@@ -122,6 +122,46 @@ function formulaDance(pose, steps, t) {
   pose.head[0] += .085 * dip;
 }
 
+// Full-body answer to the finger chant. The torso is the upright stroke.
+// Gather before opening the arms and recover the diagonal into a level T.
+function bodyChant(pose, t, seg) {
+  const [p, v, equals, n, r, tee] = seg.pvLetters;
+  const arch = [-.235, .83, .19], stem = [.01, .93, .21];
+  const wide = [.65, .70, .20], bar = [.94, .02, .22];
+  const mirror = ([x,y,z]) => [-x,y,z];
+  const outside = [.88, -.18, -.28], high = [.9, .34, -.28];
+  // arrival, left/right targets, elbow guides, knee drop, lean
+  const keys = [
+    [p, arch, mirror(stem), high, mirror(outside), .02, -.06],
+    [v - .22, arch, mirror(stem), high, mirror(outside), .09, -.09],
+    [v + .07, wide, mirror(wide), outside, mirror(outside), 0, 0],
+    [equals + .035, ...letters[2].slice(0, 2), flatL, flatR, .105, 0],
+    [n + .04, arch, mirror(arch), high, mirror(high), .055, 0],
+    [r + .025, arch, mirror(stem), high, mirror(outside), .075, -.15],
+    [tee + .05, bar, mirror(bar), outside, mirror(outside), .01, 0],
+  ];
+  let [, l, h, pl, pr, drop, lean] = keys[0];
+  for (const [hit, a, b, c, d, y, z] of keys.slice(1)) {
+    const u = ramp(t, hit - .275, hit);
+    l = mix(l, a, u);
+    h = mix(h, b, u);
+    pl = mix(pl, c, u);
+    pr = mix(pr, d, u);
+    drop += (y - drop) * u;
+    lean += (z - lean) * u;
+  }
+  // Fold back in before the cut to the much closer duet marks.
+  const fold = ramp(t, seg.t1 - .25, seg.t1);
+  pose.hl = mix(l, [.04, -.35, .57], fold);
+  pose.hr = mix(h, [-.04, -.35, .57], fold);
+  pose.pl = mix(pl, downL, fold);
+  pose.pr = mix(pr, downR, fold);
+  pose.hsL = pose.hsR = open;
+  pose.hipY -= drop;
+  pose.spine[2] += lean * seg.pvBody;
+  pose.head[2] -= lean * seg.pvBody * .6;
+}
+
 export function dancePV(pose, { t, b, seg }) {
   // Pose defaults share their neutral arrays across characters and frames.
   pose.spine = pose.spine.slice();
@@ -144,6 +184,7 @@ export function dancePV(pose, { t, b, seg }) {
   pose.chest[2] += .043 * follow;
   pose.head[0] += .054 * pulse;
   pose.head[2] -= .074 * Math.cos(phase - .8) * strength;
+  if (seg.pvBody) return bodyChant(pose, t, seg);
   if (seg.pvFormula) formulaDance(pose, seg.pvFormula, t);
   const definitions = seg.pvDefinitions;
   if (!chant && !definitions) return;
