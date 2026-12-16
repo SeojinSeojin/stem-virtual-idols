@@ -32,9 +32,38 @@ function plot(ctx, x, y, width, height, scale, charles) {
   ctx.restore();
 }
 
-export function drawPVEquation(ctx, width, height, cue, lyric, portrait) {
+// Keep each definition directly under its symbol, including the unsung constant.
+function definitionStrip(ctx, width, height, portrait, scale, times, t) {
+  const [p, v, n, temp] = times;
+  const active = t < v ? 'P' : t < n ? 'V' : t < temp ? 'n' : 'T';
+  const labels = ['절대압력', '부피', '', '몰수', '기체 상수', '절대온도 (K)'];
+  const gap = (portrait ? 165 : 206) * scale;
+  const y = height * (portrait ? .14 : .126);
+  ctx.save();
+  ctx.textAlign = 'center';
+  ctx.shadowColor = '#040815';
+  ctx.shadowBlur = 10 * scale;
+  ctx.globalAlpha = Math.min(1, (t - p) / .1);
+  [...'PV=nRT'].forEach((letter, i) => {
+    const x = width / 2 + (i - 2.5) * gap;
+    const lit = letter === active;
+    ctx.fillStyle = lit ? '#ffcf6e' : '#f4f7ff';
+    ctx.font = `800 ${(lit ? 114 : 96) * scale}px ${FONT}`;
+    ctx.fillText(letter, x, y);
+    if (lit) ctx.fillRect(x - gap * .32, y + 10 * scale, gap * .64, 4 * scale);
+    ctx.font = `700 ${(portrait ? 31 : 34) * scale}px ${FONT}`;
+    ctx.fillText(labels[i], x, y + 51 * scale, gap * .97);
+  });
+  ctx.restore();
+}
+
+export function drawPVEquation(ctx, width, height, cue, lyric, portrait, t) {
   if (!cue) return;
   const scale = portrait ? width / 1080 : height / 1080;
+  if (cue.definitions && t >= cue.definitions[0]) {
+    definitionStrip(ctx, width, height, portrait, scale, cue.definitions, t);
+    return;
+  }
   const header = height * (portrait ? .093 : .105);
   const isGraph = cue.formula.startsWith("Boyle");
   const duplicate = lyric && cue.formula === lyric.original;

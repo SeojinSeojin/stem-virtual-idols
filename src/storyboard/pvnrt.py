@@ -22,12 +22,13 @@ def camera(shot, n):
     featured = shot["featured"].lower()
     paired = featured in ("both", "none")
     if n in (1, 2):
-        az = 9 if n == 1 else -9
-        return cam(f"{featured}:1.19", az, 6, 2.36, 34, shake=0,
-                   to={"az": az * .65}, p={"dist": 2.40, "fov": 40})
+        az = 16 if n == 1 else -16
+        return cam(f"{featured}:1.23", az, 6, 2.11, 34, shake=0,
+                   offset=[-.16 if n == 1 else .16, 0, 0], to={"az": az * .8},
+                   p={"dist": 2.40, "fov": 40, "offset": [0, 0, 0]})
     if n == 3:
-        return cam("group:1.08", -7, 7, 3.35, 35, shake=0,
-                   to={"target": "group:1.43"},
+        return cam("group:1.00", -7, 7, 3.35, 35, shake=0,
+                   to={"target": "group:1.52"},
                    p={"dist": 4.12, "fov": 44, "target": "group:1.00", "to": {"target": "group:1.20"}})
     if n == 5:
         return cam([-.15, 1.35, .03], 12, 9, 2.85, 37, shake=0,
@@ -53,8 +54,8 @@ def camera(shot, n):
         return cam("group:1.02", -8 if n % 2 else 10, 9, 4.25, 36, shake=0,
                    to={"az": 5}, p={"dist": 4.75, "fov": 44, "to": {"az": 16}})
     if n == 24:
-        return cam("group:1.53", -9, 5, 2.08, 36, shake=0, to={"dist": 1.97},
-                   p={"az": -6, "dist": 2.73, "fov": 40, "to": {"dist": 2.59}})
+        return cam("group:1.39", -5, 6, 2.75, 36, shake=0, to={"dist": 2.62},
+                   p={"az": -6, "dist": 3.28, "fov": 42, "to": {"dist": 3.18}})
     if n == 26:
         return cam("group:1.54", 5, 4, 1.76, 31, shake=0, to={"dist": 1.64},
                    p={"dist": 2.54, "fov": 38, "to": {"dist": 2.39}})
@@ -130,6 +131,7 @@ def main():
     molecules = phrase("분자가 두 배")
     volume = phrase("부피도 두 배")
     energy = phrase("운동 에너지")
+    definitions = [line["words"] for line in alignment if "절대온도" in line["original"]]
     accents = {
         11: dict(rise=rise["start"], peak=rise["end"], sweep=ratio["일정한"]["start"],
                  reverse=ratio["비율"]["start"], finish=ratio["비율"]["end"]),
@@ -160,7 +162,7 @@ def main():
                 yaw = .13 if member == "yul" else -.13
                 segment.update(move="goto", at=mark, to=finish, yaw=yaw, endYaw=yaw, stride=.27)
             if idx == 24:
-                segment["at"] = [-.28, .085] if member == "yul" else [.28, -.13]
+                segment["at"] = [-.38, .085] if member == "yul" else [.38, -.13]
                 segment["look"] = partner
                 segment["lookToLens"] = [.36, .98] if member == "yul" else [.57, 1.18]
             if idx == 25:
@@ -196,7 +198,7 @@ def main():
             if idx == 7 and member == "haeon":
                 segment["face"] = [[0, "curious"], [0.35, "warm"]]
             if idx <= 3 or idx >= 23:
-                segment["pvGroove"] = 1 if member == "yul" else -1
+                segment["pvGroove"] = True
             if idx <= 3:
                 segment["pvLetters"] = [word["start"] for word in alignment[0]["words"]]
                 segment["face"] = "proud" if member == "yul" else "smile"
@@ -204,6 +206,9 @@ def main():
                 segment["look"] = partner
             if idx in (5, 9, 10, 11, 12, 16, 17, 19, 20, 21, 22):
                 segment["lookAt"] = [0, 1.25, -.25]
+            if idx in (3, 24):
+                words_for_shot = definitions[0 if idx == 3 else 1]
+                segment["pvDefinitions"] = [w["start"] for w in words_for_shot]
             if idx in accents:
                 segment["pvAccent"] = dict(side=1 if member == "yul" else -1, **accents[idx])
                 if idx in (12, 13, 14):
@@ -240,6 +245,8 @@ def main():
         orb["from"] = orb.pop("from_")
     tags = [dict(t0=c["start_s"], t1=c["end_s"], formula=c["text"], conditions=c["conditions"])
             for c in read("equation-cues.json")]
+    for tag, line in zip((tag for tag in tags if tag["formula"] == "PV = nRT"), definitions, strict=True):
+        tag["definitions"] = [w["start"] for w in line]
     timeline = dict(
         world="pvnrt", duration=story["audio"]["decoded_duration_s"], shots=shots, moods=moods,
         choreo=choreo, singers={str(i): [member] for i, member in enumerate(leads, 1)},

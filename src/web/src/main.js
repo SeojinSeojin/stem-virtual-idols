@@ -620,7 +620,7 @@ function composite(t, info) {
     ctx.restore();
   }
   const cue = cueAt(t);
-  if (!S.cfg.noHud && S.sb.pvEquations) drawPVEquation(ctx, W, H, at(S.sb.pvEquations, t), cue, port);
+  if (!S.cfg.noHud && S.sb.pvEquations) drawPVEquation(ctx, W, H, at(S.sb.pvEquations, t), cue, port, t);
   const place = (ins && ia > 0.3) ? (teach && !port ? 'br' : 'bc') : (shot.sub || 'bl');
   if (!S.cfg.noHud) drawSubtitle(ctx, W, H, cue, t, place, S.layout, shot.captionLower);
   // transitions: flash / fade at shot boundaries

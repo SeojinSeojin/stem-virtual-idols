@@ -82,14 +82,13 @@ const cup = [.5, .36, .42, .5, .55];
 const letters = [
   [[-.104, .018, .54], [.16, -.21, .49], cup, point],
   [[.19, .16, .44], [-.19, .16, .44], peace, peace],
-  [[-.22, -.08, .58], [.22, -.42, .58], open, open],
+  [[-.22, .025, .58], [.22, -.22, .58], open, open],
   [[-.042, -.10, .49], [.042, -.10, .49], cup, cup],
   [[.26, -.44, .54], [.18, -.13, .51], point, point],
   [[-.16, -.07, .58], [.16, -.32, .49], open, point],
 ];
 
 export function danceHook(pose, { t, b, seg }) {
-  const side = seg.pvGroove;
   // Pose defaults share their neutral arrays across characters and frames.
   pose.spine = pose.spine.slice();
   pose.chest = pose.chest.slice();
@@ -112,29 +111,41 @@ export function danceHook(pose, { t, b, seg }) {
   pose.chest[2] += .043 * follow;
   pose.head[0] += .054 * pulse;
   pose.head[2] -= .074 * Math.cos(phase - .8) * weight;
-  if (!opening) return;
+  const definitions = seg.pvDefinitions;
+  if (!opening && !definitions) return;
 
-  const [, v, equals, n, r, end] = opening;
-  // Let the two bars form in the long gap before the short "equals" syllable.
-  const hits = [0, v + .04, equals - .27, n + .08, r + .03, end + .04];
+  // Each key is [arrival, letter shape]. Keep the same silhouettes on the
+  // Korean definitions, with a second T accent on the final sung syllable.
+  const keys = [];
+  if (opening) {
+    const [, v, equals, n, r, end] = opening;
+    keys.push([0, 0], [v + .04, 1], [equals - .27, 2], [n + .08, 3], [r + .03, 4], [end + .04, 5]);
+  }
+  if (definitions) {
+    const [p, v, n, temp, tee] = definitions;
+    keys.push([p + .11, 0], [Math.min(v + .02, n - .17), 1], [n + .07, 3], [temp + .09, 5]);
+    const accent = ramp(t, tee - .26, tee) * (1 - ramp(t, tee, tee + .26));
+    pose.hipY -= .036 * accent;
+    pose.chest[0] -= .065 * accent;
+  }
   // Turn the forearm across the chest by lifting the elbow, keeping wrists neutral.
   const bars = [[.68, 0], [0, 0], [1, 1], [.44, .44], [0, 0], [1, 0]];
   let [left, right] = bars[0];
   let shape = letters[0];
-  for (let i = 1; i < hits.length; i++) {
-    const u = ramp(t, hits[i] - (i === 2 ? .32 : .22), hits[i]);
-    [left, right] = mix([left, right], bars[i], u);
-    shape = shape.map((a, j) => mix(a, letters[i][j], u));
+  for (let i = 1; i < keys.length; i++) {
+    const [hit, index] = keys[i];
+    const u = ramp(t, hit - (index === 2 ? .32 : .19), hit);
+    [left, right] = mix([left, right], bars[index], u);
+    shape = shape.map((a, j) => mix(a, letters[index][j], u));
   }
-  const release = ramp(t, end + .31, end + .69);
-  const pump = side * Math.cos(phase - .34);
-  const groove = [[.24, -.49 + .29 * pump, .47], [-.24, -.49 - .29 * pump, .47], soft, soft];
+  const armWeight = opening ? weight : ramp(t, seg.t0, seg.t0 + .22) *
+    (1 - ramp(t, seg.t1 - .29, seg.t1));
   for (const [i, key] of ['hl', 'hr', 'hsL', 'hsR'].entries()) {
-    pose[key] = mix(pose[key], mix(shape[i], groove[i], release), weight);
+    pose[key] = mix(pose[key], shape[i], armWeight);
   }
-  const pole = (s, bar) => mix([-.12 * s, -.95, -.12], [s, .02, -.12], bar * (1 - release));
-  pose.pl = mix(pose.pl, pole(1, left), weight);
-  pose.pr = mix(pose.pr, pole(-1, right), weight);
+  const pole = (s, bar) => mix([-.12 * s, -.95, -.12], [s, .02, -.12], bar);
+  pose.pl = mix(pose.pl, pole(1, left), armWeight);
+  pose.pr = mix(pose.pr, pole(-1, right), armWeight);
 }
 
 // Applied after shot blending so planted feet and wrist orientation share one clock.
@@ -144,7 +155,12 @@ export function accentLyric(pose, { t, seg }, cue) {
     const left = s > 0;
     const hand = left ? 'hl' : 'hr', elbow = left ? 'pl' : 'pr', curl = left ? 'hsL' : 'hsR';
     pose[hand] = mix(pose[hand], [s * target[0], target[1], target[2]], w);
+    // A straight blend from a hanging arm to the cheek or overhead can
+    // pass through the shoulder. Lead the wrist forward on the way up/down.
+    const arc = Math.sin(Math.PI * w);
+    pose[hand][2] += arc * (target[1] > 0 ? .42 : .105);
     pose[elbow] = mix(pose[elbow], [s * pole[0], pole[1], pole[2]], w);
+    pose[elbow][2] += .42 * arc;
     pose[curl] = mix(pose[curl], fingers, w);
   };
   if (rise) {
@@ -184,7 +200,7 @@ export function accentLyric(pose, { t, seg }, cue) {
         foot[3] += .28 * lift;
       }
       const pump = -s * stride;
-      reach(s, [.10, -.37 + .29 * pump, .46 + .19 * pump], [.65,.76,.80,.84,.88], [.32,-.6,-.8], weight);
+      reach(s, [.10, -.37 + .29 * pump, .46 + .19 * pump], [.65,.76,.80,.84,.88], [.46,-.7,-.25], weight);
     }
     pose.hipX -= .061 * stride * weight;
     pose.hipY -= (.064 - .055 * lift) * weight;

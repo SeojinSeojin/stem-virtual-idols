@@ -303,3 +303,18 @@ and alternating high knees. The wider lab frame keeps the extended index
 fingers in view. The first central title study obscured part of the equals
 gesture and clipped the partner at frame edges. Framing and motion review
 are still in progress. The song audio and prior masters are unchanged.
+
+### PV = nRT definition graphics and gesture reprise
+
+Both definition lines now use the P, V, n and T poses from the chant. The
+graphic pairs each symbol with its Korean meaning and highlights the active
+quantity. R remains labeled as the gas constant. Inspected the chant and
+definition holds in both layouts. Moved the camera to isolate the opening
+soloists and raised the parallel forearms above the center title.
+
+An initial transition scan found 28 shoulder flags per layout. A forward arc
+on the wrist path and revised running elbow guides cleared those flags.
+Every-frame scans at 640×360 and 360×640 over 0–6.8, 19.48–28.1 and
+45.9–49.4 s now report zero camera clamps, arm limits, shoulder-behind flags
+and coverage hits. Maximum elbow flexion was 134°. These checks cover the
+revised movement ranges only. Full-length 4K review remains pending.
