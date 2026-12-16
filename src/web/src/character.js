@@ -291,7 +291,17 @@ export class Idol {
       }
       // wrist: slight natural bend
       this.setBoneEuler(S + 'Hand', [0, 0, (side === 'L' ? -1 : 1) * (pose.wrist || 0.1)]);
-      this.handShape(S, side === 'L' ? pose.hsL : pose.hsR);
+      const flat = pose.flatHand?.side === side ? pose.flatHand.level : 0;
+      this.handShape(S, side === 'L' ? pose.hsL : pose.hsR, flat, pose.cheekV?.side === side ? pose.cheekV.hit : 0);
+      if (flat) {
+        // Align the palm to the floor and keep the fingers on the forearm heading.
+        const hand = this.b(S + 'Hand');
+        const axis = hand.getWorldPosition(V()).sub(this.b(S + 'LowerArm').getWorldPosition(V()));
+        axis.y = 0;
+        axis.normalize().multiplyScalar((side === 'L' ? 1 : -1) * this.mirror);
+        const target = new THREE.Quaternion().setFromAxisAngle(V(0, 1, 0), Math.atan2(-axis.z, axis.x));
+        this.orientEnd(S + 'Hand', hand.getWorldQuaternion(new THREE.Quaternion()).slerp(target, flat));
+      }
       if (pose.lensPoint?.side === side && pose.lensPoint.target) {
         const indexBase = this.b(S + 'IndexProximal')?.getWorldPosition(V());
         const indexTip = this.b(S + 'IndexDistal')?.getWorldPosition(V());
@@ -334,12 +344,12 @@ export class Idol {
   }
 
   // hs: [thumb, index, middle, ring, little] curl 0..1
-  handShape(S, hs) {
+  handShape(S, hs, flat = 0, peace = 0) {
     hs = hs || [0.25, 0.25, 0.32, 0.38, 0.45];
     const s = S === 'left' ? 1 : -1, v = this.v0 ? -1 : 1;
     ['Index', 'Middle', 'Ring', 'Little'].forEach((f, i) => {
       const c = hs[i + 1];
-      const spread = (i - 1.2) * 0.08 * (1 - c);
+      const spread = (i - 1.2) * 0.08 * (1 - c) * (1 - flat) + (i === 0 ? -.15 : i === 1 ? .15 : 0) * peace;
       ['Proximal', 'Intermediate', 'Distal'].forEach((seg, j) => {
         const n = this.b(S + f + seg);
         if (n) n.rotation.set(0, j === 0 ? v * spread : 0, v * s * -c * (j === 0 ? 1.2 : 1.35));

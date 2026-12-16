@@ -7,7 +7,7 @@
 import * as THREE from 'three';
 import { FootPlan } from './character.js';
 import { faceAt } from './face.js';
-import { applyPVActing, danceHook } from './acting_pvnrt.js';
+import { applyPVActing, danceHook, accentLyric } from './acting_pvnrt.js';
 
 const smooth = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
 const sstep = (a, b, x) => smooth((x - a) / (b - a));
@@ -443,6 +443,7 @@ export class Choreo {
       out.feet = feet; out.hipY = lerp(out.hipY, seatY + (up.hipY || 0) * 0.3, k); out.hipX *= 1 - k;
       out.spine = out.spine.map((v, j) => v + (j === 0 ? -0.06 * k : 0));
     }
+    if (s.pvAccent) accentLyric(out, c, s.pvAccent);
     return out;
   }
 }

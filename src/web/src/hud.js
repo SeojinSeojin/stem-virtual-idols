@@ -44,7 +44,11 @@ export function drawSubtitle(ctx, W, H, cue, t, place = 'bl', layout = 'landscap
   const ko = cue.original;
   const norm = (x) => (x || '').toLowerCase().replace(/[^a-z]/g, '');
   const en = norm(cue.english) === norm(cue.original) ? '' : cue.english;
-  const kSize = ko === 'PV = nRT' ? 106 : layout === 'portrait' ? 54 : 50, eSize = layout === 'portrait' ? 36 : 33;
+  const equation = ko === 'PV = nRT';
+  const standalone = ko === 'Q = mcΔT' || ko === 'ΔU = Q − W';
+  const portrait = layout === 'portrait';
+  const kSize = equation ? (portrait ? 213 : 242) : standalone ? 112 : portrait ? 54 : 50;
+  const eSize = portrait ? 36 : 33;
   f(ctx, 700, s, kSize); const kw = measureRich(ctx, ko);
   f(ctx, 500, s, eSize); const ew = measureRich(ctx, en);
   const bw = Math.max(kw, ew);
@@ -54,6 +58,7 @@ export function drawSubtitle(ctx, W, H, cue, t, place = 'bl', layout = 'landscap
   yE = bottom; yK = bottom - eSize * s * 1.45;
   if (place === 'tc') { yK = (layout === 'portrait' ? 330 : 120) * s; yE = yK + eSize * s * 1.45; }
   if (!en) yK = place === 'tc' ? yK : yE;
+  if (equation) yK = H * .5 + kSize * s * .36;
   if (place === 'bc' || place === 'tc' || layout === 'portrait') x = (W - bw) / 2; else if (place === 'br') x = W - margin - bw; else x = margin;
   const dy = (1 - ease(fin)) * 10 * s;
   ctx.save();
@@ -61,8 +66,8 @@ export function drawSubtitle(ctx, W, H, cue, t, place = 'bl', layout = 'landscap
   ctx.textBaseline = 'alphabetic';
   // no backing box: legibility from a soft dark halo + thin outline
   ctx.shadowColor = 'rgba(4,2,16,0.85)'; ctx.shadowBlur = 16 * s; ctx.shadowOffsetY = 2 * s;
-  ctx.lineJoin = 'round'; ctx.strokeStyle = 'rgba(6,4,20,0.55)'; ctx.lineWidth = 5 * s;
-  const chant = ko === 'PV = nRT' && cue.words?.length === 6;
+  ctx.lineJoin = 'round'; ctx.strokeStyle = 'rgba(6,4,20,0.55)'; ctx.lineWidth = (equation ? 9 : 5) * s;
+  const chant = equation && cue.words?.length === 6;
   const active = chant && cue.words.findLastIndex(word => t >= word.start);
   const terms = chant && active >= 0 ? ['PV=nRT'[active]] : cue.highlight_terms || [];
   f(ctx, 700, s, kSize);

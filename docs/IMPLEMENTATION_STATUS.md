@@ -295,3 +295,11 @@ scans over 0–6.80 and 41.90–53.80 s reported zero coverage hits, camera
 clamps, arm limits or shoulders behind the body. Peak elbow flexion was
 125° and 131° respectively. The male academy outfits have no shorts
 counter. These are review checks only. The previous 4K masters are unchanged.
+
+### Lyric accents and central equation study
+
+Sampled both layouts at the pressure rise, palm-down sweep, two cheek signs
+and alternating high knees. The wider lab frame keeps the extended index
+fingers in view. The first central title study obscured part of the equals
+gesture and clipped the partner at frame edges. Framing and motion review
+are still in progress. The song audio and prior masters are unchanged.

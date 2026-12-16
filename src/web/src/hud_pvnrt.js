@@ -46,8 +46,11 @@ export function drawPVEquation(ctx, width, height, cue, lyric, portrait) {
   const formulaY = header + 50 * scale;
   if (!duplicate) {
     ctx.fillStyle = "#ffe8c2";
-    ctx.font = `700 ${(cue.formula === "PV = nRT" ? 96 : isGraph ? 43 : 61) * scale}px ${FONT}`;
-    ctx.fillText(cue.formula, center, formulaY, width * .87);
+    const size = cue.formula === "PV = nRT" ? 138 : isGraph ? 63 : 92;
+    ctx.font = `700 ${size * scale}px ${FONT}`;
+    const fit = Math.min(1, width * .90 / ctx.measureText(cue.formula).width);
+    ctx.font = `700 ${size * scale * fit}px ${FONT}`;
+    ctx.fillText(cue.formula, center, formulaY, width * .90);
   }
   const conditionY = duplicate ? header + 23 * scale : formulaY + 44 * scale;
   ctx.fillStyle = "#e6f1fa";

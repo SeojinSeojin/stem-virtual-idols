@@ -136,3 +136,59 @@ export function danceHook(pose, { t, b, seg }) {
   pose.pl = mix(pose.pl, pole(1, left), weight);
   pose.pr = mix(pose.pr, pole(-1, right), weight);
 }
+
+// Applied after shot blending so planted feet and wrist orientation share one clock.
+export function accentLyric(pose, { t, seg }, cue) {
+  const { side, rise, peak, sweep, reverse, finish, two, run } = cue;
+  const reach = (s, target, fingers, pole, w) => {
+    const left = s > 0;
+    const hand = left ? 'hl' : 'hr', elbow = left ? 'pl' : 'pr', curl = left ? 'hsL' : 'hsR';
+    pose[hand] = mix(pose[hand], [s * target[0], target[1], target[2]], w);
+    pose[elbow] = mix(pose[elbow], [s * pole[0], pole[1], pole[2]], w);
+    pose[curl] = mix(pose[curl], fingers, w);
+  };
+  if (rise) {
+    const up = ramp(t, rise - .32, rise + .05) * (1 - ramp(t, peak - .05, peak + .34));
+    reach(-side, [.24, .92, .26], point, [.6, -.4, -.6], up);
+    pose.hipY -= .052 * Math.sin(Math.PI * up);
+    pose.spine = mix(pose.spine, [-.04, side * .08, -side * .085], up);
+    pose.head = mix(pose.head, [-.18, -side * .16, 0], up);
+
+    const level = ramp(t, sweep - .33, sweep) * (1 - ramp(t, finish - .16, seg.t1));
+    const cut = 2 * (ramp(t, sweep, reverse) - ramp(t, reverse, finish)) - 1;
+    const x = .04 + .31 * cut;
+    reach(side, [x, -.16, Math.sqrt(.88 - x*x)], [0, 0, 0, 0, 0], [.92, -.39, -.2], level);
+    pose.flatHand = { side: side > 0 ? 'L' : 'R', level };
+    pose.hipX += side * .047 * cut * level;
+    pose.chest = mix(pose.chest, [0, side * .18 * cut, 0], level);
+  } else if (two) {
+    const hit = ramp(t, two - .29, two + .035) * (1 - ramp(t, finish - .10, Math.min(seg.t1, finish + .25)));
+    const s = cue.outside ? -side : side;
+    pose.cheekV = { side: s > 0 ? 'L' : 'R', hit };
+    reach(s, [.03, .04, .39], peace, [.28, -.95, -.24], hit);
+    pose.head = mix(pose.head, [.03, 0, -s * .105], hit);
+    pose.spine = mix(pose.spine, [0, 0, s * .06], hit);
+    pose.hipX -= s * .048 * hit;
+    pose.hipY -= .038 * Math.sin(Math.PI * hit);
+  } else if (run) {
+    // Three alternating high knees with the opposite hand driving forward.
+    const weight = ramp(t, seg.t0, run - .06) * (1 - ramp(t, finish - .15, seg.t1));
+    const step = 3 * clamp((t - (run - .15)) / (finish - run + .15));
+    const stride = side * Math.sin(Math.PI * step);
+    const lift = stride * stride;
+    for (const s of [1, -1]) {
+      const foot = pose.feet[s > 0 ? 'L' : 'R'];
+      if (stride * s > 0) {
+        foot[1] += .265 * lift;
+        foot[2] += .15 * lift;
+        foot[3] += .28 * lift;
+      }
+      const pump = -s * stride;
+      reach(s, [.10, -.37 + .29 * pump, .46 + .19 * pump], [.65,.76,.80,.84,.88], [.32,-.6,-.8], weight);
+    }
+    pose.hipX -= .061 * stride * weight;
+    pose.hipY -= (.064 - .055 * lift) * weight;
+    pose.spine = [.19 * weight, .18 * stride * weight, .06 * stride * weight];
+    pose.head = [-.12 * weight, -.12 * stride * weight, 0];
+  }
+}

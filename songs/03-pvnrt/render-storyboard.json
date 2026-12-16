@@ -8,18 +8,18 @@
       "zone": "city",
       "set": "pvLab",
       "cam": {
-        "target": "yul:1.41",
+        "target": "yul:1.19",
         "az": 9,
         "el": 6,
-        "dist": 1.73,
-        "fov": 32,
+        "dist": 2.36,
+        "fov": 34,
         "shake": 0,
         "to": {
           "az": 5.8500000000000005
         },
         "p": {
-          "dist": 2.08,
-          "fov": 38
+          "dist": 2.4,
+          "fov": 40
         }
       },
       "sub": "bc",
@@ -31,18 +31,18 @@
       "zone": "city",
       "set": "pvLab",
       "cam": {
-        "target": "haeon:1.41",
+        "target": "haeon:1.19",
         "az": -9,
         "el": 6,
-        "dist": 1.73,
-        "fov": 32,
+        "dist": 2.36,
+        "fov": 34,
         "shake": 0,
         "to": {
           "az": -5.8500000000000005
         },
         "p": {
-          "dist": 2.08,
-          "fov": 38
+          "dist": 2.4,
+          "fov": 40
         }
       },
       "sub": "bc",
@@ -54,15 +54,22 @@
       "zone": "city",
       "set": "pvLab",
       "cam": {
-        "target": "group:1.38",
+        "target": "group:1.08",
         "az": -7,
         "el": 7,
-        "dist": 3.1,
+        "dist": 3.35,
         "fov": 35,
         "shake": 0,
+        "to": {
+          "target": "group:1.43"
+        },
         "p": {
           "dist": 4.12,
-          "fov": 44
+          "fov": 44,
+          "target": "group:1.00",
+          "to": {
+            "target": "group:1.20"
+          }
         }
       },
       "sub": "bc",
@@ -261,24 +268,15 @@
       "zone": "city",
       "set": "pvLab",
       "cam": {
-        "target": [
-          -0.21,
-          1.36,
-          -0.19
-        ],
-        "az": -8,
-        "el": 8,
-        "dist": 2.78,
-        "fov": 35,
+        "target": "group:1.38",
+        "az": -5,
+        "el": 7,
+        "dist": 3.58,
+        "fov": 36,
         "shake": 0,
         "p": {
-          "target": [
-            -0.05039999999999999,
-            1.32,
-            -0.26
-          ],
-          "dist": 4.02,
-          "fov": 43
+          "dist": 4.65,
+          "fov": 44
         }
       },
       "sub": "bc",
@@ -933,13 +931,21 @@
           0,
           1.25,
           -0.25
-        ]
+        ],
+        "pvAccent": {
+          "side": 1,
+          "rise": 20.84,
+          "peak": 21.22,
+          "sweep": 21.9,
+          "reverse": 22.4,
+          "finish": 22.8
+        }
       },
       {
         "t0": 22.9,
         "t1": 24.68,
         "move": "pvHold",
-        "face": "soft",
+        "face": "smile",
         "ground": "sw",
         "pvActing": {
           "action": "offer",
@@ -953,13 +959,18 @@
           0,
           1.25,
           -0.25
-        ]
+        ],
+        "pvAccent": {
+          "side": 1,
+          "two": 24.18,
+          "finish": 24.58
+        }
       },
       {
         "t0": 24.68,
         "t1": 26.7,
         "move": "pvHold",
-        "face": "warm",
+        "face": "smile",
         "ground": "sw",
         "pvActing": {
           "action": "inspect",
@@ -969,21 +980,24 @@
           "hold": 1.15,
           "end": 1.75
         },
-        "look": "haeon"
+        "look": "haeon",
+        "pvAccent": {
+          "side": 1,
+          "outside": true,
+          "two": 25.02,
+          "finish": 25.42
+        }
       },
       {
         "t0": 26.7,
         "t1": 27.8,
         "move": "pvHold",
-        "face": "proud",
+        "face": "determined",
         "ground": "sw",
-        "pvActing": {
-          "action": "guide",
+        "pvAccent": {
           "side": 1,
-          "start": 0.04,
-          "hit": 0.37,
-          "hold": 0.7,
-          "end": 1.1
+          "run": 27.02,
+          "finish": 27.78
         }
       },
       {
@@ -1473,13 +1487,21 @@
           0,
           1.25,
           -0.25
-        ]
+        ],
+        "pvAccent": {
+          "side": -1,
+          "rise": 20.84,
+          "peak": 21.22,
+          "sweep": 21.9,
+          "reverse": 22.4,
+          "finish": 22.8
+        }
       },
       {
         "t0": 22.9,
         "t1": 24.68,
         "move": "pvHold",
-        "face": "warm",
+        "face": "smile",
         "ground": "sw",
         "pvActing": {
           "action": "inspect",
@@ -1493,7 +1515,12 @@
           0,
           1.25,
           -0.25
-        ]
+        ],
+        "pvAccent": {
+          "side": -1,
+          "two": 24.18,
+          "finish": 24.58
+        }
       },
       {
         "t0": 24.68,
@@ -1509,21 +1536,24 @@
           "hold": 1.25,
           "end": 1.94
         },
-        "look": "yul"
+        "look": "yul",
+        "pvAccent": {
+          "side": -1,
+          "outside": true,
+          "two": 25.02,
+          "finish": 25.42
+        }
       },
       {
         "t0": 26.7,
         "t1": 27.8,
         "move": "pvHold",
-        "face": "thoughtful",
+        "face": "determined",
         "ground": "sw",
-        "pvActing": {
-          "action": "inspect",
+        "pvAccent": {
           "side": -1,
-          "start": 0.1,
-          "hit": 0.44,
-          "hold": 0.72,
-          "end": 1.16
+          "run": 27.02,
+          "finish": 27.78
         }
       },
       {

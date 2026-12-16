@@ -23,8 +23,12 @@ def camera(shot, n):
     paired = featured in ("both", "none")
     if n in (1, 2):
         az = 9 if n == 1 else -9
-        return cam(f"{featured}:1.41", az, 6, 1.73, 32, shake=0,
-                   to={"az": az * .65}, p={"dist": 2.08, "fov": 38})
+        return cam(f"{featured}:1.19", az, 6, 2.36, 34, shake=0,
+                   to={"az": az * .65}, p={"dist": 2.40, "fov": 40})
+    if n == 3:
+        return cam("group:1.08", -7, 7, 3.35, 35, shake=0,
+                   to={"target": "group:1.43"},
+                   p={"dist": 4.12, "fov": 44, "target": "group:1.00", "to": {"target": "group:1.20"}})
     if n == 5:
         return cam([-.15, 1.35, .03], 12, 9, 2.85, 37, shake=0,
                    to={"az": 5}, p={"dist": 3.98, "fov": 45, "to": {"az": 2}})
@@ -37,7 +41,10 @@ def camera(shot, n):
     if n == 6:
         return cam([0, 1.18, -.40], 4, 10, 1.29, 36, shake=0,
                    p={"dist": 1.70, "fov": 39})
-    if n in (11, 16, 17, 19, 20, 22):
+    if n == 11:
+        return cam("group:1.38", -5, 7, 3.58, 36, shake=0,
+                   p={"dist": 4.65, "fov": 44})
+    if n in (16, 17, 19, 20, 22):
         side = -.21 if featured == "yul" else .21
         az = -8 if featured == "yul" else 8
         return cam([side, 1.36, -.19], az, 8, 2.78, 35, shake=0,
@@ -114,6 +121,22 @@ def main():
     story = read("storyboard.json")
     alignment = read("alignment.json")["lines"]
     remember = next(word for line in alignment for word in line["words"] if word["word"] == "기억해")
+    def phrase(text):
+        words = next(line["words"] for line in alignment if text in line["original"])
+        return {w["word"].rstrip(","): w for w in words}
+
+    rise = phrase("압력이 상승")["상승"]
+    ratio = phrase("일정한 비율")
+    molecules = phrase("분자가 두 배")
+    volume = phrase("부피도 두 배")
+    energy = phrase("운동 에너지")
+    accents = {
+        11: dict(rise=rise["start"], peak=rise["end"], sweep=ratio["일정한"]["start"],
+                 reverse=ratio["비율"]["start"], finish=ratio["비율"]["end"]),
+        12: dict(two=molecules["두"]["start"], finish=molecules["배"]["end"]),
+        13: dict(outside=True, two=volume["두"]["start"], finish=volume["배"]["end"]),
+        14: dict(run=energy["운동"]["start"], finish=energy["에너지"]["end"]),
+    }
     shots = []
     choreo = {member: [] for member in CAST}
     for idx, shot in enumerate(story["shots"], 1):
@@ -181,6 +204,12 @@ def main():
                 segment["look"] = partner
             if idx in (5, 9, 10, 11, 12, 16, 17, 19, 20, 21, 22):
                 segment["lookAt"] = [0, 1.25, -.25]
+            if idx in accents:
+                segment["pvAccent"] = dict(side=1 if member == "yul" else -1, **accents[idx])
+                if idx in (12, 13, 14):
+                    segment["face"] = "smile" if idx != 14 else "determined"
+                if idx == 14:
+                    segment.pop("pvActing")
             choreo[member].append(segment)
     cues = {line["id"]: line for line in story["lyrics"]}
     words = {line["line_id"] + 1: line["words"] for line in alignment}
