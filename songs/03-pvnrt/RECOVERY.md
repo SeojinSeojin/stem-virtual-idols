@@ -1,4 +1,36 @@
 # UNDER PRESSURE recovery
+## Start here for the December 15 full review
+
+The latest scene is `701f800` on `production/pv-nrt-male-duet`. Use the
+branch tip for review tools. The first hook uses finger signs and the last
+uses full-body letters. Keep the Q and W gestures, central formula text,
+hip rhythm, alternating definition shots and rap lights. Review P versus R
+legibility and light intensity with the owner before a new 4K export.
+The December 10 masters below predate this edit.
+
+In a fresh Linux workspace with authenticated GitHub CLI access to both
+repositories, run the following. Use Python 3.12 and FFmpeg. The global
+doctor also checks unrelated songs and optional transcription tools.
+
+```bash
+git clone -b production/pv-nrt-male-duet https://github.com/SeojinSeojin/stem-virtual-idols.git pv-review
+cd pv-review
+scripts/setup.sh
+scripts/restore_pvnrt.sh
+scripts/doctor.sh
+python3 scripts/restore_pvnrt_review.py
+scripts/render_pvnrt.sh landscape review
+scripts/render_pvnrt.sh portrait review
+```
+
+The [private full review](https://github.com/SeojinSeojin/stem-virtual-idols-artifacts/releases/tag/pvnrt-full-review-701f800)
+holds 1080p reviews and reusable picture chunks. The restore helper checks
+GitHub SHA-256 digests and archive members before writing and refuses
+conflicting local files. Missing chunks render on demand. Review mode
+writes `output/03-pvnrt/under-pressure.{landscape,portrait}.review.mp4`.
+For subsequent changes use a fresh private release as PVNRT_BACKUP_TAG.
+Keep the original input archive and old master releases intact.
+
 
 The source worktree follows `production/pv-nrt-male-duet`. Its original production tip was
 `ac821e7e65c132c42279d1a725b459f92b0c46e9`. Merge `7ae4e45` integrated the main renderer

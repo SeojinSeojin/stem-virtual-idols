@@ -397,3 +397,9 @@ from 41.6 to 46.7 s scanned at 640×360 and 360×640 with zero visible
 shorts, arm limits, shoulder-behind events or camera clamps. Review
 excerpts and scans belong to private release pvnrt-body-chant-20261215.
 No master replacement.
+
+### PV = nRT device handoff • 2026-12-15
+
+Added native 1080p review mode to the existing chunk renderer and a
+digest-checked cache restore for scene 701f800. See songs/03-pvnrt/RECOVERY.md.
+The frozen inputs matched the recovery archive. No scene or audio changes.

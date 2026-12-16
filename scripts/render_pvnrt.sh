@@ -10,14 +10,15 @@ FORMAT="${1:-landscape}"
 case "$FORMAT" in
   landscape) W=3840; H=2160 ;;
   portrait) W=2160; H=3840 ;;
-  *) printf 'Usage: %s landscape|portrait [master|preview]\n' "$0" >&2; exit 2 ;;
+  *) printf 'Usage: %s landscape|portrait [master|review|preview]\n' "$0" >&2; exit 2 ;;
 esac
 
 MODE=${2:-master}
 case "$MODE" in
   master) ;;
+  review) W=$((W / 2)); H=$((H / 2)) ;;
   preview) W=$((W / 6)); H=$((H / 6)) ;;
-  *) echo "Expected master or preview" >&2; exit 2 ;;
+  *) echo "Expected master, review or preview" >&2; exit 2 ;;
 esac
 
 SONG=03-pvnrt
@@ -68,7 +69,7 @@ render_chunk() {
       --preset slow --crf 14 --tune animation --quality hq --out "$chunk" </dev/null | tee "$CACHE/$file.log" || return
     media_ok "$chunk" "$W" "$H" "$len" || return
   fi
-  if [[ "$MODE" == master && -n "${PVNRT_BACKUP_TAG:-}" ]]; then
+  if [[ "$MODE" != preview && -n "${PVNRT_BACKUP_TAG:-}" ]]; then
     python3 - "$CACHE/$file.log" "$W" "$H" <<'PYLOG' || return
 import json, sys
 from pathlib import Path
@@ -109,6 +110,7 @@ done
 mv "$CACHE/list.txt.tmp" "$CACHE/list.txt"
 DELIVERY="$OUT/under-pressure.$FORMAT.mp4"
 if [[ "$MODE" == preview ]]; then DELIVERY="$OUT/under-pressure.$FORMAT.preview.mp4"; fi
+if [[ "$MODE" == review ]]; then DELIVERY="$OUT/under-pressure.$FORMAT.review.mp4"; fi
 ffmpeg -nostdin -v error -xerror -y -f concat -safe 0 -i "$CACHE/list.txt" -i "$SOURCE" \
   -map 0:v:0 -map 1:a:0 -c:v copy -c:a alac -sample_fmt s32p -movflags +faststart "$DELIVERY.part.mp4"
 media_ok "$DELIVERY.part.mp4" "$W" "$H" "$DURATION"

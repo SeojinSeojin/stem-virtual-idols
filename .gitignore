@@ -73,3 +73,6 @@ output/design_exploration/**/*.png
 output/design_exploration/**/*.jpg
 output/design_exploration/**/*.blend
 output/design_exploration/**/bake.json
+
+/output/03-pvnrt/.*-review.lock
+/output/03-pvnrt/under-pressure.*.review.mp4.verification.json*
