@@ -62,6 +62,37 @@ Evidence paths are under `output/01-backpropagation/` and `output/02-attention/`
 - `armLimited` counts are high (the limiter actively clamps). Poses are clamped, not authored to be in range.
 
 ## Evidence log
+### 삼각함수 "UP & DOWN" (04-sincos) v1 (2026-12-16, branch production/sincos-updown; SEOL + BOMI)
+- **Restored on a fresh machine:**
+  - Song inputs backed up to release song-inputs-new (audio sha256 8f9480d6…, lyrics f9bafde5…) and remotely verified.
+  - Approved SEOL green-eye final and BOMI final models restored from the release, checksums OK.
+- **Audio:** 37.36 s, 152 BPM. Alignment passes 12/12 lines.
+- **Measured structure:**
+  - Kick enters at 13.2.
+  - Full stop 34.4–36.2, with "코사인은 down" a cappella.
+  - Stabs at 36.3 / 36.6 / 36.9.
+  - Details in `songs/04-sincos/events.json` and `docs/SINCOS_DIRECTION.md`.
+- **New renderer pieces:**
+  - `props_trig.js`: three sets (crystal, special-angle hall, UP & DOWN stage), hero right triangle, 3D math tiles.
+  - `hud_trig.js`: canvas math typesetter and cards.
+  - `choreo.js`: moves count, angleArm, trace, present, sinUp, cosDown, plus routine updown8.
+  - `drawTitle` gains position/duration options.
+  - `render.mjs --noSubs`.
+- **Math:** `src/storyboard/check_sincos_math.py` passes 51/51 checks (`output/04-sincos/math_checklist.md`). It caught two bugs, both fixed:
+  - The identity board showed decimals for an unrounded θ next to a rounded label.
+  - The cos column revealed in the opposite order to SEOL's count.
+- **Q1:**
+  - The coverage scan found the shorts zone in the *mirror floor reflection* (an under-skirt view). Every trig set now uses a dark glossy non-mirror floor (V: stills 1.0/12.4/21.8/30.8/36.8).
+  - Remaining flags: cyber_suit phase 12.94–19.58 (the known painted-shorts metric); dress phases ≤ 45 px at 1280×720.
+  - The 20.5–22.2 two-shot was raised to el 12 and reframed as a waist shot after an inspection showed the shorts hem in the knee dip (V).
+- **Q2:** shoulder-behind heuristic flags 4.7–5.6 (BOMI trace). Inspected with `--cam` az −40: the raised pointing arm is in front of the torso, elbow ≤ 98° (V).
+- **Readability:** the hall's rose tiles were washed out on the white set and now use near-opaque ink glass (V at 1:1, 4K crop). Cards never cover faces in either aspect (V: landscape stills at every shot, portrait stills at 18 times).
+- **Shot mix:** close-up 39.7%, waist 28.8%, full 25.6%, board 5.9%.
+- **Deliverables** (`output/04-sincos/`):
+  - 720p motion preview `preview.mp4`: watched as frame strips, not at normal speed.
+  - Thumbnails ×3 and promo ×12 (V).
+  - 4K masters `full.mp4` / `vertical.mp4`: see the render log entry below once written.
+
 ### BOMI visual pipeline comparison (2026-12-08, branch experiment/bomi-pipeline; production untouched)
 - Experiment only: no production renderer, asset or song changed. Report: `output/experiments/bomi_pipeline_comparison/REPORT.md`, machine summary `summary.json`, code `experiments/bomi_pipeline/` (`run_all.sh`).
 - Variants rendered and inspected as stills + 2 fps strips (`comparison_board.jpg`, `motion_board.jpg`, `comparison_motion_ABCD.mp4`): A current Three.js look, B improved Three.js lighting/post, C Blender 5.2.5 EEVEE with a MToon port, D Blender-upgraded BOMI (portable VRM upgrade + Blender-only shading), D2 the upgraded VRM in the production Three.js renderer. E (Unreal) blocked: no Epic-linked account on this machine.

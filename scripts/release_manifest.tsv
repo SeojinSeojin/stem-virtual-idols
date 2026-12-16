@@ -50,3 +50,5 @@ quality-audit-20261209	quality-audit-20261209.tar	957e131b770e94495b4cdeb2b5b916
 seol-final-candidate-20261209	seol-024-production-candidate.tar	52773246ce57ecdd49de21d142d23d3cc0b5ff6c4975ee324e39564ccb2d5484	tar	core	SEOL HairSet 024 and green-iris production candidate; model, four outfits, and pinned hair donor
 song-inputs-new	04-sincos.audio.mp3	8f9480d604c42cdfc75ce42a3032862cb01863e99b5efd0791ce0ba18dc85c7c	song	core	original upload (immutable)
 song-inputs-new	04-sincos.lyrics.txt	f9bafde5c07eba2283d8361bbd1b910d6978c9cfcc3ffd31b251dbe1a098c22b	song	core	original upload (immutable)
+sincos-20261216	sincos-stills-20261216.tar	652ae2b6c1dd964d579f58b61dd34f6b5eb71d0d7a2335fe0aeeedf389b0290d	tar	media	04-sincos thumbnails, promo stills, QA scans, math checklist, subtitles
+sincos-20261216	sincos-preview-720p.mp4	b972ddc439889f0fea1c96d9b50f3cdd68a8b664c674ba7ac04fed56c2b3fa39	file	media	04-sincos 720p motion preview (not a release master)
