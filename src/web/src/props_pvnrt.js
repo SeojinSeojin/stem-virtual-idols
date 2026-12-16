@@ -40,6 +40,63 @@ function edges(parent, geometry, color, opacity) {
   return outline;
 }
 
+// Scenic layers stay behind the live chamber. The piston close-up and its
+// surrounding wide shots share the same pressure hall and absolute clock.
+function verseScenery(root, kind) {
+  const hall = new THREE.Group();
+  root.add(hall);
+  const formula = kind === "Stage";
+  const metal = std(formula ? "#312858" : "#533235", .36, .52);
+  const rim = light(formula ? "#9591f8" : "#f49d58", .78);
+  const accent = light(formula ? "#68dfed" : "#ffcf94", .84);
+  const wall = light(formula ? "#171339" : "#301e29");
+  box(hall, wall, 32, 16, .1, 0, 3, -7.5);
+  if (formula) {
+    // Receding hexagonal bays around the energy demonstration.
+    for (let i = 0; i < 6; i++) {
+      const z = -2.4 - i * .88;
+      const radius = 2.46 + .10 * i;
+      for (const [width, mat, dz] of [[.095, metal, 0], [.016, i % 2 ? rim : accent, .10]]) {
+        const frame = mesh(hall, new THREE.TorusGeometry(radius, width, 8, 6), mat, 0, .87, z + dz);
+        frame.rotation.z = PI / 6;
+        frame.scale.y = 1.24;
+      }
+    }
+    for (const s of [-1, 1]) {
+      for (let i = 0; i < 4; i++) {
+        const rail = box(hall, i % 2 ? accent : rim, .016, .018, 6, s * (1.16 + i * .38), .07, -4.2);
+        rail.rotation.y = -s * .11;
+      }
+    }
+  } else {
+    // Copper ribs, radial graduations and a slowly turning instrument ring.
+    const dial = new THREE.Group();
+    dial.position.set(0, 1.04, -4.2);
+    hall.add(dial);
+    for (const [r, tube, mat] of [[2.31,.09,metal],[2.18,.017,rim],[1.91,.008,accent],[1.79,.04,metal]]) {
+      mesh(dial, new THREE.TorusGeometry(r, tube, 8, 128), mat);
+    }
+    const marks = [];
+    for (let i = 0; i < 120; i++) {
+      const a = i * PI / 60;
+      const r = i % 5 ? 2.06 : 1.98;
+      for (const d of [r, 2.14]) marks.push(d * Math.cos(a), d * Math.sin(a), .02);
+    }
+    const ticks = new THREE.BufferGeometry();
+    ticks.setAttribute("position", new THREE.Float32BufferAttribute(marks, 3));
+    dial.add(new THREE.LineSegments(ticks, new THREE.LineBasicMaterial({ color: "#e6a36e" })));
+    hall.userData.dial = dial;
+    for (const s of [-1, 1]) {
+      for (let i = 0; i < 6; i++) {
+        const x = s * (2.36 + i * .54);
+        box(hall, metal, .32, 6, .34, x, 2.8, -3.3);
+        box(hall, rim, .035, 5.8, .04, x - s * .10, 2.8, -3.10);
+      }
+    }
+  }
+  return hall;
+}
+
 function makeSet(root, kind) {
   const floor = mesh(root, new THREE.CircleGeometry(18, 80), std(kind === "Stage" ? "#181627" : "#253444", .26, .48));
   floor.rotation.x = -PI / 2;
@@ -49,20 +106,24 @@ function makeSet(root, kind) {
   inset.position.y = -.004;
   const seam = mesh(root, new THREE.RingGeometry(2.27, 2.284, 100), light(kind === "Stage" ? GOLD : SILVER, .87));
   seam.rotation.x = -PI / 2;
+  const wings = new THREE.Group();
+  root.add(wings);
+  root.userData.wings = wings;
+  root.userData.hall = verseScenery(root, kind);
   for (const direction of [-1, 1]) {
     for (let i = 0; i < 7; i++) {
       const x = direction * (1.54 + i * .53);
       const z = -1.9 - ((i % 3) * .49);
       const h = 2.1 + (i % 4) * .34;
       const geo = new THREE.CylinderGeometry(.12, .31, h, 5);
-      const crystal = mesh(root, geo, new THREE.MeshPhysicalMaterial({
+      const crystal = mesh(wings, geo, new THREE.MeshPhysicalMaterial({
         color: i % 2 ? "#91c4d9" : "#9a94be", roughness: .18, metalness: .65,
         transparent: true, opacity: .33, depthWrite: false,
       }), x, h / 2, z);
       crystal.rotation.y = i * .35;
       crystal.rotation.z = direction * (i % 2 ? .13 : -.12);
       edges(crystal, geo, kind === "Stage" && i % 2 ? GOLD : SILVER, .36);
-      box(root, light(i % 2 ? SILVER : GOLD, .8), .012, h * .83, .012, x + direction * .19, h * .52, z + .04);
+      box(wings, light(i % 2 ? SILVER : GOLD, .8), .012, h * .83, .012, x + direction * .19, h * .52, z + .04);
     }
   }
   if (kind === "Stage") {
@@ -73,7 +134,7 @@ function makeSet(root, kind) {
     edges(crystal, crystal.geometry, GOLD, .36);
     root.userData.stageCrystal = crystal;
     for (let i = 0; i < 4; i++) {
-      const arch = mesh(root, new THREE.TorusGeometry(1.91 + i * .33, .011, 6, 96, PI),
+      const arch = mesh(wings, new THREE.TorusGeometry(1.91 + i * .33, .011, 6, 96, PI),
         light(i % 2 ? SILVER : GOLD, 1.12), 0, .72, -2.5 - i * .62);
       arch.scale.y = 1.16;
     }
@@ -257,7 +318,10 @@ export function buildPV(world) {
     update(key, t) {
       if (!chambers[key]) return;
       const item = chambers[key];
-      const stageCrystal = world.sets[key].userData.stageCrystal;
+      const { hall, wings, stageCrystal } = world.sets[key].userData;
+      hall.visible = t >= 12.88 && t < 41.9 && (t < 26.7 || key === "pvStage");
+      wings.visible = !hall.visible;
+      if (hall.userData.dial) hall.userData.dial.rotation.z = (t - 12.88) * .085;
       if (stageCrystal) {
         stageCrystal.visible = t >= 41.9;
         stageCrystal.rotation.set(.28, t * .34, -.22);

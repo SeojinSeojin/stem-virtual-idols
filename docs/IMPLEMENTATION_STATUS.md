@@ -331,3 +331,19 @@ now cut to YUL, HAEON, YUL and HAEON respectively. The temperature shot
 holds through the sung T. Camera-only edits preserve the parent shot clock,
 hand poses and second definition duet. Inspected horizontal and vertical
 framing at the word boundaries. The original 26 performance sections remain.
+
+### Full-song sway and verse scenery
+
+All 26 segments for each performer carry a continuous beat-based sway.
+The amplitude drops for contact, running, travel and the final point. The
+pressure verse uses a rotating copper instrument ring at 12.88 s. The
+molecular interlude at 26.70 s leads into an indigo hexagonal tunnel at
+28.932 s. The original crystal stage returns at 41.90 s. These layers use
+procedural geometry and leave the gas state and song audio intact.
+
+Inspected samples of both layouts across the sets and the first camera relay.
+Every-frame scans covered 1,716 frames per layout at 640×360 and 360×640.
+Both reported zero coverage hits, camera clamps, arm limits and shoulders
+behind, with peak elbow flexion 134°. The academy models have no shorts
+counter. No new 4K master has been rendered. Review excerpts and scan logs
+are stored in the private release `pvnrt-relay-20261215`.

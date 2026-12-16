@@ -88,29 +88,28 @@ const letters = [
   [[-.16, -.07, .58], [.16, -.32, .49], open, point],
 ];
 
-export function danceHook(pose, { t, b, seg }) {
+export function dancePV(pose, { t, b, seg }) {
   // Pose defaults share their neutral arrays across characters and frames.
   pose.spine = pose.spine.slice();
   pose.chest = pose.chest.slice();
   pose.head = pose.head.slice();
   const opening = seg.pvLetters;
-  const weight = opening ? 1 - ramp(t, 5.87, 6.46)
-    : ramp(t, 41.9, 42.26) * (1 - ramp(t, 52.2, 53.45));
-  if (!weight) return;
-  // Load the knee on each beat. Shoulders answer the pelvis a few frames later.
+  // The half-time sway runs across cuts. Add a quick rebound on alternate
+  // backbeats and settle only in the last half-second of the outro.
   const phase = Math.PI * b;
-  const swing = Math.cos(phase) * weight;
-  const follow = Math.cos(phase - .48) * weight;
+  const weight = seg.pvGroove * (1 - ramp(t, 56.7, 57.2));
+  const strength = weight * (.92 + .08 * Math.cos(phase * .5));
+  const swing = Math.cos(phase) * strength;
+  const follow = Math.cos(phase - .48) * strength;
   const pulse = (.5 + .5 * Math.cos(2 * phase)) * weight;
-  const drive = opening ? 1 : .66;
-  pose.hipX += .078 * swing * drive;
-  pose.hipY -= (.043 * pulse + .01 * weight) * drive;
-  pose.hipRot = [.025 * pulse, .17 * swing * drive, -.097 * swing * drive];
-  pose.spine[1] -= .13 * follow * drive;
-  pose.spine[2] += .157 * follow * drive;
+  pose.hipX += .087 * swing;
+  pose.hipY -= .043 * pulse + .012 * weight;
+  pose.hipRot = [.025 * pulse, .19 * swing, -.115 * swing];
+  pose.spine[1] -= .146 * follow;
+  pose.spine[2] += .172 * follow;
   pose.chest[2] += .043 * follow;
   pose.head[0] += .054 * pulse;
-  pose.head[2] -= .074 * Math.cos(phase - .8) * weight;
+  pose.head[2] -= .074 * Math.cos(phase - .8) * strength;
   const definitions = seg.pvDefinitions;
   if (!opening && !definitions) return;
 
@@ -138,7 +137,7 @@ export function danceHook(pose, { t, b, seg }) {
     [left, right] = mix([left, right], bars[index], u);
     shape = shape.map((a, j) => mix(a, letters[index][j], u));
   }
-  const armWeight = opening ? weight : ramp(t, seg.t0, seg.t0 + .22) *
+  const armWeight = opening ? 1 - ramp(t, 5.87, 6.46) : ramp(t, seg.t0, seg.t0 + .22) *
     (1 - ramp(t, seg.t1 - .29, seg.t1));
   for (const [i, key] of ['hl', 'hr', 'hsL', 'hsR'].entries()) {
     pose[key] = mix(pose[key], shape[i], armWeight);

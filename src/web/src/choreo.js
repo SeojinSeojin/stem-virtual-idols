@@ -7,7 +7,7 @@
 import * as THREE from 'three';
 import { FootPlan } from './character.js';
 import { faceAt } from './face.js';
-import { applyPVActing, danceHook, accentLyric } from './acting_pvnrt.js';
+import { applyPVActing, dancePV, accentLyric } from './acting_pvnrt.js';
 
 const smooth = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
 const sstep = (a, b, x) => smooth((x - a) / (b - a));
@@ -462,7 +462,7 @@ function evalMove(s, c, ch) {
   const base = R ? routinePose(R, s, c, ch) : (MOVES[s.move] || MOVES.idle)(c);
   if (s.pvActing) applyPVActing(base, s.pvActing, c.lt);
   if (s.pvLensPoint) applyPVActing(base, s.pvLensPoint, c.lt);
-  if (s.pvGroove) danceHook(base, c);
+  if (s.pvGroove) dancePV(base, c);
   if (s.expr) base.expr = { ...base.expr, ...s.expr };
   if (s.arms && ARMS[s.arms]) { const A = ARMS[s.arms](c); for (const k of Object.keys(A)) base[k] = A[k]; }
   // named face (or face timeline [[t, name], ...]) -> face-rig channels + a small head tilt

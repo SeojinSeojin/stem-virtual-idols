@@ -218,8 +218,16 @@ def main():
                 segment["face"] = [[0, "curious"], [0.40, "surprised"], [0.82, "aha"], [1.34, "warm"]]
             if idx == 7 and member == "haeon":
                 segment["face"] = [[0, "curious"], [0.35, "warm"]]
-            if idx <= 3 or idx >= 23:
-                segment["pvGroove"] = True
+            # Continuous beat phase, with smaller weight shifts during contact and travel.
+            segment["pvGroove"] = 1.0
+            if segment.get("contact") or segment.get("arms") == "pvPress":
+                segment["pvGroove"] = .38
+            elif idx == 14:
+                segment["pvGroove"] = .35  # running already shifts the support foot
+            elif idx in (23, 25, 26):
+                segment["pvGroove"] = .67
+            elif idx in (5, 6, 9, 11, 16, 17, 20, 22):
+                segment["pvGroove"] = .76
             if idx <= 3:
                 segment["pvLetters"] = [word["start"] for word in alignment[0]["words"]]
                 segment["face"] = "proud" if member == "yul" else "smile"
