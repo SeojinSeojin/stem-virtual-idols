@@ -1,0 +1,84 @@
+#!/usr/bin/env python3
+"""HAEON redesign v2: build candidate VRMs from experiments/haeon_v2/candidates.json.
+
+  .venv/bin/python experiments/haeon_v2/build.py E1 E2 ...          # -> output/design_exploration/haeon_v2/<id>/haeon_<id>.vrm
+  .venv/bin/python experiments/haeon_v2/build.py E2 --outfit casual
+
+A candidate = the approved recipe `haeon_final` (experiments/group_refine/recipes.json, rebuilt byte-identically by
+experiments/group_refine/build.make from the pre-final outfit) + deep-merged overrides (`recipe`), then the eye-region
+geometry (`eye_shape`, experiments/haeon_v2/eye_shape.py). `extends` names another candidate to start from.
+The production files are only read. Deterministic.
+"""
+import argparse
+import copy
+import hashlib
+import json
+import os
+import sys
+import tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, "../.."))
+sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(ROOT, "experiments/group_refine"))
+import build as group_build  # noqa: E402
+import eye_shape  # noqa: E402
+
+OUT = os.path.join(ROOT, "output/design_exploration/haeon_v2")
+PRE = "output/production_backup/group_pre_final_20261209/haeon/outfits/{}.vrm"
+TITLES = {"stage": "HAEON / Embroidered stage blouson (STEM POP)", "academy": "HAEON / Academy uniform (STEM POP)",
+          "casual": "HAEON / Casual hoodie (STEM POP)"}
+
+
+def merge(a, b):
+    out = copy.deepcopy(a)
+    for k, v in b.items():
+        out[k] = merge(out[k], v) if isinstance(v, dict) and isinstance(out.get(k), dict) else copy.deepcopy(v)
+    return out
+
+
+def resolve(C, cid):
+    c = C[cid]
+    if "extends" in c:
+        p = resolve(C, c["extends"])
+        return {"recipe": merge(p["recipe"], c.get("recipe", {})), "eye_shape": merge(p["eye_shape"], c.get("eye_shape", {}))}
+    return {"recipe": c.get("recipe", {}), "eye_shape": c.get("eye_shape", {})}
+
+
+def make(cid, outfit="stage", out=None):
+    C = json.load(open(os.path.join(HERE, "candidates.json")))["candidates"]
+    spec = resolve(C, cid)
+    R0 = json.load(open(os.path.join(ROOT, "experiments/group_refine/recipes.json")))["variants"]["haeon_final"]
+    R = merge(R0, spec["recipe"])
+    pal = R["polish"].get("iris_palette")
+    if isinstance(pal, str):                      # palette by name prefix from candidates.json "palettes"
+        P = json.load(open(os.path.join(HERE, "candidates.json")))["palettes"]
+        R["polish"]["iris_palette"] = next(v for k, v in P.items() if k.split("_")[0] == pal)
+    R["base"] = PRE.format(outfit)
+    R["hair"].setdefault("donor", "assets/sources/haeon_hair_vroid020.vrm")
+    if R["hair"]["donor"].startswith("output/design_exploration/group_refine/donors/donor_m020"):
+        R["hair"]["donor"] = "assets/sources/haeon_hair_vroid020.vrm"     # pinned copy of the same export
+    R["hair"]["remove"] = ["Hair001.baked", "Groom", "ID_Hair001.baked", "ID_Groom"]
+    od = os.path.join(OUT, cid)
+    os.makedirs(od, exist_ok=True)
+    out = out or os.path.join(od, f"haeon_{cid}.vrm" if outfit == "stage" else f"haeon_{cid}_{outfit}.vrm")
+    with tempfile.TemporaryDirectory() as tmp:
+        t = os.path.join(tmp, "a.vrm")
+        rep = group_build.make(R, t, f"{TITLES[outfit]} redesign v2 {cid}", vid=cid)
+        rep["eye_shape"] = eye_shape.apply(t, out, spec["eye_shape"]) if spec["eye_shape"] else None
+        if not spec["eye_shape"]:
+            os.replace(t, out)
+    rep["sha256"] = hashlib.sha256(open(out, "rb").read()).hexdigest()
+    rep["candidate"] = spec
+    json.dump(rep, open(os.path.join(od, f"build_report_{outfit}.json"), "w"), indent=1, default=str)
+    print(cid, outfit, rep["sha256"][:12], json.dumps(rep.get("hair")))
+    return out
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("ids", nargs="+")
+    ap.add_argument("--outfit", default="stage")
+    a = ap.parse_args()
+    for i in a.ids:
+        make(i, a.outfit)

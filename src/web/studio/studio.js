@@ -129,6 +129,11 @@ async function scene(spec) {
     const o = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.18, h, 32), new THREE.MeshStandardMaterial({ color: 0x8a8296, roughness: 0.6 }));
     o.position.set(x, h / 2, z); S.sc.add(o); return o;
   });
+  // c.look = [yawDeg, pitchDeg]: eye gaze through the VRM lookAt (as the renderer's partner gaze); c.lookCam: at the camera
+  for (const { vrm, c } of S.chars) if (vrm.lookAt) {
+    vrm.lookAt.target = null; vrm.lookAt.autoUpdate = false;
+    const [yw, pt] = c.look || [0, 0]; vrm.lookAt.yaw = yw; vrm.lookAt.pitch = pt;
+  }
   // settle spring bones in the pose
   for (const { vrm } of S.chars) { vrm.update(0); vrm.springBoneManager?.reset(); }
   for (let i = 0; i < (spec.settle ?? 90); i++) for (const { vrm } of S.chars) vrm.update(1 / 60);
