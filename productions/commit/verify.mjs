@@ -25,3 +25,32 @@ assert.equal(seek(36.9).refs['origin/main'],f.R);
 for(const {t} of read('cast').wardrobe.changes)assert(board.shots.some(s=>s.t0===t));
 assert(board.shots.every(s=>s.cam.p));
 console.log('PASS · 1296 scrambled seeks, fixture edges, common forks, transfer refs, wardrobe cuts, independent cameras');
+
+// Compare actual HUD draw commands in both layouts at arbitrary seek positions.
+const src=fs.readFileSync('src/web/src/hud_git.js','utf8');
+const {gitHUD}=await import('data:text/javascript;base64,'+Buffer.from(src).toString('base64'));
+function draw(i,tall){
+  const log=[];
+  const ctx=new Proxy({},{
+    get(target,key){return (...v)=>{
+      assert(v.every(x=>typeof x!=='number'||Number.isFinite(x)));
+      log.push([key,...v]);
+      if(key==='createLinearGradient')return {addColorStop(...args){log.push(args)}};
+    }},
+    set(target,key,val){log.push([key,val]);return true}
+  });
+  const shot=board.shots.find(s=>s.t0<=i/30 && s.t1>i/30);
+  gitHUD({ctx,W:tall?540:960,H:tall?960:540,git:fixture,gitFrame:seek(i/30)},shot,i/30);
+  return JSON.stringify(log);
+}
+for(const tall of [true,false]){
+  const reference=linear.map((_,i)=>draw(i,tall));
+  for(let j=0;j<1296;j++){
+    const i=j*853%1296;
+    assert.equal(draw(i,tall),reference[i]);
+  }
+  for(const [t,key] of [[12.26,'E'],[15.61,'E'],[17.08,'P'],[26.22,'C2'],[39.79,'R']]){
+    assert(reference[Math.round(30*t)].includes(f[key]));
+  }
+}
+console.log('PASS · both orientations, 2592 HUD command lists repeat on seek and show fixture IDs');
