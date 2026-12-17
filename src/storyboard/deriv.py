@@ -47,7 +47,8 @@ MOODS["dv_garden"] = dict(MOODS["bridge"], **off, skyTop="#08061c", skyHorizon="
 MOODS["dv_still"] = dict(MOODS["dv_garden"], key=2.1, hemi=1.0, glowAmt=0.2, particles=0.2, beatAmt=0.0, rim=2.4)
 MOODS["dv_stairs"] = dict(MOODS["bridge"], **off, skyTop="#3c3170", skyHorizon="#ffc9bd", glow="#ffd0dc", glowAmt=0.3, fog="#d2c3dc", fogDensity=0.016, key=2.6, hemi=1.75, rim=1.7, rimA="#ffb3cf", rimB="#a9c6ff", particles=0.4, bloom=0.6, beatAmt=0.3)
 MOODS["dv_hall"] = dict(MOODS["white"], **off, skyTop="#e2e8fb", skyHorizon="#fdf7ff", glow="#ffd6ea", glowAmt=0.15, fog="#eceef8", fogDensity=0.02, key=2.5, hemi=1.95, rim=1.5, rimA="#ff9ccb", rimB="#8fc8ff", particles=0.3, bloom=0.4, beatAmt=0.45)
-MOODS["dv_stage"] = dict(MOODS["final"], **off, skyTop="#090420", skyHorizon="#4a1d5c", glow="#ffc0e0", glowAmt=0.45, fog="#150a28", fogDensity=0.012, key=2.6, hemi=1.35, rim=2.2, rimA="#ff9ccb", rimB="#8fd0ff", particles=0.9, bloom=0.88, beatAmt=0.7)
+MOODS["dv_stage"] = dict(MOODS["final"], **off, skyTop="#020617", skyHorizon="#0b3552", glow="#7fe3ff", glowAmt=0.45, fog="#051226", fogDensity=0.012, key=2.6, hemi=1.35, rim=2.2, rimA="#8fe9ff", rimB="#b6a6ff",   # owner 2026-12-17: mysterious midnight teal, not pink/purple
+    particles=0.9, bloom=0.88, beatAmt=0.7)
 MOODS["dv_stop"] = dict(MOODS["dv_stage"], key=2.1, hemi=0.95, glowAmt=0.2, particles=0.2, beatAmt=0.0, rim=2.5)
 MOODS["dv_end"] = dict(MOODS["dv_stage"], glowAmt=0.55, particles=0.8, beatAmt=0.5)
 MOODS["dv_class"] = dict(MOODS["white"], **off, skyTop="#f6d6c4", skyHorizon="#ffd2b0", glow="#ffc89c", glowAmt=0.35, fog="#f2d6c8", fogDensity=0.012, key=2.3, hemi=1.6, rim=2.0, rimA="#ffb88a", rimB="#ffc4dc", particles=0.6, bloom=0.62, beatAmt=0.2)
@@ -61,7 +62,7 @@ for _k, _over in {"dv_twilight": dict(glowAmt=0.55, particles=0.8, rimA="#ffb0c8
                   "dv_stairs": dict(glowAmt=0.45, particles=0.65, glow="#ffc8d8", bloom=0.7), "dv_hall": dict(glow="#ffc8e2", glowAmt=0.28, particles=0.5),
                   "dv_stage": dict(glowAmt=0.6, particles=1.0, bloom=0.92), "dv_stop": dict(glowAmt=0.3, particles=0.45), "dv_still": dict(glowAmt=0.3, particles=0.4)}.items():
     MOODS[_k] = dict(MOODS[_k], **_over)
-MOODS["dv_ridge"] = dict(MOODS["dv_stage"], skyHorizon="#2a1240", glowAmt=0.1, particles=0.45, bloom=0.48, key=3.1, hemi=1.6, rim=2.6, beatAmt=0.25)
+MOODS["dv_ridge"] = dict(MOODS["dv_stage"], skyHorizon="#08263f", glowAmt=0.1, particles=0.45, bloom=0.48, key=3.1, hemi=1.6, rim=2.6, beatAmt=0.25)
 
 moods, shots, inserts, tags, flashes, fades, rings, letterbox, orbs, whips, spectacle = ([] for _ in range(11))
 words, fixtures, swev, mcards = [], [], [], []
@@ -149,13 +150,17 @@ mv("seol", 9.06, 12.24, "idle", face=[[0, "bashful"], [W(2, 3) - 9.06, "breath"]
 mv("seol", W(2, 3) - 0.05, 12.24, "idle", face=[[0, "breath"], [0.4, "tender"]], look="bomi", headTo="bomi", headAmt=0.75)
 shot(W(2, 1), TER, CUc("seol", az=-22, dist=0.95, fov=27, offset=[-0.2, -0.06, 0], p={"offset": [0, -0.04, 0], "dist": 1.3}), "cu", sub="br")
 singers["2"] = ["seol"]
-# 9. "Differentiate me" (the hush): they face each other; BOMI's hand drifts to her heart
-mv("bomi", 12.24, 16.28, "heart", side="R", yaw=0.95, face=[[0, "flutter"], [1.0, "bashful"], [2.2, "tender"]], look="seol", headTo="seol", headAmt=0.5)
-mv("seol", 12.24, 16.28, "goto", to=[[0.6, 0.35]], endYaw=-0.95, face=[[0, "tender"], [1.6, "warm"]], look="bomi", headTo="bomi", headAmt=0.5)
-shot(12.24, TER, PAIR([-0.08, 1.42, 0.35], az=0, el=4, dist=3.3, fov=30, to={"dist": 2.9}, p={"dist": 4.6, "to": {"dist": 4.3}}), "pair", sub="bc")
-# 10. "순간의 변화율": BOMI bust, the definition card
-shot(W(3, 2), TER, BUST("bomi", az=36, el=4, dist=1.6, fov=30, offset=[0.32, 0.18, 0], p={"offset": [0, 0.25, 0], "dist": 1.45, "az": 48}), "bust", sub="bl")
-card("inst", W(3, 2) - 0.02, 16.2, side="r", y=0.14, scale=1.05, at={"lhs": W(3, 2), "rhs": W(3, 3), "sub": W(3, 3) + 0.35}, p={"y": 0.07})
+# 9. "Differentiate me" (owner 2026-12-17: the old bust showed only the back of SEOL's head): SEOL comes to BOMI's
+# side and both, facing the lens, look up at the definition floating large in the middle of the frame
+FORM = [-0.45, 2.35, 2.6]   # where they look: above the lens, as if at the formula hanging in front of them
+mv("bomi", 12.24, W(3, 2), "heart", side="R", yaw=0.2, face=[[0, "flutter"], [1.0, "curious"], [1.6, "soft"]], lookAt=FORM, headTo=FORM, headAmt=0.45)
+mv("seol", 12.24, W(3, 2), "idle", at=[-0.2, 0.42], yaw=-0.2, face=[[0, "curious"], [0.6, "soft"]], lookAt=FORM, headTo=FORM, headAmt=0.45)
+shot(12.24, TER, PAIR([-0.5, 1.25, 0.37], az=0, el=3, dist=3.2, fov=32, to={"dist": 2.9}, p={"dist": 4.8, "target": [-0.5, 1.1, 0.37], "to": {"dist": 4.5}}), "pair", sub="bc")
+card("inst", 12.5, 16.2, side="c", y=0.1, scale=1.7, at={"lhs": 12.6, "rhs": W(3, 2), "sub": W(3, 3) + 0.35}, p={"y": 0.1, "scale": 1.5})
+# 10. "순간의 변화율": closer; they turn from the formula to each other with a shy smile
+mv("bomi", W(3, 2), 16.28, "heart", side="R", yaw=0.35, face=[[0, "soft"], [0.5, "bashful"], [1.2, "tender"]], look="seol", headTo="seol", headAmt=0.45)
+mv("seol", W(3, 2), 16.28, "idle", yaw=-0.35, face=[[0, "soft"], [0.4, "flutter"], [1.1, "warm"]], look="bomi", headTo="bomi", headAmt=0.45)
+shot(W(3, 2), TER, PAIR([-0.5, 1.38, 0.37], az=0, el=2, dist=1.75, fov=30, to={"dist": 1.6}, p={"dist": 2.6, "target": [-0.5, 1.2, 0.37], "to": {"dist": 2.4}}), "pair", sub="bc")
 singers["3"] = ["bomi", "seol"]
 
 # ================================================================================================
@@ -169,8 +174,9 @@ BOc, SEc = [-1.2, -1.5], [1.1, -1.5]
 # is written as "델타 y 나누기 델타 x" is sung (3.4 s on the board), the secant line joins on "평균"
 ev("board", 16.28, 19.96, card={"type": "avg", "at": {"avg": 16.4, "frac": W(4, 1), "sec": W(5, 3)}})
 # 11. "델타 y 나누기 델타 x": BOMI shows Δy (hands one above the other), SEOL shows Δx (hands side by side)
-mv("bomi", 16.28, 18.36, "span", at=BOc, yaw=0.2, axis="y", gap=[[0, 0.25], [W(4, 1) - 16.28, 0.6]], face=[[0, "curious"], [0.6, "smile"]], look="seol", headTo="seol", headAmt=0.3)
-mv("seol", 16.28, 18.36, "span", at=SEc, yaw=-0.2, axis="x", gap=[[0, 0.25], [W(4, 4) - 16.28, 0.7]], face=[[0, "cool"], [1.4, "soft"]], look="bomi", headTo="bomi", headAmt=0.3)
+# owner 2026-12-17: both make a Δ (triangle) with their hands, since delta is a triangle
+mv("bomi", 16.28, 18.36, "delta", at=BOc, yaw=0.2, keys=[[0, 0.0], [0.45, 1.0]], face=[[0, "curious"], [0.6, "smile"]], look="seol", headTo="seol", headAmt=0.3)
+mv("seol", 16.28, 18.36, "delta", at=SEc, yaw=-0.2, keys=[[0, 0.0], [W(4, 3) - 16.28, 0.0], [W(4, 3) - 16.28 + 0.45, 1.0]], face=[[0, "cool"], [1.4, "soft"]], look="bomi", headTo="bomi", headAmt=0.3)
 shot(16.28, CLS, WIDEc([0.0, 1.7, -2.4], az=0, el=6, dist=6.4, fov=40, to={"dist": 5.9}, p={"target": [0.0, 1.3, -1.5], "dist": 7.8, "to": {"dist": 7.3}}), "full", sub="bc")
 shot(W(4, 3), CLS, BUST("seol", az=-24, el=4, dist=1.75, fov=30, offset=[0.38, 0.12, 0], p={"offset": [0, 0.3, 0], "dist": 2.7}), "bust", sub="bl")
 card("avg", 16.32, 19.92, only="portrait", side="c", y=0.05, scale=0.85, at={"avg": 16.4, "frac": W(4, 1), "sec": W(5, 3)}, p={"y": 0.05})
@@ -250,7 +256,7 @@ singers["9"] = ["bomi", "seol"]
 ev("nest", 30.26, 33.88, outer=W(10, 2), inner=W(10, 5))
 SE_h, BO_h = [0.0, 0.62], [-0.21, 0.44]   # owner: hold her closer and tighter (chest to back, cheek beside her cheek)
 # owner: more intimate inside the hug: cheek to cheek, BOMI nuzzles; SEOL strokes BOMI's arm around her waist and leans into her
-mv("seol", 30.26, 33.88, "held", at=SE_h, yaw=0.0, keys=[[0, 0.0], [0.9, 1.0]], stroke={"with": "bomi", "side": "R", "keys": [[0, 0.0], [1.4, 0.0], [2.1, 1.0]]},
+mv("seol", 30.26, 33.88, "held", at=SE_h, yaw=0.0, keys=[[0, 0.0], [0.9, 1.0]], arms="down", side="R", nestle=[[0, 0.0], [1.4, 0.0], [2.1, 1.0]],
    face=[[0, "flutter"], [0.8, "bashful"], [1.6, "breath"], [W(10, 5) - 30.26, "tender"]], lookAt=[0.0, 1.5, 3.0])
 mv("bomi", 30.26, 33.88, "hug", at=BO_h, yaw=0.06, with_="seol", wrap="side", keys=[[0, 0.25], [0.75, 1.0]], tilt=-0.3, hy=0.12, lean=0.09, nuzzle=[[0, 0.0], [0.9, 0.0], [1.4, 1.0], [2.2, 1.0], [2.6, 0.3]],
    face=[[0, "tender"], [W(10, 2) - 30.26, "warm"], [1.5, "breath"], [2.6, "bashful"]], lookAt=[0.0, 1.5, 3.0])
@@ -278,8 +284,8 @@ mv("seol", 35.56, 36.2, "idle", yaw=-0.6, face="tender", lookAt=[0.0, 2.9, -1.3]
 shot(35.56, GAR, CUc("bomi", az=28, dist=1.0, fov=27, offset=[0.0, -0.06, 0], p={"dist": 1.35}), "cu", sub="br")
 mood(36.2, "dv_still", 0.25)
 # "기울기는 영": both hands held at the same height, the line between their hands level (slope 0)
-mv("bomi", 36.2, 37.38, "handTo", yaw=1.2, side="L", both=True, with_="seol", keys=[[0, 0.2], [0.45, 1.0]], dy=-0.22, fwd=0.0, lean=0.6, face=[[0, "breath"], [0.6, "tender"]], look="seol", headTo="seol", headAmt=0.75)
-mv("seol", 36.2, 37.38, "handTo", yaw=-1.2, side="R", both=True, with_="bomi", keys=[[0, 0.2], [0.45, 1.0]], dy=-0.22, fwd=0.0, lean=0.6, face=[[0, "breath"], [0.5, "warm"]], look="bomi", headTo="bomi", headAmt=0.75)
+mv("bomi", 36.2, 37.38, "handTo", yaw=1.2, side="L", both=True, with_="seol", keys=[[0, 0.2], [0.45, 1.0]], dy=-0.1, fwd=0.0, fingers="up", lean=0.6, face=[[0, "breath"], [0.6, "tender"]], look="seol", headTo="seol", headAmt=0.75)
+mv("seol", 36.2, 37.38, "handTo", yaw=-1.2, side="R", both=True, with_="bomi", keys=[[0, 0.2], [0.45, 1.0]], dy=-0.1, fwd=0.0, fingers="up", lean=0.6, face=[[0, "breath"], [0.5, "warm"]], look="bomi", headTo="bomi", headAmt=0.75)
 shot(36.2, GAR, PAIR([0.0, 1.3, 0.55], az=0, el=4, dist=2.5, fov=28, to={"dist": 2.3}, p={"dist": 3.2}), "cu", sub="bc")
 letterbox.append({"t0": 36.2, "t1": 37.38})
 singers["11"] = ["seol"]
@@ -317,7 +323,7 @@ zR = -0.32
 MERGE = W(13, 3)
 Q_END = 0.6 / RG["B"]                                  # BOMI stops 0.6 m from SEOL: Δx = 0.43 in curve units
 HKS = [[0, 1.6], [41.4, r(Q_END), 2.25], [43.65, 0.0, MERGE - 43.65]]
-hc(41.26, 52.45, [RG["ox"], 1.0, -3.4], 2.2, HKS, pts=True, sec=True, legs=[41.4, 42.0], labels=True, mergeAt=MERGE, tanLabel=True, secLabel=True, rings=[42.4, 43.4])
+hc(41.26, 52.45, [RG["ox"], 1.0, -3.4], 2.2, HKS, pts=True, sec=True, legs=[41.4, 42.0], labels=True, mergeAt=MERGE, tanLabel=True, secLabel=True, fout=0.03)   # ends on a hard cut: a visible fade dimmed the glow on their hair 0.3 s early   # owner: the converging gold rings were too busy
 ev("tbeam", MERGE, 45.1, at=[RG["ox"], 1.0 + 2.2, -3.42], L=17.0, grow=1.2)
 ev("marks", 41.26, 45.1)
 walk = [[rx(-1.6 + (1.6 - Q_END) * k / 4), zR] for k in range(1, 5)]
@@ -338,9 +344,10 @@ singers["13"] = ["bomi", "seol"]
 # BOMI blushes and winks back with a giggle; SEOL goes shy. Heads toward +z, the y axis of the paper between them.
 mood(45.1, "dv_paperLie", 0.05)
 LZ = 0.55   # root (feet end) z; heads lie ~1.45 m further toward +z
-mv("bomi", 45.1, 48.64, "lieReach", at=[0.44, LZ], yaw=3.1416, lie=True, with_="seol", keys=[[0, -1.3], [1.2, -0.95], [2.4, -0.45], [3.25, 0.02]],
+# owner 2026-12-17: the hands passed through each other: they creep to an almost-touch (~3.5 cm) and the scene ends there
+mv("bomi", 45.1, 48.64, "lieReach", at=[0.44, LZ], yaw=3.1416, lie=True, with_="seol", keys=[[0, -1.3], [1.2, -0.95], [2.4, -0.7], [3.4, -0.62]],
    face=[[0, "flutter"], [0.9, "bashful"], [1.4, "flirt"], [1.62, "winkL"], [1.95, "giggle"], [2.7, "tender"]], look="seol", headTo="seol", headAmt=0.9)
-mv("seol", 45.1, 48.64, "lieReach", at=[-0.44, LZ], yaw=3.1416, lie=True, with_="bomi", keys=[[0, -1.3], [1.2, -0.95], [2.4, -0.45], [3.25, 0.02]],
+mv("seol", 45.1, 48.64, "lieReach", at=[-0.44, LZ], yaw=3.1416, lie=True, with_="bomi", keys=[[0, -1.3], [1.2, -0.95], [2.4, -0.7], [3.4, -0.62]],
    face=[[0, "tender"], [0.45, "flirt"], [0.85, "wink"], [1.2, "flirt"], [1.75, "bashful"], [2.9, "tender"]], look="bomi", headTo="bomi", headKeys=[[0, 0.9], [1.8, 0.9], [2.05, 0.3], [2.8, 0.9]])
 HEADZ = LZ + 1.38
 shot(45.1, PAP, PAIR([0.0, 0.1, HEADZ - 0.55], az=180, el=89, dist=2.05, fov=46, roll=-9, to={"dist": 1.85, "roll": 3}, p={"dist": 2.9, "to": {"dist": 2.65}}), "pair", sub="bc")
@@ -438,7 +445,7 @@ for sh in shots: tot[sh["kind"]] = tot.get(sh["kind"], 0) + min(sh["t1"], DUR) -
 mix = {k: round(100 * v / DUR, 1) for k, v in sorted(tot.items())}
 
 sb = {
-    "song": "04-differenciate", "version": 1, "pick": {}, "world": "deriv", "bloomKnee": 0.2, "titleText": {"en": "DIFFERENTIATE ME", "ko": "미분계수"},
+    "song": "04-differenciate", "version": 1, "pick": {}, "world": "deriv", "bloomKnee": 0.2, "stepRipples": False, "titleText": {"en": "DIFFERENTIATE ME", "ko": "미분계수"},
     "note": "Generated by src/storyboard/deriv.py (docs/DIFFERENTIATE_DIRECTION.md). Editable; re-running overwrites.",
     "duration": DUR, "start": {"bomi": {"pos": BO0, "yaw": 0.15}, "seol": {"pos": SE0, "yaw": -0.2}},
     "title": title, "titles": titles, "moods": sorted(moods, key=lambda m: m["t"]), "shots": shots, "choreo": CHO, "science": [],

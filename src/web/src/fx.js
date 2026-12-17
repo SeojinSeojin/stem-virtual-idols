@@ -91,7 +91,7 @@ export class FX {
     for (const [id, idol] of Object.entries(idols)) {
       const ch = idol.choreo, P = ch.plan;
       // footsteps: landing events within the last ~1.6 s
-      for (const e of P.events) {
+      for (const e of (this.noStepRipples ? [] : P.events)) {   // storyboard stepRipples: false turns the footstep rings off
         if (e.t1 - e.t0 < 0.01) continue; // teleports
         const age = t - e.t1;
         if (age < 0 || age > 1.6) continue;

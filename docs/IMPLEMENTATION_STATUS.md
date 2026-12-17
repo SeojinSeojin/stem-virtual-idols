@@ -62,6 +62,23 @@ Evidence paths are under `output/01-backpropagation/` and `output/02-attention/`
 - `armLimited` counts are high (the limiter actively clamps). Poses are clamped, not authored to be in range.
 
 ## Evidence log
+### Differentiate Me (04-differenciate) owner notes round 3 + HANDOFF (2026-12-17, branch production/differentiate-me)
+Owner notes implemented (verified on 960×540 / 400×300 stills from the current storyboard unless noted):
+- "기울기는 0" (36.2–37.4): palms pressed with the fingers up at chest height (`handTo fingers: 'up'`, clasp `fingers`) (V).
+- Hug: SEOL is held quietly, arms relaxed at her sides, and the head nestles into BOMI's cheek (`held arms: 'down'`, `nestle`). BOMI's outer palm lies on the front of SEOL's waist; her inner hand goes round SEOL's back with the palm flat (clasp). Nothing passes through a body from any side (V). QA: 0 shoulder flags for hug (an intermediate version flagged 99; see below).
+- First "Differentiate me, 순간의 변화율" (12.24–16.28): the old bust showed only the back of SEOL's head. Now both stand side by side facing the lens, looking up at the definition card, which floats large in the centre (`inst` side c, scale 1.7). On "순간의 변화율" a closer two-shot as they turn to each other. Verified landscape and vertical (the card sits under the Shorts header) (V).
+- Average-rate blackboard (16.28–18.36): both make a Δ with their hands (new move `delta`: index tips touch on top, thumbs below, palms out; HS.tri) (V).
+- 42 s tangent stage: the converging gold rings are removed; the set is recoloured from pink/purple to midnight teal (moods dv_stage/dv_ridge, stage props, ridge material). The math colours are kept (V).
+- 47 s lying on the graph paper: the hands creep to an almost-touch (fingertips ~3.7 cm apart, measured) and the scene ends there; no pass-through (V).
+- No footstep ripple rings in this song (storyboard `stepRipples: false`) (V).
+- Frame jumps: on a shot's first frame, posing now runs twice (a near-zero-dt pass first) so moves aimed at the partner do not use her previous-frame bones (48.7 showed a half-turned frame after the lying scene). Lying↔standing never blends. The final-stage curve fades out in 0.03 s on its hard cut (its fading glow dimmed the hair rim 0.3 s early, 52.37).
+- QA rule learned: putting BOMI's inner hug hand in the middle of SEOL's back (directly below BOMI's shoulder) folds her elbow behind the torso (shoulderBehind ~99). Keep it round to SEOL's far side (`away * 0.12`).
+Checks: math 28/28. Q1 scans unchanged: landscape 30.27 3 px; vertical 30.27 2 px, 57.4 19 px (inspected earlier: nothing visible).
+OPEN (next agent):
+1. Confirm the full-song frame-jump scan after the two-pass posing fix (the method is in the entry below; the only accepted non-cut spike is the 23.13 touch flash). Re-check QA shoulderByMove (expected: lieReach ~170–181 only, which side-view stills showed is the lying arm on the floor).
+2. Render the 4K masters: `scripts/render_full.sh 04-differenciate 3840 2160 full`, then `scripts/render_shorts.sh 04-differenciate 2160 3840`. Each takes about 35 min plus ~1 h at 1 fps. Verify them: ffprobe, a contact sheet, 1:1 crops of faces and hands. Then replace the assets in the private release `differentiate-20261217` (scripts/push_artifact.sh, kind file, group media; the landscape asset name is 04-differenciate-full-3840x2160.mp4) and commit scripts/release_manifest.tsv. The current release assets are the OLD build (before rounds 3 and 4).
+3. Re-make the thumbnails and 4K stills from the new build (scripts/make_thumbs_deriv.py; the stills times are in the evidence entries below); 31.50 (hug) and 46.75 changed.
+
 ### Differentiate Me (04-differenciate) hand holds and hug hands (2026-12-17, owner: "손 잡을 때 손이 겹쳐서 이상해보여", "백허그할 때 손이 뚫는 이슈", "vertical 버전도")
 - Clasp: character.js `clasp` turns the hand so its palm faces a world direction. handTo wrists stop a palm's thickness from the meeting point with the palms facing each other; `tip` makes the stairs a fingertip touch; the classroom uses `gap` 0.008. Close-ups of every hold (23.25–23.9, 36.9, 50.0, 51.5, 55.0, 58.3) show palms pressed or fingertips touching, with no fingers through hands (V).
 - Hug: BOMI's palm lies on the near front of SEOL's waist, and her forearm curves round the flank. SEOL's right hand rests on and strokes BOMI's forearm from outside, and her free hand goes to her chest (reaching across pushed her own forearm through her body). Checked at 30.5, 30.9, 31.3, 32.4 and 33.4 from both sides and in the real shots: nothing through a body (V).

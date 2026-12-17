@@ -84,7 +84,7 @@ async function init(cfg) {
     fragmentShader: 'varying vec2 vUv; uniform vec3 col; void main(){ float a = pow(clamp(1.0 - vUv.y, 0.0, 1.0), 2.4) * 0.045; gl_FragColor = vec4(col*a, 1.0);}' }));
   S.scene.add(S.setP.cone);
   S.setP.walls = [0, 1, 2].map((i) => { const h = new Holo(1024, 640, 5.2); h.mesh.position.set(-6.5 + i * 6.5, 3.2, -6 + Math.abs(i - 1) * 1.6); h.mesh.rotation.y = (1 - i) * 0.45; S.scene.add(h.mesh); return h; });
-  S.fx = new FX(S.scene);
+  S.fx = new FX(S.scene); S.fx.noStepRipples = S.sb.stepRipples === false;
   // Selective bloom (threejs-postprocessing skill): performers are painted black in a bloom-only pass,
   // so skin/costumes never glow and their silhouettes occlude glow behind them; the clean scene is then
   // mixed with the bloom texture. Shallow depth of field (BokehPass) is enabled on close shots only.
@@ -693,6 +693,9 @@ async function frame(t, opts = {}) {
   S.lastT = t;
   dressAt(t);
   const info = update(t, dt);
+  // a shot's first frame: members may have just teleported (new set / mark), and moves aimed at the partner (hand
+  // meeting points, head turns) would read her previous-frame bones; a near-zero-dt pass first puts everyone in place
+  if (S.camShot && t - S.camShot.t0 < 0.05) poseAll(t, 1e-4);
   poseAll(t, dt);
   // first frames of a shot: the camera above used the previous frame's poses; after a cut (performers teleported,
   // new set) that aims it at stale positions for one frame, so frame it again from the fresh poses

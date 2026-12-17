@@ -289,17 +289,17 @@ export function buildDeriv(W) {
   // ================= dv_stage: final tangent stage =================
   {
     const g = (S.dv_stage = new THREE.Group());
-    g.add(gloss(40, '#1e1030', 0.3, 0.55));
-    g.add(gridFloor(20, '#a68cff', '#ffd77a', 0.55));
-    const rings = []; for (let i = 0; i < 3; i++) { const rg = new THREE.Mesh(new THREE.RingGeometry(1.9 + i * 1.3, 1.93 + i * 1.3, 160), new THREE.MeshBasicMaterial({ color: new THREE.Color(i % 2 ? DC.P : DC.Q).multiplyScalar(1.2), transparent: true, opacity: 0.45, depthWrite: false, toneMapped: false, side: THREE.DoubleSide })); rg.rotation.x = -Math.PI / 2; rg.position.set(0, 0.01, 0.6); g.add(rg); rings.push(rg); }
+    g.add(gloss(40, '#06122a', 0.3, 0.55));
+    g.add(gridFloor(20, '#4fa8e8', '#8ff0dc', 0.5));
+    const rings = []; for (let i = 0; i < 3; i++) { const rg = new THREE.Mesh(new THREE.RingGeometry(1.9 + i * 1.3, 1.93 + i * 1.3, 160), new THREE.MeshBasicMaterial({ color: new THREE.Color(i % 2 ? '#7fd8ff' : '#9c8cff').multiplyScalar(1.1), transparent: true, opacity: 0.45, depthWrite: false, toneMapped: false, side: THREE.DoubleSide })); rg.rotation.x = -Math.PI / 2; rg.position.set(0, 0.01, 0.6); g.add(rg); rings.push(rg); }
     W.dvStageRings = rings;
-    const cols = []; for (let i = 0; i < 12; i++) { const side = i < 6 ? -1 : 1, k = i % 6; const b = beam(side < 0 ? DC.Q : DC.P, 10 + r() * 4, k % 2 ? 1 : -1, 0.1, r()); b.position.set(side * (4.2 + k * 1.1), 5, -3 - (k % 3) * 1.5 - r()); g.add(b); cols.push(b); }
+    const cols = []; for (let i = 0; i < 12; i++) { const side = i < 6 ? -1 : 1, k = i % 6; const b = beam(side < 0 ? '#5fc8ff' : '#8f9cff', 10 + r() * 4, k % 2 ? 1 : -1, 0.1, r()); b.position.set(side * (4.2 + k * 1.1), 5, -3 - (k % 3) * 1.5 - r()); g.add(b); cols.push(b); }
     W.dvCols = cols;
     // long tangent beam across the set (event `tbeam` controls it)
     const tb = rod(DC.tan, 0.03); g.add(tb); W.dvTBeam = tb;
-    for (let i = 0; i < 70; i++) { const s = halo(r() < 0.5 ? '#ffe0f0' : '#dce8ff', 0.15 + r() * 0.35, 0.75); s.position.set((r() - 0.5) * 50, 2 + r() * 16, -14 - r() * 16); g.add(s); }
-    g.add(at(halo('#ff7eb8', 20, 0.14), -10, 4, -18)); g.add(at(halo('#7fb4ff', 20, 0.14), 10, 4, -18)); g.add(at(halo('#ffd77a', 14, 0.1), 0, 7, -22));
-    const pet = drift(200, 53, [20, 8, 12], [0, 0.2, -2], ['#ffd2e6', '#dfe8ff', '#fff2c8'], 0.05); g.add(pet); W.dvPetX = pet;
+    for (let i = 0; i < 70; i++) { const s = halo(r() < 0.5 ? '#e0f6ff' : '#dce8ff', 0.15 + r() * 0.35, 0.75); s.position.set((r() - 0.5) * 50, 2 + r() * 16, -14 - r() * 16); g.add(s); }
+    g.add(at(halo('#3fd0c0', 20, 0.13), -10, 4, -18)); g.add(at(halo('#7fb4ff', 20, 0.14), 10, 4, -18)); g.add(at(halo('#b8a8ff', 14, 0.1), 0, 7, -22));
+    const pet = drift(200, 53, [20, 8, 12], [0, 0.2, -2], ['#cfe8ff', '#dff7f2', '#e2dcff'], 0.05); g.add(pet); W.dvPetX = pet;
   }
 
   // the walkable ridge y = A f((x - ox)/B) on the stage, with a glowing graph edge and a gold point at P
@@ -310,7 +310,7 @@ export function buildDeriv(W) {
     for (let i = 0; i <= N; i++) { const u = R0.u0 + (R0.u1 - R0.u0) * i / N; sh.lineTo(X(u), Y(u)); }
     sh.lineTo(X(R0.u1), 0); sh.lineTo(X(R0.u0), 0);
     const geo = new THREE.ExtrudeGeometry(sh, { depth: R0.zHalf * 2, bevelEnabled: false, curveSegments: 1, steps: 1 });
-    const rm = new THREE.MeshStandardMaterial({ color: '#8a6fc8', emissive: '#5a3a8c', emissiveIntensity: 0.9, roughness: 0.22, metalness: 0.25, transparent: true, opacity: 0.92 });
+    const rm = new THREE.MeshStandardMaterial({ color: '#4f7cc4', emissive: '#18407a', emissiveIntensity: 0.9, roughness: 0.22, metalness: 0.25, transparent: true, opacity: 0.92 });
     const ridge = new THREE.Mesh(geo, rm); ridge.position.z = R0.zc - R0.zHalf; g.add(ridge);
     const edge = (z, r0) => { const pts = []; for (let i = 0; i <= N; i++) { const u = R0.u0 + (R0.u1 - R0.u0) * i / N; pts.push(V(X(u), Y(u) + 0.006, z)); }
       const tb = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 320, r0, 8, false), lineMat(DC.curve, 1.6)); g.add(tb); return tb; };

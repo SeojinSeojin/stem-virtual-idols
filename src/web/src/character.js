@@ -165,7 +165,8 @@ export class Idol {
     h.parent.updateMatrixWorld(true); h.updateMatrixWorld(true);
     const n = new V3(...cl.n).normalize();
     const fore = h.getWorldPosition(new V3()).sub(this.b(S + 'LowerArm').getWorldPosition(new V3())).normalize();
-    const along = fore.clone().addScaledVector(n, -fore.dot(n));
+    const pref = cl.along ? new V3(...cl.along) : cl.fingers === 'up' ? new V3(0, 1, 0).addScaledVector(fore, 0.25) : fore.clone();   // finger direction wanted ('up': palms pressed, fingers to the sky)
+    const along = pref.clone().addScaledVector(n, -pref.dot(n));
     if (along.lengthSq() < 0.09) along.add(new V3(0, cl.up ?? -0.6, 0).addScaledVector(n, -(cl.up ?? -0.6) * n.y));
     along.normalize();
     const basis = (a, p) => new THREE.Matrix4().makeBasis(a, p, a.clone().cross(p));
