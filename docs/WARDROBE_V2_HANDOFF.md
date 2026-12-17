@@ -21,7 +21,7 @@ HAEON, YUL). Collection IDs: `academy_v2`, `soft_romance`, `street_beat`, `prism
 
 ## Current state of the VRoid setup
 
-**Update 2026-12-17** — The download blocker below is resolved. Official 2.17.1 is installed locally. See [setup and input blocker](REPRODUCIBILITY.md#wardrobe-v2-editor-setup-2026-12-17). The 2.14 topology counts below are historical.
+**Update 2026-12-17** — The download blocker below is resolved. Official 2.17.1 and 2.14.0 are installed locally. Both reach Get Started but do not advance. See [setup and input blocker](REPRODUCIBILITY.md#wardrobe-v2-editor-setup-2026-12-17). The 2.14 topology counts below are historical.
 
 ### Earlier setup report
 

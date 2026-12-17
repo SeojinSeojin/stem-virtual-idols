@@ -234,3 +234,8 @@ The official VRoid Studio 2.17.1 installer passed the download checksum and
 the app displayed Get Started on Xvfb. Input is blocked there. No new model,
 VRM export, preset shortlist, member fitting or visual QA yet. See
 [setup notes](REPRODUCIBILITY.md#wardrobe-v2-editor-setup-2026-12-17).
+
+On the same server, Wine 9 launched the original 2.14.0 installer's build
+but Get Started did not advance, including under a Wine virtual desktop.
+The 2.5.0 comparison reached startup step 19/19 and displayed a black
+client area. No outfit or production asset was changed.

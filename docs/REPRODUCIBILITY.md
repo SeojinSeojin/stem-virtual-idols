@@ -168,3 +168,29 @@ under `.tools/vroid/local`, separate `test11` prefix). A Win32 mouse probe
 confirmed focus and the window at the click point. Neither that probe nor
 xdotool advanced the screen. The log reports EnableMouseInPointer as
 unimplemented. Its role in the failure is unknown. No export was verified.
+
+### Reproducing the 2.14.0 test
+
+From `.tools/vroid` on the same Xvfb display, use a separate prefix.
+The [package listing](https://community.chocolatey.org/packages/vroid-studio/2.14.0)
+identified the original URL. Download only from pixiv's host.
+
+```bash
+export WINEPREFIX="$PWD/p214"
+curl -fsSL https://download.vroid.com/dist/VHpx0Opa4q/VRoidStudio-v2.14.0-win.exe -o setup214.exe
+echo 'd59ad962cebcaa3375b7add4c457f653b4b82d1b554b3040ce1b092caea18f38  setup214.exe' | sha256sum -c - &&
+  wineboot -u && wine setup214.exe /VERYSILENT /NORESTART '/LOG=C:\setup.log'
+wine "$WINEPREFIX/drive_c/users/$USER/AppData/Local/Programs/VRoidStudio/2.14.0/VRoidStudio.exe" -screen-fullscreen 0 -screen-width 1280 -screen-height 720 -logFile 'C:\studio.log'
+```
+
+The 2.14.0 download matched the host's MD5 and installed on Wine 9.
+Startup reached 19/19. Get Started remained unresponsive with and without
+xfwm4. No bridge was installed.
+
+For the compatibility test, repeat the 2.14.0 commands with prefix
+`p25`, filename `setup25.exe`, version directory `2.5.0`, and these values
+from the [2.5.0 listing](https://community.chocolatey.org/packages/vroid-studio/2.5.0)
+and the downloaded file.
+
+- https://download.vroid.com/dist/hwxajUtQsO/VRoidStudio-v2.5.0-win.exe
+- SHA-256 `89672e5bfeff0bc3608a75ecc99cff63f720b7264f405e1d5db55205bca669cf`
