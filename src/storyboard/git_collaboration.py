@@ -61,7 +61,7 @@ cuts=[
 (41.87,22,'group',all4,'title and last light')]
 cast=dict(song=song.name,title='COMMIT TO YOU (Git & GitHub)',mode='mixed_group',
           members=ids('SYBH'),center='seol',parts={'default':ids(all4)})
-night=dict(seol='cyber_suit',bomi='cyber_suit',haeon='academy',yul='academy')
+night=dict(seol='stage_dress',bomi='stage_dress',haeon='academy',yul='academy')
 cast['wardrobe']=dict(default='academy',changes=[dict(t=q(t),outfit=o) for t,o in
                     [(20.23,night),(26.62,'academy'),(36.46,night)]])
 save('cast',cast)
@@ -95,7 +95,7 @@ for n,(a,num,kind,who,intent) in enumerate(cuts):
     elif group:
         d=5.7 if kind=='room' else 3.05
         camera=cam([0,1.32,0],az=sign*12,el=7,dist=d,fov=33,rel=False,to=dict(az=-sign*5,dist=d*.89),
-                   p=dict(target=[0,1.05,0],dist=6.65 if kind=="room" else 5.28,az=3,el=9,fov=49,to=dict(az=-3,dist=6.34 if kind=="room" else 5.02)))
+                   p=dict(target=[0,1.05,0],dist=7.94 if kind=="room" else 5.49,az=3,el=9,fov=49,to=dict(az=-3,dist=7.6 if kind=="room" else 5.18)))
     elif pair:
         d=1.88 if kind=='review' else 1.09 if num in [8,10,21] else 1.63
         camera=cam([0,1.34 if 13<=num<=16 else 1.46,0],az=sign*8,el=4,dist=d,fov=34,rel=False,to=dict(az=sign*2,dist=d*.91),

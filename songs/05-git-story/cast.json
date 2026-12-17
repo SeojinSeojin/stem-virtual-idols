@@ -21,23 +21,23 @@
   "default": "academy",
   "changes": [
    {
-    "t": 20.233333,
+    "t": 20.233333333333334,
     "outfit": {
-     "seol": "cyber_suit",
-     "bomi": "cyber_suit",
+     "seol": "stage_dress",
+     "bomi": "stage_dress",
      "haeon": "academy",
      "yul": "academy"
     }
    },
    {
-    "t": 26.633333,
+    "t": 26.633333333333333,
     "outfit": "academy"
    },
    {
-    "t": 36.466667,
+    "t": 36.46666666666667,
     "outfit": {
-     "seol": "cyber_suit",
-     "bomi": "cyber_suit",
+     "seol": "stage_dress",
+     "bomi": "stage_dress",
      "haeon": "academy",
      "yul": "academy"
     }

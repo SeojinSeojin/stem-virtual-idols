@@ -140,7 +140,16 @@ function studio(S) {
 }
 export function gitSet(S,shot,t) {
   const port=S.H>S.W;
-  for(const [id,m] of Object.entries(S.idols))m.root.visible=shot.members.includes(id);
+  for(const [id,m] of Object.entries(S.idols)){
+    m.root.visible=shot.members.includes(id);
+    if(!m.gitCloth){
+      m.gitCloth=new Map();
+      m.vrm.scene.traverse(o=>{if(o.isMesh)for(const mat of [o.material].flat())
+        if(mat.color && /Onepice|Tops_01_CLOTH/.test(mat.name)) m.gitCloth.set(mat,mat.color.clone());});
+    }
+    const dye=shot.room==="stage"?({seol:0x627fca,bomi:0xb76589,yul:0xa48caa,haeon:0xaf98c5})[id]:0xffffff;
+    for(const [mat,base] of m.gitCloth)mat.color.copy(base).multiply(new T.Color(dye));
+  }
   if(S.cfg.debugShorts)return;
   const g=S.gitRoom ||=studio(S);
   for(const room of ['stage','lounge','studio'])g[room].visible=room===shot.room;
