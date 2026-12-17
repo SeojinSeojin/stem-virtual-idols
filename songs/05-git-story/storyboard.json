@@ -1,0 +1,6076 @@
+{
+ "song": "05-git-story",
+ "world": "git",
+ "duration": 43.2,
+ "start": {
+  "seol": {
+   "pos": [
+    0,
+    0
+   ],
+   "yaw": 0
+  },
+  "yul": {
+   "pos": [
+    7,
+    0
+   ],
+   "yaw": 0
+  },
+  "bomi": {
+   "pos": [
+    8,
+    0
+   ],
+   "yaw": 0
+  },
+  "haeon": {
+   "pos": [
+    9,
+    0
+   ],
+   "yaw": 0
+  }
+ },
+ "choreo": {
+  "seol": [
+   {
+    "t0": 0.0,
+    "t1": 1.5,
+    "at": [
+     0,
+     0
+    ],
+    "yaw": 0,
+    "move": "gitType",
+    "face": [
+     [
+      0,
+      "thoughtful"
+     ],
+     [
+      0.46,
+      "flirt"
+     ]
+    ],
+    "cutPose": true,
+    "press": [
+     1.93,
+     14.19
+    ],
+    "lookAt": [
+     0,
+     1.3,
+     0.67
+    ],
+    "headTo": [
+     0,
+     1.26,
+     0.72
+    ],
+    "headAmt": 0.57
+   },
+   {
+    "t0": 1.5,
+    "t1": 2.566667,
+    "at": [
+     0,
+     0
+    ],
+    "yaw": 0,
+    "move": "gitType",
+    "face": [
+     [
+      0,
+      "thoughtful"
+     ],
+     [
+      0.46,
+      "flirt"
+     ]
+    ],
+    "cutPose": true,
+    "press": [
+     1.93,
+     14.19
+    ],
+    "lookAt": [
+     0,
+     1.3,
+     0.67
+    ],
+    "headTo": [
+     0,
+     1.26,
+     0.72
+    ],
+    "headAmt": 0.57
+   },
+   {
+    "t0": 2.566667,
+    "t1": 3.533333,
+    "at": [
+     0,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": [
+     [
+      0,
+      "thoughtful"
+     ],
+     [
+      0.46,
+      "flirt"
+     ]
+    ],
+    "cutPose": true,
+    "headTo": [
+     -0.3,
+     1.25,
+     0.7
+    ],
+    "headKeys": [
+     [
+      0,
+      0.94
+     ],
+     [
+      0.65,
+      0.08
+     ]
+    ]
+   },
+   {
+    "t0": 3.533333,
+    "t1": 4.566667,
+    "at": [
+     -0.535,
+     0.095
+    ],
+    "yaw": 0.11235,
+    "move": "idle",
+    "face": [
+     [
+      0,
+      "cool"
+     ],
+     [
+      0.47,
+      "flirt"
+     ]
+    ],
+    "cutPose": true
+   },
+   {
+    "t0": 4.566667,
+    "t1": 5.133333,
+    "at": [
+     6,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "cool",
+    "cutPose": true
+   },
+   {
+    "t0": 5.133333,
+    "t1": 5.7,
+    "at": [
+     6,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "cool",
+    "cutPose": true
+   },
+   {
+    "t0": 5.7,
+    "t1": 6.8,
+    "at": [
+     6,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "cool",
+    "cutPose": true
+   },
+   {
+    "t0": 6.8,
+    "t1": 7.533333,
+    "at": [
+     6,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "cool",
+    "cutPose": true
+   },
+   {
+    "t0": 7.533333,
+    "t1": 8.066667,
+    "at": [
+     6,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "cool",
+    "cutPose": true
+   },
+   {
+    "t0": 8.066667,
+    "t1": 9.633333,
+    "at": [
+     0,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": [
+     [
+      0,
+      "thoughtful"
+     ],
+     [
+      0.46,
+      "flirt"
+     ]
+    ],
+    "cutPose": true,
+    "headTo": [
+     0.3,
+     1.25,
+     0.7
+    ],
+    "headKeys": [
+     [
+      0,
+      0.94
+     ],
+     [
+      0.65,
+      0.08
+     ]
+    ]
+   },
+   {
+    "t0": 9.633333,
+    "t1": 10.266667,
+    "at": [
+     6,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "cool",
+    "cutPose": true
+   },
+   {
+    "t0": 10.266667,
+    "t1": 11.033333,
+    "at": [
+     6,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "cool",
+    "cutPose": true
+   },
+   {
+    "t0": 11.033333,
+    "t1": 12.133333,
+    "at": [
+     6,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "cool",
+    "cutPose": true
+   },
+   {
+    "t0": 12.133333,
+    "t1": 13.2,
+    "at": [
+     6,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "cool",
+    "cutPose": true
+   },
+   {
+    "t0": 13.2,
+    "t1": 14.233333,
+    "at": [
+     0,
+     0
+    ],
+    "yaw": 0,
+    "move": "gitType",
+    "face": [
+     [
+      0,
+      "thoughtful"
+     ],
+     [
+      0.46,
+      "flirt"
+     ]
+    ],
+    "cutPose": true,
+    "press": [
+     1.93,
+     14.19
+    ],
+    "lookAt": [
+     0,
+     1.3,
+     0.67
+    ],
+    "headTo": [
+     0,
+     1.26,
+     0.72
+    ],
+    "headAmt": 0.57
+   },
+   {
+    "t0": 14.233333,
+    "t1": 14.9,
+    "at": [
+     0,
+     0
+    ],
+    "yaw": 0,
+    "move": "react",
+    "face": [
+     [
+      0,
+      "thoughtful"
+     ],
+     [
+      0.4000002000000002,
+      "flirt"
+     ]
+    ],
+    "cutPose": true,
+    "headTo": [
+     0.3,
+     1.25,
+     0.7
+    ],
+    "headKeys": [
+     [
+      0,
+      0.94
+     ],
+     [
+      0.5333336000000003,
+      0.08
+     ]
+    ]
+   },
+   {
+    "t0": 14.9,
+    "t1": 15.4,
+    "at": [
+     6,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "cool",
+    "cutPose": true
+   },
+   {
+    "t0": 15.4,
+    "t1": 15.866667,
+    "at": [
+     -0.227,
+     0
+    ],
+    "yaw": 0.79,
+    "move": "idle",
+    "face": [
+     [
+      0,
+      "cool"
+     ],
+     [
+      0.38,
+      "flirt"
+     ],
+     [
+      0.92,
+      "soft"
+     ]
+    ],
+    "cutPose": true,
+    "look": "yul",
+    "headTo": "yul",
+    "headAmt": 0.98,
+    "headKeys": [
+     [
+      0,
+      0.8
+     ],
+     [
+      0.33,
+      1
+     ],
+     [
+      0.6,
+      1
+     ]
+    ],
+    "ground": "gitPlatform"
+   },
+   {
+    "t0": 15.866667,
+    "t1": 17.266667,
+    "at": [
+     6,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "cool",
+    "cutPose": true,
+    "ground": "gitPlatform"
+   },
+   {
+    "t0": 17.266667,
+    "t1": 18.1,
+    "at": [
+     -0.227,
+     0
+    ],
+    "yaw": 0.79,
+    "move": "handTo",
+    "face": "thoughtful",
+    "cutPose": true,
+    "lookAt": [
+     0,
+     1.31,
+     0.48
+    ],
+    "headTo": [
+     0,
+     1.31,
+     0.48
+    ],
+    "side": "L",
+    "target": [
+     -0.11,
+     1.21,
+     0.35
+    ],
+    "hs": "point",
+    "keys": [
+     [
+      0,
+      0.2
+     ],
+     [
+      0.4,
+      1
+     ],
+     [
+      0.8,
+      0.55
+     ]
+    ],
+    "ground": "gitPlatform"
+   },
+   {
+    "t0": 18.1,
+    "t1": 18.833333,
+    "at": [
+     -0.227,
+     0
+    ],
+    "yaw": 0.79,
+    "move": "idle",
+    "face": [
+     [
+      0,
+      "cool"
+     ],
+     [
+      0.38,
+      "flirt"
+     ],
+     [
+      0.92,
+      "soft"
+     ]
+    ],
+    "cutPose": true,
+    "look": "yul",
+    "headTo": "yul",
+    "headAmt": 0.98,
+    "headKeys": [
+     [
+      0,
+      0.8
+     ],
+     [
+      0.33,
+      1
+     ],
+     [
+      0.6,
+      1
+     ]
+    ],
+    "ground": "gitPlatform"
+   },
+   {
+    "t0": 18.833333,
+    "t1": 19.366667,
+    "at": [
+     0,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": [
+     [
+      0,
+      "worried"
+     ],
+     [
+      0.32000039999999996,
+      "flirt"
+     ]
+    ],
+    "cutPose": true,
+    "headTo": [
+     0.3,
+     1.25,
+     0.7
+    ],
+    "headKeys": [
+     [
+      0,
+      0.94
+     ],
+     [
+      0.4266672,
+      0.08
+     ]
+    ]
+   },
+   {
+    "t0": 19.366667,
+    "t1": 20.233333,
+    "at": [
+     6,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "cool",
+    "cutPose": true
+   },
+   {
+    "t0": 20.233333,
+    "t1": 20.633333,
+    "at": [
+     -0.305,
+     0.095
+    ],
+    "yaw": 0.06405,
+    "move": "idle",
+    "face": [
+     [
+      0,
+      "cool"
+     ],
+     [
+      0.47,
+      "flirt"
+     ]
+    ],
+    "cutPose": true
+   },
+   {
+    "t0": 20.633333,
+    "t1": 21.933333,
+    "at": [
+     -0.3,
+     0
+    ],
+    "yaw": 0.79,
+    "move": "gitOffer",
+    "face": [
+     [
+      0,
+      "cool"
+     ],
+     [
+      0.38,
+      "flirt"
+     ],
+     [
+      0.92,
+      "soft"
+     ]
+    ],
+    "cutPose": true,
+    "look": "yul",
+    "headTo": "yul",
+    "headAmt": 0.98,
+    "headKeys": [
+     [
+      0,
+      0.22
+     ],
+     [
+      0.33,
+      1
+     ],
+     [
+      1.1200000000000008,
+      1
+     ]
+    ],
+    "offer": 1,
+    "delay": 0.0,
+    "ground": "gitPlatform"
+   },
+   {
+    "t0": 21.933333,
+    "t1": 23.5,
+    "at": [
+     6,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "cool",
+    "cutPose": true,
+    "ground": "gitPlatform"
+   },
+   {
+    "t0": 23.5,
+    "t1": 24.233333,
+    "at": [
+     6,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "cool",
+    "cutPose": true
+   },
+   {
+    "t0": 24.233333,
+    "t1": 25.133333,
+    "at": [
+     6,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "cool",
+    "cutPose": true
+   },
+   {
+    "t0": 25.133333,
+    "t1": 26.633333,
+    "at": [
+     -0.32,
+     0
+    ],
+    "yaw": 0.44,
+    "move": "idle",
+    "face": [
+     [
+      0,
+      "cool"
+     ],
+     [
+      0.38,
+      "flirt"
+     ],
+     [
+      0.92,
+      "soft"
+     ]
+    ],
+    "cutPose": true,
+    "look": "bomi",
+    "headTo": "bomi",
+    "headAmt": 0.98,
+    "headKeys": [
+     [
+      0,
+      0.8
+     ],
+     [
+      0.33,
+      1
+     ],
+     [
+      1.32,
+      1
+     ]
+    ]
+   },
+   {
+    "t0": 26.633333,
+    "t1": 27.833333,
+    "at": [
+     -0.535,
+     0.095
+    ],
+    "yaw": 0.11235,
+    "move": "idle",
+    "face": [
+     [
+      0,
+      "cool"
+     ],
+     [
+      0.47,
+      "flirt"
+     ]
+    ],
+    "cutPose": true
+   },
+   {
+    "t0": 27.833333,
+    "t1": 28.433333,
+    "at": [
+     6,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "cool",
+    "cutPose": true
+   },
+   {
+    "t0": 28.433333,
+    "t1": 29.366667,
+    "at": [
+     6,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "cool",
+    "cutPose": true
+   },
+   {
+    "t0": 29.366667,
+    "t1": 29.9,
+    "at": [
+     6,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "cool",
+    "cutPose": true
+   },
+   {
+    "t0": 29.9,
+    "t1": 32.3,
+    "at": [
+     2,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": [
+     [
+      0,
+      "thoughtful"
+     ],
+     [
+      0.46,
+      "flirt"
+     ]
+    ],
+    "cutPose": true,
+    "headTo": [
+     0.3,
+     1.25,
+     0.7
+    ],
+    "headKeys": [
+     [
+      0,
+      0.94
+     ],
+     [
+      0.65,
+      0.08
+     ]
+    ]
+   },
+   {
+    "t0": 32.3,
+    "t1": 33.266667,
+    "at": [
+     6,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "cool",
+    "cutPose": true
+   },
+   {
+    "t0": 33.266667,
+    "t1": 34.233333,
+    "at": [
+     6,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "cool",
+    "cutPose": true
+   },
+   {
+    "t0": 34.233333,
+    "t1": 35.166667,
+    "at": [
+     0,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": [
+     [
+      0,
+      "worried"
+     ],
+     [
+      0.46,
+      "flirt"
+     ]
+    ],
+    "cutPose": true,
+    "headTo": [
+     -0.3,
+     1.25,
+     0.7
+    ],
+    "headKeys": [
+     [
+      0,
+      0.94
+     ],
+     [
+      0.65,
+      0.08
+     ]
+    ]
+   },
+   {
+    "t0": 35.166667,
+    "t1": 36.466667,
+    "at": [
+     6,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "cool",
+    "cutPose": true
+   },
+   {
+    "t0": 36.466667,
+    "t1": 37.8,
+    "at": [
+     -0.227,
+     0
+    ],
+    "yaw": 0.79,
+    "move": "idle",
+    "face": [
+     [
+      0,
+      "cool"
+     ],
+     [
+      0.38,
+      "flirt"
+     ],
+     [
+      0.92,
+      "soft"
+     ]
+    ],
+    "cutPose": true,
+    "look": "yul",
+    "headTo": "yul",
+    "headAmt": 0.98,
+    "headKeys": [
+     [
+      0,
+      0.8
+     ],
+     [
+      0.33,
+      1
+     ],
+     [
+      1.1533329999999962,
+      1
+     ]
+    ],
+    "ground": "gitPlatform"
+   },
+   {
+    "t0": 37.8,
+    "t1": 39.033333,
+    "at": [
+     6,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "cool",
+    "cutPose": true,
+    "ground": "gitPlatform"
+   },
+   {
+    "t0": 39.033333,
+    "t1": 40.3,
+    "at": [
+     -0.305,
+     0.095
+    ],
+    "yaw": 0.06405,
+    "move": "idle",
+    "face": [
+     [
+      0,
+      "cool"
+     ],
+     [
+      0.47,
+      "flirt"
+     ]
+    ],
+    "cutPose": true
+   },
+   {
+    "t0": 40.3,
+    "t1": 40.666667,
+    "at": [
+     6,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "cool",
+    "cutPose": true
+   },
+   {
+    "t0": 40.666667,
+    "t1": 41.066667,
+    "at": [
+     0,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": [
+     [
+      0,
+      "cool"
+     ],
+     [
+      0.2400000000000034,
+      "flirt"
+     ]
+    ],
+    "cutPose": true
+   },
+   {
+    "t0": 41.066667,
+    "t1": 41.466667,
+    "at": [
+     6,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "cool",
+    "cutPose": true
+   },
+   {
+    "t0": 41.466667,
+    "t1": 41.866667,
+    "at": [
+     6,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "cool",
+    "cutPose": true
+   },
+   {
+    "t0": 41.866667,
+    "t1": 43.2,
+    "at": [
+     -0.305,
+     0.095
+    ],
+    "yaw": 0.06405,
+    "move": "idle",
+    "face": [
+     [
+      0,
+      "cool"
+     ],
+     [
+      0.47,
+      "flirt"
+     ]
+    ],
+    "cutPose": true
+   }
+  ],
+  "yul": [
+   {
+    "t0": 0.0,
+    "t1": 1.5,
+    "at": [
+     7,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "playful",
+    "cutPose": true
+   },
+   {
+    "t0": 1.5,
+    "t1": 2.566667,
+    "at": [
+     7,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "playful",
+    "cutPose": true
+   },
+   {
+    "t0": 2.566667,
+    "t1": 3.533333,
+    "at": [
+     7,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "playful",
+    "cutPose": true
+   },
+   {
+    "t0": 3.533333,
+    "t1": 4.566667,
+    "at": [
+     -1.605,
+     -0.13
+    ],
+    "yaw": 0.33704999999999996,
+    "move": "react",
+    "face": [
+     [
+      0,
+      "playful"
+     ],
+     [
+      0.54,
+      "smile"
+     ]
+    ],
+    "cutPose": true
+   },
+   {
+    "t0": 4.566667,
+    "t1": 5.133333,
+    "at": [
+     7,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "playful",
+    "cutPose": true
+   },
+   {
+    "t0": 5.133333,
+    "t1": 5.7,
+    "at": [
+     7,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "playful",
+    "cutPose": true
+   },
+   {
+    "t0": 5.7,
+    "t1": 6.8,
+    "at": [
+     0,
+     0
+    ],
+    "yaw": 0,
+    "move": "gitType",
+    "face": [
+     [
+      0,
+      "thoughtful"
+     ],
+     [
+      0.46,
+      "proud"
+     ]
+    ],
+    "cutPose": true,
+    "press": [
+     7.19
+    ],
+    "lookAt": [
+     0,
+     1.3,
+     0.67
+    ],
+    "headTo": [
+     0,
+     1.26,
+     0.72
+    ],
+    "headAmt": 0.57
+   },
+   {
+    "t0": 6.8,
+    "t1": 7.533333,
+    "at": [
+     0,
+     0
+    ],
+    "yaw": 0,
+    "move": "gitType",
+    "face": [
+     [
+      0,
+      "thoughtful"
+     ],
+     [
+      0.4399998,
+      "proud"
+     ]
+    ],
+    "cutPose": true,
+    "press": [
+     7.19
+    ],
+    "lookAt": [
+     0,
+     1.3,
+     0.67
+    ],
+    "headTo": [
+     0,
+     1.26,
+     0.72
+    ],
+    "headAmt": 0.57
+   },
+   {
+    "t0": 7.533333,
+    "t1": 8.066667,
+    "at": [
+     0,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": [
+     [
+      0,
+      "thoughtful"
+     ],
+     [
+      0.3200004000000005,
+      "proud"
+     ]
+    ],
+    "cutPose": true,
+    "headTo": [
+     -0.3,
+     1.25,
+     0.7
+    ],
+    "headKeys": [
+     [
+      0,
+      0.94
+     ],
+     [
+      0.4266672000000007,
+      0.08
+     ]
+    ]
+   },
+   {
+    "t0": 8.066667,
+    "t1": 9.633333,
+    "at": [
+     2,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": [
+     [
+      0,
+      "thoughtful"
+     ],
+     [
+      0.46,
+      "proud"
+     ]
+    ],
+    "cutPose": true,
+    "headTo": [
+     0.3,
+     1.25,
+     0.7
+    ],
+    "headKeys": [
+     [
+      0,
+      0.94
+     ],
+     [
+      0.65,
+      0.08
+     ]
+    ]
+   },
+   {
+    "t0": 9.633333,
+    "t1": 10.266667,
+    "at": [
+     7,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "playful",
+    "cutPose": true
+   },
+   {
+    "t0": 10.266667,
+    "t1": 11.033333,
+    "at": [
+     7,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "playful",
+    "cutPose": true
+   },
+   {
+    "t0": 11.033333,
+    "t1": 12.133333,
+    "at": [
+     7,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "playful",
+    "cutPose": true
+   },
+   {
+    "t0": 12.133333,
+    "t1": 13.2,
+    "at": [
+     7,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "playful",
+    "cutPose": true
+   },
+   {
+    "t0": 13.2,
+    "t1": 14.233333,
+    "at": [
+     7,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "playful",
+    "cutPose": true
+   },
+   {
+    "t0": 14.233333,
+    "t1": 14.9,
+    "at": [
+     7,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "playful",
+    "cutPose": true
+   },
+   {
+    "t0": 14.9,
+    "t1": 15.4,
+    "at": [
+     0,
+     0
+    ],
+    "yaw": 0,
+    "move": "react",
+    "face": [
+     [
+      0,
+      "thoughtful"
+     ],
+     [
+      0.3,
+      "proud"
+     ]
+    ],
+    "cutPose": true,
+    "headTo": [
+     -0.3,
+     1.25,
+     0.7
+    ],
+    "headKeys": [
+     [
+      0,
+      0.94
+     ],
+     [
+      0.4,
+      0.08
+     ]
+    ]
+   },
+   {
+    "t0": 15.4,
+    "t1": 15.866667,
+    "at": [
+     0.227,
+     0
+    ],
+    "yaw": -0.79,
+    "move": "idle",
+    "face": [
+     [
+      0,
+      "cool"
+     ],
+     [
+      0.53,
+      "tender"
+     ],
+     [
+      0.92,
+      "smile"
+     ]
+    ],
+    "cutPose": true,
+    "look": "seol",
+    "headTo": "seol",
+    "headAmt": 0.98,
+    "headKeys": [
+     [
+      0,
+      0.8
+     ],
+     [
+      0.51,
+      1
+     ],
+     [
+      0.6,
+      1
+     ]
+    ]
+   },
+   {
+    "t0": 15.866667,
+    "t1": 17.266667,
+    "at": [
+     7,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "playful",
+    "cutPose": true
+   },
+   {
+    "t0": 17.266667,
+    "t1": 18.1,
+    "at": [
+     0.227,
+     0
+    ],
+    "yaw": -0.79,
+    "move": "curious",
+    "face": "thoughtful",
+    "cutPose": true,
+    "lookAt": [
+     0,
+     1.31,
+     0.48
+    ],
+    "headTo": [
+     0,
+     1.31,
+     0.48
+    ]
+   },
+   {
+    "t0": 18.1,
+    "t1": 18.833333,
+    "at": [
+     0.227,
+     0
+    ],
+    "yaw": -0.79,
+    "move": "idle",
+    "face": [
+     [
+      0,
+      "cool"
+     ],
+     [
+      0.53,
+      "tender"
+     ],
+     [
+      0.92,
+      "smile"
+     ]
+    ],
+    "cutPose": true,
+    "look": "seol",
+    "headTo": "seol",
+    "headAmt": 0.98,
+    "headKeys": [
+     [
+      0,
+      0.8
+     ],
+     [
+      0.51,
+      1
+     ],
+     [
+      0.6,
+      1
+     ]
+    ]
+   },
+   {
+    "t0": 18.833333,
+    "t1": 19.366667,
+    "at": [
+     7,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "playful",
+    "cutPose": true
+   },
+   {
+    "t0": 19.366667,
+    "t1": 20.233333,
+    "at": [
+     0,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": [
+     [
+      0,
+      "worried"
+     ],
+     [
+      0.46,
+      "proud"
+     ]
+    ],
+    "cutPose": true,
+    "headTo": [
+     -0.3,
+     1.25,
+     0.7
+    ],
+    "headKeys": [
+     [
+      0,
+      0.94
+     ],
+     [
+      0.65,
+      0.08
+     ]
+    ]
+   },
+   {
+    "t0": 20.233333,
+    "t1": 20.633333,
+    "at": [
+     -0.915,
+     -0.13
+    ],
+    "yaw": 0.19215,
+    "move": "react",
+    "face": [
+     [
+      0,
+      "playful"
+     ],
+     [
+      0.54,
+      "smile"
+     ]
+    ],
+    "cutPose": true
+   },
+   {
+    "t0": 20.633333,
+    "t1": 21.933333,
+    "at": [
+     0.3,
+     0
+    ],
+    "yaw": -0.79,
+    "move": "gitOffer",
+    "face": [
+     [
+      0,
+      "cool"
+     ],
+     [
+      0.53,
+      "tender"
+     ],
+     [
+      0.92,
+      "smile"
+     ]
+    ],
+    "cutPose": true,
+    "look": "seol",
+    "headTo": "seol",
+    "headAmt": 0.98,
+    "headKeys": [
+     [
+      0,
+      0.22
+     ],
+     [
+      0.51,
+      1
+     ],
+     [
+      1.1200000000000008,
+      1
+     ]
+    ],
+    "offer": -1,
+    "delay": 0.16
+   },
+   {
+    "t0": 21.933333,
+    "t1": 23.5,
+    "at": [
+     7,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "playful",
+    "cutPose": true
+   },
+   {
+    "t0": 23.5,
+    "t1": 24.233333,
+    "at": [
+     7,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "playful",
+    "cutPose": true
+   },
+   {
+    "t0": 24.233333,
+    "t1": 25.133333,
+    "at": [
+     0,
+     0
+    ],
+    "yaw": 0,
+    "move": "react",
+    "face": [
+     [
+      0,
+      "thoughtful"
+     ],
+     [
+      0.46,
+      "proud"
+     ]
+    ],
+    "cutPose": true,
+    "headTo": [
+     0.3,
+     1.25,
+     0.7
+    ],
+    "headKeys": [
+     [
+      0,
+      0.94
+     ],
+     [
+      0.65,
+      0.08
+     ]
+    ]
+   },
+   {
+    "t0": 25.133333,
+    "t1": 26.633333,
+    "at": [
+     7,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "playful",
+    "cutPose": true
+   },
+   {
+    "t0": 26.633333,
+    "t1": 27.833333,
+    "at": [
+     -1.605,
+     -0.13
+    ],
+    "yaw": 0.33704999999999996,
+    "move": "react",
+    "face": [
+     [
+      0,
+      "playful"
+     ],
+     [
+      0.54,
+      "smile"
+     ]
+    ],
+    "cutPose": true
+   },
+   {
+    "t0": 27.833333,
+    "t1": 28.433333,
+    "at": [
+     7,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "playful",
+    "cutPose": true
+   },
+   {
+    "t0": 28.433333,
+    "t1": 29.366667,
+    "at": [
+     0,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": [
+     [
+      0,
+      "thoughtful"
+     ],
+     [
+      0.46,
+      "proud"
+     ]
+    ],
+    "cutPose": true,
+    "headTo": [
+     0.3,
+     1.25,
+     0.7
+    ],
+    "headKeys": [
+     [
+      0,
+      0.94
+     ],
+     [
+      0.65,
+      0.08
+     ]
+    ]
+   },
+   {
+    "t0": 29.366667,
+    "t1": 29.9,
+    "at": [
+     7,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "playful",
+    "cutPose": true
+   },
+   {
+    "t0": 29.9,
+    "t1": 32.3,
+    "at": [
+     0,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": [
+     [
+      0,
+      "thoughtful"
+     ],
+     [
+      0.46,
+      "proud"
+     ]
+    ],
+    "cutPose": true,
+    "headTo": [
+     0.3,
+     1.25,
+     0.7
+    ],
+    "headKeys": [
+     [
+      0,
+      0.94
+     ],
+     [
+      0.65,
+      0.08
+     ]
+    ]
+   },
+   {
+    "t0": 32.3,
+    "t1": 33.266667,
+    "at": [
+     7,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "playful",
+    "cutPose": true
+   },
+   {
+    "t0": 33.266667,
+    "t1": 34.233333,
+    "at": [
+     0,
+     0
+    ],
+    "yaw": 0,
+    "move": "react",
+    "face": [
+     [
+      0,
+      "worried"
+     ],
+     [
+      0.46,
+      "proud"
+     ]
+    ],
+    "cutPose": true,
+    "headTo": [
+     0.3,
+     1.25,
+     0.7
+    ],
+    "headKeys": [
+     [
+      0,
+      0.94
+     ],
+     [
+      0.65,
+      0.08
+     ]
+    ]
+   },
+   {
+    "t0": 34.233333,
+    "t1": 35.166667,
+    "at": [
+     7,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "playful",
+    "cutPose": true
+   },
+   {
+    "t0": 35.166667,
+    "t1": 36.466667,
+    "at": [
+     7,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "playful",
+    "cutPose": true
+   },
+   {
+    "t0": 36.466667,
+    "t1": 37.8,
+    "at": [
+     0.227,
+     0
+    ],
+    "yaw": -0.79,
+    "move": "idle",
+    "face": [
+     [
+      0,
+      "cool"
+     ],
+     [
+      0.53,
+      "tender"
+     ],
+     [
+      0.92,
+      "smile"
+     ]
+    ],
+    "cutPose": true,
+    "look": "seol",
+    "headTo": "seol",
+    "headAmt": 0.98,
+    "headKeys": [
+     [
+      0,
+      0.8
+     ],
+     [
+      0.51,
+      1
+     ],
+     [
+      1.1533329999999962,
+      1
+     ]
+    ]
+   },
+   {
+    "t0": 37.8,
+    "t1": 39.033333,
+    "at": [
+     7,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "playful",
+    "cutPose": true
+   },
+   {
+    "t0": 39.033333,
+    "t1": 40.3,
+    "at": [
+     -0.915,
+     -0.13
+    ],
+    "yaw": 0.19215,
+    "move": "react",
+    "face": [
+     [
+      0,
+      "playful"
+     ],
+     [
+      0.54,
+      "smile"
+     ]
+    ],
+    "cutPose": true
+   },
+   {
+    "t0": 40.3,
+    "t1": 40.666667,
+    "at": [
+     7,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "playful",
+    "cutPose": true
+   },
+   {
+    "t0": 40.666667,
+    "t1": 41.066667,
+    "at": [
+     7,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "playful",
+    "cutPose": true
+   },
+   {
+    "t0": 41.066667,
+    "t1": 41.466667,
+    "at": [
+     0,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": [
+     [
+      0,
+      "playful"
+     ],
+     [
+      0.23999999999999913,
+      "proud"
+     ]
+    ],
+    "cutPose": true
+   },
+   {
+    "t0": 41.466667,
+    "t1": 41.866667,
+    "at": [
+     7,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "playful",
+    "cutPose": true
+   },
+   {
+    "t0": 41.866667,
+    "t1": 43.2,
+    "at": [
+     -0.915,
+     -0.13
+    ],
+    "yaw": 0.19215,
+    "move": "react",
+    "face": [
+     [
+      0,
+      "playful"
+     ],
+     [
+      0.54,
+      "smile"
+     ]
+    ],
+    "cutPose": true
+   }
+  ],
+  "bomi": [
+   {
+    "t0": 0.0,
+    "t1": 1.5,
+    "at": [
+     8,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "warm",
+    "cutPose": true
+   },
+   {
+    "t0": 1.5,
+    "t1": 2.566667,
+    "at": [
+     8,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "warm",
+    "cutPose": true
+   },
+   {
+    "t0": 2.566667,
+    "t1": 3.533333,
+    "at": [
+     8,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "warm",
+    "cutPose": true
+   },
+   {
+    "t0": 3.533333,
+    "t1": 4.566667,
+    "at": [
+     0.535,
+     0.095
+    ],
+    "yaw": -0.11235,
+    "move": "shy",
+    "face": [
+     [
+      0,
+      "warm"
+     ],
+     [
+      0.61,
+      "bright"
+     ]
+    ],
+    "cutPose": true
+   },
+   {
+    "t0": 4.566667,
+    "t1": 5.133333,
+    "at": [
+     0,
+     0
+    ],
+    "yaw": 0,
+    "move": "react",
+    "face": [
+     [
+      0,
+      "thoughtful"
+     ],
+     [
+      0.33999960000000035,
+      "bright"
+     ]
+    ],
+    "cutPose": true,
+    "headTo": [
+     -0.3,
+     1.25,
+     0.7
+    ],
+    "headKeys": [
+     [
+      0,
+      0.94
+     ],
+     [
+      0.4533328000000005,
+      0.08
+     ]
+    ]
+   },
+   {
+    "t0": 5.133333,
+    "t1": 5.7,
+    "at": [
+     8,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "warm",
+    "cutPose": true
+   },
+   {
+    "t0": 5.7,
+    "t1": 6.8,
+    "at": [
+     8,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "warm",
+    "cutPose": true
+   },
+   {
+    "t0": 6.8,
+    "t1": 7.533333,
+    "at": [
+     8,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "warm",
+    "cutPose": true
+   },
+   {
+    "t0": 7.533333,
+    "t1": 8.066667,
+    "at": [
+     8,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "warm",
+    "cutPose": true
+   },
+   {
+    "t0": 8.066667,
+    "t1": 9.633333,
+    "at": [
+     8,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "warm",
+    "cutPose": true
+   },
+   {
+    "t0": 9.633333,
+    "t1": 10.266667,
+    "at": [
+     0,
+     0
+    ],
+    "yaw": 0,
+    "move": "react",
+    "face": [
+     [
+      0,
+      "thoughtful"
+     ],
+     [
+      0.38000039999999974,
+      "bright"
+     ]
+    ],
+    "cutPose": true,
+    "headTo": [
+     -0.3,
+     1.25,
+     0.7
+    ],
+    "headKeys": [
+     [
+      0,
+      0.94
+     ],
+     [
+      0.5066671999999998,
+      0.08
+     ]
+    ]
+   },
+   {
+    "t0": 10.266667,
+    "t1": 11.033333,
+    "at": [
+     0,
+     0
+    ],
+    "yaw": 0,
+    "move": "handTo",
+    "face": [
+     [
+      0,
+      "thoughtful"
+     ],
+     [
+      0.4599996000000004,
+      "bright"
+     ]
+    ],
+    "cutPose": true,
+    "press": [
+     11.79
+    ],
+    "lookAt": [
+     0,
+     1.3,
+     0.67
+    ],
+    "headTo": [
+     0,
+     1.26,
+     0.72
+    ],
+    "headAmt": 0.57,
+    "target": [
+     0.15,
+     1.21,
+     0.34
+    ],
+    "side": "L",
+    "hs": "point",
+    "keys": [
+     [
+      0,
+      0.25
+     ],
+     [
+      0.39,
+      1
+     ],
+     [
+      0.74,
+      0.45
+     ]
+    ]
+   },
+   {
+    "t0": 11.033333,
+    "t1": 12.133333,
+    "at": [
+     0,
+     0
+    ],
+    "yaw": 0,
+    "move": "gitType",
+    "face": [
+     [
+      0,
+      "thoughtful"
+     ],
+     [
+      0.46,
+      "bright"
+     ]
+    ],
+    "cutPose": true,
+    "press": [
+     11.79
+    ],
+    "lookAt": [
+     0,
+     1.3,
+     0.67
+    ],
+    "headTo": [
+     0,
+     1.26,
+     0.72
+    ],
+    "headAmt": 0.57
+   },
+   {
+    "t0": 12.133333,
+    "t1": 13.2,
+    "at": [
+     0,
+     0
+    ],
+    "yaw": 0,
+    "move": "react",
+    "face": [
+     [
+      0,
+      "thoughtful"
+     ],
+     [
+      0.46,
+      "bright"
+     ]
+    ],
+    "cutPose": true,
+    "headTo": [
+     0.3,
+     1.25,
+     0.7
+    ],
+    "headKeys": [
+     [
+      0,
+      0.94
+     ],
+     [
+      0.65,
+      0.08
+     ]
+    ]
+   },
+   {
+    "t0": 13.2,
+    "t1": 14.233333,
+    "at": [
+     8,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "warm",
+    "cutPose": true
+   },
+   {
+    "t0": 14.233333,
+    "t1": 14.9,
+    "at": [
+     8,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "warm",
+    "cutPose": true
+   },
+   {
+    "t0": 14.9,
+    "t1": 15.4,
+    "at": [
+     8,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "warm",
+    "cutPose": true
+   },
+   {
+    "t0": 15.4,
+    "t1": 15.866667,
+    "at": [
+     8,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "warm",
+    "cutPose": true,
+    "ground": "gitPlatform"
+   },
+   {
+    "t0": 15.866667,
+    "t1": 17.266667,
+    "at": [
+     -0.32,
+     0
+    ],
+    "yaw": 0.44,
+    "move": "gitOffer",
+    "face": [
+     [
+      0,
+      "curious"
+     ],
+     [
+      0.38,
+      "bashful"
+     ],
+     [
+      0.92,
+      "giggle"
+     ]
+    ],
+    "cutPose": true,
+    "look": "haeon",
+    "headTo": "haeon",
+    "headAmt": 0.98,
+    "headKeys": [
+     [
+      0,
+      0.22
+     ],
+     [
+      0.33,
+      1
+     ],
+     [
+      1.2200000000000022,
+      0.84
+     ]
+    ],
+    "offer": 1,
+    "delay": 0.0,
+    "ground": "gitPlatform"
+   },
+   {
+    "t0": 17.266667,
+    "t1": 18.1,
+    "at": [
+     8,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "warm",
+    "cutPose": true,
+    "ground": "gitPlatform"
+   },
+   {
+    "t0": 18.1,
+    "t1": 18.833333,
+    "at": [
+     8,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "warm",
+    "cutPose": true,
+    "ground": "gitPlatform"
+   },
+   {
+    "t0": 18.833333,
+    "t1": 19.366667,
+    "at": [
+     8,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "warm",
+    "cutPose": true
+   },
+   {
+    "t0": 19.366667,
+    "t1": 20.233333,
+    "at": [
+     8,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "warm",
+    "cutPose": true
+   },
+   {
+    "t0": 20.233333,
+    "t1": 20.633333,
+    "at": [
+     0.305,
+     0.095
+    ],
+    "yaw": -0.06405,
+    "move": "shy",
+    "face": [
+     [
+      0,
+      "warm"
+     ],
+     [
+      0.61,
+      "bright"
+     ]
+    ],
+    "cutPose": true
+   },
+   {
+    "t0": 20.633333,
+    "t1": 21.933333,
+    "at": [
+     8,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "warm",
+    "cutPose": true,
+    "ground": "gitPlatform"
+   },
+   {
+    "t0": 21.933333,
+    "t1": 23.5,
+    "at": [
+     -0.32,
+     0
+    ],
+    "yaw": 0.44,
+    "move": "gitOffer",
+    "face": [
+     [
+      0,
+      "curious"
+     ],
+     [
+      0.38,
+      "bashful"
+     ],
+     [
+      0.92,
+      "giggle"
+     ]
+    ],
+    "cutPose": true,
+    "look": "haeon",
+    "headTo": "haeon",
+    "headAmt": 0.98,
+    "headKeys": [
+     [
+      0,
+      0.22
+     ],
+     [
+      0.33,
+      1
+     ],
+     [
+      1.386666999999999,
+      0.84
+     ]
+    ],
+    "offer": 1,
+    "delay": 0.0,
+    "ground": "gitPlatform"
+   },
+   {
+    "t0": 23.5,
+    "t1": 24.233333,
+    "at": [
+     8,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "warm",
+    "cutPose": true
+   },
+   {
+    "t0": 24.233333,
+    "t1": 25.133333,
+    "at": [
+     8,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "warm",
+    "cutPose": true
+   },
+   {
+    "t0": 25.133333,
+    "t1": 26.633333,
+    "at": [
+     0.32,
+     0
+    ],
+    "yaw": -0.44,
+    "move": "shy",
+    "face": [
+     [
+      0,
+      "cool"
+     ],
+     [
+      0.53,
+      "tender"
+     ],
+     [
+      0.92,
+      "smile"
+     ]
+    ],
+    "cutPose": true,
+    "look": "seol",
+    "headTo": "seol",
+    "headAmt": 0.98,
+    "headKeys": [
+     [
+      0,
+      0.8
+     ],
+     [
+      0.51,
+      1
+     ],
+     [
+      1.32,
+      0.84
+     ]
+    ]
+   },
+   {
+    "t0": 26.633333,
+    "t1": 27.833333,
+    "at": [
+     0.535,
+     0.095
+    ],
+    "yaw": -0.11235,
+    "move": "shy",
+    "face": [
+     [
+      0,
+      "warm"
+     ],
+     [
+      0.61,
+      "bright"
+     ]
+    ],
+    "cutPose": true
+   },
+   {
+    "t0": 27.833333,
+    "t1": 28.433333,
+    "at": [
+     0,
+     0
+    ],
+    "yaw": 0,
+    "move": "react",
+    "face": [
+     [
+      0,
+      "thoughtful"
+     ],
+     [
+      0.3600000000000008,
+      "bright"
+     ]
+    ],
+    "cutPose": true,
+    "headTo": [
+     -0.3,
+     1.25,
+     0.7
+    ],
+    "headKeys": [
+     [
+      0,
+      0.94
+     ],
+     [
+      0.48000000000000115,
+      0.08
+     ]
+    ]
+   },
+   {
+    "t0": 28.433333,
+    "t1": 29.366667,
+    "at": [
+     8,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "warm",
+    "cutPose": true
+   },
+   {
+    "t0": 29.366667,
+    "t1": 29.9,
+    "at": [
+     8,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "warm",
+    "cutPose": true
+   },
+   {
+    "t0": 29.9,
+    "t1": 32.3,
+    "at": [
+     4,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": [
+     [
+      0,
+      "thoughtful"
+     ],
+     [
+      0.46,
+      "bright"
+     ]
+    ],
+    "cutPose": true,
+    "headTo": [
+     0.3,
+     1.25,
+     0.7
+    ],
+    "headKeys": [
+     [
+      0,
+      0.94
+     ],
+     [
+      0.65,
+      0.08
+     ]
+    ]
+   },
+   {
+    "t0": 32.3,
+    "t1": 33.266667,
+    "at": [
+     8,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "warm",
+    "cutPose": true
+   },
+   {
+    "t0": 33.266667,
+    "t1": 34.233333,
+    "at": [
+     8,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "warm",
+    "cutPose": true
+   },
+   {
+    "t0": 34.233333,
+    "t1": 35.166667,
+    "at": [
+     8,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "warm",
+    "cutPose": true
+   },
+   {
+    "t0": 35.166667,
+    "t1": 36.466667,
+    "at": [
+     0,
+     0
+    ],
+    "yaw": 0,
+    "move": "react",
+    "face": [
+     [
+      0,
+      "worried"
+     ],
+     [
+      0.46,
+      "bright"
+     ]
+    ],
+    "cutPose": true,
+    "headTo": [
+     0.3,
+     1.25,
+     0.7
+    ],
+    "headKeys": [
+     [
+      0,
+      0.94
+     ],
+     [
+      0.65,
+      0.08
+     ]
+    ]
+   },
+   {
+    "t0": 36.466667,
+    "t1": 37.8,
+    "at": [
+     8,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "warm",
+    "cutPose": true,
+    "ground": "gitPlatform"
+   },
+   {
+    "t0": 37.8,
+    "t1": 39.033333,
+    "at": [
+     -0.227,
+     0
+    ],
+    "yaw": 0.79,
+    "move": "shy",
+    "face": [
+     [
+      0,
+      "curious"
+     ],
+     [
+      0.38,
+      "bashful"
+     ],
+     [
+      0.92,
+      "giggle"
+     ]
+    ],
+    "cutPose": true,
+    "look": "haeon",
+    "headTo": "haeon",
+    "headAmt": 0.98,
+    "headKeys": [
+     [
+      0,
+      0.8
+     ],
+     [
+      0.33,
+      1
+     ],
+     [
+      1.0533330000000019,
+      0.84
+     ]
+    ],
+    "ground": "gitPlatform"
+   },
+   {
+    "t0": 39.033333,
+    "t1": 40.3,
+    "at": [
+     0.305,
+     0.095
+    ],
+    "yaw": -0.06405,
+    "move": "shy",
+    "face": [
+     [
+      0,
+      "warm"
+     ],
+     [
+      0.61,
+      "bright"
+     ]
+    ],
+    "cutPose": true
+   },
+   {
+    "t0": 40.3,
+    "t1": 40.666667,
+    "at": [
+     8,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "warm",
+    "cutPose": true
+   },
+   {
+    "t0": 40.666667,
+    "t1": 41.066667,
+    "at": [
+     8,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "warm",
+    "cutPose": true
+   },
+   {
+    "t0": 41.066667,
+    "t1": 41.466667,
+    "at": [
+     8,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "warm",
+    "cutPose": true
+   },
+   {
+    "t0": 41.466667,
+    "t1": 41.866667,
+    "at": [
+     0,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": [
+     [
+      0,
+      "warm"
+     ],
+     [
+      0.23999999999999913,
+      "bright"
+     ]
+    ],
+    "cutPose": true
+   },
+   {
+    "t0": 41.866667,
+    "t1": 43.2,
+    "at": [
+     0.305,
+     0.095
+    ],
+    "yaw": -0.06405,
+    "move": "shy",
+    "face": [
+     [
+      0,
+      "warm"
+     ],
+     [
+      0.61,
+      "bright"
+     ]
+    ],
+    "cutPose": true
+   }
+  ],
+  "haeon": [
+   {
+    "t0": 0.0,
+    "t1": 1.5,
+    "at": [
+     9,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "soft",
+    "cutPose": true
+   },
+   {
+    "t0": 1.5,
+    "t1": 2.566667,
+    "at": [
+     9,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "soft",
+    "cutPose": true
+   },
+   {
+    "t0": 2.566667,
+    "t1": 3.533333,
+    "at": [
+     9,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "soft",
+    "cutPose": true
+   },
+   {
+    "t0": 3.533333,
+    "t1": 4.566667,
+    "at": [
+     1.605,
+     -0.13
+    ],
+    "yaw": -0.33704999999999996,
+    "move": "idle",
+    "face": [
+     [
+      0,
+      "soft"
+     ],
+     [
+      0.6799999999999999,
+      "tender"
+     ]
+    ],
+    "cutPose": true
+   },
+   {
+    "t0": 4.566667,
+    "t1": 5.133333,
+    "at": [
+     9,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "soft",
+    "cutPose": true
+   },
+   {
+    "t0": 5.133333,
+    "t1": 5.7,
+    "at": [
+     0,
+     0
+    ],
+    "yaw": 0,
+    "move": "react",
+    "face": [
+     [
+      0,
+      "thoughtful"
+     ],
+     [
+      0.34000019999999986,
+      "warm"
+     ]
+    ],
+    "cutPose": true,
+    "headTo": [
+     0.3,
+     1.25,
+     0.7
+    ],
+    "headKeys": [
+     [
+      0,
+      0.94
+     ],
+     [
+      0.4533335999999999,
+      0.08
+     ]
+    ]
+   },
+   {
+    "t0": 5.7,
+    "t1": 6.8,
+    "at": [
+     9,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "soft",
+    "cutPose": true
+   },
+   {
+    "t0": 6.8,
+    "t1": 7.533333,
+    "at": [
+     9,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "soft",
+    "cutPose": true
+   },
+   {
+    "t0": 7.533333,
+    "t1": 8.066667,
+    "at": [
+     9,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "soft",
+    "cutPose": true
+   },
+   {
+    "t0": 8.066667,
+    "t1": 9.633333,
+    "at": [
+     9,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "soft",
+    "cutPose": true
+   },
+   {
+    "t0": 9.633333,
+    "t1": 10.266667,
+    "at": [
+     9,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "soft",
+    "cutPose": true
+   },
+   {
+    "t0": 10.266667,
+    "t1": 11.033333,
+    "at": [
+     9,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "soft",
+    "cutPose": true
+   },
+   {
+    "t0": 11.033333,
+    "t1": 12.133333,
+    "at": [
+     9,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "soft",
+    "cutPose": true
+   },
+   {
+    "t0": 12.133333,
+    "t1": 13.2,
+    "at": [
+     9,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "soft",
+    "cutPose": true
+   },
+   {
+    "t0": 13.2,
+    "t1": 14.233333,
+    "at": [
+     9,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "soft",
+    "cutPose": true
+   },
+   {
+    "t0": 14.233333,
+    "t1": 14.9,
+    "at": [
+     9,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "soft",
+    "cutPose": true
+   },
+   {
+    "t0": 14.9,
+    "t1": 15.4,
+    "at": [
+     9,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "soft",
+    "cutPose": true
+   },
+   {
+    "t0": 15.4,
+    "t1": 15.866667,
+    "at": [
+     9,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "soft",
+    "cutPose": true
+   },
+   {
+    "t0": 15.866667,
+    "t1": 17.266667,
+    "at": [
+     0.32,
+     0
+    ],
+    "yaw": -0.44,
+    "move": "gitOffer",
+    "face": [
+     [
+      0,
+      "surprised"
+     ],
+     [
+      0.53,
+      "tender"
+     ],
+     [
+      0.92,
+      "smile"
+     ]
+    ],
+    "cutPose": true,
+    "look": "bomi",
+    "headTo": "bomi",
+    "headAmt": 0.98,
+    "headKeys": [
+     [
+      0,
+      0.22
+     ],
+     [
+      0.51,
+      1
+     ],
+     [
+      1.2200000000000022,
+      1
+     ]
+    ],
+    "offer": -1,
+    "delay": 0.16
+   },
+   {
+    "t0": 17.266667,
+    "t1": 18.1,
+    "at": [
+     9,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "soft",
+    "cutPose": true
+   },
+   {
+    "t0": 18.1,
+    "t1": 18.833333,
+    "at": [
+     9,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "soft",
+    "cutPose": true
+   },
+   {
+    "t0": 18.833333,
+    "t1": 19.366667,
+    "at": [
+     9,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "soft",
+    "cutPose": true
+   },
+   {
+    "t0": 19.366667,
+    "t1": 20.233333,
+    "at": [
+     9,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "soft",
+    "cutPose": true
+   },
+   {
+    "t0": 20.233333,
+    "t1": 20.633333,
+    "at": [
+     0.915,
+     -0.13
+    ],
+    "yaw": -0.19215,
+    "move": "idle",
+    "face": [
+     [
+      0,
+      "soft"
+     ],
+     [
+      0.6799999999999999,
+      "tender"
+     ]
+    ],
+    "cutPose": true
+   },
+   {
+    "t0": 20.633333,
+    "t1": 21.933333,
+    "at": [
+     9,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "soft",
+    "cutPose": true
+   },
+   {
+    "t0": 21.933333,
+    "t1": 23.5,
+    "at": [
+     0.32,
+     0
+    ],
+    "yaw": -0.44,
+    "move": "gitOffer",
+    "face": [
+     [
+      0,
+      "surprised"
+     ],
+     [
+      0.53,
+      "tender"
+     ],
+     [
+      0.92,
+      "smile"
+     ]
+    ],
+    "cutPose": true,
+    "look": "bomi",
+    "headTo": "bomi",
+    "headAmt": 0.98,
+    "headKeys": [
+     [
+      0,
+      0.22
+     ],
+     [
+      0.51,
+      1
+     ],
+     [
+      1.386666999999999,
+      1
+     ]
+    ],
+    "offer": -1,
+    "delay": 0.16
+   },
+   {
+    "t0": 23.5,
+    "t1": 24.233333,
+    "at": [
+     0,
+     0
+    ],
+    "yaw": 0,
+    "move": "react",
+    "face": [
+     [
+      0,
+      "thoughtful"
+     ],
+     [
+      0.43999979999999894,
+      "warm"
+     ]
+    ],
+    "cutPose": true,
+    "headTo": [
+     -0.3,
+     1.25,
+     0.7
+    ],
+    "headKeys": [
+     [
+      0,
+      0.94
+     ],
+     [
+      0.5866663999999986,
+      0.08
+     ]
+    ]
+   },
+   {
+    "t0": 24.233333,
+    "t1": 25.133333,
+    "at": [
+     9,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "soft",
+    "cutPose": true
+   },
+   {
+    "t0": 25.133333,
+    "t1": 26.633333,
+    "at": [
+     9,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "soft",
+    "cutPose": true
+   },
+   {
+    "t0": 26.633333,
+    "t1": 27.833333,
+    "at": [
+     1.605,
+     -0.13
+    ],
+    "yaw": -0.33704999999999996,
+    "move": "idle",
+    "face": [
+     [
+      0,
+      "soft"
+     ],
+     [
+      0.6799999999999999,
+      "tender"
+     ]
+    ],
+    "cutPose": true
+   },
+   {
+    "t0": 27.833333,
+    "t1": 28.433333,
+    "at": [
+     9,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "soft",
+    "cutPose": true
+   },
+   {
+    "t0": 28.433333,
+    "t1": 29.366667,
+    "at": [
+     9,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "soft",
+    "cutPose": true
+   },
+   {
+    "t0": 29.366667,
+    "t1": 29.9,
+    "at": [
+     0,
+     0
+    ],
+    "yaw": 0,
+    "move": "react",
+    "face": [
+     [
+      0,
+      "thoughtful"
+     ],
+     [
+      0.31999979999999933,
+      "warm"
+     ]
+    ],
+    "cutPose": true,
+    "headTo": [
+     -0.3,
+     1.25,
+     0.7
+    ],
+    "headKeys": [
+     [
+      0,
+      0.94
+     ],
+     [
+      0.42666639999999917,
+      0.08
+     ]
+    ]
+   },
+   {
+    "t0": 29.9,
+    "t1": 32.3,
+    "at": [
+     6,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": [
+     [
+      0,
+      "thoughtful"
+     ],
+     [
+      0.46,
+      "warm"
+     ]
+    ],
+    "cutPose": true,
+    "headTo": [
+     0.3,
+     1.25,
+     0.7
+    ],
+    "headKeys": [
+     [
+      0,
+      0.94
+     ],
+     [
+      0.65,
+      0.08
+     ]
+    ]
+   },
+   {
+    "t0": 32.3,
+    "t1": 33.266667,
+    "at": [
+     0,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": [
+     [
+      0,
+      "thoughtful"
+     ],
+     [
+      0.46,
+      "warm"
+     ]
+    ],
+    "cutPose": true,
+    "headTo": [
+     -0.3,
+     1.25,
+     0.7
+    ],
+    "headKeys": [
+     [
+      0,
+      0.94
+     ],
+     [
+      0.65,
+      0.08
+     ]
+    ]
+   },
+   {
+    "t0": 33.266667,
+    "t1": 34.233333,
+    "at": [
+     9,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "soft",
+    "cutPose": true
+   },
+   {
+    "t0": 34.233333,
+    "t1": 35.166667,
+    "at": [
+     9,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "soft",
+    "cutPose": true
+   },
+   {
+    "t0": 35.166667,
+    "t1": 36.466667,
+    "at": [
+     9,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "soft",
+    "cutPose": true
+   },
+   {
+    "t0": 36.466667,
+    "t1": 37.8,
+    "at": [
+     9,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "soft",
+    "cutPose": true
+   },
+   {
+    "t0": 37.8,
+    "t1": 39.033333,
+    "at": [
+     0.227,
+     0
+    ],
+    "yaw": -0.79,
+    "move": "idle",
+    "face": [
+     [
+      0,
+      "surprised"
+     ],
+     [
+      0.53,
+      "tender"
+     ],
+     [
+      0.92,
+      "smile"
+     ]
+    ],
+    "cutPose": true,
+    "look": "bomi",
+    "headTo": "bomi",
+    "headAmt": 0.98,
+    "headKeys": [
+     [
+      0,
+      0.8
+     ],
+     [
+      0.51,
+      1
+     ],
+     [
+      1.0533330000000019,
+      1
+     ]
+    ]
+   },
+   {
+    "t0": 39.033333,
+    "t1": 40.3,
+    "at": [
+     0.915,
+     -0.13
+    ],
+    "yaw": -0.19215,
+    "move": "idle",
+    "face": [
+     [
+      0,
+      "soft"
+     ],
+     [
+      0.6799999999999999,
+      "tender"
+     ]
+    ],
+    "cutPose": true
+   },
+   {
+    "t0": 40.3,
+    "t1": 40.666667,
+    "at": [
+     0,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": [
+     [
+      0,
+      "soft"
+     ],
+     [
+      0.22000019999999978,
+      "warm"
+     ]
+    ],
+    "cutPose": true
+   },
+   {
+    "t0": 40.666667,
+    "t1": 41.066667,
+    "at": [
+     9,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "soft",
+    "cutPose": true
+   },
+   {
+    "t0": 41.066667,
+    "t1": 41.466667,
+    "at": [
+     9,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "soft",
+    "cutPose": true
+   },
+   {
+    "t0": 41.466667,
+    "t1": 41.866667,
+    "at": [
+     9,
+     0
+    ],
+    "yaw": 0,
+    "move": "idle",
+    "face": "soft",
+    "cutPose": true
+   },
+   {
+    "t0": 41.866667,
+    "t1": 43.2,
+    "at": [
+     0.915,
+     -0.13
+    ],
+    "yaw": -0.19215,
+    "move": "idle",
+    "face": [
+     [
+      0,
+      "soft"
+     ],
+     [
+      0.6799999999999999,
+      "tender"
+     ]
+    ],
+    "cutPose": true
+   }
+  ]
+ },
+ "title": {
+  "t0": 50,
+  "t1": 51
+ },
+ "titleText": {
+  "en": "COMMIT TO YOU (Git & GitHub)",
+  "ko": ""
+ },
+ "pick": {},
+ "swconf": {},
+ "moods": [
+  {
+   "skyTop": "#05061a",
+   "skyHorizon": "#2a1a5e",
+   "glow": "#5fe3ff",
+   "glowAmt": 0.3,
+   "fog": "#0f0b28",
+   "fogDensity": 0.02,
+   "key": 2.3,
+   "hemi": 1.25,
+   "rim": 1.4,
+   "rimA": "#ff6fb0",
+   "rimB": "#5fe3ff",
+   "gridAmt": 1.0,
+   "particles": 1.0,
+   "bloom": 0.8,
+   "netAmt": 1.0,
+   "beatAmt": 0.5,
+   "name": "verse",
+   "t": 0.0,
+   "fade": 0.3
+  },
+  {
+   "skyTop": "#07041a",
+   "skyHorizon": "#3a1450",
+   "glow": "#ff4f9a",
+   "glowAmt": 0.35,
+   "fog": "#140a2a",
+   "fogDensity": 0.022,
+   "key": 1.9,
+   "hemi": 1.0,
+   "rim": 1.7,
+   "rimA": "#ff4f9a",
+   "rimB": "#8a6bff",
+   "gridAmt": 0.8,
+   "particles": 0.8,
+   "bloom": 0.85,
+   "netAmt": 0.8,
+   "beatAmt": 0.45,
+   "name": "pre",
+   "t": 17.266667,
+   "fade": 0.3
+  },
+  {
+   "skyTop": "#14020a",
+   "skyHorizon": "#5a0a28",
+   "glow": "#ff3355",
+   "glowAmt": 0.5,
+   "fog": "#1a0610",
+   "fogDensity": 0.025,
+   "key": 2.0,
+   "hemi": 1.0,
+   "rim": 2.2,
+   "rimA": "#ff3355",
+   "rimB": "#ff7799",
+   "gridAmt": 0.7,
+   "particles": 0.6,
+   "bloom": 0.9,
+   "netAmt": 0.7,
+   "beatAmt": 0.4,
+   "name": "error",
+   "t": 18.833333,
+   "fade": 0.3
+  },
+  {
+   "skyTop": "#0a0524",
+   "skyHorizon": "#5a1f7a",
+   "glow": "#ff4f9a",
+   "glowAmt": 0.5,
+   "fog": "#1a0c30",
+   "fogDensity": 0.016,
+   "key": 2.6,
+   "hemi": 1.4,
+   "rim": 2.0,
+   "rimA": "#ff4f9a",
+   "rimB": "#5fe3ff",
+   "gridAmt": 1.3,
+   "particles": 1.3,
+   "bloom": 0.95,
+   "netAmt": 1.1,
+   "beatAmt": 0.9,
+   "name": "chorus",
+   "t": 20.233333,
+   "fade": 0.3
+  },
+  {
+   "skyTop": "#05061a",
+   "skyHorizon": "#2a1a5e",
+   "glow": "#5fe3ff",
+   "glowAmt": 0.3,
+   "fog": "#0f0b28",
+   "fogDensity": 0.02,
+   "key": 2.3,
+   "hemi": 1.25,
+   "rim": 1.4,
+   "rimA": "#ff6fb0",
+   "rimB": "#5fe3ff",
+   "gridAmt": 1.0,
+   "particles": 1.0,
+   "bloom": 0.8,
+   "netAmt": 1.0,
+   "beatAmt": 0.5,
+   "name": "verse",
+   "t": 26.633333,
+   "fade": 0.3
+  },
+  {
+   "skyTop": "#0a0524",
+   "skyHorizon": "#5a1f7a",
+   "glow": "#ff4f9a",
+   "glowAmt": 0.5,
+   "fog": "#1a0c30",
+   "fogDensity": 0.016,
+   "key": 2.6,
+   "hemi": 1.4,
+   "rim": 2.0,
+   "rimA": "#ff4f9a",
+   "rimB": "#5fe3ff",
+   "gridAmt": 1.3,
+   "particles": 1.3,
+   "bloom": 0.95,
+   "netAmt": 1.1,
+   "beatAmt": 0.9,
+   "name": "chorus",
+   "t": 36.466667,
+   "fade": 0.3
+  }
+ ],
+ "singers": {
+  "0": [
+   "seol"
+  ],
+  "1": [
+   "bomi"
+  ],
+  "2": [
+   "seol"
+  ],
+  "3": [
+   "bomi"
+  ],
+  "4": [
+   "yul"
+  ],
+  "5": [
+   "haeon"
+  ],
+  "6": [
+   "yul"
+  ],
+  "7": [
+   "haeon"
+  ],
+  "8": [
+   "seol"
+  ],
+  "9": [
+   "bomi"
+  ],
+  "10": [
+   "seol"
+  ],
+  "11": [
+   "bomi"
+  ],
+  "12": [
+   "bomi",
+   "haeon"
+  ],
+  "13": [
+   "yul",
+   "seol",
+   "bomi",
+   "haeon"
+  ],
+  "14": [
+   "seol",
+   "bomi"
+  ],
+  "15": [
+   "yul",
+   "seol",
+   "bomi",
+   "haeon"
+  ]
+ },
+ "shots": [
+  {
+   "t0": 0.0,
+   "t1": 1.5,
+   "zone": "city",
+   "set": "black",
+   "cam": {
+    "target": "seol:face",
+    "az": -9,
+    "el": 3,
+    "dist": 0.89,
+    "fov": 31,
+    "offset": [
+     0,
+     -0.058,
+     0
+    ],
+    "to": {
+     "az": -6,
+     "dist": 0.8099000000000001
+    },
+    "p": {
+     "az": -13,
+     "dist": 1.0858,
+     "fov": 43,
+     "offset": [
+      0,
+      -0.105,
+      0
+     ],
+     "to": {
+      "dist": 1.0146
+     }
+    }
+   },
+   "kind": "face",
+   "sub": "bc",
+   "members": [
+    "seol"
+   ],
+   "git": 1,
+   "room": "studio",
+   "intent": "monitor glow to confident lens",
+   "typing": true
+  },
+  {
+   "t0": 1.5,
+   "t1": 2.566667,
+   "zone": "city",
+   "set": "black",
+   "cam": {
+    "target": [
+     -0.126,
+     1.09,
+     0.46
+    ],
+    "az": -37,
+    "el": 38,
+    "dist": 0.57,
+    "fov": 34,
+    "rel": false,
+    "to": {
+     "az": -26,
+     "dist": 0.52
+    },
+    "p": {
+     "el": 46,
+     "dist": 0.75,
+     "fov": 47,
+     "to": {
+      "dist": 0.7
+     }
+    }
+   },
+   "kind": "keys",
+   "sub": "bc",
+   "members": [
+    "seol"
+   ],
+   "git": 1,
+   "room": "studio",
+   "intent": "Enter · log",
+   "typing": true
+  },
+  {
+   "t0": 2.566667,
+   "t1": 3.533333,
+   "zone": "city",
+   "set": "black",
+   "cam": {
+    "target": "seol:face",
+    "az": -19,
+    "el": 3,
+    "dist": 1.49,
+    "fov": 31,
+    "offset": [
+     0,
+     -0.145,
+     0
+    ],
+    "to": {
+     "az": -6,
+     "dist": 1.3559
+    },
+    "p": {
+     "az": -13,
+     "dist": 1.8177999999999999,
+     "fov": 43,
+     "offset": [
+      0,
+      -0.22,
+      0
+     ],
+     "to": {
+      "dist": 1.6985999999999999
+     }
+    }
+   },
+   "kind": "bust",
+   "sub": "bc",
+   "members": [
+    "seol"
+   ],
+   "git": 1,
+   "room": "studio",
+   "intent": "history lights",
+   "typing": false
+  },
+  {
+   "t0": 3.533333,
+   "t1": 4.566667,
+   "zone": "city",
+   "set": "black",
+   "cam": {
+    "target": [
+     0,
+     1.32,
+     0
+    ],
+    "az": 12,
+    "el": 7,
+    "dist": 5.7,
+    "fov": 33,
+    "rel": false,
+    "to": {
+     "az": -5,
+     "dist": 5.073
+    },
+    "p": {
+     "target": [
+      0,
+      1.05,
+      0
+     ],
+     "dist": 4.3,
+     "az": 3,
+     "el": 9,
+     "fov": 49,
+     "to": {
+      "az": -3,
+      "dist": 4.1
+     }
+    }
+   },
+   "kind": "room",
+   "sub": "bc",
+   "members": [
+    "yul",
+    "seol",
+    "bomi",
+    "haeon"
+   ],
+   "git": 2,
+   "room": "studio",
+   "intent": "four desks, one remote",
+   "typing": false
+  },
+  {
+   "t0": 4.566667,
+   "t1": 5.133333,
+   "zone": "city",
+   "set": "black",
+   "cam": {
+    "target": "bomi:face",
+    "az": -19,
+    "el": 3,
+    "dist": 0.89,
+    "fov": 31,
+    "offset": [
+     0,
+     -0.058,
+     0
+    ],
+    "to": {
+     "az": -6,
+     "dist": 0.8099000000000001
+    },
+    "p": {
+     "az": -13,
+     "dist": 1.0858,
+     "fov": 43,
+     "offset": [
+      0,
+      -0.105,
+      0
+     ],
+     "to": {
+      "dist": 1.0146
+     }
+    }
+   },
+   "kind": "face",
+   "sub": "bc",
+   "members": [
+    "bomi"
+   ],
+   "git": 2,
+   "room": "studio",
+   "intent": "recognition",
+   "typing": false
+  },
+  {
+   "t0": 5.133333,
+   "t1": 5.7,
+   "zone": "city",
+   "set": "black",
+   "cam": {
+    "target": "haeon:face",
+    "az": 19,
+    "el": 3,
+    "dist": 0.89,
+    "fov": 31,
+    "offset": [
+     0,
+     -0.058,
+     0
+    ],
+    "to": {
+     "az": 6,
+     "dist": 0.8099000000000001
+    },
+    "p": {
+     "az": 13,
+     "dist": 1.0858,
+     "fov": 43,
+     "offset": [
+      0,
+      -0.105,
+      0
+     ],
+     "to": {
+      "dist": 1.0146
+     }
+    }
+   },
+   "kind": "face",
+   "sub": "bc",
+   "members": [
+    "haeon"
+   ],
+   "git": 2,
+   "room": "studio",
+   "intent": "shy answer",
+   "typing": false
+  },
+  {
+   "t0": 5.7,
+   "t1": 6.8,
+   "zone": "city",
+   "set": "black",
+   "cam": {
+    "target": "yul:face",
+    "az": -19,
+    "el": 3,
+    "dist": 0.89,
+    "fov": 31,
+    "offset": [
+     0,
+     -0.058,
+     0
+    ],
+    "to": {
+     "az": -6,
+     "dist": 0.8099000000000001
+    },
+    "p": {
+     "az": -13,
+     "dist": 1.0858,
+     "fov": 43,
+     "offset": [
+      0,
+      -0.105,
+      0
+     ],
+     "to": {
+      "dist": 1.0146
+     }
+    }
+   },
+   "kind": "face",
+   "sub": "bc",
+   "members": [
+    "yul"
+   ],
+   "git": 2,
+   "room": "studio",
+   "intent": "turn to origin",
+   "typing": true
+  },
+  {
+   "t0": 6.8,
+   "t1": 7.533333,
+   "zone": "city",
+   "set": "black",
+   "cam": {
+    "target": [
+     -0.126,
+     1.25,
+     0.46
+    ],
+    "az": -37,
+    "el": 38,
+    "dist": 0.57,
+    "fov": 34,
+    "rel": false,
+    "to": {
+     "az": -26,
+     "dist": 0.52
+    },
+    "p": {
+     "el": 46,
+     "dist": 0.75,
+     "fov": 47,
+     "to": {
+      "dist": 0.7
+     }
+    }
+   },
+   "kind": "keys",
+   "sub": "bc",
+   "members": [
+    "yul"
+   ],
+   "git": 3,
+   "room": "studio",
+   "intent": "clone and preserve source",
+   "typing": true
+  },
+  {
+   "t0": 7.533333,
+   "t1": 8.066667,
+   "zone": "city",
+   "set": "black",
+   "cam": {
+    "target": "yul:face",
+    "az": -19,
+    "el": 3,
+    "dist": 1.49,
+    "fov": 31,
+    "offset": [
+     0,
+     -0.145,
+     0
+    ],
+    "to": {
+     "az": -6,
+     "dist": 1.3559
+    },
+    "p": {
+     "az": -13,
+     "dist": 1.8177999999999999,
+     "fov": 43,
+     "offset": [
+      0,
+      -0.22,
+      0
+     ],
+     "to": {
+      "dist": 1.6985999999999999
+     }
+    }
+   },
+   "kind": "bust",
+   "sub": "bc",
+   "members": [
+    "yul"
+   ],
+   "git": 3,
+   "room": "studio",
+   "intent": "inspect local history",
+   "typing": false
+  },
+  {
+   "t0": 8.066667,
+   "t1": 9.633333,
+   "zone": "city",
+   "set": "black",
+   "cam": {
+    "target": "seol:face",
+    "az": 19,
+    "el": 3,
+    "dist": 1.49,
+    "fov": 31,
+    "offset": [
+     0,
+     -0.145,
+     0
+    ],
+    "to": {
+     "az": 6,
+     "dist": 1.3559
+    },
+    "p": {
+     "az": 13,
+     "dist": 1.8177999999999999,
+     "fov": 43,
+     "offset": [
+      0,
+      -0.22,
+      0
+     ],
+     "to": {
+      "dist": 1.6985999999999999
+     }
+    }
+   },
+   "kind": "split",
+   "sub": "bc",
+   "members": [
+    "seol",
+    "yul"
+   ],
+   "git": 4,
+   "room": "studio",
+   "intent": "two refs, then divergence",
+   "typing": false
+  },
+  {
+   "t0": 9.633333,
+   "t1": 10.266667,
+   "zone": "city",
+   "set": "black",
+   "cam": {
+    "target": "bomi:face",
+    "az": -19,
+    "el": 3,
+    "dist": 0.89,
+    "fov": 31,
+    "offset": [
+     0,
+     -0.058,
+     0
+    ],
+    "to": {
+     "az": -6,
+     "dist": 0.8099000000000001
+    },
+    "p": {
+     "az": -13,
+     "dist": 1.0858,
+     "fov": 43,
+     "offset": [
+      0,
+      -0.105,
+      0
+     ],
+     "to": {
+      "dist": 1.0146
+     }
+    }
+   },
+   "kind": "face",
+   "sub": "bc",
+   "members": [
+    "bomi"
+   ],
+   "git": 5,
+   "room": "studio",
+   "intent": "choose flash, omit notes",
+   "typing": false
+  },
+  {
+   "t0": 10.266667,
+   "t1": 11.033333,
+   "zone": "city",
+   "set": "black",
+   "cam": {
+    "target": "bomi:face",
+    "az": 19,
+    "el": 3,
+    "dist": 1.49,
+    "fov": 31,
+    "offset": [
+     0,
+     -0.145,
+     0
+    ],
+    "to": {
+     "az": 6,
+     "dist": 1.3559
+    },
+    "p": {
+     "az": 13,
+     "dist": 1.8177999999999999,
+     "fov": 43,
+     "offset": [
+      0,
+      -0.22,
+      0
+     ],
+     "to": {
+      "dist": 1.6985999999999999
+     }
+    }
+   },
+   "kind": "bust",
+   "sub": "bc",
+   "members": [
+    "bomi"
+   ],
+   "git": 5,
+   "room": "studio",
+   "intent": "file enters index",
+   "typing": true
+  },
+  {
+   "t0": 11.033333,
+   "t1": 12.133333,
+   "zone": "city",
+   "set": "black",
+   "cam": {
+    "target": [
+     -0.126,
+     1.09,
+     0.46
+    ],
+    "az": -37,
+    "el": 38,
+    "dist": 0.57,
+    "fov": 34,
+    "rel": false,
+    "to": {
+     "az": -26,
+     "dist": 0.52
+    },
+    "p": {
+     "el": 46,
+     "dist": 0.75,
+     "fov": 47,
+     "to": {
+      "dist": 0.7
+     }
+    }
+   },
+   "kind": "keys",
+   "sub": "bc",
+   "members": [
+    "bomi"
+   ],
+   "git": 6,
+   "room": "studio",
+   "intent": "commit staged tree",
+   "typing": true
+  },
+  {
+   "t0": 12.133333,
+   "t1": 13.2,
+   "zone": "city",
+   "set": "black",
+   "cam": {
+    "target": "bomi:face",
+    "az": 19,
+    "el": 3,
+    "dist": 0.89,
+    "fov": 31,
+    "offset": [
+     0,
+     -0.058,
+     0
+    ],
+    "to": {
+     "az": 6,
+     "dist": 0.8099000000000001
+    },
+    "p": {
+     "az": 13,
+     "dist": 1.0858,
+     "fov": 43,
+     "offset": [
+      0,
+      -0.105,
+      0
+     ],
+     "to": {
+      "dist": 1.0146
+     }
+    }
+   },
+   "kind": "face",
+   "sub": "bc",
+   "members": [
+    "bomi"
+   ],
+   "git": 6,
+   "room": "studio",
+   "intent": "snapshot glint",
+   "typing": false
+  },
+  {
+   "t0": 13.2,
+   "t1": 14.233333,
+   "zone": "city",
+   "set": "black",
+   "cam": {
+    "target": [
+     -0.126,
+     1.09,
+     0.46
+    ],
+    "az": -37,
+    "el": 38,
+    "dist": 0.57,
+    "fov": 34,
+    "rel": false,
+    "to": {
+     "az": -26,
+     "dist": 0.52
+    },
+    "p": {
+     "el": 46,
+     "dist": 0.75,
+     "fov": 47,
+     "to": {
+      "dist": 0.7
+     }
+    }
+   },
+   "kind": "keys",
+   "sub": "bc",
+   "members": [
+    "seol"
+   ],
+   "git": 7,
+   "room": "studio",
+   "intent": "send feature",
+   "typing": true
+  },
+  {
+   "t0": 14.233333,
+   "t1": 14.9,
+   "zone": "city",
+   "set": "black",
+   "cam": {
+    "target": "seol:face",
+    "az": 19,
+    "el": 3,
+    "dist": 0.89,
+    "fov": 31,
+    "offset": [
+     0,
+     -0.058,
+     0
+    ],
+    "to": {
+     "az": 6,
+     "dist": 0.8099000000000001
+    },
+    "p": {
+     "az": 13,
+     "dist": 1.0858,
+     "fov": 43,
+     "offset": [
+      0,
+      -0.105,
+      0
+     ],
+     "to": {
+      "dist": 1.0146
+     }
+    }
+   },
+   "kind": "face",
+   "sub": "bc",
+   "members": [
+    "seol"
+   ],
+   "git": 7,
+   "room": "studio",
+   "intent": "follow packet",
+   "typing": false
+  },
+  {
+   "t0": 14.9,
+   "t1": 15.4,
+   "zone": "city",
+   "set": "black",
+   "cam": {
+    "target": "yul:face",
+    "az": -19,
+    "el": 3,
+    "dist": 0.89,
+    "fov": 31,
+    "offset": [
+     0,
+     -0.058,
+     0
+    ],
+    "to": {
+     "az": -6,
+     "dist": 0.8099000000000001
+    },
+    "p": {
+     "az": -13,
+     "dist": 1.0858,
+     "fov": 43,
+     "offset": [
+      0,
+      -0.105,
+      0
+     ],
+     "to": {
+      "dist": 1.0146
+     }
+    }
+   },
+   "kind": "face",
+   "sub": "bc",
+   "members": [
+    "yul"
+   ],
+   "git": 8,
+   "room": "studio",
+   "intent": "fetch, eyes lift",
+   "typing": false
+  },
+  {
+   "t0": 15.4,
+   "t1": 15.866667,
+   "zone": "city",
+   "set": "black",
+   "cam": {
+    "target": [
+     0,
+     1.53,
+     0
+    ],
+    "az": 8,
+    "el": 4,
+    "dist": 1.17,
+    "fov": 34,
+    "rel": false,
+    "to": {
+     "az": 2,
+     "dist": 1.0647
+    },
+    "p": {
+     "target": [
+      0,
+      1.38,
+      0
+     ],
+     "az": 12,
+     "el": 6,
+     "dist": 1.89,
+     "fov": 48,
+     "to": {
+      "dist": 1.83
+     }
+    }
+   },
+   "kind": "pair",
+   "sub": "bc",
+   "members": [
+    "seol",
+    "yul"
+   ],
+   "git": 8,
+   "room": "studio",
+   "intent": "held look",
+   "typing": false
+  },
+  {
+   "t0": 15.866667,
+   "t1": 17.266667,
+   "zone": "city",
+   "set": "black",
+   "cam": {
+    "target": [
+     0,
+     1.53,
+     0
+    ],
+    "az": -8,
+    "el": 4,
+    "dist": 1.63,
+    "fov": 34,
+    "rel": false,
+    "to": {
+     "az": -2,
+     "dist": 1.4833
+    },
+    "p": {
+     "target": [
+      0,
+      1.38,
+      0
+     ],
+     "az": -12,
+     "el": 6,
+     "dist": 1.89,
+     "fov": 48,
+     "to": {
+      "dist": 1.83
+     }
+    }
+   },
+   "kind": "pair",
+   "sub": "bc",
+   "members": [
+    "bomi",
+    "haeon"
+   ],
+   "git": 9,
+   "room": "studio",
+   "intent": "lean by shared screen",
+   "typing": false
+  },
+  {
+   "t0": 17.266667,
+   "t1": 18.1,
+   "zone": "city",
+   "set": "black",
+   "cam": {
+    "target": [
+     0,
+     1.53,
+     0
+    ],
+    "az": 8,
+    "el": 4,
+    "dist": 1.88,
+    "fov": 34,
+    "rel": false,
+    "to": {
+     "az": 2,
+     "dist": 1.7107999999999999
+    },
+    "p": {
+     "target": [
+      0,
+      1.38,
+      0
+     ],
+     "az": 12,
+     "el": 6,
+     "dist": 1.89,
+     "fov": 48,
+     "to": {
+      "dist": 1.83
+     }
+    }
+   },
+   "kind": "review",
+   "sub": "bc",
+   "members": [
+    "seol",
+    "yul"
+   ],
+   "git": 10,
+   "room": "lounge",
+   "intent": "show diff",
+   "typing": false
+  },
+  {
+   "t0": 18.1,
+   "t1": 18.833333,
+   "zone": "city",
+   "set": "black",
+   "cam": {
+    "target": [
+     0,
+     1.53,
+     0
+    ],
+    "az": -8,
+    "el": 4,
+    "dist": 1.17,
+    "fov": 34,
+    "rel": false,
+    "to": {
+     "az": -2,
+     "dist": 1.0647
+    },
+    "p": {
+     "target": [
+      0,
+      1.38,
+      0
+     ],
+     "az": -12,
+     "el": 6,
+     "dist": 1.89,
+     "fov": 48,
+     "to": {
+      "dist": 1.83
+     }
+    }
+   },
+   "kind": "pair",
+   "sub": "bc",
+   "members": [
+    "seol",
+    "yul"
+   ],
+   "git": 10,
+   "room": "lounge",
+   "intent": "she holds his gaze",
+   "typing": false
+  },
+  {
+   "t0": 18.833333,
+   "t1": 19.366667,
+   "zone": "city",
+   "set": "black",
+   "cam": {
+    "target": "seol:face",
+    "az": 19,
+    "el": 3,
+    "dist": 1.49,
+    "fov": 31,
+    "offset": [
+     0,
+     -0.145,
+     0
+    ],
+    "to": {
+     "az": 6,
+     "dist": 1.3559
+    },
+    "p": {
+     "az": 13,
+     "dist": 1.8177999999999999,
+     "fov": 43,
+     "offset": [
+      0,
+      -0.22,
+      0
+     ],
+     "to": {
+      "dist": 1.6985999999999999
+     }
+    }
+   },
+   "kind": "bust",
+   "sub": "bc",
+   "members": [
+    "seol"
+   ],
+   "git": 11,
+   "room": "lounge",
+   "intent": "tint conflict",
+   "typing": false
+  },
+  {
+   "t0": 19.366667,
+   "t1": 20.233333,
+   "zone": "city",
+   "set": "black",
+   "cam": {
+    "target": "yul:face",
+    "az": -19,
+    "el": 3,
+    "dist": 1.49,
+    "fov": 31,
+    "offset": [
+     0,
+     -0.145,
+     0
+    ],
+    "to": {
+     "az": -6,
+     "dist": 1.3559
+    },
+    "p": {
+     "az": -13,
+     "dist": 1.8177999999999999,
+     "fov": 43,
+     "offset": [
+      0,
+      -0.22,
+      0
+     ],
+     "to": {
+      "dist": 1.6985999999999999
+     }
+    }
+   },
+   "kind": "bust",
+   "sub": "bc",
+   "members": [
+    "yul"
+   ],
+   "git": 11,
+   "room": "lounge",
+   "intent": "stage rose and test",
+   "typing": false
+  },
+  {
+   "t0": 20.233333,
+   "t1": 20.633333,
+   "zone": "city",
+   "set": "black",
+   "cam": {
+    "target": [
+     0,
+     1.32,
+     0
+    ],
+    "az": 12,
+    "el": 7,
+    "dist": 3.05,
+    "fov": 33,
+    "rel": false,
+    "to": {
+     "az": -5,
+     "dist": 2.7144999999999997
+    },
+    "p": {
+     "target": [
+      0,
+      1.05,
+      0
+     ],
+     "dist": 4.3,
+     "az": 3,
+     "el": 9,
+     "fov": 49,
+     "to": {
+      "az": -3,
+      "dist": 4.1
+     }
+    }
+   },
+   "kind": "group",
+   "sub": "bc",
+   "members": [
+    "yul",
+    "seol",
+    "bomi",
+    "haeon"
+   ],
+   "git": 12,
+   "room": "stage",
+   "intent": "rail reveal",
+   "typing": false
+  },
+  {
+   "t0": 20.633333,
+   "t1": 21.933333,
+   "zone": "city",
+   "set": "black",
+   "cam": {
+    "target": [
+     0,
+     1.53,
+     0
+    ],
+    "az": -8,
+    "el": 4,
+    "dist": 1.63,
+    "fov": 34,
+    "rel": false,
+    "to": {
+     "az": -2,
+     "dist": 1.4833
+    },
+    "p": {
+     "target": [
+      0,
+      1.38,
+      0
+     ],
+     "az": -12,
+     "el": 6,
+     "dist": 1.89,
+     "fov": 48,
+     "to": {
+      "dist": 1.83
+     }
+    }
+   },
+   "kind": "pair",
+   "sub": "bc",
+   "members": [
+    "seol",
+    "yul"
+   ],
+   "git": 13,
+   "room": "stage",
+   "intent": "close the distance",
+   "typing": false
+  },
+  {
+   "t0": 21.933333,
+   "t1": 23.5,
+   "zone": "city",
+   "set": "black",
+   "cam": {
+    "target": [
+     0,
+     1.53,
+     0
+    ],
+    "az": 8,
+    "el": 4,
+    "dist": 1.63,
+    "fov": 34,
+    "rel": false,
+    "to": {
+     "az": 2,
+     "dist": 1.4833
+    },
+    "p": {
+     "target": [
+      0,
+      1.38,
+      0
+     ],
+     "az": 12,
+     "el": 6,
+     "dist": 1.89,
+     "fov": 48,
+     "to": {
+      "dist": 1.83
+     }
+    }
+   },
+   "kind": "pair",
+   "sub": "bc",
+   "members": [
+    "bomi",
+    "haeon"
+   ],
+   "git": 14,
+   "room": "stage",
+   "intent": "gather patches",
+   "typing": false
+  },
+  {
+   "t0": 23.5,
+   "t1": 24.233333,
+   "zone": "city",
+   "set": "black",
+   "cam": {
+    "target": "haeon:face",
+    "az": -19,
+    "el": 3,
+    "dist": 0.89,
+    "fov": 31,
+    "offset": [
+     0,
+     -0.058,
+     0
+    ],
+    "to": {
+     "az": -6,
+     "dist": 0.8099000000000001
+    },
+    "p": {
+     "az": -13,
+     "dist": 1.0858,
+     "fov": 43,
+     "offset": [
+      0,
+      -0.105,
+      0
+     ],
+     "to": {
+      "dist": 1.0146
+     }
+    }
+   },
+   "kind": "face",
+   "sub": "bc",
+   "members": [
+    "haeon"
+   ],
+   "git": 15,
+   "room": "stage",
+   "intent": "follow replay",
+   "typing": false
+  },
+  {
+   "t0": 24.233333,
+   "t1": 25.133333,
+   "zone": "city",
+   "set": "black",
+   "cam": {
+    "target": "yul:face",
+    "az": 19,
+    "el": 3,
+    "dist": 0.89,
+    "fov": 31,
+    "offset": [
+     0,
+     -0.058,
+     0
+    ],
+    "to": {
+     "az": 6,
+     "dist": 0.8099000000000001
+    },
+    "p": {
+     "az": 13,
+     "dist": 1.0858,
+     "fov": 43,
+     "offset": [
+      0,
+      -0.105,
+      0
+     ],
+     "to": {
+      "dist": 1.0146
+     }
+    }
+   },
+   "kind": "face",
+   "sub": "bc",
+   "members": [
+    "yul"
+   ],
+   "git": 15,
+   "room": "stage",
+   "intent": "next base",
+   "typing": false
+  },
+  {
+   "t0": 25.133333,
+   "t1": 26.633333,
+   "zone": "city",
+   "set": "black",
+   "cam": {
+    "target": [
+     0,
+     1.53,
+     0
+    ],
+    "az": -8,
+    "el": 4,
+    "dist": 1.63,
+    "fov": 34,
+    "rel": false,
+    "to": {
+     "az": -2,
+     "dist": 1.4833
+    },
+    "p": {
+     "target": [
+      0,
+      1.38,
+      0
+     ],
+     "az": -12,
+     "el": 6,
+     "dist": 1.89,
+     "fov": 48,
+     "to": {
+      "dist": 1.83
+     }
+    }
+   },
+   "kind": "pair",
+   "sub": "bc",
+   "members": [
+    "seol",
+    "bomi"
+   ],
+   "git": 16,
+   "room": "stage",
+   "intent": "new identities",
+   "typing": false
+  },
+  {
+   "t0": 26.633333,
+   "t1": 27.833333,
+   "zone": "city",
+   "set": "black",
+   "cam": {
+    "target": [
+     0,
+     1.32,
+     0
+    ],
+    "az": 12,
+    "el": 7,
+    "dist": 5.7,
+    "fov": 33,
+    "rel": false,
+    "to": {
+     "az": -5,
+     "dist": 5.073
+    },
+    "p": {
+     "target": [
+      0,
+      1.05,
+      0
+     ],
+     "dist": 4.3,
+     "az": 3,
+     "el": 9,
+     "fov": 49,
+     "to": {
+      "az": -3,
+      "dist": 4.1
+     }
+    }
+   },
+   "kind": "room",
+   "sub": "bc",
+   "members": [
+    "yul",
+    "seol",
+    "bomi",
+    "haeon"
+   ],
+   "git": 17,
+   "room": "studio",
+   "intent": "assign tasks",
+   "typing": false
+  },
+  {
+   "t0": 27.833333,
+   "t1": 28.433333,
+   "zone": "city",
+   "set": "black",
+   "cam": {
+    "target": "bomi:face",
+    "az": -19,
+    "el": 3,
+    "dist": 0.89,
+    "fov": 31,
+    "offset": [
+     0,
+     -0.058,
+     0
+    ],
+    "to": {
+     "az": -6,
+     "dist": 0.8099000000000001
+    },
+    "p": {
+     "az": -13,
+     "dist": 1.0858,
+     "fov": 43,
+     "offset": [
+      0,
+      -0.105,
+      0
+     ],
+     "to": {
+      "dist": 1.0146
+     }
+    }
+   },
+   "kind": "face",
+   "sub": "bc",
+   "members": [
+    "bomi"
+   ],
+   "git": 17,
+   "room": "studio",
+   "intent": "accept the issue",
+   "typing": false
+  },
+  {
+   "t0": 28.433333,
+   "t1": 29.366667,
+   "zone": "city",
+   "set": "black",
+   "cam": {
+    "target": "yul:face",
+    "az": 19,
+    "el": 3,
+    "dist": 1.49,
+    "fov": 31,
+    "offset": [
+     0,
+     -0.145,
+     0
+    ],
+    "to": {
+     "az": 6,
+     "dist": 1.3559
+    },
+    "p": {
+     "az": 13,
+     "dist": 1.8177999999999999,
+     "fov": 43,
+     "offset": [
+      0,
+      -0.22,
+      0
+     ],
+     "to": {
+      "dist": 1.6985999999999999
+     }
+    }
+   },
+   "kind": "bust",
+   "sub": "bc",
+   "members": [
+    "yul"
+   ],
+   "git": 18,
+   "room": "studio",
+   "intent": "start CI",
+   "typing": false
+  },
+  {
+   "t0": 29.366667,
+   "t1": 29.9,
+   "zone": "city",
+   "set": "black",
+   "cam": {
+    "target": "haeon:face",
+    "az": -19,
+    "el": 3,
+    "dist": 0.89,
+    "fov": 31,
+    "offset": [
+     0,
+     -0.058,
+     0
+    ],
+    "to": {
+     "az": -6,
+     "dist": 0.8099000000000001
+    },
+    "p": {
+     "az": -13,
+     "dist": 1.0858,
+     "fov": 43,
+     "offset": [
+      0,
+      -0.105,
+      0
+     ],
+     "to": {
+      "dist": 1.0146
+     }
+    }
+   },
+   "kind": "face",
+   "sub": "bc",
+   "members": [
+    "haeon"
+   ],
+   "git": 18,
+   "room": "studio",
+   "intent": "test passes",
+   "typing": false
+  },
+  {
+   "t0": 29.9,
+   "t1": 32.3,
+   "zone": "city",
+   "set": "black",
+   "cam": {
+    "target": "yul:face",
+    "az": 19,
+    "el": 3,
+    "dist": 1.49,
+    "fov": 31,
+    "offset": [
+     0,
+     -0.145,
+     0
+    ],
+    "to": {
+     "az": 6,
+     "dist": 1.3559
+    },
+    "p": {
+     "az": 13,
+     "dist": 1.8177999999999999,
+     "fov": 43,
+     "offset": [
+      0,
+      -0.22,
+      0
+     ],
+     "to": {
+      "dist": 1.6985999999999999
+     }
+    }
+   },
+   "kind": "split",
+   "sub": "bc",
+   "members": [
+    "yul",
+    "seol",
+    "bomi",
+    "haeon"
+   ],
+   "git": 19,
+   "room": "studio",
+   "intent": "one repo, four worktrees",
+   "typing": false
+  },
+  {
+   "t0": 32.3,
+   "t1": 33.266667,
+   "zone": "city",
+   "set": "black",
+   "cam": {
+    "target": "haeon:face",
+    "az": -19,
+    "el": 3,
+    "dist": 1.49,
+    "fov": 31,
+    "offset": [
+     0,
+     -0.145,
+     0
+    ],
+    "to": {
+     "az": -6,
+     "dist": 1.3559
+    },
+    "p": {
+     "az": -13,
+     "dist": 1.8177999999999999,
+     "fov": 43,
+     "offset": [
+      0,
+      -0.22,
+      0
+     ],
+     "to": {
+      "dist": 1.6985999999999999
+     }
+    }
+   },
+   "kind": "bust",
+   "sub": "bc",
+   "members": [
+    "haeon"
+   ],
+   "git": 19,
+   "room": "studio",
+   "intent": "isolate fix",
+   "typing": false
+  },
+  {
+   "t0": 33.266667,
+   "t1": 34.233333,
+   "zone": "city",
+   "set": "black",
+   "cam": {
+    "target": "yul:face",
+    "az": 19,
+    "el": 3,
+    "dist": 0.89,
+    "fov": 31,
+    "offset": [
+     0,
+     -0.058,
+     0
+    ],
+    "to": {
+     "az": 6,
+     "dist": 0.8099000000000001
+    },
+    "p": {
+     "az": 13,
+     "dist": 1.0858,
+     "fov": 43,
+     "offset": [
+      0,
+      -0.105,
+      0
+     ],
+     "to": {
+      "dist": 1.0146
+     }
+    }
+   },
+   "kind": "face",
+   "sub": "bc",
+   "members": [
+    "yul"
+   ],
+   "git": 20,
+   "room": "studio",
+   "intent": "notice flash",
+   "typing": false
+  },
+  {
+   "t0": 34.233333,
+   "t1": 35.166667,
+   "zone": "city",
+   "set": "black",
+   "cam": {
+    "target": "seol:face",
+    "az": -19,
+    "el": 3,
+    "dist": 1.49,
+    "fov": 31,
+    "offset": [
+     0,
+     -0.145,
+     0
+    ],
+    "to": {
+     "az": -6,
+     "dist": 1.3559
+    },
+    "p": {
+     "az": -13,
+     "dist": 1.8177999999999999,
+     "fov": 43,
+     "offset": [
+      0,
+      -0.22,
+      0
+     ],
+     "to": {
+      "dist": 1.6985999999999999
+     }
+    }
+   },
+   "kind": "bust",
+   "sub": "bc",
+   "members": [
+    "seol"
+   ],
+   "git": 20,
+   "room": "studio",
+   "intent": "revert, preserve original",
+   "typing": false
+  },
+  {
+   "t0": 35.166667,
+   "t1": 36.466667,
+   "zone": "city",
+   "set": "black",
+   "cam": {
+    "target": "bomi:face",
+    "az": 19,
+    "el": 3,
+    "dist": 0.89,
+    "fov": 31,
+    "offset": [
+     0,
+     -0.058,
+     0
+    ],
+    "to": {
+     "az": 6,
+     "dist": 0.8099000000000001
+    },
+    "p": {
+     "az": 13,
+     "dist": 1.0858,
+     "fov": 43,
+     "offset": [
+      0,
+      -0.105,
+      0
+     ],
+     "to": {
+      "dist": 1.0146
+     }
+    }
+   },
+   "kind": "face",
+   "sub": "bc",
+   "members": [
+    "bomi"
+   ],
+   "git": 20,
+   "room": "studio",
+   "intent": "warmth restored",
+   "typing": false
+  },
+  {
+   "t0": 36.466667,
+   "t1": 37.8,
+   "zone": "city",
+   "set": "black",
+   "cam": {
+    "target": [
+     0,
+     1.53,
+     0
+    ],
+    "az": -8,
+    "el": 4,
+    "dist": 1.17,
+    "fov": 34,
+    "rel": false,
+    "to": {
+     "az": -2,
+     "dist": 1.0647
+    },
+    "p": {
+     "target": [
+      0,
+      1.38,
+      0
+     ],
+     "az": -12,
+     "el": 6,
+     "dist": 1.89,
+     "fov": 48,
+     "to": {
+      "dist": 1.83
+     }
+    }
+   },
+   "kind": "pair",
+   "sub": "bc",
+   "members": [
+    "seol",
+    "yul"
+   ],
+   "git": 21,
+   "room": "stage",
+   "intent": "mutual challenge",
+   "typing": false
+  },
+  {
+   "t0": 37.8,
+   "t1": 39.033333,
+   "zone": "city",
+   "set": "black",
+   "cam": {
+    "target": [
+     0,
+     1.53,
+     0
+    ],
+    "az": 8,
+    "el": 4,
+    "dist": 1.17,
+    "fov": 34,
+    "rel": false,
+    "to": {
+     "az": 2,
+     "dist": 1.0647
+    },
+    "p": {
+     "target": [
+      0,
+      1.38,
+      0
+     ],
+     "az": 12,
+     "el": 6,
+     "dist": 1.89,
+     "fov": 48,
+     "to": {
+      "dist": 1.83
+     }
+    }
+   },
+   "kind": "pair",
+   "sub": "bc",
+   "members": [
+    "bomi",
+    "haeon"
+   ],
+   "git": 21,
+   "room": "stage",
+   "intent": "smile and return",
+   "typing": false
+  },
+  {
+   "t0": 39.033333,
+   "t1": 40.3,
+   "zone": "city",
+   "set": "black",
+   "cam": {
+    "target": [
+     0,
+     1.32,
+     0
+    ],
+    "az": -12,
+    "el": 7,
+    "dist": 3.05,
+    "fov": 33,
+    "rel": false,
+    "to": {
+     "az": 5,
+     "dist": 2.7144999999999997
+    },
+    "p": {
+     "target": [
+      0,
+      1.05,
+      0
+     ],
+     "dist": 4.3,
+     "az": 3,
+     "el": 9,
+     "fov": 49,
+     "to": {
+      "az": -3,
+      "dist": 4.1
+     }
+    }
+   },
+   "kind": "group",
+   "sub": "bc",
+   "members": [
+    "yul",
+    "seol",
+    "bomi",
+    "haeon"
+   ],
+   "git": 21,
+   "room": "stage",
+   "intent": "share the lens",
+   "typing": false
+  },
+  {
+   "t0": 40.3,
+   "t1": 40.666667,
+   "zone": "city",
+   "set": "black",
+   "cam": {
+    "target": "haeon:face",
+    "az": 19,
+    "el": 3,
+    "dist": 0.89,
+    "fov": 31,
+    "offset": [
+     0,
+     -0.058,
+     0
+    ],
+    "to": {
+     "az": 6,
+     "dist": 0.8099000000000001
+    },
+    "p": {
+     "az": 13,
+     "dist": 1.0858,
+     "fov": 43,
+     "offset": [
+      0,
+      -0.105,
+      0
+     ],
+     "to": {
+      "dist": 1.0146
+     }
+    }
+   },
+   "kind": "face",
+   "sub": "bc",
+   "members": [
+    "haeon"
+   ],
+   "git": 22,
+   "room": "stage",
+   "intent": "soft smile",
+   "typing": false
+  },
+  {
+   "t0": 40.666667,
+   "t1": 41.066667,
+   "zone": "city",
+   "set": "black",
+   "cam": {
+    "target": "seol:face",
+    "az": -19,
+    "el": 3,
+    "dist": 0.89,
+    "fov": 31,
+    "offset": [
+     0,
+     -0.058,
+     0
+    ],
+    "to": {
+     "az": -6,
+     "dist": 0.8099000000000001
+    },
+    "p": {
+     "az": -13,
+     "dist": 1.0858,
+     "fov": 43,
+     "offset": [
+      0,
+      -0.105,
+      0
+     ],
+     "to": {
+      "dist": 1.0146
+     }
+    }
+   },
+   "kind": "face",
+   "sub": "bc",
+   "members": [
+    "seol"
+   ],
+   "git": 22,
+   "room": "stage",
+   "intent": "cool glance",
+   "typing": false
+  },
+  {
+   "t0": 41.066667,
+   "t1": 41.466667,
+   "zone": "city",
+   "set": "black",
+   "cam": {
+    "target": "yul:face",
+    "az": 19,
+    "el": 3,
+    "dist": 0.89,
+    "fov": 31,
+    "offset": [
+     0,
+     -0.058,
+     0
+    ],
+    "to": {
+     "az": 6,
+     "dist": 0.8099000000000001
+    },
+    "p": {
+     "az": 13,
+     "dist": 1.0858,
+     "fov": 43,
+     "offset": [
+      0,
+      -0.105,
+      0
+     ],
+     "to": {
+      "dist": 1.0146
+     }
+    }
+   },
+   "kind": "face",
+   "sub": "bc",
+   "members": [
+    "yul"
+   ],
+   "git": 22,
+   "room": "stage",
+   "intent": "knowing smile",
+   "typing": false
+  },
+  {
+   "t0": 41.466667,
+   "t1": 41.866667,
+   "zone": "city",
+   "set": "black",
+   "cam": {
+    "target": "bomi:face",
+    "az": -19,
+    "el": 3,
+    "dist": 0.89,
+    "fov": 31,
+    "offset": [
+     0,
+     -0.058,
+     0
+    ],
+    "to": {
+     "az": -6,
+     "dist": 0.8099000000000001
+    },
+    "p": {
+     "az": -13,
+     "dist": 1.0858,
+     "fov": 43,
+     "offset": [
+      0,
+      -0.105,
+      0
+     ],
+     "to": {
+      "dist": 1.0146
+     }
+    }
+   },
+   "kind": "face",
+   "sub": "bc",
+   "members": [
+    "bomi"
+   ],
+   "git": 22,
+   "room": "stage",
+   "intent": "laugh",
+   "typing": false
+  },
+  {
+   "t0": 41.866667,
+   "t1": 43.2,
+   "zone": "city",
+   "set": "black",
+   "cam": {
+    "target": [
+     0,
+     1.32,
+     0
+    ],
+    "az": 12,
+    "el": 7,
+    "dist": 3.05,
+    "fov": 33,
+    "rel": false,
+    "to": {
+     "az": -5,
+     "dist": 2.7144999999999997
+    },
+    "p": {
+     "target": [
+      0,
+      1.05,
+      0
+     ],
+     "dist": 4.3,
+     "az": 3,
+     "el": 9,
+     "fov": 49,
+     "to": {
+      "az": -3,
+      "dist": 4.1
+     }
+    }
+   },
+   "kind": "group",
+   "sub": "bc",
+   "members": [
+    "yul",
+    "seol",
+    "bomi",
+    "haeon"
+   ],
+   "git": 22,
+   "room": "stage",
+   "intent": "title and last light",
+   "typing": false
+  }
+ ],
+ "fades": [
+  {
+   "t0": 42.87,
+   "t1": 43.2,
+   "dir": "out"
+  }
+ ],
+ "titles": [],
+ "science": [],
+ "gd": [],
+ "inserts": [],
+ "tags": [],
+ "flashes": [],
+ "rings": [],
+ "letterbox": [],
+ "holos": [],
+ "orbs": [],
+ "whips": [],
+ "tokens": [],
+ "spectacle": [],
+ "words": [],
+ "fixtures": [],
+ "swev": [],
+ "mcards": []
+}

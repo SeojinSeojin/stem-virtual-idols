@@ -455,7 +455,7 @@ export class Choreo {
     c.ph = c.b - Math.floor(c.b);
     let up = evalMove(s, c, this);
     const blendT = s.move === 'freeze' || s.move === 'stumble' ? 0.12 : 0.25;
-    if (i > 0 && c.lt < blendT && !!this.segs[i - 1].lie === !!s.lie) {   // lying <-> standing is always a cut: no half-turned blend frame
+    if (!s.cutPose && i > 0 && c.lt < blendT && !!this.segs[i - 1].lie === !!s.lie) {   // lying <-> standing is always a cut: no half-turned blend frame
       const p = this.segs[i - 1];
       const prev = evalMove(p, { ...c, seg: p, lt: t - p.t0, lb: c.b - this.beatF(p.t0) }, this);
       const cur = up; up = blendPose(prev, up, smooth(c.lt / blendT));
@@ -979,6 +979,23 @@ const duetMoves = {
 };
 
 export const MOVES = {
+  gitType(c) {
+    const k = Math.max(...c.seg.press.map(t=>Math.exp(-(((t-c.t)/.074)**2))));
+    const tap = .5+.5*Math.cos(26*c.t);
+    const palm = {n:[0,-1,0],along:[0,0,1],w:1};
+    return P({hl:[-.11,-.43,.62],hr:[.09,-.43-.017*k,.62],pl:POLE.down,pr:M(POLE.down),
+      hsL:[.13,.16+.07*tap,.19,.17,.16],hsR:[.12,.175+.11*k,.15,.14,.13],
+      claspL:palm,claspR:palm,head:[.06+.035*k,.035*Math.sin(c.t*3),.04]});
+  },
+  gitOffer(c) {
+    const left=c.seg.offer>0;
+    const u=smooth((c.lt-c.seg.delay)/.62);
+    const v=u*(1-.45*smooth((c.lt-1.04)/.42));
+    const side=left?'L':'R', sign=left?1:-1;
+    const a=H3(left?M(REST_R):REST_R,[-sign*.18,-.39,.72],v);
+    return addG(P({[left?'hl':'hr']:a,[left?'pl':'pr']:left?POLE.down:M(POLE.down),
+      ['hs'+side]:HS.soft,spine:[.06*v,0,.03*sign*v],head:[.09*(1-u),0,.07*sign*u]}),groove(c,.11));
+  },
   ...trigMoves,
   ...duetMoves,
   // thinking: fist to temple (or chin), head tilts, eyes look up; breathes while holding

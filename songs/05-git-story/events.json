@@ -1,0 +1,33 @@
+{
+ "events": [
+  {
+   "t": 3.97,
+   "type": "accent"
+  },
+  {
+   "t": 7.13,
+   "type": "accent"
+  },
+  {
+   "t": 16.6,
+   "type": "accent"
+  },
+  {
+   "t": 19.76,
+   "type": "accent"
+  },
+  {
+   "t": 24.5,
+   "type": "accent"
+  },
+  {
+   "t": 26.08,
+   "type": "accent"
+  },
+  {
+   "t": 40.29,
+   "end": 43.2,
+   "type": "outro"
+  }
+ ]
+}

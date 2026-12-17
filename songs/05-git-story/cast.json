@@ -1,9 +1,47 @@
 {
-  "song": "05-git-story",
-  "title": "Git Story",
-  "mode": "mixed_group",
-  "members": ["seol", "yul", "bomi", "haeon"],
-  "center": "seol",
-  "parts": {"default": ["seol", "yul", "bomi", "haeon"]},
-  "wardrobe": {"default": "academy", "note": "Blocking proxy only. Restore approved HAEON V2 before fitting. See docs/GIT_STORY_DIRECTION.md."}
+ "song": "05-git-story",
+ "title": "COMMIT TO YOU (Git & GitHub)",
+ "mode": "mixed_group",
+ "members": [
+  "seol",
+  "yul",
+  "bomi",
+  "haeon"
+ ],
+ "center": "seol",
+ "parts": {
+  "default": [
+   "yul",
+   "seol",
+   "bomi",
+   "haeon"
+  ]
+ },
+ "wardrobe": {
+  "default": "academy",
+  "changes": [
+   {
+    "t": 20.233333,
+    "outfit": {
+     "seol": "cyber_suit",
+     "bomi": "cyber_suit",
+     "haeon": "academy",
+     "yul": "academy"
+    }
+   },
+   {
+    "t": 26.633333,
+    "outfit": "academy"
+   },
+   {
+    "t": 36.466667,
+    "outfit": {
+     "seol": "cyber_suit",
+     "bomi": "cyber_suit",
+     "haeon": "academy",
+     "yul": "academy"
+    }
+   }
+  ]
+ }
 }

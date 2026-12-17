@@ -1,3 +1,6 @@
+import { gitSet, gitSplit } from './props_git.js';
+import { gitHUD } from './hud_git.js';
+import { gitState } from './gitgraph.mjs';
 import { reviewSet, reviewHUD } from './git_review.js';
 // STEM POP renderer: deterministic, frame-addressed. Driven by scripts/render.mjs via window.STEM.
 import * as THREE from 'three';
@@ -57,6 +60,7 @@ async function init(cfg) {
   [S.beats, S.cues, S.sb, S.castAll, S.cast, S.events] = await Promise.all([
     j(`/songs/${song}/beats.json`), j(`/output/${song}/cues.json`), j(`/songs/${song}/storyboard.json`), j('/assets/cast.json'), j(`/songs/${song}/cast.json`), j(`/songs/${song}/events.json`),
   ]);
+  if (S.sb.world === 'git') S.git = await j('/songs/'+song+'/git.json');
   S.qa = { camClamped: 0, armLimited: 0, frames: 0 };
   // environment clock: almost freezes during musical pauses (suspended particles), normal otherwise
   { const ev = S.events.events, N = Math.ceil((S.beats.duration + 2) * 100); S.envClock = new Float32Array(N + 1); let acc = 0;
@@ -146,6 +150,7 @@ async function init(cfg) {
   // song-specific worlds (Next Token / Gradient Descent): sets, fixtures, hand-carried words; ground 'sw'
   S.songWorld = new SongWorld(S.scene, S.sb);
   S.songWorld.topMin = S.cfg.short ? 0.128 : 0;   // Shorts header occupies the top ~10.5% (drawn below)
+  if (S.git) S.grounds.gitPlatform = () => .18;
   S.grounds.sw = (x, z) => S.songWorld.groundAt(x, z);
   S.grounds.stairs = (x, z) => S.songWorld.stairsAt(x, z);   // set-independent staircase height (Differentiate Me)
   if (S.sb.song === "05-git-review") S.grounds.reviewStep = x => x < 0 ? .18 : 0;
@@ -572,13 +577,14 @@ function composite(t, info) {
     for (let i = 1; i <= 6; i++) { ctx.globalAlpha = 0.22; ctx.drawImage(S.renderer.domElement, (t < wh ? -1 : 1) * i * W * 0.018 * a, 0); }
   } else {
     ctx.filter = ia > 0 && !teach ? `blur(${Math.round(10 * ia)}px) brightness(${1 - 0.3 * ia})` : 'none';
-    ctx.drawImage(S.renderer.domElement, 0, 0);
+    ctx.drawImage(S.tiles || S.renderer.domElement, 0, 0);
   }
   ctx.restore();
   // vignette
   const vg = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.35, W / 2, H / 2, Math.max(W, H) * 0.75);
   vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(4,2,14,0.55)');
   ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+  if (S.git && !S.cfg.debugShorts) gitHUD(S,info.shot,t);
   if (S.sb.song === "05-git-review") reviewHUD(S,t);
   if (S.sb.song === '05-git-preview') {
     ctx.save();
@@ -720,11 +726,17 @@ async function frame(t, opts = {}) {
   // first frames of a shot: the camera above used the previous frame's poses; after a cut (performers teleported,
   // new set) that aims it at stale positions for one frame, so frame it again from the fresh poses
   if (S.camShot && t - S.camShot.t0 < 0.1) { for (const idol of Object.values(S.idols)) idol.root.updateMatrixWorld(true); shotCamera(S.camShot, t); }
+  if (S.git) {
+    S.gitFrame=gitState(S.git,t);
+    gitSet(S,info.shot,t);
+  }
   S.songWorld.post(t, { setName: S.setName, camera: S.camera, bp: info.bp, idols: S.idols, hide: !!S.cfg.debugShorts });
   S.fx.update(t, S.idols, { orbs: S.sb.orbs, camera: S.camera });
   S.qa.frames++;
   if (opts.warm) return;
-  renderSelective(info);
+  if (S.git && info.shot.kind==='split' && !S.cfg.debugShorts)
+    gitSplit(S,info.shot,t,()=>renderSelective(info));
+  else { S.tiles=null; renderSelective(info); }
   composite(t, info);
   if (S.ws) {
     const img = S.ctx.getImageData(0, 0, S.W, S.H);
