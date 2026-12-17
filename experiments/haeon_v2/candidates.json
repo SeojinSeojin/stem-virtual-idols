@@ -33,7 +33,8 @@
   "E0": {
    "recipe": {
     "polish": {
-     "iris_palette": "P2"
+     "iris_palette": "P2",
+     "lip_gloss": 0.0
     }
    },
    "eye_shape": {}
@@ -291,7 +292,10 @@
     "k0": 3,
     "k1": 6
    },
-   "note": "owner 2026-12-17: unmodified VRoid presets only (restyles rejected); sharper brows. E2+P2+HairSet 014"
+   "note": "owner 2026-12-17: unmodified VRoid presets only (restyles rejected); sharper brows. E2+P2+HairSet 014",
+   "lips": {
+    "remove_gloss": true
+   }
   },
   "G2": {
    "extends": "I2",
@@ -304,7 +308,10 @@
     "k0": 3,
     "k1": 6
    },
-   "note": "E2+P2+HairSet 037"
+   "note": "E2+P2+HairSet 037",
+   "lips": {
+    "remove_gloss": true
+   }
   },
   "G3": {
    "extends": "I2",
@@ -317,7 +324,10 @@
     "k0": 3,
     "k1": 6
    },
-   "note": "E2+P2+HairSet 017"
+   "note": "E2+P2+HairSet 017",
+   "lips": {
+    "remove_gloss": true
+   }
   },
   "G0": {
    "extends": "I2",
@@ -325,7 +335,10 @@
     "k0": 3,
     "k1": 6
    },
-   "note": "E2+P2+current HairSet 020, sharper brows (reference)"
+   "note": "E2+P2+current HairSet 020, sharper brows (reference)",
+   "lips": {
+    "remove_gloss": true
+   }
   }
  },
  "gem_palettes": {
