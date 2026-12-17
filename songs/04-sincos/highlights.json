@@ -1,9 +1,9 @@
 {
- "method": "Curated per docs/SINCOS_DIRECTION.md. Owner 2026-12-16: one full-length vertical plus three 15-20 s shorts, each a complete lesson unit cut on lyric-line and set boundaries (units overlap because the song is only 37.4 s).",
+ "method": "Curated per docs/SINCOS_DIRECTION.md. Owner 2026-12-16: one full-length vertical plus three 15-20 s shorts, each a complete lesson unit cut on lyric-line and set boundaries (units overlap because the song is only 37.4 s). `label` is burned into the Short as its on-screen header, so it is viewer-facing Korean; `note` is the internal description.",
  "highlights": [
-  {"id": "sincos-full", "kind": "full", "start": 0.0, "end": 37.36, "duration": 37.36, "label": "Whole song: definitions, special angles, tan = sin/cos, identity, UP & DOWN"},
-  {"id": "sincos-definitions", "kind": "story", "start": 0.0, "end": 19.58, "duration": 19.58, "label": "sin / cos / tan definitions, then the special-angle sin and cos values (√k/2), ends on \"that's the rule\""},
-  {"id": "sincos-special-angles", "kind": "story", "start": 12.94, "end": 31.44, "duration": 18.5, "label": "30°/45°/60°: sin and cos values, tan = sin ÷ cos and its values, sin² + cos² = 1; opens on the hall cut as the kick enters"},
-  {"id": "sincos-updown", "kind": "chorus", "start": 19.58, "end": 37.36, "duration": 17.78, "label": "tan = sin/cos, sin² + cos² = 1, sin up / cos down finale"}
+  {"id": "sincos-full", "kind": "full", "start": 0.0, "end": 37.36, "duration": 37.36, "label": "삼각함수 한 곡 정리", "note": "Whole song: definitions, special angles, tan = sin/cos, identity, UP & DOWN"},
+  {"id": "sincos-definitions", "kind": "story", "start": 0.0, "end": 19.58, "duration": 19.58, "label": "sin cos tan 정의와 특수각", "note": "sin / cos / tan definitions, then the special-angle sin and cos values (√k/2), ends on \"that's the rule\""},
+  {"id": "sincos-special-angles", "kind": "story", "start": 12.94, "end": 31.44, "duration": 18.5, "label": "특수각 30° 45° 60°", "note": "30°/45°/60°: sin and cos values, tan = sin ÷ cos and its values, sin² + cos² = 1; opens on the hall cut as the kick enters"},
+  {"id": "sincos-updown", "kind": "chorus", "start": 19.58, "end": 37.36, "duration": 17.78, "label": "sin은 up, cos은 down", "note": "tan = sin/cos, sin² + cos² = 1, sin up / cos down finale"}
  ]
 }
