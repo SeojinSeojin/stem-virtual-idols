@@ -337,3 +337,5 @@ Main at `ae4f010` retains HairSet 004 and sapphire irises as the interim product
 ### Git Story · 05-git-story · 2026-12-17
 
 [Direction](GIT_STORY_DIRECTION.md) · [33-shot editorial board](GIT_STORY_BOARD.md) · [Integration and preview queue](GIT_STORY_BUILD.md). Measured 43.200 s, 152 BPM. Demucs, large-v3 alignment, QC and 16 bilingual cues generated. Push onset provisional. Cast uses a blocking wardrobe. Editorial shots.json precedes renderer storyboard generation. No scenes implemented or visually verified. Motion QA, coverage scans, listening review and previews pending.
+
+Git Story follow-up · [finale framing test](../experiments/git_story/README.md). Rendered 33.30–43.20 at 960×540, 297 frames, both streams 9.90 s. Inspected ten 1 fps samples across the five camera setups. Neighboring sleeves enter the solo edges. Idle poses, temporary outfits, stock stage and schematic HUD. No full motion gate, playback sync review or production clearance.

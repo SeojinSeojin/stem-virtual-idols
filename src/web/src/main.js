@@ -577,6 +577,22 @@ function composite(t, info) {
   const vg = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.35, W / 2, H / 2, Math.max(W, H) * 0.75);
   vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(4,2,14,0.55)');
   ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+  if (S.sb.song === '05-git-preview') {
+    ctx.save();
+    ctx.scale(W / 960, H / 540);
+    ctx.fillStyle = 'rgba(11,8,36,.82)';
+    ctx.beginPath(); ctx.roundRect(26, 23, 213, 44, 22); ctx.fill();
+    const progress = Math.max(0, Math.min(1, (t - 34.76) / .43));
+    ctx.strokeStyle = '#98eaff'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(48, 45); ctx.lineTo(77 + 29 * progress, 45); ctx.stroke();
+    for (const x of [48, 77, 77 + 29 * progress]) {
+      ctx.fillStyle = x > 77 ? '#ffca88' : '#92edff';
+      ctx.beginPath(); ctx.arc(x, 45, 5, 0, 2 * Math.PI); ctx.fill();
+    }
+    ctx.fillStyle = 'white'; ctx.font = 'bold 16px sans-serif';
+    ctx.fillText(t < 36.46 ? 'git revert' : 'main  ✓', 126, 51);
+    ctx.restore();
+  }
   if (ia > 0) {
     ctx.save(); ctx.globalAlpha = ia;
     const s = port ? W / 1080 : H / 1080;
