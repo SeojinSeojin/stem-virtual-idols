@@ -130,7 +130,7 @@ def knit_texture(g, piece, st, B):
                 col = garments.mix(col, np.array(C(st['buttons']))[None, :] * np.ones((len(q), 1)), b)
                 col = garments.mix(col, np.ones((len(q), 3)), hl * 0.55)
         if st.get('neckline_trim'):
-            nt = (~arm) & (y > neck[1] - st.get('trim_drop', 0.05))
+            nt = (~arm) & (y > neck[1] - st.get('trim_drop', 0.05)) & (ax < 0.085)
             col = np.where(nt[:, None], np.array(C(st['neckline_trim']))[None, :] * finer[:, None], col)
         col = col * garments.fabric_noise(q, scale=2400, amp=0.02)[:, None]
         return np.concatenate([np.clip(col, 0, 1), np.ones((len(q), 1))], 1)
@@ -363,3 +363,99 @@ def front_surface_z(points, s=1.0):
         if not idx: idx = [t.query([x, y])[1]]
         return points[idx, 2].min()
     return z
+
+
+def fit_profile(torso_hem, torso_waist, torso_chest, arm, cuff, shoulder=0.010, waist_t=0.3):
+    """clearance caps for transfer(fit=...). TORSO t: 0 = hip joint, 1 = neck; arms t: 0 = joint, 1 = next joint"""
+    def fit(gname, t):
+        if gname == 'TORSO':
+            lo = np.interp(t, [-0.6, 0.0, waist_t, waist_t + 0.35, 1.0], [torso_hem, torso_hem, torso_waist, torso_chest, torso_chest * 0.8])
+            return lo
+        if gname.startswith('SHOULDER'): return np.full(len(t), shoulder)
+        if gname.startswith('UPPERARM'): return np.full(len(t), arm)
+        if gname.startswith('LOWERARM'): return np.interp(t, [0, 0.7, 1.2], [arm, arm, cuff])
+        if gname == 'NECK': return np.full(len(t), 0.008)
+        return None
+    return fit
+
+
+def crew_neck_keep(B, front_drop=0.012, back_rise=0.012, k0=None):
+    """triangle filter: a clean crew neckline (drops hood-base flaps); combines with another keep filter"""
+    neck = B.b('J_Bip_C_Neck')
+    def keep(P, UV, I):
+        c = P[I].mean(1)
+        front = c[:, 2] < neck[2]
+        lim = np.where(front, neck[1] - front_drop, neck[1] + back_rise)
+        lim = np.where(np.abs(c[:, 0]) > 0.07, np.minimum(lim, neck[1] - 0.006), lim)     # sides: hood-base flaps
+        k = ~((c[:, 1] > lim) & (np.abs(c[:, 0]) < 0.16))
+        return k & (k0(P, UV, I) if k0 else True)
+    return keep
+
+
+def crop_all(B_src, y_from, y_hem, y_to):
+    """source-space crop of the whole garment body (front, sides, back): heights below y_from are compressed so
+    the hem lands at y_to; sleeves (|x| beyond the shoulder) untouched"""
+    def pre(P):
+        P = P.copy()
+        k = P[:, 1] < y_from                    # T-pose: sleeves are above y_from, so only the body is cropped
+        P[k, 1] = y_from - (y_from - P[k, 1]) * (y_from - y_to) / max(y_from - y_hem, 1e-6)
+        return P
+    return pre
+
+
+def neckband(g, B, pieces, st):
+    """ribbed knit neckband along the knit's neckline: the top boundary loop is resampled by angle around the
+    neck, smoothed (removes ragged cut edges), and a band is built from 4 mm below the edge to `height` above
+    it, leaning in to hug the neck. Skin weights come from the nearest body skin (neck / upper chest)."""
+    neck = B.b('J_Bip_C_Neck')
+    pts = []
+    for q in pieces:
+        for loop in garments.boundary_loops(q['mid'][q['I']]):
+            L = np.array([q['P'][np.where(q['mid'] == m)[0][0]] for m in loop])
+            if len(L) > 12 and np.abs(L[:, 0]).max() < 0.16 and L[:, 1].mean() > neck[1] - 0.12: pts.append(L)
+    if not pts: print('  neckband: no neckline loop'); return
+    L = max(pts, key=lambda a: a[:, 1].mean())
+    c = np.array([neck[0], 0, neck[2]])
+    ang = np.arctan2(L[:, 0] - c[0], -(L[:, 2] - c[2])); rad = np.hypot(L[:, 0] - c[0], L[:, 2] - c[2])
+    n = 96; th = np.linspace(-np.pi, np.pi, n, endpoint=False)
+    o = np.argsort(ang)
+    R = np.interp(th, ang[o], rad[o], period=2 * np.pi); Y = np.interp(th, ang[o], L[o, 1], period=2 * np.pi)
+    ker = np.ones(17) / 17
+    for _ in range(2):
+        R = np.convolve(np.concatenate([R[-8:], R, R[:8]]), ker, 'valid'); Y = np.convolve(np.concatenate([Y[-8:], Y, Y[:8]]), ker, 'valid')
+    h = st.get('height', 0.016); lean = st.get('lean', 0.004); drop = st.get('drop', 0.02)
+    # knit surface radius by (angle, height): the lower rows drape over it and cover any ragged cut edge
+    KP = np.concatenate([q['P'] for q in pieces])
+    KP = KP[(np.abs(KP[:, 0]) < 0.2) & (KP[:, 1] > Y.min() - drop - 0.03)]
+    ka = np.arctan2(KP[:, 0] - c[0], -(KP[:, 2] - c[2])); kr = np.hypot(KP[:, 0] - c[0], KP[:, 2] - c[2])
+    def surf_r(t, y, fallback):
+        d = np.abs(np.angle(np.exp(1j * (ka - t))))
+        m = (d < 0.12) & (np.abs(KP[:, 1] - y) < 0.008)
+        return kr[m].max() if m.any() else fallback
+    rows = [(-drop, None), (-drop * 0.5, None), (0.0, 0.0), (h * 0.5, -lean * 0.5), (h, -lean)]
+    nr = len(rows)
+    P, UV = [], []
+    for k, (dy, dr) in enumerate(rows):
+        for i in range(n + 1):
+            t = th[i % n]; y = Y[i % n] + dy
+            r = min(surf_r(t, y, R[i % n]), R[i % n] + 0.007) + 0.0025 if dr is None else R[i % n] + dr
+            if dr is not None and k == 2: r = max(r, surf_r(t, y, r) + 0.002)
+            P.append([c[0] + np.sin(t) * r, y, c[2] - np.cos(t) * r]); UV.append([i / n, k / (nr - 1)])
+    P = np.array(P); UV = np.array(UV)
+    I = []
+    for k in range(nr - 1):
+        for i in range(n):
+            a = k * (n + 1) + i; b = a + 1; c2 = a + n + 1; d = c2 + 1
+            I += [[a, c2, b], [b, c2, d]]
+    I = np.array(I)
+    m = np.array([B.has(i, 'Neck', 'UpperChest', 'Chest', 'Shoulder') for i in range(len(B.P))])
+    J, W = garments.nearest_skin_weights(B, P, m)
+    S = 256
+    U = np.linspace(0, 1, S)[None, :].repeat(S, 0)
+    rib = 1 - 0.14 * (0.5 + 0.5 * np.cos(U * 2 * np.pi * st.get('ribs', 110))) ** 2
+    img = np.array(C(st['color']))[None, None, :] * rib[..., None]
+    mat = garments.new_material(g, B.skin_mat, garments._img(img), st['name'], shade_mul=(0.8, 0.78, 0.84), outline=0.02,
+                                outline_col=st.get('outline', '#202028'))
+    apply_material(g, mat, 'knit', rim_hex=st['color'])
+    N = garments.vertex_normals(P, I)
+    garments.add_body_prim(B, P, N, UV, J, W, I, mat)

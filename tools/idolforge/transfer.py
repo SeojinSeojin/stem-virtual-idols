@@ -105,8 +105,14 @@ class Frames:
         return fr['o'] + np.outer(t * fr['L'], fr['ax']) + (np.cos(ang)[:, None] * fr['e1'] + np.sin(ang)[:, None] * fr['e2']) * r[:, None]
 
 
-def map_points(Fs, Ft, P, Gw, ease=1.0, min_clear=0.0):
-    """P: source rest positions; Gw: dict group -> per-vertex weight (sums to 1). Returns target positions."""
+def soft_cap(c, cap):
+    """compress clearance c toward <= cap smoothly (keeps the relative fold variation, removes the bulk)"""
+    return cap * np.tanh(np.maximum(c, 0) / np.maximum(cap, 1e-6))
+
+
+def map_points(Fs, Ft, P, Gw, ease=1.0, min_clear=0.0, fit=None):
+    """P: source rest positions; Gw: dict group -> per-vertex weight (sums to 1). Returns target positions.
+    fit(gname, t) -> clearance cap in metres (or None): slims an oversized source garment (e.g. a hoodie)."""
     out = np.zeros_like(P)
     for gname, w in Gw.items():
         m = w > 1e-4
@@ -117,6 +123,9 @@ def map_points(Fs, Ft, P, Gw, ease=1.0, min_clear=0.0):
         rs = Fs.skin_r(gname, t, ang)
         rt = Ft.skin_r(gname, t, ang)
         c = np.maximum((r - rs) * ease, min_clear) if 'tree' in Fs.F[gname] else r
+        if fit is not None and 'tree' in Fs.F[gname]:
+            cap = fit(gname, t)
+            if cap is not None: c = np.maximum(soft_cap(c, cap), min_clear)
         Q = Ft.point(gname, t, ang, (rt + c) if 'tree' in Ft.F[gname] else r)
         out[m] += w[m, None] * Q
     return out
@@ -161,7 +170,7 @@ def smooth_field(D, I, mid, iters=6, lam=0.5):
 
 
 def transfer(dst, src, key, name, keep=None, recolor=None, ease=1.0, dmin=0.004, smooth=6, mesh='Body.baked',
-             Fs=None, Ft=None, pre=None, post=None, under=None, log=print):
+             Fs=None, Ft=None, pre=None, post=None, under=None, fit=None, normal_keep=0.5, log=print):
     """copy the cloth primitives of `src` whose material name contains `key` onto dst's body mesh.
     keep(P, UV, I) -> bool per triangle (optional cut). pre(P) -> P reshapes the garment in source space (crop,
     lengthen); post(Q, P) -> Q reshapes it on the target (e.g. widen); under = (P, N) of garments beneath. Returns a list of dicts (P, I, mid, mat) per primitive."""
@@ -192,7 +201,7 @@ def transfer(dst, src, key, name, keep=None, recolor=None, ease=1.0, dmin=0.004,
                 Gw.setdefault(gname, np.zeros(len(P)))[v] += W[v, a]
         P0 = P
         if pre is not None: P = pre(P)
-        Q = map_points(Fs, Ft, P, Gw, ease=ease)
+        Q = map_points(Fs, Ft, P, Gw, ease=ease, fit=fit)
         mid = np.unique(np.round(P0 * 2e4).astype(np.int64), axis=0, return_inverse=True)[1].reshape(-1)
         if smooth:
             Q = P + smooth_field(Q - P, I, mid, iters=smooth)
@@ -200,7 +209,7 @@ def transfer(dst, src, key, name, keep=None, recolor=None, ease=1.0, dmin=0.004,
         Q = enforce_clearance(Bd, Q, dmin, under=under)
         Nn = garments.vertex_normals(Q, I, mid)
         # keep the artist's shading normals where the surface did not rotate much
-        Nn = ops.safe_normals(Nn * 0.5 + ops.safe_normals(N) * 0.5)
+        Nn = ops.safe_normals(Nn * (1 - normal_keep) + ops.safe_normals(N) * normal_keep)
         mi = ops.copy_material(dst, src, p['material'], name + '_', recolor=recolor)
         garments.add_body_prim(Bd, Q, Nn, UV, Jn, W, I, mi)
         out.append(dict(P=Q, N=Nn, I=I, mid=mid, mat=mi, UV=UV, J=Jn, W=W, P_src=P0))

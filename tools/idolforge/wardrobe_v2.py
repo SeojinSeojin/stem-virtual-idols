@@ -81,12 +81,12 @@ LOOKS = {
         'seol': dict(
             label='Charcoal rib cardigan, white shirt, ice-blue accordion midi',
             donor=SHINO,
-            knit=dict(name='SR_SEOL_Cardigan_CLOTH', color='#5a5c66', cuff='#4c4e57', rib=0.0034, rib_depth=0.05, fold_gamma=0.6,
-                      placket='#41434b', buttons='#cfd5df', n_buttons=5, button_top=0.135, button_bottom=0.09, button_r=0.0058,
+            knit=dict(name='SR_SEOL_Cardigan_CLOTH', color='#5a5c66', cuff='#4c4e57', rib=0.0034, rib_depth=0.05, crop_to=0.075, n_buttons=4, button_bottom=0.04, fold_gamma=0.25, fit=(0.016, 0.011, 0.014, 0.011, 0.015),
+                      placket='#41434b', buttons='#cfd5df', button_top=0.135, button_r=0.0058,
                       rim='#9fb4d8', sheen='#dfe6f2', ease=1.0, v_neck=(0.15, 0.075)),
             shirt=dict(stops=[(0, '#c9ceda'), (0.5, '#eef0f5'), (1, '#ffffff')]),
             bow=None,
-            skirt=dict(name='SR_SEOL', color='#b9cbe6', color2='#93a9cc', waistband='#9fb4d8', length=0.52, flare=0.085,
+            skirt=dict(name='SR_SEOL', color='#b9cbe6', color2='#93a9cc', waistband='#9fb4d8', length=0.52, flare=0.055, margin=0.009, waist=0.10, waistband_v=0.1,
                        folds=44, fold_amp=0.008, kind='accordion', stiffness=1.6, leg_front=0.55, leg_back=0.35, material='satin',
                        rim='#e6eefb', sheen='#eef4ff', outline='#5a6a88'),
             legs=dict(kind='tights', color='#22232a', alpha=0.9),
@@ -97,14 +97,14 @@ LOOKS = {
         'bomi': dict(
             label='Cropped ivory ribbon cardigan, ivory blouse, rose flute midi',
             donor=SHINO,
-            knit=dict(name='SR_BOMI_Cardigan_CLOTH', color='#f3e9df', cuff='#efd9cf', rib=0.0032, rib_depth=0.045, fold_gamma=0.6,
+            knit=dict(name='SR_BOMI_Cardigan_CLOTH', color='#f3e9df', cuff='#efd9cf', rib=0.0032, rib_depth=0.045, fold_gamma=0.25, fit=(0.010, 0.008, 0.012, 0.010, 0.016),
                       placket='#f1e4d9', buttons=None, n_buttons=4, rim='#ffd9df', sheen='#fff3ec', ease=0.9,
                       tucked=True, neckline_trim='#e8b8bd', trim_drop=0.0, v_neck=None, pearls=True),
             shirt=dict(stops=[(0, '#d9cbbf'), (0.5, '#f6efe8'), (1, '#fffdfa')]),
             bow=dict(stops=[(0, '#7c3a48'), (0.5, '#c4707f'), (1, '#f2c4cb')]),
-            skirt=dict(name='SR_BOMI', color='#dfa8b1', color2='#c98089', waistband='#d999a3', length=0.40, flare=0.12, waist=0.10,
+            skirt=dict(name='SR_BOMI', color='#dfa8b1', color2='#c98089', waistband='#d999a3', length=0.40, flare=0.075, margin=0.009, waist=0.10,
                        waistband_v=0.12,
-                       folds=11, fold_amp=0.022, kind='flute', stiffness=1.3, leg_front=0.5, leg_back=0.32, material='chiffon',
+                       folds=12, fold_amp=0.015, kind='flute', stiffness=1.3, leg_front=0.5, leg_back=0.32, material='chiffon',
                        hem_trim='#f2d3d6', rim='#fff0f2', sheen='#fff3f5', outline='#8a5560', seed=5),
             legs=dict(kind='skin'),
             shoes=[(0, '#2e1d16'), (0.55, '#6b4532'), (1, '#c79a7a')],
@@ -114,7 +114,7 @@ LOOKS = {
         'haeon': dict(
             label='Cream cable-knit sweater, dusty-pink shirt collar, charcoal slacks',
             donor=HOODIE,
-            knit=dict(name='SR_HAEON_Sweater_CLOTH', color='#efe6d8', cuff='#e6dccd', rib=0.0058, rib_depth=0.08, cable=True,
+            knit=dict(name='SR_HAEON_Sweater_CLOTH', color='#efe6d8', cuff='#e6dccd', rib=0.0040, rib_depth=0.07, cable=False, fold_gamma=0.3, fit=(0.03, 0.024, 0.022, 0.017, 0.02),
                       rim='#f3d6d8', sheen='#fff4ea', collar_h=-0.02),
             collar='#d9a7ad',
             slacks=[(0, '#1c1d22'), (0.6, '#33353d'), (1, '#6a6d78')],
@@ -125,8 +125,8 @@ LOOKS = {
         'yul': dict(
             label='Burgundy rib mock-neck knit, deep-brown trousers, leather watch',
             donor=HOODIE,
-            knit=dict(name='SR_YUL_Knit_CLOTH', color='#5b1626', cuff='#4a111f', rib=0.0042, rib_depth=0.14,
-                      rim='#c98a6a', sheen='#f0d2b8', collar_h=-0.01, neckline_trim='#3e0e1a', trim_drop=0.035),
+            knit=dict(name='SR_YUL_Knit_CLOTH', color='#5b1626', cuff='#4a111f', rib=0.0042, rib_depth=0.14, fold_gamma=0.3, fit=(0.016, 0.014, 0.016, 0.013, 0.012),
+                      rim='#c98a6a', sheen='#f0d2b8', collar_h=-0.01, neckline_trim='#4a111f', band_h=0.03),
             slacks=[(0, '#140d0a'), (0.6, '#2c1e17'), (1, '#6a5244')],
             shoes=[(0, '#0a0707'), (0.6, '#1d1514'), (1, '#5a4646')],
             jewel=dict(metal='#d9b871', watch=True, ring=True),
@@ -261,7 +261,13 @@ def build_female(cid, L, s_log):
     hs = GLB(A(HOODIE)); ops.scale_model(hs, wardrobe.head_pos(g)[1] / wardrobe.head_pos(hs)[1])
     wardrobe_men.drop_hood(hs, -0.02)
     Bs = garments.Body(hs)
-    keep = couture.v_neck_keep(Bs, *st['v_neck']) if st.get('v_neck') else None
+    keep = couture.v_neck_keep(Bs, *st['v_neck']) if st.get('v_neck') else couture.crew_neck_keep(Bs)
+    pre = None
+    if st.get('crop_to') is not None:      # cropped knit: hem lands crop_to above the hip joint (over the skirt waistband)
+        tp = prim_of(hs, 'Tops')[0]; Pt = prim_geometry(hs, tp)[0][np.unique(hs.acc(tp['indices']))]
+        hem = Pt[np.abs(Pt[:, 0]) < 0.12, 1].min()
+        hy = Bs.b('J_Bip_C_Hips')[1]
+        pre = couture.crop_all(Bs, Bs.b('J_Bip_C_Spine')[1], hem, hy + st['crop_to'] * hy / B.b('J_Bip_C_Hips')[1])
     if tucked:   # tucked into a high-waisted skirt: everything below the waistband is cut (hidden by the skirt)
         cut_y = Bs.b('J_Bip_C_Hips')[1] + L['skirt'].get('waist', 0.07) * Bs.b('J_Bip_C_Hips')[1] / B.b('J_Bip_C_Hips')[1] - 0.035
         sh_x = abs(Bs.b('J_Bip_L_UpperArm')[0]) * 0.95
@@ -279,13 +285,16 @@ def build_female(cid, L, s_log):
     shirtN = np.concatenate([prim_geometry(g, p)[1][np.unique(g.acc(p['indices']))] for p in shirt])
     under = [(shirtP, shirtN)] + ([] if tucked else [sk['top']])
     pcs = transfer.transfer(g, hs, 'Tops', 'SR_' + cid.upper() + '_Knit', keep=keep, ease=st.get('ease', 1.0),
-                            dmin=0.005, under=under, post=None if tucked else couture.outside_skirt(sk, gap=0.016))
+                            dmin=0.005, under=under, pre=pre, fit=couture.fit_profile(*st['fit']), normal_keep=0.15, post=None if tucked else couture.outside_skirt(sk, gap=0.016))
     transfer.hide_skin_under(g, pcs)
     if tucked:
         B = garments.Body(g)
         sk = couture.flowing_skirt(B, dict(L['skirt'], template=B.skin_mat, fit=np.concatenate([pc['P'] for pc in pcs])))
     for pc in pcs: couture.knit_texture(g, pc, st, garments.Body(g))
     B = garments.Body(g)
+    if not st.get('v_neck'):
+        couture.neckband(g, B, pcs, dict(name=st['name'].replace('_CLOTH', '_Neckband_CLOTH'), color=st.get('neckline_trim', st['cuff']), height=0.008))
+        B = garments.Body(g)
     if st.get('pearls'):
         allP = np.concatenate([pc['P'] for pc in pcs])
         neck = B.b('J_Bip_C_Neck')[1]
@@ -304,9 +313,15 @@ def build_male(cid, L, s_log):
     wardrobe_men.swap_hair_male(g, src, IDENTITY[cid]['hair'])
     groom.paint_scalp(g, groom.Head(g), IDENTITY[cid]['scalp'])
     st = L['knit']
-    wardrobe_men.drop_hood(g, st.get('collar_h', 0.0) * s)
-    pc = native_piece(g, 'Tops')
-    couture.knit_texture(g, pc, st, garments.Body(g))
+    hs = GLB(A(L['donor'])); ops.scale_model(hs, s)
+    wardrobe_men.drop_hood(hs, st.get('collar_h', 0.0) * s)
+    ops.remove_prims(g, 'Body.baked', lambda i, p, m: 'Tops' in m)
+    pcs = transfer.transfer(g, hs, 'Tops', 'SR_' + cid.upper() + '_Knit', dmin=0.006, keep=couture.crew_neck_keep(garments.Body(hs)), fit=couture.fit_profile(*st['fit']),
+                            normal_keep=0.15, smooth=4)
+    transfer.hide_skin_under(g, pcs)
+    for pc in pcs: couture.knit_texture(g, pc, st, garments.Body(g))
+    couture.neckband(g, garments.Body(g), pcs, dict(name=st['name'].replace('_CLOTH', '_Neckband_CLOTH'), color=st.get('neckline_trim', st['cuff']),
+                                                     height=st.get('band_h', 0.014)))
     if L.get('collar'):
         uni = GLB(A(UNIFORM)); ops.scale_model(uni, s)
         neck = uni.world_matrices()[uni.node_index('J_Bip_C_Neck')][1, 3]
