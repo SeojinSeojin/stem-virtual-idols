@@ -541,7 +541,24 @@
           "path": "songs/03-pvnrt/subtitles-en.srt",
           "sha256": "508f07e5a96fd027e4f24683c68718bb43f7f73a509ec570632426a58fe0737f"
         }
-      }
+      },
+      "frames": [
+        [
+          2.5,
+          "left",
+          4
+        ],
+        [
+          48.4,
+          "left",
+          3
+        ],
+        [
+          4.6,
+          "left",
+          2
+        ]
+      ]
     }
   ],
   "launch_slots": {
