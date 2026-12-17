@@ -1,0 +1,433 @@
+{
+ "ids": {
+  "root": "153bc43",
+  "A": "740f61e",
+  "B": "7c0ac39",
+  "C": "8eb9cb7",
+  "D": "b77b970",
+  "local": "97d2fbf",
+  "E": "6dcf898",
+  "P": "f5067df",
+  "M": "8e8b2e0",
+  "Q": "532887d",
+  "B2": "ab65a0b",
+  "C2": "bc4df3f",
+  "E2": "7505c2c",
+  "R": "a2f3585"
+ },
+ "parents": {
+  "153bc43": [],
+  "740f61e": [
+   "153bc43"
+  ],
+  "7c0ac39": [
+   "740f61e"
+  ],
+  "8eb9cb7": [
+   "7c0ac39"
+  ],
+  "b77b970": [
+   "740f61e"
+  ],
+  "97d2fbf": [
+   "8eb9cb7"
+  ],
+  "6dcf898": [
+   "8eb9cb7"
+  ],
+  "f5067df": [
+   "97d2fbf",
+   "6dcf898"
+  ],
+  "8e8b2e0": [
+   "b77b970",
+   "6dcf898"
+  ],
+  "532887d": [
+   "b77b970"
+  ],
+  "ab65a0b": [
+   "b77b970"
+  ],
+  "bc4df3f": [
+   "ab65a0b"
+  ],
+  "7505c2c": [
+   "bc4df3f"
+  ],
+  "a2f3585": [
+   "8e8b2e0"
+  ]
+ },
+ "states": {
+  "clone": {
+   "head": "main",
+   "refs": {
+    "main": "740f61e",
+    "origin": "740f61e",
+    "origin/main": "740f61e"
+   },
+   "staged": [],
+   "unstaged": [],
+   "tree": "013ac0a4e6f10fce0804c51ad5a00ef4123601f9",
+   "files": [
+    "100644 da815ec02b2b6a6871573620c95113eb3d98924f 0\t.github/workflows/lights.yml",
+    "100644 9737ef923d460158aa755d6144eb62681ada3c1b 0\tfade",
+    "100644 626799f0f85326a8c1fc522db584e86cdfccd51f 0\tnotes",
+    "100644 579ce73003077aec044142ad20b67b9cd168d9e3 0\ttest.sh",
+    "100644 57d4625e3282bb2a9d657e5914bd0a73fa059a75 0\ttint"
+   ]
+  },
+  "base": {
+   "head": "main",
+   "refs": {
+    "main": "740f61e",
+    "origin/main": "740f61e"
+   },
+   "staged": [],
+   "unstaged": [],
+   "tree": "013ac0a4e6f10fce0804c51ad5a00ef4123601f9",
+   "files": [
+    "100644 da815ec02b2b6a6871573620c95113eb3d98924f 0\t.github/workflows/lights.yml",
+    "100644 9737ef923d460158aa755d6144eb62681ada3c1b 0\tfade",
+    "100644 626799f0f85326a8c1fc522db584e86cdfccd51f 0\tnotes",
+    "100644 579ce73003077aec044142ad20b67b9cd168d9e3 0\ttest.sh",
+    "100644 57d4625e3282bb2a9d657e5914bd0a73fa059a75 0\ttint"
+   ]
+  },
+  "branch": {
+   "head": "feature",
+   "refs": {
+    "feature": "740f61e",
+    "main": "740f61e",
+    "origin/main": "740f61e"
+   },
+   "staged": [],
+   "unstaged": [],
+   "tree": "013ac0a4e6f10fce0804c51ad5a00ef4123601f9",
+   "files": [
+    "100644 da815ec02b2b6a6871573620c95113eb3d98924f 0\t.github/workflows/lights.yml",
+    "100644 9737ef923d460158aa755d6144eb62681ada3c1b 0\tfade",
+    "100644 626799f0f85326a8c1fc522db584e86cdfccd51f 0\tnotes",
+    "100644 579ce73003077aec044142ad20b67b9cd168d9e3 0\ttest.sh",
+    "100644 57d4625e3282bb2a9d657e5914bd0a73fa059a75 0\ttint"
+   ]
+  },
+  "beforeFetch": {
+   "head": "feature",
+   "refs": {
+    "feature": "97d2fbf",
+    "main": "740f61e",
+    "origin": "b77b970",
+    "origin/feature": "8eb9cb7",
+    "origin/main": "b77b970"
+   },
+   "staged": [],
+   "unstaged": [],
+   "tree": "394f493728e4cc982cbe7d5fe8043c4a10a6b977",
+   "files": [
+    "100644 da815ec02b2b6a6871573620c95113eb3d98924f 0\t.github/workflows/lights.yml",
+    "100644 af62e45eb2ee01d6c5036c7fce2a11c3e76c3aca 0\tfade",
+    "100644 626799f0f85326a8c1fc522db584e86cdfccd51f 0\tnotes",
+    "100644 579ce73003077aec044142ad20b67b9cd168d9e3 0\ttest.sh",
+    "100644 49c789187da04a3eae0d7f33187dc17d4713933d 0\ttint"
+   ]
+  },
+  "add": {
+   "head": "feature",
+   "refs": {
+    "feature": "8eb9cb7",
+    "main": "b77b970",
+    "origin/feature": "8eb9cb7",
+    "origin/main": "b77b970"
+   },
+   "staged": [
+    "flash"
+   ],
+   "unstaged": [
+    "notes"
+   ],
+   "tree": "05ef124bdc426bdbe3f5f18ba4d202585d38a11b",
+   "files": [
+    "100644 da815ec02b2b6a6871573620c95113eb3d98924f 0\t.github/workflows/lights.yml",
+    "100644 af62e45eb2ee01d6c5036c7fce2a11c3e76c3aca 0\tfade",
+    "100644 b3d86404ab540b6e27a80c1e6db0d9c0113e2ddd 0\tflash",
+    "100644 626799f0f85326a8c1fc522db584e86cdfccd51f 0\tnotes",
+    "100644 579ce73003077aec044142ad20b67b9cd168d9e3 0\ttest.sh",
+    "100644 49c789187da04a3eae0d7f33187dc17d4713933d 0\ttint"
+   ]
+  },
+  "commit": {
+   "head": "feature",
+   "refs": {
+    "feature": "6dcf898",
+    "main": "b77b970",
+    "origin/feature": "8eb9cb7",
+    "origin/main": "b77b970"
+   },
+   "staged": [],
+   "unstaged": [
+    "notes"
+   ],
+   "tree": "05ef124bdc426bdbe3f5f18ba4d202585d38a11b",
+   "files": [
+    "100644 da815ec02b2b6a6871573620c95113eb3d98924f 0\t.github/workflows/lights.yml",
+    "100644 af62e45eb2ee01d6c5036c7fce2a11c3e76c3aca 0\tfade",
+    "100644 b3d86404ab540b6e27a80c1e6db0d9c0113e2ddd 0\tflash",
+    "100644 626799f0f85326a8c1fc522db584e86cdfccd51f 0\tnotes",
+    "100644 579ce73003077aec044142ad20b67b9cd168d9e3 0\ttest.sh",
+    "100644 49c789187da04a3eae0d7f33187dc17d4713933d 0\ttint"
+   ]
+  },
+  "push": {
+   "head": "feature",
+   "refs": {
+    "feature": "6dcf898",
+    "main": "b77b970",
+    "origin/feature": "6dcf898",
+    "origin/main": "b77b970"
+   },
+   "staged": [],
+   "unstaged": [
+    "notes"
+   ],
+   "tree": "05ef124bdc426bdbe3f5f18ba4d202585d38a11b",
+   "files": [
+    "100644 da815ec02b2b6a6871573620c95113eb3d98924f 0\t.github/workflows/lights.yml",
+    "100644 af62e45eb2ee01d6c5036c7fce2a11c3e76c3aca 0\tfade",
+    "100644 b3d86404ab540b6e27a80c1e6db0d9c0113e2ddd 0\tflash",
+    "100644 626799f0f85326a8c1fc522db584e86cdfccd51f 0\tnotes",
+    "100644 579ce73003077aec044142ad20b67b9cd168d9e3 0\ttest.sh",
+    "100644 49c789187da04a3eae0d7f33187dc17d4713933d 0\ttint"
+   ]
+  },
+  "fetch": {
+   "head": "feature",
+   "refs": {
+    "feature": "97d2fbf",
+    "main": "740f61e",
+    "origin": "b77b970",
+    "origin/feature": "6dcf898",
+    "origin/main": "b77b970"
+   },
+   "staged": [],
+   "unstaged": [],
+   "tree": "394f493728e4cc982cbe7d5fe8043c4a10a6b977",
+   "files": [
+    "100644 da815ec02b2b6a6871573620c95113eb3d98924f 0\t.github/workflows/lights.yml",
+    "100644 af62e45eb2ee01d6c5036c7fce2a11c3e76c3aca 0\tfade",
+    "100644 626799f0f85326a8c1fc522db584e86cdfccd51f 0\tnotes",
+    "100644 579ce73003077aec044142ad20b67b9cd168d9e3 0\ttest.sh",
+    "100644 49c789187da04a3eae0d7f33187dc17d4713933d 0\ttint"
+   ]
+  },
+  "pull": {
+   "head": "feature",
+   "refs": {
+    "feature": "f5067df",
+    "main": "740f61e",
+    "origin": "b77b970",
+    "origin/feature": "6dcf898",
+    "origin/main": "b77b970"
+   },
+   "staged": [],
+   "unstaged": [],
+   "tree": "05ef124bdc426bdbe3f5f18ba4d202585d38a11b",
+   "files": [
+    "100644 da815ec02b2b6a6871573620c95113eb3d98924f 0\t.github/workflows/lights.yml",
+    "100644 af62e45eb2ee01d6c5036c7fce2a11c3e76c3aca 0\tfade",
+    "100644 b3d86404ab540b6e27a80c1e6db0d9c0113e2ddd 0\tflash",
+    "100644 626799f0f85326a8c1fc522db584e86cdfccd51f 0\tnotes",
+    "100644 579ce73003077aec044142ad20b67b9cd168d9e3 0\ttest.sh",
+    "100644 49c789187da04a3eae0d7f33187dc17d4713933d 0\ttint"
+   ]
+  },
+  "fork": {
+   "head": "main",
+   "refs": {
+    "feature": "6dcf898",
+    "main": "b77b970",
+    "origin/feature": "6dcf898",
+    "origin/main": "b77b970"
+   },
+   "staged": [],
+   "unstaged": [],
+   "tree": "bc4f292ddba73a87b27fcea36d4288173605da6f",
+   "files": [
+    "100644 da815ec02b2b6a6871573620c95113eb3d98924f 0\t.github/workflows/lights.yml",
+    "100644 9737ef923d460158aa755d6144eb62681ada3c1b 0\tfade",
+    "100644 626799f0f85326a8c1fc522db584e86cdfccd51f 0\tnotes",
+    "100644 579ce73003077aec044142ad20b67b9cd168d9e3 0\ttest.sh",
+    "100644 24560d9b8c9e940ee4b193aa7268f9164080def4 0\ttint"
+   ]
+  },
+  "resolved": {
+   "head": "main",
+   "refs": {
+    "feature": "6dcf898",
+    "main": "b77b970",
+    "origin/feature": "6dcf898",
+    "origin/main": "b77b970"
+   },
+   "staged": [
+    "fade",
+    "flash",
+    "tint"
+   ],
+   "unstaged": [],
+   "tree": "05ef124bdc426bdbe3f5f18ba4d202585d38a11b",
+   "files": [
+    "100644 da815ec02b2b6a6871573620c95113eb3d98924f 0\t.github/workflows/lights.yml",
+    "100644 af62e45eb2ee01d6c5036c7fce2a11c3e76c3aca 0\tfade",
+    "100644 b3d86404ab540b6e27a80c1e6db0d9c0113e2ddd 0\tflash",
+    "100644 626799f0f85326a8c1fc522db584e86cdfccd51f 0\tnotes",
+    "100644 579ce73003077aec044142ad20b67b9cd168d9e3 0\ttest.sh",
+    "100644 49c789187da04a3eae0d7f33187dc17d4713933d 0\ttint"
+   ]
+  },
+  "merge": {
+   "head": "main",
+   "refs": {
+    "feature": "6dcf898",
+    "main": "8e8b2e0",
+    "origin/feature": "6dcf898",
+    "origin/main": "b77b970"
+   },
+   "staged": [],
+   "unstaged": [],
+   "tree": "05ef124bdc426bdbe3f5f18ba4d202585d38a11b",
+   "files": [
+    "100644 da815ec02b2b6a6871573620c95113eb3d98924f 0\t.github/workflows/lights.yml",
+    "100644 af62e45eb2ee01d6c5036c7fce2a11c3e76c3aca 0\tfade",
+    "100644 b3d86404ab540b6e27a80c1e6db0d9c0113e2ddd 0\tflash",
+    "100644 626799f0f85326a8c1fc522db584e86cdfccd51f 0\tnotes",
+    "100644 579ce73003077aec044142ad20b67b9cd168d9e3 0\ttest.sh",
+    "100644 49c789187da04a3eae0d7f33187dc17d4713933d 0\ttint"
+   ]
+  },
+  "squash": {
+   "head": "squash",
+   "refs": {
+    "feature": "6dcf898",
+    "main": "8e8b2e0",
+    "squash": "532887d",
+    "origin/feature": "6dcf898",
+    "origin/main": "b77b970"
+   },
+   "staged": [],
+   "unstaged": [],
+   "tree": "05ef124bdc426bdbe3f5f18ba4d202585d38a11b",
+   "files": [
+    "100644 da815ec02b2b6a6871573620c95113eb3d98924f 0\t.github/workflows/lights.yml",
+    "100644 af62e45eb2ee01d6c5036c7fce2a11c3e76c3aca 0\tfade",
+    "100644 b3d86404ab540b6e27a80c1e6db0d9c0113e2ddd 0\tflash",
+    "100644 626799f0f85326a8c1fc522db584e86cdfccd51f 0\tnotes",
+    "100644 579ce73003077aec044142ad20b67b9cd168d9e3 0\ttest.sh",
+    "100644 49c789187da04a3eae0d7f33187dc17d4713933d 0\ttint"
+   ]
+  },
+  "beforeRebase": {
+   "head": "replay",
+   "refs": {
+    "feature": "6dcf898",
+    "main": "8e8b2e0",
+    "replay": "6dcf898",
+    "squash": "532887d",
+    "origin/feature": "6dcf898",
+    "origin/main": "b77b970"
+   },
+   "staged": [],
+   "unstaged": [],
+   "tree": "05ef124bdc426bdbe3f5f18ba4d202585d38a11b",
+   "files": [
+    "100644 da815ec02b2b6a6871573620c95113eb3d98924f 0\t.github/workflows/lights.yml",
+    "100644 af62e45eb2ee01d6c5036c7fce2a11c3e76c3aca 0\tfade",
+    "100644 b3d86404ab540b6e27a80c1e6db0d9c0113e2ddd 0\tflash",
+    "100644 626799f0f85326a8c1fc522db584e86cdfccd51f 0\tnotes",
+    "100644 579ce73003077aec044142ad20b67b9cd168d9e3 0\ttest.sh",
+    "100644 49c789187da04a3eae0d7f33187dc17d4713933d 0\ttint"
+   ]
+  },
+  "rebase": {
+   "head": "replay",
+   "refs": {
+    "feature": "6dcf898",
+    "main": "8e8b2e0",
+    "replay": "7505c2c",
+    "squash": "532887d",
+    "origin/feature": "6dcf898",
+    "origin/main": "b77b970"
+   },
+   "staged": [],
+   "unstaged": [],
+   "tree": "05ef124bdc426bdbe3f5f18ba4d202585d38a11b",
+   "files": [
+    "100644 da815ec02b2b6a6871573620c95113eb3d98924f 0\t.github/workflows/lights.yml",
+    "100644 af62e45eb2ee01d6c5036c7fce2a11c3e76c3aca 0\tfade",
+    "100644 b3d86404ab540b6e27a80c1e6db0d9c0113e2ddd 0\tflash",
+    "100644 626799f0f85326a8c1fc522db584e86cdfccd51f 0\tnotes",
+    "100644 579ce73003077aec044142ad20b67b9cd168d9e3 0\ttest.sh",
+    "100644 49c789187da04a3eae0d7f33187dc17d4713933d 0\ttint"
+   ]
+  },
+  "revert": {
+   "head": "main",
+   "refs": {
+    "demo": "8e8b2e0",
+    "feature": "6dcf898",
+    "fix": "8e8b2e0",
+    "lights": "8e8b2e0",
+    "main": "a2f3585",
+    "replay": "7505c2c",
+    "squash": "532887d",
+    "origin/feature": "6dcf898",
+    "origin/main": "b77b970"
+   },
+   "staged": [],
+   "unstaged": [],
+   "tree": "394f493728e4cc982cbe7d5fe8043c4a10a6b977",
+   "files": [
+    "100644 da815ec02b2b6a6871573620c95113eb3d98924f 0\t.github/workflows/lights.yml",
+    "100644 af62e45eb2ee01d6c5036c7fce2a11c3e76c3aca 0\tfade",
+    "100644 626799f0f85326a8c1fc522db584e86cdfccd51f 0\tnotes",
+    "100644 579ce73003077aec044142ad20b67b9cd168d9e3 0\ttest.sh",
+    "100644 49c789187da04a3eae0d7f33187dc17d4713933d 0\ttint"
+   ]
+  },
+  "final": {
+   "head": "main",
+   "refs": {
+    "demo": "8e8b2e0",
+    "feature": "6dcf898",
+    "fix": "8e8b2e0",
+    "lights": "8e8b2e0",
+    "main": "a2f3585",
+    "replay": "7505c2c",
+    "squash": "532887d",
+    "origin/feature": "6dcf898",
+    "origin/main": "a2f3585"
+   },
+   "staged": [],
+   "unstaged": [],
+   "tree": "394f493728e4cc982cbe7d5fe8043c4a10a6b977",
+   "files": [
+    "100644 da815ec02b2b6a6871573620c95113eb3d98924f 0\t.github/workflows/lights.yml",
+    "100644 af62e45eb2ee01d6c5036c7fce2a11c3e76c3aca 0\tfade",
+    "100644 626799f0f85326a8c1fc522db584e86cdfccd51f 0\tnotes",
+    "100644 579ce73003077aec044142ad20b67b9cd168d9e3 0\ttest.sh",
+    "100644 49c789187da04a3eae0d7f33187dc17d4713933d 0\ttint"
+   ]
+  }
+ },
+ "remote": {
+  "main": "b77b970",
+  "feature": "6dcf898"
+ },
+ "conflict": "<<<<<<< HEAD\nblue\n=======\nrose\n>>>>>>> feature\n",
+ "worktrees": {
+  "dev": "main",
+  "demo": "demo",
+  "fix": "fix",
+  "lights": "lights"
+ }
+}
