@@ -72,7 +72,7 @@ board=dict(song=song.name,world='git',duration=43.2,start={},choreo={v:[] for v 
            title={'t0':50,'t1':51},titleText={'en':cast['title'],'ko':''},pick={},swconf={},
            moods=[dict(MOODS[m],name=m,t=q(t),fade=.3) for m,t in
                [('verse',0),('pre',17.28),('error',18.84),('chorus',20.23),('verse',26.62),('chorus',36.46)]],
-           singers={str(i):ids(v) for i,v in enumerate(['S','B','S','B','Y','H','Y','H','S','B','S','B','BH','YSBH','SB','YSBH'])},
+           singers={str(i):ids(v) for i,v in enumerate(['S','B','S','B','Y','H','Y','Y','Y','H','HY','H','B','SB','SB','SB'])},
            shots=[], fades=[dict(t0=42.87,t1=43.2,dir='out')])
 for k in 'titles science gd inserts tags flashes rings letterbox holos orbs whips tokens spectacle words fixtures swev mcards'.split():
     board[k]=[]
@@ -106,7 +106,7 @@ for n,(a,num,kind,who,intent) in enumerate(cuts):
                    offset=[0,-.058 if close else -.145,0],to=dict(az=sign*6,dist=d*.91),
                    p=dict(az=sign*13,dist=d*1.22,fov=43,offset=[0,-.157 if close else -.245,0],to=dict(dist=d*1.14)))
     shot=dict(t0=a,t1=z,zone='city',set='black',cam=camera,kind=kind,sub='bc',members=ids(who),
-              sidePanel=kind in ["face","bust"] and num in [1,3,5,6,7,8,11,15,17,18,19,20] and n!=0,git=num,room=room,intent=intent,typing=typing)
+              sidePanel=n==6 or kind in ["face","bust"] and num in [1,3,5,6,7,8,11,15,17,18,19,20] and n!=0,git=num,room=room,intent=intent,typing=typing)
     board['shots'].append(shot)
     mix[kind]=mix.get(kind,0)+frame(z)-frame(a)
     for i,m in enumerate(names):

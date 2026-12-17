@@ -3967,39 +3967,35 @@
    "yul"
   ],
   "7": [
-   "haeon"
+   "yul"
   ],
   "8": [
-   "seol"
+   "yul"
   ],
   "9": [
-   "bomi"
+   "haeon"
   ],
   "10": [
-   "seol"
+   "haeon",
+   "yul"
   ],
   "11": [
-   "bomi"
+   "haeon"
   ],
   "12": [
-   "bomi",
-   "haeon"
+   "bomi"
   ],
   "13": [
-   "yul",
    "seol",
-   "bomi",
-   "haeon"
+   "bomi"
   ],
   "14": [
    "seol",
    "bomi"
   ],
   "15": [
-   "yul",
    "seol",
-   "bomi",
-   "haeon"
+   "bomi"
   ]
  },
  "shots": [
@@ -4312,7 +4308,7 @@
    "members": [
     "yul"
    ],
-   "sidePanel": false,
+   "sidePanel": true,
    "git": 2,
    "room": "studio",
    "intent": "turn to origin",

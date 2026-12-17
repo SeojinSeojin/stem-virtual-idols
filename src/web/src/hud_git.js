@@ -46,7 +46,7 @@ export function gitHUD(S,shot,t){
     gem(x-110,y-10);gem(x-110+220*u(1.93,2.58),y-10,gold);
     type(id.root,x-110,y+26,18);type('main   '+id.A,x+84,y+26,19,gold);
   } else if(n===2){
-    if(shot.kind==='room'||t>6.05)card(x,y,'GitHub   /   origin','stem-pop  /  lights     ·     main',pink,340);
+    if(shot.kind==="room"||t>=5.7)card(x,y,'GitHub   /   origin','stem-pop  /  lights     ·     main',pink,340);
   } else if(n===3 && t>=7.19){
     const k=u(7.19,7.83);
     plate(x,y,440,106);
@@ -58,7 +58,7 @@ export function gitHUD(S,shot,t){
     }
     if(k<1)for(const j of [-42,42])gem(x-105+j+210*k,y+3,j<0?ice:gold);
   } else if(n===4){
-    const b=port?470:366,k=u(8.72,9.52);
+    const b=port?448:366,k=u(8.72,9.52);
     plate(x,b,422,114);
     type(k?'diverging history':'git branch feature',x,b-28,19,white);
     const a=x-120;

@@ -80,6 +80,7 @@ if (args.gitAudit) {
     // warm up springs/state sequentially before each still
     for (let t = Math.max(0, ts - warm); t < ts; t += 1 / fps) await page.evaluate((t) => window.STEM.frame(t, { warm: true }), t);
     await page.evaluate((t) => window.STEM.frame(t), ts);
+    if(args.gitCover) { const {cover}=await import("../productions/commit/thumbnails.mjs"); await page.evaluate(cover,ts); }
     const png = args.stillType === 'png';
     const url = await page.evaluate((type) => window.STEM.snapshot(type), png ? 'image/png' : 'image/jpeg');
     const f = path.join(dir, `${args.prefix || 'still'}_${ts.toFixed(2)}.${png ? 'png' : 'jpg'}`);

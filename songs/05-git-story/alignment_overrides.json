@@ -1,5 +1,5 @@
 {
-  "note": "Provisional display and phrase cues. Preserve raw forced alignment. Push uses prompted vocal onset, final word held through measured decay. Review by ear.",
-  "retime": [{"line_id": 4, "start": 13.68, "end": 15.52, "display_end": 15.61}],
+  "note": "Vocal and picture review. Push begins after the snapshot echo. Final word held through measured decay. Raw forced spans retained.",
+  "retime": [{"line_id": 4, "start": 14.19, "end": 15.52, "display_end": 15.61}],
   "extend_display": [{"line_id": 15, "display_end": 40.0}]
 }
