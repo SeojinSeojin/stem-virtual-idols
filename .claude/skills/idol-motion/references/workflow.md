@@ -11,7 +11,7 @@
   7 controls, run twice for determinism) and writes `output/motion_bench/summary.md`.
 - `node --test tests/motion/*.test.mjs` runs the unit tests (geometry, limits, QA aggregation, NaN handling).
 - Render gate (`scripts/_common.sh: motion_gate`): enforced when the storyboard has a `motion` block or
-  `MOTION_GATE=1`; report-only otherwise; `MOTION_GATE=0` skips it. To ship with known violations, the owner
+  `MOTION_GATE=1`; report-only otherwise (owner 2026-12-17: existing songs stay report-only, do not enable it for them); `MOTION_GATE=0` skips it. To ship with known violations, the owner
   writes `output/S/motion_qa/WAIVER` with `key: <report key>` plus a reason line. The key changes with any input,
   so stale waivers stop working.
 - `"motion": {"fix": true}` turns on automatic correction (pelvis fit, neck/spine soft limits, wrist/finger soft

@@ -70,7 +70,7 @@ sys.exit(0)' "$info" "$w" "$h" "$dur" "$need_audio" </dev/null
 
 # idol-motion release gate (docs/IDOL_MOTION.md). Runs the frame-by-frame motion validator (cached by input hashes)
 # before a master/Short render. Enforced for songs whose storyboard has a "motion" block or with MOTION_GATE=1;
-# report-only for older songs (MOTION_GATE=0 skips). A failing song renders only with an explicit waiver:
+# report-only for older songs by owner decision 2026-12-17 (MOTION_GATE=0 skips). A failing song renders only with an explicit waiver:
 # output/<song>/motion_qa/WAIVER containing the report key ("key: <key>" from report.json) and a reason line.
 motion_gate() {
   local SONG="$1" MODE="${MOTION_GATE:-auto}" ENF=0 RC KEY

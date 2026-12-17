@@ -117,7 +117,7 @@ Every item lists: (1) what's unacceptable, (2) why, (3) expected behavior, (4) h
 2. These break the illusion immediately, and contact scenes are where viewers look closest.
 3. Partner moments use the contact primitives (shared clasp, palm-on-back hugs, weight-shift leans, gaze to the eye midpoint). Members are never pushed apart to "fix" contact. Acting stays restrained.
 4. `src/web/src/motion/` (guard + library), storyboard `interactions`, `surfaces` and `"motion": {"fix": true}`; skill `.claude/skills/idol-motion`.
-5. `node scripts/motion_qa.mjs --song <song>` must PASS (0 unresolved blocking ranges, NaN counts as blocking) before a 4K render; `render_full.sh`/`render_shorts.sh` enforce it for songs with a `motion` block (waiver: owner-written `output/<song>/motion_qa/WAIVER` naming the report key). Capsules are approximate: also inspect `--stills`/`--compare` frames of every contact moment, as for Q2. Detector regression: `node scripts/motion_bench.mjs` (recall and false-positive rate on all four members).
+5. `node scripts/motion_qa.mjs --song <song>` must PASS (0 unresolved blocking ranges, NaN counts as blocking) before a 4K render; `render_full.sh`/`render_shorts.sh` enforce it for songs with a `motion` block; existing songs without one are report-only and stay that way (owner decision 2026-12-17) (waiver: owner-written `output/<song>/motion_qa/WAIVER` naming the report key). Capsules are approximate: also inspect `--stills`/`--compare` frames of every contact moment, as for Q2. Detector regression: `node scripts/motion_bench.mjs` (recall and false-positive rate on all four members).
 
 ## R1 (R): Visual richness without clutter
 Density varies per set. Faces, diagrams and subtitles are always readable.

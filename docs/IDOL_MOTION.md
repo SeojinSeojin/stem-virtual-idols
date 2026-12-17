@@ -107,7 +107,8 @@ Reading the result:
   is excluded from limb capsules on purpose. A hand resting on a skirt can therefore still clip the cloth mesh,
   so inspect stills of every contact moment. The authored idle in the existing choreography puts the fingertips
   inside the skirt (visible in `output/90-idol-motion/evidence/broken/`). The guard corrects that when `fix` is
-  on; older songs (no `motion` block) only get a report.
+  on; older songs (no `motion` block) only get a report, and by owner decision (2026-12-17) the gate is not
+  applied to them.
 - Mesh-level verification with three-mesh-bvh (skinned + morphed vertices on suspicious frames) was evaluated
   but not built in this pass. It is the next step for cloth-level checks.
 - The primitives were tuned on SEOL/BOMI. On HAEON/YUL some outputs keep residual blocking defects, which the
