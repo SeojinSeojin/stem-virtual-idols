@@ -874,6 +874,86 @@
           2
         ]
       ]
+    },
+    {
+      "id": "differentiate-full",
+      "song": "04-differenciate",
+      "kind": "short",
+      "version": 1,
+      "release": "differentiate-20261217",
+      "asset": "04-differenciate-vertical-2160x3840.mp4",
+      "sha256": "bd4672fa1cba14e85ad06b73c95626ca46b900ef829c3cb20a2cb4c2aacf0fb9",
+      "resolution": [
+        2160,
+        3840
+      ],
+      "caption_srt": {
+        "original": {
+          "path": "songs/04-differenciate/captions/differentiate-full.ko.srt",
+          "sha256": "d9896db2cc26e555a69b1ea3568b33de1d281fa2a62bee9b60da5ce1ae6cdc34"
+        },
+        "english": {
+          "path": "songs/04-differenciate/captions/differentiate-full.en.srt",
+          "sha256": "4ce270198647f7c9d7f16a6bab8acb2153077a99665d26de2e3a77e5c2c12ffd"
+        }
+      },
+      "frames": [
+        [
+          21.0,
+          "left",
+          4
+        ],
+        [
+          57.0,
+          "left",
+          3
+        ],
+        [
+          30.0,
+          "left",
+          2
+        ]
+      ]
+    },
+    {
+      "id": "differentiate-tangent",
+      "song": "04-differenciate",
+      "kind": "short",
+      "version": 1,
+      "release": "differentiate-20261217",
+      "asset": "04-differenciate-short-tangent-2160x3840.mp4",
+      "sha256": "982deaaeeaca626376caa32c91d7c008cc9998998fcbc99d238059c7bdb9ad8e",
+      "resolution": [
+        2160,
+        3840
+      ],
+      "caption_srt": {
+        "original": {
+          "path": "songs/04-differenciate/captions/differentiate-tangent.ko.srt",
+          "sha256": "ed87f6da5fbd096117d36f01d307b73db8bd47e75ff84261fbf4a89a60bf5c11"
+        },
+        "english": {
+          "path": "songs/04-differenciate/captions/differentiate-tangent.en.srt",
+          "sha256": "e9b6eadfb6d345d93db268a5db64600c7ec62208915f5eb5f7b79f77da654ba5"
+        }
+      },
+      "frames": [
+        [
+          7.6,
+          "left",
+          4
+        ],
+        [
+          12.5,
+          "left",
+          3
+        ],
+        [
+          6.0,
+          "left",
+          2
+        ]
+      ]
     }
   ],
   "launch_slots": {
