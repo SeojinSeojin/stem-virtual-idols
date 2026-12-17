@@ -53,7 +53,12 @@ def resolve(C, cid):
     return {k: merge(p[k], c.get(k, {})) for k in STEPS}  # "note" is documentation only
 
 
-def make(cid, outfit="stage", out=None):
+PINNED = {"donor_m020": "assets/sources/haeon_hair_vroid020.vrm",   # pinned copies of the same VRoid exports
+          "donor_m015": "assets/sources/haeon_hair_vroid015.vrm"}
+
+
+def make(cid, outfit="stage", out=None, base=None, title=None, report_dir=None):
+    """Build candidate `cid` on the pre-final `outfit` (or on `base`, as finalize_group does for production)."""
     C = json.load(open(os.path.join(HERE, "candidates.json")))["candidates"]
     spec = resolve(C, cid)
     R0 = json.load(open(os.path.join(ROOT, "experiments/group_refine/recipes.json")))["variants"]["haeon_final"]
@@ -62,17 +67,18 @@ def make(cid, outfit="stage", out=None):
     if isinstance(pal, str):                      # palette by name prefix from candidates.json "palettes"
         P = json.load(open(os.path.join(HERE, "candidates.json")))["palettes"]
         R["polish"]["iris_palette"] = next(v for k, v in P.items() if k.split("_")[0] == pal)
-    R["base"] = PRE.format(outfit)
-    R["hair"].setdefault("donor", "assets/sources/haeon_hair_vroid020.vrm")
-    if R["hair"]["donor"].startswith("output/design_exploration/group_refine/donors/donor_m020"):
-        R["hair"]["donor"] = "assets/sources/haeon_hair_vroid020.vrm"     # pinned copy of the same export
+    R["base"] = base or PRE.format(outfit)
+    R["hair"].setdefault("donor", PINNED["donor_m020"])
+    for k, v in PINNED.items():
+        if k in R["hair"]["donor"] and os.path.exists(os.path.join(ROOT, v)):
+            R["hair"]["donor"] = v
     R["hair"]["remove"] = ["Hair001.baked", "Groom", "ID_Hair001.baked", "ID_Groom"]
-    od = os.path.join(OUT, cid)
+    od = report_dir or os.path.join(OUT, cid)
     os.makedirs(od, exist_ok=True)
     out = out or os.path.join(od, f"haeon_{cid}.vrm" if outfit == "stage" else f"haeon_{cid}_{outfit}.vrm")
     with tempfile.TemporaryDirectory() as tmp:
         t = os.path.join(tmp, "a.vrm")
-        rep = group_build.make(R, t, f"{TITLES[outfit]} redesign v2 {cid}", vid=cid)
+        rep = group_build.make(R, t, title or f"{TITLES[outfit]} redesign v2 {cid}", vid=cid)
         if spec["hair_style"]:
             g = GLB(t)
             rep["hair_style"] = hairstyle.apply(g, spec["hair_style"])

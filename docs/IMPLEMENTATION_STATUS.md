@@ -62,7 +62,13 @@ Evidence paths are under `output/01-backpropagation/` and `output/02-attention/`
 - `armLimited` counts are high (the limiter actively clamps). Poses are clamped, not authored to be in range.
 
 ## Evidence log
-### HAEON redesign v2 owner pick V2 (2026-12-17, branch experiment/haeon-redesign-v2; NOT yet promoted)
+### HAEON redesign v2 promoted to production (2026-12-17, owner-confirmed)
+- `experiments/group_refine/finalize_group.py --only haeon` now builds HAEON through `experiments/haeon_v2/build.py` candidate `V2` (HairSet 015 donor pinned as `assets/sources/haeon_hair_vroid015.vrm`). Run on the pre-final inputs: model.vrm + stage/casual/academy are "final"; `assets/checksums.sha256` updated; core archive `haeon-final-production-20261217.tar` (release haeon-redesign-v2-20261217, download re-verified).
+- V (stills/clip): MV lighting stills in `00-reinforcementlearning-boys` (40.5-46.8 s, incl. the 43.5 s close-up at 1:1: clean hair edges, iris reads pink under purple light) and `00-reinforcementlearning` (3-47.5 s); 6 s clip `00-reinforcementlearning` 40-46 s at 960x540 sampled frame by frame: hair moves with the head, no breakup or clipping. QA line: camClamped 0, armLimited 0.
+- README images re-rendered with the new model: members/haeon.webp and lookbook/haeon.webp (studio), members/duo_haeon_yul.webp (boys version 46.8 s, no HUD), banner.webp (four-member version 12.9 s, no HUD).
+- Not verified: native 4K close-up of HAEON, a full-length render with the new look. Existing released videos keep the old look.
+
+### HAEON redesign v2 owner pick V2 (2026-12-17)
 - Owner notes this round: lashes (not brows) thinner; remove lip gloss and upper-lip shade; P3 iris; restyled hair rejected, unmodified presets only; first eye candidates indistinguishable.
 - Owner pick: VRoid HairSet 015 (unmodified) + K1 eye shape (= E2) + P3 raspberry gem iris + lashes squashed to 60% (`lashes.py`, FaceEyeline band) + original brows + gloss and upper-lip tint filled with skin (`lips.py`). Candidate `V2` in experiments/haeon_v2/candidates.json.
 - Inspected renders (studio light): close-up/smile/shy/three-quarter/profile/bust vs approved, stage/casual/academy front and back, group with YUL/SEOL/BOMI, 6 s motion (blink, shy, smile, head turn, visemes). No clipping or holes seen. HairSet 015 covers most of his right eye from the front (preset design) and has a small curl on top.

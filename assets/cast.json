@@ -68,10 +68,10 @@
       "name": "HAEON",
       "gender": "male",
       "vrm": "assets/characters/haeon/model.vrm",
-      "personality": "classic heartthrob: warm, composed, dependable; innocent, playful, romantic and powerful (soft side-parted black hair, warm brown eyes)",
+      "personality": "classic heartthrob: warm, composed, dependable; innocent, playful, romantic and powerful (black VRoid HairSet 015 with a fringe over one eye, softly downturned raspberry-pink gem eyes)",
       "accent": "#2f5ea8",
       "height_scale": 1.035,
-      "built_by": "tools/idolforge/men.py + tools/idolforge/wardrobe_men.py + experiments/group_refine/finalize_group.py (final look 2026-12-09)",
+      "built_by": "tools/idolforge/men.py + tools/idolforge/wardrobe_men.py + experiments/group_refine/finalize_group.py (redesign v2 final look 2026-12-17: experiments/haeon_v2 candidate V2)",
       "outfits": {
         "stage": "assets/characters/haeon/outfits/stage.vrm",
         "academy": "assets/characters/haeon/outfits/academy.vrm",

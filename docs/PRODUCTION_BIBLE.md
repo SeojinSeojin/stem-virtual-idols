@@ -203,6 +203,7 @@ No concept-only shots. Whenever a diagram is shown, at least one member is visib
 ## 24. Conflicts and supersessions log
 | Earlier | Later (current) |
 |---|---|
+| HAEON look 2026-12-09: VRoid HairSet 020, warm-brown jewel irises | **2026-12-17 (owner):** HAEON redesign v2: HairSet 015 (fringe over one eye), softly downturned eyes (K1), raspberry gem irises (P3), thinner lashes, no lip gloss or upper-lip tint. Still black-haired, adult and masculine, clearly distinct from YUL. See docs/CHARACTERS.md. |
 | Subtitles: Korean translation + English translation | Top line = original lyric verbatim; bottom = English |
 | Subtitle translucent background box | No box; halo + outline |
 | Single neural-network world | Multiple sets and background palettes rotated by section |
