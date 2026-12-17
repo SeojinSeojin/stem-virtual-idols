@@ -4,7 +4,8 @@ export function gitHUD(S,shot,t){
   const c=S.ctx, port=S.H>S.W, W=port?540:960, H=port?960:540;
   const g=S.gitFrame, id=g.ids, n=shot.git, cx=W/2;
   const u=(a,b)=>Math.min(1,Math.max(0,(t-a)/(b-a)));
-  const x=cx,y=port?568:349;
+  const side=shot.sidePanel&&!port;
+  const x=side?682:cx,y=port?586:side?255:354;
   c.save();c.scale(S.W/W,S.H/H);
   function type(str,a,b,size=21,color=white,weight=700) {
     c.fillStyle=color;c.textAlign='center';c.font=weight+' '+size+'px Pretendard, sans-serif';
@@ -29,7 +30,7 @@ export function gitHUD(S,shot,t){
   function card(a,b,title,detail,col=ice,width=380){
     plate(a,b,width,80,col);type(title,a,b-6,23,col);type(detail,a,b+23,20);
   }
-  if(shot.kind==='keys'){
+  if(shot.kind==="keys"){
     const [cmd,press]=({1:['git log --oneline',1.93],3:['git clone origin',7.19],6:['git commit -m "Flash"',11.79],7:['git push origin feature',14.19]})[n];
     const typed=Math.round(cmd.length*(.45+.55*u(shot.t0,press-.05)));
     const a=port?x:248,b=port?110:60;
@@ -57,7 +58,7 @@ export function gitHUD(S,shot,t){
     }
     if(k<1)for(const j of [-42,42])gem(x-105+j+210*k,y+3,j<0?ice:gold);
   } else if(n===4){
-    const b=port?470:344,k=u(8.72,9.52);
+    const b=port?470:366,k=u(8.72,9.52);
     plate(x,b,422,114);
     type(k?'diverging history':'git branch feature',x,b-28,19,white);
     const a=x-120;
@@ -82,21 +83,21 @@ export function gitHUD(S,shot,t){
     c.fillStyle='rgba(255,233,192,'+(.38*(1-k))+')';c.fillRect(0,0,W,H);
   } else if(n===7 || n===8){
     const a=n===7,k=a?g.send:g.receive;
-    const b=port?544:343,dx=port?0:132,dy=port?42:0;
-    plate(x,b,port?445:540,port?164:120);
+    const stack=port||side,b=stack?y:343,dx=stack?0:132,dy=stack?42:0;
+    plate(x,b,stack?445:540,stack?175:120);
     const start=[x-dx,b+dy],end=[x+dx,b-dy];
     rail(...start,...end,'#6898c0',2);
     gem(...(a?start:end),gold,12);
     const p=a?k:1-k;
     gem(x-dx+2*dx*p,b+dy-2*dy*p,white,8);
-    type(a?'PUSH':'FETCH',x+(port?72:0),b-13,17,ice);
-    type(port?(a?'↑':'↓'):(a?'→':'←'),x+(port?72:0),b+18,24);
+    type(a?'PUSH':'FETCH',x+(stack?72:0),b-13,17,ice);
+    type(stack?(a?'↑':'↓'):(a?'→':'←'),x+(stack?72:0),b+18,24);
     for(const [i,[j,h]] of [start,end].entries()){
-      const off=port?113:0;
-      type(i?'ORIGIN':a?'LOCAL':'origin/feature',j-off,port?h+5:h-21,17,ice);
-      type(i?(a&&k<1?id.C:id.E):a||k===1?id.E:id.C,j+off,port?h+5:h+33,18,gold);
+      const off=stack?113:0;
+      type(i?'ORIGIN':a?'LOCAL':'origin/feature',j-off,stack?h+5:h-21,17,ice);
+      type(i?(a&&k<1?id.C:id.E):a||k===1?id.E:id.C,j+off,stack?h+5:h+33,18,gold);
     }
-    if(!a)type('HEAD stays  '+id.local,x,port?b+74:b+55,16);
+    if(!a)type('HEAD stays  '+id.local,x,stack?b+76:b+55,16);
   } else if(n===9){
     plate(x,y,434,110);
     type(t<16.13?'pull   /   fetch':'pull   /   merge',x,y-23,20);
@@ -111,7 +112,7 @@ export function gitHUD(S,shot,t){
     const title=t<19.36?'CONFLICT    /    tint':t<19.74?'rose    ·    git add tint':'test  ✓    /    approved';
     card(x,y,title,t<19.36?'main: blue    ≠    feature: rose':t<19.74?'SEOL   ·   use rose':'ready to merge',t<19.36?'#ff8599':green,390);
   } else if(n>=13 && n<=15){
-    const b=port?561:346,mode=g.variant;
+    const b=port?578:side?254:354,mode=g.variant;
     const pos={A:[-179,9],B:[-118,-11],C:[-56,-11],E:[6,-11],D:[-80,36],M:[122,36],Q:[122,36],B2:[-4,36],C2:[67,36],E2:[141,36]};
     plate(x,b,454,143,mode==='merge'?ice:pink);
     type(({merge:'MERGE    /    2 parents',squash:'SQUASH    /    1 parent',rebase:'REBASE    /    replay'})[mode],x,b-39,20);
@@ -145,7 +146,7 @@ export function gitHUD(S,shot,t){
     card(x,y,'Actions    /    lights.yml','push    →    test    '+(t<28.88?'queued':t<29.38?'running':'passed  ✓'),t<29.38?ice:green);
   } else if(n===19){
     if(shot.kind==='split'){
-      const b=H/2;
+      const b=H*(port?.355:.395);
       plate(x,b,port?280:308,45);
       type('worktree   /   1 repo',x,b+7,21);
       Object.entries(S.git.worktrees).forEach(([dir,ref],i)=>{

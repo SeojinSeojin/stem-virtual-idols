@@ -56,7 +56,11 @@ console.log('renderer:', JSON.stringify(info));
 if (/SwiftShader|llvmpipe|software/i.test(info.gpu)) console.warn('WARNING: software rendering in use!');
 
 const tStart = Date.now();
-if (args.scan) {
+if (args.gitAudit) {
+  const {audit}=await import('../productions/commit/audit.mjs');
+  const report=await page.evaluate(audit,{start:Math.round(t0*30),end:Math.round(t1*30)});
+  fs.writeFileSync(args.gitAudit, JSON.stringify(report));
+} else if (args.scan) {
   // coverage scan (use with --debugShorts): count shorts-colored pixels per frame -> JSON report
   const step = +(args.step || 2), rows = [];
   const n0 = Math.round(t0 * fps), n1 = Math.round(t1 * fps);

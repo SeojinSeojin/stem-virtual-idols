@@ -992,7 +992,7 @@ export const MOVES = {
     const u=smooth((c.lt-c.seg.delay)/.62);
     const v=u*(1-.45*smooth((c.lt-1.04)/.42));
     const side=left?'L':'R', sign=left?1:-1;
-    const a=H3(left?M(REST_R):REST_R,[-sign*.18,-.39,.72],v);
+    const a=H3(left?M(REST_R):REST_R,[-sign*(c.seg.softPair?.084:.211),-.37,.72],v);
     return addG(P({[left?'hl':'hr']:a,[left?'pl':'pr']:left?POLE.down:M(POLE.down),
       ['hs'+side]:HS.soft,spine:[.06*v,0,.03*sign*v],head:[.09*(1-u),0,.07*sign*u]}),groove(c,.11));
   },

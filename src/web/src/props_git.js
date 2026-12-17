@@ -39,7 +39,7 @@ function studio(S) {
     box(sky,i*1.24,2,-3.5,.056,6,.1,0x272339);
     box(sky,i*1.24+.035,2,-3.43,.009,6,.01,'#a097ee');
   }
-  box(sky,0,-.04,0,15,.075,10,0x121127);
+  box(sky,0,-.04,0,15,.075,10,'#16142e');
   const seat=(g,x,z)=>{
     box(g,x,.48,z,.5,.115,.44,0x41304d,.05);
     box(g,x,.78,z-.2,.5,.66,.11,0x342636,.05);
@@ -108,7 +108,7 @@ function studio(S) {
     const obj=mesh(g,new T.CylinderGeometry(.014,.014,v.distanceTo(w),8),...mid.toArray(),c);
     obj.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),w.sub(v).normalize());
   };
-  mesh(stage,new T.CylinderGeometry(3.5,3.52,.08,72),0,-.04,0,0x252345);
+  mesh(stage,new T.CylinderGeometry(3.5,3.52,.08,72),0,-.04,0,'#241941');
   for(const s of [-1,1]){
     const color=s>0?'#ff97c6':'#71dfff';
     for(const z of [0,-1,-2])rail(stage,[s*2.5,.03,z+1],[s*2.5,.03,z],color);
@@ -168,11 +168,11 @@ export function gitSplit(S,shot,t,draw) {
   const cols=count===2&&port?1:2,rows=count/cols;
   for(const [i,id] of shot.members.entries()){
     const m=S.idols[id],a=m.b('head').getWorldPosition(new T.Vector3());
-    const w=W/cols,h=H/rows;
+    const w=W/cols,h=(count===4?(port?.71:.79):1)*H/rows;
     a.y+=.04;
     S.camera.position.copy(a).add(new T.Vector3((i%2?.12:-.12),.04,.82+.04*Math.cos(t*3+i)));
-    a.y-=port?.06:.03;
-    S.camera.lookAt(a);S.camera.fov=port?41:32;S.camera.aspect=w/h;
+    a.y-=port?.038:.018;
+    S.camera.lookAt(a);S.camera.fov=port?42:36;S.camera.aspect=w/h;
     S.camera.updateProjectionMatrix();draw();
     c.drawImage(S.renderer.domElement,(i%cols)*w+2,Math.floor(i/cols)*h+2,w-4,h-4);
   }

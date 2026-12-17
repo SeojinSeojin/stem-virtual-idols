@@ -10,7 +10,7 @@ names=dict(S='seol',Y='yul',B='bomi',H='haeon')
 def ids(chars): return [names[x] for x in chars]
 all4='YSBH'
 def frame(t): return round(t*30)
-def q(t): return round(frame(t)/30,6)
+def q(t): return frame(t)/30
 # start, GIT number, framing, visible cast, intent
 cuts=[
 (0,1,'face','S','monitor glow to confident lens'),
@@ -95,18 +95,18 @@ for n,(a,num,kind,who,intent) in enumerate(cuts):
     elif group:
         d=5.7 if kind=='room' else 3.05
         camera=cam([0,1.32,0],az=sign*12,el=7,dist=d,fov=33,rel=False,to=dict(az=-sign*5,dist=d*.89),
-                   p=dict(target=[0,1.05,0],dist=4.3,az=3,el=9,fov=49,to=dict(az=-3,dist=4.1)))
+                   p=dict(target=[0,1.05,0],dist=6.65 if kind=="room" else 5.28,az=3,el=9,fov=49,to=dict(az=-3,dist=6.34 if kind=="room" else 5.02)))
     elif pair:
-        d=1.88 if kind=='review' else 1.17 if num in [8,10,21] else 1.63
-        camera=cam([0,1.53,0],az=sign*8,el=4,dist=d,fov=34,rel=False,to=dict(az=sign*2,dist=d*.91),
-                   p=dict(target=[0,1.38,0],az=sign*12,el=6,dist=1.89,fov=48,to=dict(dist=1.83)))
+        d=1.88 if kind=='review' else 1.09 if num in [8,10,21] else 1.63
+        camera=cam([0,1.34 if 13<=num<=16 else 1.46,0],az=sign*8,el=4,dist=d,fov=34,rel=False,to=dict(az=sign*2,dist=d*.91),
+                   p=dict(target=[0,1.24,0],az=sign*12,el=6,dist=2.14,fov=48,to=dict(dist=2.08)))
     else:
         d=.89 if close else 1.49
         camera=cam(names[who[0]]+':face',az=sign*(19 if n else 9),el=3,dist=d,fov=31,
                    offset=[0,-.058 if close else -.145,0],to=dict(az=sign*6,dist=d*.91),
-                   p=dict(az=sign*13,dist=d*1.22,fov=43,offset=[0,-.105 if close else -.22,0],to=dict(dist=d*1.14)))
+                   p=dict(az=sign*13,dist=d*1.22,fov=43,offset=[0,-.157 if close else -.245,0],to=dict(dist=d*1.14)))
     shot=dict(t0=a,t1=z,zone='city',set='black',cam=camera,kind=kind,sub='bc',members=ids(who),
-              git=num,room=room,intent=intent,typing=typing)
+              sidePanel=kind in ["face","bust"] and num in [1,3,5,6,7,8,11,15,17,18,19,20] and n!=0,git=num,room=room,intent=intent,typing=typing)
     board['shots'].append(shot)
     mix[kind]=mix.get(kind,0)+frame(z)-frame(a)
     for i,m in enumerate(names):
@@ -121,7 +121,7 @@ for n,(a,num,kind,who,intent) in enumerate(cuts):
             yaw=-x*.21
         elif kind=='split': x=slot*2
         elif pair:
-            x=(-1 if slot==0 else 1)*(.32 if num in [9,14,16] else .227 if num in [8,10,21] else .30)
+            x=(-1 if slot==0 else 1)*(.267 if num in [9,14,16] else .21 if num in [8,10,21] else .30)
             yaw=(-1 if slot else 1)*(.79 if num in [8,10,13,21] else .44)
         pos=[round(x,4),depth]
         if not n: board['start'][key]=dict(pos=pos,yaw=yaw)
@@ -135,8 +135,8 @@ for n,(a,num,kind,who,intent) in enumerate(cuts):
             other=names[who[1-slot]]
             if kind=='review':
                 extras=dict(lookAt=[0,1.31,.48],headTo=[0,1.31,.48])
-                move='curious' if slot else 'handTo'
-                if not slot: extras.update(side='L',target=[-.11,1.21,.35],hs='point',keys=[[0,.2],[.4,1],[.8,.55]])
+                move='react' if slot else 'handTo'
+                if not slot: extras.update(side='L',target=[.027,1.24,.32],hs='point',keys=[[0,.2],[.4,1],[.8,.55]])
                 face='thoughtful'
             else:
                 soft=who=='BH'
@@ -147,14 +147,14 @@ for n,(a,num,kind,who,intent) in enumerate(cuts):
                 move='shy' if m=='B' else 'idle'
                 if num in [9,13,14]:
                     move='gitOffer'
-                    extras.update(offer=1 if not slot else -1,delay=slot*.16)
+                    extras.update(offer=1 if not slot else -1,delay=slot*.16,softPair=soft)
         elif slot>=0:
             if typing:
                 move='gitType'
                 extras.update(press=press[m],lookAt=[0,1.3,.67],headTo=[0,1.26,.72],headAmt=.57)
             elif num<21:
                 extras.update(headTo=[sign*.3,1.25,.7],headKeys=[[0,.94],[min(.65,(z-a)*.8),.08]])
-                move='react' if close else 'idle'
+                move='idle' if close else 'react'
             if num==5 and not close:
                 move='handTo'
                 extras.update(target=[.15,1.21,.34],side='L',hs='point',keys=[[0,.25],[.39,1],[.74,.45]])

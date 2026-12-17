@@ -334,6 +334,8 @@ function shotCamera(shot, t) {
   if (port && !(shot.cam.p && shot.cam.p.fov)) fov = Math.min(80, fov * (dist > 2 ? 1.65 : 1.3));
   const tgt = anchor(c.target).add(V(...(c.offset || [0, 0, 0])));
   if (to.target && to.target !== c.target) tgt.lerp(anchor(to.target).add(V(...(to.offset || [0, 0, 0]))), u);
+  if(S.git && !port && shot.sidePanel && !S.cfg.camOverride)
+    tgt.addScaledVector(V(Math.cos(az),0,-Math.sin(az)),dist*.238);
   const pos = tgt.clone().add(V(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el)).multiplyScalar(dist));
   // handheld / energy-driven drift (deterministic)
   const sh = (c.shake ?? 0.4) * (0.4 + energy(t));
@@ -400,7 +402,11 @@ function poseAll(t, dt) {
     const shot = at(S.sb.shots, t);
     if (shot && shot.lookAway && shot.lookAway.includes(id)) pose.look = null;
     const prevSh = idol.qaShoulder || 0;
+    const armBefore=idol.qaArm||0;
     idol.apply(pose, dt);
+    if (S.git && (idol.qaArm||0)>armBefore && S.qa.frames>0) {
+      (S.qa.limits ||= []).push([id,cs.move,+t.toFixed(3)]);
+    }
     if ((idol.qaShoulder || 0) > prevSh) (S.qa.shoulderTimes = S.qa.shoulderTimes || []).push([+t.toFixed(2), id, idol.choreo.segs[idol.choreo.segAt(t)].move]);
   }
   const ob = at(S.sb.orbs || [], t);
@@ -439,11 +445,11 @@ function update(t, dt) {
   S.setName = setName;
   const lightFloor = setName === 'white' || setName === 'pink';
   const swSet = S.songWorld.owns(setName);
-  const ownFloor = (swSet && !S.songWorld.stageFloor(setName)) || ['classroom', 'garden', 'library', 'theatre', 'prism', 'layers', 'dawn'].includes(setName);
+  const ownFloor = !!S.git || (swSet && !S.songWorld.stageFloor(setName)) || ['classroom', 'garden', 'library', 'theatre', 'prism', 'layers', 'dawn'].includes(setName);
   w.floor.visible = !valley && !lightFloor && !ownFloor; w.net.group.visible = !valley && !['black', 'white', 'classroom', 'garden'].includes(setName) && S.sb.world !== 'attention' && !swSet && S.sb.world !== 'nexttoken' && S.sb.world !== 'gradient';
   S.setP.cove.visible = lightFloor; S.setP.cove.material.color.set(setName === 'pink' ? '#ffd3e6' : '#f4f1f8');
   const gc = V(); Object.values(S.idols).forEach((i) => gc.add(i.root.position)); gc.multiplyScalar(1 / Object.keys(S.idols).length);
-  S.setP.pool.visible = S.setP.cone.visible = setName === 'black';
+  S.setP.pool.visible = S.setP.cone.visible = !S.git && setName === "black";
   S.setP.pool.position.set(gc.x, 0.01, gc.z); S.setP.cone.position.set(gc.x, 8.2, gc.z);
   if (S.setP.cone.visible && Math.hypot(S.camera.position.x - gc.x, S.camera.position.z - gc.z) < 6.0) S.setP.cone.visible = false; // camera inside/near the beam: no haze
   S.setP.walls.forEach((h, i) => { h.mesh.visible = setName === 'holo'; if (h.mesh.visible) h.draw((ctx, cw, ch) => PANELS[['trainval', 'lr', 'overfit'][i]](ctx, 0, 0, cw, ch, cw / 1280, ((t * 0.12 + i * 0.33) % 1.2) / 1.1, i === 1 ? -1 : null)); });
@@ -584,7 +590,7 @@ function composite(t, info) {
   const vg = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.35, W / 2, H / 2, Math.max(W, H) * 0.75);
   vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(4,2,14,0.55)');
   ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
-  if (S.git && !S.cfg.debugShorts) gitHUD(S,info.shot,t);
+  if (S.git && !S.cfg.noHud && !S.cfg.debugShorts) gitHUD(S,info.shot,t);
   if (S.sb.song === "05-git-review") reviewHUD(S,t);
   if (S.sb.song === '05-git-preview') {
     ctx.save();
@@ -734,7 +740,7 @@ async function frame(t, opts = {}) {
   S.fx.update(t, S.idols, { orbs: S.sb.orbs, camera: S.camera });
   S.qa.frames++;
   if (opts.warm) return;
-  if (S.git && info.shot.kind==='split' && !S.cfg.debugShorts)
+  if (S.git && info.shot.kind==='split')
     gitSplit(S,info.shot,t,()=>renderSelective(info));
   else { S.tiles=null; renderSelective(info); }
   composite(t, info);
