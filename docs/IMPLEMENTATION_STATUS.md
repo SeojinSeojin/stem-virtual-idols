@@ -62,6 +62,12 @@ Evidence paths are under `output/01-backpropagation/` and `output/02-attention/`
 - `armLimited` counts are high (the limiter actively clamps). Poses are clamped, not authored to be in range.
 
 ## Evidence log
+### HAEON redesign v2 owner pick V2 (2026-12-17, branch experiment/haeon-redesign-v2; NOT yet promoted)
+- Owner notes this round: lashes (not brows) thinner; remove lip gloss and upper-lip shade; P3 iris; restyled hair rejected, unmodified presets only; first eye candidates indistinguishable.
+- Owner pick: VRoid HairSet 015 (unmodified) + K1 eye shape (= E2) + P3 raspberry gem iris + lashes squashed to 60% (`lashes.py`, FaceEyeline band) + original brows + gloss and upper-lip tint filled with skin (`lips.py`). Candidate `V2` in experiments/haeon_v2/candidates.json.
+- Inspected renders (studio light): close-up/smile/shy/three-quarter/profile/bust vs approved, stage/casual/academy front and back, group with YUL/SEOL/BOMI, 6 s motion (blink, shy, smile, head turn, visemes). No clipping or holes seen. HairSet 015 covers most of his right eye from the front (preset design) and has a small curl on top.
+- Not verified: hair spring sway, MV stage lighting, native 4K close-ups. Backup: release haeon-redesign-v2-20261217, haeon-redesign-v2-pick-20261217.tar.
+
 ### HAEON redesign v2 candidates (2026-12-17, branch experiment/haeon-redesign-v2; production untouched, awaiting owner)
 - Code: `experiments/haeon_v2/` (README.md). Candidates in `candidates.json`; `build.py` rebuilds approved `haeon_final`
   byte-identically, then applies hair restyle, eye geometry and gem iris. Deterministic (F1 rebuild hash-identical).

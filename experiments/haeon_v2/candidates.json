@@ -521,6 +521,10 @@
     "brow_flat": 0
    },
    "note": "eye round 2: original eye shape, same iris/lashes"
+  },
+  "V2": {
+   "extends": "R015",
+   "note": "OWNER PICK 2026-12-17: HairSet 015 + K1 eye shape (E2) + P3 raspberry gem iris + thinner lashes + original brows + no lip gloss/upper-lip shade"
   }
  },
  "gem_palettes": {
