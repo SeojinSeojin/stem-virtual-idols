@@ -1,0 +1,705 @@
+{
+  "audio_used": "work/05-git-story/demucs/htdemucs/audio/vocals.wav",
+  "model": "large-v3",
+  "method": "Transcript-guided lyric alignment with stable-ts (Whisper forced alignment).\n\nMethod (documented for the confidence values):\n  * The known lyrics are force-aligned to the Demucs-separated vocal stem with\n    stable_whisper `model.align(..., original_split=True)` so each lyric line\n    becomes one segment.\n  * Word confidence = Whisper's token probability for that word under forced\n    decoding (stable-ts `word.probability`).\n  * Line confidence = mean word probability of the line.\n  * A line is flagged `needs_review` if: confidence < 0.35, duration < 0.35 s\n    or > 9 s, words implausibly dense (> 9 syllable-ish chars/s for Korean-heavy\n    lines is not used; we use > 7 words/s), it overlaps the previous line, or it\n    starts before the previous line.\n  * A free transcription of the same stem is stored for side-by-side review.",
+  "lines": [
+    {
+      "line_id": 0,
+      "section": "hook",
+      "section_label": "Hook - catchy melodic duet",
+      "stanza": 1,
+      "original": "Git은 내 코드의 history",
+      "start": 1.5,
+      "end": 2.88,
+      "confidence": 0.46,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "Git은",
+          "start": 1.5,
+          "end": 1.6,
+          "probability": 0.023
+        },
+        {
+          "word": "내",
+          "start": 1.6,
+          "end": 1.8,
+          "probability": 0.923
+        },
+        {
+          "word": "코드의",
+          "start": 1.8,
+          "end": 2.58,
+          "probability": 0.776
+        },
+        {
+          "word": "history",
+          "start": 2.58,
+          "end": 2.88,
+          "probability": 0.117
+        }
+      ],
+      "aligned_start": 1.5,
+      "aligned_end": 2.88,
+      "display_end": 3.48
+    },
+    {
+      "line_id": 1,
+      "section": "hook",
+      "section_label": "Hook - catchy melodic duet",
+      "stanza": 1,
+      "original": "GitHub, 함께 만드는 story",
+      "start": 3.54,
+      "end": 6.12,
+      "confidence": 0.652,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "GitHub,",
+          "start": 3.54,
+          "end": 4.3,
+          "probability": 0.05
+        },
+        {
+          "word": "함께",
+          "start": 4.58,
+          "end": 4.84,
+          "probability": 0.943
+        },
+        {
+          "word": "만드는",
+          "start": 4.84,
+          "end": 5.7,
+          "probability": 0.996
+        },
+        {
+          "word": "story",
+          "start": 5.7,
+          "end": 6.12,
+          "probability": 0.621
+        }
+      ],
+      "aligned_start": 3.54,
+      "aligned_end": 6.12,
+      "display_end": 6.72
+    },
+    {
+      "line_id": 2,
+      "section": "hook",
+      "section_label": "Hook - catchy melodic duet",
+      "stanza": 1,
+      "original": "Clone으로 복제, branch로 나눠",
+      "start": 6.8,
+      "end": 9.64,
+      "confidence": 0.713,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "Clone으로",
+          "start": 6.8,
+          "end": 7.28,
+          "probability": 0.492
+        },
+        {
+          "word": "복제,",
+          "start": 7.28,
+          "end": 7.98,
+          "probability": 0.993
+        },
+        {
+          "word": "branch로",
+          "start": 8.06,
+          "end": 8.76,
+          "probability": 0.475
+        },
+        {
+          "word": "나눠",
+          "start": 8.76,
+          "end": 9.64,
+          "probability": 0.891
+        }
+      ],
+      "aligned_start": 6.8,
+      "aligned_end": 9.64,
+      "display_end": 9.59
+    },
+    {
+      "line_id": 3,
+      "section": "hook",
+      "section_label": "Hook - catchy melodic duet",
+      "stanza": 1,
+      "original": "Add로 stage, commit은 snapshot",
+      "start": 9.64,
+      "end": 12.48,
+      "confidence": 0.378,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "Add로",
+          "start": 9.64,
+          "end": 10.28,
+          "probability": 0.04
+        },
+        {
+          "word": "stage,",
+          "start": 10.28,
+          "end": 10.68,
+          "probability": 0.343
+        },
+        {
+          "word": "commit은",
+          "start": 11.04,
+          "end": 11.84,
+          "probability": 0.332
+        },
+        {
+          "word": "snapshot",
+          "start": 11.84,
+          "end": 12.48,
+          "probability": 0.796
+        }
+      ],
+      "aligned_start": 9.64,
+      "aligned_end": 12.48,
+      "display_end": 13.08
+    },
+    {
+      "line_id": 4,
+      "section": "verse",
+      "section_label": "Verse - groovy rhythmic rap",
+      "stanza": 3,
+      "original": "Push로 올려, fetch로 받아",
+      "start": 13.2,
+      "end": 15.52,
+      "confidence": 0.757,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "Push로",
+          "start": 13.2,
+          "end": 14.46,
+          "probability": 0.522
+        },
+        {
+          "word": "올려,",
+          "start": 14.46,
+          "end": 14.84,
+          "probability": 0.989
+        },
+        {
+          "word": "fetch로",
+          "start": 14.9,
+          "end": 15.24,
+          "probability": 0.575
+        },
+        {
+          "word": "받아",
+          "start": 15.24,
+          "end": 15.52,
+          "probability": 0.941
+        }
+      ],
+      "aligned_start": 13.2,
+      "aligned_end": 15.52,
+      "display_end": 15.61
+    },
+    {
+      "line_id": 5,
+      "section": "verse",
+      "section_label": "Verse - groovy rhythmic rap",
+      "stanza": 3,
+      "original": "Pull은 받아 내 브랜치에 합쳐",
+      "start": 15.66,
+      "end": 17.16,
+      "confidence": 0.629,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "Pull은",
+          "start": 15.66,
+          "end": 15.94,
+          "probability": 0.362
+        },
+        {
+          "word": "받아",
+          "start": 15.94,
+          "end": 16.12,
+          "probability": 0.685
+        },
+        {
+          "word": "내",
+          "start": 16.12,
+          "end": 16.4,
+          "probability": 0.549
+        },
+        {
+          "word": "브랜치에",
+          "start": 16.4,
+          "end": 16.88,
+          "probability": 0.664
+        },
+        {
+          "word": "합쳐",
+          "start": 16.88,
+          "end": 17.16,
+          "probability": 0.885
+        }
+      ],
+      "aligned_start": 15.66,
+      "aligned_end": 17.16,
+      "display_end": 17.23
+    },
+    {
+      "line_id": 6,
+      "section": "verse",
+      "section_label": "Verse - groovy rhythmic rap",
+      "stanza": 3,
+      "original": "Pull request, 리뷰를 받고",
+      "start": 17.28,
+      "end": 18.68,
+      "confidence": 0.554,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "Pull",
+          "start": 17.28,
+          "end": 17.4,
+          "probability": 0.702
+        },
+        {
+          "word": "request,",
+          "start": 17.4,
+          "end": 17.82,
+          "probability": 0.788
+        },
+        {
+          "word": "리뷰를",
+          "start": 18.1,
+          "end": 18.46,
+          "probability": 0.689
+        },
+        {
+          "word": "받고",
+          "start": 18.46,
+          "end": 18.68,
+          "probability": 0.038
+        }
+      ],
+      "aligned_start": 17.28,
+      "aligned_end": 18.68,
+      "display_end": 18.79
+    },
+    {
+      "line_id": 7,
+      "section": "verse",
+      "section_label": "Verse - groovy rhythmic rap",
+      "stanza": 3,
+      "original": "Conflict는 풀고 main으로",
+      "start": 18.84,
+      "end": 20.22,
+      "confidence": 0.539,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "Conflict는",
+          "start": 18.84,
+          "end": 19.36,
+          "probability": 0.788
+        },
+        {
+          "word": "풀고",
+          "start": 19.36,
+          "end": 19.72,
+          "probability": 0.166
+        },
+        {
+          "word": "main으로",
+          "start": 19.72,
+          "end": 20.22,
+          "probability": 0.664
+        }
+      ],
+      "aligned_start": 18.84,
+      "aligned_end": 20.22,
+      "display_end": 20.41
+    },
+    {
+      "line_id": 8,
+      "section": "merge_rap",
+      "section_label": "Merge Rap - tight rhythmic delivery",
+      "stanza": 5,
+      "original": "Merge commit, 두 이력을 이어",
+      "start": 20.46,
+      "end": 21.82,
+      "confidence": 0.44,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "Merge",
+          "start": 20.46,
+          "end": 20.68,
+          "probability": 0.989
+        },
+        {
+          "word": "commit,",
+          "start": 20.68,
+          "end": 20.94,
+          "probability": 0.119
+        },
+        {
+          "word": "두",
+          "start": 21.18,
+          "end": 21.2,
+          "probability": 0.345
+        },
+        {
+          "word": "이력을",
+          "start": 21.2,
+          "end": 21.6,
+          "probability": 0.229
+        },
+        {
+          "word": "이어",
+          "start": 21.6,
+          "end": 21.82,
+          "probability": 0.52
+        }
+      ],
+      "aligned_start": 20.46,
+      "aligned_end": 21.82,
+      "display_end": 21.87
+    },
+    {
+      "line_id": 9,
+      "section": "merge_rap",
+      "section_label": "Merge Rap - tight rhythmic delivery",
+      "stanza": 5,
+      "original": "Squash, 여러 커밋을 하나로",
+      "start": 21.92,
+      "end": 23.46,
+      "confidence": 0.876,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "Squash,",
+          "start": 21.92,
+          "end": 22.28,
+          "probability": 0.834
+        },
+        {
+          "word": "여러",
+          "start": 22.44,
+          "end": 22.54,
+          "probability": 0.985
+        },
+        {
+          "word": "커밋을",
+          "start": 22.54,
+          "end": 23.06,
+          "probability": 0.717
+        },
+        {
+          "word": "하나로",
+          "start": 23.06,
+          "end": 23.46,
+          "probability": 0.967
+        }
+      ],
+      "aligned_start": 21.92,
+      "aligned_end": 23.46,
+      "display_end": 23.45
+    },
+    {
+      "line_id": 10,
+      "section": "merge_rap",
+      "section_label": "Merge Rap - tight rhythmic delivery",
+      "stanza": 5,
+      "original": "Rebase, main 위에 다시 쌓아",
+      "start": 23.5,
+      "end": 25.04,
+      "confidence": 0.805,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "Rebase,",
+          "start": 23.5,
+          "end": 23.86,
+          "probability": 0.936
+        },
+        {
+          "word": "main",
+          "start": 24.02,
+          "end": 24.14,
+          "probability": 0.614
+        },
+        {
+          "word": "위에",
+          "start": 24.14,
+          "end": 24.4,
+          "probability": 0.909
+        },
+        {
+          "word": "다시",
+          "start": 24.4,
+          "end": 24.66,
+          "probability": 0.982
+        },
+        {
+          "word": "쌓아",
+          "start": 24.66,
+          "end": 25.04,
+          "probability": 0.583
+        }
+      ],
+      "aligned_start": 23.5,
+      "aligned_end": 25.04,
+      "display_end": 25.07
+    },
+    {
+      "line_id": 11,
+      "section": "merge_rap",
+      "section_label": "Merge Rap - tight rhythmic delivery",
+      "stanza": 5,
+      "original": "다시 쓴 커밋은 새로운 hash",
+      "start": 25.12,
+      "end": 26.6,
+      "confidence": 0.708,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "다시",
+          "start": 25.12,
+          "end": 25.38,
+          "probability": 0.528
+        },
+        {
+          "word": "쓴",
+          "start": 25.38,
+          "end": 25.58,
+          "probability": 0.969
+        },
+        {
+          "word": "커밋은",
+          "start": 25.58,
+          "end": 25.92,
+          "probability": 0.728
+        },
+        {
+          "word": "새로운",
+          "start": 25.92,
+          "end": 26.2,
+          "probability": 0.957
+        },
+        {
+          "word": "hash",
+          "start": 26.2,
+          "end": 26.6,
+          "probability": 0.358
+        }
+      ],
+      "aligned_start": 25.12,
+      "aligned_end": 26.6,
+      "display_end": 26.57
+    },
+    {
+      "line_id": 12,
+      "section": "final_hook",
+      "section_label": "Final Hook - lifted melodic harmonies",
+      "stanza": 7,
+      "original": "Issue로 할 일, Actions로 test",
+      "start": 26.62,
+      "end": 29.68,
+      "confidence": 0.545,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "Issue로",
+          "start": 26.62,
+          "end": 27.82,
+          "probability": 0.532
+        },
+        {
+          "word": "할",
+          "start": 27.82,
+          "end": 28.06,
+          "probability": 0.754
+        },
+        {
+          "word": "일,",
+          "start": 28.06,
+          "end": 28.34,
+          "probability": 0.968
+        },
+        {
+          "word": "Actions로",
+          "start": 28.42,
+          "end": 29.38,
+          "probability": 0.396
+        },
+        {
+          "word": "test",
+          "start": 29.38,
+          "end": 29.68,
+          "probability": 0.074
+        }
+      ],
+      "aligned_start": 26.62,
+      "aligned_end": 29.68,
+      "display_end": 29.85
+    },
+    {
+      "line_id": 13,
+      "section": "final_hook",
+      "section_label": "Final Hook - lifted melodic harmonies",
+      "stanza": 7,
+      "original": "Worktree로 작업 공간을 나눠",
+      "start": 29.9,
+      "end": 33.06,
+      "confidence": 0.896,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "Worktree로",
+          "start": 29.9,
+          "end": 30.82,
+          "probability": 0.777
+        },
+        {
+          "word": "작업",
+          "start": 30.82,
+          "end": 31.3,
+          "probability": 0.921
+        },
+        {
+          "word": "공간을",
+          "start": 31.3,
+          "end": 32.3,
+          "probability": 0.93
+        },
+        {
+          "word": "나눠",
+          "start": 32.3,
+          "end": 33.06,
+          "probability": 0.956
+        }
+      ],
+      "aligned_start": 29.9,
+      "aligned_end": 33.06,
+      "display_end": 33.23
+    },
+    {
+      "line_id": 14,
+      "section": "final_hook",
+      "section_label": "Final Hook - lifted melodic harmonies",
+      "stanza": 7,
+      "original": "Revert, 취소도 새 commit으로",
+      "start": 33.28,
+      "end": 36.1,
+      "confidence": 0.553,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "Revert,",
+          "start": 33.28,
+          "end": 34.22,
+          "probability": 0.573
+        },
+        {
+          "word": "취소도",
+          "start": 34.22,
+          "end": 34.76,
+          "probability": 0.919
+        },
+        {
+          "word": "새",
+          "start": 34.76,
+          "end": 34.92,
+          "probability": 0.283
+        },
+        {
+          "word": "commit으로",
+          "start": 34.92,
+          "end": 36.1,
+          "probability": 0.436
+        }
+      ],
+      "aligned_start": 33.28,
+      "aligned_end": 36.1,
+      "display_end": 36.41
+    },
+    {
+      "line_id": 15,
+      "section": "final_hook",
+      "section_label": "Final Hook - lifted melodic harmonies",
+      "stanza": 7,
+      "original": "GitHub, 함께 완성하는 story",
+      "start": 36.46,
+      "end": 39.12,
+      "confidence": 0.574,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "GitHub,",
+          "start": 36.46,
+          "end": 36.98,
+          "probability": 0.105
+        },
+        {
+          "word": "함께",
+          "start": 37.48,
+          "end": 37.8,
+          "probability": 0.99
+        },
+        {
+          "word": "완성하는",
+          "start": 37.8,
+          "end": 38.82,
+          "probability": 0.99
+        },
+        {
+          "word": "story",
+          "start": 38.82,
+          "end": 39.12,
+          "probability": 0.212
+        }
+      ],
+      "aligned_start": 36.46,
+      "aligned_end": 39.12,
+      "display_end": 39.72
+    }
+  ],
+  "unlisted_vocals": [],
+  "qc": "Cross-check alignment.json against measured vocal activity (beats.json).\n\n* If a line starts inside a no-vocal region, snap its start to the first vocal frame\n  within the line and flag `start_snapped_to_vocal_onset`.\n* Report vocal regions (>= 1.5 s) not covered by any lyric line as `unlisted_vocals`\n  (ad-libs / repetitions Suno sang that are not in lyrics.txt).\n* Lines with end-of-line gaps are extended up to 0.6 s (bounded by the next line) for\n  subtitle display; raw alignment values are kept as `aligned_start/aligned_end`."
+}
