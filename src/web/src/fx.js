@@ -108,7 +108,10 @@ export class FX {
       for (const [k, bone] of keys) {
         const key = id + k;
         const p = bone.getWorldPosition(V());
-        const h = (this.hist[key] = (this.hist[key] || []).filter((x) => t - x.t < 0.45 && x.t < t + 1e-6));
+        let h = (this.hist[key] = (this.hist[key] || []).filter((x) => t - x.t < 0.45 && x.t < t + 1e-6));
+        // a cut that relocates the member (new set / new mark) is a teleport, not motion: drop the history so the
+        // trail does not draw a streak from the old position to the new one (and no false 'fast stop' glint)
+        if (h.length && p.distanceTo(h[h.length - 1].p) > 0.35) { h = this.hist[key] = []; this.speedPrev[key] = 0; }
         h.push({ p, t });
         if (h.length < 3) continue;
         const v = p.distanceTo(h[h.length - 2].p) / Math.max(1e-3, t - h[h.length - 2].t);

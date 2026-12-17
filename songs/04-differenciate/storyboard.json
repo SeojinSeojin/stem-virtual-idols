@@ -3,6 +3,7 @@
  "version": 1,
  "pick": {},
  "world": "deriv",
+ "bloomKnee": 0.2,
  "titleText": {
   "en": "DIFFERENTIATE ME",
   "ko": "미분계수"
@@ -88,7 +89,7 @@
   },
   {
    "t": 16.28,
-   "fade": 0.15,
+   "fade": 0.0,
    "name": "dv_class",
    "skyTop": "#f6d6c4",
    "skyHorizon": "#ffd2b0",
@@ -109,7 +110,7 @@
   },
   {
    "t": 19.96,
-   "fade": 0.12,
+   "fade": 0.0,
    "name": "dv_stairs",
    "skyTop": "#3c3170",
    "skyHorizon": "#ffc9bd",
@@ -130,7 +131,7 @@
   },
   {
    "t": 24.92,
-   "fade": 0.12,
+   "fade": 0.0,
    "name": "dv_hall",
    "skyTop": "#e2e8fb",
    "skyHorizon": "#fdf7ff",
@@ -151,7 +152,7 @@
   },
   {
    "t": 33.88,
-   "fade": 0.15,
+   "fade": 0.0,
    "name": "dv_garden",
    "skyTop": "#08061c",
    "skyHorizon": "#2e2560",
@@ -193,7 +194,7 @@
   },
   {
    "t": 37.38,
-   "fade": 0.1,
+   "fade": 0.0,
    "name": "dv_stairs",
    "skyTop": "#3c3170",
    "skyHorizon": "#ffc9bd",
@@ -214,7 +215,7 @@
   },
   {
    "t": 41.26,
-   "fade": 0.12,
+   "fade": 0.0,
    "name": "dv_ridge",
    "skyTop": "#090420",
    "skyHorizon": "#2a1240",
@@ -235,7 +236,7 @@
   },
   {
    "t": 45.1,
-   "fade": 0.05,
+   "fade": 0.0,
    "name": "dv_paperLie",
    "skyTop": "#f3ecfa",
    "skyHorizon": "#fff3ea",
@@ -256,7 +257,7 @@
   },
   {
    "t": 48.64,
-   "fade": 0.05,
+   "fade": 0.0,
    "name": "dv_ridge",
    "skyTop": "#090420",
    "skyHorizon": "#2a1240",
@@ -298,7 +299,7 @@
   },
   {
    "t": 52.45,
-   "fade": 0.2,
+   "fade": 0.0,
    "name": "dv_classEnd",
    "skyTop": "#f6d6c4",
    "skyHorizon": "#ffd2b0",
@@ -2181,6 +2182,7 @@
      0.44
     ],
     "yaw": 0.06,
+    "wrap": "side",
     "keys": [
      [
       0,
@@ -2192,8 +2194,8 @@
      ]
     ],
     "tilt": -0.3,
-    "front": 0.2,
-    "hy": 0.16,
+    "front": 0.13,
+    "hy": 0.12,
     "lean": 0.09,
     "nuzzle": [
      [

@@ -848,13 +848,28 @@ const duetMoves = {
       const f = new V3(0, 0, 1).applyQuaternion(q), l = new V3(1, 0, 0).applyQuaternion(q), inv = me.root.quaternion.clone().invert();
       const tgt = (sg, up) => hip.clone().addScaledVector(f, s.front ?? 0.14).addScaledVector(l, sg * (s.spread ?? 0.04)).add(new V3(0, up, 0));
       const loc = (bone, w) => { const sh = me.b(bone).getWorldPosition(new V3()); const d = w.sub(sh).applyQuaternion(inv); const n = Math.min(0.97, d.length() / me.armLen); d.normalize().multiplyScalar(n); return [d.x, d.y, d.z]; };
-      hr = H3(REST_R, loc('rightUpperArm', tgt(-1, s.hy ?? 0.1)), k);
-      hl = H3(M(REST_R), loc('leftUpperArm', tgt(1, (s.hy ?? 0.1) + 0.05)), k);
+      if (s.wrap === 'side') {
+        // standing beside-behind her: the outer arm goes around her near flank to her belly, the inner arm stays behind
+        // her back to her far hip (arms encircle the waist; the inner arm never passes through her torso)
+        const rel = hip.clone().sub(me.root.position).applyQuaternion(inv), innerL = rel.x > 0;   // char-left = +x
+        const away = innerL ? 1 : -1;   // partner-left direction pointing away from me
+        const belly = hip.clone().addScaledVector(f, s.front ?? 0.13).addScaledVector(l, -away * 0.03).add(new V3(0, s.hy ?? 0.12, 0));
+        const back = hip.clone().addScaledVector(f, -0.11).addScaledVector(l, away * 0.12).add(new V3(0, 0.06, 0));
+        const outer = innerL ? 'rightUpperArm' : 'leftUpperArm', inner = innerL ? 'leftUpperArm' : 'rightUpperArm';
+        const vo = loc(outer, belly), vi = loc(inner, back);
+        if (innerL) { hr = H3(REST_R, vo, k); hl = H3(M(REST_R), vi, k); } else { hl = H3(M(REST_R), vo, k); hr = H3(REST_R, vi, k); }
+        s._innerL = innerL;
+      } else {
+        hr = H3(REST_R, loc('rightUpperArm', tgt(-1, s.hy ?? 0.1)), k);
+        hl = H3(M(REST_R), loc('leftUpperArm', tgt(1, (s.hy ?? 0.1) + 0.05)), k);
+      }
     }
     const tl = s.tilt ?? 0.16;
     // seg.nuzzle [[lt, 0..1]]: the cheek rubs slowly against hers (small head yaw / roll sway, ~1.3 s period)
     const nz = s.nuzzle ? keyVal(s.nuzzle, c.lt) : 0, ph = Math.sin(c.lt * Math.PI * 2 / 1.3);
-    const p = P({ hr, hl, pr: M(POLE.out), pl: POLE.out, hsR: HS.soft, hsL: HS.soft, spine: [(s.lean ?? 0.05) * k, 0, 0], chest: [(s.lean ?? 0.06) * k, 0, 0],
+    const side = s.wrap === 'side', iL = !!s._innerL;
+    const pr = side && !iL ? M(POLE.back) : M(POLE.out), pl = side && iL ? POLE.back : POLE.out;
+    const p = P({ hr, hl, pr, pl, hsR: HS.soft, hsL: HS.soft, spine: [(s.lean ?? 0.05) * k, 0, 0], chest: [(s.lean ?? 0.06) * k, 0, 0],
       head: [0.05 * k, -tl * 0.6 * k + 0.12 * nz * ph, tl * k + 0.06 * nz * ph], wrist: 0.1, expr: s.expr || { happy: 0.4 } });
     return addG(p, groove(c, s.groove ?? 0.05));
   },

@@ -94,6 +94,9 @@ async function init(cfg) {
   S.bloomComposer.renderToScreen = false;
   S.bloomComposer.addPass(new RenderPass(S.scene, S.camera));
   S.bloom = new UnrealBloomPass(new THREE.Vector2(BW, BH), 0.75, 0.5, 0.92);
+  // soft knee (storyboard `bloomKnee`): with the stock 0.01 smoothWidth a large flat emissive (a fading-in curve tube)
+  // crosses the threshold in one frame and its whole glow pops on; a wider knee ramps it in
+  if (S.sb.bloomKnee) S.bloom.highPassUniforms.smoothWidth.value = S.sb.bloomKnee;
   S.bloomComposer.addPass(S.bloom);
   // performer coverage mask (bloom-chain size) for perfBloom < 1
   S.perfMask = S.Q.perfBloom < 1 ? new THREE.WebGLRenderTarget(BW, BH, { samples: 4 }) : null;
@@ -508,7 +511,8 @@ function update(t, dt) {
     }
   }
   // camera then pose (pose uses camera for lookAt; camera uses performers -> use previous pose positions)
-  shotCamera(S.cfg.camOverride ? { ...shot, t0: shot.t0, t1: shot.t1, cam: { shake: 0, ...S.cfg.camOverride } } : shot, t);
+  S.camShot = S.cfg.camOverride ? { ...shot, t0: shot.t0, t1: shot.t1, cam: { shake: 0, ...S.cfg.camOverride } } : shot;
+  shotCamera(S.camShot, t);
   // v6 spectacle: tower activation wave, constellation awakening, valley flowers blooming, fireworks
   let wave = -1, waveC = [0, 0], awaken = 0, bloomV = 0, archAmt = 0.6;
   for (const e of S.sb.spectacle || []) {
@@ -689,6 +693,9 @@ async function frame(t, opts = {}) {
   dressAt(t);
   const info = update(t, dt);
   poseAll(t, dt);
+  // first frames of a shot: the camera above used the previous frame's poses; after a cut (performers teleported,
+  // new set) that aims it at stale positions for one frame, so frame it again from the fresh poses
+  if (S.camShot && t - S.camShot.t0 < 0.1) { for (const idol of Object.values(S.idols)) idol.root.updateMatrixWorld(true); shotCamera(S.camShot, t); }
   S.songWorld.post(t, { setName: S.setName, camera: S.camera, bp: info.bp, idols: S.idols, hide: !!S.cfg.debugShorts });
   S.fx.update(t, S.idols, { orbs: S.sb.orbs, camera: S.camera });
   S.qa.frames++;

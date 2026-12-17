@@ -429,7 +429,7 @@ export function buildDeriv(W) {
     const dr = keyU(e.draw, t) || (e.draw ? 0 : 1);
     U.tube.geometry.setDrawRange(0, Math.floor(U.tube.geometry.index.count * clamp(e.draw ? dr : 1) / 3) * 3);
     U.tubeHalo.geometry.setDrawRange(0, Math.floor(U.tubeHalo.geometry.index.count * clamp(e.draw ? dr : 1) / 3) * 3);
-    U.tube.material.opacity = fa; U.tube.material.color.set(DC.curve).multiplyScalar(1.3 + 0.4 * bp); U.tubeHalo.material.opacity = 0.13 * fa;
+    U.tube.material.opacity = fa; U.tube.material.color.set(DC.curve).multiplyScalar(1.3 + 0.1 * bp); U.tubeHalo.material.opacity = 0.13 * fa;
     U.axX.userData.set(V(-2.1, 0, -0.01), V(2.3, 0, -0.01), 0.2, 0.5 * fa * (e.axes === false ? 0 : 1)); U.axY.userData.set(V(0, -0.5, -0.01), V(0, 2.0, -0.01), 0.2, 0.5 * fa * (e.axes === false ? 0 : 1));
     // points P (a, f(a)) and Q (a + h, f(a + h)); h from the shared keys
     const a = e.a ?? A0, h = hAt(e.hk || [[0, 1.6]], t), b = a - h, ya = F(a), yb = F(b);   // Q left of P
