@@ -1,0 +1,140 @@
+{
+  "lines": [
+    {
+      "line_id": 0,
+      "korean": "Git은 내 코드의 history",
+      "english": "Git holds the history of my code",
+      "highlight_terms": [
+        "Git"
+      ]
+    },
+    {
+      "line_id": 1,
+      "korean": "GitHub, 함께 만드는 story",
+      "english": "GitHub, the story we write together",
+      "highlight_terms": [
+        "GitHub"
+      ]
+    },
+    {
+      "line_id": 2,
+      "korean": "Clone으로 복제, branch로 나눠",
+      "english": "Clone a copy, branch out",
+      "highlight_terms": [
+        "Clone",
+        "branch"
+      ]
+    },
+    {
+      "line_id": 3,
+      "korean": "Add로 stage, commit은 snapshot",
+      "english": "Add to stage, commit a snapshot",
+      "highlight_terms": [
+        "Add",
+        "stage",
+        "commit"
+      ]
+    },
+    {
+      "line_id": 4,
+      "korean": "Push로 올려, fetch로 받아",
+      "english": "Push to send, fetch to receive",
+      "highlight_terms": [
+        "Push",
+        "fetch"
+      ]
+    },
+    {
+      "line_id": 5,
+      "korean": "Pull은 받아 내 브랜치에 합쳐",
+      "english": "Pull brings changes into my branch",
+      "highlight_terms": [
+        "Pull"
+      ]
+    },
+    {
+      "line_id": 6,
+      "korean": "Pull request, 리뷰를 받고",
+      "english": "Open a pull request for review",
+      "highlight_terms": [
+        "Pull request"
+      ]
+    },
+    {
+      "line_id": 7,
+      "korean": "Conflict는 풀고 main으로",
+      "english": "Resolve the conflict, then on to main",
+      "highlight_terms": [
+        "Conflict",
+        "main"
+      ]
+    },
+    {
+      "line_id": 8,
+      "korean": "Merge commit, 두 이력을 이어",
+      "english": "A merge commit joins two histories",
+      "highlight_terms": [
+        "Merge commit"
+      ]
+    },
+    {
+      "line_id": 9,
+      "korean": "Squash, 여러 커밋을 하나로",
+      "english": "Squash many commits into one",
+      "highlight_terms": [
+        "Squash"
+      ]
+    },
+    {
+      "line_id": 10,
+      "korean": "Rebase, main 위에 다시 쌓아",
+      "english": "Rebase, replay them on main",
+      "highlight_terms": [
+        "Rebase",
+        "main"
+      ]
+    },
+    {
+      "line_id": 11,
+      "korean": "다시 쓴 커밋은 새로운 hash",
+      "english": "Rewritten commits get new hashes",
+      "highlight_terms": [
+        "hash"
+      ]
+    },
+    {
+      "line_id": 12,
+      "korean": "Issue로 할 일, Actions로 test",
+      "english": "Track tasks with Issues, test with Actions",
+      "highlight_terms": [
+        "Issue",
+        "Actions"
+      ]
+    },
+    {
+      "line_id": 13,
+      "korean": "Worktree로 작업 공간을 나눠",
+      "english": "Worktrees give us separate spaces",
+      "highlight_terms": [
+        "Worktree"
+      ]
+    },
+    {
+      "line_id": 14,
+      "korean": "Revert, 취소도 새 commit으로",
+      "english": "Revert undoes with a new commit",
+      "highlight_terms": [
+        "Revert",
+        "commit"
+      ]
+    },
+    {
+      "line_id": 15,
+      "korean": "GitHub, 함께 완성하는 story",
+      "english": "GitHub, the story we finish together",
+      "highlight_terms": [
+        "GitHub"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,490 @@
+{
+  "fps": 30,
+  "out_exclusive": true,
+  "shots": [
+    {
+      "id": 1,
+      "in_frame": 0,
+      "line_id": null,
+      "set": "Studio",
+      "frame_type": "W",
+      "members": [
+        "seol",
+        "yul",
+        "bomi",
+        "haeon"
+      ],
+      "landscape": "Slide past four isolated desks and dark stage models. S rests a hand on Enter.",
+      "portrait": "Four stacked panes, one face each",
+      "transition": "Cut on cobalt pin",
+      "out_frame": 36
+    },
+    {
+      "id": 2,
+      "in_frame": 36,
+      "line_id": 0,
+      "set": "Studio",
+      "frame_type": "C",
+      "members": [
+        "seol"
+      ],
+      "landscape": "Slow three-quarter push. Eyes follow the local history from root to tip.",
+      "portrait": "Timeline ascends along cheek margin",
+      "transition": "Match eye light",
+      "out_frame": 77
+    },
+    {
+      "id": 3,
+      "in_frame": 77,
+      "line_id": 0,
+      "set": "Studio",
+      "frame_type": "C",
+      "members": [
+        "yul"
+      ],
+      "landscape": "Reverse profile. He notices S online beside the same project and almost smiles.",
+      "portrait": "Dot above shoulder",
+      "transition": "Look left",
+      "out_frame": 106
+    },
+    {
+      "id": 4,
+      "in_frame": 106,
+      "line_id": 1,
+      "set": "Studio",
+      "frame_type": "C",
+      "members": [
+        "bomi"
+      ],
+      "landscape": "Frontal, warm screen bounce. Spot H on the shared GitHub repo.",
+      "portrait": "Repo badge above fringe",
+      "transition": "Follow gaze",
+      "out_frame": 137
+    },
+    {
+      "id": 5,
+      "in_frame": 137,
+      "line_id": 1,
+      "set": "Studio",
+      "frame_type": "C",
+      "members": [
+        "haeon"
+      ],
+      "landscape": "Turn from his own screen toward her invitation. Shared remote tip pulses.",
+      "portrait": "Glass edge down right",
+      "transition": "Match glow",
+      "out_frame": 171
+    },
+    {
+      "id": 6,
+      "in_frame": 171,
+      "line_id": 1,
+      "set": "Studio",
+      "frame_type": "C",
+      "members": [
+        "seol",
+        "yul"
+      ],
+      "landscape": "Split profiles across glass. His cursor joins hers on the model preview.",
+      "portrait": "Opposed upper and lower profiles",
+      "transition": "Expand pane",
+      "out_frame": 204
+    },
+    {
+      "id": 7,
+      "in_frame": 204,
+      "line_id": 2,
+      "set": "Studio",
+      "frame_type": "M",
+      "members": [
+        "bomi"
+      ],
+      "landscape": "Over shoulder. B clones the remote. Identical node IDs settle locally.",
+      "portrait": "Origin above local",
+      "transition": "Track tip",
+      "out_frame": 242
+    },
+    {
+      "id": 8,
+      "in_frame": 242,
+      "line_id": 2,
+      "set": "Studio",
+      "frame_type": "W",
+      "members": [
+        "bomi",
+        "haeon"
+      ],
+      "landscape": "Dolly sideways as H joins B. Two refs coincide, preview lane forks.",
+      "portrait": "Stagger faces in depth with fork below",
+      "transition": "Cut on her nod",
+      "out_frame": 289
+    },
+    {
+      "id": 9,
+      "in_frame": 289,
+      "line_id": 3,
+      "set": "Studio",
+      "frame_type": "M",
+      "members": [
+        "bomi",
+        "haeon"
+      ],
+      "landscape": "Over H to B typing. Select flash change for index. Leave notes unstaged.",
+      "portrait": "Keyboard lower middle, index above",
+      "transition": "Follow hand",
+      "out_frame": 331
+    },
+    {
+      "id": 10,
+      "in_frame": 331,
+      "line_id": 3,
+      "set": "Studio",
+      "frame_type": "I",
+      "members": [
+        "bomi"
+      ],
+      "landscape": "Oblique macro. Finger depresses key. Index becomes snapshot at 11.84. Tip advances.",
+      "portrait": "Key below snapshot",
+      "transition": "Flash on key release",
+      "out_frame": 374
+    },
+    {
+      "id": 11,
+      "in_frame": 374,
+      "line_id": 3,
+      "set": "Studio",
+      "frame_type": "W",
+      "members": [
+        "bomi",
+        "haeon"
+      ],
+      "landscape": "Side two-shot. H offers send, both hesitate, he withdraws. Committed node waits.",
+      "portrait": "Paired diagonal with small hand gap",
+      "transition": "Cut on breath",
+      "out_frame": 410
+    },
+    {
+      "id": 12,
+      "in_frame": 410,
+      "line_id": 4,
+      "set": "Studio",
+      "frame_type": "C",
+      "members": [
+        "bomi"
+      ],
+      "landscape": "She anticipates the click with a grin. Send local tip to origin.",
+      "portrait": "Upward packet beside temple",
+      "transition": "Match packet",
+      "out_frame": 447
+    },
+    {
+      "id": 13,
+      "in_frame": 447,
+      "line_id": 4,
+      "set": "Studio",
+      "frame_type": "C",
+      "members": [
+        "haeon"
+      ],
+      "landscape": "Receive the tip in reflection. Only origin/feature moves.",
+      "portrait": "Downward arrow stops above HEAD",
+      "transition": "Hold axis",
+      "out_frame": 470
+    },
+    {
+      "id": 14,
+      "in_frame": 470,
+      "line_id": 5,
+      "set": "Studio",
+      "frame_type": "M",
+      "members": [
+        "haeon"
+      ],
+      "landscape": "High shoulder. Pull refreshes tracking then fast-forwards current feature on 합쳐.",
+      "portrait": "Stack two labels beside rail",
+      "transition": "Tracking line becomes card",
+      "out_frame": 518
+    },
+    {
+      "id": 15,
+      "in_frame": 518,
+      "line_id": 6,
+      "set": "Lounge",
+      "frame_type": "W",
+      "members": [
+        "seol",
+        "yul"
+      ],
+      "landscape": "Eye-level slide. Y presents feature → main. S reads, comments, looks up. Y looks down.",
+      "portrait": "Offset profiles either side of narrow diff",
+      "transition": "Snap to same line",
+      "out_frame": 565
+    },
+    {
+      "id": 16,
+      "in_frame": 565,
+      "line_id": 7,
+      "set": "Lounge",
+      "frame_type": "C",
+      "members": [
+        "seol"
+      ],
+      "landscape": "Her gaze stops. Two tint values clash. Select gradient at 풀고.",
+      "portrait": "Strip below chin above captions",
+      "transition": "Follow amber cursor",
+      "out_frame": 592
+    },
+    {
+      "id": 17,
+      "in_frame": 592,
+      "line_id": 7,
+      "set": "Lounge",
+      "frame_type": "C",
+      "members": [
+        "yul"
+      ],
+      "landscape": "Release jaw, nod. Staged resolution clears block. Target main stays pending.",
+      "portrait": "Resolved tick over shoulder",
+      "transition": "Panel edge becomes rail",
+      "out_frame": 614
+    },
+    {
+      "id": 18,
+      "in_frame": 614,
+      "line_id": 8,
+      "set": "Bridge",
+      "frame_type": "W",
+      "members": [
+        "seol",
+        "yul"
+      ],
+      "landscape": "Locked side view, one tread apart, eyes meet. Two lit rails terminate at M.",
+      "portrait": "Stack eyes diagonally, M between",
+      "transition": "Freeze fork in glass",
+      "out_frame": 658
+    },
+    {
+      "id": 19,
+      "in_frame": 658,
+      "line_id": 9,
+      "set": "Bridge",
+      "frame_type": "M",
+      "members": [
+        "bomi"
+      ],
+      "landscape": "Three-quarter. B pinches air once. Squash preview folds three patches into Q.",
+      "portrait": "Originals above one new node",
+      "transition": "Reset fork",
+      "out_frame": 705
+    },
+    {
+      "id": 20,
+      "in_frame": 705,
+      "line_id": 10,
+      "set": "Bridge",
+      "frame_type": "C",
+      "members": [
+        "haeon"
+      ],
+      "landscape": "Profile track up. H follows replay of three changes onto main with his eyes.",
+      "portrait": "Vertical base and rising copies",
+      "transition": "Punch into IDs",
+      "out_frame": 754
+    },
+    {
+      "id": 21,
+      "in_frame": 754,
+      "line_id": 11,
+      "set": "Bridge",
+      "frame_type": "I",
+      "members": [
+        "haeon"
+      ],
+      "landscape": "Hand edge falls away. Align old and new short IDs. Hold through hash.",
+      "portrait": "Three large paired rows",
+      "transition": "Glass border opens",
+      "out_frame": 799
+    },
+    {
+      "id": 22,
+      "in_frame": 799,
+      "line_id": 12,
+      "set": "Stage",
+      "frame_type": "C",
+      "members": [
+        "bomi"
+      ],
+      "landscape": "Warm close. B sends issue about excessive flash to Y.",
+      "portrait": "Issue above shoulder",
+      "transition": "Eyeline right",
+      "out_frame": 835
+    },
+    {
+      "id": 23,
+      "in_frame": 835,
+      "line_id": 12,
+      "set": "Stage",
+      "frame_type": "C",
+      "members": [
+        "yul"
+      ],
+      "landscape": "Tilt from card to eyes. Accept task and trigger a test run on push.",
+      "portrait": "Run icon below face",
+      "transition": "Pass moving light",
+      "out_frame": 853
+    },
+    {
+      "id": 24,
+      "in_frame": 853,
+      "line_id": 12,
+      "set": "Stage",
+      "frame_type": "M",
+      "members": [
+        "haeon",
+        "seol"
+      ],
+      "landscape": "Over S to H. He follows Actions jobs. Both see test pass at 29.38.",
+      "portrait": "Faces staggered behind single check",
+      "transition": "Split on tick",
+      "out_frame": 897
+    },
+    {
+      "id": 25,
+      "in_frame": 897,
+      "line_id": 13,
+      "set": "Stage",
+      "frame_type": "W",
+      "members": [
+        "seol",
+        "yul",
+        "bomi",
+        "haeon"
+      ],
+      "landscape": "Crane gently down to eye height. Two pairs flank linked desks, demo and fix worktrees.",
+      "portrait": "Upper and lower desk views linked by one repo",
+      "transition": "Follow S",
+      "out_frame": 939
+    },
+    {
+      "id": 26,
+      "in_frame": 939,
+      "line_id": 13,
+      "set": "Stage",
+      "frame_type": "C",
+      "members": [
+        "seol"
+      ],
+      "landscape": "Turn from clean demo to H. Working files stay independent.",
+      "portrait": "Demo badge by ear",
+      "transition": "Match turn",
+      "out_frame": 969
+    },
+    {
+      "id": 27,
+      "in_frame": 969,
+      "line_id": 13,
+      "set": "Stage",
+      "frame_type": "C",
+      "members": [
+        "haeon"
+      ],
+      "landscape": "Return her nod as fix directory changes alone. Step inward.",
+      "portrait": "Fix badge opposite",
+      "transition": "White bloom recedes",
+      "out_frame": 998
+    },
+    {
+      "id": 28,
+      "in_frame": 998,
+      "line_id": 14,
+      "set": "Stage",
+      "frame_type": "M",
+      "members": [
+        "yul"
+      ],
+      "landscape": "Shoulder view. Y selects earlier flash commit for revert on main.",
+      "portrait": "Keep target ring over wrist",
+      "transition": "Cut along rail",
+      "out_frame": 1043
+    },
+    {
+      "id": 29,
+      "in_frame": 1043,
+      "line_id": 14,
+      "set": "Stage",
+      "frame_type": "C",
+      "members": [
+        "bomi"
+      ],
+      "landscape": "Catch warm light as inverse node appends. Old flash node stays visible.",
+      "portrait": "Two nodes beside face",
+      "transition": "Smile across group",
+      "out_frame": 1094
+    },
+    {
+      "id": 30,
+      "in_frame": 1094,
+      "line_id": 15,
+      "set": "Stage",
+      "frame_type": "C",
+      "members": [
+        "yul"
+      ],
+      "landscape": "Quarter turn to B. Updated main arrives on GitHub.",
+      "portrait": "Remote pin high right",
+      "transition": "Pan with gaze",
+      "out_frame": 1124
+    },
+    {
+      "id": 31,
+      "in_frame": 1124,
+      "line_id": 15,
+      "set": "Stage",
+      "frame_type": "M",
+      "members": [
+        "seol",
+        "yul",
+        "bomi",
+        "haeon"
+      ],
+      "landscape": "Both pairs take last half-step inward, shoulders clear. Four presence lights surround main.",
+      "portrait": "Two offset rows, no hidden chins",
+      "transition": "Settle on story",
+      "out_frame": 1165
+    },
+    {
+      "id": 32,
+      "in_frame": 1165,
+      "line_id": 15,
+      "set": "Stage",
+      "frame_type": "W",
+      "members": [
+        "seol",
+        "yul",
+        "bomi",
+        "haeon"
+      ],
+      "landscape": "Level hero push. Four look to lens. Stage repeats the model gradient, graph intact.",
+      "portrait": "Compact diamond, top rail above heads",
+      "transition": "Hold through vocal decay",
+      "out_frame": 1200
+    },
+    {
+      "id": 33,
+      "in_frame": 1200,
+      "line_id": null,
+      "set": "Stage",
+      "frame_type": "M",
+      "members": [
+        "seol",
+        "yul",
+        "bomi",
+        "haeon"
+      ],
+      "landscape": "Pull through model glass to four reflections, shared exhale. Dim to one steady tip.",
+      "portrait": "Reflections in two rows around miniature",
+      "transition": "Fade to black",
+      "out_frame": 1296
+    }
+  ]
+}
