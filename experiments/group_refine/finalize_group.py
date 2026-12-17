@@ -79,6 +79,23 @@ def finalize(cid):
     return reps
 
 
+def finalize_file(cid, src, dst):
+    """apply the final look to ONE pre-final VRM (used by tools/idolforge/wardrobe_v2.py for new outfits;
+    the approved outfits keep using finalize() above). src must not be final; dst may equal src."""
+    M = MEMBERS[cid]
+    R = copy.deepcopy(json.load(open(os.path.join(HERE, "recipes.json")))["variants"][M["recipe"]])
+    t = GLB(src).j["extensions"]["VRM"]["meta"]["title"]
+    assert "final" not in t.lower(), f"{src} is already final"
+    R["base"] = src
+    R["hair"]["donor"] = M["donor"]
+    R["hair"]["remove"] = M["remove"]
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp_out = os.path.join(tmp, os.path.basename(dst))
+        rep = build.make(R, tmp_out, t.replace("(STEM POP)", "(STEM POP) final"), vid=f"{cid}_final")
+        shutil.move(tmp_out, dst)
+    return {"recipe": M["recipe"], "hair": rep.get("hair")}
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--only")
