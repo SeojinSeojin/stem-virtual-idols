@@ -462,6 +462,7 @@ export class Choreo {
     }
     const out = { ...up, root: low.root, rootY: low.rootY, yaw: low.yaw, feet: low.feet,
       hipY: (up.hipY || 0) - 0.04 - low.drop, hipX: low.hipX + (up.hipX || 0) };
+    if (s.lie) { out.lie = true; if (s.lieLift !== undefined) out.lieLift = s.lieLift; }
     // seated segments (seg.sit = seat height above the ground): the plan root is the seat, the feet slide
     // forward and the hips drop onto the seat; eased in/out unless the neighbouring segment also sits
     if (s.sit !== undefined) {
@@ -487,7 +488,7 @@ const DEFAULT_FACE = {
   recover: [[0, 'flustered'], [0.5, 'laugh'], [1.1, 'shy']], react: 'warm', balance: [[0, 'surprised'], [0.9, 'relieved']],
   boardWow: [[0, 'surprised'], [0.9, 'amazed']], boardCheer: 'excited', hwaiting: [[0, 'curious'], [0.5, 'determined']], boardNod: [[0, 'thoughtful'], [0.8, 'proud']], groove8: 'smile', rlexplore8: [[0, 'curious'], [1.6, 'determined'], [2.5, 'bright']], rlreturn8: [[0, 'determined'], [2.0, 'excited']], victory4: 'laugh', wave8: 'smile', sway8: 'soft',
   updown8: [[0, 'bright'], [1.6, 'cool'], [2.6, 'playful']], count: 'bright', angleArm: 'proud', trace: 'smile', present: 'smile', sinUp: [[0, 'determined'], [0.4, 'excited']], cosDown: [[0, 'cool'], [1.0, 'soft']],
-  handTo: 'tender', span: 'soft', heart: 'bashful', slope: 'smile', reachTo: 'longing', hug: 'tender', held: 'bashful',
+  handTo: 'tender', span: 'soft', heart: 'bashful', slope: 'smile', reachTo: 'longing', hug: 'tender', held: 'bashful', lieReach: 'tender',
 };
 function evalMove(s, c, ch) {
   const R = ROUTINES[s.move];
@@ -851,14 +852,45 @@ const duetMoves = {
       hl = H3(M(REST_R), loc('leftUpperArm', tgt(1, (s.hy ?? 0.1) + 0.05)), k);
     }
     const tl = s.tilt ?? 0.16;
-    const p = P({ hr, hl, pr: M(POLE.out), pl: POLE.out, hsR: HS.soft, hsL: HS.soft, spine: [0.05 * k, 0, 0], chest: [0.06 * k, 0, 0], head: [0.05 * k, -tl * 0.6 * k, tl * k], wrist: 0.1, expr: s.expr || { happy: 0.4 } });
+    // seg.nuzzle [[lt, 0..1]]: the cheek rubs slowly against hers (small head yaw / roll sway, ~1.3 s period)
+    const nz = s.nuzzle ? keyVal(s.nuzzle, c.lt) : 0, ph = Math.sin(c.lt * Math.PI * 2 / 1.3);
+    const p = P({ hr, hl, pr: M(POLE.out), pl: POLE.out, hsR: HS.soft, hsL: HS.soft, spine: [(s.lean ?? 0.05) * k, 0, 0], chest: [(s.lean ?? 0.06) * k, 0, 0],
+      head: [0.05 * k, -tl * 0.6 * k + 0.12 * nz * ph, tl * k + 0.06 * nz * ph], wrist: 0.1, expr: s.expr || { happy: 0.4 } });
     return addG(p, groove(c, s.groove ?? 0.05));
   },
   // being held from behind: both hands rest over the hugger's hands in front of my waist
+  // seg.stroke {with, side 'R'|'L', keys}: that hand strokes her forearm (wrapped around my waist) and my head leans into her cheek
   held: (c) => {
-    const k = keyVal(c.seg.keys || [[0, 0], [0.7, 1]], c.lt);
-    const p = P({ hr: H3(REST_R, [0.18, -0.66, 0.36], k), hl: H3(M(REST_R), [-0.18, -0.6, 0.36], k), pr: M(POLE.down), pl: POLE.down, hsR: HS.soft, hsL: HS.soft, head: [0.03, 0, 0], wrist: 0.1, expr: c.seg.expr || { happy: 0.4 } });
+    const s = c.seg, k = keyVal(s.keys || [[0, 0], [0.7, 1]], c.lt);
+    let hr = H3(REST_R, [0.18, -0.66, 0.36], k), hl = H3(M(REST_R), [-0.18, -0.6, 0.36], k), pr = M(POLE.down), pl = POLE.down, head = [0.03, 0, 0];
+    const st = s.stroke, partner = st && c.idols && c.idols[st.with];
+    if (partner) {
+      const me = c.idol, V3 = THREE.Vector3, ks = keyVal(st.keys || [[0, 1]], c.lt), R_ = (st.side || 'R') === 'R';
+      // stroke along her forearm that is wrapped around my waist (same side as my hand), back and forth (~1.6 s)
+      const pS = R_ ? 'right' : 'left', a0 = partner.b(pS + 'LowerArm').getWorldPosition(new V3()), a1 = partner.b(pS + 'Hand').getWorldPosition(new V3());
+      const u = 0.45 + 0.3 * Math.sin(c.lt * Math.PI * 2 / 1.6), fw = new V3(0, 0, 1).applyQuaternion(me.root.quaternion);
+      const tgt = a0.lerp(a1, u).addScaledVector(fw, 0.035).add(new V3(0, 0.03, 0));
+      const sh = me.b(R_ ? 'rightUpperArm' : 'leftUpperArm').getWorldPosition(new V3());
+      const d = tgt.sub(sh).applyQuaternion(me.root.quaternion.clone().invert()); const n = Math.min(0.95, d.length() / me.armLen); d.normalize().multiplyScalar(n);
+      if (R_) { hr = H3(hr, [d.x, d.y, d.z], ks); pr = H3(pr, M(POLE.out), ks); } else { hl = H3(hl, [d.x, d.y, d.z], ks); pl = H3(pl, POLE.out, ks); }
+      head = [0.03, (R_ ? -1 : 1) * 0.2 * ks, (R_ ? -1 : 1) * 0.16 * ks];   // lean the head back into her cheek
+    }
+    const p = P({ hr, hl, pr, pl, hsR: HS.soft, hsL: HS.soft, head, wrist: 0.1, expr: s.expr || { happy: 0.4 } });
     return addG(p, groove(c, c.seg.groove ?? 0.05));
+  },
+  // lying on the back (seg.lie) beside seg.with: the near arm reaches out across the floor toward her, lifted a little,
+  // the other hand rests on the waist. Side found from the root positions (local x is unchanged by the lie rotation).
+  // seg.keys [[lt, 0..1]] = how far the arm reaches (1 = full stretch, fingertips meet at ~0.75 m between shoulders).
+  lieReach: (c) => {
+    const s = c.seg, me = c.idol, partner = c.idols && c.idols[s.with];
+    const k = keyVal(s.keys || [[0, 0.3], [1, 1]], c.lt);
+    let sgn = 1;
+    if (partner) { const dx = partner.root.position.x - me.root.position.x, dz = partner.root.position.z - me.root.position.z, y = c.low ? c.low.yaw : 0;
+      sgn = (dx * Math.cos(y) - dz * Math.sin(y)) >= 0 ? 1 : -1; }
+    const L_ = sgn > 0, reach = [sgn * (0.76 + 0.2 * k), -0.2 + 0.05 * k, 0.1 + 0.1 * k], rest = [-sgn * 0.3, -0.85, -0.02];   // the other arm lies on the floor along her side
+    const p = P({ hl: L_ ? reach : rest, hr: L_ ? rest : reach, pl: POLE.down, pr: M(POLE.down),
+      hsL: L_ ? (k > 0.95 ? HS.soft : HS.relax) : HS.relax, hsR: L_ ? HS.relax : (k > 0.95 ? HS.soft : HS.relax), wrist: 0.12, expr: s.expr || { happy: 0.4 } });
+    return p;
   },
   // two hands show a gap: seg.axis 'x' (Δx: hands side by side) | 'y' (Δy: one above the other) | 'pts' (two index
   // fingers = two points); seg.gap [[lt, g]] in arm lengths (0.05 .. 0.9); seg.h hand height (arm lengths, -0.2)

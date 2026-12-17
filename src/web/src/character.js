@@ -312,7 +312,25 @@ export class Idol {
       if (pose.look) { this.vrm.lookAt.target = pose.look; this.vrm.lookAt.autoUpdate = true; }
       else this.vrm.lookAt.target = null;
     }
-    if (jumped && this.vrm.springBoneManager) { this.vrm.scene.updateMatrixWorld(true); this.vrm.springBoneManager.reset(); } // cut/teleport: no skirt whip
+    // lying on the back (pose.lie, Differentiate Me "변화하는 너의 그 순간까지"): the pose is solved standing, then the whole
+    // body is laid down rigidly about the root (front up, head toward the old -forward), lifted so the back rests on the floor.
+    // Spring gravity follows the body (toward the feet) so the skirt stays along the legs (Q1); hair falls mostly toward the floor.
+    const lie = !!pose.lie;
+    if (lie) {
+      r.quaternion.setFromEuler(new THREE.Euler(0, pose.yaw, 0)).multiply(new THREE.Quaternion().setFromAxisAngle(V(1, 0, 0), -Math.PI / 2));
+      r.position.y = (pose.rootY || 0) + (pose.lieLift ?? 0.13);
+      r.updateMatrixWorld(true);
+    }
+    const sbm = this.vrm.springBoneManager;
+    if (sbm && (lie || this._lieG)) {
+      if (!this._lieG) { this._lieG = new Map(); for (const j of sbm.joints) { const g0 = j.settings.gravityDir.clone(); j.settings.gravityDir = g0.clone(); this._lieG.set(j, g0); } }   // joints of a group share one vector: give each its own
+      const down = V(0, -1, 0).applyQuaternion(r.quaternion).normalize(), hairDown = V(0, -1, 0).add(down.clone().multiplyScalar(0.35)).normalize();
+      // hair spreads toward the floor (mostly world down); everything else (skirt, ribbons) keeps body gravity
+      for (const [j, g0] of this._lieG) j.settings.gravityDir.copy(lie ? (/hair/i.test(j.bone.name) ? hairDown : down) : g0);
+      if (!lie) this._lieG = null;
+    }
+    const lieJump = lie !== !!this._wasLie; this._wasLie = lie;
+    if ((jumped || lieJump) && sbm) { this.vrm.scene.updateMatrixWorld(true); sbm.reset(); } // cut/teleport: no skirt whip
     this.vrm.update(dt);
     this.face.update(pose.expr, swapped ? 1 : dt); // after vrm.update so the presets cannot overwrite the morphs
   }

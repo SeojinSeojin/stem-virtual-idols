@@ -331,7 +331,14 @@ function shotCamera(shot, t) {
   for (const idol of Object.values(S.idols)) {
     const r = idol.root.position;
     const hd = Math.hypot(pos.x - r.x, pos.z - r.z);
-    const floor = hd < 5 ? 1.15 : hd < 9 ? 0.95 : -99; // never below hip/waist height near a performer
+    let floor = hd < 5 ? 1.15 : hd < 9 ? 0.95 : -99; // never below hip/waist height near a performer
+    // a performer lying on her back (Differentiate Me line 14): a low camera is allowed only on the head side of her chest
+    // (face-level close-ups), never level with or beyond her hips toward the feet
+    if (idol._wasLie && floor > 0) {
+      const hip = idol.b('hips').getWorldPosition(V()), head = idol.b('head').getWorldPosition(V());
+      const ax = V(head.x - hip.x, 0, head.z - hip.z).normalize();
+      if ((pos.x - hip.x) * ax.x + (pos.z - hip.z) * ax.z > 0.42) floor = 0.12;
+    }
     if (pos.y < r.y + floor) { pos.y = r.y + floor; S.qa.camClamped++; }
   }
   S.camera.fov = fov; S.camera.aspect = S.W / S.H; S.camera.updateProjectionMatrix();

@@ -14,8 +14,8 @@ FONT = "assets/fonts/Pretendard-ExtraBold.otf"
 ROSE, BLUE, GOLD, WHITE = (255, 156, 203), (143, 208, 255), (255, 215, 122), (255, 255, 255)
 THUMBS = [  # (still time, lines [(text, colour)], text block anchor 'bottom'|'top')
     ("23.30", [("두 점이 가까워질수록", WHITE), ("미분계수", GOLD)], "bottom"),
-    ("44.50", [("할선에서", ROSE), ("접선으로", GOLD)], "top-right"),
-    ("51.50", [("Differentiate me", WHITE), ("순간의 변화율", GOLD)], "bottom"),
+    ("31.50", [("Chain rule", BLUE), ("너 안의 나", ROSE)], "top-right"),
+    ("46.75", [("Differentiate me", WHITE), ("순간의 변화율", GOLD)], "bottom"),
 ]
 
 

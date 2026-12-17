@@ -158,8 +158,8 @@ function heroCurve() {
 
 export function buildDeriv(W) {
   const r = rng(5150), S = W.sets;
-  Object.assign(W.envMap, { dv_terrace: 'garden', dv_stairs: 'garden', dv_hall: 'white', dv_garden: 'garden', dv_stage: 'garden', dv_class: 'white' });
-  Object.assign(W.bloomMap, { dv_terrace: 0.95, dv_stairs: 1.0, dv_hall: 1.35, dv_garden: 0.92, dv_stage: 0.92, dv_class: 1.1 });
+  Object.assign(W.envMap, { dv_terrace: 'garden', dv_stairs: 'garden', dv_hall: 'white', dv_garden: 'garden', dv_stage: 'garden', dv_class: 'white', dv_paper: 'white' });
+  Object.assign(W.bloomMap, { dv_terrace: 0.95, dv_stairs: 1.0, dv_hall: 1.35, dv_garden: 0.92, dv_stage: 0.92, dv_class: 1.1, dv_paper: 0.6 });
   W.floorMap = {};   // no mirror floors anywhere (Q1: a planar reflector shows the underside of skirts)
 
   // ================= dv_terrace: twilight graph terrace =================
@@ -320,6 +320,53 @@ export function buildDeriv(W) {
     const pP = halo(DC.P, 0.5, 0.6); pP.position.set(X(0), Y(0) + 0.03, R0.zc + R0.zHalf + 0.02); g.add(pP); W.dvRidgeP = pP;
   }
 
+  // ================= dv_paper: giant graph paper (owner 2026-12-16: the opening on graph paper with x and y axes;
+  // line 14 lying on it). Cream paper, blue grid (10 cm / 50 cm / 1 m), ink axes with arrows, ticks and numbers on
+  // the floor and on a tall back wall, the MV curve drawn on the wall in pencil-blue. Lit material (takes the mood).
+  {
+    const g = (S.dv_paper = new THREE.Group());
+    const tile = textTex('dvpaper|1', 1024, 1024, (c) => {
+      c.fillStyle = '#fbf8f1'; c.fillRect(0, 0, 1024, 1024);
+      for (let i = 0; i <= 10; i++) { const x = Math.round(i * 102.4); const major = i % 10 === 0, mid = i % 5 === 0;
+        c.strokeStyle = major ? 'rgba(84,132,206,0.95)' : mid ? 'rgba(110,156,222,0.75)' : 'rgba(140,182,232,0.55)'; c.lineWidth = major ? 7 : mid ? 4.5 : 2.4;
+        c.beginPath(); c.moveTo(x, 0); c.lineTo(x, 1024); c.stroke(); c.beginPath(); c.moveTo(0, x); c.lineTo(1024, x); c.stroke(); }
+    });
+    const mkPaper = (w, h) => { const t = tile.clone(); t.needsUpdate = true; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(w, h); t.anisotropy = 8; t.colorSpace = THREE.SRGBColorSpace;
+      return new THREE.MeshStandardMaterial({ map: t, roughness: 0.92, metalness: 0.0 }); };
+    const fl = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), mkPaper(40, 40)); fl.rotation.x = -Math.PI / 2; fl.position.set(0, 0, 0); fl.receiveShadow = true; g.add(fl);
+    const WZ = -7, wall = new THREE.Mesh(new THREE.PlaneGeometry(44, 18), mkPaper(44, 18)); wall.position.set(0, 9 - 0.0, WZ); g.add(wall);
+    const ink = new THREE.MeshBasicMaterial({ color: '#2b3566' }), inkD = new THREE.MeshBasicMaterial({ color: '#2b3566', side: THREE.DoubleSide });
+    const inkLabel = (text, h, italic = true) => {
+      const px = 150, Wt = Math.max(200, Math.ceil(text.length * px * 0.66 + 60)), Ht = 200;
+      const tex = textTex(`dvink|${text}|${italic}`, Wt, Ht, (c) => { c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = `${italic ? 'italic ' : ''}700 ${px}px ${MFONT}`; c.fillStyle = '#2b3566'; c.fillText(text, Wt / 2, Ht / 2); });
+      return new THREE.Mesh(new THREE.PlaneGeometry(h * Wt / Ht, h), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false }));
+    };
+    // wall axes: x axis at height YA, y axis at x = 0, unit 1 m
+    const YA = 1.0, wz = WZ + 0.01;
+    const bar = (w, h, x, y, z) => at(new THREE.Mesh(new THREE.PlaneGeometry(w, h), ink), x, y, z);
+    g.add(bar(36, 0.05, 0, YA, wz)); g.add(bar(0.05, 15, 0, 7.5, wz));
+    const arrow = (x, y, rot) => { const sh = new THREE.Shape(); sh.moveTo(0, 0.22); sh.lineTo(-0.13, -0.08); sh.lineTo(0.13, -0.08); sh.closePath(); const m = new THREE.Mesh(new THREE.ShapeGeometry(sh), inkD); m.position.set(x, y, wz + 0.002); m.rotation.z = rot; return m; };
+    g.add(arrow(18, YA, -Math.PI / 2)); g.add(arrow(0, 15, 0));
+    for (let i = -16; i <= 16; i++) { if (!i) continue; g.add(bar(0.035, 0.22, i, YA, wz + 0.001)); if (Math.abs(i) <= 9) g.add(at(inkLabel(String(i), 0.32, false), i, YA - 0.34, wz + 0.003)); }
+    for (let j = 1; j <= 13; j++) { g.add(bar(0.22, 0.035, 0, YA + j, wz + 0.001)); if (j <= 9) g.add(at(inkLabel(String(j), 0.32, false), -0.32, YA + j, wz + 0.003)); }
+    g.add(at(inkLabel('x', 0.55), 18.2, YA - 0.45, wz + 0.003)); g.add(at(inkLabel('y', 0.55), 0.45, 15.0, wz + 0.003)); g.add(at(inkLabel('O', 0.42), -0.32, YA - 0.36, wz + 0.003));
+    // y = f(x) on the wall (2 m per unit, so the hill and valley read from the members' distance), pencil blue line
+    const pts = []; for (let u = -2.6; u <= 2.6; u += 0.02) pts.push(V(u * 2, YA + (-(u ** 3) / 3 + u + 1) * 2, wz + 0.004));
+    const fc = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 400, 0.035, 6, false), new THREE.MeshBasicMaterial({ color: '#c0507e' })); g.add(fc);
+    g.add(at(inkLabel('y = f(x)', 0.5), 6.4, YA - 1.7, wz + 0.003));
+    // floor axes: x axis along world x at z = ZA, y axis along z at x = 0 (ink tapes lying on the paper)
+    const ZA = -1.6, fy = 0.003;
+    const tape = (w, d, x, z) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), ink); m.rotation.x = -Math.PI / 2; m.position.set(x, fy, z); return m; };
+    g.add(tape(36, 0.05, 0, ZA)); g.add(tape(0.05, 22, 0, ZA + 9));
+    for (let i = -12; i <= 12; i++) if (i) g.add(tape(0.035, 0.22, i, ZA));
+    for (let j = -8; j <= 12; j++) if (j) g.add(tape(0.22, 0.035, 0, ZA + j));
+    const flat = (m, x, z, rz = 0) => { m.rotation.set(-Math.PI / 2, 0, rz); m.position.set(x, fy + 0.001, z); return m; };
+    g.add(flat(inkLabel('x', 0.5), 12.4, ZA + 0.4)); g.add(flat(inkLabel('O', 0.4), -0.3, ZA + 0.32));
+    for (let i = -6; i <= 6; i++) if (i) g.add(flat(inkLabel(String(i), 0.3, false), i, ZA + 0.34));
+    // a few soft pastel motes and a warm light so the paper is not flat
+    const pl = new THREE.PointLight('#ffd9e8', 6, 14, 1.6); pl.position.set(-3, 4.5, 3); g.add(pl);
+  }
+
   // ================= dv_class: sunset classroom with a chalk blackboard =================
   {
     const g = (S.dv_class = new THREE.Group());
@@ -456,10 +503,10 @@ export function buildDeriv(W) {
       const be = sw.evAt('board', t)[0], B = W.dvBoard, key = be ? `${be.t0}|${Math.round(t * 30)}` : 'blank';
       if (key !== B.key) {
         B.key = key; const c = B.ctx, Wc = B.cv.width, Hc = B.cv.height;
-        const gr = c.createRadialGradient(Wc * 0.5, Hc * 0.45, Hc * 0.2, Wc * 0.5, Hc * 0.5, Wc * 0.7); gr.addColorStop(0, '#2f5246'); gr.addColorStop(1, '#1c342c');
+        const gr = c.createRadialGradient(Wc * 0.5, Hc * 0.45, Hc * 0.2, Wc * 0.5, Hc * 0.5, Wc * 0.7); gr.addColorStop(0, '#1a3029'); gr.addColorStop(1, '#0e1c18');   // owner: darker board so the chalk reads
         c.globalAlpha = 1; c.filter = 'none'; c.fillStyle = gr; c.fillRect(0, 0, Wc, Hc);
-        c.fillStyle = 'rgba(255,255,255,0.035)'; for (let i = 0; i < 9; i++) c.fillRect(Wc * (0.08 + 0.1 * i), Hc * (0.15 + 0.07 * (i % 3)), Wc * 0.12, Hc * 0.05);   // eraser smudges
-        if (be && be.card) { c.save(); c.globalAlpha = 0.95 * Math.min(1, (t - be.t0) / 0.4); drawCardOn(c, Wc, Hc, t, { t0: be.t0, t1: be.t1, ...be.card }); c.restore(); }
+        c.fillStyle = 'rgba(255,255,255,0.025)'; for (let i = 0; i < 9; i++) c.fillRect(Wc * (0.08 + 0.1 * i), Hc * (0.15 + 0.07 * (i % 3)), Wc * 0.12, Hc * 0.05);   // eraser smudges
+        if (be && be.card) { c.save(); c.globalAlpha = Math.min(1, (t - be.t0) / 0.4); drawCardOn(c, Wc, Hc, t, { t0: be.t0, t1: be.t1, ...be.card }); c.restore(); }
         B.tex.needsUpdate = true;
       }
     }
