@@ -42,6 +42,12 @@ export const FACES = {
   bright: { brwJoy: 0.35, eyeWide: 0.12, mthFun: 0.55, sparkle: 1.0, tilt: [0, 0, 0.14] }, // ending fairy: bright eyes, no wink
   cool: { brwFun: 0.25, brwAngry: 0.1, eyeJoy: 0.2, mthFun: 0.35, tilt: [-0.03, 0, -0.06] },
   warm: { brwFun: 0.4, eyeJoy: 0.3, mthFun: 0.58 },                            // eye-contact smile toward a member
+  // Differentiate Me (duet intimacy). Small, soft values: shyness reads from the lowered gaze and head tilt.
+  bashful: { brwSad: 0.36, eyeJoy: 0.4, mthFun: 0.38, tilt: [0.12, 0, 0.1] },  // eyes lowered, small embarrassed smile
+  tender: { brwFun: 0.3, brwSad: 0.12, eyeJoy: 0.22, mthFun: 0.4 },           // quiet affection, eyes open on the partner
+  longing: { brwSad: 0.4, brwUp: 0.12, eyeJoy: 0.08, mthFun: 0.12, mthDown: 0.05 }, // wistful, a little hesitant
+  breath: { brwUp: 0.22, eyeWide: 0.1, mthA: 0.1, mthO: 0.05, tilt: [-0.03, 0, 0] }, // soft inhale before meeting the gaze
+  flutter: { brwUp: 0.3, brwFun: 0.2, eyeWide: 0.16, mthFun: 0.35, sparkle: 0.45 },  // surprised closeness, then a smile
 };
 
 // expand a named face (or a timeline [[t, name], ...] evaluated at local time lt) into channels + tilt

@@ -1,0 +1,14 @@
+{
+ "note": "Curated musical event timeline for Differentiate Me (미분계수). Measured from the Demucs stems at 0.05 s resolution (instrumental RMS, <150 Hz low band, >4 kHz highs, vocal RMS) plus events.py candidates and the forced alignment. 89.1 BPM (beat 0.673 s, bar 2.69 s; downbeat phase reliability is low, z 1.31). Interpretations are the agent's creative judgment.",
+ "events": [
+  {"t": 0.0, "end": 2.1, "type": "intro", "intensity": 0.25, "note": "soft instrumental pickup, kick on ~2.0"},
+  {"t": 2.12, "end": 16.0, "type": "hook", "intensity": 0.4, "note": "sparse hook, vocal forward; low band thins to ~0.05 over 13.0-15.6 (hush under 'Differentiate me')"},
+  {"t": 16.28, "end": 36.2, "type": "verse", "intensity": 0.5, "note": "melodic rap verse, kick most beats"},
+  {"t": 36.2, "end": 37.35, "type": "pause", "intensity": 1.0, "note": "FULL INSTRUMENTAL STOP: '기울기는 영' sung a cappella (slope = 0 freeze)"},
+  {"t": 37.38, "type": "drop", "intensity": 0.75, "note": "final hook enters, fuller than the first hook (bar RMS 0.41-0.49 vs 0.26-0.34)"},
+  {"t": 38.75, "type": "accent", "note": "events.py entrance candidate (+0.46)"},
+  {"t": 41.47, "type": "accent", "note": "entrance candidate (+0.26), under '할선에서 접선으로'"},
+  {"t": 50.75, "end": 52.45, "type": "pause", "intensity": 1.0, "note": "SECOND FULL STOP: the last '변화율' held a cappella"},
+  {"t": 52.5, "end": 59.75, "type": "outro", "intensity": 0.6, "note": "instrumental outro (no vocal), hits at 52.5 and 55.2, decays to near silence by 59.75; file ends 60.0"}
+ ]
+}

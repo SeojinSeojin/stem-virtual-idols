@@ -408,7 +408,7 @@ export class FootPlan {
         pos = [lerp(e.from[0], e.to[0], su), lerp(e.from[1], e.to[1], su)];
         lift = Math.sin(u * Math.PI) * e.lift;
         pitch = Math.sin(u * Math.PI) * 0.35;
-        return { pos, lift, pitch, swing: u };
+        return { pos, lift, pitch, swing: u, from: e.from, to: e.to };
       }
       last = e;
     }

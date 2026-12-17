@@ -142,6 +142,7 @@ async function init(cfg) {
   // song-specific worlds (Next Token / Gradient Descent): sets, fixtures, hand-carried words; ground 'sw'
   S.songWorld = new SongWorld(S.scene, S.sb);
   S.grounds.sw = (x, z) => S.songWorld.groundAt(x, z);
+  S.grounds.stairs = (x, z) => S.songWorld.stairsAt(x, z);   // set-independent staircase height (Differentiate Me)
   // cast
   // cast + wardrobe: one Idol per (member, outfit) with identical choreography; dressAt(t) shows the active
   // one. Outfit changes (song cast.json "wardrobe") must land on a shot cut, so a costume never pops mid-shot.
@@ -363,7 +364,7 @@ function scienceState(t) {
 function poseAll(t, dt) {
   const cue = cueAt(t);
   const sing = singers(t, cue);
-  const ctx = { E: energy(t), portrait: S.layout === 'portrait' };
+  const ctx = { E: energy(t), portrait: S.layout === 'portrait', idols: S.idols };
   for (const [id, idol] of Object.entries(S.idols)) {
     const pose = idol.choreo.pose(t, ctx);
     const blink = idol.blinkAt(t);

@@ -13,6 +13,8 @@ import { buildNT } from './props_nt.js';
 import { buildGD } from './props_gd.js';
 import { buildRL } from './props_rl.js';
 import { buildTrig } from './props_trig.js';
+import { buildDeriv, stairHeight } from './props_deriv.js';
+import { drawDerivCards } from './hud_deriv.js';
 import { NT_PANELS } from './hud_nt.js';
 import { GD_PANELS } from './hud_gd.js';
 import { RL_PANELS } from './hud_rl.js';
@@ -147,6 +149,7 @@ export class SongWorld {
     else if (this.world === 'gradient') this.impl = buildGD(this);
     else if (this.world === 'rl') this.impl = buildRL(this);
     else if (this.world === 'trig') this.impl = buildTrig(this);
+    else if (this.world === 'deriv') this.impl = buildDeriv(this);
     for (const g of Object.values(this.sets)) { g.visible = false; this.root.add(g); }
     // words
     this.words = (sb.words || []).map((w) => ({ ...w, obj: null }));
@@ -165,7 +168,9 @@ export class SongWorld {
   // sets that reuse main.js's reflective stage floor instead of drawing their own ground
   stageFloor(setName) { return !!(this.floorMap && this.floorMap[setName]); }
   // song-specific 2-D overlay (math cards), drawn by main.js composite() under the subtitles
-  drawHud(ctx, W, H, t, layout) { if (this.world === 'trig') drawTrigCards(ctx, W, H, t, this.sb.mcards, layout); }
+  drawHud(ctx, W, H, t, layout) { if (this.world === 'trig') drawTrigCards(ctx, W, H, t, this.sb.mcards, layout); else if (this.world === 'deriv') drawDerivCards(ctx, W, H, t, this.sb.mcards, layout); }
+  // staircase height independent of the active set (Differentiate Me; choreo ground 'stairs')
+  stairsAt(x, z) { return this.world === 'deriv' ? stairHeight(x, z) : 0; }
   bloomThreshold(setName) { return this.bloomMap[setName]; }
   // terrain under the feet (world x, z) for the active set
   groundAt(x, z) { return this.impl && this.impl.ground ? this.impl.ground(this.active, x, z) : 0; }
@@ -235,6 +240,7 @@ export class SongWorld {
   // words follow hands: call after the performers are posed for this frame
   post(t, o) {
     const { setName, camera, bp = 0, idols } = o;
+    if (this.impl && this.impl.post) this.impl.post(this.sets[setName] ? setName : null, t, { ...o, sw: this });
     for (const w of this.words) {
       const fadeIn = w.fadeIn ?? 0.25, fadeOut = w.fadeOut ?? 0.25;
       const on = t >= w.t0 - 1e-6 && t < w.t1 && (!w.set || w.set === setName);

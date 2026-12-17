@@ -426,9 +426,22 @@ export class Choreo {
     const air = fl.swing >= 0 && fr.swing >= 0 ? Math.min(fl.lift, fr.lift) : 0; // both feet up => jump
     const spread = Math.hypot(feetL[0] - feetR[0], feetL[1] - feetR[1]);
     const drop = Math.max(0, spread - stc * 2.2) * 0.25;
-    const gL = this.ground(seg, ...feetL), gR = this.ground(seg, ...feetR);
+    let gL = this.ground(seg, ...feetL), gR = this.ground(seg, ...feetR);
+    let rootY = (gL + gR) / 2 + air * 0.85;
+    // stairs (opt-in, seg.stairs): a swinging foot rises from its old tread to the new one with clearance over the
+    // nosing instead of following the ground under its interpolated position (which would pop at each riser).
+    // The body rides the tread heights (eased), never the clearance arc.
+    if (seg && seg.stairs) {
+      const sw = (f, g) => {
+        if (f.swing < 0 || !f.from) return [g, g];
+        const g0 = this.ground(seg, ...f.from), g1 = this.ground(seg, ...f.to), b = lerp(g0, g1, sstep(0.1, 0.7, f.swing));
+        return [b + Math.abs(g1 - g0) * 0.7 * Math.sin(Math.PI * f.swing), b];
+      };
+      const [fL, bL] = sw(fl, gL), [fR, bR] = sw(fr, gR);
+      gL = fL; gR = fR; rootY = (bL + bR) / 2;
+    }
     return {
-      root, rootY: (gL + gR) / 2 + air * 0.85, yaw, hipX, drop, swingL: fl.swing, swingR: fr.swing,
+      root, rootY, yaw, hipX, drop, swingL: fl.swing, swingR: fr.swing,
       feet: { L: [feetL[0], gL + liftL, feetL[1], fl.pitch, 0], R: [feetR[0], gR + liftR, feetR[1], fr.pitch, 0] },
     };
   }
@@ -474,6 +487,7 @@ const DEFAULT_FACE = {
   recover: [[0, 'flustered'], [0.5, 'laugh'], [1.1, 'shy']], react: 'warm', balance: [[0, 'surprised'], [0.9, 'relieved']],
   boardWow: [[0, 'surprised'], [0.9, 'amazed']], boardCheer: 'excited', hwaiting: [[0, 'curious'], [0.5, 'determined']], boardNod: [[0, 'thoughtful'], [0.8, 'proud']], groove8: 'smile', rlexplore8: [[0, 'curious'], [1.6, 'determined'], [2.5, 'bright']], rlreturn8: [[0, 'determined'], [2.0, 'excited']], victory4: 'laugh', wave8: 'smile', sway8: 'soft',
   updown8: [[0, 'bright'], [1.6, 'cool'], [2.6, 'playful']], count: 'bright', angleArm: 'proud', trace: 'smile', present: 'smile', sinUp: [[0, 'determined'], [0.4, 'excited']], cosDown: [[0, 'cool'], [1.0, 'soft']],
+  handTo: 'tender', span: 'soft', heart: 'bashful',
 };
 function evalMove(s, c, ch) {
   const R = ROUTINES[s.move];
@@ -487,7 +501,26 @@ function evalMove(s, c, ch) {
     base.expr = { ...(s.keepExpr ? base.expr : {}), ...ch, ...(base.expr && base.expr.blink ? { blink: base.expr.blink } : {}) };
     if (tilt) base.head = (base.head || [0, 0, 0]).map((v, i) => v + tilt[i]);
   }
+  if (s.headTo) headToward(base, s, c);
   return base;
+}
+
+// seg.headTo: member id or [x, y, z]. The face turns toward the partner (eyes keep tracking via VRM lookAt):
+// yaw shared by chest / neck / head, pitch by neck / head; seg.headAmt scales it (default 0.85, eyes do the rest).
+// seg.headKeys [[lt, amt], ...] lets a member look away first and turn back later (eased).
+function headToward(base, s, c) {
+  const me = c.idol; let tp = null;
+  if (Array.isArray(s.headTo)) tp = new THREE.Vector3(...s.headTo);
+  else if (c.idols && c.idols[s.headTo]) tp = c.idols[s.headTo].b('head').getWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(0, 0.06, 0));
+  if (!tp) return;
+  const hp = me.b('neck').getWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(0, 0.12, 0));
+  const d = tp.sub(hp).applyQuaternion(me.root.quaternion.clone().invert());
+  let amt = s.headAmt ?? 0.85;
+  if (s.headKeys) { const [i, u] = keyAt(s.headKeys, c.lt, 0.35); const a0 = i === 0 ? s.headKeys[0][1] : s.headKeys[i - 1][1]; amt *= lerp(a0, s.headKeys[i][1], i === 0 ? 1 : u); }
+  const yaw = Math.max(-1.1, Math.min(1.1, Math.atan2(d.x, d.z))) * amt;
+  const pitch = Math.max(-0.4, Math.min(0.45, -Math.atan2(d.y, Math.hypot(d.x, d.z)))) * amt;
+  const add = (k, v) => { base[k] = (base[k] || [0, 0, 0]).map((q, i) => q + v[i]); };
+  add('chest', [0, yaw * 0.22, 0]); add('neck', [pitch * 0.35, yaw * 0.3, 0]); add('head', [pitch * 0.65, yaw * 0.48, 0]);
 }
 
 // arm overlays (seg.arms) for story props: replace only the hand targets/shapes, keep the move's body
@@ -702,8 +735,87 @@ const trigMoves = {
     return c.seg.side === 'L' ? mirrorPose(p) : p;
   },
 };
+// ---------------- Differentiate Me: duet acting (docs/DIFFERENTIATE_DIRECTION.md) ----------------
+// keyed scalar: [[lt, v], ...] eased between keys (first key holds before it)
+function keyVal(keys, lt, d) {
+  if (!keys || !keys.length) return 1;
+  let i = 0; for (let j = 0; j < keys.length; j++) if (lt >= keys[j][0]) i = j;
+  if (lt < keys[0][0]) return keys[0][1];
+  const nb = keys[i + 1]; if (!nb) return keys[i][1];
+  const dd = d ?? (nb[0] - keys[i][0]);
+  return lerp(keys[i][1], nb[1], sstep(nb[0] - dd, nb[0], lt));
+}
+const REST_R = [-0.15, -0.95, 0.05], HEART_R = [0.24, -0.34, 0.4];   // right hand at rest / over the heart (left via M())
+// meeting point of the two members' hands: between the near shoulders, seg.dy below the lower shoulder,
+// seg.fwd forward along both members' mean facing. Both members compute the same point, so the hands meet.
+function meetPoint(c, side) {
+  const s = c.seg, me = c.idol, V3 = THREE.Vector3;
+  if (s.target) return new V3(...s.target);
+  const partner = c.idols && c.idols[s.with];
+  const myS = me.b(side === 'L' ? 'leftUpperArm' : 'rightUpperArm').getWorldPosition(new V3());
+  if (!partner) return myS.clone().add(new V3(0, -0.4, 0.3));
+  const ps = s.pside || (side === 'L' ? 'R' : 'L');
+  const pS = partner.b(ps === 'L' ? 'leftUpperArm' : 'rightUpperArm').getWorldPosition(new V3());
+  const p = myS.clone().add(pS).multiplyScalar(0.5);
+  p.y = Math.min(myS.y, pS.y) + (s.dy ?? -0.44);
+  const f1 = new V3(0, 0, 1).applyQuaternion(me.root.quaternion), f2 = new V3(0, 0, 1).applyQuaternion(partner.root.quaternion);
+  const fw = f1.add(f2); if (fw.lengthSq() > 1e-4) p.addScaledVector(fw.normalize(), s.fwd ?? 0.1);
+  if (s.lift) p.y += s.lift;
+  return p;
+}
+const duetMoves = {
+  // reach toward / touch / hold the partner's hand. seg: with (member), side ('R' default), keys [[lt, k]] with
+  // k = 0 rest .. 1 at the meeting point (0.8 = fingertips almost touching), dy / fwd (meeting point), hs (hand
+  // shape name; default open while reaching, soft once held), other: 'heart' | 'rest' | 'cheek' (free hand),
+  // lean (body lean toward the partner, default 0.5)
+  handTo: (c) => {
+    const s = c.seg, side = s.side || 'R', R_ = side === 'R';
+    const pt = meetPoint(c, side), me = c.idol;
+    const sh = me.b(R_ ? 'rightUpperArm' : 'leftUpperArm').getWorldPosition(new THREE.Vector3());
+    const d = pt.clone().sub(sh).applyQuaternion(me.root.quaternion.clone().invert());
+    const len = Math.min(0.97, d.length() / me.armLen), dir = d.normalize().multiplyScalar(len);
+    const k = keyVal(s.keys || [[0, 0], [0.7, 1]], c.lt);
+    const rest = R_ ? REST_R : M(REST_R);
+    const hand = H3(rest, [dir.x, dir.y, dir.z], k);
+    const held = k > 0.92;
+    const hs = s.hs ? HS[s.hs] : held ? HS.soft : k > 0.2 ? HS.open : HS.relax;
+    const otherHand = s.other === 'heart' ? (R_ ? M(HEART_R) : HEART_R) : s.other === "cheek" ? (R_ ? [-0.18, 0.2, 0.36] : [0.18, 0.2, 0.36]) : (R_ ? M(REST_R).map((v, i) => (i === 2 ? 0.08 : v)) : REST_R.map((v, i) => (i === 2 ? 0.08 : v)));
+    const ang = Math.atan2(d.x, d.z), lean = (s.lean ?? 0.5) * k;
+    let p = P({ [R_ ? 'hr' : 'hl']: hand, [R_ ? 'pr' : 'pl']: R_ ? M(POLE.down) : POLE.down, [R_ ? 'hsR' : 'hsL']: hs,
+      [R_ ? 'hl' : 'hr']: otherHand, [R_ ? 'pl' : 'pr']: R_ ? POLE.out : M(POLE.out), [R_ ? 'hsL' : 'hsR']: s.other === 'heart' || s.other === 'cheek' ? HS.soft : HS.relax,
+      spine: [0.03 * lean, Math.max(-0.25, Math.min(0.25, ang * 0.12 * lean)), (R_ ? 1 : -1) * 0.03 * lean], chest: [0, Math.max(-0.2, Math.min(0.2, ang * 0.1 * lean)), 0], wrist: 0.15, expr: s.expr || { happy: 0.4 } });
+    if (s.both) { // facing each other: the free hand meets the partner's other hand too
+      const os = R_ ? 'L' : 'R', pt2 = meetPoint({ ...c, seg: { ...s, pside: undefined } }, os);
+      const sh2 = me.b(R_ ? 'leftUpperArm' : 'rightUpperArm').getWorldPosition(new THREE.Vector3());
+      const d2 = pt2.sub(sh2).applyQuaternion(me.root.quaternion.clone().invert()), l2 = Math.min(0.97, d2.length() / me.armLen); d2.normalize().multiplyScalar(l2);
+      p[R_ ? 'hl' : 'hr'] = H3(R_ ? M(REST_R) : REST_R, [d2.x, d2.y, d2.z], k); p[R_ ? 'hsL' : 'hsR'] = hs; p[R_ ? 'pl' : 'pr'] = R_ ? POLE.down : M(POLE.down);
+    }
+    return addG(p, groove(c, s.groove ?? 0.12));
+  },
+  // two hands show a gap: seg.axis 'x' (Δx: hands side by side) | 'y' (Δy: one above the other) | 'pts' (two index
+  // fingers = two points); seg.gap [[lt, g]] in arm lengths (0.05 .. 0.9); seg.h hand height (arm lengths, -0.2)
+  span: (c) => {
+    const s = c.seg, g = keyVal(s.gap || [[0, 0.6]], c.lt), h = s.h ?? -0.2, z = s.z ?? 0.62, e = sstep(0, 0.3, c.lt);
+    let hl, hr;
+    if (s.axis === 'y') { hr = [0.2, h + g / 2, z]; hl = [-0.2, h - g / 2, z]; }
+    else { hl = [-0.33 + g / 2, h, z]; hr = [0.33 - g / 2, h, z]; }
+    const shape = s.axis === 'pts' ? HS.point : HS.open;
+    let p = P({ hl: H3(M(REST_R), hl, e), hr: H3(REST_R, hr, e), pl: POLE.down, pr: M(POLE.down), hsL: shape, hsR: shape,
+      head: [0.06, 0, 0.04], chest: [-0.02, 0, 0], wrist: 0.12, expr: s.expr || { happy: 0.4 } });
+    return addG(p, groove(c, 0.18));
+  },
+  // a hand rests over the heart (seg.side 'L' = left hand); gentle sway; pairs with shy / tender faces
+  heart: (c) => {
+    const R_ = (c.seg.side || 'R') === 'R', e = sstep(0, 0.4, c.lt);
+    const p = P({ [R_ ? 'hr' : 'hl']: H3(R_ ? REST_R : M(REST_R), R_ ? HEART_R : M(HEART_R), e), [R_ ? 'hsR' : 'hsL']: HS.soft, [R_ ? 'pr' : 'pl']: R_ ? M(POLE.down) : POLE.down,
+      head: [0.05, 0, 0.06], expr: c.seg.expr || { happy: 0.3 } });
+    return addG(p, groove(c, 0.12));
+  },
+};
+
 export const MOVES = {
   ...trigMoves,
+  ...duetMoves,
   // thinking: fist to temple (or chin), head tilts, eyes look up; breathes while holding
   think: (c) => {
     const e = env3(c, 0.45, 0.35), chin = c.seg.chin;

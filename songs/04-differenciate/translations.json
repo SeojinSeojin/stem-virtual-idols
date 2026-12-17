@@ -1,0 +1,21 @@
+{
+ "note": "Translations written by the coding agent (Claude). `korean` = the original lyric verbatim. `display` = the on-screen Korean line: numbers and math terms as notation (델타 y -> Δy, 영 -> 0, 나누기 -> ÷, 곱하기 -> ×, 더하기 -> +, x의 n승 -> xⁿ), the rest verbatim (PRODUCTION_BIBLE §19). english uses the same notation. highlight_terms are exact substrings coloured gold.",
+ "lines": [
+  {"line_id": 0, "korean": "가까이, 가까이, 두 점의 거리", "english": "Closer, closer, the distance between two points", "highlight_terms": ["두 점"], "display": "가까이, 가까이, 두 점의 거리"},
+  {"line_id": 1, "korean": "좁혀 가면 드러나는 순간의 기울기", "english": "Close it in and the instant's slope appears", "highlight_terms": ["순간의 기울기"], "display": "좁혀 가면 드러나는 순간의 기울기"},
+  {"line_id": 2, "korean": "변화하는 너의 그 순간까지", "english": "Right down to that instant as you change", "highlight_terms": [], "display": "변화하는 너의 그 순간까지"},
+  {"line_id": 3, "korean": "Differentiate me, 순간의 변화율", "english": "Differentiate me, the instantaneous rate of change", "highlight_terms": ["순간의 변화율"], "display": "Differentiate me, 순간의 변화율"},
+  {"line_id": 4, "korean": "델타 y 나누기 델타 x", "english": "Δy ÷ Δx", "highlight_terms": ["Δy", "Δx"], "display": "Δy ÷ Δx"},
+  {"line_id": 5, "korean": "두 점 사이 평균 변화율", "english": "The average rate of change between two points", "highlight_terms": ["평균 변화율"], "display": "두 점 사이 평균 변화율"},
+  {"line_id": 6, "korean": "델타 x가 영에 다가갈 때", "english": "As Δx approaches 0", "highlight_terms": ["Δx", "0"], "display": "Δx가 0에 다가갈 때"},
+  {"line_id": 7, "korean": "그 비율의 극한, 미분계수", "english": "The limit of that ratio: the derivative", "highlight_terms": ["극한", "미분계수"], "display": "그 비율의 극한, 미분계수"},
+  {"line_id": 8, "korean": "x의 n승은 n 곱하기 x의 n-1승", "english": "xⁿ becomes n × xⁿ⁻¹", "highlight_terms": ["xⁿ", "xⁿ⁻¹"], "display": "xⁿ은 n × xⁿ⁻¹"},
+  {"line_id": 9, "korean": "곱의 미분, 앞 미분 뒤 더하기 앞 뒤 미분", "english": "Product rule: (front)′ back + front (back)′", "highlight_terms": ["곱의 미분"], "display": "곱의 미분, 앞 미분 뒤 + 앞 뒤 미분"},
+  {"line_id": 10, "korean": "Chain rule, 겉의 미분 곱하기 속의 미분", "english": "Chain rule: outer derivative × inner derivative", "highlight_terms": ["Chain rule"], "display": "Chain rule, 겉의 미분 × 속의 미분"},
+  {"line_id": 11, "korean": "미분 가능한 내부 극값, 기울기는 영", "english": "At a differentiable interior extremum, the slope is 0", "highlight_terms": ["내부 극값", "0"], "display": "미분 가능한 내부 극값, 기울기는 0"},
+  {"line_id": 12, "korean": "가까이, 가까이, 두 점의 거리", "english": "Closer, closer, the distance between two points", "highlight_terms": ["두 점"], "display": "가까이, 가까이, 두 점의 거리"},
+  {"line_id": 13, "korean": "할선에서 접선으로 바뀌는 기울기", "english": "The slope that turns from secant to tangent", "highlight_terms": ["할선", "접선"], "display": "할선에서 접선으로 바뀌는 기울기"},
+  {"line_id": 14, "korean": "변화하는 너의 그 순간까지", "english": "Right down to that instant as you change", "highlight_terms": [], "display": "변화하는 너의 그 순간까지"},
+  {"line_id": 15, "korean": "Differentiate me, 순간의 변화율", "english": "Differentiate me, the instantaneous rate of change", "highlight_terms": ["순간의 변화율"], "display": "Differentiate me, 순간의 변화율"}
+ ]
+}

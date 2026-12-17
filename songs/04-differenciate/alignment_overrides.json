@@ -1,0 +1,4 @@
+{
+ "note": "Display-only extensions for the held a cappella notes (vocal stem RMS). Sung timing in alignment.json is unchanged.",
+ "extend_display": [{"line_id": 11, "display_end": 37.36}, {"line_id": 15, "display_end": 52.4}]
+}

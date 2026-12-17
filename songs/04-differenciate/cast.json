@@ -1,0 +1,15 @@
+{
+ "song": "04-differenciate",
+ "title": "Differentiate Me (미분계수)",
+ "mode": "female_duo",
+ "members": ["bomi", "seol"],
+ "center": "bomi",
+ "roles": "SEOL is the point P = (a, f(a)) (sky blue): composed, the one who is approached. BOMI is the point Q (rose) that climbs the curve toward her: warm, the one who leans in. The tangent (gold) is their meeting. Line split is an artistic assignment, not singer detection.",
+ "voice_analysis": "Single female-sounding lead on the Demucs vocal stem; the split between members is artistic. Pitch cannot establish singer identity or count.",
+ "parts": {"default": ["bomi", "seol"]},
+ "wardrobe": {
+  "default": "stage_dress",
+  "note": "One outfit for the whole MV: the sparkling pastel idol dresses (BOMI rose/cream, SEOL cobalt/sky/periwinkle) cover the white / blush / powder-blue / silver brief, knee-length with runtime safety shorts (Q1 verified on these models in 04-sincos). No change, so nothing distracts from the relationship arc.",
+  "changes": []
+ }
+}

@@ -69,6 +69,14 @@ export function lay(ctx, node, size, st = { color: '#fff', a: 1, w: 700 }) {
       b.draw(x + sw, y);
     } };
   }
+  if (node.t === 'sub') {   // subscript (Differentiate Me)
+    const b = lay(ctx, node.b, size, st), e = lay(ctx, node.e, size * 0.6, st), drop = size * 0.2;
+    return { w: b.w + e.w + size * 0.04, a: b.a, d: Math.max(b.d, drop + e.d), draw(x, y) { b.draw(x, y); e.draw(x + b.w + size * 0.03, y + drop); } };
+  }
+  if (node.t === 'under') { // operator with an under-script, e.g. lim over "Δx→0"
+    const b = lay(ctx, node.b, size, st), u = lay(ctx, node.u, size * 0.5, st), w = Math.max(b.w, u.w), gap = size * 0.12;
+    return { w: w + size * 0.12, a: b.a, d: b.d + gap + u.a + u.d, draw(x, y) { b.draw(x + (w - b.w) / 2, y); u.draw(x + (w - u.w) / 2, y + b.d + gap + u.a); } };
+  }
   if (node.t === 'sup') {
     const b = lay(ctx, node.b, size, st), e = lay(ctx, node.e, size * 0.6, st), rise = size * 0.42;
     return { w: b.w + e.w + size * 0.04, a: Math.max(b.a, rise + e.a), d: b.d, draw(x, y) { b.draw(x, y); e.draw(x + b.w + size * 0.03, y - rise); } };

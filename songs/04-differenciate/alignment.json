@@ -1,0 +1,795 @@
+{
+  "audio_used": "work/04-differenciate/demucs/htdemucs/audio/vocals.wav",
+  "model": "large-v3",
+  "method": "Transcript-guided lyric alignment with stable-ts (Whisper forced alignment).\n\nMethod (documented for the confidence values):\n  * The known lyrics are force-aligned to the Demucs-separated vocal stem with\n    stable_whisper `model.align(..., original_split=True)` so each lyric line\n    becomes one segment.\n  * Word confidence = Whisper's token probability for that word under forced\n    decoding (stable-ts `word.probability`).\n  * Line confidence = mean word probability of the line.\n  * A line is flagged `needs_review` if: confidence < 0.35, duration < 0.35 s\n    or > 9 s, words implausibly dense (> 9 syllable-ish chars/s for Korean-heavy\n    lines is not used; we use > 7 words/s), it overlaps the previous line, or it\n    starts before the previous line.\n  * A free transcription of the same stem is stored for side-by-side review.",
+  "lines": [
+    {
+      "line_id": 0,
+      "section": "hook",
+      "section_label": "Hook",
+      "stanza": 1,
+      "original": "가까이, 가까이, 두 점의 거리",
+      "start": 2.12,
+      "end": 5.04,
+      "confidence": 0.811,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "가까이,",
+          "start": 2.12,
+          "end": 2.7,
+          "probability": 0.498
+        },
+        {
+          "word": "가까이,",
+          "start": 2.72,
+          "end": 3.64,
+          "probability": 0.982
+        },
+        {
+          "word": "두",
+          "start": 3.64,
+          "end": 3.92,
+          "probability": 0.893
+        },
+        {
+          "word": "점의",
+          "start": 3.96,
+          "end": 4.44,
+          "probability": 0.683
+        },
+        {
+          "word": "거리",
+          "start": 4.44,
+          "end": 5.04,
+          "probability": 0.997
+        }
+      ],
+      "aligned_start": 2.12,
+      "aligned_end": 5.04,
+      "display_end": 5.21
+    },
+    {
+      "line_id": 1,
+      "section": "hook",
+      "section_label": "Hook",
+      "stanza": 1,
+      "original": "좁혀 가면 드러나는 순간의 기울기",
+      "start": 5.26,
+      "end": 8.68,
+      "confidence": 0.815,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "좁혀",
+          "start": 5.26,
+          "end": 5.8,
+          "probability": 0.857
+        },
+        {
+          "word": "가면",
+          "start": 5.8,
+          "end": 6.28,
+          "probability": 0.357
+        },
+        {
+          "word": "드러나는",
+          "start": 6.28,
+          "end": 7.2,
+          "probability": 0.991
+        },
+        {
+          "word": "순간의",
+          "start": 7.2,
+          "end": 7.88,
+          "probability": 0.899
+        },
+        {
+          "word": "기울기",
+          "start": 7.88,
+          "end": 8.68,
+          "probability": 0.97
+        }
+      ],
+      "aligned_start": 5.26,
+      "aligned_end": 8.68,
+      "display_end": 9.01
+    },
+    {
+      "line_id": 2,
+      "section": "hook",
+      "section_label": "Hook",
+      "stanza": 1,
+      "original": "변화하는 너의 그 순간까지",
+      "start": 9.06,
+      "end": 12.24,
+      "confidence": 0.856,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "변화하는",
+          "start": 9.06,
+          "end": 10.28,
+          "probability": 0.808
+        },
+        {
+          "word": "너의",
+          "start": 10.28,
+          "end": 10.66,
+          "probability": 0.686
+        },
+        {
+          "word": "그",
+          "start": 10.66,
+          "end": 10.92,
+          "probability": 0.942
+        },
+        {
+          "word": "순간까지",
+          "start": 10.92,
+          "end": 12.24,
+          "probability": 0.986
+        }
+      ],
+      "aligned_start": 9.06,
+      "aligned_end": 12.24,
+      "display_end": 12.55
+    },
+    {
+      "line_id": 3,
+      "section": "hook",
+      "section_label": "Hook",
+      "stanza": 1,
+      "original": "Differentiate me, 순간의 변화율",
+      "start": 12.6,
+      "end": 16.02,
+      "confidence": 0.578,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "Differentiate",
+          "start": 12.6,
+          "end": 13.46,
+          "probability": 0.292
+        },
+        {
+          "word": "me,",
+          "start": 13.46,
+          "end": 14.14,
+          "probability": 0.723
+        },
+        {
+          "word": "순간의",
+          "start": 14.22,
+          "end": 15.14,
+          "probability": 0.627
+        },
+        {
+          "word": "변화율",
+          "start": 15.14,
+          "end": 16.02,
+          "probability": 0.668
+        }
+      ],
+      "aligned_start": 12.6,
+      "aligned_end": 16.02,
+      "display_end": 16.23
+    },
+    {
+      "line_id": 4,
+      "section": "verse",
+      "section_label": "Verse",
+      "stanza": 2,
+      "original": "델타 y 나누기 델타 x",
+      "start": 16.28,
+      "end": 18.36,
+      "confidence": 0.679,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "델타",
+          "start": 16.28,
+          "end": 16.6,
+          "probability": 0.613
+        },
+        {
+          "word": "y",
+          "start": 16.6,
+          "end": 16.9,
+          "probability": 0.004
+        },
+        {
+          "word": "나누기",
+          "start": 16.9,
+          "end": 17.56,
+          "probability": 0.897
+        },
+        {
+          "word": "델타",
+          "start": 17.56,
+          "end": 18.0,
+          "probability": 0.908
+        },
+        {
+          "word": "x",
+          "start": 18.0,
+          "end": 18.36,
+          "probability": 0.972
+        }
+      ],
+      "aligned_start": 16.28,
+      "aligned_end": 18.36,
+      "display_end": 18.31
+    },
+    {
+      "line_id": 5,
+      "section": "verse",
+      "section_label": "Verse",
+      "stanza": 2,
+      "original": "두 점 사이 평균 변화율",
+      "start": 18.36,
+      "end": 19.88,
+      "confidence": 0.748,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "두",
+          "start": 18.36,
+          "end": 18.56,
+          "probability": 0.736
+        },
+        {
+          "word": "점",
+          "start": 18.56,
+          "end": 18.76,
+          "probability": 0.988
+        },
+        {
+          "word": "사이",
+          "start": 18.76,
+          "end": 18.94,
+          "probability": 0.979
+        },
+        {
+          "word": "평균",
+          "start": 18.94,
+          "end": 19.34,
+          "probability": 0.494
+        },
+        {
+          "word": "변화율",
+          "start": 19.34,
+          "end": 19.88,
+          "probability": 0.542
+        }
+      ],
+      "aligned_start": 18.36,
+      "aligned_end": 19.88,
+      "display_end": 19.91
+    },
+    {
+      "line_id": 6,
+      "section": "verse",
+      "section_label": "Verse",
+      "stanza": 2,
+      "original": "델타 x가 영에 다가갈 때",
+      "start": 19.96,
+      "end": 21.8,
+      "confidence": 0.862,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "델타",
+          "start": 19.96,
+          "end": 20.2,
+          "probability": 0.986
+        },
+        {
+          "word": "x가",
+          "start": 20.2,
+          "end": 20.78,
+          "probability": 0.86
+        },
+        {
+          "word": "영에",
+          "start": 20.78,
+          "end": 21.26,
+          "probability": 0.495
+        },
+        {
+          "word": "다가갈",
+          "start": 21.26,
+          "end": 21.62,
+          "probability": 0.971
+        },
+        {
+          "word": "때",
+          "start": 21.62,
+          "end": 21.8,
+          "probability": 0.999
+        }
+      ],
+      "aligned_start": 19.96,
+      "aligned_end": 21.8,
+      "display_end": 21.87
+    },
+    {
+      "line_id": 7,
+      "section": "verse",
+      "section_label": "Verse",
+      "stanza": 2,
+      "original": "그 비율의 극한, 미분계수",
+      "start": 21.92,
+      "end": 23.56,
+      "confidence": 0.905,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "그",
+          "start": 21.92,
+          "end": 22.02,
+          "probability": 0.886
+        },
+        {
+          "word": "비율의",
+          "start": 22.02,
+          "end": 22.54,
+          "probability": 0.933
+        },
+        {
+          "word": "극한,",
+          "start": 22.54,
+          "end": 23.0,
+          "probability": 0.986
+        },
+        {
+          "word": "미분계수",
+          "start": 23.06,
+          "end": 23.56,
+          "probability": 0.816
+        }
+      ],
+      "aligned_start": 21.92,
+      "aligned_end": 23.56,
+      "display_end": 23.89
+    },
+    {
+      "line_id": 8,
+      "section": "verse",
+      "section_label": "Verse",
+      "stanza": 2,
+      "original": "x의 n승은 n 곱하기 x의 n-1승",
+      "start": 23.94,
+      "end": 26.52,
+      "confidence": 0.435,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "x의",
+          "start": 23.94,
+          "end": 24.38,
+          "probability": 0.602
+        },
+        {
+          "word": "n승은",
+          "start": 24.38,
+          "end": 24.92,
+          "probability": 0.751
+        },
+        {
+          "word": "n",
+          "start": 24.92,
+          "end": 25.2,
+          "probability": 0.826
+        },
+        {
+          "word": "곱하기",
+          "start": 25.2,
+          "end": 25.7,
+          "probability": 0.679
+        },
+        {
+          "word": "x의",
+          "start": 25.7,
+          "end": 26.14,
+          "probability": 0.168
+        },
+        {
+          "word": "n",
+          "start": 26.14,
+          "end": 26.32,
+          "probability": 0.009
+        },
+        {
+          "word": "-1승",
+          "start": 26.32,
+          "end": 26.52,
+          "probability": 0.007
+        }
+      ],
+      "aligned_start": 23.94,
+      "aligned_end": 26.52,
+      "display_end": 26.63
+    },
+    {
+      "line_id": 9,
+      "section": "verse",
+      "section_label": "Verse",
+      "stanza": 2,
+      "original": "곱의 미분, 앞 미분 뒤 더하기 앞 뒤 미분",
+      "start": 26.68,
+      "end": 30.22,
+      "confidence": 0.562,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "곱의",
+          "start": 26.68,
+          "end": 26.9,
+          "probability": 0.486
+        },
+        {
+          "word": "미분,",
+          "start": 26.9,
+          "end": 27.38,
+          "probability": 0.96
+        },
+        {
+          "word": "앞",
+          "start": 27.38,
+          "end": 27.68,
+          "probability": 0.005
+        },
+        {
+          "word": "미분",
+          "start": 27.68,
+          "end": 28.2,
+          "probability": 0.838
+        },
+        {
+          "word": "뒤",
+          "start": 28.2,
+          "end": 28.38,
+          "probability": 0.0
+        },
+        {
+          "word": "더하기",
+          "start": 28.38,
+          "end": 29.16,
+          "probability": 0.828
+        },
+        {
+          "word": "앞",
+          "start": 29.16,
+          "end": 29.48,
+          "probability": 0.941
+        },
+        {
+          "word": "뒤",
+          "start": 29.6,
+          "end": 29.7,
+          "probability": 0.017
+        },
+        {
+          "word": "미분",
+          "start": 29.7,
+          "end": 30.22,
+          "probability": 0.985
+        }
+      ],
+      "aligned_start": 26.68,
+      "aligned_end": 30.22,
+      "display_end": 30.21
+    },
+    {
+      "line_id": 10,
+      "section": "verse",
+      "section_label": "Verse",
+      "stanza": 2,
+      "original": "Chain rule, 겉의 미분 곱하기 속의 미분",
+      "start": 30.26,
+      "end": 33.82,
+      "confidence": 0.695,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "Chain",
+          "start": 30.26,
+          "end": 30.52,
+          "probability": 0.0
+        },
+        {
+          "word": "rule,",
+          "start": 30.52,
+          "end": 30.86,
+          "probability": 0.811
+        },
+        {
+          "word": "겉의",
+          "start": 31.04,
+          "end": 31.54,
+          "probability": 0.357
+        },
+        {
+          "word": "미분",
+          "start": 31.54,
+          "end": 32.06,
+          "probability": 0.987
+        },
+        {
+          "word": "곱하기",
+          "start": 32.06,
+          "end": 32.76,
+          "probability": 0.862
+        },
+        {
+          "word": "속의",
+          "start": 32.76,
+          "end": 33.36,
+          "probability": 0.893
+        },
+        {
+          "word": "미분",
+          "start": 33.36,
+          "end": 33.82,
+          "probability": 0.953
+        }
+      ],
+      "aligned_start": 30.26,
+      "aligned_end": 33.82,
+      "display_end": 33.83
+    },
+    {
+      "line_id": 11,
+      "section": "verse",
+      "section_label": "Verse",
+      "stanza": 2,
+      "original": "미분 가능한 내부 극값, 기울기는 영",
+      "start": 33.88,
+      "end": 37.24,
+      "confidence": 0.702,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "미분",
+          "start": 33.88,
+          "end": 34.46,
+          "probability": 0.667
+        },
+        {
+          "word": "가능한",
+          "start": 34.46,
+          "end": 35.2,
+          "probability": 0.816
+        },
+        {
+          "word": "내부",
+          "start": 35.2,
+          "end": 35.56,
+          "probability": 0.872
+        },
+        {
+          "word": "극값,",
+          "start": 35.56,
+          "end": 36.08,
+          "probability": 0.445
+        },
+        {
+          "word": "기울기는",
+          "start": 36.2,
+          "end": 36.86,
+          "probability": 0.988
+        },
+        {
+          "word": "영",
+          "start": 36.86,
+          "end": 37.24,
+          "probability": 0.424
+        }
+      ],
+      "aligned_start": 33.88,
+      "aligned_end": 37.24,
+      "display_end": 37.35
+    },
+    {
+      "line_id": 12,
+      "section": "final_hook",
+      "section_label": "Final Hook",
+      "stanza": 3,
+      "original": "가까이, 가까이, 두 점의 거리",
+      "start": 37.4,
+      "end": 41.24,
+      "confidence": 0.892,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "가까이,",
+          "start": 37.4,
+          "end": 38.8,
+          "probability": 0.796
+        },
+        {
+          "word": "가까이,",
+          "start": 38.8,
+          "end": 39.76,
+          "probability": 0.987
+        },
+        {
+          "word": "두",
+          "start": 39.76,
+          "end": 40.04,
+          "probability": 0.953
+        },
+        {
+          "word": "점의",
+          "start": 40.06,
+          "end": 40.54,
+          "probability": 0.727
+        },
+        {
+          "word": "거리",
+          "start": 40.54,
+          "end": 41.24,
+          "probability": 0.998
+        }
+      ],
+      "aligned_start": 37.4,
+      "aligned_end": 41.24,
+      "display_end": 41.21
+    },
+    {
+      "line_id": 13,
+      "section": "final_hook",
+      "section_label": "Final Hook",
+      "stanza": 3,
+      "original": "할선에서 접선으로 바뀌는 기울기",
+      "start": 41.26,
+      "end": 44.74,
+      "confidence": 0.817,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "할선에서",
+          "start": 41.26,
+          "end": 42.2,
+          "probability": 0.422
+        },
+        {
+          "word": "접선으로",
+          "start": 42.2,
+          "end": 43.12,
+          "probability": 0.853
+        },
+        {
+          "word": "바뀌는",
+          "start": 43.12,
+          "end": 43.9,
+          "probability": 0.997
+        },
+        {
+          "word": "기울기",
+          "start": 43.9,
+          "end": 44.74,
+          "probability": 0.997
+        }
+      ],
+      "aligned_start": 41.26,
+      "aligned_end": 44.74,
+      "display_end": 45.05
+    },
+    {
+      "line_id": 14,
+      "section": "final_hook",
+      "section_label": "Final Hook",
+      "stanza": 3,
+      "original": "변화하는 너의 그 순간까지",
+      "start": 45.1,
+      "end": 48.3,
+      "confidence": 0.986,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "변화하는",
+          "start": 45.1,
+          "end": 46.38,
+          "probability": 0.986
+        },
+        {
+          "word": "너의",
+          "start": 46.38,
+          "end": 46.78,
+          "probability": 0.994
+        },
+        {
+          "word": "그",
+          "start": 46.78,
+          "end": 47.06,
+          "probability": 0.979
+        },
+        {
+          "word": "순간까지",
+          "start": 47.06,
+          "end": 48.3,
+          "probability": 0.987
+        }
+      ],
+      "aligned_start": 45.1,
+      "aligned_end": 48.3,
+      "display_end": 48.59
+    },
+    {
+      "line_id": 15,
+      "section": "final_hook",
+      "section_label": "Final Hook",
+      "stanza": 3,
+      "original": "Differentiate me, 순간의 변화율",
+      "start": 48.64,
+      "end": 52.0,
+      "confidence": 0.456,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "Differentiate",
+          "start": 48.64,
+          "end": 49.64,
+          "probability": 0.415
+        },
+        {
+          "word": "me,",
+          "start": 49.64,
+          "end": 50.24,
+          "probability": 0.643
+        },
+        {
+          "word": "순간의",
+          "start": 50.3,
+          "end": 51.2,
+          "probability": 0.727
+        },
+        {
+          "word": "변화율",
+          "start": 51.2,
+          "end": 52.0,
+          "probability": 0.038
+        }
+      ],
+      "aligned_start": 48.64,
+      "aligned_end": 52.0,
+      "display_end": 52.6
+    }
+  ],
+  "unlisted_vocals": [],
+  "qc": "Cross-check alignment.json against measured vocal activity (beats.json).\n\n* If a line starts inside a no-vocal region, snap its start to the first vocal frame\n  within the line and flag `start_snapped_to_vocal_onset`.\n* Report vocal regions (>= 1.5 s) not covered by any lyric line as `unlisted_vocals`\n  (ad-libs / repetitions Suno sang that are not in lyrics.txt).\n* Lines with end-of-line gaps are extended up to 0.6 s (bounded by the next line) for\n  subtitle display; raw alignment values are kept as `aligned_start/aligned_end`."
+}
