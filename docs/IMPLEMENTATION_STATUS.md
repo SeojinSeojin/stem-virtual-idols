@@ -66,7 +66,24 @@ Evidence paths are under `output/01-backpropagation/` and `output/02-attention/`
 - **Study-first cards (owner note 1):** every math card has `fit: "center"`. `drawTrigCards` scales it to a centred box (landscape 70% W × 60% H, portrait 92% W × 42% H, at most 2.4×/2.6×) above the subtitle band, with a darker glass background (0.84). The sin²+cos²=1 board (`center: true` insert) is enlarged and centred, without background blur. Cards may cover the members by owner direction. Stills (V): landscape 1920×1080 at 1.5/4.5/7.5/10.5/12.3/15/17.5/18.8/21/24/26.5/30/33/35.5; portrait 1080×1920 at 12 of those times. Every card is centred and legible, and none overlaps the subtitles.
 - **Notation subtitles (owner note 2):** `translations.json` has a per-line `display` (30°, √3, sin, ÷, ², 2로); `build.py` writes it to `ko_display` and the SRTs; `drawSubtitle` prefers `ko_display`; the English line uses the same notation. A line identical in both languages is shown once. Glyphs √ ² ° ÷ render in Pretendard (V, stills). Other songs have no `display`, so they keep the verbatim lyric.
 - **tan card (owner note 3, "높이 not visible on 탄젠트는 밑변 분의 높이"):** 높이 is sung at 11.32 but the card ended at 11.56 (visible ~0.2 s). The tan card is now held to 12.16 and the recap trio moved to 12.2–12.92. Stills at 11.4/11.8/12.1/12.5 (V).
-- **Masters:** `full.mp4` / `vertical.mp4` in `output/04-sincos/` are still v1 (pre-notes). They must be re-rendered before release.
+- **Viewer-facing Shorts headers:** `highlights.json` `label` is burned into each Short's header, so it now holds Korean viewer text; the internal description moved to `note`. A first render burned the English internal label in; it was caught in frames and re-rendered (V).
+- **v2 masters (artifacts release `sincos-v2-0e27f7b`, re-download sha256 verified):**
+  - `04-sincos-v2-full-3840x2160.mp4` (583a568a…): 37.367 s, BT.709. Frames at 4/12.6/18.9/24.9/26.8/30.5/35.8 and a 1:1 4K crop checked (V).
+  - Shorts, 2160×3840, each checked with a frame strip (V: Korean header, centred cards):
+    - `sincos-full` (35662c78…): 0–37.36
+    - `sincos-definitions` (c1099d3a…): 0–19.58
+    - `sincos-special-angles` (0d8b9925…): 12.94–31.44
+    - `sincos-updown` (a452ed60…): 19.58–37.36
+  - The v1 masters (`sincos-20261216`) are superseded.
+- **YouTube (public, all from branch `upload/sincos-shorts-20261216`):**
+  - MV: https://youtu.be/I-AlhgcIiws (thumbnail: the special-angle table at 18.9).
+  - Shorts:
+    - full: https://youtu.be/rpfRlESwgcU
+    - definitions: https://youtu.be/gwRTXAbSZng
+    - special angles: https://youtu.be/f6Fca9SnBm8
+    - up/down: https://youtu.be/kqHgYFWDU4k. Uploaded, but captions, thumbnail and public visibility waited for the 2026-12-17 API quota reset (403 quotaExceeded).
+  - Every thumbnail shows a finished formula card with a Korean label (V, 1080×1920). Both caption tracks use notation and are confirmed serving.
+  - Metadata must not contain `<` or `>`, so "0° < θ < 90°" is written as "θ가 0°와 90° 사이".
 
 ### 삼각함수 "UP & DOWN" (04-sincos) v1 (2026-12-16, branch production/sincos-updown; SEOL + BOMI)
 - **Restored on a fresh machine:**
