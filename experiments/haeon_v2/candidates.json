@@ -34,7 +34,8 @@
    "recipe": {
     "polish": {
      "iris_palette": "P2",
-     "lip_gloss": 0.0
+     "lip_gloss": 0.0,
+     "lips": 0.0
     }
    },
    "eye_shape": {}
@@ -288,13 +289,13 @@
      "donor": "output/design_exploration/group_refine/donors/donor_m014.vrm"
     }
    },
-   "brows": {
-    "k0": 3,
-    "k1": 6
-   },
-   "note": "owner 2026-12-17: unmodified VRoid presets only (restyles rejected); sharper brows. E2+P2+HairSet 014",
+   "note": "owner 2026-12-17: unmodified VRoid presets only (restyles rejected). E2+P2+HairSet 014; thinner lashes (owner meant lashes, not brows); no lip gloss",
    "lips": {
-    "remove_gloss": true
+    "remove_gloss": true,
+    "upper_shade": false
+   },
+   "lashes": {
+    "scale": 0.6
    }
   },
   "G2": {
@@ -304,13 +305,13 @@
      "donor": "output/design_exploration/group_refine/donors/donor_m037.vrm"
     }
    },
-   "brows": {
-    "k0": 3,
-    "k1": 6
-   },
-   "note": "E2+P2+HairSet 037",
+   "note": "E2+P2+HairSet 037; thinner lashes (owner meant lashes, not brows); no lip gloss",
    "lips": {
-    "remove_gloss": true
+    "remove_gloss": true,
+    "upper_shade": false
+   },
+   "lashes": {
+    "scale": 0.6
    }
   },
   "G3": {
@@ -320,25 +321,206 @@
      "donor": "output/design_exploration/group_refine/donors/donor_m017.vrm"
     }
    },
-   "brows": {
-    "k0": 3,
-    "k1": 6
-   },
-   "note": "E2+P2+HairSet 017",
+   "note": "E2+P2+HairSet 017; thinner lashes (owner meant lashes, not brows); no lip gloss",
    "lips": {
-    "remove_gloss": true
+    "remove_gloss": true,
+    "upper_shade": false
+   },
+   "lashes": {
+    "scale": 0.6
    }
   },
   "G0": {
    "extends": "I2",
-   "brows": {
-    "k0": 3,
-    "k1": 6
-   },
-   "note": "E2+P2+current HairSet 020, sharper brows (reference)",
+   "note": "E2+P2+current HairSet 020 (reference); thinner lashes (owner meant lashes, not brows); no lip gloss",
    "lips": {
-    "remove_gloss": true
+    "remove_gloss": true,
+    "upper_shade": false
+   },
+   "lashes": {
+    "scale": 0.6
    }
+  },
+  "B3": {
+   "extends": "I3",
+   "lips": {
+    "remove_gloss": true,
+    "upper_shade": false
+   },
+   "lashes": {
+    "scale": 0.6
+   },
+   "note": "owner 2026-12-17 round 3 base: E2 eyes, P3 raspberry iris, thinner lashes, no lip gloss, no upper-lip shade"
+  },
+  "R014": {
+   "extends": "B3",
+   "recipe": {
+    "hair": {
+     "donor": "output/design_exploration/group_refine/donors/donor_m014.vrm"
+    }
+   },
+   "note": "B3 + unmodified VRoid HairSet 014"
+  },
+  "R015": {
+   "extends": "B3",
+   "recipe": {
+    "hair": {
+     "donor": "output/design_exploration/group_refine/donors/donor_m015.vrm"
+    }
+   },
+   "note": "B3 + unmodified VRoid HairSet 015"
+  },
+  "R017": {
+   "extends": "B3",
+   "recipe": {
+    "hair": {
+     "donor": "output/design_exploration/group_refine/donors/donor_m017.vrm"
+    }
+   },
+   "note": "B3 + unmodified VRoid HairSet 017"
+  },
+  "R018": {
+   "extends": "B3",
+   "recipe": {
+    "hair": {
+     "donor": "output/design_exploration/group_refine/donors/donor_m018.vrm"
+    }
+   },
+   "note": "B3 + unmodified VRoid HairSet 018"
+  },
+  "R019": {
+   "extends": "B3",
+   "recipe": {
+    "hair": {
+     "donor": "output/design_exploration/group_refine/donors/donor_m019.vrm"
+    }
+   },
+   "note": "B3 + unmodified VRoid HairSet 019"
+  },
+  "R029": {
+   "extends": "B3",
+   "recipe": {
+    "hair": {
+     "donor": "output/design_exploration/group_refine/donors/donor_m029.vrm"
+    }
+   },
+   "note": "B3 + unmodified VRoid HairSet 029"
+  },
+  "R030": {
+   "extends": "B3",
+   "recipe": {
+    "hair": {
+     "donor": "output/design_exploration/group_refine/donors/donor_m030.vrm"
+    }
+   },
+   "note": "B3 + unmodified VRoid HairSet 030"
+  },
+  "R033": {
+   "extends": "B3",
+   "recipe": {
+    "hair": {
+     "donor": "output/design_exploration/group_refine/donors/donor_m033.vrm"
+    }
+   },
+   "note": "B3 + unmodified VRoid HairSet 033"
+  },
+  "R034": {
+   "extends": "B3",
+   "recipe": {
+    "hair": {
+     "donor": "output/design_exploration/group_refine/donors/donor_m034.vrm"
+    }
+   },
+   "note": "B3 + unmodified VRoid HairSet 034"
+  },
+  "R037": {
+   "extends": "B3",
+   "recipe": {
+    "hair": {
+     "donor": "output/design_exploration/group_refine/donors/donor_m037.vrm"
+    }
+   },
+   "note": "B3 + unmodified VRoid HairSet 037"
+  },
+  "R020": {
+   "extends": "B3",
+   "note": "B3 + current HairSet 020"
+  },
+  "K1": {
+   "extends": "B3",
+   "eye_shape": {
+    "droop": 0.002,
+    "tail": 0.0018,
+    "open": 1.07,
+    "lower_round": 0.0007,
+    "upper_round": 0.0006,
+    "iris": 1.15,
+    "iris_drop": 0.0008,
+    "brow_outer_drop": 0.0016,
+    "brow_flat": 0.0006
+   },
+   "note": "eye round 2: E2 as before (soft droop)"
+  },
+  "K2": {
+   "extends": "B3",
+   "eye_shape": {
+    "droop": 0.0045,
+    "tail": 0.004,
+    "open": 1.08,
+    "lower_round": 0.0008,
+    "upper_round": 0.0008,
+    "iris": 1.15,
+    "iris_drop": 0.0008,
+    "brow_outer_drop": 0.0026,
+    "brow_flat": 0.0008
+   },
+   "note": "eye round 2: strong droop (clear tareme)"
+  },
+  "K3": {
+   "extends": "B3",
+   "eye_shape": {
+    "droop": 0.003,
+    "tail": 0.0025,
+    "open": 1.18,
+    "lower_round": 0.0014,
+    "upper_round": 0.0012,
+    "iris": 1.2,
+    "iris_drop": 0.0012,
+    "brow_outer_drop": 0.002,
+    "brow_flat": 0.0006
+   },
+   "note": "eye round 2: big and round (puppy)"
+  },
+  "K4": {
+   "extends": "B3",
+   "eye_shape": {
+    "droop": 0.0032,
+    "tail": 0.003,
+    "open": 0.94,
+    "wide": 1.05,
+    "lower_round": 0.0004,
+    "upper_round": 0.0002,
+    "iris": 1.12,
+    "iris_drop": 0.0004,
+    "brow_outer_drop": 0.002,
+    "brow_flat": 0.001
+   },
+   "note": "eye round 2: narrow, calm, long droop"
+  },
+  "K0": {
+   "extends": "B3",
+   "eye_shape": {
+    "droop": 0,
+    "tail": 0,
+    "open": 1,
+    "lower_round": 0,
+    "upper_round": 0,
+    "iris": 1,
+    "iris_drop": 0,
+    "brow_outer_drop": 0,
+    "brow_flat": 0
+   },
+   "note": "eye round 2: original eye shape, same iris/lashes"
   }
  },
  "gem_palettes": {

@@ -28,6 +28,7 @@ import iris_gem  # noqa: E402
 import hairstyle  # noqa: E402
 import brows  # noqa: E402
 import lips  # noqa: E402
+import lashes  # noqa: E402
 from hairfit import GLB  # noqa: E402
 
 OUT = os.path.join(ROOT, "output/design_exploration/haeon_v2")
@@ -43,7 +44,7 @@ def merge(a, b):
     return out
 
 
-STEPS = ("recipe", "hair_style", "eye_shape", "iris_gem", "brows", "lips")
+STEPS = ("recipe", "hair_style", "eye_shape", "iris_gem", "brows", "lips", "lashes")
 
 
 def resolve(C, cid):
@@ -88,9 +89,15 @@ def make(cid, outfit="stage", out=None):
             g = GLB(t)
             rep["brows"] = brows.sharpen(g, **spec["brows"])
             g.save(t)
+        if spec["lashes"]:
+            g = GLB(t)
+            rep["lashes"] = lashes.thin(g, **spec["lashes"])
+            g.save(t)
         if spec["lips"]:
             g = GLB(t)
             rep["lips"] = lips.remove_gloss(g, **spec["lips"].get("args", {}))
+            if spec["lips"].get("upper_shade") is False:
+                rep["lips"].update(lips.remove_upper_shade(g))
             g.save(t)
         os.replace(t, out)
     rep["sha256"] = hashlib.sha256(open(out, "rb").read()).hexdigest()
