@@ -8,7 +8,7 @@ import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
 import { BokehPass } from 'three/examples/jsm/postprocessing/BokehPass.js';
 import { SMAAPass } from 'three/examples/jsm/postprocessing/SMAAPass.js';
 import { loadIdol } from './character.js';
-import { Choreo } from './choreo.js';
+import { Choreo, setPlantYaw } from './choreo.js';
 import { buildWorld, Holo } from './world.js';
 import { trainHistory, gdPath, surfGrad, surf } from './nn.js';
 import { drawSubtitle, drawTag, drawTitle, PANELS, FONT } from './hud.js';
@@ -147,7 +147,7 @@ async function init(cfg) {
   S.songWorld = new SongWorld(S.scene, S.sb);
   S.grounds.sw = (x, z) => S.songWorld.groundAt(x, z);
   // idol-motion: support surfaces (ground "stage"), partner interactions, validators and (opt-in) corrections
-  S.motion = new MotionSystem(S.sb, { fix: cfg.motionFix, fps: cfg.fps || 30 });
+  S.motion = new MotionSystem(S.sb, { fix: cfg.motionFix, fps: cfg.fps || 30 }); setPlantYaw(S.motion.fix);
   S.grounds.stage = S.motion.surfaces.ground; S.grounds.__surfaces = S.motion.surfaces;
   if (S.motion.surfaces.boxes.length || S.motion.surfaces.slopes.length) S.scene.add(S.motion.surfaces.buildMeshes(S.sb.surfaceStyle || {}));
   // cast

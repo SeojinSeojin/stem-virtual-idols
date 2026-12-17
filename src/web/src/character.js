@@ -104,6 +104,7 @@ export async function loadIdol(url, cfg) {
   return idol;
 }
 
+const angDiff = (a, b) => { let d = a - b; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; return d; };
 export class Idol {
   constructor(vrm, cfg) {
     this.vrm = vrm;
@@ -441,14 +442,17 @@ export class FootPlan {
   fwd(yaw) { return [Math.sin(yaw), Math.cos(yaw)]; }
   left(yaw) { return [Math.cos(yaw), -Math.sin(yaw)]; }
   step(t0, dur, side, to, lift = 0.07) {
-    this.events.push({ t0, t1: t0 + dur, side, from: this.cur[side].slice(), to, lift });
-    this.cur[side] = to;
+    // foot yaw: a foot keeps the yaw it was planted with until it steps again (planted feet never spin about the ankle)
+    const fromYaw = this.cur['yaw' + side] ?? this.cur.yaw;
+    this.events.push({ t0, t1: t0 + dur, side, from: this.cur[side].slice(), to, lift, fromYaw, toYaw: this.cur.yaw });
+    this.cur[side] = to; this.cur['yaw' + side] = this.cur.yaw;
   }
   // place feet at stance around a center point, facing yaw, with two quick steps
-  settle(t, dur, center, yaw) {
-    const l = this.left(yaw), st = this.idol.stance;
-    this.step(t, dur * 0.5, 'L', [center[0] + l[0] * st, center[1] + l[1] * st], 0.04);
-    this.step(t + dur * 0.5, dur * 0.5, 'R', [center[0] - l[0] * st, center[1] - l[1] * st], 0.04);
+  settle(t, dur, center, yaw, first = 'L') { // first: the foot on the turning side opens first (no crossed legs)
+    const l = this.left(yaw), st = this.idol.stance, other = first === 'L' ? 'R' : 'L';
+    const at = (sd) => (sd === 'L' ? [center[0] + l[0] * st, center[1] + l[1] * st] : [center[0] - l[0] * st, center[1] - l[1] * st]);
+    this.step(t, dur * 0.5, first, at(first), 0.04);
+    this.step(t + dur * 0.5, dur * 0.5, other, at(other), 0.04);
     this.cur.pos = center.slice();
   }
   // teleport/cut at t: steps planned by earlier segments must not continue past it (footAt takes the
@@ -470,12 +474,12 @@ export class FootPlan {
         pos = [lerp(e.from[0], e.to[0], su), lerp(e.from[1], e.to[1], su)];
         lift = Math.sin(u * Math.PI) * e.lift;
         pitch = Math.sin(u * Math.PI) * 0.35;
-        return { pos, lift, pitch, swing: u, ev: e };
+        return { pos, lift, pitch, swing: u, ev: e, yaw: e.fromYaw + angDiff(e.toYaw, e.fromYaw) * su };
       }
       last = e;
     }
     if (!pos) pos = last ? last.to : this.init[side];
-    return { pos, lift: 0, pitch: 0, swing: -1 };
+    return { pos, lift: 0, pitch: 0, swing: -1, yaw: last ? last.toYaw : undefined };
   }
   yawAt(t) {
     let y = this.yawKeys[0][1];
