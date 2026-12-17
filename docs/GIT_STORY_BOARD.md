@@ -72,4 +72,4 @@ S SEOL · Y YUL · B BOMI · H HAEON. C face, M bust or waist, W paired or ensem
 |32|38.83–40.00|16|Stage|W|S Y B H|Level hero push. Four look to lens. Stage repeats the model gradient, graph intact.|Compact diamond, top rail above heads|Hold through vocal decay|
 |33|40.00–43.20|–|Stage|M|S Y B H|Pull through model glass to four reflections, shared exhale. Dim to one steady tip.|Reflections in two rows around miniature|Fade to black|
 
-Across 33 cuts, 16 close-ups, 8 medium shots, 7 paired or ensemble views and 2 inserts occupy roughly 40%, 31%, 22% and 7% of screen time. SEOL's first close-up anticipates the first lyric. The last group hold extends beyond line 16.
+Across 33 shots, 16 close-ups, 8 medium shots, 7 paired or ensemble views and 2 inserts occupy roughly 40%, 31%, 22% and 7% of screen time. SEOL's first close-up anticipates the first lyric. The last group hold extends beyond line 16.

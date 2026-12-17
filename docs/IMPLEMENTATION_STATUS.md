@@ -333,3 +333,7 @@ OPEN (next agent):
 ## SEOL HairSet 024 follow-up
 
 Main at `ae4f010` retains HairSet 004 and sapphire irises as the interim production look. The SEOL-only follow-up uses the owner-selected HairSet 024 and the archived green-iris candidate. In the isolated follow-up worktree, the character studio rendered and we inspected 30 frames covering the main model and all four outfits, with front, three-quarter, side, full-body, blink and ee poses. Full-motion QA and approval of the complete look are pending. The private `seol-final-candidate-20261209` release stores the candidate VRMs, pinned hair donor, archive SHA-256, archive inventory and studio review sheet.
+
+### Git Story · 05-git-story · 2026-12-17
+
+[Direction](GIT_STORY_DIRECTION.md) · [33-shot editorial board](GIT_STORY_BOARD.md) · [Integration and preview queue](GIT_STORY_BUILD.md). Measured 43.200 s, 152 BPM. Demucs, large-v3 alignment, QC and 16 bilingual cues generated. Push onset provisional. Cast uses a blocking wardrobe. Editorial shots.json precedes renderer storyboard generation. No scenes implemented or visually verified. Motion QA, coverage scans, listening review and previews pending.
