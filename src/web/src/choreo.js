@@ -36,7 +36,7 @@ const HIPF = [0.36, -0.5, 0.22];
 const POLE = { out: [0.92, -0.25, -0.22], down: [0.3, -0.9, -0.2], back: [0.4, -0.3, -0.9], up: [0.5, 0.5, -0.6], fwd: [0.4, -0.5, 0.6] };
 export const HS = { // finger curls [thumb, index, middle, ring, little]
   relax: [0.25, 0.25, 0.32, 0.38, 0.45], open: [0.0, 0.02, 0.02, 0.04, 0.06], fist: [0.8, 1, 1, 1, 1],
-  point: [0.7, 0, 1, 1, 1], peace: [0.75, 0, 0, 1, 1], three: [0.8, 0, 0, 0, 1], soft: [0.15, 0.12, 0.18, 0.24, 0.3], claw: [0.3, 0.55, 0.55, 0.55, 0.55],
+press: [0.12, 0.06, 0.08, 0.1, 0.14], lay: [0.22, 0.2, 0.24, 0.28, 0.32],   point: [0.7, 0, 1, 1, 1], peace: [0.75, 0, 0, 1, 1], three: [0.8, 0, 0, 0, 1], soft: [0.15, 0.12, 0.18, 0.24, 0.3], claw: [0.3, 0.55, 0.55, 0.55, 0.55],
 };
 // key helper: k(beat, {l, r, lp, rp, ls, rs, sp, ch, hd, hy, hr, hx, e})
 const k = (b, o) => ({ b, ...o });
@@ -458,7 +458,8 @@ export class Choreo {
     if (i > 0 && c.lt < blendT) {
       const p = this.segs[i - 1];
       const prev = evalMove(p, { ...c, seg: p, lt: t - p.t0, lb: c.b - this.beatF(p.t0) }, this);
-      up = blendPose(prev, up, smooth(c.lt / blendT));
+      const cur = up; up = blendPose(prev, up, smooth(c.lt / blendT));
+      for (const key of ['claspL', 'claspR']) if (cur[key]) up[key] = { ...cur[key], w: (cur[key].w ?? 1) * smooth(c.lt / blendT) };
     }
     const out = { ...up, root: low.root, rootY: low.rootY, yaw: low.yaw, feet: low.feet,
       hipY: (up.hipY || 0) - 0.04 - low.drop, hipX: low.hipX + (up.hipX || 0) };
@@ -749,6 +750,21 @@ function keyVal(keys, lt, d) {
 const REST_R = [-0.15, -0.95, 0.05], HEART_R = [0.24, -0.34, 0.4];   // right hand at rest / over the heart (left via M())
 // meeting point of the two members' hands: between the near shoulders, seg.dy below the lower shoulder,
 // seg.fwd forward along both members' mean facing. Both members compute the same point, so the hands meet.
+// palm-to-palm hold: my wrist stops a palm's thickness short of the meeting point on my side, and my palm faces the
+// partner (horizontal direction from my shoulder to hers). Returns { pt, n } (n null without a partner).
+const CLASP_GAP = 0.024;
+function claspAt(c, side, pt) {
+  const s = c.seg, me = c.idol, partner = c.idols && c.idols[s.with], V3 = THREE.Vector3;
+  if (!partner || s.target || s.clasp === false) return { pt, n: null };
+  // fingertip touch (seg.tip): the wrists stop a hand's length short of the meeting point, fingers toward each other
+  const myS = me.b(side === 'L' ? 'leftUpperArm' : 'rightUpperArm').getWorldPosition(new V3());
+  const ps = s.pside || (side === 'L' ? 'R' : 'L');
+  const pS = partner.b(ps === 'L' ? 'leftUpperArm' : 'rightUpperArm').getWorldPosition(new V3());
+  const u = pS.sub(myS); u.y = 0; if (u.lengthSq() < 1e-6) return { pt, n: null };
+  u.normalize();
+  if (s.tip) return { pt: pt.clone().addScaledVector(u, -(s.gap ?? 0.17)), n: null };
+  return { pt: pt.clone().addScaledVector(u, -(s.gap ?? CLASP_GAP)), n: [u.x, u.y, u.z] };
+}
 function meetPoint(c, side) {
   const s = c.seg, me = c.idol, V3 = THREE.Vector3;
   if (s.target) return new V3(...s.target);
@@ -771,7 +787,7 @@ const duetMoves = {
   // lean (body lean toward the partner, default 0.5)
   handTo: (c) => {
     const s = c.seg, side = s.side || 'R', R_ = side === 'R';
-    const pt = meetPoint(c, side), me = c.idol;
+    const me = c.idol, cl = claspAt(c, side, meetPoint(c, side)), pt = cl.pt;
     const sh = me.b(R_ ? 'rightUpperArm' : 'leftUpperArm').getWorldPosition(new THREE.Vector3());
     const d = pt.clone().sub(sh).applyQuaternion(me.root.quaternion.clone().invert());
     const len = Math.min(0.97, d.length() / me.armLen), dir = d.normalize().multiplyScalar(len);
@@ -785,11 +801,14 @@ const duetMoves = {
     let p = P({ [R_ ? 'hr' : 'hl']: hand, [R_ ? 'pr' : 'pl']: R_ ? M(POLE.down) : POLE.down, [R_ ? 'hsR' : 'hsL']: hs,
       [R_ ? 'hl' : 'hr']: otherHand, [R_ ? 'pl' : 'pr']: R_ ? POLE.out : M(POLE.out), [R_ ? 'hsL' : 'hsR']: s.other === 'heart' || s.other === 'cheek' ? HS.soft : HS.relax,
       spine: [0.03 * lean, Math.max(-0.25, Math.min(0.25, ang * 0.12 * lean)), (R_ ? 1 : -1) * 0.03 * lean], chest: [0, Math.max(-0.2, Math.min(0.2, ang * 0.1 * lean)), 0], wrist: 0.15, expr: s.expr || { happy: 0.4 } });
+    const kc = smooth((k - 0.7) / 0.25);   // palms turn to each other as the hands arrive
+    if (cl.n) { p[R_ ? 'claspR' : 'claspL'] = { n: cl.n, w: kc }; if (kc > 0.5) p[R_ ? 'hsR' : 'hsL'] = HS.press; }
     if (s.both) { // facing each other: the free hand meets the partner's other hand too
-      const os = R_ ? 'L' : 'R', pt2 = meetPoint({ ...c, seg: { ...s, pside: undefined } }, os);
+      const os = R_ ? 'L' : 'R', cl2 = claspAt(c, os, meetPoint({ ...c, seg: { ...s, pside: undefined } }, os)), pt2 = cl2.pt;
+      if (cl2.n) { p[R_ ? 'claspL' : 'claspR'] = { n: cl2.n, w: kc }; }
       const sh2 = me.b(R_ ? 'leftUpperArm' : 'rightUpperArm').getWorldPosition(new THREE.Vector3());
       const d2 = pt2.sub(sh2).applyQuaternion(me.root.quaternion.clone().invert()), l2 = Math.min(0.97, d2.length() / me.armLen); d2.normalize().multiplyScalar(l2);
-      p[R_ ? 'hl' : 'hr'] = H3(R_ ? M(REST_R) : REST_R, [d2.x, d2.y, d2.z], k); p[R_ ? 'hsL' : 'hsR'] = hs; p[R_ ? 'pl' : 'pr'] = R_ ? POLE.down : M(POLE.down);
+      p[R_ ? 'hl' : 'hr'] = H3(R_ ? M(REST_R) : REST_R, [d2.x, d2.y, d2.z], k); p[R_ ? 'hsL' : 'hsR'] = cl2.n && kc > 0.5 ? HS.press : hs; p[R_ ? 'pl' : 'pr'] = R_ ? POLE.down : M(POLE.down);
     }
     return addG(p, groove(c, s.groove ?? 0.12));
   },
@@ -853,12 +872,15 @@ const duetMoves = {
         // her back to her far hip (arms encircle the waist; the inner arm never passes through her torso)
         const rel = hip.clone().sub(me.root.position).applyQuaternion(inv), innerL = rel.x > 0;   // char-left = +x
         const away = innerL ? 1 : -1;   // partner-left direction pointing away from me
-        const belly = hip.clone().addScaledVector(f, s.front ?? 0.13).addScaledVector(l, -away * 0.03).add(new V3(0, s.hy ?? 0.12, 0));
+        const belly = hip.clone().addScaledVector(f, s.front ?? 0.15).addScaledVector(l, -away * (s.near ?? 0.07)).add(new V3(0, s.hy ?? 0.12, 0));   // near front of her waist: the forearm curves round her flank instead of cutting through it
         const back = hip.clone().addScaledVector(f, -0.11).addScaledVector(l, away * 0.12).add(new V3(0, 0.06, 0));
         const outer = innerL ? 'rightUpperArm' : 'leftUpperArm', inner = innerL ? 'leftUpperArm' : 'rightUpperArm';
         const vo = loc(outer, belly), vi = loc(inner, back);
         if (innerL) { hr = H3(REST_R, vo, k); hl = H3(M(REST_R), vi, k); } else { hl = H3(M(REST_R), vo, k); hr = H3(REST_R, vi, k); }
         s._innerL = innerL;
+        // the outer palm lies flat on her belly (palm toward her spine), so her own hands can rest on top of it
+        const rad = belly.clone().sub(hip); rad.y = 0; rad.normalize().multiplyScalar(-1);
+        s._clasp = { [innerL ? 'claspR' : 'claspL']: { n: [rad.x, 0, rad.z], w: smooth((k - 0.5) / 0.4) } };
       } else {
         hr = H3(REST_R, loc('rightUpperArm', tgt(-1, s.hy ?? 0.1)), k);
         hl = H3(M(REST_R), loc('leftUpperArm', tgt(1, (s.hy ?? 0.1) + 0.05)), k);
@@ -869,29 +891,35 @@ const duetMoves = {
     const nz = s.nuzzle ? keyVal(s.nuzzle, c.lt) : 0, ph = Math.sin(c.lt * Math.PI * 2 / 1.3);
     const side = s.wrap === 'side', iL = !!s._innerL;
     const pr = side && !iL ? M(POLE.back) : M(POLE.out), pl = side && iL ? POLE.back : POLE.out;
-    const p = P({ hr, hl, pr, pl, hsR: HS.soft, hsL: HS.soft, spine: [(s.lean ?? 0.05) * k, 0, 0], chest: [(s.lean ?? 0.06) * k, 0, 0],
+    const p = P({ hr, hl, pr, pl, hsR: side && iL ? HS.lay : HS.soft, hsL: side && !iL ? HS.lay : HS.soft, spine: [(s.lean ?? 0.05) * k, 0, 0], chest: [(s.lean ?? 0.06) * k, 0, 0],
       head: [0.05 * k, -tl * 0.6 * k + 0.12 * nz * ph, tl * k + 0.06 * nz * ph], wrist: 0.1, expr: s.expr || { happy: 0.4 } });
-    return addG(p, groove(c, s.groove ?? 0.05));
+    return { ...addG(p, groove(c, s.groove ?? 0.05)), ...(side ? s._clasp : {}) };
   },
   // being held from behind: both hands rest over the hugger's hands in front of my waist
   // seg.stroke {with, side 'R'|'L', keys}: that hand strokes her forearm (wrapped around my waist) and my head leans into her cheek
   held: (c) => {
     const s = c.seg, k = keyVal(s.keys || [[0, 0], [0.7, 1]], c.lt);
     let hr = H3(REST_R, [0.18, -0.66, 0.36], k), hl = H3(M(REST_R), [-0.18, -0.6, 0.36], k), pr = M(POLE.down), pl = POLE.down, head = [0.03, 0, 0];
-    const st = s.stroke, partner = st && c.idols && c.idols[st.with];
+    const st = s.stroke, partner = st && c.idols && c.idols[st.with], cl = {};
     if (partner) {
       const me = c.idol, V3 = THREE.Vector3, ks = keyVal(st.keys || [[0, 1]], c.lt), R_ = (st.side || 'R') === 'R';
-      // stroke along her forearm that is wrapped around my waist (same side as my hand), back and forth (~1.6 s)
+      const inv = me.root.quaternion.clone().invert(), hip = me.b('hips').getWorldPosition(new V3());
+      // lay a hand ON a point of her arm: lifted off along the outward normal of my body there, palm toward my spine
+      const onto = (pt, off) => { const rad = pt.clone().sub(hip); rad.y = 0; rad.normalize(); return { tgt: pt.clone().addScaledVector(rad, off), n: [-rad.x, 0, -rad.z] }; };
+      const reach = (bone, w) => { const sh = me.b(bone).getWorldPosition(new V3()); const d = w.sub(sh).applyQuaternion(inv); const n = Math.min(0.95, d.length() / me.armLen); d.normalize().multiplyScalar(n); return [d.x, d.y, d.z]; };
+      // her wrapped arm is on my side st.side: that hand strokes her forearm back and forth (~1.6 s)
       const pS = R_ ? 'right' : 'left', a0 = partner.b(pS + 'LowerArm').getWorldPosition(new V3()), a1 = partner.b(pS + 'Hand').getWorldPosition(new V3());
-      const u = 0.45 + 0.3 * Math.sin(c.lt * Math.PI * 2 / 1.6), fw = new V3(0, 0, 1).applyQuaternion(me.root.quaternion);
-      const tgt = a0.lerp(a1, u).addScaledVector(fw, 0.035).add(new V3(0, 0.03, 0));
-      const sh = me.b(R_ ? 'rightUpperArm' : 'leftUpperArm').getWorldPosition(new V3());
-      const d = tgt.sub(sh).applyQuaternion(me.root.quaternion.clone().invert()); const n = Math.min(0.95, d.length() / me.armLen); d.normalize().multiplyScalar(n);
-      if (R_) { hr = H3(hr, [d.x, d.y, d.z], ks); pr = H3(pr, M(POLE.out), ks); } else { hl = H3(hl, [d.x, d.y, d.z], ks); pl = H3(pl, POLE.out, ks); }
+      const u = 0.35 + 0.25 * ks * Math.sin(c.lt * Math.PI * 2 / 1.6);   // the hand rests on her forearm from the start; ks = stroking
+      const sk = onto(a0.clone().lerp(a1, u).add(new V3(0, 0.02, 0)), 0.05);
+      // the other hand goes shyly to my chest (reaching across to her hand would push my forearm through my own body)
+      const vS = reach(R_ ? 'rightUpperArm' : 'leftUpperArm', sk.tgt);
+      const R0 = REST_R, kk = k;
+      if (R_) { hr = H3(R0, vS, kk); pr = H3(M(POLE.down), M(POLE.out), kk); hl = H3(M(R0), M(HEART_R), kk); cl.claspR = { n: sk.n, w: kk }; }
+      else { hl = H3(M(R0), vS, kk); pl = H3(POLE.down, POLE.out, kk); hr = H3(R0, HEART_R, kk); cl.claspL = { n: sk.n, w: kk }; }
       head = [0.03, (R_ ? -1 : 1) * 0.2 * ks, (R_ ? -1 : 1) * 0.16 * ks];   // lean the head back into her cheek
     }
-    const p = P({ hr, hl, pr, pl, hsR: HS.soft, hsL: HS.soft, head, wrist: 0.1, expr: s.expr || { happy: 0.4 } });
-    return addG(p, groove(c, c.seg.groove ?? 0.05));
+    const p = P({ hr, hl, pr, pl, hsR: partner ? HS.lay : HS.soft, hsL: partner ? HS.lay : HS.soft, head, wrist: 0.1, expr: s.expr || { happy: 0.4 } });
+    return { ...addG(p, groove(c, c.seg.groove ?? 0.05)), ...cl };
   },
   // lying on the back (seg.lie) beside seg.with: the near arm reaches out across the floor toward her, lifted a little,
   // the other hand rests on the waist. Side found from the root positions (local x is unchanged by the lie rotation).

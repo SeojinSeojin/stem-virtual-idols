@@ -305,6 +305,7 @@ function anchor(spec) {
     const rest = V(r.x, r.y + idol.rest.head.y, r.z);
     return rest.lerp(h, 0.55).add(V(0, part === 'face' ? 0.06 : 0.04, 0));
   }
+  if (part === 'handL' || part === 'handR') return idol.b(part === 'handL' ? 'leftHand' : 'rightHand').getWorldPosition(V());   // QA close-ups of holds
   if (part === 'chest') return V(r.x, r.y + idol.rest.chest.y - 0.05, r.z);
   if (part === 'full') return V(r.x, r.y + 0.82, r.z);
   return V(r.x, r.y + +(part || 1.0), r.z);

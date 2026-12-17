@@ -202,8 +202,8 @@ shot(19.96, STR, WIDEc([-0.9, 1.25, 0.0], az=0, el=8, dist=7.2, fov=40, to={"dis
 shot(W(6, 3), STR, CUc("bomi", az=-34, el=10, dist=1.15, fov=28, offset=[0, -0.04, 0], p={"dist": 1.0, "offset": [0, 0.04, 0]}), "cu", sub="bl")
 # 15. adjacent steps: eye contact at close range; fingertips touch on "미분계수"
 TOUCH = W(7, 3)
-mv("bomi", 22.75, 24.92, "handTo", side="R", with_="seol", keys=[[0, 0.0], [TOUCH - 22.75 - 0.6, 0.35], [TOUCH - 22.75 - 0.1, 0.9], [TOUCH - 22.75 + 0.15, 1.0]], dy=0.0, fwd=0.0, hs="open", other="heart", face=[[0, "flutter"], [TOUCH - 22.75 + 0.2, "tender"]], look="seol", headTo="seol", headAmt=0.75, **SG)
-mv("seol", 22.95, 24.92, "handTo", side="L", with_="bomi", keys=[[0, 0.0], [TOUCH - 22.95 - 0.5, 0.3], [TOUCH - 22.95 - 0.1, 0.9], [TOUCH - 22.95 + 0.15, 1.0]], dy=0.0, fwd=0.0, hs="open", face=[[0, "breath"], [TOUCH - 22.95 + 0.15, "flutter"], [TOUCH - 22.95 + 0.8, "tender"]], look="bomi", headTo="bomi", headAmt=0.75, **SG)
+mv("bomi", 22.75, 24.92, "handTo", side="R", with_="seol", keys=[[0, 0.0], [TOUCH - 22.75 - 0.6, 0.35], [TOUCH - 22.75 - 0.1, 0.9], [TOUCH - 22.75 + 0.15, 1.0]], dy=0.0, fwd=0.0, tip=True, hs="open", other="heart", face=[[0, "flutter"], [TOUCH - 22.75 + 0.2, "tender"]], look="seol", headTo="seol", headAmt=0.75, **SG)
+mv("seol", 22.95, 24.92, "handTo", side="L", with_="bomi", keys=[[0, 0.0], [TOUCH - 22.95 - 0.5, 0.3], [TOUCH - 22.95 - 0.1, 0.9], [TOUCH - 22.95 + 0.15, 1.0]], dy=0.0, fwd=0.0, tip=True, hs="open", face=[[0, "breath"], [TOUCH - 22.95 + 0.15, "flutter"], [TOUCH - 22.95 + 0.8, "tender"]], look="bomi", headTo="bomi", headAmt=0.75, **SG)
 ev("thread", 22.6, 24.92, a="bomi:R", b="seol:L", touch=TOUCH + 0.1, amt=0.7)
 shot(W(7, 2), STR, PAIR([tread(6) - 0.15, th(6) + 1.3, 0.05], az=4, el=4, dist=2.5, fov=30, to={"dist": 2.3}, p={"dist": 3.4, "to": {"dist": 3.1}}), "pair", sub="bc")
 card("limit", 20.0, 23.86, side="l", y=0.07, scale=0.95, hk=[[20.0, 1.6], [20.35, 0.0, 2.95]], at={"lim": W(6, 0), "name": TOUCH}, p={"y": 0.05})
@@ -252,7 +252,7 @@ SE_h, BO_h = [0.0, 0.62], [-0.21, 0.44]   # owner: hold her closer and tighter (
 # owner: more intimate inside the hug: cheek to cheek, BOMI nuzzles; SEOL strokes BOMI's arm around her waist and leans into her
 mv("seol", 30.26, 33.88, "held", at=SE_h, yaw=0.0, keys=[[0, 0.0], [0.9, 1.0]], stroke={"with": "bomi", "side": "R", "keys": [[0, 0.0], [1.4, 0.0], [2.1, 1.0]]},
    face=[[0, "flutter"], [0.8, "bashful"], [1.6, "breath"], [W(10, 5) - 30.26, "tender"]], lookAt=[0.0, 1.5, 3.0])
-mv("bomi", 30.26, 33.88, "hug", at=BO_h, yaw=0.06, with_="seol", wrap="side", keys=[[0, 0.25], [0.75, 1.0]], tilt=-0.3, front=0.13, hy=0.12, lean=0.09, nuzzle=[[0, 0.0], [0.9, 0.0], [1.4, 1.0], [2.2, 1.0], [2.6, 0.3]],
+mv("bomi", 30.26, 33.88, "hug", at=BO_h, yaw=0.06, with_="seol", wrap="side", keys=[[0, 0.25], [0.75, 1.0]], tilt=-0.3, hy=0.12, lean=0.09, nuzzle=[[0, 0.0], [0.9, 0.0], [1.4, 1.0], [2.2, 1.0], [2.6, 0.3]],
    face=[[0, "tender"], [W(10, 2) - 30.26, "warm"], [1.5, "breath"], [2.6, "bashful"]], lookAt=[0.0, 1.5, 3.0])
 shot(30.26, HAL, PAIR([-0.07, 1.3, 0.5], az=-16, el=5, dist=3.2, fov=32, to={"dist": 2.8}, p={"dist": 4.6, "to": {"dist": 4.2}}), "pair", sub="br")
 card("chain", 30.3, 33.84, side="l", y=0.1, scale=0.85, at={"lhs": W(10, 0), "outer": W(10, 2), "times": W(10, 4), "inner": W(10, 5)}, p={"y": 0.05})
@@ -357,7 +357,7 @@ mood(50.75, "dv_stop", 0.3)
 letterbox.append({"t0": 50.75, "t1": 52.45})
 for (t0_, t1_, x_, ln_, fb_, fs_) in ((48.64, 49.62, 0.29, 0.6, [[0, "warm"], [0.5, "flirt"]], [[0, "warm"], [0.6, "bashful"]]),
                                       (49.62, 50.75, 0.235, 0.85, [[0, "flirt"], [0.6, "flutter"]], [[0, "bashful"], [0.5, "tender"]]),
-                                      (50.75, 52.45, 0.19, 1.15, [[0, "tender"], [0.5, "breath"]], [[0, "tender"], [0.6, "breath"]])):
+                                      (50.75, 52.45, 0.215, 1.1, [[0, "tender"], [0.5, "breath"]], [[0, "tender"], [0.6, "breath"]])):
     mv("bomi", t0_, t1_, "handTo", at=[x_, 0.72], yaw=-1.02, side="R", both=True, with_="seol", keys=[[0, 1.0]], dy=-0.4, fwd=0.0, lean=ln_, face=fb_, look="seol", headTo="seol", headAmt=0.3)
     mv("seol", t0_, t1_, "handTo", at=[-x_, 0.72], yaw=1.5, side="L", both=True, with_="bomi", keys=[[0, 1.0]], dy=-0.4, fwd=0.0, lean=ln_, face=fs_, look="bomi", headTo="bomi", headAmt=0.8)
 shot(48.64, STG, PAIR([0.0, 1.47, 0.75], az=0, el=3, dist=1.6, fov=28, to={"dist": 1.45}, p={"dist": 1.75, "fov": 34, "offset": [0, 0.0, 0], "to": {"dist": 1.6}}), "cu", sub="bc")
@@ -376,8 +376,8 @@ SUM = {"type": "summary", "hk": [[0, 1.4], [52.8, 0.0, 1.8]], "at": {"title": 52
 ev("board", 52.45, DUR + 1, card=SUM)
 card("summary", 52.5, 57.4, only="portrait", side="c", y=0.06, scale=3.0, hk=SUM["hk"], at=SUM["at"])
 BOo, SEo = [-2.6, -1.25], [-2.05, -1.25]
-mv("bomi", 52.45, 57.4, "handTo", at=BOo, yaw=0.35, side="L", with_="seol", keys=[[0, 1.0]], dy=-0.46, fwd=0.06, face=[[0, "warm"], [1.4, "smile"]], lookAt=[0.4, 1.9, -3.9])
-mv("seol", 52.45, 57.4, "handTo", at=SEo, yaw=0.3, side="R", with_="bomi", keys=[[0, 1.0]], dy=-0.46, fwd=0.06, face=[[0, "soft"], [1.6, "smile"]], lookAt=[0.4, 1.9, -3.9])
+mv("bomi", 52.45, 57.4, "handTo", at=BOo, yaw=0.35, side="L", with_="seol", keys=[[0, 1.0]], dy=-0.46, fwd=0.06, gap=0.008, face=[[0, "warm"], [1.4, "smile"]], lookAt=[0.4, 1.9, -3.9])
+mv("seol", 52.45, 57.4, "handTo", at=SEo, yaw=0.3, side="R", with_="bomi", keys=[[0, 1.0]], dy=-0.46, fwd=0.06, gap=0.008, face=[[0, "soft"], [1.6, "smile"]], lookAt=[0.4, 1.9, -3.9])
 shot(52.45, CLS, WIDEc([-0.45, 1.75, -3.9], az=0, el=4, dist=7.0, fov=40, to={"dist": 6.7}, p={"target": [-2.3, 1.75, -1.25], "dist": 4.0, "to": {"dist": 3.8}}), "full", sub="bc")
 shot(55.0, CLS, WIDEc([0.0, 1.95, -3.9], az=0, el=2, dist=5.0, fov=40, to={"dist": 4.9}, p={"target": [-2.3, 1.72, -1.25], "dist": 3.4, "to": {"dist": 3.2}}), "full", sub="bc")
 # (owner: "마지막에도 거의 둘이 키스할것처럼 얼굴 가까이") they turn to each other, both hands, faces almost touching,

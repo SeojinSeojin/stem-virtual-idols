@@ -138,6 +138,17 @@ export class Idol {
     this.lastPose = null;
     this.face = new FaceRig(vrm); // direct morph face rig (v6: eyelid budget, no hard wink)
     // precompute anatomical hinge axes in the rest pose (root still identity here)
+    // rest-pose hand frame for clasps: palm normal (T-pose palms face down) and finger direction in hand-local axes
+    this.handFrame = {};
+    for (const S of ['left', 'right']) {
+      const h = this.b(S + 'Hand'), m = this.b(S + 'MiddleProximal');
+      if (!h || !m) continue;
+      this.vrm.scene.updateMatrixWorld(true);
+      const qi = h.getWorldQuaternion(new THREE.Quaternion()).invert();
+      const along = m.getWorldPosition(new THREE.Vector3()).sub(h.getWorldPosition(new THREE.Vector3())).normalize().applyQuaternion(qi);
+      const palm = new THREE.Vector3(0, -1, 0).applyQuaternion(qi); palm.addScaledVector(along, -palm.dot(along)).normalize();
+      this.handFrame[S] = { along, palm };
+    }
     for (const S of ['left', 'right']) {
       this.hingeData(S + 'UpperArm', S + 'LowerArm', new THREE.Vector3(0, 0, 1));
       this.hingeData(S + 'UpperLeg', S + 'LowerLeg', new THREE.Vector3(0, 0, -1));
@@ -146,6 +157,23 @@ export class Idol {
 
   // char-local side: +x = character's left. Convert to root-local (root faces +Z).
   // (character faces +Z in root space after rotateVRM0 for both VRM0 and VRM1)
+
+  // turn the hand so its palm faces world direction cl.n (fingers keep following the forearm as far as they can),
+  // blended by cl.w: two members' hands then meet palm to palm instead of passing through each other
+  clasp(S, cl) {
+    const h = this.b(S + 'Hand'), fr = this.handFrame[S], V3 = THREE.Vector3;
+    h.parent.updateMatrixWorld(true); h.updateMatrixWorld(true);
+    const n = new V3(...cl.n).normalize();
+    const fore = h.getWorldPosition(new V3()).sub(this.b(S + 'LowerArm').getWorldPosition(new V3())).normalize();
+    const along = fore.clone().addScaledVector(n, -fore.dot(n));
+    if (along.lengthSq() < 0.09) along.add(new V3(0, cl.up ?? -0.6, 0).addScaledVector(n, -(cl.up ?? -0.6) * n.y));
+    along.normalize();
+    const basis = (a, p) => new THREE.Matrix4().makeBasis(a, p, a.clone().cross(p));
+    const qT = new THREE.Quaternion().setFromRotationMatrix(basis(along, n).multiply(basis(fr.along, fr.palm).transpose()));
+    const qW = h.getWorldQuaternion(new THREE.Quaternion()).slerp(qT, Math.max(0, Math.min(1, cl.w ?? 1)));
+    h.quaternion.copy(h.parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(qW));
+    h.updateMatrixWorld(true);
+  }
 
   setBoneEuler(name, e) {
     const n = this.b(name);
@@ -287,6 +315,8 @@ export class Idol {
       // wrist: slight natural bend
       this.setBoneEuler(S + 'Hand', [0, 0, (side === 'L' ? -1 : 1) * (pose.wrist || 0.1)]);
       this.handShape(S, side === 'L' ? pose.hsL : pose.hsR);
+      const cl = side === 'L' ? pose.claspL : pose.claspR;
+      if (cl && this.handFrame[S]) this.clasp(S, cl);
     }
     // legs IK to planted feet
     const yawQ = _q2.setFromEuler(new THREE.Euler(0, pose.yaw, 0));

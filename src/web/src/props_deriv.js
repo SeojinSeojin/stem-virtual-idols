@@ -455,7 +455,7 @@ export function buildDeriv(W) {
     U.ext.userData.set(V(XMAX - 0.7, F(XMAX), 0.007), V(XMAX + 0.7, F(XMAX), 0.007), 1.2 + 0.3 * bp, ex);
     U.X.position.set(XMAX, F(XMAX), 0.012); U.X.visible = ex > 0.003; U.X.userData.core.material.opacity = ex; U.X.userData.h.material.opacity = 0.8 * ex; U.X.scale.setScalar(pulse / s * 1.4);
     // merge flash when Q reaches P
-    const mt = e.mergeAt; const fl = mt !== undefined && t >= mt ? Math.exp(-(t - mt) * 2.2) : 0;
+    const mt = e.mergeAt; const fl = mt !== undefined && t >= mt - 0.1 ? smooth((t - mt + 0.1) / 0.1) * Math.exp(-Math.max(0, t - mt) * 2.2) : 0;
     U.flash.position.set(a, ya, 0.02); U.flash.scale.setScalar((0.6 + 1.6 * fl) / s * 1.3); U.flash.material.opacity = 0.9 * fl * fa;
     // limit rings converging on P
     const rg = keyU(e.rings, t) * fa;
@@ -522,7 +522,7 @@ export function buildDeriv(W) {
       const A = sw.pos(te.a, idols), B = sw.pos(te.b, idols), u = fadeU(te, t, 0.5, 0.4);
       const d = A.distanceTo(B);
       thread.userData.set(A, B, 0.6 + 0.6 * bp + (d < 0.08 ? 0.8 : 0), u * clamp((d - 0.03) / 0.08) * (te.amt ?? 0.8));
-      const ct = te.touch; const k = ct !== undefined && t >= ct ? Math.exp(-(t - ct) * 2.5) : 0;
+      const ct = te.touch; const k = ct !== undefined && t >= ct - 0.12 ? smooth((t - ct + 0.12) / 0.12) * Math.exp(-Math.max(0, t - ct) * 2.5) : 0;   // short attack: no one-frame flash
       spark.position.copy(A).add(B).multiplyScalar(0.5); spark.material.opacity = 0.9 * k * u; spark.scale.setScalar(0.25 + 0.5 * k);
     } else { thread.visible = false; spark.material.opacity = 0; }
     const me = sw.evAt('marks', t)[0];
