@@ -227,3 +227,17 @@ Evidence paths are under `output/01-backpropagation/` and `output/02-attention/`
 ## SEOL HairSet 024 follow-up
 
 Main at `ae4f010` retains HairSet 004 and sapphire irises as the interim production look. The SEOL-only follow-up uses the owner-selected HairSet 024 and the archived green-iris candidate. In the isolated follow-up worktree, the character studio rendered and we inspected 30 frames covering the main model and all four outfits, with front, three-quarter, side, full-body, blink and ee poses. Full-motion QA and approval of the complete look are pending. The private `seol-final-candidate-20261209` release stores the candidate VRMs, pinned hair donor, archive SHA-256, archive inventory and studio review sheet.
+
+## idol-motion: physical validity (2026-12-17, branch feature/idol-motion-skills; docs/IDOL_MOTION.md)
+| Area | Status | Where | Evidence / notes |
+|---|---|---|---|
+| Collision capsules (51/member, skin-fit limbs, slab torso, fingers, hair) | V (debug stills) | `motion/proxies.js` | `--motionDebug` stills of SEOL/BOMI (`output/90-idol-motion/evidence/*_debug`); HAEON/YUL only through the benchmark (no stills inspected) |
+| Inter/self penetration checks + correction (push-out, lean, pole steering, temporal smoothing) | V (stills) / I (male rigs) | `motion/collision.js`, `system.js` | broken-vs-fixed sheets `evidence/compare_*.jpg`; no snaps in QA after smoothing |
+| Joint limits in rest frames + soft-limit correctors | I | `motion/anatomy.js` | benchmark: every anatomy case detected on 4 members; correctors measured (wrist/finger), not inspected frame by frame |
+| Partner contact library (hold hands, fingertips, lean, side hug, eye contact; others unexercised in renders) | V for holdHands/fingertips/lean/sideHug/eyeContact on SEOL+BOMI; I for reach/armAround/backHug/highFive/faceToFace | `motion/contact.js` | compare sheets at 9.6/13.4/16.4/19.3/34.2 s |
+| Stairs (tread-safe placement, stepped pivots, planted-foot yaw, stair gaze) | V (stills) | `choreo.js stairs`, `motion/ground.js`, `character.js FootPlan` | turn-on-tread fix checked in QA and stills; stair gaze framed at eye level (Q1) at 26.6 s |
+| Motion QA CLI + render gate + waiver | V (CLI runs) | `scripts/motion_qa.mjs`, `scripts/_common.sh motion_gate` | gate blocks 90-idol-motion as expected; old songs report-only |
+| Regression benchmark + unit tests | V (runs) | `scripts/motion_bench.mjs`, `tests/motion` | `output/motion_bench/summary.md`; 9/9 unit tests |
+| Old songs unchanged | V | main vs branch | 01-backpropagation frames 20/52.3/95.1 s: 0 differing pixels |
+| Mesh-level (three-mesh-bvh) check on suspicious frames | N | - | evaluated, not built |
+| Demo scene passes the gate | B | `songs/90-idol-motion` | residual ranges listed in its report (arm swing vs skirt, turn-start slide, hug shoulder depth) |

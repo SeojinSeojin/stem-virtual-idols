@@ -148,6 +148,7 @@ export function checkFeet(idol, surfaces, low, state, opts = {}) {
     // skating: the planted ball/heel must not travel during stance
     // a planted foot may pivot about its ball or its heel (a turn in place), so drift is the smaller of the two
     const key = 'st' + side, piv = [pts[0], pts[1]];
+    if (low && low.slide) { state[key] = null; continue; } // authored surface ride (valley slide): feet travel on purpose
     if (stance && gap < 0.03) {
       if (!state[key]) state[key] = piv.map((p) => p.clone());
       const drift = Math.min(...piv.map((p, i) => Math.hypot(p.x - state[key][i].x, p.z - state[key][i].z)));

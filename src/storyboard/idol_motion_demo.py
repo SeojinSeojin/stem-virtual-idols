@@ -42,7 +42,7 @@ def build(broken=False):
             seg(23.4, 25.0, "stairs", surface="stairs", **{"from": 0, "to": 1}, lateral=0.06, along=-0.05, face="soft"),
             seg(25.0, 29.2, face="shy"),
             seg(29.2, 31.4, "stairs", surface="stairs", **{"from": 1, "to": 3}, lateral=0.06, along=-0.45, face="smile"),
-            seg(31.4, 32.6, "goto", to=[1.95, -0.55], face=False, endYaw=0, forceEnd=True, face_="smile"),
+            seg(31.4, 32.6, "goto", to=[1.9, -0.55], face=False, endYaw=0.55, forceEnd=True, face_="smile"),
             seg(32.6, DUR, face="smile")],
         B: [seg(0, 4.2, "goto", to=[0.33, 0.2], endYaw=r(-PI / 2), forceEnd=True, face="soft"),
             seg(4.2, 7.8, face="shy"), seg(7.8, 11.0, face="soft"),
@@ -54,7 +54,7 @@ def build(broken=False):
             seg(22.4, 24.4, "stairs", surface="stairs", **{"from": 0, "to": 2}, lateral=-0.06, along=0.07, face="soft"),
             seg(24.4, 25.0, yaw=r(-PI / 2), face="shy"), seg(25.0, 29.2, face="shy"),
             seg(29.2, 30.6, "stairs", surface="stairs", **{"from": 2, "to": 3}, lateral=-0.06, along=-0.3, face="smile"),
-            seg(30.6, 32.6, "goto", to=[2.35, -0.55], face=False, endYaw=0, forceEnd=True),
+            seg(30.6, 32.6, "goto", to=[2.42, -0.55], face=False, endYaw=-0.55, forceEnd=True),
             seg(32.6, DUR, face="smile")],
     }
     for k in choreo:

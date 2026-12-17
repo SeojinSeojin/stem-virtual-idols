@@ -393,11 +393,11 @@
     "move": "goto",
     "ground": "stage",
     "to": [
-     1.95,
+     1.9,
      -0.55
     ],
     "face": "smile",
-    "endYaw": 0,
+    "endYaw": 0.55,
     "forceEnd": true
    },
    {
@@ -541,11 +541,11 @@
     "move": "goto",
     "ground": "stage",
     "to": [
-     2.35,
+     2.42,
      -0.55
     ],
     "face": false,
-    "endYaw": 0,
+    "endYaw": -0.55,
     "forceEnd": true
    },
    {
