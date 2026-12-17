@@ -168,7 +168,7 @@ export class SongWorld {
   // sets that reuse main.js's reflective stage floor instead of drawing their own ground
   stageFloor(setName) { return !!(this.floorMap && this.floorMap[setName]); }
   // song-specific 2-D overlay (math cards), drawn by main.js composite() under the subtitles
-  drawHud(ctx, W, H, t, layout) { if (this.world === 'trig') drawTrigCards(ctx, W, H, t, this.sb.mcards, layout); else if (this.world === 'deriv') drawDerivCards(ctx, W, H, t, this.sb.mcards, layout); }
+  drawHud(ctx, W, H, t, layout) { if (this.world === 'trig') drawTrigCards(ctx, W, H, t, this.sb.mcards, layout); else if (this.world === 'deriv') drawDerivCards(ctx, W, H, t, this.sb.mcards, layout, this.topMin || 0); }
   // staircase height independent of the active set (Differentiate Me; choreo ground 'stairs')
   ridgeAt(x, z) { return ridgeHeight(x, z); }
   stairsAt(x, z) { return this.world === 'deriv' ? stairHeight(x, z) : 0; }

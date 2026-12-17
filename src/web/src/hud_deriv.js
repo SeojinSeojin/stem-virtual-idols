@@ -296,7 +296,7 @@ export function drawCardOn(ctx, W, H, t, c) {
   const k = CARDS[c.type](ctx, c, t, sc);
   k.draw((W - k.w) / 2, (H - k.h) / 2);
 }
-export function drawDerivCards(ctx, W, H, t, cards, layout) {
+export function drawDerivCards(ctx, W, H, t, cards, layout, topMin = 0) {
   const port = layout === 'portrait';
   const s = (port ? W / 1080 : H / 1080) * (port ? 1.1 : 1.0);
   for (const c of cards || []) {
@@ -316,6 +316,7 @@ export function drawDerivCards(ctx, W, H, t, cards, layout) {
     const mx = (port ? 48 : 90) * s;
     if (P.fit === 'center' || side === 'c') x = (W - k.w) / 2; else if (side === 'l') x = mx; else x = W - mx - k.w;
     if (P.fit === 'center') y = H * (port ? 0.38 : 0.42) - k.h / 2; else y = H * (P.y ?? (port ? 0.08 : 0.1));
+    if (port && topMin) y = Math.max(y, H * topMin);   // Shorts: keep cards below the burned-in header
     const dy = (1 - ease(fi)) * 16 * s;
     ctx.save(); ctx.globalAlpha = a;
     if (fi < 1 || fo < 1) ctx.filter = `blur(${((1 - Math.min(ease(fi), ease(fo))) * 6 * s).toFixed(1)}px)`;

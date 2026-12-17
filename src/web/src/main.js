@@ -141,6 +141,7 @@ async function init(cfg) {
   S.tokens = new TokenWorld(S.scene);
   // song-specific worlds (Next Token / Gradient Descent): sets, fixtures, hand-carried words; ground 'sw'
   S.songWorld = new SongWorld(S.scene, S.sb);
+  S.songWorld.topMin = S.cfg.short ? 0.128 : 0;   // Shorts header occupies the top ~10.5% (drawn below)
   S.grounds.sw = (x, z) => S.songWorld.groundAt(x, z);
   S.grounds.stairs = (x, z) => S.songWorld.stairsAt(x, z);   // set-independent staircase height (Differentiate Me)
   S.grounds.ridge = (x, z) => S.songWorld.ridgeAt(x, z);   // walkable curve on the final stage (Differentiate Me)
