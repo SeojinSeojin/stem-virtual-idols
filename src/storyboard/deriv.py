@@ -361,8 +361,8 @@ for (t0_, t1_, x_, ln_, fb_, fs_) in ((48.64, 49.62, 0.29, 0.6, [[0, "warm"], [0
     mv("bomi", t0_, t1_, "handTo", at=[x_, 0.72], yaw=-1.02, side="R", both=True, with_="seol", keys=[[0, 1.0]], dy=-0.4, fwd=0.0, lean=ln_, face=fb_, look="seol", headTo="seol", headAmt=0.3)
     mv("seol", t0_, t1_, "handTo", at=[-x_, 0.72], yaw=1.5, side="L", both=True, with_="bomi", keys=[[0, 1.0]], dy=-0.4, fwd=0.0, lean=ln_, face=fs_, look="bomi", headTo="bomi", headAmt=0.8)
 shot(48.64, STG, PAIR([0.0, 1.47, 0.75], az=0, el=3, dist=1.6, fov=28, to={"dist": 1.45}, p={"dist": 1.75, "fov": 34, "offset": [0, 0.0, 0], "to": {"dist": 1.6}}), "cu", sub="bc")
-shot(49.62, STG, CUc("bomi", az=-40, dist=0.85, fov=27, offset=[-0.08, -0.04, 0], p={"dist": 1.0, "az": -15, "offset": [0, -0.03, 0]}), "cu", sub="br")
-shot(W(15, 2), STG, CUc("seol", az=40, dist=0.85, fov=27, offset=[0.08, -0.04, 0], p={"dist": 1.0, "az": 28, "offset": [0, -0.03, 0]}), "cu", sub="bl")
+shot(49.62, STG, CUc("bomi", az=-9, dist=0.85, fov=27, offset=[-0.12, -0.08, 0], p={"dist": 1.0, "az": -15, "offset": [0, -0.03, 0]}), "cu", sub="br")
+shot(W(15, 2), STG, CUc("seol", az=33, dist=0.85, fov=27, offset=[0.12, -0.08, 0], p={"dist": 1.0, "az": 28, "offset": [0, -0.03, 0]}), "cu", sub="bl")
 # a cappella "변화율": a breath apart, the camera creeping in
 shot(50.75, STG, PAIR([0.0, 1.5, 0.75], az=0, el=2, dist=1.15, fov=26, to={"dist": 0.95}, p={"dist": 1.35, "fov": 34, "offset": [0, 0.0, 0], "to": {"dist": 1.2}}), "cu", sub="bc")
 singers["15"] = ["bomi", "seol"]

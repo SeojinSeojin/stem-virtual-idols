@@ -1539,13 +1539,13 @@
    "set": "dv_stage",
    "cam": {
     "target": "bomi:head",
-    "az": -40,
+    "az": -9,
     "el": 2,
     "dist": 0.85,
     "fov": 27,
     "offset": [
+     -0.12,
      -0.08,
-     -0.04,
      0
     ],
     "shake": 0.12,
@@ -1569,13 +1569,13 @@
    "set": "dv_stage",
    "cam": {
     "target": "seol:head",
-    "az": 40,
+    "az": 33,
     "el": 2,
     "dist": 0.85,
     "fov": 27,
     "offset": [
-     0.08,
-     -0.04,
+     0.12,
+     -0.08,
      0
     ],
     "shake": 0.12,
