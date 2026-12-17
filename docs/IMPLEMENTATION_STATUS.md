@@ -62,6 +62,16 @@ Evidence paths are under `output/01-backpropagation/` and `output/02-attention/`
 - `armLimited` counts are high (the limiter actively clamps). Poses are clamped, not authored to be in range.
 
 ## Evidence log
+### Differentiate Me (04-differenciate) broken frames and the hug arm (2026-12-17, owner: "프레임이 깨지는 부분", "백허그할 때 보미 팔이 설이를 뚫고 나옴")
+- Method: frame-to-frame mean difference over the whole master (192×108 grey), with spikes away from storyboard cuts flagged; each flagged frame was inspected.
+- Causes found and fixed:
+  - main.js: the camera was aimed using the previous frame's poses, so the first frame after a cut framed the old positions. It is now re-framed after posing on a shot's first frames (shared code, affects every song).
+  - fx.js: hand-trail history survived teleports, so a cyan streak ran from the old hand position to the new one after cuts. It is now dropped on any jump over 0.35 m (shared).
+  - Bloom: the stock 0.01 knee made the fading-in garden curve pop its whole glow on in one frame (34.2). There is now a storyboard `bloomKnee` (0.2 for this song only), and the curve's beat flash is smaller (1.3+0.4bp → 1.3+0.1bp).
+  - deriv.py: a mood change that lands on a cut into another set is now hard (fade 0).
+- After the fixes: the only non-cut spike left is 23.17, the designed flash when the two points (their hands) meet (V, 960×540 full render).
+- Hug: choreo `hug` gains `wrap: 'side'`. The outer arm goes round her near flank to her belly, and the inner arm stays behind her back to the far hip (it previously came out through SEOL's torso). Checked from the top, front, back, both sides, and across 30.6–33.7 (V). Q1 scans unchanged: landscape 30.27 3 px, vertical 30.27 2 px and 57.4 19 px; the debug still at 30.27 shows nothing visible (V). Math 28/28.
+
 ### Differentiate Me (04-differenciate) owner notes round 2 (2026-12-17, branch production/differentiate-me)
 - Implemented (table: docs/DIFFERENTIATE_DIRECTION.md, round 2): graph-paper opening (`dv_paper`), line 14 lying on graph paper (lie pose in character.js, `lieReach`, lying-aware camera clamp in main.js), line 15 gradual near-kiss, classroom near-kiss ending, tighter chain-rule hug with `nuzzle` / `stroke` (fixes SEOL's head shadow on BOMI's face), darker longer average-rate board, darker ridge scene.
 - Stills (V): landscape 960×540 of every changed scene, vertical 540×960 at 12 times; face-visibility fixes verified (BOMI's bob hides her face in full profile: she is kept three-quarter). Side view of the lying pose: arms along the floor, nothing through the floor (V).
