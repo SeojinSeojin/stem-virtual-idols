@@ -239,3 +239,26 @@ On the same server, Wine 9 launched the original 2.14.0 installer's build
 but Get Started did not advance, including under a Wine virtual desktop.
 The 2.5.0 comparison reached startup step 19/19 and displayed a black
 client area. No outfit or production asset was changed.
+
+### Wardrobe v2 Phase 1 shortlist (2026-12-17)
+
+The setup blocker above is resolved for **2.5.0**. The new launcher was
+retested from startup through the base chooser. With Wine 9, DXVK 2.5.3
+and the 60 Hz Xorg dummy screen, both Fem and Masc can export VRM 0.0.
+See [reproduction steps](REPRODUCIBILITY.md#working-headless-wardrobe-editor-2026-12-17)
+and [24 private file fingerprints and preset choices](WARDROBE_V2_PRESETS.tsv).
+
+- Soft Romance, Street Beat and Academy each have A/B looks per member.
+  The renders use unmodified default identities. All wardrobe items are
+  official presets. BOMI Street B and YUL Academy B combine presets.
+  YUL Street B uses a garnet shell tinted in Studio. Exact palette matching
+  remains open for the other selections.
+- Inspected all 24 standing views on the three PDF pages. Native sources
+  are 2160×3840. The opt-in studio safety layer now clips the lower paint
+  boundary at mid-thigh. Checked the corrected blazer/skirt hem at 1:1.
+  Dropped a bamboo-print option with a seam artifact.
+- Tested the self-contained HTML in Chromium at 320, 390 and 1440 pixels
+  wide. All 24 photos loaded. Tested enlargement, switching choices, the
+  twelve-pick summary and copying. Selections live in the open page.
+- Pending owner picks and one fitted prototype. No identity transfer,
+  choreography, coverage scan, release validation or production changes.

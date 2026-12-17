@@ -15,7 +15,7 @@ const lerp3 = (a, b, t) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2],
 // Opaque dance safety shorts: VRoid bodies have underwear painted on the skin atlas, so we repaint every
 // body triangle between mid-thigh and the hips (from this model's own bone heights) in both the base and
 // the MToon shade texture. Generic for VRoid-style models; allowed by the asset license (modification OK).
-function addSafetyShorts(vrm, color = '#1d1a33', shade = '#121022', debugBand = false) {
+export function addSafetyShorts(vrm, color = '#1d1a33', shade = '#121022', debugBand = false, straightHem = false) {
   const h = vrm.humanoid;
   const wy = (n) => h.getNormalizedBoneNode(n).getWorldPosition(new THREE.Vector3()).y;
   vrm.scene.updateMatrixWorld(true);
@@ -54,6 +54,25 @@ function addSafetyShorts(vrm, color = '#1d1a33', shade = '#121022', debugBand = 
         const v = [0, 1, 2].map((k) => (idx ? idx.getX(i + k) : i + k));
         const ys = v.map((q) => pos.getY(q));
         const cy = (ys[0] + ys[1] + ys[2]) / 3;
+        // In studio close-ups, clip the safety layer at mid-thigh in UV
+        // space. Selecting by triangle centroids alone leaves a sawtooth.
+        if (straightHem && Math.min(...ys) < y0 && Math.max(...ys) >= y0) {
+          const polygon = [];
+          for (let a = 0; a < 3; a++) {
+            const b = (a + 1) % 3;
+            const u = uv.getX(v[a]), w = uv.getY(v[a]);
+            if (ys[a] >= y0) polygon.push(u, w);
+            if ((ys[a] >= y0) !== (ys[b] >= y0)) {
+              const t = (y0 - ys[a]) / (ys[b] - ys[a]);
+              polygon.push(lerp(u, uv.getX(v[b]), t), lerp(w, uv.getY(v[b]), t));
+            }
+          }
+          for (let j = 2; j + 3 < polygon.length; j += 2) {
+            tris.push([polygon[0], polygon[1], ...polygon.slice(j, j + 4)]);
+            bandFlags.push(false);
+          }
+          continue;
+        }
         if (cy < y0 || cy > y1) continue;
         tris.push(v.flatMap((q) => [uv.getX(q), uv.getY(q)]));
         bandFlags.push(cy > ul - 0.09 && cy < hip + 0.07);

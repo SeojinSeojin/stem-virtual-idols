@@ -194,3 +194,57 @@ and the downloaded file.
 
 - https://download.vroid.com/dist/hwxajUtQsO/VRoidStudio-v2.5.0-win.exe
 - SHA-256 `89672e5bfeff0bc3608a75ecc99cff63f720b7264f405e1d5db55205bca669cf`
+
+### Working headless wardrobe editor (2026-12-17)
+
+Use the 2.5.0 installer and SHA-256 above. This is the working alternative to
+the unsuccessful 2.14 and 2.17 input tests. Wine 9, the Ubuntu Noble Xorg
+dummy video driver at **60 Hz**, DXVK 2.5.3 and NVIDIA Vulkan on the L40S
+reached the editor and exported VRM 0.0. Xvfb reported 0 Hz here and the
+DXVK runs crashed inside DXGI. VRoid 2.14 still ignored clicks on the
+60 Hz display. No third-party editor bridge is required.
+
+From the isolated wardrobe checkout, after installing Studio in
+`.tools/vroid/p25`, prepare the driver and DXVK locally. System prerequisites
+include Xorg, xauth, xrandr, mcookie, Wine, xdotool, curl and ImageMagick.
+
+```bash
+(
+  set -eu
+  cd .tools/vroid
+  apt download xserver-xorg-video-dummy=1:0.4.0-1build1
+  deb=$(ls xserver-xorg-video-dummy_*0.4.0-1build1_amd64.deb)
+  echo "8a8b5ce3e7a9bbc37808d82261363d47ec71783d5d659a990529ab6fcc07d9f1  $deb" | sha256sum -c -
+  dpkg-deb -x "$deb" dummy
+  curl -fsSL https://github.com/doitsujin/dxvk/releases/download/v2.5.3/dxvk-2.5.3.tar.gz -o dx.tar.gz
+  echo 'd8e6ef7d1168095165e1f8a98c7d5a4485b080467bb573d2a9ef3e3d79ea1eb8  dx.tar.gz' | sha256sum -c -
+  tar xf dx.tar.gz
+  cp dxvk-2.5.3/x64/{dxgi,d3d11}.dll "p25/drive_c/users/$USER/AppData/Local/Programs/VRoidStudio/2.5.0/"
+)
+scripts/vroid_studio.sh
+```
+
+Use the displayed shell exports for screenshots and xdotool. A new prefix
+presents pixiv's terms. The owner authorized agreement for this project.
+Choose Create New, Fem or Masc, Outfit, Whole Sets. Use the row and column
+in the review manifest, counting from the top. Wait for the outfit to load.
+Use Export as VRM, unchanged reduction settings and **VRM 0.0**. The review
+title is PresetStudy, creator STEM POP, redistribution prohibited. Save
+privately into C:\looks using the manifest stem and .vrm. Do not upload to Hub.
+The source exports include stock faces. Do not use them as member assets.
+
+For local review, put the exported files under .tools/vroid/review.
+Use one neutral standing view per outfit. These previews enable the opaque
+shorts layer on the Fem base and straighten its lower edge by clipping the
+paint mask in UV space. Production rendering retains its existing defaults.
+
+```bash
+export PATH="$PWD/.tools/node/bin:$PATH"
+(cd src/web && node build_studio.mjs)
+node scripts/wardrobe_stills.mjs .tools/vroid/still .tools/vroid/review/*.vrm
+node scripts/wardrobe_lookbook.mjs .tools/vroid/still .tools/vroid/book
+```
+
+The offline HTML and printable PDF use smaller JPEG copies of native
+2160×3840 PNGs. Keep these files, Wine prefixes and VRMs out of Git.
+No release backup or distribution of model files is authorized by this review.

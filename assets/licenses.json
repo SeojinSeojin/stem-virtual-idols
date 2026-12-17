@@ -167,6 +167,19 @@
       "local_path": "assets/characters/{seol,bomi}/outfits/{stage_dress,cyber_suit}.vrm"
     },
     {
+      "asset": "vroid_studio_2_5_wardrobe_review",
+      "original_name": "VRoid Studio 2.5.0 default Fem and Masc bases and built-in clothing presets",
+      "type": "Private VRM 0.0 studies for wardrobe review",
+      "author": "pixiv Inc. (VRoid Studio)",
+      "source_url": "https://download.vroid.com/dist/hwxajUtQsO/VRoidStudio-v2.5.0-win.exe",
+      "license": "https://vroid.com/en/studio/guidelines",
+      "commercial_use": "Images and videos including commercial distribution allowed for stock content without special terms. Recheck individual terms before release.",
+      "modification": "Allowed for ordinary presets. Selected and combined items in Studio, tinted a shell, and used runtime safety coverage for feminine previews.",
+      "redistribution": "Review images only. VRM exports kept local with redistribution prohibited.",
+      "used_for": "Phase 1 selection only. See docs/WARDROBE_V2_PRESETS.tsv.",
+      "local_path": ".tools/vroid/review/"
+    },
+    {
       "asset": "vroid_hairset_presets",
       "original_name": "VRoid Studio 2.14 official HairSet presets 004, 020, 024, 027 (+ other HairSets exported for review)",
       "type": "hair meshes + textures inside VRoid Studio VRM exports (assets/sources/*_hair_vroid*.vrm)",

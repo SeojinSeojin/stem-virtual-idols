@@ -4,6 +4,8 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { VRMLoaderPlugin, VRMUtils } from '@pixiv/three-vrm';
 import { FaceRig, FACES } from '../src/face.js';
 
+import { addSafetyShorts } from '../src/character.js';
+
 const S = { chars: [] };
 const D = THREE.MathUtils.degToRad;
 
@@ -23,7 +25,7 @@ function setupScene(w, h, bg) {
   Object.assign(S, { r, sc, cam, w, h });
 }
 
-async function loadVRM(url) {
+async function loadVRM(url, safetyShorts) {
   const loader = new GLTFLoader();
   loader.register((p) => new VRMLoaderPlugin(p));
   const gltf = await loader.loadAsync(url);
@@ -40,6 +42,11 @@ async function loadVRM(url) {
   VRMUtils.removeUnnecessaryVertices(gltf.scene);
   VRMUtils.rotateVRM0(vrm);
   vrm.scene.traverse((o) => { if (o.isMesh) o.frustumCulled = false; });
+  if (safetyShorts) {
+    const { triangles } = addSafetyShorts(vrm, undefined, undefined, false, true);
+    if (!triangles) throw new Error('No body triangles found for safety shorts on ' + url);
+    console.log('Studio safety shorts', url, triangles);
+  }
   return vrm;
 }
 
@@ -114,8 +121,9 @@ async function scene(spec) {
   for (const c of S.chars) S.sc.remove(c.vrm.scene);
   S.chars = [];
   for (const c of spec.chars) {
-    const vrm = S.cache?.[c.url] || await loadVRM(c.url);
-    S.cache = S.cache || {}; S.cache[c.url] = vrm;
+    const key = JSON.stringify([c.url, !!c.safetyShorts]);
+    S.cache ??= {};
+    const vrm = S.cache[key] ??= await loadVRM(c.url, c.safetyShorts);
     if (vrm.scene.userData.baseYaw === undefined) vrm.scene.userData.baseYaw = vrm.scene.rotation.y;
     vrm.scene.position.set(c.x || 0, c.y || 0, c.z || 0); vrm.scene.rotation.y = vrm.scene.userData.baseYaw + D(c.yaw || 0);
     applyPose(vrm, c.pose || 'stand'); setExpr(vrm, c);

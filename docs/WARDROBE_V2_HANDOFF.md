@@ -19,27 +19,27 @@ HAEON, YUL). Collection IDs: `academy_v2`, `soft_romance`, `street_beat`, `prism
     including preset assets, may be used commercially and modified. See https://vroid.com/en/studio/guidelines
     and `assets/licenses.json` → `vroid_hairset_presets`.
 
-## Current state of the VRoid setup
+## Working editor and Phase 1 review
 
-**Update 2026-12-17** — The download blocker below is resolved. Official 2.17.1 and 2.14.0 are installed locally. Both reach Get Started but do not advance. See [setup and input blocker](REPRODUCIBILITY.md#wardrobe-v2-editor-setup-2026-12-17). The 2.14 topology counts below are historical.
+VRoid Studio **2.5.0** runs on Wine 9 with DXVK and a 60 Hz Xorg dummy
+display. See [setup](REPRODUCIBILITY.md#working-headless-wardrobe-editor-2026-12-17).
+The owner authorized agreement to pixiv's terms for this project. Do not
+return to the Xvfb setup. Versions 2.14 and 2.17 ignored Get Started.
 
-### Earlier setup report
+Phase 1 has two studies per member per collection. See
+[review manifest](WARDROBE_V2_PRESETS.tsv) for the local filenames,
+one-based Whole Sets row and column counted from the top left, and changes.
+The review uses the actual built-in preset colors except for YUL's tinted
+Street Beat shell. Some colorways are approximate. Final member palettes and
+motion coverage are still pending. The editor selections are in
+`.tools/vroid/review`. Keep this private directory out of Git.
 
-- **Installed 2026-12-17 from Ubuntu repositories:** wine 9.0 (wine64 + wine32:i386), xvfb, xdotool, x11-utils,
-  cabextract, p7zip. Passwordless sudo works.
-- **NOT done: VRoid Studio itself.**
-  - vroid.com returns 403 to web-fetch.
-  - A curl download was blocked by the permission classifier.
-  - Fix: the owner either allows the download from the official site, or downloads the Windows build themselves and
-    puts it on the server. Use only the official vroid.com/studio build. Avoid mirrors and GitHub "download" repos.
-- The previous install (`.tools/vroid`, Xvfb `:77`, "vroid-mcp bridge v0.15.0" on 127.0.0.1:7811) is gone, and its
-  install steps were never recorded.
-  - Instead, drive the GUI yourself with `xdotool` plus screenshots (`xwd -root -display :77 | convert xwd:- png:`).
-    This avoids running third-party bridge code.
-  - Install into `.tools/vroid` (gitignored) with a WINEPREFIX of its own. Record the steps in
-    `docs/REPRODUCIBILITY.md`.
+**Wait for the owner's selections.** Fit only one approved outfit first.
+Do not replace a member's identity with a default model. The 2.5.0 Academy
+blazer export also has 3,989 face vertices and 57 targets. Its merged body
+and clothing mesh has 9,041 vertices. Check each export individually.
 
-## Plan
+## Original plan
 
 1. Install VRoid Studio 2.14 under Wine, start it on Xvfb, and confirm it can create a new model and export a VRM.
 2. **Shortlist first.** For each member, export full outfits made only from official clothing presets on the
