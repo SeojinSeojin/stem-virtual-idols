@@ -121,6 +121,8 @@ async function scene(spec) {
     applyPose(vrm, c.pose || 'stand'); setExpr(vrm, c);
     // c.hideHair: identity check with the hair hidden (hair / groom meshes only; the painted scalp stays)
     vrm.scene.traverse((o) => { if (o.isMesh && /Hair|Groom/i.test(o.name + ' ' + (o.parent?.name || '')) && !/HairBack/.test(o.material?.name || '')) o.visible = !c.hideHair; });
+    // c.hide: regex on mesh/parent names (inspection, e.g. one hair layer)
+    if (c.hide) { const re = new RegExp(c.hide); vrm.scene.traverse((o) => { if (o.isMesh && re.test(o.name + ' ' + (o.parent?.name || ''))) o.visible = false; }); }
     S.sc.add(vrm.scene); S.chars.push({ vrm, c });
   }
   // optional seat props: spec.seats = [[x, z, height], ...]

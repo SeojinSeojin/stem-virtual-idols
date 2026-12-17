@@ -1,5 +1,5 @@
 {
- "note": "HAEON redesign v2 candidates (experiments/haeon_v2/build.py). recipe = overrides of group_refine haeon_final; eye_shape in metres (stock-head scale) and ratios; iris relative to the approved model. Stage 1 (eyes) uses the current hair and the P2 rose-quartz palette. Stage 2 (iris): I1-I3 = E2 + gem iris palettes P1-P3 (iris_gem.py); 'palettes' are the older jewel2 tries.",
+ "note": "HAEON redesign v2 candidates (experiments/haeon_v2/build.py). recipe = overrides of group_refine haeon_final; eye_shape in metres (stock-head scale) and ratios; iris relative to the approved model. Stage 1 (eyes) uses the current hair and the P2 rose-quartz palette. Stage 2 (iris): I1-I3 = E2 + gem iris palettes P1-P3 (iris_gem.py); 'palettes' are the older jewel2 tries. Stage 3 screen: S<nnn> = I2 + VRoid male HairSet nnn (release group-refine-20261209 donors) in HAEON's black. Stage 3: H1-H4 = I2 + restyled VRoid HairSet 014 (hairstyle.py). Finalists F1-F3.",
  "palettes": {
   "P1_dusty_rose": {
    "ring": "#2a0f16",
@@ -98,6 +98,187 @@
    "iris_gem": {
     "palette": "P3"
    }
+  },
+  "S014": {
+   "extends": "I2",
+   "recipe": {
+    "hair": {
+     "donor": "output/design_exploration/group_refine/donors/donor_m014.vrm"
+    }
+   }
+  },
+  "S015": {
+   "extends": "I2",
+   "recipe": {
+    "hair": {
+     "donor": "output/design_exploration/group_refine/donors/donor_m015.vrm"
+    }
+   }
+  },
+  "S017": {
+   "extends": "I2",
+   "recipe": {
+    "hair": {
+     "donor": "output/design_exploration/group_refine/donors/donor_m017.vrm"
+    }
+   }
+  },
+  "S018": {
+   "extends": "I2",
+   "recipe": {
+    "hair": {
+     "donor": "output/design_exploration/group_refine/donors/donor_m018.vrm"
+    }
+   }
+  },
+  "S019": {
+   "extends": "I2",
+   "recipe": {
+    "hair": {
+     "donor": "output/design_exploration/group_refine/donors/donor_m019.vrm"
+    }
+   }
+  },
+  "S029": {
+   "extends": "I2",
+   "recipe": {
+    "hair": {
+     "donor": "output/design_exploration/group_refine/donors/donor_m029.vrm"
+    }
+   }
+  },
+  "S030": {
+   "extends": "I2",
+   "recipe": {
+    "hair": {
+     "donor": "output/design_exploration/group_refine/donors/donor_m030.vrm"
+    }
+   }
+  },
+  "S033": {
+   "extends": "I2",
+   "recipe": {
+    "hair": {
+     "donor": "output/design_exploration/group_refine/donors/donor_m033.vrm"
+    }
+   }
+  },
+  "S034": {
+   "extends": "I2",
+   "recipe": {
+    "hair": {
+     "donor": "output/design_exploration/group_refine/donors/donor_m034.vrm"
+    }
+   }
+  },
+  "S037": {
+   "extends": "I2",
+   "recipe": {
+    "hair": {
+     "donor": "output/design_exploration/group_refine/donors/donor_m037.vrm"
+    }
+   }
+  },
+  "H1": {
+   "extends": "I2",
+   "recipe": {
+    "hair": {
+     "donor": "output/design_exploration/group_refine/donors/donor_m014.vrm"
+    }
+   },
+   "hair_style": {
+    "part_x": 0.022,
+    "a0": 38,
+    "side": 42,
+    "small": 0,
+    "lift": 24,
+    "length": 0.84,
+    "hairline": [
+     0.3,
+     0.7
+    ],
+    "scalp_dark": 0.55,
+    "half_w": 0.034,
+    "fade_w": 0.02
+   }
+  },
+  "H2": {
+   "extends": "I2",
+   "recipe": {
+    "hair": {
+     "donor": "output/design_exploration/group_refine/donors/donor_m014.vrm"
+    }
+   },
+   "hair_style": {
+    "part_x": 0.04,
+    "a0": 36,
+    "side": 60,
+    "small": 0,
+    "lift": 30,
+    "length": 0.8,
+    "hairline": [
+     0.3,
+     0.7
+    ],
+    "scalp_dark": 0.55,
+    "half_w": 0.034,
+    "fade_w": 0.02
+   }
+  },
+  "H3": {
+   "extends": "I2",
+   "recipe": {
+    "hair": {
+     "donor": "output/design_exploration/group_refine/donors/donor_m014.vrm"
+    }
+   },
+   "hair_style": {
+    "part_x": 0.0,
+    "a0": 46,
+    "side": 8,
+    "lift": 6,
+    "scalp_dark": 0.55,
+    "hairline": [
+     0.3,
+     0.7
+    ]
+   }
+  },
+  "H4": {
+   "extends": "I2",
+   "recipe": {
+    "hair": {
+     "donor": "output/design_exploration/group_refine/donors/donor_m014.vrm"
+    }
+   },
+   "hair_style": {
+    "part_x": 0.0,
+    "a0": 40,
+    "side": 28,
+    "lift": 20,
+    "length": 0.85,
+    "part_open": 0.002,
+    "hairline": [
+     0.3,
+     0.7
+    ],
+    "scalp_dark": 0.55
+   }
+  },
+  "F1": {
+   "extends": "H1",
+   "note": "finalist: E2 eyes + P2 rose quartz + H1 soft 6:4"
+  },
+  "F2": {
+   "extends": "H2",
+   "note": "finalist: E2 eyes + P2 rose quartz + H2 7:3 forehead"
+  },
+  "F3": {
+   "extends": "H3",
+   "iris_gem": {
+    "palette": "P3"
+   },
+   "note": "finalist: E2 eyes + P3 raspberry + H3 down-perm"
   }
  },
  "gem_palettes": {

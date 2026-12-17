@@ -62,6 +62,17 @@ Evidence paths are under `output/01-backpropagation/` and `output/02-attention/`
 - `armLimited` counts are high (the limiter actively clamps). Poses are clamped, not authored to be in range.
 
 ## Evidence log
+### HAEON redesign v2 candidates (2026-12-17, branch experiment/haeon-redesign-v2; production untouched, awaiting owner)
+- Code: `experiments/haeon_v2/` (README.md). Candidates in `candidates.json`; `build.py` rebuilds approved `haeon_final`
+  byte-identically, then applies hair restyle, eye geometry and gem iris. Deterministic (F1 rebuild hash-identical).
+- Verified on rendered Three.js studio stills (production face rig): E2 eyes blink/close cleanly, all visemes and
+  smile/shy/surprised work, no iris clipping at the studio's gaze range. Fixed: face_sculpt boundary fade pinned eye edits
+  at the eye openings (eye_shape.py excludes them).
+- Known defects: F1/F2 (forehead-revealing restyles of VRoid HairSet 014) show a skin notch at one temple and torn card
+  tips at the part in three-quarter views; F3 is clean. Hair spring motion and MV stage lighting were NOT checked
+  (the studio motion preview re-settles springs per frame). Pre-existing: a tooth glint under the lip at neutral.
+- Evidence and models: private release `haeon-redesign-v2-20261217` (manifest row, group extra).
+
 ### BOMI visual pipeline comparison (2026-12-08, branch experiment/bomi-pipeline; production untouched)
 - Experiment only: no production renderer, asset or song changed. Report: `output/experiments/bomi_pipeline_comparison/REPORT.md`, machine summary `summary.json`, code `experiments/bomi_pipeline/` (`run_all.sh`).
 - Variants rendered and inspected as stills + 2 fps strips (`comparison_board.jpg`, `motion_board.jpg`, `comparison_motion_ABCD.mp4`): A current Three.js look, B improved Three.js lighting/post, C Blender 5.2.5 EEVEE with a MToon port, D Blender-upgraded BOMI (portable VRM upgrade + Blender-only shading), D2 the upgraded VRM in the production Three.js renderer. E (Unreal) blocked: no Epic-linked account on this machine.
