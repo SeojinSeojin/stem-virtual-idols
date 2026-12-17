@@ -80,7 +80,26 @@ skirt in the idle (visible in stills), and gloves clip during a folded-arms pose
 agent session confirmed the glove clip from a still. The valley slide is exempt from the skating check because the feet
 ride the surface on purpose. Renders of songs without a `motion` block are pixel-identical to main.
 
-TOKEN_PLACEHOLDER
+**Token efficiency.** I measured fresh `claude -p` sessions with no session persistence, capped at 60 turns and
+$6. Both got the same read-only task: find hand/arm-into-body and foot-slide ranges in 01-backpropagation from
+40 to 50 s, using only the checked-out tree.
+- "Before" ran at main `9fd9b37`: no motion code, no skill, the original reading list.
+- "After" ran on this branch.
+- Both had the same external skills, assets and private `/tmp` output.
+
+| | turns (≈ tool calls) | wall time | input tokens (cache create + read) | output tokens | cost | recall vs validator clusters |
+|---|---|---|---|---|---|---|
+| before | 32 | 253 s | 1.71 M | 23.7 k | $1.41 | 11/13 |
+| after (idol-motion skill) | 10 | 88 s | 0.35 M | 5.2 k | $0.46 | 11/13 |
+
+Reading the result:
+- This is n = 1 per condition, so it is not a statistical claim.
+- The ground truth comes from the validator itself, so the recall comparison favours "after". The before agent
+  wrote its own capsule checker from scratch, reached the same recall, and independently confirmed a glove clip
+  from a still.
+- The saving is therefore in cost and time (≈ 80% fewer tokens, ≈ 65% less wall time), not in answer quality.
+- An earlier pair on the demo scene was discarded as contaminated: the baseline recovered the QA tool from git
+  history. Raw results: artifacts release.
 
 
 ## Known limits (honest)
