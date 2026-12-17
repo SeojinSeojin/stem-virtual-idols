@@ -6,7 +6,7 @@
 
 A candidate = the approved recipe `haeon_final` (experiments/group_refine/recipes.json, rebuilt byte-identically by
 experiments/group_refine/build.make from the pre-final outfit) + deep-merged overrides (`recipe`), then the eye-region
-geometry (`eye_shape`, experiments/haeon_v2/eye_shape.py). `extends` names another candidate to start from.
+geometry (`eye_shape`, experiments/haeon_v2/eye_shape.py) and the rose gem iris textures (`iris_gem`, iris_gem.py). `extends` names another candidate to start from.
 The production files are only read. Deterministic.
 """
 import argparse
@@ -23,6 +23,7 @@ sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(ROOT, "experiments/group_refine"))
 import build as group_build  # noqa: E402
 import eye_shape  # noqa: E402
+import iris_gem  # noqa: E402
 
 OUT = os.path.join(ROOT, "output/design_exploration/haeon_v2")
 PRE = "output/production_backup/group_pre_final_20261209/haeon/outfits/{}.vrm"
@@ -37,12 +38,13 @@ def merge(a, b):
     return out
 
 
+STEPS = ("recipe", "eye_shape", "iris_gem")
+
+
 def resolve(C, cid):
     c = C[cid]
-    if "extends" in c:
-        p = resolve(C, c["extends"])
-        return {"recipe": merge(p["recipe"], c.get("recipe", {})), "eye_shape": merge(p["eye_shape"], c.get("eye_shape", {}))}
-    return {"recipe": c.get("recipe", {}), "eye_shape": c.get("eye_shape", {})}
+    p = resolve(C, c["extends"]) if "extends" in c else {k: {} for k in STEPS}
+    return {k: merge(p[k], c.get(k, {})) for k in STEPS}
 
 
 def make(cid, outfit="stage", out=None):
@@ -65,9 +67,15 @@ def make(cid, outfit="stage", out=None):
     with tempfile.TemporaryDirectory() as tmp:
         t = os.path.join(tmp, "a.vrm")
         rep = group_build.make(R, t, f"{TITLES[outfit]} redesign v2 {cid}", vid=cid)
-        rep["eye_shape"] = eye_shape.apply(t, out, spec["eye_shape"]) if spec["eye_shape"] else None
-        if not spec["eye_shape"]:
-            os.replace(t, out)
+        if spec["eye_shape"]:
+            rep["eye_shape"] = eye_shape.apply(t, t, spec["eye_shape"])
+        if spec["iris_gem"]:
+            G = dict(spec["iris_gem"])
+            if isinstance(G.get("palette"), str):
+                P = json.load(open(os.path.join(HERE, "candidates.json")))["gem_palettes"]
+                G["palette"] = next(v for k, v in P.items() if k.split("_")[0] == G["palette"])
+            rep["iris_gem"] = iris_gem.apply(t, t, G)
+        os.replace(t, out)
     rep["sha256"] = hashlib.sha256(open(out, "rb").read()).hexdigest()
     rep["candidate"] = spec
     json.dump(rep, open(os.path.join(od, f"build_report_{outfit}.json"), "w"), indent=1, default=str)

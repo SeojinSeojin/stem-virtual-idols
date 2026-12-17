@@ -1,5 +1,5 @@
 {
- "note": "HAEON redesign v2 candidates (experiments/haeon_v2/build.py). recipe = overrides of group_refine haeon_final; eye_shape in metres (stock-head scale) and ratios; iris relative to the approved model. Stage 1 (eyes) uses the current hair and the P2 rose-quartz palette.",
+ "note": "HAEON redesign v2 candidates (experiments/haeon_v2/build.py). recipe = overrides of group_refine haeon_final; eye_shape in metres (stock-head scale) and ratios; iris relative to the approved model. Stage 1 (eyes) uses the current hair and the P2 rose-quartz palette. Stage 2 (iris): I1-I3 = E2 + gem iris palettes P1-P3 (iris_gem.py); 'palettes' are the older jewel2 tries.",
  "palettes": {
   "P1_dusty_rose": {
    "ring": "#2a0f16",
@@ -80,6 +80,50 @@
     "brow_flat": 0.0008,
     "brow_lift": 0.0006
    }
+  },
+  "I1": {
+   "extends": "E2",
+   "iris_gem": {
+    "palette": "P1"
+   }
+  },
+  "I2": {
+   "extends": "E2",
+   "iris_gem": {
+    "palette": "P2"
+   }
+  },
+  "I3": {
+   "extends": "E2",
+   "iris_gem": {
+    "palette": "P3"
+   }
+  }
+ },
+ "gem_palettes": {
+  "P1_dusty_rose": {
+   "ring": "#3a1420",
+   "outer": "#8c4458",
+   "mid": "#c27688",
+   "inner": "#c98a92",
+   "glow": "#f0ccd2",
+   "pupil": "#1a0a10"
+  },
+  "P2_rose_quartz": {
+   "ring": "#4a0c2a",
+   "outer": "#a8345f",
+   "mid": "#e2789c",
+   "inner": "#e994a8",
+   "glow": "#ffd8e4",
+   "pupil": "#1c0612"
+  },
+  "P3_raspberry": {
+   "ring": "#300622",
+   "outer": "#8a1650",
+   "mid": "#c8427c",
+   "inner": "#b0709c",
+   "glow": "#f0cce8",
+   "pupil": "#150413"
   }
  }
 }
