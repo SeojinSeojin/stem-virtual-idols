@@ -26,6 +26,7 @@ import build as group_build  # noqa: E402
 import eye_shape  # noqa: E402
 import iris_gem  # noqa: E402
 import hairstyle  # noqa: E402
+import brows  # noqa: E402
 from hairfit import GLB  # noqa: E402
 
 OUT = os.path.join(ROOT, "output/design_exploration/haeon_v2")
@@ -41,7 +42,7 @@ def merge(a, b):
     return out
 
 
-STEPS = ("recipe", "hair_style", "eye_shape", "iris_gem")
+STEPS = ("recipe", "hair_style", "eye_shape", "iris_gem", "brows")
 
 
 def resolve(C, cid):
@@ -82,6 +83,10 @@ def make(cid, outfit="stage", out=None):
                 P = json.load(open(os.path.join(HERE, "candidates.json")))["gem_palettes"]
                 G["palette"] = next(v for k, v in P.items() if k.split("_")[0] == G["palette"])
             rep["iris_gem"] = iris_gem.apply(t, t, G)
+        if spec["brows"]:
+            g = GLB(t)
+            rep["brows"] = brows.sharpen(g, **spec["brows"])
+            g.save(t)
         os.replace(t, out)
     rep["sha256"] = hashlib.sha256(open(out, "rb").read()).hexdigest()
     rep["candidate"] = spec

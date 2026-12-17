@@ -279,6 +279,53 @@
     "palette": "P3"
    },
    "note": "finalist: E2 eyes + P3 raspberry + H3 down-perm"
+  },
+  "G1": {
+   "extends": "I2",
+   "recipe": {
+    "hair": {
+     "donor": "output/design_exploration/group_refine/donors/donor_m014.vrm"
+    }
+   },
+   "brows": {
+    "k0": 3,
+    "k1": 6
+   },
+   "note": "owner 2026-12-17: unmodified VRoid presets only (restyles rejected); sharper brows. E2+P2+HairSet 014"
+  },
+  "G2": {
+   "extends": "I2",
+   "recipe": {
+    "hair": {
+     "donor": "output/design_exploration/group_refine/donors/donor_m037.vrm"
+    }
+   },
+   "brows": {
+    "k0": 3,
+    "k1": 6
+   },
+   "note": "E2+P2+HairSet 037"
+  },
+  "G3": {
+   "extends": "I2",
+   "recipe": {
+    "hair": {
+     "donor": "output/design_exploration/group_refine/donors/donor_m017.vrm"
+    }
+   },
+   "brows": {
+    "k0": 3,
+    "k1": 6
+   },
+   "note": "E2+P2+HairSet 017"
+  },
+  "G0": {
+   "extends": "I2",
+   "brows": {
+    "k0": 3,
+    "k1": 6
+   },
+   "note": "E2+P2+current HairSet 020, sharper brows (reference)"
   }
  },
  "gem_palettes": {
