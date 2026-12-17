@@ -894,7 +894,7 @@ const duetMoves = {
         s._innerL = innerL;
         // the outer palm lies flat on her belly (palm toward her spine), so her own hands can rest on top of it
         const rad = belly.clone().sub(hip); rad.y = 0; rad.normalize().multiplyScalar(-1);
-        s._clasp = { [innerL ? 'claspR' : 'claspL']: { n: [rad.x, 0, rad.z], w: smooth((k - 0.5) / 0.4) }, [innerL ? 'claspL' : 'claspR']: { n: [f.x, 0, f.z], w: smooth((k - 0.5) / 0.4) } };   // inner palm on her back
+        s._clasp = { [innerL ? 'claspL' : 'claspR']: { n: [f.x, 0, f.z], w: 0.6 * smooth((k - 0.5) / 0.4) } };   // inner palm turned toward her back; the outer hand follows its forearm (forcing it flat on her belly bent the wrist sharply)
       } else {
         hr = H3(REST_R, loc('rightUpperArm', tgt(-1, s.hy ?? 0.1)), k);
         hl = H3(M(REST_R), loc('leftUpperArm', tgt(1, (s.hy ?? 0.1) + 0.05)), k);

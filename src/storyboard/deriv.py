@@ -257,7 +257,7 @@ ev("nest", 30.26, 33.88, outer=W(10, 2), inner=W(10, 5))
 SE_h, BO_h = [0.0, 0.62], [-0.21, 0.44]   # owner: hold her closer and tighter (chest to back, cheek beside her cheek)
 # owner: more intimate inside the hug: cheek to cheek, BOMI nuzzles; SEOL strokes BOMI's arm around her waist and leans into her
 mv("seol", 30.26, 33.88, "held", at=SE_h, yaw=0.0, keys=[[0, 0.0], [0.9, 1.0]], arms="down", side="R", nestle=[[0, 0.0], [1.4, 0.0], [2.1, 1.0]],
-   face=[[0, "flutter"], [0.8, "bashful"], [1.6, "breath"], [W(10, 5) - 30.26, "tender"]], lookAt=[0.0, 1.5, 3.0])
+   face=[[0, "flutter"], [0.8, "bashful"], [1.6, "breath"], [W(10, 5) - 30.26, "tender"]], look="bomi")   # owner: in the close-ups SEOL's eyes go to BOMI
 mv("bomi", 30.26, 33.88, "hug", at=BO_h, yaw=0.06, with_="seol", wrap="side", keys=[[0, 0.25], [0.75, 1.0]], tilt=-0.3, hy=0.12, lean=0.09, nuzzle=[[0, 0.0], [0.9, 0.0], [1.4, 1.0], [2.2, 1.0], [2.6, 0.3]],
    face=[[0, "tender"], [W(10, 2) - 30.26, "warm"], [1.5, "breath"], [2.6, "bashful"]], lookAt=[0.0, 1.5, 3.0])
 shot(30.26, HAL, PAIR([-0.07, 1.3, 0.5], az=-16, el=5, dist=3.2, fov=32, to={"dist": 2.8}, p={"dist": 4.6, "to": {"dist": 4.2}}), "pair", sub="br")
