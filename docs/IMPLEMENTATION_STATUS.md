@@ -62,6 +62,13 @@ Evidence paths are under `output/01-backpropagation/` and `output/02-attention/`
 - `armLimited` counts are high (the limiter actively clamps). Poses are clamped, not authored to be in range.
 
 ## Evidence log
+### Differentiate Me (04-differenciate) hand holds and hug hands (2026-12-17, owner: "손 잡을 때 손이 겹쳐서 이상해보여", "백허그할 때 손이 뚫는 이슈", "vertical 버전도")
+- Clasp: character.js `clasp` turns the hand so its palm faces a world direction. handTo wrists stop a palm's thickness from the meeting point with the palms facing each other; `tip` makes the stairs a fingertip touch; the classroom uses `gap` 0.008. Close-ups of every hold (23.25–23.9, 36.9, 50.0, 51.5, 55.0, 58.3) show palms pressed or fingertips touching, with no fingers through hands (V).
+- Hug: BOMI's palm lies on the near front of SEOL's waist, and her forearm curves round the flank. SEOL's right hand rests on and strokes BOMI's forearm from outside, and her free hand goes to her chest (reaching across pushed her own forearm through her body). Checked at 30.5, 30.9, 31.3, 32.4 and 33.4 from both sides and in the real shots: nothing through a body (V).
+- Line 15 last segment spacing 0.19 → 0.215 (the dresses overlapped). Touch and merge flashes get a 0.1 s attack.
+- Re-checks: math 28/28; frame-jump scan clean except the (now ramped) touch flash; Q1 unchanged (landscape 30.27 3 px; vertical 30.27 2 px, 57.4 19 px); QA shoulderBehind 168, all lieReach.
+- 4K landscape and vertical masters: rendering (commit 41bce19).
+
 ### Differentiate Me (04-differenciate) broken frames and the hug arm (2026-12-17, owner: "프레임이 깨지는 부분", "백허그할 때 보미 팔이 설이를 뚫고 나옴")
 - Method: frame-to-frame mean difference over the whole master (192×108 grey), with spikes away from storyboard cuts flagged; each flagged frame was inspected.
 - Causes found and fixed:
