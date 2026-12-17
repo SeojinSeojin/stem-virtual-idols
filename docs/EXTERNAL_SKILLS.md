@@ -31,6 +31,20 @@ Security review (2026-12-01): every SKILL.md listed below was read. External ins
 | Measured vs observed vs interpreted labeling in reviews (analyze-video-editing) | review notes and reports | adopted as reporting convention |
 | Three-point lighting with key/fill/rim and contact shadows (threejs-lighting) | existing key/hemi/rim lights and blob contact shadows on light floors | already present; no change this pass |
 
+## Physical-validity investigation for idol-motion (2026-12-17)
+Audited through the GitHub API (license file plus HEAD commit) before use. Nothing was installed blindly, no bundled script was run, and no paid API was called. Our own skill is `.claude/skills/idol-motion` (project code under the repository's terms). `install_skills.sh` never touches it.
+
+| Source | HEAD reviewed | License | Decision |
+|---|---|---|---|
+| Project-N-E-K-O (vrm-physics) | `6bbf09b2` | Apache-2.0 | Technique only, no code copied: clamp spring-bone delta time, and remember that three-vrm collider radii are not scaled by the world matrix (our members are scale 1; partner colliders are built in world-scale units). |
+| scenario-labs/skills | `ba5474f9` | MIT | Animation/rigging principles were already installed at the existing pins; we used their arcs/anticipation guidance (hand approach arcs, stepped pivots). |
+| CloudAI-X/threejs-skills | `0e181866` (pinned) | MIT | `threejs-animation`/`-performance` guidance: no per-frame allocations in hot loops, deterministic updates. |
+| EL4CTEO/blender-skills | `164b01d0` | MIT | Rigging/QA checklists only (joint ranges, foot contact). No Blender migration. |
+| pixiv/three-vrm | `52e00602` (we use 3.3.3) | MIT | Runtime API only: `VRMSpringBoneCollider` + `VRMSpringBoneColliderShapeCapsule` for partner hair/skirt colliders, normalized humanoid rest frames. |
+| three-mesh-bvh | `37ea8d77` | MIT | Evaluated for mesh-level checks on suspicious frames (peer three >= 0.159). **Not added yet**: the capsule guard plus rendered-still inspection covered the demo. It stays the planned next step for cloth-level checks (see docs/IDOL_MOTION.md). |
+| dimforge/rapier.js | `9f638c53` | Apache-2.0 | Evaluated; **not adopted**. A WASM physics world is unnecessary for kinematic capsule/box queries; our analytic queries are deterministic and about 25 ms/frame for two members. |
+| agentskills.io spec (agentskills/agentskills) | `83021e2b` | Apache-2.0 | `idol-motion` follows it: name equals the folder, description <= 1024 chars, SKILL.md well under 500 lines, progressive disclosure via `references/`. |
+
 ## Animation resources investigated
 - **pixiv three-vrm-animation** (`@pixiv/three-vrm-animation`, the VRMA loader): compatible in principle with three-vrm 3.3.3. The repo ships only an 11 KB `test.vrma` test clip, with no dance or gesture library.
 - **pixiv VRoid Project VRMA motion pack** (BOOTH): downloading requires a BOOTH login, and the license page could not be verified, so it is **not used** (brief: no authentication, no unclear licenses).

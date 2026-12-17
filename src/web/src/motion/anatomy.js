@@ -169,6 +169,7 @@ export function resetVelocity(idol) { idol._velPrev = {}; }
 export function classify(m, limits = LIMITS) {
   const L = limits[m.metric]; if (!L) return null;
   const v = m.value;
+  if (!Number.isFinite(v)) return { sev: 'block', tol: 0, nonFinite: true }; // NaN/inf pose: never a silent pass
   if (v < L.LO || v > L.HI) return { sev: 'block', tol: v < L.LO ? L.LO : L.HI };
   if (v < L.lo || v > L.hi) return { sev: 'warn', tol: v < L.lo ? L.lo : L.hi };
   return null;

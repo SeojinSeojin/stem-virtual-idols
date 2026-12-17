@@ -1,5 +1,6 @@
 // idol-motion-qa: per-frame violation log -> aggregated timestamp ranges, severity, suggestions, pass/fail.
 const SUGGEST = {
+  nonFinitePose: (v) => `pose contains NaN/inf at ${(v.regions || [])[0]}: check the interaction/IK inputs for 0/0 (blocking, never auto-fixed)`,
   penetration: (v) => `members overlap (${v.regions.join(' vs ')}): declare the contact in an interaction, adjust spacing/blocking, or let the guard push the limb out (fix on)`,
   contactTooDeep: (v) => `declared contact ${v.regions.join('/')} is inside the partner: move the contact anchor out by ~${Math.round((v.value - v.tol) * 100 + 1)} cm`,
   selfPenetration: (v) => `own ${v.regions.join(' vs ')}: lift the hand target off the body / reauthor the gesture`,
@@ -25,7 +26,10 @@ export class QAReport {
   add(t, frame, violations, resolved, ctx) {
     this.frames++;
     const seen = new Set();
-    for (const [v, isRes] of [...violations.map((v) => [v, false]), ...resolved.map((v) => [v, true])]) {
+    for (const [v0, isRes] of [...violations.map((v) => [v, false]), ...resolved.map((v) => [v, true])]) {
+      // a non-finite measurement means the pose itself is broken (NaN bones): always blocking, never resolved
+      const v = Number.isFinite(v0.value) ? v0 : { ...v0, sev: 'block', nonFinite: true };
+      if (!Number.isFinite(v0.value) && isRes) continue;
       const k = this.key(v) + (isRes ? ' #fixed' : '');
       seen.add(k);
       let R = this.open.get(k);
@@ -38,7 +42,7 @@ export class QAReport {
       }
       R.t1 = t; R.f1 = frame; R.lastFrame = frame; R.frames++;
       if (v.sev === 'block') R.sev = 'block';
-      if (Math.abs(v.value) > Math.abs(R.worst)) { R.worst = v.value; R.worstT = t; R.tol = v.tol; }
+      if (!Number.isFinite(v.value) || Math.abs(v.value) > Math.abs(R.worst)) { R.worst = v.value; R.worstT = t; R.tol = v.tol; }
       if (v.swept) R.swept++;
       this.log.push({ t: r3(t), f: frame, type: v.type, metric: v.metric, ids: v.ids, regions: v.regions || v.joint, value: r3(v.value), tol: r3(v.tol), sev: v.sev, resolved: isRes });
     }

@@ -112,6 +112,13 @@ Every item lists: (1) what's unacceptable, (2) why, (3) expected behavior, (4) h
 3. Original audio muxed unchanged (decoded to lossless PCM, AAC 320k).
 5. `scripts/qa_video.sh`: the full duration equals the source duration within one frame. Audio stream present.
 
+## Q14 (M, P0 for partner contact): Physical validity of bodies, contact and ground (idol-motion)
+1. Bodies or limbs passing through a partner or oneself, hands inside bodies, a forearm through a head, reversed elbows, over-twisted shoulders/wrists, intersecting fingers, hair through faces, overlapping wrists posing as hand-holding, floating/sinking/skating feet, legs through stairs, eye contact that misses the eyes.
+2. These break the illusion immediately, and contact scenes are where viewers look closest.
+3. Partner moments use the contact primitives (shared clasp, palm-on-back hugs, weight-shift leans, gaze to the eye midpoint). Members are never pushed apart to "fix" contact. Acting stays restrained.
+4. `src/web/src/motion/` (guard + library), storyboard `interactions`, `surfaces` and `"motion": {"fix": true}`; skill `.claude/skills/idol-motion`.
+5. `node scripts/motion_qa.mjs --song <song>` must PASS (0 unresolved blocking ranges, NaN counts as blocking) before a 4K render; `render_full.sh`/`render_shorts.sh` enforce it for songs with a `motion` block (waiver: owner-written `output/<song>/motion_qa/WAIVER` naming the report key). Capsules are approximate: also inspect `--stills`/`--compare` frames of every contact moment, as for Q2. Detector regression: `node scripts/motion_bench.mjs` (recall and false-positive rate on all four members).
+
 ## R1 (R): Visual richness without clutter
 Density varies per set. Faces, diagrams and subtitles are always readable.
 
@@ -122,7 +129,7 @@ At most a few per section, motivated by the story.
 1. Identify the root cause and the affected timestamps.
 2. Render those sequences, then inspect consecutive frames (≥ 4 fps) from at least two angles, including blends and cuts.
 3. Produce before/after strips (`output/<song>/qa/compare_*.jpg`).
-4. For Q1: run the coverage scan. For Q2: check the QA counters.
+4. For Q1: run the coverage scan. For Q2: check the QA counters. For Q2/Q4/Q14: run `scripts/motion_qa.mjs` on the song.
 5. Apply the fix globally (shared routines, camera logic) and re-check the other occurrences.
 
 

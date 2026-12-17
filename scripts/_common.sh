@@ -67,3 +67,23 @@ if need:
     if sr_pk < 0.9 * dur * 44100 / 1024: sys.exit(1)
 sys.exit(0)' "$info" "$w" "$h" "$dur" "$need_audio" </dev/null
 }
+
+# idol-motion release gate (docs/IDOL_MOTION.md). Runs the frame-by-frame motion validator (cached by input hashes)
+# before a master/Short render. Enforced for songs whose storyboard has a "motion" block or with MOTION_GATE=1;
+# report-only for older songs (MOTION_GATE=0 skips). A failing song renders only with an explicit waiver:
+# output/<song>/motion_qa/WAIVER containing the report key ("key: <key>" from report.json) and a reason line.
+motion_gate() {
+  local SONG="$1" MODE="${MOTION_GATE:-auto}" ENF=0 RC KEY
+  [ "$MODE" = "0" ] && { log "motion gate skipped (MOTION_GATE=0)"; return 0; }
+  if [ "$MODE" = "1" ] || python3 -c "import json,sys;sys.exit(0 if 'motion' in json.load(open('songs/$SONG/storyboard.json')) else 1)"; then ENF=1; fi
+  node scripts/motion_qa.mjs --song "$SONG" </dev/null; RC=$?
+  [ "$RC" -eq 0 ] && return 0
+  [ "$RC" -eq 2 ] && { echo "motion gate: validator setup error" >&2; [ "$ENF" -eq 1 ] && exit 1; return 0; }
+  if [ "$ENF" -eq 0 ]; then log "motion gate: report-only for $SONG (no storyboard motion block); see output/$SONG/motion_qa/summary.txt"; return 0; fi
+  KEY=$(python3 -c "import json;print(json.load(open('output/$SONG/motion_qa/report.json'))['key'])")
+  if [ -f "output/$SONG/motion_qa/WAIVER" ] && grep -q "key: $KEY" "output/$SONG/motion_qa/WAIVER" && [ "$(grep -vc '^key:' "output/$SONG/motion_qa/WAIVER")" -ge 1 ]; then
+    log "motion gate: FAIL waived for key $KEY: $(grep -v '^key:' "output/$SONG/motion_qa/WAIVER" | head -1)"; return 0
+  fi
+  echo "motion gate: unresolved blocking motion violations in $SONG (output/$SONG/motion_qa/summary.txt). Fix them, or waive with output/$SONG/motion_qa/WAIVER ('key: $KEY' + reason)." >&2
+  exit 1
+}

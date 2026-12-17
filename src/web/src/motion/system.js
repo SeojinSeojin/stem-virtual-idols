@@ -61,6 +61,9 @@ export class MotionSystem {
     const out = [];
     for (const id of ids) {
       const idol = idols[id];
+      // a NaN/inf bone makes every distance test false: flag it explicitly as blocking
+      const bad = (idol.proxies || []).find((p) => !Number.isFinite(p.a.x + p.a.y + p.a.z + p.b.x + p.b.y + p.b.z));
+      if (bad) out.push({ type: 'nonFinitePose', ids: [id], regions: [bad.region], value: NaN, tol: 0, sev: 'block', unit: '' });
       for (const m of measure(idol, { fingers: opts.fingers !== false })) {
         const c = classify(m, LIMITS);
         if (c) out.push({ type: 'anatomy', ids: [id], joint: m.joint, metric: m.metric, value: m.value, unit: m.unit || 'deg', ...c });
