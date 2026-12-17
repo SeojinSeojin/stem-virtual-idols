@@ -728,5 +728,47 @@
     ],
     "thumbnail": "삼각함수\nsin cos tan 한 곡 정리",
     "title": "Trigonometry Song: sin, cos, tan, Special Angles & sin²θ + cos²θ = 1 | K-pop"
+  },
+  "differentiate-mv": {
+    "accent": "#f6c453",
+    "description": "A Korean-English K-pop song that teaches the derivative: two points on a curve close in, the average rate of change Δy/Δx becomes the instantaneous rate f′(a) as Δx → 0, the secant turns into the tangent, plus the power rule (xⁿ)′ = nxⁿ⁻¹, the product rule, the chain rule, and f′(c) = 0 at a differentiable interior extremum.\n\n00:00 Two points close in: secant to tangent\n00:12 Differentiate me: f′(a), the instantaneous rate of change\n00:16 Average rate of change Δy ÷ Δx\n00:19 Δx → 0: the limit is the derivative\n00:23 Power rule (xⁿ)′ = nxⁿ⁻¹\n00:26 Product rule\n00:30 Chain rule\n00:33 Interior extremum: slope 0\n00:37 Final hook: secant to tangent",
+    "hashtags": [
+      "#STEMPOP",
+      "#Kpop",
+      "#미분계수"
+    ],
+    "keywords": [
+      "미분계수",
+      "미분",
+      "순간변화율",
+      "평균변화율",
+      "도함수",
+      "접선의 기울기",
+      "거듭제곱의 미분",
+      "곱의 미분",
+      "합성함수의 미분",
+      "극값",
+      "고등학교 수학",
+      "수학 노래",
+      "공식 암기송",
+      "derivative",
+      "instantaneous rate of change",
+      "power rule",
+      "product rule",
+      "chain rule",
+      "calculus song",
+      "K-pop study song"
+    ],
+    "ko": {
+      "title": "미분계수 노래: 평균변화율에서 순간변화율로, 할선에서 접선으로 한 곡 정리 | K-pop",
+      "description": "곡선 위 두 점이 가까워지면 보이는 기울기, 미분계수를 노래로 정리합니다.\n\n✔ 평균변화율 = Δy/Δx = (f(b) − f(a))/(b − a) (할선의 기울기)\n✔ Δx → 0일 때의 극한 = 미분계수 f′(a) = 순간변화율 = 접선의 기울기\n✔ 거듭제곱의 미분 (xⁿ)′ = nxⁿ⁻¹\n✔ 곱의 미분 {f(x)g(x)}′ = f′(x)g(x) + f(x)g′(x)\n✔ 합성함수의 미분: 겉의 미분 × 속의 미분\n✔ 미분 가능한 내부 극값에서 기울기는 0\n\n00:00 두 점이 가까워지면: 할선에서 접선으로\n00:12 Differentiate me: 미분계수 f′(a)\n00:16 평균변화율 Δy ÷ Δx\n00:19 Δx → 0, 그 극한이 미분계수\n00:23 거듭제곱의 미분\n00:26 곱의 미분\n00:30 합성함수의 미분\n00:33 내부 극값에서 기울기는 0\n00:37 마지막 후렴: 할선에서 접선으로\n\n출연: 보미(BOMI), 설(SEOL)\n음악: STEM POP (Suno AI) | 3D 애니메이션: Three.js / VRM\n프로젝트: https://github.com/SeojinSeojin/stem-virtual-idols\n\n#STEMPOP #Kpop #미분계수"
+    },
+    "made_for_kids": false,
+    "members": [
+      "BOMI",
+      "SEOL"
+    ],
+    "thumbnail": "미분계수\n순간의 변화율",
+    "title": "Derivative Song: Average to Instantaneous Rate of Change, Secant to Tangent | K-pop"
   }
 }

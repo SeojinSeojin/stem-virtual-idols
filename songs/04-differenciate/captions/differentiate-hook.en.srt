@@ -1,0 +1,15 @@
+1
+00:00:02,120 --> 00:00:05,210
+Closer, closer, the distance between two points
+
+2
+00:00:05,260 --> 00:00:09,010
+Close it in and the instant's slope appears
+
+3
+00:00:09,060 --> 00:00:12,550
+Right down to that instant as you change
+
+4
+00:00:12,600 --> 00:00:16,230
+Differentiate me, the instantaneous rate of change

@@ -1,0 +1,63 @@
+1
+00:00:02,120 --> 00:00:05,210
+Closer, closer, the distance between two points
+
+2
+00:00:05,260 --> 00:00:09,010
+Close it in and the instant's slope appears
+
+3
+00:00:09,060 --> 00:00:12,550
+Right down to that instant as you change
+
+4
+00:00:12,600 --> 00:00:16,230
+Differentiate me, the instantaneous rate of change
+
+5
+00:00:16,280 --> 00:00:18,310
+Δy ÷ Δx
+
+6
+00:00:18,360 --> 00:00:19,910
+The average rate of change between two points
+
+7
+00:00:19,960 --> 00:00:21,870
+As Δx approaches 0
+
+8
+00:00:21,920 --> 00:00:23,890
+The limit of that ratio: the derivative
+
+9
+00:00:23,940 --> 00:00:26,630
+xⁿ becomes n × xⁿ⁻¹
+
+10
+00:00:26,680 --> 00:00:30,210
+Product rule: (front)′ back + front (back)′
+
+11
+00:00:30,260 --> 00:00:33,830
+Chain rule: outer derivative × inner derivative
+
+12
+00:00:33,880 --> 00:00:37,360
+At a differentiable interior extremum, the slope is 0
+
+13
+00:00:37,400 --> 00:00:41,210
+Closer, closer, the distance between two points
+
+14
+00:00:41,260 --> 00:00:45,050
+The slope that turns from secant to tangent
+
+15
+00:00:45,100 --> 00:00:48,590
+Right down to that instant as you change
+
+16
+00:00:48,640 --> 00:00:52,400
+Differentiate me, the instantaneous rate of change

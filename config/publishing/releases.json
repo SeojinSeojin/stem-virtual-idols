@@ -754,6 +754,126 @@
           2
         ]
       ]
+    },
+    {
+      "id": "differentiate-mv",
+      "song": "04-differenciate",
+      "kind": "mv",
+      "version": 1,
+      "release": "differentiate-20261217",
+      "asset": "04-differenciate-full-3840x2160.mp4",
+      "sha256": "220bf574546a642aee9cd78af3696822b518d9059ca32a5ca9935e7db617cb60",
+      "resolution": [
+        3840,
+        2160
+      ],
+      "caption_srt": {
+        "original": {
+          "path": "songs/04-differenciate/captions/differentiate-full.ko.srt",
+          "sha256": "d9896db2cc26e555a69b1ea3568b33de1d281fa2a62bee9b60da5ce1ae6cdc34"
+        },
+        "english": {
+          "path": "songs/04-differenciate/captions/differentiate-full.en.srt",
+          "sha256": "4ce270198647f7c9d7f16a6bab8acb2153077a99665d26de2e3a77e5c2c12ffd"
+        }
+      },
+      "frames": [
+        [
+          50.0,
+          "left",
+          4
+        ],
+        [
+          36.9,
+          "left",
+          3
+        ],
+        [
+          58.3,
+          "left",
+          2
+        ]
+      ]
+    },
+    {
+      "id": "differentiate-hook",
+      "song": "04-differenciate",
+      "kind": "short",
+      "version": 1,
+      "release": "differentiate-20261217",
+      "asset": "04-differenciate-short-hook-2160x3840.mp4",
+      "sha256": "07da18eb93a5a71fd262160c6a9f0763d8acb9f9de5aa51e3338360d6733cc72",
+      "resolution": [
+        2160,
+        3840
+      ],
+      "caption_srt": {
+        "original": {
+          "path": "songs/04-differenciate/captions/differentiate-hook.ko.srt",
+          "sha256": "8fa3cdfc488a50399d7c384af4dd37938d8580fb81bb2a52e0155c367dbec803"
+        },
+        "english": {
+          "path": "songs/04-differenciate/captions/differentiate-hook.en.srt",
+          "sha256": "703dbeced662a548395c962b61569db3bab870ab989abeaafd5fc03f3a710946"
+        }
+      },
+      "frames": [
+        [
+          14.0,
+          "left",
+          4
+        ],
+        [
+          10.0,
+          "left",
+          3
+        ],
+        [
+          2.0,
+          "left",
+          2
+        ]
+      ]
+    },
+    {
+      "id": "differentiate-definition",
+      "song": "04-differenciate",
+      "kind": "short",
+      "version": 1,
+      "release": "differentiate-20261217",
+      "asset": "04-differenciate-short-definition-2160x3840.mp4",
+      "sha256": "01fd2ac09dcfccf12d6be53c6d99be778deec40d93538245eec80fd4f22ff06e",
+      "resolution": [
+        2160,
+        3840
+      ],
+      "caption_srt": {
+        "original": {
+          "path": "songs/04-differenciate/captions/differentiate-definition.ko.srt",
+          "sha256": "4bb32a4fda0527d55f14df00f5cc9586adef7e1f415caca587351a33b15d8581"
+        },
+        "english": {
+          "path": "songs/04-differenciate/captions/differentiate-definition.en.srt",
+          "sha256": "843676be00482d5cc7d8126651d2779ea663365146c10cd43ef5540296b2ed3f"
+        }
+      },
+      "frames": [
+        [
+          10.0,
+          "left",
+          4
+        ],
+        [
+          2.0,
+          "left",
+          3
+        ],
+        [
+          6.0,
+          "left",
+          2
+        ]
+      ]
     }
   ],
   "launch_slots": {

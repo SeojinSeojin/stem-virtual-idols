@@ -37,10 +37,13 @@ jobs:
   publish:
     if: >-
       github.event_name == 'workflow_dispatch' &&
-      github.ref == 'refs/heads/upload/sincos-shorts-20261216' &&
+      github.ref == 'refs/heads/upload/differentiate-20261217' &&
       (inputs.mode == 'publish-now' || inputs.mode == 'dry-run') &&
-      (inputs.video_id == 'sincos-mv' || inputs.video_id == 'sincos-full' || inputs.video_id == 'sincos-definitions' ||
-       inputs.video_id == 'sincos-special-angles' || inputs.video_id == 'sincos-updown')
+      (inputs.video_id == 'differentiate-mv' ||
+       inputs.video_id == 'differentiate-hook' ||
+       inputs.video_id == 'differentiate-definition' ||
+       inputs.video_id == 'differentiate-full' ||
+       inputs.video_id == 'differentiate-tangent')
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
