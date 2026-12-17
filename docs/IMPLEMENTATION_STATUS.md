@@ -227,3 +227,10 @@ Evidence paths are under `output/01-backpropagation/` and `output/02-attention/`
 ## SEOL HairSet 024 follow-up
 
 Main at `ae4f010` retains HairSet 004 and sapphire irises as the interim production look. The SEOL-only follow-up uses the owner-selected HairSet 024 and the archived green-iris candidate. In the isolated follow-up worktree, the character studio rendered and we inspected 30 frames covering the main model and all four outfits, with front, three-quarter, side, full-body, blink and ee poses. Full-motion QA and approval of the complete look are pending. The private `seol-final-candidate-20261209` release stores the candidate VRMs, pinned hair donor, archive SHA-256, archive inventory and studio review sheet.
+
+### Wardrobe v2 editor setup (2026-12-17)
+
+The official VRoid Studio 2.17.1 installer passed the download checksum and
+the app displayed Get Started on Xvfb. Input is blocked there. No new model,
+VRM export, preset shortlist, member fitting or visual QA yet. See
+[setup notes](REPRODUCIBILITY.md#wardrobe-v2-editor-setup-2026-12-17).

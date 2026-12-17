@@ -137,3 +137,34 @@ with the release backups. See [YouTube publishing](YOUTUBE_PUBLISHING.md) for th
 ### SEOL HairSet 024 follow-up
 
 On `production/seol-final`, run `scripts/restore_release.sh` followed by `scripts/checksums.sh verify`. The manifest restores the PR #4 assets first, then overlays the SEOL candidate model, four outfits and HairSet 024 donor from the private `seol-final-candidate-20261209` release. That release has a SHA-256 file, an archive inventory and the studio review sheet. For a SEOL-only rebuild in an isolated checkout, stage the pre-final SEOL outfits from `group-pre-final-production-20261209.tar` into `assets/characters/seol/outfits/`, then run `.venv/bin/python experiments/group_refine/finalize_group.py --only seol` and verify the asset hashes. SEOL’s pre-final identity base and source Shino model come from the existing core restoration. Use the original frozen checkout and asset manifest for any active render.
+
+## Wardrobe v2 editor setup (2026-12-17)
+
+Run from the isolated wardrobe worktree on Ubuntu with Wine 9 (including i386),
+Xvfb and xdotool. Use a free display. The [official Studio page](https://vroid.com/en/studio)
+linked 2.17.1 when tested. The earlier 2.14 hair exports remain pinned separately.
+Keep the installer, prefix and logs local and ignored.
+
+```bash
+mkdir -p .tools/vroid
+cd .tools/vroid
+export DISPLAY=:77 WINEPREFIX="$PWD/prefix" WINEDEBUG=-all
+Xvfb "$DISPLAY" -screen 0 1600x900x24 -nolisten tcp >x.log 2>&1 &
+curl -fLsS https://download.vroid.com/dist/JJz6DYf3Yh/VRoidStudio-v2.17.1-win.exe -o installer.exe
+echo '3ff3321a81e9f90c6755de5429840bbd6d18666bd3b6a862874974eb39bf71c3  installer.exe' | sha256sum -c - &&
+  wineboot -u && wine installer.exe /VERYSILENT /NORESTART '/LOG=C:\setup.log'
+```
+
+Launch in the same shell with the display running.
+
+```bash
+wine "$WINEPREFIX/drive_c/users/$USER/AppData/Local/Programs/VRoidStudio/2.17.1/VRoidStudio.exe" -screen-fullscreen 0 -screen-width 1600 -screen-height 900 -logFile 'C:\studio.log' >wine.log 2>&1
+```
+
+The welcome screen rendered. The Get Started button did not respond under
+Wine 9 in either windowed or virtual desktop mode. The same issue occurred
+with WineHQ stable 11.0 (Noble 11.0.0.0~noble-1 packages extracted locally
+under `.tools/vroid/local`, separate `test11` prefix). A Win32 mouse probe
+confirmed focus and the window at the click point. Neither that probe nor
+xdotool advanced the screen. The log reports EnableMouseInPointer as
+unimplemented. Its role in the failure is unknown. No export was verified.
