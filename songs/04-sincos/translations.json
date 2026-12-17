@@ -1,17 +1,17 @@
 {
- "note": "Translations written by the coding agent (Claude). The subtitle top line is always the original lyric verbatim; english = natural English rendering. highlight_terms are exact substrings coloured gold (science terms).",
+ "note": "Translations written by the coding agent (Claude). `korean` = the original lyric verbatim (kept for reference). `display` = the on-screen Korean line: owner 2026-12-16, numbers and math terms are written as notation, never spelled out in Korean (삼십오 도 -> 35°, 루트 삼 -> √3, 사인 -> sin, 제곱 -> ²). english = natural English with the same notation. highlight_terms are exact substrings coloured gold.",
  "lines": [
-  {"line_id": 0, "korean": "삼각함수, 사인 코사인 탄젠트", "english": "Trig functions: sine, cosine, tangent", "highlight_terms": ["삼각함수", "사인", "코사인", "탄젠트", "sine", "cosine", "tangent"]},
-  {"line_id": 1, "korean": "사인은 빗변 분의 높이", "english": "Sine is the height over the hypotenuse", "highlight_terms": ["사인", "빗변", "높이", "Sine", "height", "hypotenuse"]},
-  {"line_id": 2, "korean": "코사인은 빗변 분의 밑변", "english": "Cosine is the base over the hypotenuse", "highlight_terms": ["코사인", "빗변", "밑변", "Cosine", "base", "hypotenuse"]},
-  {"line_id": 3, "korean": "탄젠트는 밑변 분의 높이", "english": "Tangent is the height over the base", "highlight_terms": ["탄젠트", "밑변", "높이", "Tangent", "height", "base"]},
-  {"line_id": 4, "korean": "삼십, 사십오, 육십 도", "english": "Thirty, forty-five, sixty degrees", "highlight_terms": ["삼십", "사십오", "육십"]},
-  {"line_id": 5, "korean": "사인은 루트 일, 루트 이, 루트 삼", "english": "Sine goes root one, root two, root three", "highlight_terms": ["사인", "루트", "Sine", "root"]},
-  {"line_id": 6, "korean": "코사인은 그 순서를 거꾸로", "english": "Cosine runs that order in reverse", "highlight_terms": ["코사인", "거꾸로", "Cosine", "reverse"]},
-  {"line_id": 7, "korean": "각각 이로 나눠, that's the rule", "english": "Divide each one by two, that's the rule", "highlight_terms": ["이로 나눠", "by two"]},
-  {"line_id": 8, "korean": "사인 나누기 코사인은 탄젠트", "english": "Sine divided by cosine is tangent", "highlight_terms": ["사인", "코사인", "탄젠트", "Sine", "cosine", "tangent"]},
-  {"line_id": 9, "korean": "삼분의 루트 삼, 일, 루트 삼", "english": "Root three over three, one, root three", "highlight_terms": ["루트", "root"]},
-  {"line_id": 10, "korean": "사인 제곱 더하기 코사인 제곱은 일", "english": "Sine squared plus cosine squared is one", "highlight_terms": ["사인", "코사인", "제곱", "Sine", "cosine", "squared"]},
-  {"line_id": 11, "korean": "예각에선 사인은 up, 코사인은 down", "english": "In acute angles, sine goes up and cosine goes down", "highlight_terms": ["예각", "사인", "코사인", "acute", "sine", "cosine"]}
+  {"line_id": 0, "korean": "삼각함수, 사인 코사인 탄젠트", "english": "Trig functions: sin, cos, tan", "highlight_terms": ["삼각함수", "sin", "cos", "tan"], "display": "삼각함수, sin cos tan"},
+  {"line_id": 1, "korean": "사인은 빗변 분의 높이", "english": "sin is the height over the hypotenuse", "highlight_terms": ["sin", "빗변", "높이", "height", "hypotenuse"], "display": "sin은 빗변 분의 높이"},
+  {"line_id": 2, "korean": "코사인은 빗변 분의 밑변", "english": "cos is the base over the hypotenuse", "highlight_terms": ["cos", "빗변", "밑변", "base", "hypotenuse"], "display": "cos은 빗변 분의 밑변"},
+  {"line_id": 3, "korean": "탄젠트는 밑변 분의 높이", "english": "tan is the height over the base", "highlight_terms": ["tan", "밑변", "높이", "height", "base"], "display": "tan는 밑변 분의 높이"},
+  {"line_id": 4, "korean": "삼십, 사십오, 육십 도", "english": "30°, 45°, 60°", "highlight_terms": ["30°", "45°", "60°"], "display": "30°, 45°, 60°"},
+  {"line_id": 5, "korean": "사인은 루트 일, 루트 이, 루트 삼", "english": "sin goes √1, √2, √3", "highlight_terms": ["sin", "√1", "√2", "√3"], "display": "sin은 √1, √2, √3"},
+  {"line_id": 6, "korean": "코사인은 그 순서를 거꾸로", "english": "cos runs that order in reverse", "highlight_terms": ["cos", "거꾸로", "reverse"], "display": "cos은 그 순서를 거꾸로"},
+  {"line_id": 7, "korean": "각각 이로 나눠, that's the rule", "english": "Divide each by 2, that's the rule", "highlight_terms": ["2로 나눠", "by 2"], "display": "각각 2로 나눠, that's the rule"},
+  {"line_id": 8, "korean": "사인 나누기 코사인은 탄젠트", "english": "sin ÷ cos = tan", "highlight_terms": ["sin", "cos", "tan"], "display": "sin ÷ cos = tan"},
+  {"line_id": 9, "korean": "삼분의 루트 삼, 일, 루트 삼", "english": "√3/3, 1, √3", "highlight_terms": ["√3/3", "1", "√3"], "display": "√3/3, 1, √3"},
+  {"line_id": 10, "korean": "사인 제곱 더하기 코사인 제곱은 일", "english": "sin² + cos² = 1", "highlight_terms": ["sin²", "cos²", "1"], "display": "sin² + cos² = 1"},
+  {"line_id": 11, "korean": "예각에선 사인은 up, 코사인은 down", "english": "In acute angles, sin goes up and cos goes down", "highlight_terms": ["예각", "sin", "cos", "acute"], "display": "예각에선 sin은 up, cos은 down"}
  ]
 }

@@ -170,13 +170,16 @@ Effects originate from real world-space positions of feet, hands and props, and 
 ## 18. Characters as presenters (mandatory)
 No concept-only shots. Whenever a diagram is shown, at least one member is visible and active: standing beside it pointing ("teacher at a board"), tracing a curve, following a signal with her gaze, touching a node, demonstrating the concept with her body, or reacting to changes. Presenter acting: examine the graph thoughtfully, realize, smile, point at the right region.
 
+*Study-first exception (owner 2026-12-16, UP & DOWN): the formulas and visualizations matter more than showing the members. Math cards and boards are drawn large and centred and may cover the characters (`fit: "center"` cards, `center: true` inserts). A presenter is still in the shot around the card.*
+
 ## 19. Bilingual subtitles (latest direction)
 - **Top line = the original sung lyric, verbatim** (mixed Korean and English). Never re-translate the Korean. *Superseded: full Korean translations on the top line.*
 - **Bottom line = natural English translation.** Omit it when it would be identical to an all-English original line.
 - No dark box behind lyrics (*superseded: translucent backing box*). Legibility comes from a soft dark halo plus a thin outline.
 - Korean slightly larger than English. Science terms highlighted in gold, consistent with the diagrams.
 - Placement: bottom-left by default, bottom-right beside presenter boards, bottom-center in bridges and portrait. Never over faces or diagrams. Portrait keeps clear of platform UI.
-- Export separate `subtitles-ko.srt` (original lyrics) and `subtitles-en.srt`.
+- **Numbers and math terms are written as notation, never spelled out in Korean (owner 2026-12-16, UP & DOWN):** 삼십오 도 → 35°, 루트 삼 → √3, 사인 → sin, 제곱 → ². The English line uses the same notation. The rest of the lyric stays verbatim. Set per line as `display` in `translations.json`; `korean` keeps the verbatim lyric.
+- Export separate `subtitles-ko.srt` (displayed lyric line) and `subtitles-en.srt`.
 - Karaoke highlighting only where word timing is reliable and meaningful. Not used now.
 
 ## 20. Typography and titles (latest direction)
@@ -204,6 +207,8 @@ No concept-only shots. Whenever a diagram is shown, at least one member is visib
 | Earlier | Later (current) |
 |---|---|
 | Subtitles: Korean translation + English translation | Top line = original lyric verbatim; bottom = English |
+| Top line = original lyric verbatim, numbers spelled in Korean | **2026-12-16 (owner):** numbers and math terms as notation (35°, √3, sin, ²) in both lines; other words verbatim |
+| Math cards beside faces, never over them (§18, UP & DOWN v1) | **2026-12-16 (owner: "the study materials should be bigger and centralized; they can cover the characters; more important than showing characters"):** cards and boards large and centred |
 | Subtitle translucent background box | No box; halo + outline |
 | Single neural-network world | Multiple sets and background palettes rotated by section |
 | "Optional" anime accents | Expressive acting and tasteful moe moments required |

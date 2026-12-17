@@ -41,9 +41,9 @@ export function drawSubtitle(ctx, W, H, cue, t, place = 'bl', layout = 'landscap
   const fin = clamp((t - cue.start) / 0.18), fout = clamp((cue.end - t) / 0.18);
   const a = Math.min(fin, fout);
   if (a <= 0) return;
-  const ko = cue.original;
+  const ko = cue.ko_display ?? cue.original;   // ko_display: notation line when the song provides one (build.py)
   const norm = (x) => (x || '').toLowerCase().replace(/[^a-z]/g, '');
-  const en = norm(cue.english) === norm(cue.original) ? '' : cue.english;
+  const en = norm(cue.english) === norm(cue.original) || cue.english.trim() === ko.trim() ? '' : cue.english;
   const kSize = layout === 'portrait' ? 54 : 50, eSize = layout === 'portrait' ? 36 : 33;
   f(ctx, 700, s, kSize); const kw = measureRich(ctx, ko);
   f(ctx, 500, s, eSize); const ew = measureRich(ctx, en);

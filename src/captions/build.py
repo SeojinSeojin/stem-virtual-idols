@@ -43,8 +43,9 @@ def build(song_dir, out_dir):
         a["end"] = round(min(a["end"], b["start"] - 0.04), 3)
 
     (out / "cues.json").write_text(json.dumps(cues, ensure_ascii=False, indent=1))
-    for c in cues:  # Korean track = the original lyric verbatim (never re-translated); English = translation
-        c["ko_display"] = c["original"]
+    for c in cues:  # Korean track = the original lyric verbatim, unless translations.json gives a `display` line
+        # (owner 2026-12-16: numbers and math terms as notation, e.g. 삼십오 도 -> 35°); English = translation
+        c["ko_display"] = tr[int(str(c["line_id"]).split("r")[0])].get("display", c["original"])
     (out / "cues.json").write_text(json.dumps(cues, ensure_ascii=False, indent=1))
     for lang in ("ko_display", "english"):
         srt = [f"{i}\n{ts(c['start'])} --> {ts(c['end'])}\n{c[lang]}\n" for i, c in enumerate(cues, 1)]

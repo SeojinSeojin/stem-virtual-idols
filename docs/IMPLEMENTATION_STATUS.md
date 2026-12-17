@@ -62,6 +62,12 @@ Evidence paths are under `output/01-backpropagation/` and `output/02-attention/`
 - `armLimited` counts are high (the limiter actively clamps). Poses are clamped, not authored to be in range.
 
 ## Evidence log
+### 삼각함수 "UP & DOWN" (04-sincos) v2 owner notes (2026-12-16, branch production/sincos-updown)
+- **Study-first cards (owner note 1):** every math card has `fit: "center"`. `drawTrigCards` scales it to a centred box (landscape 70% W × 60% H, portrait 92% W × 42% H, at most 2.4×/2.6×) above the subtitle band, with a darker glass background (0.84). The sin²+cos²=1 board (`center: true` insert) is enlarged and centred, without background blur. Cards may cover the members by owner direction. Stills (V): landscape 1920×1080 at 1.5/4.5/7.5/10.5/12.3/15/17.5/18.8/21/24/26.5/30/33/35.5; portrait 1080×1920 at 12 of those times. Every card is centred and legible, and none overlaps the subtitles.
+- **Notation subtitles (owner note 2):** `translations.json` has a per-line `display` (30°, √3, sin, ÷, ², 2로); `build.py` writes it to `ko_display` and the SRTs; `drawSubtitle` prefers `ko_display`; the English line uses the same notation. A line identical in both languages is shown once. Glyphs √ ² ° ÷ render in Pretendard (V, stills). Other songs have no `display`, so they keep the verbatim lyric.
+- **tan card (owner note 3, "높이 not visible on 탄젠트는 밑변 분의 높이"):** 높이 is sung at 11.32 but the card ended at 11.56 (visible ~0.2 s). The tan card is now held to 12.16 and the recap trio moved to 12.2–12.92. Stills at 11.4/11.8/12.1/12.5 (V).
+- **Masters:** `full.mp4` / `vertical.mp4` in `output/04-sincos/` are still v1 (pre-notes). They must be re-rendered before release.
+
 ### 삼각함수 "UP & DOWN" (04-sincos) v1 (2026-12-16, branch production/sincos-updown; SEOL + BOMI)
 - **Restored on a fresh machine:**
   - Song inputs backed up to release song-inputs-new (audio sha256 8f9480d6…, lyrics f9bafde5…) and remotely verified.

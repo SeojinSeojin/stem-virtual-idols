@@ -566,11 +566,12 @@ function composite(t, info) {
     ctx.save(); ctx.globalAlpha = ia;
     const s = port ? W / 1080 : H / 1080;
     let pw, ph, px, py;
-    if (teach && !port) { pw = W * 0.6; ph = H * 0.66; px = W * 0.37; py = H * 0.09; }
+    if (ins.center) { pw = port ? W * 0.94 : W * 0.78; ph = port ? pw * 0.8 : H * 0.72; px = (W - pw) / 2; py = port ? H * 0.4 - ph / 2 : H * 0.06; }   // study-first: board centred over the members
+    else if (teach && !port) { pw = W * 0.6; ph = H * 0.66; px = W * 0.37; py = H * 0.09; }
     else if (teach && port) { pw = W * 0.94; ph = pw * 0.8; px = W * 0.03; py = H * 0.13; }
     else { pw = port ? W * 0.94 : W * 0.8; ph = port ? pw * 0.82 : H * 0.66; px = (W - pw) / 2; py = port ? H * 0.2 : H * 0.08; }
     const p = clamp((t - ins.t0) / (ins.t1 - ins.t0));
-    const sc = s * (port ? 0.95 : teach ? 0.98 : 1.25);
+    const sc = s * (port ? 0.95 : ins.center ? 1.25 : teach ? 0.98 : 1.25);
     if (!S.cfg.noHud) drawPanel(ctx, px + (1 - smooth(ia)) * 30 * s, py, pw, ph, sc, ins.panel, p, ins);
     ctx.restore();
   }

@@ -78,8 +78,8 @@ One right triangle is the whole video. θ always sits at the bottom-left corner 
 
 **Rules applied:**
 - A presenter is visible with every card.
-- Cards sit beside faces, never over them; checked in both aspect ratios.
-- Top subtitle line is the verbatim lyric, English below.
+- Cards and the identity board are large and centred, above the subtitle band, and may cover the members (owner 2026-12-16; *superseded: cards beside faces, never over them*).
+- Subtitles write numbers and math terms as notation (30°, √3, sin, ²; owner 2026-12-16); the rest of the lyric is verbatim, English below.
 - No mirror floor: the planar Reflector showed the underside of skirts in the Q1 scan, so every trig set uses a dark glossy floor instead.
 - Body shots are at el ≥ 6° (most are 8–14°).
 

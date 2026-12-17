@@ -59,7 +59,7 @@ def shot(t0, t1, set_, c, sub="bl", kind="", **kw): shots.append({"t0": r(t0), "
 def insert(t0, t1, panel, **kw): inserts.append({"t0": r(t0), "t1": r(t1), "panel": panel, **kw})
 def ev(type_, t0, t1=None, **kw): swev.append({"type": type_, "t0": r(t0), **({"t1": r(t1)} if t1 is not None else {}), **kw})
 def card(type_, t0, t1, **kw):
-    c = {"type": type_, "t0": r(t0), "t1": r(t1), **kw}
+    c = {"type": type_, "t0": r(t0), "t1": r(t1), "fit": "center", **kw}   # owner 2026-12-16: math big and centred, may cover members
     if "at" in c: c["at"] = {k: r(v) for k, v in c["at"].items()}
     mcards.append(c); return c
 def word(text, t0, t1, set_, **kw):
@@ -135,7 +135,7 @@ singers["2"] = ["seol"]
 # ================================================================================================
 ev("trihi", W(3, 1), 11.6, side="adj", amt=1.0)
 ev("trihi", W(3, 3), 11.6, side="opp", amt=1.0)
-card("def", 9.06, 11.56, fn="tan", side="l", y=0.24, accent="tan", at={"fn": L(3), "den": W(3, 1), "num": W(3, 3)}, p={"y": 0.11})
+card("def", 9.06, 12.16, fn="tan", side="l", y=0.24, accent="tan", at={"fn": L(3), "den": W(3, 1), "num": W(3, 3)}, p={"y": 0.11})   # held to 12.16 so 높이 (sung 11.32) reads ~0.8 s (owner 2026-12-16)
 mv("seol", 9.02, W(3, 1) - 0.05, "idle", yaw=0.2, face="smile", look="bomi")
 mv("seol", W(3, 1) - 0.05, 11.6, "present", side="L", target=[0.0, 0.55, -0.6], face=[[0, "proud"], [1.0, "smile"]])
 mv("bomi", 9.02, W(3, 3) - 0.05, "idle", yaw=-0.2, face="curious", look="seol")
@@ -144,7 +144,7 @@ shot(9.02, 10.12, CRY, MCU("seol", az=14, el=3, dist=1.3, fov=31, offset=[-0.42,
 shot(10.12, 11.6, CRY, MCU("bomi", az=-16, el=3, dist=1.3, fov=31, offset=[-0.42, -0.1, 0], p={"offset": [0, -0.04, 0], "dist": 1.75}), kind="cu", sub="bl")
 # build 11.6-12.94: recap card + the first half of the hook (sin up, cos down), mirrored
 mood(11.6, "tr_build", 0.8)
-card("trio", 11.62, 12.92, side="c", y=0.06, at={"rows": 11.62}, p={"y": 0.1})
+card("trio", 12.2, 12.92, side="c", y=0.06, at={"rows": 12.2}, p={"y": 0.1})
 c0 = BAFTER(11.6)
 mv("bomi", 11.6, c0, "idle", yaw=0.0, face="bright")
 mv("seol", 11.6, c0, "idle", yaw=0.0, face="cool")
@@ -242,7 +242,7 @@ singers["9"] = ["bomi", "seol"]
 mood(24.8, "tr_full", 0.3)
 mv("bomi", 25.38, 27.58, "teach", yaw=0.0, face=[[0, "proud"], [1.2, "smile"]])
 mv("seol", 25.38, 27.58, "idle", face="curious", look="bomi")
-insert(25.42, 27.54, "trigIdentity", theta0=30, theta1=60)
+insert(25.42, 27.54, "trigIdentity", theta0=30, theta1=60, center=True)
 shot(25.38, 27.58, STG, TEACH("bomi"), kind="teach", sub="br")
 idc = card("identity", 27.62, 31.4, side="r", y=0.2, theta=36, at={"sin": 27.62, "plus": 27.62, "cos": W(10, 3), "one": W(10, 5)}, p={"y": 0.1})
 mv("seol", 27.58, 29.14, "idle", arms="downL", face=[[0, "soft"], [0.8, "cool"]])

@@ -116,9 +116,9 @@ export function triIcon(ctx, x, y, w, h, s, hi = {}, theta = null, labels = fals
 }
 
 // frosted glass panel for the cards (readable on bright and dark sets)
-function glass(ctx, x, y, w, h, s, accent, a) {
+function glass(ctx, x, y, w, h, s, accent, a, fill = 0.62) {
   ctx.save(); ctx.globalAlpha *= a;
-  ctx.fillStyle = 'rgba(14,14,38,0.62)'; ctx.shadowColor = 'rgba(0,0,0,0.35)'; ctx.shadowBlur = 24 * s;
+  ctx.fillStyle = `rgba(14,14,38,${fill})`; ctx.shadowColor = 'rgba(0,0,0,0.35)'; ctx.shadowBlur = 24 * s;
   ctx.beginPath(); ctx.roundRect(x, y, w, h, 26 * s); ctx.fill(); ctx.shadowBlur = 0;
   ctx.strokeStyle = 'rgba(220,225,255,0.28)'; ctx.lineWidth = 1.6 * s; ctx.stroke();
   if (accent) { const g = ctx.createLinearGradient(x, y, x + w, y); g.addColorStop(0, accent); g.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = g; ctx.globalAlpha *= 0.9; ctx.fillRect(x + 26 * s, y, w * 0.55, 3 * s); }
@@ -259,19 +259,29 @@ export function drawTrigCards(ctx, W, H, t, cards, layout) {
     if (t < c.t0 || t >= c.t1) continue;
     const fi = clamp((t - c.t0) / 0.3), fo = clamp((c.t1 - t) / 0.3), a = Math.min(fi, fo);
     if (a <= 0.003) continue;
-    const sc = s * (c.scale ?? 1) * (port ? (c.p?.scale ?? 1) : 1);
-    const k = CARDS[c.type](ctx, c, t, sc);
-    const side = port ? (c.p?.side ?? 'top') : (c.side ?? 'r');
+    let sc = s * (c.scale ?? 1) * (port ? (c.p?.scale ?? 1) : 1);
+    let k = CARDS[c.type](ctx, c, t, sc);
     let x, y;
-    const mx = (port ? 50 : 96) * s, yf = port ? (c.p?.y ?? 0.1) : (c.y ?? 0.2);
-    if (side === 'r') x = W - mx - k.w; else if (side === 'l') x = mx; else x = (W - k.w) / 2;
-    y = H * yf;
-    if (side === 'tr') { x = W - mx - k.w; y = H * (c.y ?? 0.08); }
-    if (side === 'tl') { x = mx; y = H * (c.y ?? 0.08); }
+    if (c.fit === 'center') {
+      // study-first (owner 2026-12-16): the math is the subject. Scale the card to a large centred box above the
+      // subtitle band; it may cover the members. Fit is computed at reference scale so it does not pulse with reveals.
+      const ref = CARDS[c.type](ctx, { ...c, at: {} }, c.t1, s);
+      const bw = W * (port ? 0.92 : 0.7), bh = H * (port ? 0.42 : 0.6);
+      sc = s * Math.min(bw / ref.w, bh / ref.h, port ? 2.6 : 2.4);
+      k = CARDS[c.type](ctx, c, t, sc);
+      x = (W - k.w) / 2; y = H * (port ? 0.4 : 0.43) - k.h / 2;
+    } else {
+      const side = port ? (c.p?.side ?? 'top') : (c.side ?? 'r');
+      const mx = (port ? 50 : 96) * s, yf = port ? (c.p?.y ?? 0.1) : (c.y ?? 0.2);
+      if (side === 'r') x = W - mx - k.w; else if (side === 'l') x = mx; else x = (W - k.w) / 2;
+      y = H * yf;
+      if (side === 'tr') { x = W - mx - k.w; y = H * (c.y ?? 0.08); }
+      if (side === 'tl') { x = mx; y = H * (c.y ?? 0.08); }
+    }
     const dy = (1 - ease(fi)) * 18 * s - (1 - ease(fo)) * 0;
     ctx.save(); ctx.globalAlpha = a;
     if (fi < 1 || fo < 1) ctx.filter = `blur(${((1 - Math.min(ease(fi), ease(fo))) * 6 * s).toFixed(1)}px)`;
-    glass(ctx, x, y + dy, k.w, k.h, sc, c.accent ? TC[c.accent] || c.accent : null, 1);
+    glass(ctx, x, y + dy, k.w, k.h, sc, c.accent ? TC[c.accent] || c.accent : null, 1, c.fit === 'center' ? 0.84 : 0.62);
     k.draw(x, y + dy);
     ctx.restore();
   }

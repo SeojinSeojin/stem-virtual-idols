@@ -82,7 +82,7 @@ Every item lists: (1) what's unacceptable, (2) why, (3) expected behavior, (4) h
 ## Q9 (M): Subtitle problems
 1. Re-translated Korean on the top line, boxes behind text, subtitles over faces or diagrams, clipping, wrong timing.
 2. User corrections. Readability.
-3. Top line = original lyric; bottom = English (omitted if identical). Halo and outline, no box. Safe margins.
+3. Top line = original lyric (numbers and math terms as notation: 35°, √3, sin, ²); bottom = English (omitted if identical). Halo and outline, no box. Safe margins.
 4. `hud.js` `drawSubtitle()`, the `captions/build.py` `ko_display`, placement per shot (`sub`).
 5. Read the subtitles in stills across the song. Check the SRTs.
 
