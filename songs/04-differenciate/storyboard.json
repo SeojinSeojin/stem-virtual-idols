@@ -2219,7 +2219,7 @@
      -1.94,
      -0.32
     ],
-    "yaw": 0.15,
+    "yaw": 0.85,
     "side": "L",
     "keys": [
      [
@@ -2268,7 +2268,6 @@
     "headTo": "seol",
     "headAmt": 0.5,
     "ground": "ridge",
-    "stairs": true,
     "with": "seol"
    },
    {
@@ -2301,7 +2300,6 @@
     "headTo": "seol",
     "headAmt": 0.45,
     "ground": "ridge",
-    "stairs": true,
     "with": "seol"
    },
    {
@@ -3239,7 +3237,6 @@
     "headTo": "bomi",
     "headAmt": 0.5,
     "ground": "ridge",
-    "stairs": true,
     "with": "bomi"
    },
    {
@@ -3272,7 +3269,6 @@
     "headTo": "bomi",
     "headAmt": 0.45,
     "ground": "ridge",
-    "stairs": true,
     "with": "bomi"
    },
    {

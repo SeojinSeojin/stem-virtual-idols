@@ -304,7 +304,7 @@ flashes.append({"t": 41.3, "color": "#ffe8f4", "amt": 0.22, "decay": 7})
 # Q (u = -1.6) and walks along the curve toward her; the light line between their hands is a secant of the ridge
 RG = dict(ox=0.3, zc=-0.4, A=0.63, B=1.4)
 def rx(u): return r(RG["ox"] + u * RG["B"])
-RGD = dict(ground="ridge", stairs=True)
+RGD = dict(ground="ridge")   # gentle slope: ordinary step height (the stair lift raised the knee, Q1)
 zR = -0.32
 MERGE = W(13, 3)
 Q_END = 0.6 / RG["B"]                                  # BOMI stops 0.6 m from SEOL: Δx = 0.43 in curve units
@@ -314,7 +314,7 @@ ev("tbeam", MERGE, 52.45, at=[RG["ox"], 1.0 + 2.2, -3.42], L=17.0, grow=1.2)
 ev("marks", 41.26, 45.1)
 walk = [[rx(-1.6 + (1.6 - Q_END) * k / 4), zR] for k in range(1, 5)]
 mv("seol", 41.26, MERGE, "reachTo", at=[rx(0), zR], yaw=-0.15, side="R", with_="bomi", keys=[[0, 0.0], [0.6, 1.0]], face=[[0, "tender"], [1.5, "longing"]], look="bomi", headTo="bomi", headAmt=0.5, **RGD)
-mv("bomi", 41.26, MERGE, "reachTo", at=[rx(-1.6), zR], yaw=0.15, side="L", with_="seol", keys=[[0, 0.0], [0.5, 1.0]], walk=True, noTurn=True, to=walk, stride=0.45, forceEnd=True, endYaw=0.15,
+mv("bomi", 41.26, MERGE, "reachTo", at=[rx(-1.6), zR], yaw=0.85, side="L", with_="seol", keys=[[0, 0.0], [0.5, 1.0]], walk=True, noTurn=True, to=walk, stride=0.45, forceEnd=True, endYaw=0.15,
    face=[[0, "longing"], [1.4, "flutter"]], look="seol", headTo="seol", headAmt=0.5, **RGD)
 ev("thread", 41.3, MERGE + 0.4, a="bomi:L", b="seol:R", touch=MERGE, amt=0.85)
 shot(41.26, STG, WIDEc([-0.7, 2.0, -1.4], az=0, el=6, dist=8.0, fov=40, to={"dist": 7.4}, p={"dist": 11.5, "to": {"dist": 10.8}}), "full", sub="bc")
