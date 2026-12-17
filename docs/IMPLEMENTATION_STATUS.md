@@ -62,6 +62,13 @@ Evidence paths are under `output/01-backpropagation/` and `output/02-attention/`
 - `armLimited` counts are high (the limiter actively clamps). Poses are clamped, not authored to be in range.
 
 ## Evidence log
+### Differentiate Me (04-differenciate) v2 owner notes (2026-12-16, branch production/differentiate-me; SEOL + BOMI)
+- Seven owner notes implemented (table in docs/DIFFERENTIATE_DIRECTION.md §owner notes v2): romance pass, 45° `slope` arm poses on "기울기", product-rule front/back cuts, chain-rule back hug (`hug`/`held`), walkable function ridge with the changing hand-line slope (`reachTo`, ground `ridge`), sunset classroom set with a live chalkboard (`dv_class`), `academy` uniform, clean winks (`wink`/`winkL`, Close_L/R only) + `flirt`/`giggle`.
+- Stills (V): landscape 1280×720 / 1920×1080 at 26 times (qa/v7) plus fix rounds; portrait 720×1280 at 14 times (qa/v9p). Winks checked on a frontal inspection camera: one eye closes cleanly, the other stays open (V). The first wink close-ups were shot from the inside angle, so the open eye was hidden behind the partner; re-angled to az ±40 (V).
+- Q1: full scans in both aspects after v2 (7 frames each): 13.6 (2 px, level camera), 30.27 (10–14 px, uniform hem on the first hug frame, level camera): accepted, nothing readable. 42.1–43.6 (up to 181 px) on the ridge walk: the stair-lift step plus a side-on walk raised BOMI's skirt; fixed (normal steps, three-quarter walk); per-frame rescan of 41.2–44.2 in both aspects: 0 frames (V).
+- QA line: maxElbowFlex 124, shoulderBehind 0.
+- Math: `check_deriv_math.py` 28/28.
+- 4K masters: rendering (render_full.sh / render_shorts.sh).
 ### 삼각함수 "UP & DOWN" (04-sincos) v2 owner notes (2026-12-16, branch production/sincos-updown)
 - **Study-first cards (owner note 1):** every math card has `fit: "center"`. `drawTrigCards` scales it to a centred box (landscape 70% W × 60% H, portrait 92% W × 42% H, at most 2.4×/2.6×) above the subtitle band, with a darker glass background (0.84). The sin²+cos²=1 board (`center: true` insert) is enlarged and centred, without background blur. Cards may cover the members by owner direction. Stills (V): landscape 1920×1080 at 1.5/4.5/7.5/10.5/12.3/15/17.5/18.8/21/24/26.5/30/33/35.5; portrait 1080×1920 at 12 of those times. Every card is centred and legible, and none overlaps the subtitles.
 - **Notation subtitles (owner note 2):** `translations.json` has a per-line `display` (30°, √3, sin, ÷, ², 2로); `build.py` writes it to `ko_display` and the SRTs; `drawSubtitle` prefers `ko_display`; the English line uses the same notation. A line identical in both languages is shown once. Glyphs √ ² ° ÷ render in Pretendard (V, stills). Other songs have no `display`, so they keep the verbatim lyric.

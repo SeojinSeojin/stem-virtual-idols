@@ -1,7 +1,20 @@
 # Differentiate Me (미분계수): direction, storyboard and lyric timing
 
-Song `songs/04-differenciate` (60.0 s, 89.1 BPM; original `미분계수.mp3` kept byte-identical as `audio.mp3`). Cast: SEOL + BOMI only, latest approved looks, one outfit (`stage_dress`). Generator: `src/storyboard/deriv.py`; renderer: `src/web/src/props_deriv.js` (world `deriv`), `hud_deriv.js` (cards), duet moves in `choreo.js`.
+Song `songs/04-differenciate` (60.0 s, 89.1 BPM; original `미분계수.mp3` kept byte-identical as `audio.mp3`). Cast: SEOL + BOMI only, latest approved looks; `stage_dress` and the `academy` school uniform (owner v2). Generator: `src/storyboard/deriv.py`; renderer: `src/web/src/props_deriv.js` (world `deriv`), `hud_deriv.js` (cards), duet moves in `choreo.js`.
 Owner brief 2026-12-16 ("STEM POP — DIFFERENTIATE ME"): teach the derivative while showing an intimate, soft, increasingly romantic duet (subtle, never explicit).
+
+**Owner notes v2 (2026-12-16, mid-production; all implemented, rendered and inspected):**
+
+| note | where | how |
+|---|---|---|
+| "더 romantic한 분위기" | everywhere | warmer glow and more petals/motes in every mood; letterboxed a cappella holds; fingers almost touch on the stairs (40.54 "거리") |
+| "기울기" → arms held diagonally | 7.88 (hook), 43.90 (final hook) | `slope` move: both arms on one 45° line (slope tan 45° = 1 = f′(0)); at 43.90 their inner hands join and the line runs along the gold tangent beam. "기울기는 영" (36.86): both hands held level (slope 0) |
+| 곱의 미분: fast front/back cuts | 26.68–30.26 | a cut on every 앞 (front close-up) and 뒤 (camera behind them, az 180): 27.38 / 28.20 / 29.16 / 29.60 |
+| chain rule: back hug, "inside the function" | 30.26–33.88 | BOMI (outer f) back-hugs SEOL (inner g), arms around her waist, cheek at her shoulder (`hug` + `held` moves); f(g(x)) card |
+| standing on the function, the hand line's slope changing as they close in | 41.26–45.10 | walkable ridge y = 0.63·f((x − 0.3)/1.4) on the final stage; SEOL at P, BOMI walks up from Q; the light line between their hands is the secant (its slope is 0.45 × the true secant slope, 0.066 → 0.422 → 0.450, checked), and the card shows the true number; hands join at 43.90 |
+| big blackboard explanation in the final instrumental | 52.45–60 | sunset classroom; the real chalkboard writes the one-page summary line by line (definition, 순간의 변화율 = 접선의 기울기, power, product, chain, f′(c) = 0) with the secant → tangent graph; vertical adds the same summary as a large top card |
+| more varied sets, school uniform a few times | 16.28–19.96, 52.45–60 | new `dv_class` set (sunset classroom with a live chalkboard); `academy` uniform (opaque tights) for the classroom lesson, the stairs and hall (16.28–37.38) and the outro |
+| winks, shyness, flirting in face-to-face close-ups | 45.10–48.30, end | SEOL `flirt` → `wink` → shy look-away; BOMI `flutter` → `flirt` → `winkL` → `giggle`; BOMI winks to the lens at the end. New clean wink: one eye on its own Close shape with its smile arc removed (PRODUCTION_BIBLE supersession log) |
 
 ## 1. Treatment
 
@@ -12,7 +25,7 @@ Owner brief 2026-12-16 ("STEM POP — DIFFERENTIATE ME"): teach the derivative w
 - Acting: SEOL averts her eyes first in the hook and looks back on "순간까지"; BOMI smiles, hesitates (hand to her heart) and leans in. In the final hook SEOL no longer looks away. Faces: `bashful`, `tender`, `longing`, `breath`, `flutter` (new in face.js) plus the library.
 - Stairs (Stairway of Slope): the staircase profile is itself a slope (the glowing `stairline` runs through the nosings). BOMI below looking up, SEOL above looking down. The two stand one step apart for the touch and the hand-hold: adjacent treads (0.46 m) left their hands no room except against each other's bodies, which read wrongly.
 - **Card placement decision.** Unlike the UP & DOWN study-first exception (PRODUCTION_BIBLE §18), this brief puts facial acting first, so cards are large but sit **beside** faces on close-ups and are centred only on graph or explanation shots (avg, final). Every formula stays on screen at least a full lyric line.
-- Wardrobe: `stage_dress` throughout (BOMI rose/cream, SEOL cobalt/sky/periwinkle; white, blush, powder blue and silver as briefed; knee length; Q1 verified). No outfit change, so nothing competes with the relationship.
+- Wardrobe (owner v2): `stage_dress` for the hook, garden, ridge and face-to-face (BOMI rose/cream, SEOL cobalt/sky/periwinkle; knee length); `academy` uniform 16.28–37.38 and 52.45–end (changes on cuts at 16.28, 37.38, 52.45). Both Q1 verified.
 
 ## 2. Measured timeline (`songs/04-differenciate/events.json`)
 
@@ -31,13 +44,13 @@ Owner brief 2026-12-16 ("STEM POP — DIFFERENTIATE ME"): teach the derivative w
 | # | time | set | beat | math on screen |
 |---|---|---|---|---|
 | A | 0–16.28 | Twilight Graph Terrace | ECU/CU glances, wide with a member under each point, BOMI steps closer, SEOL looks away and back, hand to heart in the hush | two points + secant over them; cards `reveal` (Δx → 0: 할선 → 접선), `inst` (f′(a) = 순간의 변화율) |
-| B | 16.28–19.96 | Limit Garden | BOMI shows Δy (hands stacked), SEOL Δx (hands apart); apart, looking at each other across the secant | rise/run legs; `ratio`, `avg` ((f(b) − f(a))/(b − a)) |
+| B | 16.28–19.96 | Sunset Classroom (uniform) | BOMI shows Δy (hands stacked), SEOL Δx (hands apart) in front of the chalkboard | the board writes `ratio` then `avg` ((f(b) − f(a))/(b − a)); HUD cards only in vertical |
 | C/D | 19.96–24.92 | Stairway of Slope | BOMI climbs toward SEOL; SEOL steps down; fingertips touch on "미분계수" (light thread, spark) | `limit` live readout Δx → 0, slope → 1, then f′(a) = lim Δy/Δx, "미분계수" |
-| E | 24.92–33.88 | Glass Calculus Hall | shoulder to shoulder; one gestures, the other watches her | `power` ((xⁿ)′ = n xⁿ⁻¹, (x³)′ = 3x²), `product` (f/g panels join on "더하기"), `chain` (nested frames outer/inner) |
-| E2 | 33.88–37.38 | Limit Garden | BOMI turns to SEOL; the a cappella stop is a still two-shot of eye contact | horizontal tangent at the interior max; `ext` (f′(c) = 0) |
-| F | 37.38–41.26 | Stairway of Slope | SEOL comes down two steps and takes BOMI's hand | stairline |
-| F2 | 41.26–52.45 | Final Tangent Stage | hand in hand under the curve, BOMI turns to SEOL; they face each other holding both hands, faces close; still in the second stop | hero secant rotates into the tangent as Q merges into P at "기울기" (43.90); `sectan` (할선 기울기 → 접선 기울기 f′(0) = 1); tangent beam |
-| G | 52.45–60.0 | Final Tangent Stage | wide hand in hand, look at each other, then to the lens; end title; fade from 59.45 | `final` f′(a) = lim_{h→0} (f(a+h) − f(a))/h = 순간의 변화율 |
+| E | 24.92–33.88 | Glass Calculus Hall | shoulder to shoulder; product rule cut front/back on 앞/뒤 with a hand brush; chain rule back hug | `power` ((xⁿ)′ = n xⁿ⁻¹, (x³)′ = 3x²), `product` (f/g panels join on "더하기"), `chain` (nested frames outer/inner) |
+| E2 | 33.88–37.38 | Limit Garden | BOMI turns to SEOL; the a cappella stop is a letterboxed two-shot, both hands held level (slope 0) | horizontal tangent at the interior max; `ext` (f′(c) = 0) |
+| F | 37.38–41.26 | Stairway of Slope | SEOL comes down; their fingers almost touch on "거리" | stairline, light thread |
+| F2 | 41.26–52.45 | Final Tangent Stage | ridge walk: BOMI walks up the curve to SEOL, hands reaching, the hand line steepening; joined-hands slope pose on "기울기"; face-to-face close-ups with winks, flirting, shyness; still in the second stop | hero secant rotates into the tangent as Q merges into P at "기울기" (43.90); `sectan` (할선 기울기 → 접선 기울기 f′(0) = 1); tangent beam |
+| G | 52.45–60.0 | Sunset Classroom (uniform) | hand in hand watching the board fill; close two-shot, BOMI winks to the lens; end title; fade from 59.45 | chalkboard summary (6 lines + graph) |
 
 ## 4. Lyric timing (`songs/04-differenciate/alignment.json`; 16/16 lines, 0 flagged)
 
@@ -62,11 +75,11 @@ Owner brief 2026-12-16 ("STEM POP — DIFFERENTIATE ME"): teach the derivative w
 
 ## 5. Shot list
 
-41 shots (`songs/04-differenciate/storyboard.json`). Share of the running time: close-ups and extreme close-ups 45.5%, bust 11.7%, paired medium 29.7%, full/environment/graph 13.2% (brief target 45 / 25 / 20 / 10: the paired-medium share is higher because the intimate two-shots carry the story and most of them are framed chest-up). Head shots at eye level or slightly above; body shots el ≥ 4°; on the stairs the camera floor clamp lifts the camera near the upper girl, which becomes the motivated "looking down at BOMI" angle. No shake beyond the library's breathing amount, no hyperactive dance: weight shifts, steps on the beat, gestures.
+45 shots (`songs/04-differenciate/storyboard.json`). Share of the running time: close-ups and extreme close-ups 43.9%, bust 4.8%, paired medium 34.5%, full/environment/graph 16.8% (brief target 45 / 25 / 20 / 10: the owner's v2 scenes (hug, ridge walk, front/back cuts, blackboard) are two-shots or wides by nature, so pair and full rose at the expense of bust). Head shots at eye level or slightly above; body shots el ≥ 4°; on the stairs the camera floor clamp lifts the camera near the upper girl, which becomes the motivated "looking down at BOMI" angle. No shake beyond the library's breathing amount, no hyperactive dance: weight shifts, steps on the beat, gestures.
 
 ## 6. Math checklist (full list: `output/04-differenciate/math_checklist.md`, `src/storyboard/check_deriv_math.py`)
 
-25/25 pass, including: f′ = 1 − x²; secant slope 1 − Δx²/3 and its limit 1 = f′(0); every printed limit-card pair (Δx = 0.01 … 1.60) satisfies the formula for the printed Δx (a rounding mismatch, 0.181 vs 0.178 at Δx 1.57, was found and fixed in hud_deriv.js); critical points ±1, max at 1 interior and differentiable; power, product and chain rules (sympy, symbolic f and g); the closing definition; subtitle notation (xⁿ⁻¹ means exponent n − 1).
+28/28 pass, including the body-drawn slopes (45° arms = slope 1 = f′(0); level hands = slope 0 = f′(1); ridge hand line steepens monotonically to 0.45 × f′(0)), and: f′ = 1 − x²; secant slope 1 − Δx²/3 and its limit 1 = f′(0); every printed limit-card pair (Δx = 0.01 … 1.60) satisfies the formula for the printed Δx (a rounding mismatch, 0.181 vs 0.178 at Δx 1.57, was found and fixed in hud_deriv.js); critical points ±1, max at 1 interior and differentiable; power, product and chain rules (sympy, symbolic f and g); the closing definition; subtitle notation (xⁿ⁻¹ means exponent n − 1).
 
 ## 7. Deliverables
 
