@@ -559,6 +559,46 @@
           2
         ]
       ]
+    },
+    {
+      "id": "sincos-mv",
+      "song": "04-sincos",
+      "kind": "mv",
+      "version": 1,
+      "release": "sincos-v2-0e27f7b",
+      "asset": "04-sincos-v2-full-3840x2160.mp4",
+      "sha256": "583a568a603c99094f61883af6c6cae4669fbe820f9c2609f8ad3e3db0ccb927",
+      "resolution": [
+        3840,
+        2160
+      ],
+      "caption_srt": {
+        "original": {
+          "path": "songs/04-sincos/captions/sincos-full.ko.srt",
+          "sha256": "62d76a3871666abaeb483489d7c9d39d05ecc4976e4cb293be29c87f1bcb843d"
+        },
+        "english": {
+          "path": "songs/04-sincos/captions/sincos-full.en.srt",
+          "sha256": "3531e774482ba6bcb53d5053e6986aa8b520f49429786e7a76f88d018aa70559"
+        }
+      },
+      "frames": [
+        [
+          18.9,
+          "left",
+          4
+        ],
+        [
+          12.6,
+          "left",
+          3
+        ],
+        [
+          24.9,
+          "left",
+          2
+        ]
+      ]
     }
   ],
   "launch_slots": {
