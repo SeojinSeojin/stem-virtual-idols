@@ -1,3 +1,4 @@
+import { reviewSet, reviewHUD } from './git_review.js';
 // STEM POP renderer: deterministic, frame-addressed. Driven by scripts/render.mjs via window.STEM.
 import * as THREE from 'three';
 import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
@@ -147,6 +148,7 @@ async function init(cfg) {
   S.songWorld.topMin = S.cfg.short ? 0.128 : 0;   // Shorts header occupies the top ~10.5% (drawn below)
   S.grounds.sw = (x, z) => S.songWorld.groundAt(x, z);
   S.grounds.stairs = (x, z) => S.songWorld.stairsAt(x, z);   // set-independent staircase height (Differentiate Me)
+  if (S.sb.song === "05-git-review") S.grounds.reviewStep = x => x < 0 ? .18 : 0;
   S.grounds.ridge = (x, z) => S.songWorld.ridgeAt(x, z);   // walkable curve on the final stage (Differentiate Me)
   // cast
   // cast + wardrobe: one Idol per (member, outfit) with identical choreography; dressAt(t) shows the active
@@ -577,6 +579,7 @@ function composite(t, info) {
   const vg = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.35, W / 2, H / 2, Math.max(W, H) * 0.75);
   vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(4,2,14,0.55)');
   ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+  if (S.sb.song === "05-git-review") reviewHUD(S,t);
   if (S.sb.song === '05-git-preview') {
     ctx.save();
     ctx.scale(W / 960, H / 540);
@@ -713,6 +716,7 @@ async function frame(t, opts = {}) {
   // meeting points, head turns) would read her previous-frame bones; a near-zero-dt pass first puts everyone in place
   if (S.camShot && t - S.camShot.t0 < 0.05) poseAll(t, 1e-4);
   poseAll(t, dt);
+  if (S.sb.song === "05-git-review") reviewSet(S,t);
   // first frames of a shot: the camera above used the previous frame's poses; after a cut (performers teleported,
   // new set) that aims it at stale positions for one frame, so frame it again from the fresh poses
   if (S.camShot && t - S.camShot.t0 < 0.1) { for (const idol of Object.values(S.idols)) idol.root.updateMatrixWorld(true); shotCamera(S.camShot, t); }
