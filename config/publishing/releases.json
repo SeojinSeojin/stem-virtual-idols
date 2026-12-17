@@ -599,6 +599,161 @@
           2
         ]
       ]
+    },
+    {
+      "id": "sincos-full",
+      "song": "04-sincos",
+      "kind": "short",
+      "version": 1,
+      "release": "sincos-v2-0e27f7b",
+      "asset": "04-sincos-v2-sincos-full-2160x3840.mp4",
+      "sha256": "35662c78c342fd4146a799ebc9eb8258a52bda29651da3fa411f1abc2e3a14c0",
+      "resolution": [
+        2160,
+        3840
+      ],
+      "caption_srt": {
+        "original": {
+          "path": "songs/04-sincos/captions/sincos-full.ko.srt",
+          "sha256": "62d76a3871666abaeb483489d7c9d39d05ecc4976e4cb293be29c87f1bcb843d"
+        },
+        "english": {
+          "path": "songs/04-sincos/captions/sincos-full.en.srt",
+          "sha256": "3531e774482ba6bcb53d5053e6986aa8b520f49429786e7a76f88d018aa70559"
+        }
+      },
+      "frames": [
+        [
+          12.6,
+          "left",
+          4
+        ],
+        [
+          18.9,
+          "left",
+          3
+        ],
+        [
+          24.9,
+          "left",
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sincos-definitions",
+      "song": "04-sincos",
+      "kind": "short",
+      "version": 1,
+      "release": "sincos-v2-0e27f7b",
+      "asset": "04-sincos-v2-sincos-definitions-2160x3840.mp4",
+      "sha256": "c1099d3afb951ee0acb13db7abc64a8cb95998387f074aa6fc5791aaa3d9ffc7",
+      "resolution": [
+        2160,
+        3840
+      ],
+      "caption_srt": {
+        "original": {
+          "path": "songs/04-sincos/captions/sincos-definitions.ko.srt",
+          "sha256": "c7cb10297fc79ecda7ce8bfe2cfb786b0dc97ed9695bb8aa544a14000e743445"
+        },
+        "english": {
+          "path": "songs/04-sincos/captions/sincos-definitions.en.srt",
+          "sha256": "d62657e2d008d47d30b2f5265eb39b988dff7f11c05c0dea99605b19b6655cb5"
+        }
+      },
+      "frames": [
+        [
+          12.6,
+          "left",
+          4
+        ],
+        [
+          18.9,
+          "left",
+          3
+        ]
+      ]
+    },
+    {
+      "id": "sincos-special-angles",
+      "song": "04-sincos",
+      "kind": "short",
+      "version": 1,
+      "release": "sincos-v2-0e27f7b",
+      "asset": "04-sincos-v2-sincos-special-angles-2160x3840.mp4",
+      "sha256": "0d8b9925b9ff348bfdc64c4e59c3454a45b9dd2f470c1f096cddb0dd1e4fbb9a",
+      "resolution": [
+        2160,
+        3840
+      ],
+      "caption_srt": {
+        "original": {
+          "path": "songs/04-sincos/captions/sincos-special-angles.ko.srt",
+          "sha256": "a5ec323805c32c5c7c29d2f57a76f2dc1ec3bb6dedf05767b9da93346d60fd23"
+        },
+        "english": {
+          "path": "songs/04-sincos/captions/sincos-special-angles.en.srt",
+          "sha256": "bd2d08265b641f93ea09daa634c20fa95a671dd51019b49e1e8b0d75824b3bde"
+        }
+      },
+      "frames": [
+        [
+          5.96,
+          "left",
+          4
+        ],
+        [
+          11.96,
+          "left",
+          3
+        ],
+        [
+          13.86,
+          "left",
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sincos-updown",
+      "song": "04-sincos",
+      "kind": "short",
+      "version": 1,
+      "release": "sincos-v2-0e27f7b",
+      "asset": "04-sincos-v2-sincos-updown-2160x3840.mp4",
+      "sha256": "a452ed602983762b1ddad4ee9692277860dd279ebeab58d76a0461efa9275e63",
+      "resolution": [
+        2160,
+        3840
+      ],
+      "caption_srt": {
+        "original": {
+          "path": "songs/04-sincos/captions/sincos-updown.ko.srt",
+          "sha256": "3921fb9060b78207a68482706ae1c40802a99f77949a6e253c490ab69e3722f2"
+        },
+        "english": {
+          "path": "songs/04-sincos/captions/sincos-updown.en.srt",
+          "sha256": "0458819f73a91cf92c137673515d2f453e04372d8671cdbc72c243387359f50d"
+        }
+      },
+      "frames": [
+        [
+          16.2,
+          "left",
+          4
+        ],
+        [
+          15.92,
+          "left",
+          3
+        ],
+        [
+          5.3,
+          "left",
+          2
+        ]
+      ]
     }
   ],
   "launch_slots": {
