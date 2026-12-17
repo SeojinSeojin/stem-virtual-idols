@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:03,920
+PV = nRT
+
+2
+00:00:04,160 --> 00:00:07,000
+Pressure, volume, moles, absolute temperature T
+
+3
+00:00:07,140 --> 00:00:09,820
+Boyle: multiply. Charles: divide
+
+4
+00:00:09,940 --> 00:00:14,060
+Remember which conditions stay fixed

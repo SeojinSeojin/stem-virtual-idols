@@ -535,5 +535,124 @@
     ],
     "thumbnail": "PV = nRT",
     "title": "Ideal Gas Law PV = nRT in 1 Minute | Boyle's, Charles's & Avogadro's Laws #Shorts"
+  },
+  "under-pressure-pvnrt-opening": {
+    "accent": "#ffe14d",
+    "description": "Part 1 of UNDER PRESSURE: YUL and HAEON sing the ideal gas law PV = nRT, name each symbol (pressure, volume, moles, absolute temperature) and show Boyle's law (fixed T, PV constant) and Charles's law (fixed P, V/T constant).\n\nFull 1-minute Short: https://youtu.be/yQVavUS1PGU\nFull music video: https://youtu.be/OzfLQWDBtzU",
+    "hashtags": [
+      "#이상기체방정식",
+      "#PVnRT",
+      "#보일법칙",
+      "#샤를법칙",
+      "#STEMPOP",
+      "#Shorts"
+    ],
+    "keywords": [
+      "이상기체방정식",
+      "PV=nRT",
+      "PV = nRT",
+      "보일 법칙",
+      "샤를 법칙",
+      "기체 법칙",
+      "절대온도",
+      "몰수",
+      "중학교 과학",
+      "과학 노래",
+      "공식 암기송",
+      "ideal gas law",
+      "Boyle's law",
+      "Charles's law",
+      "K-pop study song"
+    ],
+    "ko": {
+      "title": "PV=nRT 13초 암기 | 기호 뜻 + 보일·샤를 법칙 #Shorts",
+      "description": "UNDER PRESSURE 1편: PV=nRT의 P, V, n, R, T가 무슨 뜻인지, 그리고 보일 법칙(온도 고정, PV 일정)과 샤를 법칙(압력 고정, V/T 일정)까지 13초 만에!\n\n1분 전체 Shorts: https://youtu.be/yQVavUS1PGU\n전체 뮤직비디오: https://youtu.be/OzfLQWDBtzU\n\n출연: 율(YUL), 해온(HAEON)\n음악: STEM POP (Suno AI) | 3D 애니메이션: Three.js / VRM\n\n#이상기체방정식 #PVnRT #보일법칙 #샤를법칙 #STEMPOP #Shorts"
+    },
+    "made_for_kids": false,
+    "members": [
+      "YUL",
+      "HAEON"
+    ],
+    "thumbnail": "PV = nRT",
+    "title": "PV = nRT in 13 Seconds | What P, V, n, R, T Mean + Boyle's & Charles's Laws #Shorts"
+  },
+  "under-pressure-pvnrt-rap": {
+    "accent": "#ffe14d",
+    "description": "Part 2 of UNDER PRESSURE: the formula rap. Q = mcΔT, W = PΔV at constant pressure, the first law ΔU = Q − W, and its special cases: isothermal ideal gas ΔU = 0, isochoric W = 0, adiabatic Q = 0, so adiabatic expansion cools the gas.\n\nFull 1-minute Short: https://youtu.be/yQVavUS1PGU\nFull music video: https://youtu.be/OzfLQWDBtzU",
+    "hashtags": [
+      "#열역학제1법칙",
+      "#PVnRT",
+      "#과학송",
+      "#STEMPOP",
+      "#Shorts"
+    ],
+    "keywords": [
+      "열역학 제1법칙",
+      "ΔU = Q - W",
+      "내부 에너지",
+      "등온 과정",
+      "등적 과정",
+      "단열 과정",
+      "단열 팽창",
+      "Q=mcΔT",
+      "W=PΔV",
+      "고등학교 물리",
+      "과학 랩",
+      "first law of thermodynamics",
+      "isothermal",
+      "adiabatic",
+      "K-pop study song"
+    ],
+    "ko": {
+      "title": "ΔU = Q − W 열역학 제1법칙 랩 | 등온·등적·단열 13초 정리 #Shorts",
+      "description": "UNDER PRESSURE 2편, 공식 랩! Q = mcΔT, 등압에서 W = PΔV, 열역학 제1법칙 ΔU = Q − W. 등온이면 ΔU = 0, 등적이면 W = 0, 단열이면 Q = 0, 단열 팽창하면 온도는 아래로!\n\n1분 전체 Shorts: https://youtu.be/yQVavUS1PGU\n전체 뮤직비디오: https://youtu.be/OzfLQWDBtzU\n\n출연: 율(YUL), 해온(HAEON)\n음악: STEM POP (Suno AI) | 3D 애니메이션: Three.js / VRM\n\n#열역학제1법칙 #PVnRT #과학송 #STEMPOP #Shorts"
+    },
+    "made_for_kids": false,
+    "members": [
+      "YUL",
+      "HAEON"
+    ],
+    "thumbnail": "ΔU = Q − W",
+    "title": "ΔU = Q − W Rap | First Law of Thermodynamics: Isothermal, Isochoric, Adiabatic #Shorts"
+  },
+  "under-pressure-pvnrt-finale": {
+    "accent": "#ffe14d",
+    "description": "Part 3 of UNDER PRESSURE: the final PV = nRT chant. Boyle's law multiplies (PV constant), Charles's law divides (V/T constant): remember which conditions stay fixed. Ends on a one-screen summary of every gas law in the song.\n\nFull 1-minute Short: https://youtu.be/yQVavUS1PGU\nFull music video: https://youtu.be/OzfLQWDBtzU",
+    "hashtags": [
+      "#이상기체방정식",
+      "#PVnRT",
+      "#보일법칙",
+      "#샤를법칙",
+      "#STEMPOP",
+      "#Shorts"
+    ],
+    "keywords": [
+      "이상기체방정식",
+      "PV=nRT",
+      "PV = nRT",
+      "보일 법칙",
+      "샤를 법칙",
+      "기체 법칙 정리",
+      "공식 암기",
+      "중학교 과학",
+      "과학 노래",
+      "공식 암기송",
+      "ideal gas law",
+      "Boyle's law",
+      "Charles's law",
+      "gas laws summary",
+      "K-pop study song"
+    ],
+    "ko": {
+      "title": "보일은 곱하고, 샤를은 나눠 | PV=nRT 15초 암기법 #Shorts",
+      "description": "UNDER PRESSURE 3편, 마지막 PV=nRT! 보일은 곱하고(PV 일정), 샤를은 나눠(V/T 일정). 고정된 조건부터 기억해 둬! 마지막엔 기체 법칙 한 장 정리까지.\n\n1분 전체 Shorts: https://youtu.be/yQVavUS1PGU\n전체 뮤직비디오: https://youtu.be/OzfLQWDBtzU\n\n출연: 율(YUL), 해온(HAEON)\n음악: STEM POP (Suno AI) | 3D 애니메이션: Three.js / VRM\n\n#이상기체방정식 #PVnRT #보일법칙 #샤를법칙 #STEMPOP #Shorts"
+    },
+    "made_for_kids": false,
+    "members": [
+      "YUL",
+      "HAEON"
+    ],
+    "thumbnail": "PV = nRT",
+    "title": "Boyle Multiplies, Charles Divides | PV = nRT Memory Trick in 15 Seconds #Shorts"
   }
 }

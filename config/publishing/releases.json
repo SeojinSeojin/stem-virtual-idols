@@ -559,6 +559,133 @@
           2
         ]
       ]
+    },
+    {
+      "id": "under-pressure-pvnrt-opening",
+      "song": "03-pvnrt",
+      "kind": "short",
+      "version": 1,
+      "release": "under-pressure-pvnrt-parts-004d868",
+      "asset": "under-pressure.opening.mp4",
+      "sha256": "d23238059f7bb743e42a12a2e5149a4ca1800dfd450dab9a13fc03d8aac8899a",
+      "resolution": [
+        2160,
+        3840
+      ],
+      "window": [
+        0,
+        12.9
+      ],
+      "caption_srt": {
+        "original": {
+          "path": "songs/03-pvnrt/subtitles-ko.opening.srt",
+          "sha256": "d999fdea0afc9d2dc6e813caac3cc8e5b7c1f242d74ff1db3a8d29ea120aaadf"
+        },
+        "english": {
+          "path": "songs/03-pvnrt/subtitles-en.opening.srt",
+          "sha256": "ea2a63eb8674f5d90f443b4ec32a6aac45a7faad7d2a48d0b8dc4be0a9b0077c"
+        }
+      },
+      "frames": [
+        [
+          4.6,
+          "left",
+          4
+        ],
+        [
+          8.0,
+          "left",
+          3
+        ],
+        [
+          2.5,
+          "left",
+          2
+        ]
+      ]
+    },
+    {
+      "id": "under-pressure-pvnrt-rap",
+      "song": "03-pvnrt",
+      "kind": "short",
+      "version": 1,
+      "release": "under-pressure-pvnrt-parts-004d868",
+      "asset": "under-pressure.rap.mp4",
+      "sha256": "a84a050286d1a8865d837dfdf6b64b6914ce168601ba103cd0238a2e4015b134",
+      "resolution": [
+        2160,
+        3840
+      ],
+      "window": [
+        28.933,
+        41.9
+      ],
+      "caption_srt": {
+        "original": {
+          "path": "songs/03-pvnrt/subtitles-ko.rap.srt",
+          "sha256": "5c082b8833c679aef524297248f41b42aef3d7484d0d53fbdb1a14ecd8e1f7aa"
+        },
+        "english": {
+          "path": "songs/03-pvnrt/subtitles-en.rap.srt",
+          "sha256": "7ed91060336d4289f149821ab2d40f4246cff70032279ac79c483af14f96897d"
+        }
+      },
+      "frames": [
+        [
+          4.067,
+          "left",
+          4
+        ],
+        [
+          8.067,
+          "left",
+          3
+        ],
+        [
+          1.067,
+          "left",
+          2
+        ]
+      ]
+    },
+    {
+      "id": "under-pressure-pvnrt-finale",
+      "song": "03-pvnrt",
+      "kind": "short",
+      "version": 1,
+      "release": "under-pressure-pvnrt-parts-004d868",
+      "asset": "under-pressure.finale.mp4",
+      "sha256": "2a016acb6c04f44bb88ab2ba561cc9348c57874ab2a50241e6c801aee0bb58c8",
+      "resolution": [
+        2160,
+        3840
+      ],
+      "window": [
+        41.9,
+        57.2
+      ],
+      "caption_srt": {
+        "original": {
+          "path": "songs/03-pvnrt/subtitles-ko.finale.srt",
+          "sha256": "e43cd4d3a952a495d8c217d01d9396871dc571aa8d6a1f5f8bd4076b7a9543cc"
+        },
+        "english": {
+          "path": "songs/03-pvnrt/subtitles-en.finale.srt",
+          "sha256": "f45d02dc775e0e9e0c84386bbf63c3ae86fc6b39df58f817608b13f0c870281b"
+        }
+      },
+      "frames": [
+        [
+          6.5,
+          "left",
+          4
+        ],
+        [
+          4.6,
+          "left",
+          3
+        ]
+      ]
     }
   ],
   "launch_slots": {

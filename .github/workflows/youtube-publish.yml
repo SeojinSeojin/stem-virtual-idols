@@ -37,9 +37,9 @@ jobs:
   publish:
     if: >-
       github.event_name == 'workflow_dispatch' &&
-      github.ref == 'refs/heads/upload/under-pressure-short-20261216' &&
+      github.ref == 'refs/heads/upload/under-pressure-parts-20261216' &&
       (inputs.mode == 'publish-now' || inputs.mode == 'dry-run') &&
-      (inputs.video_id == 'under-pressure-pvnrt' || inputs.video_id == 'under-pressure-pvnrt-short')
+      (inputs.video_id == 'under-pressure-pvnrt-opening' || inputs.video_id == 'under-pressure-pvnrt-rap' || inputs.video_id == 'under-pressure-pvnrt-finale')
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
