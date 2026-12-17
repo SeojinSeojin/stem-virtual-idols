@@ -1,0 +1,25 @@
+[Hook - catchy melodic duet]
+Git은 내 코드의 history
+GitHub, 함께 만드는 story
+Clone으로 복제, branch로 나눠
+Add로 stage, commit은 snapshot
+
+[Verse - groovy rhythmic rap]
+Push로 올려, fetch로 받아
+Pull은 받아 내 브랜치에 합쳐
+Pull request, 리뷰를 받고
+Conflict는 풀고 main으로
+
+[Merge Rap - tight rhythmic delivery]
+Merge commit, 두 이력을 이어
+Squash, 여러 커밋을 하나로
+Rebase, main 위에 다시 쌓아
+다시 쓴 커밋은 새로운 hash
+
+[Final Hook - lifted melodic harmonies]
+Issue로 할 일, Actions로 test
+Worktree로 작업 공간을 나눠
+Revert, 취소도 새 commit으로
+GitHub, 함께 완성하는 story
+
+[End]
