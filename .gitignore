@@ -55,7 +55,8 @@ dist/
 .cache/
 backups/
 output/**/chunks_*/
-.claude/skills/
+.claude/skills/*
+!.claude/skills/idol-motion/
 .agents/
 # BOMI pipeline experiment: binaries stay out of Git (backed up to the private artifacts repo)
 output/experiments/**/*.vrm

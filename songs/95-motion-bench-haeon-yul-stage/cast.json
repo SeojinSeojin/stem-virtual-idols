@@ -1,0 +1,19 @@
+{
+ "song": "95-motion-bench-haeon-yul-stage",
+ "mode": "duo",
+ "members": [
+  "haeon",
+  "yul"
+ ],
+ "center": "haeon",
+ "parts": {
+  "default": "haeon"
+ },
+ "wardrobe": {
+  "default": {
+   "haeon": "stage",
+   "yul": "casual"
+  },
+  "note": "school uniforms suit the shy duet acting"
+ }
+}

@@ -16,6 +16,7 @@ main() {
   (cd src/web && node build.mjs) </dev/null
   scripts/build_wardrobe.sh --if-missing </dev/null
   ensure_wav "$SONG"
+  motion_gate "$SONG"
   # chunks are keyed by the exact build + storyboard + captions + assets, so a changed build never reuses stale chunks
   local KEY CDIR DUR T0 T1 N
   export STEM_QUALITY="${STEM_QUALITY:-hq}"

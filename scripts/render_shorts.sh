@@ -19,6 +19,7 @@ main() {
   local SONG="${1:-01-backpropagation}" W="${2:-2160}" H="${3:-3840}"
   cd "$ROOT"
   ensure_wav "$SONG"
+  motion_gate "$SONG"
   (cd src/web && node build.mjs) </dev/null
   scripts/build_wardrobe.sh --if-missing </dev/null
   local HL="${HIGHLIGHTS:-songs/$SONG/highlights.json}" DEST="${OUTDIR:-output/$SONG}"
