@@ -71,3 +71,11 @@ The original cache key is e872356ebaf8. In a fresh checkout module resolution or
 ## Direct evidence
 
 The canonical media manifest contains the source and output hashes, frame counts, codec tags, decoded audio comparison, and per-asset private links. For an interrupted run before the manifest exists, query the private GitHub release API for individual SHA-256 digests. Do not confuse a low-resolution fit, coverage check or benchmark with a master.
+
+## Evidence and tests
+
+- Git 2.43.0 generated the tested fixture twice from empty temporary repositories. The generator compares all recorded states before writing.
+- Run bash productions/commit/seek.sh to compare actual GPU stills before and after seeking. State and draw commands must match exactly. Full pictures include hair springs and antialiased transparency and can vary slightly.
+- Run .venv/bin/python productions/commit/frames.py after the master jobs. This decodes every video frame and compares a 160×90 or 90×160 luma reduction against the matching preview. It also records dark frames and chunk-entry differences. It cannot replace artistic viewing.
+- The cache key uses the web bundle including source maps. To restore the matching bundle, download render-pack.tar from the private release, compare its SHA-256 to the release API, extract it in a scratch directory, and copy only src/web/dist/bundle.js into the clean checkout. The master command does not rebuild that bundle.
+- SHA256SUMS is relative to a flat download directory. The render-pack and delivery manifest have their own release digests. The only delivery SRT files are commit-ko.srt and commit-en.srt.
