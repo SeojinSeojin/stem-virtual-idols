@@ -62,6 +62,14 @@ Evidence paths are under `output/01-backpropagation/` and `output/02-attention/`
 - `armLimited` counts are high (the limiter actively clamps). Poses are clamped, not authored to be in range.
 
 ## Evidence log
+### Differentiate Me (04-differenciate) revived, verified and PUBLISHED (2026-12-17, owner: "upload youtube shortses and horizontal video")
+- Fresh-machine restore: `SKIP_SYSTEM=1 scripts/setup.sh`, `scripts/download_assets.sh`, `scripts/restore_release.sh` (checksums OK), then `output/04-differenciate/cues.json` rebuilt with `src/captions/build.py` (the regenerated SRTs are byte-identical to the committed ones).
+- Final-version check (V): 4K stills from this branch at 5, 16.9, 23.5, 30.9, 31.3, 32.4, 33.4, 36.9, 45, 47.9, 50, 51.5, 55, 58.3 vs the same frames of the released landscape master: 35–46 dB PSNR, identical poses (residual = encode noise + spring bones). The released master is the round-4 build. 1:1 crops: hug hands (BOMI's front hand follows the forearm), palms at 36.9, the Δ signs (BOMI 16.9, SEOL 18.3; owner: "delta hands are all fine"; from the side SEOL's index tips are offset in depth, never visible in the cut), the 23 s reach (cut before contact, no pass-through). 47.9: the dark patch under BOMI's hem is the dress lining; `--debugShorts` shows no green.
+- New renders (V): `output/04-differenciate/differentiate-{full,tangent}.mp4` at 2160×3840 (60.000 s, 1800 frames; 17.867 s, 536 frames), contact sheets checked: cards below the header, hug and palms clean at 1:1. Uploaded to the private release as 04-differenciate-vertical-2160x3840.mp4 and 04-differenciate-short-tangent-2160x3840.mp4 (remote sha256 verified).
+- Published PUBLIC via branch `upload/differentiate-20261217` (`publish-now`; captions ko/en, reviewed thumbnails): MV https://youtu.be/JdFZnWpH10g; Shorts hook https://youtu.be/dq_Uixlmq_0, definition https://youtu.be/WBtwNk2PRuk, tangent https://youtu.be/47VPktAcZGw, full vertical https://youtu.be/Onn5kO5Esi8. The first `publish-now` of three Shorts failed with "YouTube did not confirm the planned public reissue" (status read too soon); a rerun made each public without re-uploading.
+- Thumbnail note: in wide stage-dress shots (e.g. 45.7 s) the dresses' black under-shorts show below the hem; avoid those frames for thumbnails.
+- Still open: handoff item 3 (re-make the thumbnails/4K stills in the private release from the new build).
+
 ### Differentiate Me (04-differenciate) owner notes round 3 + HANDOFF (2026-12-17, branch production/differentiate-me)
 Owner notes implemented (verified on 960×540 / 400×300 stills from the current storyboard unless noted):
 - "기울기는 0" (36.2–37.4): palms pressed with the fingers up at chest height (`handTo fingers: 'up'`, clasp `fingers`) (V).
