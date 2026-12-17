@@ -81,7 +81,7 @@ Evidence paths are under `output/01-backpropagation/` and `output/02-attention/`
     - full: https://youtu.be/rpfRlESwgcU
     - definitions: https://youtu.be/gwRTXAbSZng
     - special angles: https://youtu.be/f6Fca9SnBm8
-    - up/down: https://youtu.be/kqHgYFWDU4k. Uploaded, but captions, thumbnail and public visibility waited for the 2026-12-17 API quota reset (403 quotaExceeded).
+    - up/down: https://youtu.be/kqHgYFWDU4k. Its first run hit 403 quotaExceeded; the publish-now retry after the 2026-12-17 quota reset finished the captions, thumbnail and public visibility.
   - Every thumbnail shows a finished formula card with a Korean label (V, 1080×1920). Both caption tracks use notation and are confirmed serving.
   - Metadata must not contain `<` or `>`, so "0° < θ < 90°" is written as "θ가 0°와 90° 사이".
 
