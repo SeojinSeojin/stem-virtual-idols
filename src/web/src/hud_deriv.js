@@ -259,11 +259,49 @@ const CARDS = {
   },
 };
 
+// the closing "blackboard" summary: secant -> tangent graph + the five results of the song, revealed row by row
+CARDS.summary = function summary(ctx, c, t, s) {
+  const A = c.at || {}, hv = hAt(c.hk || [[0, 1.4]], t);
+  const fpx = (n, arg, col) => St(R(pr(n), St('('), arg, St(')')), { color: col });
+  const gx = () => St(fx('g', X()), { color: DC.g });
+  const rowsSpec = [
+    [R(St(fx('f′', it('a')), { color: DC.tan }), G(0.3), St('='), G(0.3), lim(R(it('h'), St('→0'))), G(0.2), Fr(R(fx('f', R(it('a'), St(' + '), it('h'))), St(' − '), fx('f', it('a'))), it('h'))), A.r1],
+    [R(St('=  '), St('순간의 변화율  =  접선의 기울기', { color: DC.tan, w: 800 })), A.r1b ?? A.r1],
+    [R(St(R(St('('), Sup(X(), it('n')), St(')′'))), G(0.3), St('='), G(0.3), St(it('n'), { color: DC.tan }), G(0.1), Sup(X(), R(it('n'), St('−1')))), A.r2],
+    [R(St('{'), St(fx('f', X()), { color: DC.f }), gx(), St('}′'), G(0.25), St('='), G(0.25), fpx('f', X(), DC.f), gx(), G(0.2), St('+'), G(0.2), St(fx('f', X()), { color: DC.f }), fpx('g', X(), DC.g)), A.r3],
+    [R(St('{'), St(R(it('f'), St('('), gx(), St(')')), { color: DC.f }), St('}′'), G(0.25), St('='), G(0.25), St(R(pr('f'), St('('), gx(), St(')')), { color: DC.f }), G(0.15), St('·'), G(0.15), fpx('g', X(), DC.g)), A.r4],
+    [R(St('미분 가능한 내부 극값:   ', { w: 700 }), St(fx('f′', it('c')), { color: DC.tan }), St('  =  0', { color: DC.tan, w: 800 })), A.r5],
+  ];
+  const fs = 50 * s, rows = rowsSpec.map(([n, t0]) => [lay(ctx, n, fs, { color: DC.ink, a: pop(t, t0, 0.45), w: 700 }), t0]);
+  const title = lay(ctx, St('미분계수 한 장 정리', { color: DC.tan, w: 800 }), 46 * s, { color: DC.tan, a: pop(t, A.title ?? c.t0), w: 800 });
+  const cap = lay(ctx, R(St('할선 → 접선   ', { w: 800, color: DC.tan }), St('(', {}), DX({ color: DC.dx }), St(' → 0)')), 34 * s, { color: DC.ink, a: pop(t, A.graph ?? c.t0), w: 700 });
+  const gw = 560 * s, gh = 400 * s, pad = 44 * s, gap = 26 * s;
+  const rw = Math.max(...rows.map(([L]) => L.w)), rh = rows.reduce((acc, [L]) => acc + L.a + L.d + gap, -gap);
+  const w = pad * 3 + gw + rw, h = pad * 2 + title.a + title.d + 30 * s + Math.max(gh + cap.a + cap.d + 20 * s, rh);
+  return { w, h, draw(x, y) {
+    title.draw(x + pad, y + pad + title.a);
+    const top = y + pad + title.a + title.d + 30 * s;
+    ctx.save(); ctx.globalAlpha *= pop(t, A.graph ?? c.t0, 0.5);
+    miniGraph(ctx, x + pad, top, gw, gh, s, { h: hv, sec: 1, legs: 0, tan: ease((0.12 - Math.abs(hv)) / 0.1), labels: true });
+    ctx.restore();
+    cap.draw(x + pad + (gw - cap.w) / 2, top + gh + 20 * s + cap.a);
+    let yy = top; const rx = x + pad * 2 + gw;
+    for (const [L] of rows) { L.draw(rx, yy + L.a); yy += L.a + L.d + gap; }
+  } };
+};
+// draw a card with no glass panel, fitted into a W x H canvas (the 3-D blackboard in props_deriv.js)
+export function drawCardOn(ctx, W, H, t, c) {
+  const ref = CARDS[c.type](ctx, { ...c, at: {} }, c.t1 - 1e-3, 1);
+  const sc = Math.min(W * 0.94 / ref.w, H * 0.9 / ref.h);
+  const k = CARDS[c.type](ctx, c, t, sc);
+  k.draw((W - k.w) / 2, (H - k.h) / 2);
+}
 export function drawDerivCards(ctx, W, H, t, cards, layout) {
   const port = layout === 'portrait';
   const s = (port ? W / 1080 : H / 1080) * (port ? 1.1 : 1.0);
   for (const c of cards || []) {
     if (t < c.t0 || t >= c.t1) continue;
+    if (c.only && c.only !== (port ? 'portrait' : 'landscape')) continue;
     const fi = clamp((t - c.t0) / 0.35), fo = clamp((c.t1 - t) / 0.35), a = Math.min(fi, fo);
     if (a <= 0.003) continue;
     // size is fixed per card (computed with every element revealed) so reveals never resize the panel

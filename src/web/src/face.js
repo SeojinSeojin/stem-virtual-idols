@@ -14,7 +14,7 @@
 export const CH = {
   brwJoy: 'BRW_Joy', brwFun: 'BRW_Fun', brwUp: 'BRW_Surprised', brwSad: 'BRW_Sorrow', brwAngry: 'BRW_Angry',
   eyeJoy: 'EYE_Joy', eyeJoyL: 'EYE_Joy_L', eyeJoyR: 'EYE_Joy_R', eyeWide: 'EYE_Surprised', eyeSad: 'EYE_Sorrow', eyeAngry: 'EYE_Angry',
-  eyeClose: 'EYE_Close', mthFun: 'MTH_Fun', mthJoy: 'MTH_Joy', mthUp: 'MTH_Up', mthDown: 'MTH_Down', mthSad: 'MTH_Sorrow',
+  winkL: 'EYE_Close_L', winkR: 'EYE_Close_R', eyeClose: 'EYE_Close', mthFun: 'MTH_Fun', mthJoy: 'MTH_Joy', mthUp: 'MTH_Up', mthDown: 'MTH_Down', mthSad: 'MTH_Sorrow',
   mthO: 'MTH_Surprised', mthA: 'MTH_A', mthI: 'MTH_I', mthU: 'MTH_U', mthE: 'MTH_E', mthOh: 'MTH_O',
 };
 
@@ -43,6 +43,10 @@ export const FACES = {
   cool: { brwFun: 0.25, brwAngry: 0.1, eyeJoy: 0.2, mthFun: 0.35, tilt: [-0.03, 0, -0.06] },
   warm: { brwFun: 0.4, eyeJoy: 0.3, mthFun: 0.58 },                            // eye-contact smile toward a member
   // Differentiate Me (duet intimacy). Small, soft values: shyness reads from the lowered gaze and head tilt.
+  flirt: { brwFun: 0.5, brwUp: 0.12, eyeJoy: 0.26, mthFun: 0.62, mthUp: 0.12, sparkle: 0.7, tilt: [0.04, 0.1, 0.16] },   // 끼: playful, chin down, head tilt
+  wink: { winkR: 1.0, brwFun: 0.5, eyeJoy: 0.22, mthFun: 0.7, sparkle: 0.9, tilt: [0.04, 0.12, 0.18] },                 // right-eye wink (char right)
+  winkL: { winkL: 1.0, brwFun: 0.5, eyeJoy: 0.22, mthFun: 0.7, sparkle: 0.9, tilt: [0.04, -0.12, -0.18] },
+  giggle: { brwJoy: 0.4, eyeJoy: 0.55, mthFun: 0.5, mthJoy: 0.35, sparkle: 0.5, tilt: [0.08, 0, 0.12] },
   bashful: { brwSad: 0.36, eyeJoy: 0.4, mthFun: 0.38, tilt: [0.12, 0, 0.1] },  // eyes lowered, small embarrassed smile
   tender: { brwFun: 0.3, brwSad: 0.12, eyeJoy: 0.22, mthFun: 0.4 },           // quiet affection, eyes open on the partner
   longing: { brwSad: 0.4, brwUp: 0.12, eyeJoy: 0.08, mthFun: 0.12, mthDown: 0.05 }, // wistful, a little hesitant
@@ -115,7 +119,7 @@ export class FaceRig {
     if (!this.ok) return;
     const tgt = FaceRig.resolve(expr || {});
     // smooth expressive channels (blink and visemes stay fast)
-    const fast = new Set(['eyeClose', 'mthA', 'mthI', 'mthU', 'mthE', 'mthOh']);
+    const fast = new Set(['eyeClose', 'winkL', 'winkR', 'mthA', 'mthI', 'mthU', 'mthE', 'mthOh']);
     const a = 1 - Math.exp(-dt * 14), af = 1 - Math.exp(-dt * 40);
     for (const k of new Set([...Object.keys(CH), ...Object.keys(this.cur)])) {
       const v = clamp(tgt[k] || 0), c = this.cur[k] || 0;
@@ -132,6 +136,10 @@ export class FaceRig {
     let jl = clamp(both + (w.eyeJoyL || 0)), jr = clamp(both + (w.eyeJoyR || 0));
     jl = Math.min(jl, 0.7); jr = Math.min(jr, 0.7);                       // happy arcs, never fully shut
     if (Math.abs(jl - jr) > 0.3) { const m = (jl + jr) / 2, sg = Math.sign(jl - jr); jl = m + sg * 0.15; jr = m - sg * 0.15; }
+    // a real wink (owner 2026-12-16): one eye closes on its own Close_L/R shape and that eye's smile arc is removed
+    // first, so the lid never stacks Joy + Close (the v6 collapse); the open eye keeps its smile
+    const wl = clamp(w.winkL || 0), wr = clamp(w.winkR || 0);
+    jl *= 1 - wl; jr *= 1 - wr;
     const shape = clamp((w.eyeSad || 0) * 0.6 + (w.eyeAngry || 0) * 0.6);
     const lidL = jl + shape, lidR = jr + shape, lid = Math.max(lidL, lidR);
     const blink = (w.eyeClose || 0) * clamp(1 - lid);                      // blink only fills what is left
@@ -143,6 +151,8 @@ export class FaceRig {
       EYE_Joy: common / sum, EYE_Joy_L: (jl - common) / sum, EYE_Joy_R: (jr - common) / sum, EYE_Close: blink / sum,
       EYE_Surprised: wide, EYE_Sorrow: (w.eyeSad || 0) * 0.6 / sum, EYE_Angry: (w.eyeAngry || 0) * 0.6 / sum,
     };
+    if (wl > 0) out.EYE_Close_L = Math.max(0, wl * 0.96 - out.EYE_Close - out.EYE_Joy - out.EYE_Joy_L);
+    if (wr > 0) out.EYE_Close_R = Math.max(0, wr * 0.96 - out.EYE_Close - out.EYE_Joy - out.EYE_Joy_R);
     for (const k of ['brwJoy', 'brwFun', 'brwUp', 'brwSad', 'brwAngry', 'mthFun', 'mthJoy', 'mthUp', 'mthDown', 'mthSad', 'mthO', 'mthA', 'mthI', 'mthU', 'mthE', 'mthOh']) out[CH[k]] = clamp(w[k] || 0);
     // brows: keep the combined displacement moderate (stacked brow shapes distort the forehead)
     const bs = out.BRW_Joy + out.BRW_Fun + out.BRW_Surprised + out.BRW_Sorrow + out.BRW_Angry;

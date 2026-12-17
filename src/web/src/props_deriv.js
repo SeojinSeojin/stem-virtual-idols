@@ -18,7 +18,7 @@ import * as THREE from 'three';
 import { V } from './props.js';
 import { glowTex, textTex } from './songworld.js';
 import { rng } from './nn.js';
-import { DC, F, DF, hAt, A0, XMAX } from './hud_deriv.js';
+import { DC, F, DF, hAt, A0, XMAX, drawCardOn } from './hud_deriv.js';
 
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const smooth = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
@@ -33,6 +33,14 @@ export function stairHeight(x, z) {
   return Math.min(S.n, Math.floor((x - S.x0) / S.run) + 1) * S.rise;
 }
 
+// the walkable curve on the final stage: y = A f((x - ox) / B) (shared with src/storyboard/deriv.py: keep in sync).
+// The vertical scale is A/B of the horizontal one so the ridge stays walkable; its secants change slope just like f's.
+export const RIDGE = { ox: 0.3, zc: -0.4, zHalf: 0.45, A: 0.63, B: 1.4, u0: -2.0, u1: 1.9 };
+export function ridgeHeight(x, z) {
+  const R0 = RIDGE, u = (x - R0.ox) / R0.B;
+  if (Math.abs(z - R0.zc) > R0.zHalf + 0.03 || u < R0.u0 || u > R0.u1) return 0;
+  return R0.A * F(u);
+}
 function halo(color, s, op = 0.6) { const h = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color, transparent: true, opacity: op, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false })); h.scale.setScalar(s); return h; }
 const lineMat = (color, k = 1.6) => new THREE.MeshBasicMaterial({ color: new THREE.Color(color).multiplyScalar(k), toneMapped: false, transparent: true });
 const at = (o, x, y, z) => { o.position.set(x, y, z); return o; };
@@ -150,8 +158,8 @@ function heroCurve() {
 
 export function buildDeriv(W) {
   const r = rng(5150), S = W.sets;
-  Object.assign(W.envMap, { dv_terrace: 'garden', dv_stairs: 'garden', dv_hall: 'white', dv_garden: 'garden', dv_stage: 'garden' });
-  Object.assign(W.bloomMap, { dv_terrace: 0.95, dv_stairs: 1.0, dv_hall: 1.35, dv_garden: 0.92, dv_stage: 0.92 });
+  Object.assign(W.envMap, { dv_terrace: 'garden', dv_stairs: 'garden', dv_hall: 'white', dv_garden: 'garden', dv_stage: 'garden', dv_class: 'white' });
+  Object.assign(W.bloomMap, { dv_terrace: 0.95, dv_stairs: 1.0, dv_hall: 1.35, dv_garden: 0.92, dv_stage: 0.92, dv_class: 1.1 });
   W.floorMap = {};   // no mirror floors anywhere (Q1: a planar reflector shows the underside of skirts)
 
   // ================= dv_terrace: twilight graph terrace =================
@@ -294,6 +302,68 @@ export function buildDeriv(W) {
     const pet = drift(200, 53, [20, 8, 12], [0, 0.2, -2], ['#ffd2e6', '#dfe8ff', '#fff2c8'], 0.05); g.add(pet); W.dvPetX = pet;
   }
 
+  // the walkable ridge y = A f((x - ox)/B) on the stage, with a glowing graph edge and a gold point at P
+  {
+    const g = S.dv_stage, R0 = RIDGE, sh = new THREE.Shape(), N = 160;
+    const X = (u) => R0.ox + u * R0.B, Y = (u) => R0.A * F(u);
+    sh.moveTo(X(R0.u0), 0);
+    for (let i = 0; i <= N; i++) { const u = R0.u0 + (R0.u1 - R0.u0) * i / N; sh.lineTo(X(u), Y(u)); }
+    sh.lineTo(X(R0.u1), 0); sh.lineTo(X(R0.u0), 0);
+    const geo = new THREE.ExtrudeGeometry(sh, { depth: R0.zHalf * 2, bevelEnabled: false, curveSegments: 1, steps: 1 });
+    const rm = new THREE.MeshStandardMaterial({ color: '#8a6fc8', emissive: '#5a3a8c', emissiveIntensity: 0.9, roughness: 0.22, metalness: 0.25, transparent: true, opacity: 0.92 });
+    const ridge = new THREE.Mesh(geo, rm); ridge.position.z = R0.zc - R0.zHalf; g.add(ridge);
+    const edge = (z, r0) => { const pts = []; for (let i = 0; i <= N; i++) { const u = R0.u0 + (R0.u1 - R0.u0) * i / N; pts.push(V(X(u), Y(u) + 0.006, z)); }
+      const tb = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 320, r0, 8, false), lineMat(DC.curve, 1.6)); g.add(tb); return tb; };
+    edge(R0.zc + R0.zHalf + 0.004, 0.024); edge(R0.zc - R0.zHalf - 0.004, 0.014);
+    // faint vertical graph lines on the front face
+    for (let k = Math.ceil(R0.u0 * 2); k <= Math.floor(R0.u1 * 2); k++) { const u = k / 2, hgt = Y(u); if (hgt < 0.03) continue; const ln = new THREE.Mesh(new THREE.PlaneGeometry(0.008, hgt), new THREE.MeshBasicMaterial({ color: '#cfc6ff', transparent: true, opacity: k === 0 ? 0.5 : 0.18, toneMapped: false })); ln.position.set(X(u), hgt / 2, R0.zc + R0.zHalf + 0.003); g.add(ln); }
+    const pP = halo(DC.P, 0.5, 0.6); pP.position.set(X(0), Y(0) + 0.03, R0.zc + R0.zHalf + 0.02); g.add(pP); W.dvRidgeP = pP;
+  }
+
+  // ================= dv_class: sunset classroom with a chalk blackboard =================
+  {
+    const g = (S.dv_class = new THREE.Group());
+    const wood = new THREE.MeshStandardMaterial({ color: '#b48a62', roughness: 0.55, metalness: 0.02 });
+    const fl = new THREE.Mesh(new THREE.PlaneGeometry(16, 14), wood); fl.rotation.x = -Math.PI / 2; fl.position.z = 0.5; g.add(fl);
+    for (let i = -8; i <= 8; i++) { const ln = new THREE.Mesh(new THREE.PlaneGeometry(0.01, 14), new THREE.MeshBasicMaterial({ color: '#8d6a4a', transparent: true, opacity: 0.35 })); ln.rotation.x = -Math.PI / 2; ln.position.set(i * 0.5, 0.002, 0.5); g.add(ln); }
+    const wallM = new THREE.MeshStandardMaterial({ color: '#efe2d4', roughness: 0.9 });
+    const back = new THREE.Mesh(new THREE.PlaneGeometry(16, 5), wallM); back.position.set(0, 2.5, -4); g.add(back);
+    const right = new THREE.Mesh(new THREE.PlaneGeometry(14, 5), wallM); right.rotation.y = -Math.PI / 2; right.position.set(6, 2.5, 0.5); g.add(right);
+    const ceil = new THREE.Mesh(new THREE.PlaneGeometry(16, 14), new THREE.MeshStandardMaterial({ color: '#f4ece4', roughness: 1 })); ceil.rotation.x = Math.PI / 2; ceil.position.set(0, 4.2, 0.5); g.add(ceil);
+    for (let i = 0; i < 3; i++) { const l = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.04, 0.22), new THREE.MeshBasicMaterial({ color: '#fff6ea', toneMapped: false })); l.position.set(0, 4.17, -2.5 + i * 2.4); g.add(l); }
+    // left wall = big windows with the sunset outside (no wall pane: the sky shader is the window)
+    const sky = new THREE.ShaderMaterial({ uniforms: {}, toneMapped: false,
+      vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
+      fragmentShader: `varying vec2 vUv; void main(){ vec3 low = vec3(1.0, 0.72, 0.46), mid = vec3(1.0, 0.58, 0.62), top = vec3(0.52, 0.46, 0.82);
+        vec3 c = mix(low, mid, smoothstep(0.1, 0.5, vUv.y)); c = mix(c, top, smoothstep(0.5, 1.0, vUv.y));
+        float sun = exp(-pow(length((vUv - vec2(0.62, 0.26)) * vec2(2.4, 1.6)) * 3.0, 2.0)); c += vec3(1.0, 0.85, 0.6) * sun * 0.9;
+        float bar = step(abs(fract(vUv.x * 5.0) - 0.5), 0.012) + step(abs(fract(vUv.y * 2.0) - 0.5), 0.01);
+        c = mix(c, vec3(0.93, 0.9, 0.88), clamp(bar, 0.0, 1.0)); gl_FragColor = vec4(c * 1.1, 1.0); }` });
+    const win = new THREE.Mesh(new THREE.PlaneGeometry(14, 4.2), sky); win.rotation.y = Math.PI / 2; win.position.set(-6, 2.1, 0.5); g.add(win);
+    // light shafts from the windows
+    for (let i = 0; i < 5; i++) { const sh2 = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 6), new THREE.MeshBasicMaterial({ color: '#ffcf9e', transparent: true, opacity: 0.07, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false, side: THREE.DoubleSide }));
+      sh2.position.set(-3.6, 2.0, -2.4 + i * 1.6); sh2.rotation.set(0, Math.PI / 2, -0.75); g.add(sh2); }
+    // blackboard (canvas texture redrawn from the `board` event) + wooden frame + chalk tray
+    const bw = 6.4, bh = 2.6, cv = document.createElement('canvas'); cv.width = 2560; cv.height = 1040;
+    const btex = new THREE.CanvasTexture(cv); btex.colorSpace = THREE.SRGBColorSpace; btex.anisotropy = 8;
+    const board = new THREE.Mesh(new THREE.PlaneGeometry(bw, bh), new THREE.MeshBasicMaterial({ map: btex, toneMapped: false })); board.position.set(0, 1.95, -3.96); g.add(board);
+    const frameM = new THREE.MeshStandardMaterial({ color: '#8a6040', roughness: 0.6 });
+    for (const [w0, h0, x0, y0] of [[bw + 0.16, 0.08, 0, 1.95 + bh / 2 + 0.04], [bw + 0.16, 0.08, 0, 1.95 - bh / 2 - 0.04], [0.08, bh, -bw / 2 - 0.04, 1.95], [0.08, bh, bw / 2 + 0.04, 1.95]]) { const b = new THREE.Mesh(new THREE.BoxGeometry(w0, h0, 0.06), frameM); b.position.set(x0, y0, -3.95); g.add(b); }
+    const tray = new THREE.Mesh(new THREE.BoxGeometry(bw, 0.04, 0.12), frameM); tray.position.set(0, 1.95 - bh / 2 - 0.08, -3.9); g.add(tray);
+    W.dvBoard = { cv, ctx: cv.getContext('2d'), tex: btex, key: '' };
+    // desks along the sides (never between the camera and the board)
+    const deskM = new THREE.MeshStandardMaterial({ color: '#c9a27a', roughness: 0.5 }), legM = new THREE.MeshStandardMaterial({ color: '#7d828c', roughness: 0.4, metalness: 0.6 });
+    for (const sx of [-1, 1]) for (let rI = 0; rI < 3; rI++) for (let cI = 0; cI < 2; cI++) {
+      const x = sx * (3.1 + cI * 1.25), z = -1.6 + rI * 1.5, d = new THREE.Group();
+      const top = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.04, 0.6), deskM); top.position.y = 0.74; d.add(top);
+      for (const [lx, lz] of [[-0.4, -0.25], [0.4, -0.25], [-0.4, 0.25], [0.4, 0.25]]) { const l = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.74, 6), legM); l.position.set(lx, 0.37, lz); d.add(l); }
+      const chair = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.04, 0.42), deskM); chair.position.set(0, 0.45, 0.55); d.add(chair);
+      d.position.set(x, 0, z); g.add(d);
+    }
+    const sunL = new THREE.PointLight('#ffb98a', 9, 14, 1.4); sunL.position.set(-5.2, 2.6, 0); g.add(sunL);
+    const motes = drift(140, 33, [10, 3.6, 8], [0, 0.3, -0.5], ['#ffe2b8', '#fff0d8', '#ffd0dc'], 0.035); g.add(motes); W.dvPetC = motes;
+  }
+
   // ================= shared: hero curve, hand thread, floor marks =================
   const hero = heroCurve(); hero.visible = false; W.scene.add(hero); W.dvHero = hero;
   const thread = rod('#fff0f8', 0.006); thread.visible = false; W.scene.add(thread);
@@ -355,7 +425,7 @@ export function buildDeriv(W) {
   function update(name, t, o) {
     const { sw, bp = 0, envT = t } = o;
     for (const gr of [W.dvGridT]) gr.material.uniforms.beat.value = bp;
-    for (const p of [W.dvPetS, W.dvPetG, W.dvPetX]) { p.material.uniforms.time.value = envT; p.material.uniforms.px.value = (o.H || 1080) / 1080; }
+    for (const p of [W.dvPetS, W.dvPetG, W.dvPetX, W.dvPetC]) { p.material.uniforms.time.value = envT; p.material.uniforms.px.value = (o.H || 1080) / 1080; }
     if (name === 'dv_stairs') {
       const e = sw.evLast('stairline', t), St = STAIR;
       const u = e && t < e.t1 ? fadeU(e, t, 0.5, 0.5) : 0;
@@ -382,6 +452,18 @@ export function buildDeriv(W) {
       if (te && u > 0) { const c0 = V(...te.at), d = V(1, DF(A0), 0).normalize(); const L = (te.L ?? 14) * smooth((t - te.t0) / (te.grow ?? 1.0)); W.dvTBeam.userData.set(c0.clone().addScaledVector(d, -L / 2), c0.clone().addScaledVector(d, L / 2), 1.2 + 0.4 * bp, u); }
       else W.dvTBeam.visible = false;
     }
+    if (name === 'dv_class') {
+      const be = sw.evAt('board', t)[0], B = W.dvBoard, key = be ? `${be.t0}|${Math.round(t * 30)}` : 'blank';
+      if (key !== B.key) {
+        B.key = key; const c = B.ctx, Wc = B.cv.width, Hc = B.cv.height;
+        const gr = c.createRadialGradient(Wc * 0.5, Hc * 0.45, Hc * 0.2, Wc * 0.5, Hc * 0.5, Wc * 0.7); gr.addColorStop(0, '#2f5246'); gr.addColorStop(1, '#1c342c');
+        c.globalAlpha = 1; c.filter = 'none'; c.fillStyle = gr; c.fillRect(0, 0, Wc, Hc);
+        c.fillStyle = 'rgba(255,255,255,0.035)'; for (let i = 0; i < 9; i++) c.fillRect(Wc * (0.08 + 0.1 * i), Hc * (0.15 + 0.07 * (i % 3)), Wc * 0.12, Hc * 0.05);   // eraser smudges
+        if (be && be.card) { c.save(); c.globalAlpha = 0.95 * Math.min(1, (t - be.t0) / 0.4); drawCardOn(c, Wc, Hc, t, { t0: be.t0, t1: be.t1, ...be.card }); c.restore(); }
+        B.tex.needsUpdate = true;
+      }
+    }
+    if (name === 'dv_stage' && W.dvRidgeP) W.dvRidgeP.material.opacity = 0.45 + 0.25 * Math.sin(envT * 2.0) + 0.2 * bp;
     const pulseE = sw.evLast('floorpulse', t); if (W.dvGridT) W.dvGridT.material.uniforms.pulse.value = pulseE && t < pulseE.t0 + 3 ? (t - pulseE.t0) * 5 : -1;
     updateHero(t, { ...o, setName: name });
   }
@@ -405,5 +487,5 @@ export function buildDeriv(W) {
       mk.m.material.opacity = 0.75 * u * (1 + 0.2 * bp); mk.d.material.opacity = 0.35 * u; mk.m.scale.setScalar(1 + 0.05 * Math.sin(t * 2.2));
     }
   }
-  return { update, post, ground: (set, x, z) => (set === 'dv_stairs' ? stairHeight(x, z) : 0) };
+  return { update, post, ground: (set, x, z) => (set === 'dv_stairs' ? stairHeight(x, z) : 0) };   // the ridge uses its own ground key
 }

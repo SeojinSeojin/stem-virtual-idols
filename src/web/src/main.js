@@ -143,6 +143,7 @@ async function init(cfg) {
   S.songWorld = new SongWorld(S.scene, S.sb);
   S.grounds.sw = (x, z) => S.songWorld.groundAt(x, z);
   S.grounds.stairs = (x, z) => S.songWorld.stairsAt(x, z);   // set-independent staircase height (Differentiate Me)
+  S.grounds.ridge = (x, z) => S.songWorld.ridgeAt(x, z);   // walkable curve on the final stage (Differentiate Me)
   // cast
   // cast + wardrobe: one Idol per (member, outfit) with identical choreography; dressAt(t) shows the active
   // one. Outfit changes (song cast.json "wardrobe") must land on a shot cut, so a costume never pops mid-shot.

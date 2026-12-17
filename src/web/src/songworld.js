@@ -13,7 +13,7 @@ import { buildNT } from './props_nt.js';
 import { buildGD } from './props_gd.js';
 import { buildRL } from './props_rl.js';
 import { buildTrig } from './props_trig.js';
-import { buildDeriv, stairHeight } from './props_deriv.js';
+import { buildDeriv, stairHeight, ridgeHeight } from './props_deriv.js';
 import { drawDerivCards } from './hud_deriv.js';
 import { NT_PANELS } from './hud_nt.js';
 import { GD_PANELS } from './hud_gd.js';
@@ -170,6 +170,7 @@ export class SongWorld {
   // song-specific 2-D overlay (math cards), drawn by main.js composite() under the subtitles
   drawHud(ctx, W, H, t, layout) { if (this.world === 'trig') drawTrigCards(ctx, W, H, t, this.sb.mcards, layout); else if (this.world === 'deriv') drawDerivCards(ctx, W, H, t, this.sb.mcards, layout); }
   // staircase height independent of the active set (Differentiate Me; choreo ground 'stairs')
+  ridgeAt(x, z) { return ridgeHeight(x, z); }
   stairsAt(x, z) { return this.world === 'deriv' ? stairHeight(x, z) : 0; }
   bloomThreshold(setName) { return this.bloomMap[setName]; }
   // terrain under the feet (world x, z) for the active set

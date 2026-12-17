@@ -2,14 +2,38 @@
  "song": "04-differenciate",
  "title": "Differentiate Me (미분계수)",
  "mode": "female_duo",
- "members": ["bomi", "seol"],
+ "members": [
+  "bomi",
+  "seol"
+ ],
  "center": "bomi",
  "roles": "SEOL is the point P = (a, f(a)) (sky blue): composed, the one who is approached. BOMI is the point Q (rose) that climbs the curve toward her: warm, the one who leans in. The tangent (gold) is their meeting. Line split is an artistic assignment, not singer detection.",
  "voice_analysis": "Single female-sounding lead on the Demucs vocal stem; the split between members is artistic. Pitch cannot establish singer identity or count.",
- "parts": {"default": ["bomi", "seol"]},
+ "parts": {
+  "default": [
+   "bomi",
+   "seol"
+  ]
+ },
  "wardrobe": {
   "default": "stage_dress",
-  "note": "One outfit for the whole MV: the sparkling pastel idol dresses (BOMI rose/cream, SEOL cobalt/sky/periwinkle) cover the white / blush / powder-blue / silver brief, knee-length with runtime safety shorts (Q1 verified on these models in 04-sincos). No change, so nothing distracts from the relationship arc.",
-  "changes": []
+  "note": "Owner 2026-12-16: idol dress (stage_dress) for the hooks and the tangent stage; school uniform (academy: vest + tie, opaque tights) for the verse lesson (classroom, stairs, glass hall, garden) and the classroom outro. Changes land on shot cuts.",
+  "changes": [
+   {
+    "t": 16.28,
+    "outfit": "academy",
+    "why": "the lesson starts: sunset classroom, uniform through stairs / glass hall / garden"
+   },
+   {
+    "t": 37.38,
+    "outfit": "stage_dress",
+    "why": "final hook: back to the pastel dresses on the stairs and the tangent stage"
+   },
+   {
+    "t": 52.45,
+    "outfit": "academy",
+    "why": "instrumental outro in the classroom: the blackboard summary"
+   }
+  ]
  }
 }

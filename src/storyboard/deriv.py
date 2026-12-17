@@ -50,6 +50,13 @@ MOODS["dv_hall"] = dict(MOODS["white"], **off, skyTop="#e2e8fb", skyHorizon="#fd
 MOODS["dv_stage"] = dict(MOODS["final"], **off, skyTop="#090420", skyHorizon="#4a1d5c", glow="#ffc0e0", glowAmt=0.45, fog="#150a28", fogDensity=0.012, key=2.6, hemi=1.35, rim=2.2, rimA="#ff9ccb", rimB="#8fd0ff", particles=0.9, bloom=0.88, beatAmt=0.7)
 MOODS["dv_stop"] = dict(MOODS["dv_stage"], key=2.1, hemi=0.95, glowAmt=0.2, particles=0.2, beatAmt=0.0, rim=2.5)
 MOODS["dv_end"] = dict(MOODS["dv_stage"], glowAmt=0.55, particles=0.8, beatAmt=0.5)
+MOODS["dv_class"] = dict(MOODS["white"], **off, skyTop="#f6d6c4", skyHorizon="#ffd2b0", glow="#ffc89c", glowAmt=0.35, fog="#f2d6c8", fogDensity=0.012, key=2.3, hemi=1.6, rim=2.0, rimA="#ffb88a", rimB="#ffc4dc", particles=0.6, bloom=0.62, beatAmt=0.2)
+MOODS["dv_classEnd"] = dict(MOODS["dv_class"], glowAmt=0.45, particles=0.8, beatAmt=0.15)
+# romance pass (owner 2026-12-16 "더 romantic한 분위기"): warmer rose/gold glow, more drifting petals, softer key
+for _k, _over in {"dv_twilight": dict(glowAmt=0.55, particles=0.8, rimA="#ffb0c8", bloom=0.85), "dv_garden": dict(glow="#e6a8ff", glowAmt=0.45, particles=0.9),
+                  "dv_stairs": dict(glowAmt=0.45, particles=0.65, glow="#ffc8d8", bloom=0.7), "dv_hall": dict(glow="#ffc8e2", glowAmt=0.28, particles=0.5),
+                  "dv_stage": dict(glowAmt=0.6, particles=1.0, bloom=0.92), "dv_stop": dict(glowAmt=0.3, particles=0.45), "dv_still": dict(glowAmt=0.3, particles=0.4)}.items():
+    MOODS[_k] = dict(MOODS[_k], **_over)
 
 moods, shots, inserts, tags, flashes, fades, rings, letterbox, orbs, whips, spectacle = ([] for _ in range(11))
 words, fixtures, swev, mcards = [], [], [], []
@@ -118,10 +125,16 @@ mv("bomi", 5.26, 7.2, "goto", to=[[-0.75, 0.35]], endYaw=0.45, face=[[0, "soft"]
 mv("seol", 5.26, 7.2, "idle", yaw=-0.35, face=[[0, "tender"], [1.1, "bashful"]], look="bomi", headTo="bomi", headKeys=[[0, 0.2], [0.7, 0.75]])
 shot(5.26, TER, PAIR("group:1.3", az=0, el=6, dist=3.6, fov=32, to={"dist": 3.2}, p={"dist": 5.6, "to": {"dist": 5.2}}), "pair", sub="bc")
 card("reveal", 5.4, 8.62, side="l", y=0.1, scale=0.95, hk=[[5.4, 1.6], [5.9, 0.0, 2.05]], at={"sec": 5.5}, p={"y": 0.06})
-# 6. "순간의 기울기": SEOL close, a glance to BOMI and down again
-mv("seol", 7.2, 9.06, "idle", face=[[0, "breath"], [0.7, "bashful"]], look="bomi", headTo="bomi", headKeys=[[0, 0.7], [0.7, 0.1]])
-mv("bomi", 7.2, 9.06, "idle", face="tender", look="seol", headTo="seol", headAmt=0.6)
+# 6. "순간의 기울기": SEOL close, a glance to BOMI and down again ...
+mv("seol", 7.2, 7.8, "idle", face=[[0, "breath"], [0.4, "bashful"]], look="bomi", headTo="bomi", headKeys=[[0, 0.7], [0.4, 0.2]])
+mv("bomi", 7.2, 7.8, "idle", face="tender", look="seol", headTo="seol", headAmt=0.6)
 shot(7.2, TER, CUc("seol", az=-16, dist=1.0, fov=27, offset=[-0.28, -0.06, 0], to={"dist": 0.92}, p={"offset": [0, -0.04, 0], "dist": 1.35}), "cu", sub="br")
+# ... then on "기울기" both draw the slope with their arms: one straight '/' line at 45° (slope 1 = f'(0)), parallel,
+# and catch each other's eye in the middle of it
+SL_K = [[0, 0.0], [W(1, 4) - 7.8 + 0.15, 1.0], [8.75 - 7.8, 1.0], [9.06 - 7.8, 0.25]]
+mv("bomi", 7.8, 9.06, "slope", yaw=0.25, deg=45, keys=SL_K, face=[[0, "smile"], [0.7, "bashful"]], look="seol", headTo="seol", headAmt=0.35)
+mv("seol", 7.8, 9.06, "slope", yaw=-0.2, deg=45, keys=SL_K, face=[[0, "smile"], [0.6, "flutter"]], look="bomi", headTo="bomi", headAmt=0.35)
+shot(7.8, TER, PAIR([0.25, 1.35, 0.35], az=0, el=5, dist=4.6, fov=34, to={"dist": 4.3}, p={"dist": 6.6, "to": {"dist": 6.2}}), "pair", sub="bc")
 singers.update({"0": ["bomi", "seol"], "1": ["bomi", "seol"]})
 # 7. "변화하는": BOMI holds her gaze on SEOL
 mv("bomi", 9.06, 12.24, "idle", face=[[0, "tender"], [1.6, "warm"]], look="seol", headTo="seol", headAmt=0.65)
@@ -141,25 +154,26 @@ card("inst", W(3, 2) - 0.02, 16.2, side="r", y=0.14, scale=1.05, at={"lhs": W(3,
 singers["3"] = ["bomi", "seol"]
 
 # ================================================================================================
-# B · 16.28-19.96 the limit garden: two separated points, rise over run, the secant = average rate of change
+# B · 16.28-19.96 the sunset classroom (school uniform for the whole lesson): two separated points, rise over run,
+# the secant = average rate of change, drawn on the blackboard behind them
 # ================================================================================================
-GAR = "dv_garden"
-mood(16.28, "dv_garden", 0.15)
-BOg, SEg = [-1.3, 0.45], [0.95, 0.45]
-hc(16.28, 19.96, [1.35, 0.62, -1.0], 1.5, [[0, 1.5]], pts=True, sec=[W(5, 0), W(5, 0) + 0.5], legs=[W(4, 0), W(4, 0) + 0.5], labels=True, secLabel=True)
-ev("marks", 16.28, 19.96)
+CLS = "dv_class"
+mood(16.28, "dv_class", 0.15)
+BOc, SEc = [-1.2, -1.5], [1.1, -1.5]
+ev("board", 16.28, 18.36, card={"type": "ratio", "hk": [[0, 1.5]], "at": {"dy": W(4, 1), "div": W(4, 2), "dx": W(4, 4)}})
+ev("board", 18.36, 19.96, card={"type": "avg", "at": {"avg": W(5, 3), "frac": W(5, 3) + 0.15, "sec": W(5, 4)}})
 # 11. "델타 y 나누기 델타 x": BOMI shows Δy (hands one above the other), SEOL shows Δx (hands side by side)
-mv("bomi", 16.28, 18.36, "span", at=BOg, yaw=0.2, axis="y", gap=[[0, 0.25], [W(4, 1) - 16.28, 0.6]], face=[[0, "curious"], [0.6, "smile"]], lookAt=[1.35, 1.9, -1.0])
-mv("seol", 16.28, 18.36, "span", at=SEg, yaw=-0.2, axis="x", gap=[[0, 0.25], [W(4, 4) - 16.28, 0.7]], face=[[0, "cool"], [1.4, "soft"]], lookAt=[0.5, 1.45, -1.0])
-shot(16.28, GAR, WIDEc([0.05, 1.45, -0.6], az=0, el=7, dist=6.6, fov=40, to={"dist": 6.1}, p={"dist": 9.6, "to": {"dist": 9.0}}), "full", sub="bc")
-shot(W(4, 3), GAR, BUST("seol", az=-24, el=4, dist=1.75, fov=30, offset=[0.38, 0.12, 0], p={"offset": [0, 0.3, 0], "dist": 2.7}), "bust", sub="bl")
-card("ratio", 16.32, 18.34, side="r", y=0.08, scale=0.95, hk=[[0, 1.5]], at={"dy": W(4, 1), "div": W(4, 2), "dx": W(4, 4)}, p={"y": 0.05})
+mv("bomi", 16.28, 18.36, "span", at=BOc, yaw=0.2, axis="y", gap=[[0, 0.25], [W(4, 1) - 16.28, 0.6]], face=[[0, "curious"], [0.6, "smile"]], look="seol", headTo="seol", headAmt=0.3)
+mv("seol", 16.28, 18.36, "span", at=SEc, yaw=-0.2, axis="x", gap=[[0, 0.25], [W(4, 4) - 16.28, 0.7]], face=[[0, "cool"], [1.4, "soft"]], look="bomi", headTo="bomi", headAmt=0.3)
+shot(16.28, CLS, WIDEc([0.0, 1.7, -2.4], az=0, el=6, dist=6.4, fov=40, to={"dist": 5.9}, p={"target": [0.0, 1.3, -1.5], "dist": 7.8, "to": {"dist": 7.3}}), "full", sub="bc")
+shot(W(4, 3), CLS, BUST("seol", az=-24, el=4, dist=1.75, fov=30, offset=[0.38, 0.12, 0], p={"offset": [0, 0.3, 0], "dist": 2.7}), "bust", sub="bl")
+card("ratio", 16.32, 18.34, only="portrait", side="r", y=0.08, scale=0.95, hk=[[0, 1.5]], at={"dy": W(4, 1), "div": W(4, 2), "dx": W(4, 4)}, p={"y": 0.05})
 singers["4"] = ["bomi"]
-# 12. "두 점 사이 평균 변화율": still apart; they look at each other across the distance under the glowing secant
+# 12. "두 점 사이 평균 변화율": still apart; they look at each other across the classroom in the sunset light
 mv("bomi", 18.36, 19.96, "idle", yaw=0.55, face=[[0, "longing"], [0.8, "tender"]], look="seol", headTo="seol", headAmt=0.6)
 mv("seol", 18.36, 19.96, "idle", yaw=-0.55, face=[[0, "tender"], [0.9, "bashful"]], look="bomi", headTo="bomi", headAmt=0.6)
-shot(18.36, GAR, PAIR([-0.15, 1.5, 0.45], az=0, el=6, dist=4.4, fov=34, to={"dist": 4.1}, p={"dist": 6.8, "to": {"dist": 6.4}}), "pair", sub="bc")
-card("avg", 18.4, 19.92, side="c", y=0.05, scale=0.85, at={"avg": W(5, 3), "frac": W(5, 3) + 0.15, "sec": W(5, 4)}, p={"y": 0.05})
+shot(18.36, CLS, PAIR([-0.05, 1.45, -1.5], az=0, el=6, dist=4.2, fov=34, to={"dist": 3.9}, p={"dist": 6.6, "to": {"dist": 6.2}}), "pair", sub="bc")
+card("avg", 18.4, 19.92, only="portrait", side="c", y=0.05, scale=0.85, at={"avg": W(5, 3), "frac": W(5, 3) + 0.15, "sec": W(5, 4)}, p={"y": 0.05})
 singers["5"] = ["seol"]
 
 # ================================================================================================
@@ -205,38 +219,44 @@ mv("bomi", CUT_H, 26.68, "trace", at=BOh, yaw=0.12, side="R", path=[[-1.6, 2.15,
 mv("seol", CUT_H, 26.68, "idle", at=SEh, yaw=-0.25, face=[[0, "tender"], [0.9, "soft"]], look="bomi", headTo="bomi", headAmt=0.55)
 shot(CUT_H, HAL, PAIR([-0.35, 1.25, 0.6], az=-6, el=6, dist=3.0, fov=32, to={"dist": 2.75}, p={"target": [0.05, 1.05, 0.6], "dist": 4.8}), "pair", sub="br")
 singers["8"] = ["bomi"]
-# 18. product rule: panels f (rose, BOMI) and g (blue, SEOL) slide together on "더하기"
+# 18. product rule "곱의 미분, 앞 미분 뒤 더하기 앞 뒤 미분": the camera cuts to the FRONT on every "앞" and BEHIND
+# them on every "뒤"; panels f (rose, BOMI) and g (blue, SEOL) slide together on "더하기"
 ev("panels", W(9, 0), 30.26, join=W(9, 5))
-mv("bomi", 26.68, 28.2, "span", axis="x", gap=[[0, 0.3], [0.5, 0.75]], face=[[0, "proud"], [0.8, "smile"]], lookAt=[-1.4, 1.9, -2.4])
+FRONT = lambda dist=2.8, **kw: PAIR([0.03, 1.38, 0.6], az=0, el=5, dist=dist, fov=32, **kw)
+BACK = lambda dist=2.5, **kw: PAIR([0.03, 1.38, 0.6], az=180, el=9, dist=dist, fov=32, **kw)
+mv("bomi", 26.68, 28.2, "span", axis="x", gap=[[0, 0.3], [0.5, 0.75]], face=[[0, "proud"], [0.8, "smile"]], look="seol", headTo="seol", headAmt=0.3)
 mv("seol", 26.68, 28.2, "idle", face="soft", look="bomi", headTo="bomi", headAmt=0.5)
-shot(26.68, HAL, BUST("bomi", az=18, el=5, dist=1.75, fov=30, offset=[-0.42, 0.16, 0], p={"offset": [0, 0.32, 0], "dist": 2.7}), "bust", sub="br")
+shot(26.68, HAL, FRONT(3.0, p={"dist": 4.6}), "pair", sub="br")                                     # 곱의 미분
+shot(W(9, 2), HAL, CUc("bomi", az=12, dist=1.0, fov=27, offset=[-0.26, -0.06, 0], p={"offset": [0, -0.04, 0], "dist": 1.3}), "cu", sub="br")   # 앞 (front)
+shot(W(9, 4), HAL, BACK(2.4, p={"dist": 4.0}), "pair", sub="br")                                     # 뒤 (back)
+shot(W(9, 5), HAL, PAIR([0.0, 1.7, -0.6], az=0, el=6, dist=5.2, fov=36, p={"dist": 7.2}), "pair", sub="br")   # 더하기: panels join
 card("product", 26.72, 30.2, side="l", y=0.1, scale=0.85, at={"lhs": W(9, 0), "t1": W(9, 2), "plus": W(9, 5), "t2": W(9, 6)}, p={"y": 0.05})
 mv("seol", 28.2, 29.16, "span", axis="x", gap=[[0, 0.7], [0.6, 0.2]], face=[[0, "cool"], [0.5, "smile"]], look="bomi", headTo="bomi", headAmt=0.45)
 mv("bomi", 28.2, 29.16, "idle", face="warm", look="seol", headTo="seol", headAmt=0.55)
-shot(28.2, HAL, CUc("seol", az=-14, dist=1.0, fov=27, offset=[-0.3, -0.06, 0], p={"offset": [0, -0.04, 0], "dist": 1.35}), "cu", sub="br")
-# shoulders nearly touching, a shared smile as the two panels join
-mv("bomi", 29.16, 30.26, "idle", face=[[0, "smile"], [0.5, "bashful"]], look="seol", headTo="seol", headAmt=0.6)
-mv("seol", 29.16, 30.26, "idle", face=[[0, "smile"], [0.4, "warm"]], look="bomi", headTo="bomi", headAmt=0.6)
-shot(29.16, HAL, PAIR([0.05, 1.42, 0.6], az=4, el=4, dist=2.1, fov=30, offset=[-0.3, 0, 0], p={"offset": [0, -0.05, 0], "dist": 3.7}), "pair", sub="br")
+shot(W(9, 6), HAL, CUc("seol", az=-12, dist=1.0, fov=27, offset=[-0.3, -0.06, 0], p={"offset": [0, -0.04, 0], "dist": 1.35}), "cu", sub="br")   # 앞 (front)
+shot(W(9, 7), HAL, BACK(2.0, p={"dist": 3.6}), "pair", sub="br")                                     # 뒤 (back)
+# their hands drift toward each other, almost touch, and shyly pull back (seen from behind on the last "뒤")
+BR = [[0, 0.0], [0.55, 0.86], [0.8, 0.86], [1.1, 0.3]]
+mv("bomi", 29.16, 30.26, "handTo", side="L", with_="seol", keys=BR, dy=-0.62, fwd=0.04, hs="open", face=[[0, "smile"], [0.6, "bashful"]], look="seol", headTo="seol", headAmt=0.6)
+mv("seol", 29.16, 30.26, "handTo", side="R", with_="bomi", keys=BR, dy=-0.62, fwd=0.04, hs="open", face=[[0, "smile"], [0.55, "flutter"]], look="bomi", headTo="bomi", headAmt=0.6)
 singers["9"] = ["bomi", "seol"]
-# 19. chain rule: nested frames, outer f (rose) around inner g (blue); BOMI draws the outer, SEOL the inner
+# 19. chain rule: BOMI (outer f, rose) holds SEOL (inner g, blue) from behind, as if g sits inside f;
+# SEOL's hands rest over BOMI's. Nested frames behind them light the outer on "겉의", the inner on "속의"
 ev("nest", 30.26, 33.88, outer=W(10, 2), inner=W(10, 5))
-mv("bomi", 30.26, 31.54, "span", axis="pts", gap=[[0, 0.3], [0.6, 0.85]], h=-0.05, face=[[0, "playful"], [0.6, "smile"]], look="seol", headTo="seol", headAmt=0.35)
-mv("seol", 30.26, 31.54, "idle", face="soft", look="bomi", headTo="bomi", headAmt=0.5)
-shot(30.26, HAL, PAIR([0.05, 1.5, 0.3], az=0, el=7, dist=4.6, fov=36, to={"dist": 4.2}, offset=[-0.55, 0, 0], p={"offset": [0, 0.1, 0], "dist": 6.6}), "pair", sub="br")
+SE_h, BO_h = [0.0, 0.62], [-0.15, 0.34]
+mv("seol", 30.26, 33.88, "held", at=SE_h, yaw=0.0, keys=[[0, 0.0], [0.9, 1.0]], face=[[0, "flutter"], [0.8, "bashful"], [W(10, 5) - 30.26, "tender"]], lookAt=[0.0, 1.5, 3.0])
+mv("bomi", 30.26, 33.88, "hug", at=BO_h, yaw=0.06, with_="seol", keys=[[0, 0.25], [0.75, 1.0]], tilt=-0.16, face=[[0, "tender"], [W(10, 2) - 30.26, "warm"], [2.6, "bashful"]], lookAt=[0.0, 1.5, 3.0])
+shot(30.26, HAL, PAIR([-0.07, 1.3, 0.5], az=-16, el=5, dist=3.2, fov=32, to={"dist": 2.8}, p={"dist": 4.6, "to": {"dist": 4.2}}), "pair", sub="br")
 card("chain", 30.3, 33.84, side="l", y=0.1, scale=0.85, at={"lhs": W(10, 0), "outer": W(10, 2), "times": W(10, 4), "inner": W(10, 5)}, p={"y": 0.05})
-mv("bomi", 31.54, 32.76, "idle", face=[[0, "smile"], [0.6, "tender"]], look="seol", headTo="seol", headAmt=0.7)
-mv("seol", 31.54, 32.76, "idle", face="soft", look="bomi", headTo="bomi", headAmt=0.55)
-shot(31.54, HAL, CUc("bomi", az=26, dist=1.0, fov=27, offset=[-0.26, -0.06, 0], p={"offset": [0, -0.04, 0], "dist": 1.35}), "cu", sub="br")
-mv("seol", 32.76, 33.88, "span", axis="pts", gap=[[0, 0.35], [0.5, 0.18]], h=0.0, face=[[0, "cool"], [0.5, "bashful"]], look="bomi", headTo="bomi", headAmt=0.45)
-mv("bomi", 32.76, 33.88, "idle", face="warm", look="seol", headTo="seol", headAmt=0.6)
-shot(32.76, HAL, CUc("seol", az=-24, dist=1.05, fov=27, offset=[-0.3, -0.08, 0], p={"offset": [0, -0.04, 0], "dist": 1.4}), "cu", sub="br")
+shot(W(10, 2), HAL, PAIR([-0.1, 1.5, 0.5], az=-20, el=3, dist=1.35, fov=28, to={"dist": 1.25}, p={"dist": 2.0, "offset": [0, -0.12, 0]}), "cu", sub="br")   # 겉의 미분: BOMI cheek by SEOL's shoulder
+shot(W(10, 5), HAL, CUc("seol", az=-8, dist=1.05, fov=27, offset=[-0.06, -0.06, 0], to={"dist": 0.96}, p={"dist": 1.4}), "cu", sub="br")             # 속의 미분: SEOL inside the hug
 singers["10"] = ["bomi"]
 
 # ================================================================================================
 # E2 · 33.88-37.38 back in the limit garden: the interior extremum; the a cappella "기울기는 영" is a still
 # moment of eye contact under the horizontal gold tangent
 # ================================================================================================
+GAR = "dv_garden"
 mood(33.88, "dv_garden", 0.15)
 BOx, SEx = [-0.3, 0.55], [0.3, 0.55]
 hc(33.88, 37.38, [-1.5, 0.35, -1.3], 1.5, [[0, 0.0001]], pts=False, sec=False, autoTan=False, ext=[W(11, 2), W(11, 2) + 0.6], labels=True)
@@ -249,12 +269,15 @@ mv("bomi", 35.56, 37.38, "idle", yaw=0.95, face=[[0, "breath"], [0.7, "tender"]]
 mv("seol", 35.56, 36.2, "idle", yaw=-0.6, face="tender", lookAt=[0.0, 2.9, -1.3])
 shot(35.56, GAR, CUc("bomi", az=28, dist=1.0, fov=27, offset=[0.0, -0.06, 0], p={"dist": 1.35}), "cu", sub="br")
 mood(36.2, "dv_still", 0.25)
-mv("seol", 36.2, 37.38, "idle", yaw=-0.95, face=[[0, "breath"], [0.5, "warm"]], look="bomi", headTo="bomi", headAmt=0.75)
-shot(36.2, GAR, PAIR([0.0, 1.47, 0.55], az=0, el=3, dist=1.95, fov=28, to={"dist": 1.8}, p={"dist": 3.0}), "cu", sub="bc")
+# "기울기는 영": both hands held at the same height, the line between their hands level (slope 0)
+mv("bomi", 36.2, 37.38, "handTo", yaw=1.2, side="L", both=True, with_="seol", keys=[[0, 0.2], [0.45, 1.0]], dy=-0.22, fwd=0.0, lean=0.6, face=[[0, "breath"], [0.6, "tender"]], look="seol", headTo="seol", headAmt=0.75)
+mv("seol", 36.2, 37.38, "handTo", yaw=-1.2, side="R", both=True, with_="bomi", keys=[[0, 0.2], [0.45, 1.0]], dy=-0.22, fwd=0.0, lean=0.6, face=[[0, "breath"], [0.5, "warm"]], look="bomi", headTo="bomi", headAmt=0.75)
+shot(36.2, GAR, PAIR([0.0, 1.3, 0.55], az=0, el=4, dist=2.5, fov=28, to={"dist": 2.3}, p={"dist": 3.2}), "cu", sub="bc")
+letterbox.append({"t0": 36.2, "t1": 37.38})
 singers["11"] = ["seol"]
 
 # ================================================================================================
-# F · 37.38-41.26 final hook on the stairs: now SEOL comes down to BOMI and takes her hand
+# F · 37.38-41.26 final hook on the stairs: SEOL comes down to BOMI, they reach and almost touch
 # ================================================================================================
 mood(37.38, "dv_stairs", 0.1)
 flashes.append({"t": 37.4, "color": "#fff0f6", "amt": 0.16, "decay": 8})
@@ -264,10 +287,10 @@ mv("seol", 37.38, 38.8, "idle", at=[tread(9), zS], yaw=-1.25, face=[[0, "tender"
 shot(37.38, STR, CUc("bomi", az=-30, el=12, dist=1.15, fov=28, p={"dist": 1.5}), "cu", sub="bl")
 mv("seol", 38.8, 40.2, "goto", to=[[tread(8), zS], [tread(7), zS]], stride=0.5, endYaw=-1.25, face=[[0, "warm"], [0.8, "tender"]], look="bomi", headTo="bomi", headAmt=0.7, **SG)
 shot(38.8, STR, CUc("seol", az=30, el=-6, dist=1.15, fov=28, p={"dist": 1.5}), "cu", sub="br")
-HOLD = W(12, 4)
-mv("seol", 40.2, 41.26, "handTo", side="L", with_="bomi", keys=[[0, 0.3], [HOLD - 40.2, 1.0]], dy=-0.12, fwd=0.0, face=[[0, "tender"], [HOLD - 40.2, "warm"]], look="bomi", headTo="bomi", headAmt=0.75, **SG)
-mv("bomi", 39.76, 41.26, "handTo", side="R", with_="seol", keys=[[0, 0.0], [HOLD - 39.76 + 0.05, 1.0]], dy=-0.12, fwd=0.0, other="heart", face=[[0, "flutter"], [HOLD - 39.76 + 0.1, "bashful"], [HOLD - 39.76 + 0.5, "warm"]], look="seol", headTo="seol", headAmt=0.75, **SG)
-ev("thread", 39.76, 41.26, a="bomi:R", b="seol:L", touch=HOLD + 0.05, amt=0.6)
+NEAR = W(12, 4)
+mv("seol", 40.2, 41.26, "handTo", side="L", with_="bomi", keys=[[0, 0.3], [NEAR - 40.2, 0.84]], dy=-0.05, fwd=0.0, hs="open", face=[[0, "tender"], [NEAR - 40.2, "longing"]], look="bomi", headTo="bomi", headAmt=0.75, **SG)
+mv("bomi", 39.76, 41.26, "handTo", side="R", with_="seol", keys=[[0, 0.0], [NEAR - 39.76 + 0.05, 0.84]], dy=-0.05, fwd=0.0, hs="open", other="heart", face=[[0, "flutter"], [NEAR - 39.76 + 0.1, "longing"]], look="seol", headTo="seol", headAmt=0.75, **SG)
+ev("thread", 39.76, 41.26, a="bomi:R", b="seol:L", amt=0.6)
 shot(39.76, STR, PAIR([tread(6) - 0.1, th(6) + 1.22, 0.05], az=6, el=5, dist=2.6, fov=31, to={"dist": 2.35}, p={"dist": 3.6, "to": {"dist": 3.3}}), "pair", sub="bc")
 singers["12"] = ["bomi", "seol"]
 
@@ -277,67 +300,77 @@ singers["12"] = ["bomi", "seol"]
 STG = "dv_stage"
 mood(41.26, "dv_stage", 0.12)
 flashes.append({"t": 41.3, "color": "#ffe8f4", "amt": 0.22, "decay": 7})
-BOs, SEs = [-0.36, 0.7], [0.36, 0.7]
+# the walkable curve y = A f((x - ox)/B) (mirror of props_deriv.js RIDGE); SEOL stands at P (u = 0), BOMI starts at
+# Q (u = -1.6) and walks along the curve toward her; the light line between their hands is a secant of the ridge
+RG = dict(ox=0.3, zc=-0.4, A=0.63, B=1.4)
+def rx(u): return r(RG["ox"] + u * RG["B"])
+RGD = dict(ground="ridge", stairs=True)
+zR = -0.32
 MERGE = W(13, 3)
-HKS = [[0, 1.6], [41.5, 0.0, MERGE - 41.5]]
-hc(41.26, DUR + 1, [0.36 + 0.3, 1.0, -3.4], 2.2, HKS, pts=True, sec=True, legs=[41.4, 42.0], labels=True, mergeAt=MERGE, tanLabel=True, secLabel=True, rings=[42.4, 43.4])
-ev("tbeam", MERGE, DUR + 1, at=[0.66, 1.0 + 2.2, -3.42], L=17.0, grow=1.2)
-ev("marks", 41.26, DUR + 1)
-# side by side, hand in hand, looking up at the curve as Q slides toward P
-mv("bomi", 41.26, 43.12, "handTo", at=BOs, yaw=0.05, side="L", with_="seol", keys=[[0, 1.0]], dy=-0.46, fwd=0.06, face=[[0, "curious"], [1.0, "soft"]], lookAt=[-1.2, 3.0, -3.4])
-mv("seol", 41.26, 43.12, "handTo", at=SEs, yaw=-0.05, side="R", with_="bomi", keys=[[0, 1.0]], dy=-0.46, fwd=0.06, face="soft", lookAt=[0.4, 3.2, -3.4])
-shot(41.26, STG, WIDEc([0.0, 2.0, -1.2], az=0, el=6, dist=8.6, fov=40, to={"dist": 7.8}, p={"dist": 12.5, "to": {"dist": 11.5}}), "full", sub="bc")
-# BOMI turns from the curve to SEOL
-mv("bomi", 42.2, 43.12, "handTo", side="L", with_="seol", keys=[[0, 1.0]], dy=-0.46, fwd=0.06, face=[[0, "flutter"], [0.5, "tender"]], look="seol", headTo="seol", headAmt=0.8)
-shot(42.2, STG, CUc("bomi", az=28, dist=0.95, fov=27, offset=[0.22, -0.06, 0], p={"offset": [0, -0.04, 0], "dist": 1.3}), "cu", sub="bl")
+Q_END = 0.6 / RG["B"]                                  # BOMI stops 0.6 m from SEOL: Δx = 0.43 in curve units
+HKS = [[0, 1.6], [41.4, r(Q_END), 2.25], [43.65, 0.0, MERGE - 43.65]]
+hc(41.26, 52.45, [RG["ox"], 1.0, -3.4], 2.2, HKS, pts=True, sec=True, legs=[41.4, 42.0], labels=True, mergeAt=MERGE, tanLabel=True, secLabel=True, rings=[42.4, 43.4])
+ev("tbeam", MERGE, 52.45, at=[RG["ox"], 1.0 + 2.2, -3.42], L=17.0, grow=1.2)
+ev("marks", 41.26, 45.1)
+walk = [[rx(-1.6 + (1.6 - Q_END) * k / 4), zR] for k in range(1, 5)]
+mv("seol", 41.26, MERGE, "reachTo", at=[rx(0), zR], yaw=-0.15, side="R", with_="bomi", keys=[[0, 0.0], [0.6, 1.0]], face=[[0, "tender"], [1.5, "longing"]], look="bomi", headTo="bomi", headAmt=0.5, **RGD)
+mv("bomi", 41.26, MERGE, "reachTo", at=[rx(-1.6), zR], yaw=0.15, side="L", with_="seol", keys=[[0, 0.0], [0.5, 1.0]], walk=True, noTurn=True, to=walk, stride=0.45, forceEnd=True, endYaw=0.15,
+   face=[[0, "longing"], [1.4, "flutter"]], look="seol", headTo="seol", headAmt=0.5, **RGD)
+ev("thread", 41.3, MERGE + 0.4, a="bomi:L", b="seol:R", touch=MERGE, amt=0.85)
+shot(41.26, STG, WIDEc([-0.7, 2.0, -1.4], az=0, el=6, dist=8.0, fov=40, to={"dist": 7.4}, p={"dist": 11.5, "to": {"dist": 10.8}}), "full", sub="bc")
+shot(42.2, STG, PAIR([-0.75, 1.45, zR], az=0, el=5, dist=3.9, fov=34, to={"dist": 3.4, "target": [-0.35, 1.5, zR]}, p={"dist": 6.0, "to": {"dist": 5.4}}), "pair", sub="bc")
 card("sectan", 42.25, 45.05, side="r", y=0.08, scale=0.8, hk=HKS, p={"y": 0.05})
-# they turn to face each other, both hands held; the tangent locks on "기울기", slow dolly-in
-mv("bomi", 43.12, 43.9, "goto", to=[[-0.27, 0.7]], endYaw=1.2, face="tender", look="seol", headTo="seol", headAmt=0.8)
-mv("bomi", 43.9, 48.64, "handTo", yaw=1.2, side="L", both=True, with_="seol", keys=[[0, 0.3], [0.5, 1.0]], dy=-0.4, fwd=0.0, lean=0.8, face=[[0, "flutter"], [0.7, "warm"]], look="seol", headTo="seol", headAmt=0.8)
-mv("seol", 43.12, 43.9, "goto", to=[[0.27, 0.7]], endYaw=-1.2, face="tender", look="bomi", headTo="bomi", headAmt=0.8)
-mv("seol", 43.9, 48.64, "handTo", yaw=-1.2, side="R", both=True, with_="bomi", keys=[[0, 0.3], [0.5, 1.0]], dy=-0.4, fwd=0.0, lean=0.8, face=[[0, "tender"], [0.3, "warm"]], look="bomi", headTo="bomi", headAmt=0.8)
-shot(43.12, STG, PAIR([0.0, 1.95, 0.3], az=0, el=5, dist=4.4, fov=36, to={"dist": 2.0, "target": [0.0, 1.48, 0.7]}, p={"dist": 6.4, "to": {"dist": 3.6, "target": [0.0, 1.4, 0.7]}}), "pair", sub="bc")
+# "기울기": their inner hands join, the outer arms rise along one 45° line: the tangent, drawn with their bodies
+mv("bomi", MERGE, 45.1, "slope", with_="seol", inner="L", deg=45, keys=[[0, 0.0], [0.5, 1.0]], face=[[0, "flutter"], [0.5, "smile"]], look="seol", headTo="seol", headAmt=0.45, **RGD)
+mv("seol", MERGE, 45.1, "slope", with_="bomi", inner="R", deg=45, keys=[[0, 0.0], [0.5, 1.0]], face=[[0, "warm"], [0.4, "smile"]], look="bomi", headTo="bomi", headAmt=0.45, **RGD)
+shot(MERGE, STG, PAIR([0.0, 1.95, -0.6], az=0, el=5, dist=5.2, fov=38, to={"dist": 4.7}, p={"dist": 7.4, "to": {"dist": 6.8}}), "pair", sub="bc")
 singers["13"] = ["bomi", "seol"]
+# 45.10: down on the stage floor in front of the ridge, facing each other, both hands held
+# face to face: SEOL flirts and winks (her close-up), BOMI blushes, then winks back with a giggle (hers); SEOL goes shy
+mv("bomi", 45.1, 48.64, "handTo", at=[-0.27, 0.7], yaw=1.2, side="L", both=True, with_="seol", keys=[[0, 0.6], [0.4, 1.0]], dy=-0.4, fwd=0.0, lean=0.8, face=[[0, "flutter"], [0.9, "bashful"], [1.4, "flirt"], [1.62, "winkL"], [1.95, "giggle"], [2.7, "warm"]], look="seol", headTo="seol", headAmt=0.8)
+mv("seol", 45.1, 48.64, "handTo", at=[0.27, 0.7], yaw=-1.2, side="R", both=True, with_="bomi", keys=[[0, 0.6], [0.4, 1.0]], dy=-0.4, fwd=0.0, lean=0.8, face=[[0, "tender"], [0.45, "flirt"], [0.85, "wink"], [1.2, "flirt"], [1.75, "bashful"], [2.9, "warm"]], look="bomi", headTo="bomi", headKeys=[[0, 0.8], [1.8, 0.8], [2.05, 0.15], [2.8, 0.8]])
 # 45.10 "변화하는": SEOL now holds the gaze (no looking away any more)
-shot(45.1, STG, CUc("seol", az=-34, dist=0.9, fov=27, offset=[0.0, -0.05, 0], p={"dist": 1.25}), "cu", sub="br")
-shot(46.38, STG, CUc("bomi", az=34, dist=0.9, fov=27, offset=[0.0, -0.05, 0], p={"dist": 1.25}), "cu", sub="bl")
+shot(45.1, STG, CUc("seol", az=40, dist=0.9, fov=27, offset=[0.0, -0.05, 0], p={"dist": 1.25}), "cu", sub="br")
+shot(46.38, STG, CUc("bomi", az=40, dist=0.9, fov=27, offset=[0.1, -0.05, 0], p={"dist": 1.25}), "cu", sub="bl")
 # "순간까지": the joined hands and both faces, intimate two-shot from the side
 shot(47.06, STG, PAIR([0.0, 1.25, 0.7], az=24, el=8, dist=1.9, fov=30, to={"az": 16}, p={"dist": 3.2}), "pair", sub="bc")
 singers["14"] = ["bomi"]
 # "Differentiate me": closer still, foreheads near; the last "변화율" a cappella, held still
 mood(50.75, "dv_stop", 0.3)
-mv("bomi", 48.64, 52.45, "handTo", side="L", both=True, with_="seol", keys=[[0, 1.0]], dy=-0.4, fwd=0.0, lean=1.0, face=[[0, "warm"], [1.8, "bashful"], [2.6, "tender"]], look="seol", headTo="seol", headAmt=0.85)
-mv("seol", 48.64, 52.45, "handTo", side="R", both=True, with_="bomi", keys=[[0, 1.0]], dy=-0.4, fwd=0.0, lean=1.0, face=[[0, "warm"], [2.0, "tender"]], look="bomi", headTo="bomi", headAmt=0.85)
+letterbox.append({"t0": 50.75, "t1": 52.45})
+mv("bomi", 48.64, 52.45, "handTo", side="L", both=True, with_="seol", keys=[[0, 1.0]], dy=-0.4, fwd=0.0, lean=1.0, face=[[0, "warm"], [0.7, "flirt"], [1.7, "bashful"], [2.6, "tender"]], look="seol", headTo="seol", headAmt=0.85)
+mv("seol", 48.64, 52.45, "handTo", side="R", both=True, with_="bomi", keys=[[0, 1.0]], dy=-0.4, fwd=0.0, lean=1.0, face=[[0, "warm"], [0.9, "bashful"], [1.6, "giggle"], [2.4, "tender"]], look="bomi", headTo="bomi", headAmt=0.85)
 shot(48.64, STG, PAIR([0.0, 1.5, 0.7], az=0, el=3, dist=1.75, fov=28, to={"dist": 1.6}, p={"dist": 2.7, "fov": 34, "offset": [0, -0.3, 0], "to": {"dist": 2.5}}), "cu", sub="bc")
 shot(W(15, 2), STG, PAIR([0.0, 1.5, 0.7], az=0, el=2, dist=1.3, fov=26, to={"dist": 1.22}, offset=[0, 0.02, 0], p={"dist": 2.15, "fov": 34, "offset": [0, -0.3, 0], "to": {"dist": 2.0}}), "cu", sub="bc")
 singers["15"] = ["bomi", "seol"]
 
 # ================================================================================================
-# G · 52.45-60.0 outro: hand in hand under the tangent; the closing definition; the end title; fade
+# G · 52.45-60.0 instrumental outro in the sunset classroom: the whole lesson written large on the blackboard,
+# the two hand in hand beside it (school uniform again); a look to each other, to the lens; end title; fade
 # ================================================================================================
-mood(52.45, "dv_end", 0.2)
-flashes.append({"t": 52.5, "color": "#fff2f8", "amt": 0.14, "decay": 6})
-mv("bomi", 52.45, 55.22, "handTo", yaw=0.15, side="L", with_="seol", keys=[[0, 0.6], [0.6, 1.0]], dy=-0.46, fwd=0.06, face=[[0, "warm"], [1.2, "smile"]], look="seol", headTo="seol", headAmt=0.5)
-mv("seol", 52.45, 55.22, "handTo", yaw=-0.15, side="R", with_="bomi", keys=[[0, 0.6], [0.6, 1.0]], dy=-0.46, fwd=0.06, face=[[0, "warm"], [1.4, "smile"]], look="bomi", headTo="bomi", headAmt=0.45)
-shot(52.45, STG, WIDEc([0.0, 2.1, -1.4], az=0, el=7, dist=9.0, fov=40, to={"dist": 7.6, "el": 9}, p={"dist": 13.0, "to": {"dist": 11.6}}), "full", sub="bc")
-card("final", 52.7, 55.2, side="c", y=0.05, scale=0.8, at={"lhs": 52.7, "rhs": 53.4}, p={"y": 0.05})
-ev("floorpulse", 52.5)
+mood(52.45, "dv_classEnd", 0.2)
+SUM = {"type": "summary", "hk": [[0, 1.4], [52.8, 0.0, 1.8]], "at": {"title": 52.5, "graph": 52.55, "r1": 52.9, "r1b": 53.5, "r2": 54.2, "r3": 54.9, "r4": 55.6, "r5": 56.3}}
+ev("board", 52.45, DUR + 1, card=SUM)
+card("summary", 52.5, 57.4, only="portrait", side="c", y=0.06, scale=3.0, hk=SUM["hk"], at=SUM["at"])
+BOo, SEo = [-2.6, -1.25], [-2.05, -1.25]
+mv("bomi", 52.45, 57.4, "handTo", at=BOo, yaw=0.35, side="L", with_="seol", keys=[[0, 1.0]], dy=-0.46, fwd=0.06, face=[[0, "warm"], [1.4, "smile"]], lookAt=[0.4, 1.9, -3.9])
+mv("seol", 52.45, 57.4, "handTo", at=SEo, yaw=0.3, side="R", with_="bomi", keys=[[0, 1.0]], dy=-0.46, fwd=0.06, face=[[0, "soft"], [1.6, "smile"]], lookAt=[0.4, 1.9, -3.9])
+shot(52.45, CLS, WIDEc([-0.45, 1.75, -3.9], az=0, el=4, dist=7.0, fov=40, to={"dist": 6.7}, p={"target": [-2.3, 1.75, -1.25], "dist": 4.0, "to": {"dist": 3.8}}), "full", sub="bc")
+shot(55.0, CLS, WIDEc([0.0, 1.95, -3.9], az=0, el=2, dist=5.0, fov=40, to={"dist": 4.9}, p={"target": [-2.3, 1.72, -1.25], "dist": 3.4, "to": {"dist": 3.2}}), "full", sub="bc")
 # they look at each other, then to the lens together (ending fairy, hand in hand)
-mv("bomi", 55.22, DUR + 1, "handTo", side="L", with_="seol", keys=[[0, 1.0]], dy=-0.46, fwd=0.06, face=[[0, "smile"], [1.4, "bright"]], look="seol", headTo="seol", headKeys=[[0, 0.5], [1.3, 0.0]])
-mv("seol", 55.22, DUR + 1, "handTo", side="R", with_="bomi", keys=[[0, 1.0]], dy=-0.46, fwd=0.06, face=[[0, "warm"], [1.5, "bright"]], look="bomi", headTo="bomi", headKeys=[[0, 0.5], [1.4, 0.0]])
-CHO["bomi"][-1]["lookCamAt"] = 1.3
-shot(55.22, STG, PAIR([0.0, 1.32, 0.7], az=0, el=6, dist=2.5, fov=30, to={"dist": 2.25}, p={"dist": 3.9, "to": {"dist": 3.6}}), "bust", sub="bc")
-shot(57.84, STG, PAIR([0.0, 1.5, 0.7], az=0, el=3, dist=1.5, fov=28, to={"dist": 1.38}, p={"dist": 2.6, "to": {"dist": 2.4}}), "cu", sub="bc")
-titles = [{"t0": 55.4, "t1": DUR + 0.05, "y": 0.14, "py": 0.16, "inD": 0.9, "hold": True}]
+mv("bomi", 57.4, DUR + 1, "handTo", side="L", with_="seol", keys=[[0, 1.0]], dy=-0.46, fwd=0.06, face=[[0, "smile"], [1.1, "bright"]], look="seol", headTo="seol", headKeys=[[0, 0.6], [1.1, 0.0]])
+mv("seol", 57.4, DUR + 1, "handTo", side="R", with_="bomi", keys=[[0, 1.0]], dy=-0.46, fwd=0.06, face=[[0, "warm"], [1.2, "bright"]], look="bomi", headTo="bomi", headKeys=[[0, 0.6], [1.2, 0.0]])
+shot(57.4, CLS, PAIR([-2.33, 1.42, -1.25], az=-12, el=3, dist=1.75, fov=28, to={"dist": 1.6}, p={"dist": 2.7, "to": {"dist": 2.5}}), "cu", sub="bc")
+titles = [{"t0": 57.9, "t1": DUR + 0.05, "y": 0.14, "py": 0.16, "inD": 0.8, "hold": True}]
 fades.append({"t0": 59.45, "t1": DUR + 0.02, "dir": "out"})
 
 # ---------------- finalize ----------------
 # the end-of-song "look to the lens": split the last segments so gaze returns to the camera
-for who, t_ in (("bomi", 56.5), ("seol", 56.6)):
-    seg = CHO[who][-1]; seg.pop("lookCamAt", None)
+for who, t_ in (("bomi", 58.5), ("seol", 58.6)):
+    seg = CHO[who][-1]
     tail = {k: v for k, v in seg.items() if k not in ("look", "headTo", "headKeys", "at", "yaw")}
     tail["t0"], seg["t1"] = r(t_), r(t_)
-    tail["face"] = "bright"
+    tail["face"] = [[0, "bright"], [0.5, "winkL"], [0.85, "bright"]] if who == "bomi" else "bright"   # BOMI winks to the lens
     CHO[who].append(tail)
 for segs in CHO.values():   # handTo partner field: 'with' is a Python keyword in kwargs
     for s_ in segs:
