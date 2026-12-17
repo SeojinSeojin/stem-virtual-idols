@@ -770,5 +770,177 @@
     ],
     "thumbnail": "미분계수\n순간의 변화율",
     "title": "Derivative Song: Average to Instantaneous Rate of Change, Secant to Tangent | K-pop"
+  },
+  "differentiate-hook": {
+    "accent": "#f6c453",
+    "description": "BOMI and SEOL are two points on one curve. As they close in, the secant through them turns into the tangent, and its slope is the instantaneous rate of change f′(a).\n\nFull music video: https://youtu.be/JdFZnWpH10g",
+    "hashtags": [
+      "#미분계수",
+      "#미분",
+      "#STEMPOP",
+      "#Shorts"
+    ],
+    "keywords": [
+      "미분계수",
+      "미분",
+      "순간변화율",
+      "평균변화율",
+      "도함수",
+      "접선의 기울기",
+      "거듭제곱의 미분",
+      "곱의 미분",
+      "합성함수의 미분",
+      "극값",
+      "고등학교 수학",
+      "수학 노래",
+      "공식 암기송",
+      "derivative",
+      "instantaneous rate of change",
+      "power rule",
+      "product rule",
+      "chain rule",
+      "calculus song",
+      "K-pop study song"
+    ],
+    "ko": {
+      "title": "두 점이 가까워지면 보이는 기울기: 할선에서 접선으로 | 미분계수 노래 #Shorts",
+      "description": "곡선 위의 두 점 P, Q가 가까워지면?\n\n✔ 두 점을 잇는 할선이 접선으로\n✔ 그 기울기가 미분계수 f′(a) = 순간의 변화율\n\n전체 뮤직비디오: https://youtu.be/JdFZnWpH10g\n\n출연: 보미(BOMI), 설(SEOL)\n음악: STEM POP (Suno AI) | 3D 애니메이션: Three.js / VRM\n\n#미분계수 #미분 #수학송 #STEMPOP #Shorts"
+    },
+    "made_for_kids": false,
+    "members": [
+      "BOMI",
+      "SEOL"
+    ],
+    "thumbnail": "두 점이 가까워지면\n보이는 기울기",
+    "title": "When Two Points Close In, the Tangent Slope Appears | Derivative Song #Shorts"
+  },
+  "differentiate-definition": {
+    "accent": "#f6c453",
+    "description": "The average rate of change Δy/Δx = (f(b) − f(a))/(b − a) is the slope of the secant. Let Δx approach 0 and its limit is the derivative f′(a). Then the power rule: (xⁿ)′ = nxⁿ⁻¹.\n\nFull music video: https://youtu.be/JdFZnWpH10g",
+    "hashtags": [
+      "#평균변화율",
+      "#미분계수",
+      "#STEMPOP",
+      "#Shorts"
+    ],
+    "keywords": [
+      "미분계수",
+      "미분",
+      "순간변화율",
+      "평균변화율",
+      "도함수",
+      "접선의 기울기",
+      "거듭제곱의 미분",
+      "곱의 미분",
+      "합성함수의 미분",
+      "극값",
+      "고등학교 수학",
+      "수학 노래",
+      "공식 암기송",
+      "derivative",
+      "instantaneous rate of change",
+      "power rule",
+      "product rule",
+      "chain rule",
+      "calculus song",
+      "K-pop study song"
+    ],
+    "ko": {
+      "title": "평균변화율에서 미분계수로: Δy/Δx, Δx → 0 | 미분 노래 #Shorts",
+      "description": "평균변화율에서 미분계수까지 한 번에!\n\n✔ 평균변화율 = Δy/Δx = (f(b) − f(a))/(b − a), 할선의 기울기\n✔ Δx → 0일 때의 극한 = 미분계수 f′(a)\n✔ 거듭제곱의 미분 (xⁿ)′ = nxⁿ⁻¹\n\n전체 뮤직비디오: https://youtu.be/JdFZnWpH10g\n\n출연: 보미(BOMI), 설(SEOL)\n음악: STEM POP (Suno AI) | 3D 애니메이션: Three.js / VRM\n\n#평균변화율 #미분계수 #수학송 #STEMPOP #Shorts"
+    },
+    "made_for_kids": false,
+    "members": [
+      "BOMI",
+      "SEOL"
+    ],
+    "thumbnail": "평균변화율에서\n미분계수로",
+    "title": "Average Rate of Change → Derivative: Δy/Δx as Δx → 0 | Derivative Song #Shorts"
+  },
+  "differentiate-full": {
+    "accent": "#f6c453",
+    "description": "The whole Differentiate Me song in vertical: average rate of change, the limit Δx → 0, the derivative f′(a), the power, product and chain rules, slope 0 at an interior extremum, and the secant turning into the tangent.\n\nFull music video: https://youtu.be/JdFZnWpH10g",
+    "hashtags": [
+      "#미분계수",
+      "#미분",
+      "#STEMPOP",
+      "#Shorts"
+    ],
+    "keywords": [
+      "미분계수",
+      "미분",
+      "순간변화율",
+      "평균변화율",
+      "도함수",
+      "접선의 기울기",
+      "거듭제곱의 미분",
+      "곱의 미분",
+      "합성함수의 미분",
+      "극값",
+      "고등학교 수학",
+      "수학 노래",
+      "공식 암기송",
+      "derivative",
+      "instantaneous rate of change",
+      "power rule",
+      "product rule",
+      "chain rule",
+      "calculus song",
+      "K-pop study song"
+    ],
+    "ko": {
+      "title": "미분 한 곡 정리: 평균변화율, 미분계수, 곱의 미분, 합성함수의 미분 | K-pop #Shorts",
+      "description": "미분계수를 한 곡으로!\n\n✔ 평균변화율 Δy/Δx와 Δx → 0의 극한\n✔ 미분계수 f′(a) = 순간변화율 = 접선의 기울기\n✔ 거듭제곱의 미분, 곱의 미분, 합성함수의 미분\n✔ 미분 가능한 내부 극값에서 기울기는 0\n\n전체 뮤직비디오: https://youtu.be/JdFZnWpH10g\n\n출연: 보미(BOMI), 설(SEOL)\n음악: STEM POP (Suno AI) | 3D 애니메이션: Three.js / VRM\n\n#미분계수 #미분 #수학송 #STEMPOP #Shorts"
+    },
+    "made_for_kids": false,
+    "members": [
+      "BOMI",
+      "SEOL"
+    ],
+    "thumbnail": "미분계수\n한 곡 정리",
+    "title": "Derivatives in One Song: Rate of Change, Power, Product & Chain Rules | K-pop #Shorts"
+  },
+  "differentiate-tangent": {
+    "accent": "#f6c453",
+    "description": "On the final hook the secant between BOMI and SEOL locks into the tangent at P: its slope is the derivative, here f′(0) = 1.\n\nFull music video: https://youtu.be/JdFZnWpH10g",
+    "hashtags": [
+      "#접선",
+      "#미분계수",
+      "#STEMPOP",
+      "#Shorts"
+    ],
+    "keywords": [
+      "미분계수",
+      "미분",
+      "순간변화율",
+      "평균변화율",
+      "도함수",
+      "접선의 기울기",
+      "거듭제곱의 미분",
+      "곱의 미분",
+      "합성함수의 미분",
+      "극값",
+      "고등학교 수학",
+      "수학 노래",
+      "공식 암기송",
+      "derivative",
+      "instantaneous rate of change",
+      "power rule",
+      "product rule",
+      "chain rule",
+      "calculus song",
+      "K-pop study song"
+    ],
+    "ko": {
+      "title": "할선에서 접선으로: 순간의 기울기 | 미분계수 노래 #Shorts",
+      "description": "마지막 후렴: 할선이 접선으로 바뀌는 순간!\n\n✔ 두 점이 가까워질수록 할선 → 접선\n✔ 접선의 기울기 = 미분계수 (이 곡선에서는 f′(0) = 1)\n\n전체 뮤직비디오: https://youtu.be/JdFZnWpH10g\n\n출연: 보미(BOMI), 설(SEOL)\n음악: STEM POP (Suno AI) | 3D 애니메이션: Three.js / VRM\n\n#접선 #미분계수 #수학송 #STEMPOP #Shorts"
+    },
+    "made_for_kids": false,
+    "members": [
+      "BOMI",
+      "SEOL"
+    ],
+    "thumbnail": "할선에서\n접선으로",
+    "title": "Secant to Tangent: the Slope at One Instant | Derivative Song #Shorts"
   }
 }
