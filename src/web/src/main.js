@@ -20,6 +20,7 @@ import { Spectacle } from './spectacle.js';
 import { ATTN_PANELS } from './hud_attn.js';
 import { TokenWorld } from './tokenworld.js';
 import { SongWorld, SONG_PANELS } from './songworld.js';
+import { runBench } from './motion/bench.js';
 import { MotionSystem } from './motion/system.js';
 import { MotionDebug } from './motion/debug.js';
 import { summarize } from './motion/qa.js';
@@ -721,4 +722,4 @@ function motionReport(meta = {}) {
 }
 function setCam(cam) { S.cfg.camOverride = cam; }
 function motionInfo(t) { return { last: S.motion.last && { t: S.motion.last.t, violations: S.motion.last.violations.map(({ n, pA, pB, ...v }) => ({ ...v, at: pA ? pA.clone().lerp(pB, 0.5).toArray() : null })), active: S.motion.last.active } }; }
-window.STEM = { init, frame, snapshot, qa, greenCount, S, FACES, motionStart, motionReport, setCam, motionInfo };
+window.STEM = { init, frame, snapshot, qa, greenCount, S, FACES, motionStart, motionReport, setCam, motionInfo, motionBench: (o) => runBench(S, o) };

@@ -97,13 +97,31 @@ def build(broken=False):
         "rings": [], "letterbox": [], "holos": [], "orbs": [], "whips": [], "singers": {}, "spectacle": [],
     }
 
-def write(song, sb):
+# Regression-benchmark scenes: the same set and stairs, two members idle side by side (cases are built in the page by
+# src/web/src/motion/bench.js). Covers all four approved members and representative wardrobes.
+BENCH = [("92-motion-bench-seol-bomi-academy", "seol", "bomi", "academy", "academy"),
+         ("93-motion-bench-seol-bomi-stage", "seol", "bomi", "stage_dress", "cyber_suit"),
+         ("94-motion-bench-haeon-yul-academy", "haeon", "yul", "academy", "academy"),
+         ("95-motion-bench-haeon-yul-stage", "haeon", "yul", "stage", "casual"),
+         ("96-motion-bench-bomi-haeon-casual", "bomi", "haeon", "casual", "casual")]
+
+def build_bench(song, a, b):
+    sb = build(False)
+    idle = {k: v for k, v in sb["choreo"]["seol"][1].items() if k not in ("move", "to")}
+    sb.update(song=song, duration=4.0, interactions=[], shots=[{"t0": 0, "t1": 4.0, "set": "white", "cam": cam("group:1.1", dist=3.4)}],
+              start={a: {"pos": [-0.4, 0.2], "yaw": 0}, b: {"pos": [0.4, 0.2], "yaw": 0}},
+              choreo={a: [dict(idle, t0=0, t1=4.0)], b: [dict(idle, t0=0, t1=4.0)]}, fades=[])
+    return sb
+
+def write(song, sb, members=("seol", "bomi"), outfits=("academy", "academy")):
     d = os.path.join(ROOT, "songs", song); os.makedirs(d, exist_ok=True)
     n = int(DUR / BEAT) + 2
     beats = {"duration": DUR, "bpm": BPM, "beats": [r(i * BEAT) for i in range(n)], "downbeats": [r(i * BEAT * 4) for i in range(n // 4)],
              "energy_hz": 10, "energy": [0.35] * int(DUR * 10 + 20), "vocal_level": [0.0] * int(DUR * 10 + 20), "note": "synthetic 100 BPM grid (no audio)"}
-    cast = {"song": song, "mode": "female_duo", "members": ["seol", "bomi"], "center": "seol", "parts": {"default": "seol"},
-            "wardrobe": {"default": {"seol": "academy", "bomi": "academy"}, "note": "school uniforms suit the shy duet acting"}}
+    m0, m1 = members
+    mode = "female_duo" if set(members) <= {"seol", "bomi"} else "duo"
+    cast = {"song": song, "mode": mode, "members": [m0, m1], "center": m0, "parts": {"default": m0},
+            "wardrobe": {"default": {m0: outfits[0], m1: outfits[1]}, "note": "school uniforms suit the shy duet acting"}}
     for name, obj in [("storyboard.json", sb), ("beats.json", beats), ("cast.json", cast), ("events.json", {"note": "none", "events": []})]:
         json.dump(obj, open(os.path.join(d, name), "w"), indent=1)
     od = os.path.join(ROOT, "output", song); os.makedirs(od, exist_ok=True)
@@ -113,3 +131,5 @@ def write(song, sb):
 if __name__ == "__main__":
     write("90-idol-motion", build(False))
     write("91-idol-motion-broken", build(True))
+    for song, a, b, oa, ob in BENCH:
+        write(song, build_bench(song, a, b), (a, b), (oa, ob))

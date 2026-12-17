@@ -64,7 +64,7 @@ export function collectVertices(idol) {
     const cls = new Uint8Array(pos.count); // 0 unused, 1 body (skin/cloth/face), 2 hair
     for (const g of groups) {
       const c = matClass(mats[g.materialIndex ?? 0]?.name);
-      const code = c === 'hair' ? 2 : c === 'other' ? 0 : 1;
+      const code = c === 'hair' ? 2 : c === 'other' ? 0 : c === 'skin' ? 3 : 1;
       for (let i = g.start; i < g.start + g.count; i++) { const vi = geo.index ? geo.index.getX(i) : i; if (code && !cls[vi]) cls[vi] = code; }
     }
     const cache = new Map();
@@ -79,7 +79,7 @@ export function collectVertices(idol) {
       let hb = cache.get(bone); if (hb === undefined) { hb = resolve(bone); cache.set(bone, hb); }
       if (!hb) continue;
       if (!byBone.has(hb)) byBone.set(hb, []);
-      byBone.get(hb).push(v.clone());
+      const pt = v.clone(); pt.skin = cls[i] === 3; byBone.get(hb).push(pt);
     }
   });
   return { byBone, hairPts };
@@ -126,6 +126,10 @@ export function calibrateProxies(idol, cfg = {}) {
     const node = idol.b(R.node);
     if (!node) continue;
     let pts = R.bones.flatMap((b) => byBone.get(b) || []);
+    // limbs: fit to skin when there is enough of it; loose cloth weighted to a limb (a skirt hem on the thigh, a
+    // puffed sleeve) would inflate the capsule and flag a resting hand as penetration. Cloth is covered by the
+    // spring colliders and the mesh-level check instead.
+    if (/^(thigh|calf|upperArm|forearm)/.test(R.id || R.region || '')) { const sk = pts.filter((p) => p.skin); if (sk.length >= 40) pts = sk; }
     let A = wp(R.a), B = R.b ? wp(R.b) : null;
     if (!A || (R.b && !B)) continue;
     if (R.twin) {

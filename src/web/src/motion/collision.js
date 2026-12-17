@@ -12,6 +12,7 @@ export const TOL = {
   intended: { warn: 0.03, block: 0.05 },      // declared contact regions (hand-hold, hug, lean)
   self: { warn: 0.022, block: 0.04 },         // non-adjacent self overlap
   thighs: { warn: 0.035, block: 0.06 },       // thighs touch at rest; only deep crossings count
+  armFlank: { warn: 0.04, block: 0.065 },     // own arm resting on the own torso: the twin torso capsules overestimate the flanks and vest/flesh compress
   finger: { warn: 0.006, block: 0.012 },      // finger-through-finger
   hair: { warn: 0.02, block: 0.04 },          // hair spring joints inside a partner's head/torso
 };
@@ -85,7 +86,9 @@ export function checkSelf(idol, selfContacts = []) {
     const base = (idol.selfBaseline && idol.selfBaseline[key]) || 0;
     const fing = p.group === 'finger' && q.group === 'finger';
     const decl = selfContacts.some((c) => [p.group, p.region].some((g) => c.includes(g)) && [q.group, q.region].some((g) => c.includes(g)));
-    const T = fing ? TOL.finger : p.group === 'thigh' && q.group === 'thigh' ? TOL.thighs : decl ? TOL.intended : TOL.self;
+    const arm = (g) => g === 'upperArm' || g === 'forearm', core = (g) => g === 'torso' || g === 'pelvis';
+    const flank = (arm(p.group) && core(q.group)) || (arm(q.group) && core(p.group));
+    const T = fing ? TOL.finger : p.group === 'thigh' && q.group === 'thigh' ? TOL.thighs : flank ? TOL.armFlank : decl ? TOL.intended : TOL.self;
     const depth = -r.sep - base;
     if (depth <= T.warn) continue;
     out.push({ type: 'selfPenetration', ids: [idol.id], regions: [p.region, q.region], groups: [p.group, q.group], value: depth, tol: depth > T.block ? T.block : T.warn,

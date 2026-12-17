@@ -371,9 +371,9 @@ export class Choreo {
         if (Math.abs(yawS - P.cur.yaw) > 1e-3) P.setYaw(s.t0, yawS);
         let k = s.from, joined = false;
         const place = (kk, side) => {
-          // the whole sole must sit on the tread (ankle ~6 cm in front of the heel, toe ~18 cm ahead): clamp the
+          // the whole sole must sit on the tread (ankle ~6 cm in front of the heel, toe up to ~21 cm ahead): clamp the
           // authored along-offset per tread and walking direction, else toes go into the next riser / heels hang off
-          const tr = SF.tread(s.surface, kk), half = tr ? tr.depth / 2 : 0.2, BACK = 0.06, FWD = 0.18, M = 0.01;
+          const tr = SF.tread(s.surface, kk), half = tr ? tr.depth / 2 : 0.2, BACK = 0.06, FWD = 0.215, M = 0.01; // FWD covers the male shoes (HAEON/YUL ~21 cm ankle-to-toe)
           const lo = up ? -half + BACK + M : -half + FWD + M, hi = up ? half - FWD - M : half - BACK - M;
           const al = lo <= hi ? Math.min(hi, Math.max(lo, s.along || 0)) : (lo + hi) / 2;
           const c = SF.onTread(s.surface, kk, s.lateral || 0, al), sg = side === 'L' ? 1 : -1;

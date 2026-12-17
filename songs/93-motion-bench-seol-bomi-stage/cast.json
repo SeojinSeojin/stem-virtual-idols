@@ -1,0 +1,19 @@
+{
+ "song": "93-motion-bench-seol-bomi-stage",
+ "mode": "female_duo",
+ "members": [
+  "seol",
+  "bomi"
+ ],
+ "center": "seol",
+ "parts": {
+  "default": "seol"
+ },
+ "wardrobe": {
+  "default": {
+   "seol": "stage_dress",
+   "bomi": "cyber_suit"
+  },
+  "note": "school uniforms suit the shy duet acting"
+ }
+}
