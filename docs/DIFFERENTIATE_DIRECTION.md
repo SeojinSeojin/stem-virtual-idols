@@ -16,6 +16,21 @@ Owner brief 2026-12-16 ("STEM POP — DIFFERENTIATE ME"): teach the derivative w
 | more varied sets, school uniform a few times | 16.28–19.96, 52.45–60 | new `dv_class` set (sunset classroom with a live chalkboard); `academy` uniform (opaque tights) for the classroom lesson, the stairs and hall (16.28–37.38) and the outro |
 | winks, shyness, flirting in face-to-face close-ups | 45.10–48.30, end | SEOL `flirt` → `wink` → shy look-away; BOMI `flutter` → `flirt` → `winkL` → `giggle`; BOMI winks to the lens at the end. New clean wink: one eye on its own Close shape with its smile arc removed (PRODUCTION_BIBLE supersession log) |
 
+**Owner notes round 2 (2026-12-16/17; implemented, rendered and inspected):**
+
+| note | where | how |
+|---|---|---|
+| line 15: no back-of-head shot; faces together, looking at each other | 48.64–52.45 | new setup with BOMI screen-right: BOMI three-quarter to the lens (head only partly turned; in full profile her bob hides her face), SEOL in profile; reverse close-ups on both faces |
+| "differenciate me" look: closer and closer, as if about to kiss | 48.64–52.45 | three steps closer (±0.29 → ±0.235 → ±0.19 m, lean 0.6 → 1.15), held a breath apart in the a cappella stop while the camera creeps in |
+| at the very end, faces close as if to kiss | 57.4–60 (classroom) | they turn to each other, both hands, faces almost touching; BOMI glances to the lens with a wink at 59.0 |
+| opening on graph paper with x and y axes | 0–16.28 | new `dv_paper` set: cream graph paper (10 cm / 50 cm / 1 m grid) on the floor and a tall back wall, ink axes with arrows, ticks, numbers, y = f(x) drawn on the wall |
+| line 14: lying on the graph paper, looking at each other, reaching to hold hands | 45.10–48.64 | new lie pose (character.js: the pose is solved standing, then laid on the back about the root; spring gravity follows the body so the skirt stays along the legs, hair falls toward the floor), `lieReach` move; top-down shots with a slow roll, face-level close-ups for the winks (camera roll ±90°); fingertips meet on "순간까지" across the paper's y axis |
+| average-rate board: darker, too short to read | 16.28–19.96 | darker board; one board for the whole beat, 평균 변화율 = Δy/Δx = (f(b) − f(a))/(b − a) written at 16.4 and held 3.5 s |
+| shadow on BOMI's face in the hug; hold closer and tighter; nuzzle / stroke | 30.26–33.88 | BOMI moved beside SEOL (cheek to cheek, out of the line where SEOL's head shadowed her face), tighter arms; `nuzzle` (BOMI's cheek rubs against SEOL's) and `stroke` (SEOL strokes BOMI's arm around her waist and leans into her) |
+| final "할선에서 접선으로": background too bright | 41.26–45.10 | `dv_ridge` mood (darker sky, low glow and bloom, stronger key and rim), tangent beam ends at 45.1, smaller corner card |
+
+Q1 for the lying pose: the camera floor clamp still applies near a lying performer except on the head side of her chest (face-level close-ups only, never from the feet end); per-frame scans of 45.0–52.5: 0 frames in both aspects.
+
 ## 1. Treatment
 
 **Core metaphor: as the two points get closer, the hidden slope is revealed; as the math becomes more precise, the girls become emotionally closer.**
@@ -43,7 +58,7 @@ Owner brief 2026-12-16 ("STEM POP — DIFFERENTIATE ME"): teach the derivative w
 
 | # | time | set | beat | math on screen |
 |---|---|---|---|---|
-| A | 0–16.28 | Twilight Graph Terrace | ECU/CU glances, wide with a member under each point, BOMI steps closer, SEOL looks away and back, hand to heart in the hush | two points + secant over them; cards `reveal` (Δx → 0: 할선 → 접선), `inst` (f′(a) = 순간의 변화율) |
+| A | 0–16.28 | Giant Graph Paper (owner round 2; was the twilight terrace) | ECU/CU glances, wide with a member under each point, BOMI steps closer, SEOL looks away and back, hand to heart in the hush | two points + secant over them; cards `reveal` (Δx → 0: 할선 → 접선), `inst` (f′(a) = 순간의 변화율) |
 | B | 16.28–19.96 | Sunset Classroom (uniform) | BOMI shows Δy (hands stacked), SEOL Δx (hands apart) in front of the chalkboard | the board writes `ratio` then `avg` ((f(b) − f(a))/(b − a)); HUD cards only in vertical |
 | C/D | 19.96–24.92 | Stairway of Slope | BOMI climbs toward SEOL; SEOL steps down; fingertips touch on "미분계수" (light thread, spark) | `limit` live readout Δx → 0, slope → 1, then f′(a) = lim Δy/Δx, "미분계수" |
 | E | 24.92–33.88 | Glass Calculus Hall | shoulder to shoulder; product rule cut front/back on 앞/뒤 with a hand brush; chain rule back hug | `power` ((xⁿ)′ = n xⁿ⁻¹, (x³)′ = 3x²), `product` (f/g panels join on "더하기"), `chain` (nested frames outer/inner) |

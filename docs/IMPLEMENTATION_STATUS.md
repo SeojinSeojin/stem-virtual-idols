@@ -62,6 +62,13 @@ Evidence paths are under `output/01-backpropagation/` and `output/02-attention/`
 - `armLimited` counts are high (the limiter actively clamps). Poses are clamped, not authored to be in range.
 
 ## Evidence log
+### Differentiate Me (04-differenciate) owner notes round 2 (2026-12-17, branch production/differentiate-me)
+- Implemented (table: docs/DIFFERENTIATE_DIRECTION.md, round 2): graph-paper opening (`dv_paper`), line 14 lying on graph paper (lie pose in character.js, `lieReach`, lying-aware camera clamp in main.js), line 15 gradual near-kiss, classroom near-kiss ending, tighter chain-rule hug with `nuzzle` / `stroke` (fixes SEOL's head shadow on BOMI's face), darker longer average-rate board, darker ridge scene.
+- Stills (V): landscape 960×540 of every changed scene, vertical 540×960 at 12 times; face-visibility fixes verified (BOMI's bob hides her face in full profile: she is kept three-quarter). Side view of the lying pose: arms along the floor, nothing through the floor (V).
+- QA counter: `shoulderBehind` 168, all in `lieReach` (the counter measures in the standing frame, where "toward the floor" counts as behind the torso; side-view stills show the arms lying on the floor, anatomically fine). maxElbowFlex 131.
+- Q1: full scans landscape 1 frame (30.27, 3 px), vertical 2 (30.27, 3 px; 57.4, 19 px, first frame of the ending, level camera, nothing readable); 45.0–52.5 per-frame rescan 0 / 0 after the final lying layout.
+- Math 28/28. 4K masters: rendering.
+
 ### Differentiate Me (04-differenciate) v2 owner notes (2026-12-16, branch production/differentiate-me; SEOL + BOMI)
 - Seven owner notes implemented (table in docs/DIFFERENTIATE_DIRECTION.md §owner notes v2): romance pass, 45° `slope` arm poses on "기울기", product-rule front/back cuts, chain-rule back hug (`hug`/`held`), walkable function ridge with the changing hand-line slope (`reachTo`, ground `ridge`), sunset classroom set with a live chalkboard (`dv_class`), `academy` uniform, clean winks (`wink`/`winkL`, Close_L/R only) + `flirt`/`giggle`.
 - Stills (V): landscape 1280×720 / 1920×1080 at 26 times (qa/v7) plus fix rounds; portrait 720×1280 at 14 times (qa/v9p). Winks checked on a frontal inspection camera: one eye closes cleanly, the other stays open (V). The first wink close-ups were shot from the inside angle, so the open eye was hidden behind the partner; re-angled to az ±40 (V).
