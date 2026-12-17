@@ -1,0 +1,9 @@
+{
+ "method": "Curated per docs/DIFFERENTIATE_DIRECTION.md: one full-length vertical plus three 14-18 s shorts, each a complete lesson unit cut on shot and lyric-line boundaries. `label` is burned into the Short as its on-screen header, so it is viewer-facing Korean; `note` is the internal description.",
+ "highlights": [
+  {"id": "differentiate-full", "kind": "full", "start": 0.0, "end": 60.0, "duration": 60.0, "label": "미분계수 한 곡 정리", "note": "Whole song: two points close in, average rate, limit, derivative, power / product / chain rules, interior extremum, secant to tangent"},
+  {"id": "differentiate-hook", "kind": "chorus", "start": 0.0, "end": 16.28, "duration": 16.28, "label": "두 점이 가까워지면 보이는 기울기", "note": "Opening hook: glances, the two points on the curve, secant previewing the tangent, 'Differentiate me' + f'(a) = instantaneous rate card"},
+  {"id": "differentiate-definition", "kind": "story", "start": 12.24, "end": 26.68, "duration": 14.44, "label": "평균 변화율에서 미분계수로", "note": "Δy ÷ Δx, average rate of change (secant), Δx → 0 on the stairs, fingertips touch on '미분계수', power rule line"},
+  {"id": "differentiate-tangent", "kind": "chorus", "start": 37.38, "end": 55.22, "duration": 17.84, "label": "할선에서 접선으로", "note": "Final hook on the stairs and the tangent stage: SEOL takes BOMI's hand, the secant locks into the tangent f'(0) = 1, faces close, closing definition card"}
+ ]
+}

@@ -180,7 +180,7 @@ ev("stairline", 19.96, 24.92)
 # 13. wide: the staircase in profile = a slope; BOMI at the bottom looking up, SEOL above looking down
 shot(19.96, STR, WIDEc([-0.9, 1.25, 0.0], az=0, el=8, dist=7.2, fov=40, to={"dist": 6.6}, p={"dist": 10.0, "to": {"dist": 9.4}}), "full", sub="bc")
 # 14. BOMI climbing, looking up at SEOL (camera above her eye line: SEOL's point of view)
-shot(W(6, 3), STR, CUc("bomi", az=-34, el=10, dist=1.15, fov=28, offset=[0, -0.04, 0], p={"dist": 1.5}), "cu", sub="bl")
+shot(W(6, 3), STR, CUc("bomi", az=-34, el=10, dist=1.15, fov=28, offset=[0, -0.04, 0], p={"dist": 1.0, "offset": [0, 0.04, 0]}), "cu", sub="bl")
 # 15. adjacent steps: eye contact at close range; fingertips touch on "미분계수"
 TOUCH = W(7, 3)
 mv("bomi", 22.75, 24.92, "handTo", side="R", with_="seol", keys=[[0, 0.0], [TOUCH - 22.75 - 0.6, 0.35], [TOUCH - 22.75 - 0.1, 0.9], [TOUCH - 22.75 + 0.15, 1.0]], dy=0.0, fwd=0.0, hs="open", other="heart", face=[[0, "flutter"], [TOUCH - 22.75 + 0.2, "tender"]], look="seol", headTo="seol", headAmt=0.75, **SG)
