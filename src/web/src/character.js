@@ -222,11 +222,16 @@ export class Idol {
   //         hl, hr (hand targets relative to shoulders, units of armLen), pl, pr (elbow pole dirs),
   //         expr:{...}, look: Vector3|null }
   apply(pose, dt) {
+    this.poseSkeleton(pose);
+    this.finish(pose, dt);
+  }
+
+  // Skeleton only (no expressions, look-at or spring step): the idol-motion validators re-solve a pose several
+  // times per frame before finish() steps the springs exactly once. Extra (optional) pose keys:
+  //  handWorld {L,R}: world wrist targets (override hl/hr); poleWorld {L,R}: world elbow pole directions;
+  //  handAim {L,R}: {fingers, palm (world unit vectors), weight}; twistShare: forearm share of hand roll (0..1).
+  poseSkeleton(pose) {
     const r = this.root;
-    const swapped = !!this._forceReset; // wardrobe swap: this body was hidden, so its springs and face state are stale
-    const jumped = swapped || (this._lastRoot && Math.hypot(pose.root[0] - this._lastRoot[0], pose.root[1] - this._lastRoot[1]) > 0.5);
-    this._forceReset = false;
-    this._lastRoot = [pose.root[0], pose.root[1]];
     r.position.set(pose.root[0], pose.rootY || 0, pose.root[1]);
     r.rotation.set(0, pose.yaw, 0);
     r.updateMatrixWorld(true);
@@ -234,6 +239,11 @@ export class Idol {
     const hips = this.b('hips');
     hips.position.copy(this.rest.hips);
     hips.position.y += pose.hipY;
+    if (pose.hipShift && (pose.hipShift[0] || pose.hipShift[1])) { // world-space weight shift (feet stay planted via IK)
+      r.updateMatrixWorld(true);
+      const w = hips.getWorldPosition(new THREE.Vector3()); w.x += pose.hipShift[0]; w.z += pose.hipShift[1];
+      hips.position.copy(hips.parent.worldToLocal(w));
+    }
     hips.position.x += (pose.hipX || 0) * this.mirror;
     this.setBoneEuler('hips', pose.hipRot);
     this.setBoneEuler('spine', pose.spine);
@@ -250,6 +260,8 @@ export class Idol {
       const S = side === 'L' ? 'left' : 'right';
       const sh = this.b(S + 'UpperArm').getWorldPosition(V());
       let rel = side === 'L' ? pose.hl : pose.hr;
+      const hw = pose.handWorld && pose.handWorld[side];
+      if (hw) rel = hw.clone().sub(sh).applyQuaternion(this.root.quaternion.clone().invert()).divideScalar(this.armLen).toArray();
       // anatomical range: express the hand direction in the torso's (yawed) frame and keep it from
       // going far behind the body or deep across it; backward pointing must come from torso rotation.
       {
@@ -273,7 +285,8 @@ export class Idol {
       const thP = (pose.hipRot[1] || 0) + (pose.spine[1] || 0) + (pose.chest[1] || 0);
       const pv = side === 'L' ? pose.pl : pose.pr;
       const cP = Math.cos(thP), sP = Math.sin(thP);
-      const pole = this.dirWorld([pv[0] * cP + pv[2] * sP, pv[1], -pv[0] * sP + pv[2] * cP]);
+      const pw = pose.poleWorld && pose.poleWorld[side];
+      const pole = pw ? pw.clone().normalize() : this.dirWorld([pv[0] * cP + pv[2] * sP, pv[1], -pv[0] * sP + pv[2] * cP]);
       this.solve2(S + 'UpperArm', S + 'LowerArm', S + 'Hand', tgt, pole, new THREE.Vector3(0, 0, 1));
       {
         const e = this.b(S + 'LowerArm').getWorldPosition(V()).sub(this.b(S + 'UpperArm').getWorldPosition(V())).normalize();
@@ -286,6 +299,8 @@ export class Idol {
       }
       // wrist: slight natural bend
       this.setBoneEuler(S + 'Hand', [0, 0, (side === 'L' ? -1 : 1) * (pose.wrist || 0.1)]);
+      const aim = pose.handAim && pose.handAim[side];
+      if (aim && aim.weight > 1e-3) this.aimHand(side, aim, pose.twistShare ?? 0.8);
       this.handShape(S, side === 'L' ? pose.hsL : pose.hsR);
     }
     // legs IK to planted feet
@@ -302,6 +317,53 @@ export class Idol {
       if (f[4]) fq.premultiply(new THREE.Quaternion().setFromAxisAngle(V(0, 1, 0), f[4]));
       this.orientEnd(S + 'Foot', fq);
     }
+    r.updateMatrixWorld(true);
+  }
+
+  // World elbow pole the solver will use for this side (explicit poleWorld, else the authored torso-relative pl/pr).
+  poleFor(pose, side) {
+    if (pose.poleWorld && pose.poleWorld[side]) return pose.poleWorld[side].clone().normalize();
+    const thP = (pose.hipRot[1] || 0) + (pose.spine[1] || 0) + (pose.chest[1] || 0), pv = side === 'L' ? pose.pl : pose.pr;
+    const cP = Math.cos(thP), sP = Math.sin(thP);
+    return this.dirWorld([pv[0] * cP + pv[2] * sP, pv[1], -pv[0] * sP + pv[2] * cP]);
+  }
+
+  // Orient a hand so its rest finger axis maps to aim.fingers and its rest palm normal (-Y in the T-pose) maps to
+  // aim.palm, blended by aim.weight; most of the roll is carried by the forearm (pronation/supination) instead of
+  // the wrist, which has no twist bone in VRoid rigs (no candy-wrapper wrist).
+  aimHand(side, aim, twistShare = 0.8) {
+    const S = side === 'L' ? 'left' : 'right';
+    const hand = this.b(S + 'Hand'), lo = this.b(S + 'LowerArm');
+    if (!this._handRest) this._handRest = {};
+    if (!this._handRest[side]) {
+      const sceneQ = this.vrm.scene.getWorldQuaternion(new THREE.Quaternion()).premultiply(this.root.quaternion.clone().invert());
+      const f0 = this.b(S + 'MiddleProximal').position.clone().normalize().applyQuaternion(sceneQ); // char frame
+      this._handRest[side] = { f0, n0: new THREE.Vector3(0, -1, 0), sceneQ, dLoc: this.b(S + 'Hand').position.clone().normalize() }; // forearm axis (lowerArm local == hand local at rest)
+    }
+    const R = this._handRest[side], rq = this.root.quaternion;
+    const f0w = R.f0.clone().applyQuaternion(rq), n0w = R.n0.clone().applyQuaternion(rq);
+    const bas = (a, b) => { const x = a.clone().normalize(), z = x.clone().cross(b).normalize(), y = z.clone().cross(x); return new THREE.Matrix4().makeBasis(x, y, z); };
+    const M = new THREE.Quaternion().setFromRotationMatrix(bas(aim.fingers, aim.palm).multiply(bas(f0w, n0w).transpose()));
+    const target = M.multiply(rq.clone().multiply(R.sceneQ));
+    const cur = hand.getWorldQuaternion(new THREE.Quaternion());
+    this.orientEnd(S + 'Hand', cur.slerp(target, Math.min(1, aim.weight)));
+    // hand the roll about the forearm axis to the forearm bone (local frames: rest axes are the scene axes)
+    if (twistShare > 0) {
+      const q = hand.quaternion, d = R.dLoc, ra = new THREE.Vector3(q.x, q.y, q.z), p = d.clone().multiplyScalar(ra.dot(d));
+      const tw = new THREE.Quaternion(p.x, p.y, p.z, q.w); if (tw.lengthSq() < 1e-12) return; tw.normalize();
+      let ang = 2 * Math.atan2(new THREE.Vector3(tw.x, tw.y, tw.z).dot(d), tw.w); if (ang > Math.PI) ang -= 2 * Math.PI;
+      const give = new THREE.Quaternion().setFromAxisAngle(d, ang * twistShare);
+      lo.quaternion.multiply(give); hand.quaternion.premultiply(give.invert());
+      lo.updateMatrixWorld(true);
+    }
+  }
+
+  finish(pose, dt) {
+    const swapped = !!this._forceReset; // wardrobe swap: this body was hidden, so its springs and face state are stale
+    const jumped = swapped || (this._lastRoot && Math.hypot(pose.root[0] - this._lastRoot[0], pose.root[1] - this._lastRoot[1]) > 0.5);
+    this._forceReset = false;
+    this._lastRoot = [pose.root[0], pose.root[1]];
+    this.jumped = !!jumped;
     // expressions
     const em = this.vrm.expressionManager;
     if (em) {
@@ -408,7 +470,7 @@ export class FootPlan {
         pos = [lerp(e.from[0], e.to[0], su), lerp(e.from[1], e.to[1], su)];
         lift = Math.sin(u * Math.PI) * e.lift;
         pitch = Math.sin(u * Math.PI) * 0.35;
-        return { pos, lift, pitch, swing: u };
+        return { pos, lift, pitch, swing: u, ev: e };
       }
       last = e;
     }

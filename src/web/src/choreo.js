@@ -7,6 +7,7 @@
 import * as THREE from 'three';
 import { FootPlan } from './character.js';
 import { faceAt } from './face.js';
+import { stepSwingY, stepSwingXZ } from './motion/ground.js';
 
 const smooth = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
 const sstep = (a, b, x) => smooth((x - a) / (b - a));
@@ -346,6 +347,25 @@ export class Choreo {
         P.step(s.t1 - 0.002, 0.001, 'R', [e[0] - l[0] * stc, e[1] - l[1] * stc], 0);
         P.setYaw(s.t1 - 0.002, yawE, true);
         P.cur.pos = e.slice();
+      } else if (s.move === 'stairs' && this.grounds.__surfaces && this.grounds.__surfaces.stairs[s.surface]) {
+        // idol-ground-contact: step-over-step on tread centres (one tread per beat); the trailing foot joins on the
+        // last tread. Faces up or down the flight; s.lateral offsets the path across the flight (stair frame, m).
+        const SF = this.grounds.__surfaces, stS = SF.stairs[s.surface], up = s.to > s.from;
+        const yawS = stS.yaw + (up ? 0 : Math.PI), lfS = P.left(yawS);
+        if (Math.abs(yawS - P.cur.yaw) > 1e-3) P.setYaw(s.t0, yawS);
+        let k = s.from, joined = false;
+        const place = (kk, side) => {
+          const c = SF.onTread(s.surface, kk, s.lateral || 0, s.along || 0), sg = side === 'L' ? 1 : -1;
+          return [c[0] + lfS[0] * stc * sg, c[1] + lfS[1] * stc * sg];
+        };
+        bts.forEach((b) => {
+          if (joined || b + sw > s.t1) return;
+          const side = P.cur.next;
+          if (k !== s.to) k += up ? 1 : -1; else joined = true;
+          P.step(b - sw * 0.6, sw * 1.25, side, place(k, side), 0.05);
+          P.cur.next = side === 'L' ? 'R' : 'L';
+          const c = SF.onTread(s.surface, k, s.lateral || 0, s.along || 0); P.cur.pos = [c[0], c[1]];
+        });
       } else if (s.move === 'spin') {
       } else if (bts.length) {
         const fL = P.cur.L, fR = P.cur.R;
@@ -401,15 +421,36 @@ export class Choreo {
       feetL = [root[0] + lf[0] * stc, root[1] + lf[1] * stc]; feetR = [root[0] - lf[0] * stc, root[1] - lf[1] * stc];
       liftR = 0.1 * Math.sin(Math.PI * Math.min(1, (t - seg.t0) / (seg.t1 - seg.t0)));
     }
+    // idol-ground-contact: on stepped support the swing lifts first, travels at clearance height, then sets down
+    let gOverride = null;
+    const gp = seg && seg.ground && this.grounds[seg.ground];
+    if (gp && gp.stepAware) {
+      gOverride = {};
+      for (const [side, f] of [['L', fl], ['R', fr]]) {
+        if (f.swing < 0 || !f.ev) continue;
+        const e = f.ev, gF = gp(e.from[0], e.from[1]), gT = gp(e.to[0], e.to[1]);
+        let gM = Math.max(gF, gT);
+        for (let i = 1; i < 8; i++) gM = Math.max(gM, gp(lerp(e.from[0], e.to[0], i / 8), lerp(e.from[1], e.to[1], i / 8)));
+        if (gM - Math.min(gF, gT) < 0.02) continue; // flat swing: keep the authored arc
+        const xu = stepSwingXZ(f.swing), p = [lerp(e.from[0], e.to[0], xu), lerp(e.from[1], e.to[1], xu)];
+        if (side === 'L') { feetL = p; liftL = 0; } else { feetR = p; liftR = 0; }
+        gOverride[side] = stepSwingY(gF, gT, gM, f.swing, e.lift);
+        gOverride[side + 'w'] = lerp(gF, gT, smooth(f.swing)); // weight-bearing height for the pelvis (continuous)
+      }
+    }
     let hipX = 0;
     if (fl.swing >= 0 && fr.swing < 0) hipX = -Math.sin(fl.swing * Math.PI) * 0.04;
     if (fr.swing >= 0 && fl.swing < 0) hipX = Math.sin(fr.swing * Math.PI) * 0.04;
     const air = fl.swing >= 0 && fr.swing >= 0 ? Math.min(fl.lift, fr.lift) : 0; // both feet up => jump
     const spread = Math.hypot(feetL[0] - feetR[0], feetL[1] - feetR[1]);
     const drop = Math.max(0, spread - stc * 2.2) * 0.25;
-    const gL = this.ground(seg, ...feetL), gR = this.ground(seg, ...feetR);
+    let gL = this.ground(seg, ...feetL), gR = this.ground(seg, ...feetR);
+    if (gOverride && gOverride.L !== undefined) gL = gOverride.L;
+    if (gOverride && gOverride.R !== undefined) gR = gOverride.R;
+    let rootY = (gL + gR) / 2;
+    if (gOverride) rootY = ((gOverride.Lw ?? gL) + (gOverride.Rw ?? gR)) / 2; // not the swing apex: no pelvis bob
     return {
-      root, rootY: (gL + gR) / 2 + air * 0.85, yaw, hipX, drop, swingL: fl.swing, swingR: fr.swing,
+      root, rootY: rootY + air * 0.85, yaw, hipX, drop, swingL: fl.swing, swingR: fr.swing, air: air > 0,
       feet: { L: [feetL[0], gL + liftL, feetL[1], fl.pitch, 0], R: [feetR[0], gR + liftR, feetR[1], fr.pitch, 0] },
     };
   }
@@ -428,7 +469,7 @@ export class Choreo {
       const prev = evalMove(p, { ...c, seg: p, lt: t - p.t0, lb: c.b - this.beatF(p.t0) }, this);
       up = blendPose(prev, up, smooth(c.lt / blendT));
     }
-    const out = { ...up, root: low.root, rootY: low.rootY, yaw: low.yaw, feet: low.feet,
+    const out = { ...up, low, root: low.root, rootY: low.rootY, yaw: low.yaw, feet: low.feet,
       hipY: (up.hipY || 0) - 0.04 - low.drop, hipX: low.hipX + (up.hipX || 0) };
     // seated segments (seg.sit = seat height above the ground): the plan root is the seat, the feet slide
     // forward and the hips drop onto the seat; eased in/out unless the neighbouring segment also sits
