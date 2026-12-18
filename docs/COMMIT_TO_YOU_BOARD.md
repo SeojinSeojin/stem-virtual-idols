@@ -63,7 +63,7 @@ Intervals are inclusive at entry and exclusive at exit. Camera columns show init
 |26|14|658–705|21.933–23.500|10|stage|bomi, haeon|gather patches|pair · 1.59 m · 34°|pair · 2.18 m · 44°|
 |27|15|705–727|23.500–24.233|11|stage|haeon|follow replay|face · 0.89 m · 31°|face · 1.09 m · 43°|
 |28|15|727–754|24.233–25.133|11|stage|yul|next base|face · 0.89 m · 31°|face · 1.09 m · 43°|
-|29|16|754–799|25.133–26.633|12|stage|seol, bomi|new identities|pair · 1.63 m · 34°|pair · 2.14 m · 48°|
+|29|16|754–799|25.133–26.633|12|stage|seol, bomi|same flash patch, changed parent and hash surprise BOMI and SEOL|pair · 1.17 m · 33°|pair · 1.96 m · 46°|
 |30|17|799–835|26.633–27.833|13|studio|yul, seol, bomi, haeon|assign tasks|room · 5.70 m · 33°|room · 7.94 m · 49°|
 |31|17|835–853|27.833–28.433|13|studio|bomi|accept the issue|face · 0.89 m · 31°|face · 1.09 m · 43°|
 |32|18|853–897|28.433–29.900|13|studio|yul, seol, bomi, haeon|watch one screen, gasp at green, laugh|group · 1.93 m · 33°|group · 3.48 m · 48°|

@@ -251,8 +251,20 @@ export function gitHUD(S,shot,t){
       if(p>0 && p<1)gem(mix(a,j,p),mix(h,l,p)-16*Math.sin(p*Math.PI),gold,8+6*Math.sin(p*Math.PI));
     }
   } else if(n===16){
-    plate(x,y,390,132,gold);type('REBASE   /   new IDs',x,y-39,19,gold);
-    ['B','C','E'].forEach((k,i)=>type(id[k]+'    →    '+id[k+'2'],x,y-11+29*i,21,i<=Math.floor((t-25.12)*3)?gold:white));
+    // E and its replay E2 introduce exactly the same file. Only the ancestry changes here.
+    const b=port?578:365, hit=shot.t0+.48;
+    const after=t>=hit, pulse=Math.sin(Math.PI*u(hit,hit+.34));
+    plate(cx,b,port?482:544,138,after?gold:ice);
+    type('같은 변경  ·  + flash = on',cx,b-38,21,green);
+    type('부모',cx-186,b-4,18,white);
+    type('해시',cx-186,b+43,21,white);
+    type(id.C,cx-66,b-4,19,ice);
+    type(id.E,cx-66,b+43,28,ice);
+    if(after){
+      type('→',cx+35,b-4,23,white);type('→',cx+35,b+43,26,white);
+      type(id.C2,cx+142,b-4,19,gold);
+      type(id.E2,cx+142,b+43,28+6*pulse,gold,800);
+    }
   } else if(n===17) {
     card(x,y,'#8   ·   Remove flash',t<27.42?'OPEN   /   BOMI → YUL':'YUL   /   In progress',pink);
   } else if(n===18){

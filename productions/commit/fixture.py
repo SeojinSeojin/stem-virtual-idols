@@ -112,6 +112,8 @@ def build():
         for name,sha in zip(['B2','C2','E2'],git('rev-list','--reverse',ids['D']+'..HEAD').split()):
             ids[name]=sha[:7]
             parents[sha[:7]]=[git('rev-parse',sha+'^')[:7]]
+        assert git('diff',ids['E']+'^',ids['E'])==git('diff',ids['E2']+'^',ids['E2'])
+        assert git('show',ids['E2']+':flash')=='on'
         snap('rebase')
         git('switch','main')
         for b in ['demo','fix','lights']:

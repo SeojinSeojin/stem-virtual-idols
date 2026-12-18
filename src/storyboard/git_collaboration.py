@@ -41,7 +41,7 @@ cuts=[
 (21.92,14,'pair','BH','gather patches'),
 (23.50,15,'face','H','follow replay'),
 (24.24,15,'face','Y','next base'),
-(25.12,16,'pair','SB','new identities'),
+(25.12,16,'pair','SB','same flash patch, changed parent and hash surprise BOMI and SEOL'),
 (26.62,17,'room',all4,'assign tasks'),
 (27.82,17,'face','B','accept the issue'),
 (28.42,18,'group',all4,'watch one screen, gasp at green, laugh'),
@@ -104,6 +104,9 @@ for n,(a,num,kind,who,intent) in enumerate(cuts):
     elif num==14:
         camera=cam([-.06,1.39,0],az=0,el=5,dist=1.59,fov=34,rel=False,to=dict(dist=1.46),
                    p=dict(target=[-.12,1.32,0],az=0,el=5,dist=2.18,fov=44,to=dict(dist=2.04)))
+    elif num==16:
+        camera=cam([0,1.294,0],az=2,el=4,dist=1.17,fov=33,rel=False,to=dict(dist=1.07,az=-2),
+                   p=dict(target=[0,1.216,0],az=0,el=4,dist=1.96,fov=46,to=dict(dist=1.83)))
     elif num==21 and who=='BH':
         camera=cam([0,1.448,0],az=-6,el=5,dist=1.38,fov=34,rel=False,to=dict(az=2,dist=1.26),
                    p=dict(target=[0,1.362,0],az=0,el=5,dist=1.96,fov=46,to=dict(dist=1.83)))
@@ -194,6 +197,12 @@ for n,(a,num,kind,who,intent) in enumerate(cuts):
                     move='idle' if slot else 'gitGather'
                     extras=dict(lookAt=[-.16,1.32,.40],headTo=[-.16,1.32,.40],headAmt=.63)
                     face=[[0,'curious'],[1.2,'warm' if slot else 'bright']]
+                if num==16:
+                    move='gitGasp'
+                    hit=.48 if slot else .59
+                    extras=dict(look=other,headTo=other,headAmt=.91,hit=hit,
+                                headKeys=[[0,0],[.83,0],[1.19,1],[1.5,1]])
+                    face=[[0,'thoughtful'],[hit+.18,'surprised'],[hit+.5,'amazed'],[1.41,'smile' if slot else 'aha']]
                 if num in [9,13]:
                     move='gitOffer'
                     extras.update(offer=1 if not slot else -1,delay=slot*.16,softPair=soft)
