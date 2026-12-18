@@ -54,26 +54,26 @@ Intervals are inclusive at entry and exclusive at exit. Camera columns show init
 |17|08|447–462|14.900–15.400|5|studio|yul|fetch, eyes lift|face · 0.89 m · 31°|face · 1.09 m · 43°|
 |18|08|462–476|15.400–15.867|5|studio|seol, yul|held look|pair · 1.09 m · 34°|pair · 2.14 m · 48°|
 |19|09|476–518|15.867–17.267|6|studio|bomi, haeon|lean by shared screen|pair · 1.63 m · 34°|pair · 2.14 m · 48°|
-|20|10|518–543|17.267–18.100|7|lounge|seol, yul|show diff|review · 1.88 m · 34°|review · 2.14 m · 48°|
-|21|10|543–565|18.100–18.833|7|lounge|seol, yul|she holds his gaze|pair · 1.09 m · 34°|pair · 2.14 m · 48°|
+|20|10|518–559|17.267–18.633|7|lounge|seol, yul|YUL points from white to rose as SEOL follows|review · 1.88 m · 34°|review · 2.14 m · 48°|
+|21|10|559–565|18.633–18.833|7|lounge|seol, yul|she holds his gaze|pair · 1.09 m · 34°|pair · 2.14 m · 48°|
 |22|11|565–581|18.833–19.367|8|lounge|seol|tint conflict|bust · 1.49 m · 31°|bust · 1.82 m · 43°|
 |23|11|581–607|19.367–20.233|8|lounge|yul|stage rose and test|bust · 1.49 m · 31°|bust · 1.82 m · 43°|
 |24|12|607–619|20.233–20.633|9|stage|yul, seol, bomi, haeon|rail reveal|group · 3.05 m · 33°|group · 5.49 m · 49°|
 |25|13|619–658|20.633–21.933|9|stage|seol, yul|close the distance|pair · 1.63 m · 34°|pair · 2.14 m · 48°|
-|26|14|658–705|21.933–23.500|10|stage|bomi, haeon|gather patches|pair · 1.63 m · 34°|pair · 2.14 m · 48°|
+|26|14|658–705|21.933–23.500|10|stage|bomi, haeon|gather patches|pair · 1.59 m · 34°|pair · 2.18 m · 44°|
 |27|15|705–727|23.500–24.233|11|stage|haeon|follow replay|face · 0.89 m · 31°|face · 1.09 m · 43°|
 |28|15|727–754|24.233–25.133|11|stage|yul|next base|face · 0.89 m · 31°|face · 1.09 m · 43°|
 |29|16|754–799|25.133–26.633|12|stage|seol, bomi|new identities|pair · 1.63 m · 34°|pair · 2.14 m · 48°|
 |30|17|799–835|26.633–27.833|13|studio|yul, seol, bomi, haeon|assign tasks|room · 5.70 m · 33°|room · 7.94 m · 49°|
 |31|17|835–853|27.833–28.433|13|studio|bomi|accept the issue|face · 0.89 m · 31°|face · 1.09 m · 43°|
 |32|18|853–897|28.433–29.900|13|studio|yul, seol, bomi, haeon|watch one screen, gasp at green, laugh|group · 1.93 m · 33°|group · 3.48 m · 48°|
-|33|19|897–969|29.900–32.300|14|studio|yul, seol, bomi, haeon|one repo, four worktrees|2×2|2×2 compact|
+|33|19|897–969|29.900–32.300|14|studio|yul, seol, bomi, haeon|one shared history fans out to four folders|2×2|2×2 compact|
 |34|19|969–998|32.300–33.267|14|studio|haeon|isolate fix|bust · 1.49 m · 31°|bust · 1.82 m · 43°|
-|35|20|998–1027|33.267–34.233|15|studio|yul|notice flash|face · 0.89 m · 31°|face · 1.09 m · 43°|
-|36|20|1027–1055|34.233–35.167|15|studio|seol|revert, preserve original|bust · 1.49 m · 31°|bust · 1.82 m · 43°|
+|35|20|998–1027|33.267–34.233|15|studio|yul|recoil from flash|face · 0.89 m · 31°|face · 1.09 m · 43°|
+|36|20|1027–1055|34.233–35.167|15|studio|seol|palm covers flare, preserve original|bust · 1.49 m · 31°|bust · 1.82 m · 43°|
 |37|20|1055–1094|35.167–36.467|15|studio|bomi|warmth restored|face · 0.89 m · 31°|face · 1.09 m · 43°|
-|38|21|1094–1134|36.467–37.800|16|stage|seol, yul|mutual challenge|pair · 1.09 m · 34°|pair · 2.14 m · 48°|
-|39|21|1134–1171|37.800–39.033|16|stage|bomi, haeon|smile and return|pair · 1.09 m · 34°|pair · 2.14 m · 48°|
+|38|21|1094–1134|36.467–37.800|16|stage|seol, yul|mutual challenge|pair · 0.81 m · 32°|pair · 1.32 m · 45°|
+|39|21|1134–1171|37.800–39.033|16|stage|bomi, haeon|smile and return|pair · 0.81 m · 32°|pair · 1.32 m · 45°|
 |40|21|1171–1209|39.033–40.300|16|stage|yul, seol, bomi, haeon|share the lens|group · 3.05 m · 33°|group · 5.49 m · 49°|
 |41|22|1209–1220|40.300–40.667|tail|stage|haeon|soft smile|face · 0.89 m · 31°|face · 1.09 m · 43°|
 |42|22|1220–1232|40.667–41.067|tail|stage|seol|cool glance|face · 0.89 m · 31°|face · 1.09 m · 43°|
@@ -93,8 +93,8 @@ Intervals are inclusive at entry and exclusive at exit. Camera columns show init
 - bust occupies 5.57 s (12.9%).
 - room occupies 2.23 s (5.2%).
 - split occupies 3.97 s (9.2%).
-- pair occupies 9.53 s (22.1%).
-- review occupies 0.83 s (1.9%).
+- pair occupies 9.00 s (20.8%).
+- review occupies 1.37 s (3.2%).
 - group occupies 4.47 s (10.3%).
 
 The edit gives more time to shared views than the starting targets. Split portraits contribute another 9.2% beyond the 30.6% solo close-ups. Counting shot membership measures editorial allocation, not face detection or visibility of every landmark.

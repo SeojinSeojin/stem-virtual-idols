@@ -981,6 +981,13 @@ const duetMoves = {
 };
 
 export const MOVES = {
+  gitGather(c) {
+    const k=keyVal([[0,0],[.25,0],[1.15,1],[1.54,.88]],c.lt);
+    const x=.28-.405*k;
+    return P({hl:[x,-.19+.065*k,.68],hr:[-x,-.19+.065*k,.68],
+      pl:POLE.down,pr:M(POLE.down),hsL:HS.soft,hsR:HS.soft,
+      claspL:{n:[-1,.27,0],along:[0,.16,1]},claspR:{n:[1,.27,0],along:[0,.16,1]}});
+  },
   gitLean(c) {
     const v=smooth((c.lt-c.seg.delay)/.83);
     return P({spine:[.21*v,0,-.145*v],head:[-.04*v,0,(c.seg.softPair?.082:.035)*v],

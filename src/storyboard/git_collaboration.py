@@ -98,6 +98,9 @@ for n,(a,num,kind,who,intent) in enumerate(cuts):
         d=5.7 if kind=='room' else 3.05
         camera=cam([0,1.32,0],az=sign*12,el=7,dist=d,fov=33,rel=False,to=dict(az=-sign*5,dist=d*.89),
                    p=dict(target=[0,1.05,0],dist=7.94 if kind=="room" else 5.49,az=3,el=9,fov=49,to=dict(az=-3,dist=7.6 if kind=="room" else 5.18)))
+    elif num==14:
+        camera=cam([-.06,1.39,0],az=0,el=5,dist=1.59,fov=34,rel=False,to=dict(dist=1.46),
+                   p=dict(target=[-.12,1.32,0],az=0,el=5,dist=2.18,fov=44,to=dict(dist=2.04)))
     elif num==21 and pair:
         camera=cam([0,1.56,0],az=sign*9,el=3,dist=.81,fov=32,rel=False,to=dict(az=-sign*3,dist=.645),
                    p=dict(target=[0,1.485,0],az=sign*7,el=3,dist=1.32,fov=45,to=dict(az=-sign*3,dist=1.12)))
@@ -120,6 +123,10 @@ for n,(a,num,kind,who,intent) in enumerate(cuts):
         slot=who.find(m)
         x=yaw=depth=0
         if slot<0: x=6+i
+        elif num==14:
+            x=.29 if slot else -.16
+            depth=-.23 if slot else 0
+            yaw=-.6 if slot else .03
         elif num==18:
             x=[-.62,-.211,.211,.62][slot]
             depth=.09 if slot in (1,2) else -.18
@@ -165,7 +172,11 @@ for n,(a,num,kind,who,intent) in enumerate(cuts):
                 if num==21:
                     move='gitLean'
                     extras.update(delay=.11*slot,softPair=soft,headKeys=[[0,.86],[.47,1],[1.29,1]])
-                if num in [9,13,14]:
+                if num==14:
+                    move='idle' if slot else 'gitGather'
+                    extras=dict(lookAt=[-.16,1.32,.40],headTo=[-.16,1.32,.40],headAmt=.63)
+                    face=[[0,'curious'],[1.2,'warm' if slot else 'bright']]
+                if num in [9,13]:
                     move='gitOffer'
                     extras.update(offer=1 if not slot else -1,delay=slot*.16,softPair=soft)
         elif slot>=0:

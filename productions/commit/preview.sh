@@ -11,7 +11,7 @@ render_preview() {
   ffmpeg -loglevel error -y -i "work/$s/$view.mp4" -i "$WAV" -map 0:v -map 1:a -c:v copy -c:a aac -b:a 320k -movflags +faststart "$o/$view.mp4"
   media_ok "$o/$view.mp4" "$w" "$h" 43.2 audio
 }
-render_preview snapshot-landscape 960 540 & a=$!
-render_preview snapshot-portrait 540 960 & b=$!
+render_preview gather-landscape 960 540 & a=$!
+render_preview gather-portrait 540 960 & b=$!
 wait "$a"
 wait "$b"

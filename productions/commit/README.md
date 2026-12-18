@@ -1,8 +1,8 @@
 # COMMIT TO YOU · render and recovery
 
-## Crystal preview revision
+## Gather preview revision
 
-On production/git-mouse-review use crystal-landscape.mp4 and crystal-portrait.mp4 in the same private release. The earlier 4K masters belong to the previous edit. Keep those files intact. The night and flight clips are intermediate studies. The crystal cut uses 45 shots, with one four-person monitor reaction across the Actions line.
+On production/git-mouse-review use gather-landscape.mp4 and gather-portrait.mp4 in the same private release. The earlier 4K masters belong to the previous edit. Keep those files intact. The night, flight, crystal and snapshot clips are intermediate studies. The gather cut uses 45 shots, with one four-person monitor reaction across the Actions line.
 
 Run the storyboard generator and web build below, then node productions/commit/verify.mjs and bash productions/commit/preview.sh. For pose checks run node scripts/render.mjs --song 05-git-story --w 640 --h 360 --start 0 --end 43.2 --fps 30 --gitAudit work/poses.json and python3 productions/commit/gate.py --poses-only. Renew the coverage scans before any new master and select a new private tag and filenames.
 

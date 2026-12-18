@@ -2606,46 +2606,33 @@
     "t0": 21.933333333333334,
     "t1": 23.5,
     "at": [
-     -0.267,
+     -0.16,
      0
     ],
-    "yaw": 0.44,
-    "move": "gitOffer",
+    "yaw": 0.03,
+    "move": "gitGather",
     "face": [
      [
       0,
       "curious"
      ],
      [
-      0.38,
-      "bashful"
-     ],
-     [
-      0.92,
-      "giggle"
+      1.2,
+      "bright"
      ]
     ],
     "cutPose": true,
-    "look": "haeon",
-    "headTo": "haeon",
-    "headAmt": 0.98,
-    "headKeys": [
-     [
-      0,
-      0.22
-     ],
-     [
-      0.33,
-      1
-     ],
-     [
-      1.3866666666666665,
-      0.84
-     ]
+    "lookAt": [
+     -0.16,
+     1.32,
+     0.4
     ],
-    "offer": 1,
-    "delay": 0.0,
-    "softPair": true,
+    "headTo": [
+     -0.16,
+     1.32,
+     0.4
+    ],
+    "headAmt": 0.63,
     "ground": "gitPlatform"
    },
    {
@@ -3454,46 +3441,33 @@
     "t0": 21.933333333333334,
     "t1": 23.5,
     "at": [
-     0.267,
-     0
+     0.29,
+     -0.23
     ],
-    "yaw": -0.44,
-    "move": "gitOffer",
+    "yaw": -0.6,
+    "move": "idle",
     "face": [
      [
       0,
-      "surprised"
+      "curious"
      ],
      [
-      0.53,
-      "tender"
-     ],
-     [
-      0.92,
-      "smile"
+      1.2,
+      "warm"
      ]
     ],
     "cutPose": true,
-    "look": "bomi",
-    "headTo": "bomi",
-    "headAmt": 0.98,
-    "headKeys": [
-     [
-      0,
-      0.22
-     ],
-     [
-      0.51,
-      1
-     ],
-     [
-      1.3866666666666665,
-      1
-     ]
+    "lookAt": [
+     -0.16,
+     1.32,
+     0.4
     ],
-    "offer": -1,
-    "delay": 0.16,
-    "softPair": true
+    "headTo": [
+     -0.16,
+     1.32,
+     0.4
+    ],
+    "headAmt": 0.63
    },
    {
     "t0": 23.5,
@@ -5216,31 +5190,30 @@
    "set": "black",
    "cam": {
     "target": [
-     0,
-     1.34,
+     -0.06,
+     1.39,
      0
     ],
-    "az": 8,
-    "el": 4,
-    "dist": 1.63,
+    "az": 0,
+    "el": 5,
+    "dist": 1.59,
     "fov": 34,
     "rel": false,
     "to": {
-     "az": 2,
-     "dist": 1.4833
+     "dist": 1.46
     },
     "p": {
      "target": [
-      0,
-      1.24,
+      -0.12,
+      1.32,
       0
      ],
-     "az": 12,
-     "el": 6,
-     "dist": 2.14,
-     "fov": 48,
+     "az": 0,
+     "el": 5,
+     "dist": 2.18,
+     "fov": 44,
      "to": {
-      "dist": 2.08
+      "dist": 2.04
      }
     }
    },
