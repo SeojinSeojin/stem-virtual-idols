@@ -88,17 +88,16 @@ function studio(S) {
   const desk=group('desk');
   box(desk,0,-.064,.56,1.28,.074,.56,0x242240,.023);
   box(desk,0,-.06,.842,1.22,.006,.01,'#7cefff');
-  box(desk,0,-.019,.41,.52,.025,.215,0x12142c,.01);
-  const enter=group('enter',desk);
-  for(let row=-2;row<=2;row++)for(let col=-7;col<=7;col++){
-    if(row===0 && (col===-2||col===-3))continue;
-    box(desk,col*.032,-.008,.405+row*.036,.029,.016,.031,row===-2?0x724e90:0x5f637d,.003);
-  }
-  box(enter,-.08,-.004,.405,.062,.019,.032,'#78efff',.003);
-  const key=panel(enter,-.08,.006,.405,.051,.023,c=>{
-    c.fillStyle='#74dfff';c.fillRect(0,0,1024,512);c.fillStyle='#142342';c.font='bold 250px sans-serif';c.fillText('Enter',151,340);
-  });
-  key.rotation.x=-Math.PI/2;key.rotation.z=Math.PI;
+  box(desk,.172,-.019,.41,.364,.025,.215,0x12142c,.01);
+  for(let row=-2;row<=2;row++)for(let col=0;col<11;col++)
+    box(desk,.012+col*.032,-.008,.405+row*.036,.029,.016,.031,row===-2?0x724e90:0x5f637d,.003);
+  const mouse=group('mouse',desk);
+  box(desk,-.119,-.026,.41,.196,.004,.23,0x171737,.002);
+  box(desk,-.11,-.017,.379,.091,.014,.14,0x171531,.007);
+  box(desk,-.11,-.01,.379,.089,.003,.137,'#72eaff',.001);
+  box(desk,-.11,-.004,.354,.088,.025,.088,0x716693,.012);
+  for(const i of [-1,1])box(i>0?mouse:desk,-.11+i*.022,-.003,.419,.042,.02,.061,0xcfdafe,.009);
+  box(desk,-.11,.005,.411,.007,.011,.023,0x191632,.003);
   const tabletop=group('tables');
   for(let i=0;i<4;i++){
     const clone=desk.clone();clone.position.set((i-1.5)*1.07,.975,.08);tabletop.add(clone);
@@ -162,7 +161,7 @@ export function gitSet(S,shot,t) {
     g.desk.position.z={seol:-.012,bomi:-.019,yul:.042}[id];
     g.desk.position.x=id==='yul'?-.005:.023;
     const press=S.idols[id].choreo.segs.find(s=>s.move==='gitType').press;
-    g.enter.position.y=-.006*Math.max(...press.map(a=>Math.exp(-(((a-t)/.074)**2))));
+    g.mouse.position.y=-.002*Math.max(...press.map(a=>Math.exp(-(((a-t)/.074)**2))));
   }
   for(const k of ['A','B','C','D','E','M','R'])g[k].visible=S.gitFrame.active.includes(k);
   g.graph.visible=S.gitFrame.variant==='merge';

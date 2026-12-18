@@ -31,11 +31,13 @@ export function gitHUD(S,shot,t){
     plate(a,b,width,80,col);type(title,a,b-6,23,col);type(detail,a,b+23,20);
   }
   if(shot.kind==="keys"){
-    const [cmd,press]=({1:['git log --oneline',1.93],3:['git clone origin',7.19],6:['git commit -m "Flash"',11.79],7:['git push origin feature',14.19]})[n];
-    const typed=Math.round(cmd.length*(.45+.55*u(shot.t0,press-.05)));
-    const a=port?x:248,b=port?110:60;
-    plate(a,b,410,58,t>=press?green:ice);
-    type('$ '+cmd.slice(0,typed)+(t<press?' ▏':'  ↵'),a,b+8,23,t<press?ice:green);
+    const [cmd,press]=({1:['View history',1.93],3:['Clone repository',7.19],6:['Commit staged',11.79],7:['Push  ↑',14.19]})[n];
+    const a=port?cx:177,b=port?110:59,f=1-u(shot.t0,press-.06);
+    plate(a,b,282,54,t>=press?green:ice);
+    type(cmd,a,b+8,23,t>=press?green:ice);
+    const j=a+101+40*f,h=b+5+49*f;
+    c.beginPath();c.moveTo(j,h);c.lineTo(j+3,h+24);c.lineTo(j+10,h+15);c.lineTo(j+21,h+13);c.closePath();
+    c.fillStyle=white;c.fill();
   }
   if(n===1 && t<1.5) {
     plate(port?x:118,port?106:54,184,41);
@@ -46,12 +48,12 @@ export function gitHUD(S,shot,t){
     gem(x-110,y-10);gem(x-110+220*u(1.93,2.58),y-10,gold);
     type(id.root,x-110,y+26,18);type('main   '+id.A,x+84,y+26,19,gold);
   } else if(n===2){
-    if(shot.kind==="room"||t>=5.7)card(x,y,'GitHub   /   origin','stem-pop  /  lights     ·     main',pink,340);
+    if(shot.kind==="room"||t>=5.7)card(x,y,'GitHub 공동 저장소','이 저장소의 별칭  ·  origin',pink,340);
   } else if(n===3 && t>=7.19){
     const k=u(7.19,7.83);
     plate(x,y,440,106);
     for(const [i,a] of [x-105,x+105].entries()){
-      type(i?'LOCAL':'ORIGIN',a,y-23,18,i?gold:ice);
+      type(i?'YUL의 PC':'GitHub 공동 저장소',a,y-23,18,i?gold:ice);
       if(i&&k<1)continue;
       rail(a-42,y+3,a+42,y+3);gem(a-42,y+3);gem(a+42,y+3,gold);
       type(id.A,a,y+36,17);
@@ -83,24 +85,24 @@ export function gitHUD(S,shot,t){
     c.fillStyle='rgba(255,233,192,'+(.38*(1-k))+')';c.fillRect(0,0,W,H);
   } else if(n===7 || n===8){
     const a=n===7,k=a?g.send:g.receive;
-    const stack=port||side,b=stack?y:343,dx=stack?0:132,dy=stack?42:0;
-    plate(x,b,stack?445:540,stack?175:120);
-    const start=[x-dx,b+dy],end=[x+dx,b-dy];
-    rail(...start,...end,'#6898c0',2);
-    gem(...(a?start:end),gold,12);
-    const p=a?k:1-k;
-    gem(x-dx+2*dx*p,b+dy-2*dy*p,white,8);
-    type(a?'PUSH':'FETCH',x+(stack?72:0),b-13,17,ice);
-    type(stack?(a?'↑':'↓'):(a?'→':'←'),x+(stack?72:0),b+18,24);
-    for(const [i,[j,h]] of [start,end].entries()){
-      const off=stack?113:0;
-      type(i?'ORIGIN':a?'LOCAL':'origin/feature',j-off,stack?h+5:h-21,17,ice);
-      type(i?(a&&k<1?id.C:id.E):a||k===1?id.E:id.C,j+off,stack?h+5:h+33,18,gold);
+    // Keep both PCs fixed across the cut. Only a copy travels.
+    const b=port?633:354,d=port?164:184;
+    plate(cx,b,2*d+146,128);
+    for(const [i,name] of ['SEOL의 PC','GitHub','YUL의 PC'].entries()){
+      const j=cx+(i-1)*d,ready=i===0||(i===1?g.send:g.receive)===1;
+      type(name,j,b-32,21,i===1?pink:white);
+      gem(j,b,ready?ice:'#606985',12);
+      type(ready?id.E:id.C,j,b+31,16,ready?ice:white);
+      if(i<2){
+        rail(j+18,b,j+d-18,b,'#526685',2);
+        type(i?'Fetch →':'Push →',j+d/2,b-8,17,i===Number(!a)?green:'#93a0b8');
+      }
     }
-    if(!a)type('HEAD stays  '+id.local,x,stack?b+76:b+55,16);
+    gem(cx+(k-(a?1:0))*d,b,'#52caff',11);
+    type(a?'SEOL이 커밋을 공유해요':'YUL이 이력을 받아요  ·  작업 파일은 그대로',cx,b+54,17,green);
   } else if(n===9){
     plate(x,y,434,110);
-    type(t<16.13?'pull   /   fetch':'pull   /   merge',x,y-23,20);
+    type(t<16.13?'Pull  ·  이력 받기':'Pull  ·  내 브랜치에 합치기',x,y-23,20);
     for(const [i,v] of [id.local,id.E].entries()){
       const h=y-1+32*i;type(v,x-131,h+6,17,i?gold:ice);
       rail(x-76,h,x-76+174*g.integrate,h+(16-32*i)*g.integrate,i?gold:ice);
