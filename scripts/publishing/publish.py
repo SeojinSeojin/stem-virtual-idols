@@ -288,7 +288,14 @@ def publish_due_reissue(yt, journal, record, now):
             return
         update = publication_status(status, "public")
         yt.call("PUT", "videos", {"id": video_id, "status": update}, retry=False, part="status")
-        status = yt.video(video_id)["status"]
+        # A successful privacy update can take a few seconds to appear in videos.list.
+        # Only poll the same upload, never repeat the write in this loop.
+        for delay in (0, 3, 6, 12, 20):
+            if delay:
+                time.sleep(delay)
+            status = yt.video(video_id)["status"]
+            if status["privacyStatus"] == "public":
+                break
     if status["privacyStatus"] != "public":
         raise ValueError("YouTube did not confirm the planned public reissue")
     record["upload_status"] = "public"
