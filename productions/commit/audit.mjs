@@ -12,6 +12,10 @@ export async function audit({start,end}) {
      row.head=at(a,'head').distanceTo(at(b,'head'));
      row.hands=at(a,'leftIndexDistal').distanceTo(at(b,'rightIndexDistal'));
      row.chest=at(a,'chest').distanceTo(at(b,'chest'));
+     if(shot.git===21 && shot.members.includes('haeon')){
+       row.shoulderGap=at(b,'rightHand').distanceTo(at(a,'rightUpperArm'));
+       row.elbowToHead=at(b,'rightLowerArm').distanceTo(at(a,'head'));
+     }
    }
    if(shot.typing){
      row.index=at(cast[0],'rightIndexDistal').sub(S.gitRoom.desk.position).toArray();

@@ -51,7 +51,7 @@ cuts=[
 (34.22,20,'bust','S','palm covers flare, preserve original'),
 (35.18,20,'face','B','warmth restored'),
 (36.46,21,'pair','SY','mutual challenge'),
-(37.80,21,'pair','BH','four contributions assemble into lights.js'),
+(37.80,21,'pair','BH','HAEON holds BOMI close as the four contributions form lights.js'),
 (39.03,21,'group',all4,'share the lens'),
 (40.29,22,'face','H','soft smile'),
 (40.68,22,'face','S','cool glance'),
@@ -143,8 +143,9 @@ for n,(a,num,kind,who,intent) in enumerate(cuts):
             yaw=-x*.21
         elif kind=='split': x=slot*2
         elif num==21 and who=='BH':
-            x=.197 if slot else -.197
-            yaw=-.42 if slot else .42
+            x=.171 if slot else -.157
+            depth=-.14 if slot else .062
+            yaw=-.49 if slot else .17
         elif kind=='review':
             x=.557 if slot else -.557
             yaw=-1.42 if slot else 1.21
@@ -185,9 +186,10 @@ for n,(a,num,kind,who,intent) in enumerate(cuts):
                     move='gitLean'
                     extras.update(delay=.11*slot,softPair=soft,headKeys=[[0,.86],[.47,1],[1.29,1]])
                 if num==21 and soft:
-                    move='idle'
-                    extras=dict(lookAt=[0,1.32,.52],headTo=[0,1.32,.52],headAmt=.88)
-                    face=[[0,'thoughtful'],[.73,'warm' if slot else 'bright'],[1.15,'smile']]
+                    move='gitShoulder' if slot else 'gitNest'
+                    extras=dict(look=other,headTo=other,headAmt=.97,
+                                headKeys=[[0,.64 if slot else .05],[.37,1 if slot else .14],[.85,1 if slot else .73],[1.24,.95 if slot else .76]])
+                    face=[[0,'soft' if slot else 'thoughtful'],[.48,'tender' if slot else 'bashful'],[.9,'warm' if slot else 'giggle']]
                 if num==14:
                     move='idle' if slot else 'gitGather'
                     extras=dict(lookAt=[-.16,1.32,.40],headTo=[-.16,1.32,.40],headAmt=.63)

@@ -297,7 +297,7 @@ export function gitHUD(S,shot,t){
     // A fictional editor view of the four contributions, separate from Git object IDs.
     const rows=[['SEOL','const lights = {',ice],['YUL','tint: "rose",',gold],
                 ['BOMI','fade: "fast"',pink],['HAEON','};',green]];
-    const b=port?578:345,fold=u(39.12,39.55);
+    const b=port?578:363,fold=u(39.12,39.55);
     if(fold<1){
       c.save();c.globalAlpha=1-fold;
       const join=u(38.15,38.72);

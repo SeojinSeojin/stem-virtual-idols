@@ -988,6 +988,16 @@ export const MOVES = {
       pl:POLE.down,pr:M(POLE.down),hsL:HS.soft,hsR:HS.soft,
       claspL:{n:[-1,.27,0],along:[0,.16,1]},claspR:{n:[1,.27,0],along:[0,.16,1]}});
   },
+  gitShoulder(c) {
+    const v=smooth(c.lt/.72);
+    const arm=new THREE.Vector3(-.337,.072,.215).applyQuaternion(c.idol.root.quaternion.clone().invert()).divideScalar(c.idol.armLen);
+    return P({hr:arm.toArray(),pr:[-.25,.14,-1],hsR:HS.soft,
+      claspR:{n:[.79,-.58,-.16],along:[-.28,-.67,1]},head:[.01,0,.12*v]});
+  },
+  gitNest(c) {
+    const v=smooth((c.lt-.2)/.72);
+    return P({head:[.035-.07*v,0,-.12*v],spine:[0,0,-.043*v]});
+  },
   gitLean(c) {
     const v=smooth((c.lt-c.seg.delay)/.83);
     return P({spine:[.21*v,0,-.145*v],head:[-.04*v,0,(c.seg.softPair?.082:.035)*v],
