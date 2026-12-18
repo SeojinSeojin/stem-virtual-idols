@@ -267,7 +267,11 @@ node scripts/character_preview.mjs .tools/vroid/pilot/shots.json .tools/vroid/pi
 sha256sum .tools/vroid/pilot/pilot.vrm
 ```
 
-Two builds produced `84ede40715765a5c3f55cacae616a81e35a4e31f25e5662a731813d4667ab8b6`.
+Two builds produced `84ede40715765a5c3f55cacae616a81e35a4e31f25e5662a731813d4667ab8b6`
+from the 2026-12-17 export. The 2026-12-18 re-export (`ea1c5296…`, recorded in the
+manifest) builds `23c58fe5083e8a4e66b2a8946192c4ed7501783afb9ad890d56dd00cc6623115`.
+The Inno Setup installer ignores `/S`: click through it on the dummy display.
+Studio exports are not backed up; re-export them after a server move.
 This pilot is private and unregistered in the cast. Only five review JPEGs
 (front, bust, side, reach, sit) are on the owner-only Site under /pilot/.
 The source PNGs are 2160×3840. The wave frame is a diagnostic only.

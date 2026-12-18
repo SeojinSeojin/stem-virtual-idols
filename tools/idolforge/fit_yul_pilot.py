@@ -72,7 +72,11 @@ def fit():
     mesh = 'Body (merged).baked'
     pieces = src.j['meshes'][src.mesh_index(mesh)]['primitives']
     ids = [i for i,p in enumerate(pieces) if '_CLOTH' in src.j['materials'][p['material']]['name']]
-    assert ids == [1, 3, 4, 5, 6]
+    # Studio exports may order primitives differently (2026-12-17: [1,3,4,5,6];
+    # 2026-12-18 re-export: [1,2,3,5,6]). Check the five suit layers by name.
+    names = sorted(src.j['materials'][pieces[i]['material']]['name'].split(' ')[0] for i in ids)
+    assert names == ['N00_001_02_Bottoms_01_CLOTH', 'N00_007_01_Tops_01_CLOTH_01', 'N00_007_01_Tops_01_CLOTH_02',
+                     'N00_007_01_Tops_01_CLOTH_03', 'N00_008_01_Shoes_01_CLOTH'], names
     ops.transplant(dst, src, mesh, ids, mapping, 'YUL_Soft_A', prefix='Suit_')
     OUT.mkdir(exist_ok=True)
     path = OUT / 'pilot.vrm'

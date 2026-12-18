@@ -14,7 +14,8 @@ this pilot to check the neckline and cuff fit. The owner has not approved
 the fitted result yet. **Do not scale to the remaining 17 until approval.**
 
 - Give the next agent [this prompt](WARDROBE_V2_PROMPT.md).
-- Review via **YUL · First fitting** in the existing owner-only ChatGPT Site.
+- Review via the private Claude artifact **YUL first fitting** (rebuilt 2026-12-18 on a fresh server;
+  the older owner-only ChatGPT Site shows the 2026-12-17 build).
   The owner cannot use sandbox downloads. Preserve the current audience and
   existing picks, notes, Both option, backup import and browser storage key.
   No public links to the private files. The public repo stores code and data

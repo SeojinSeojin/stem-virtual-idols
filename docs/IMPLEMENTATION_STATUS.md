@@ -277,3 +277,13 @@ standing, profile, upper body, reach, bent arm and seated views. The wave
 test foreshortens the arm and does not establish a convincing wave. Five
 views are on the private review Site. Approval, partner interaction, motion
 checks, production QA and the remaining 17 fits are pending.
+
+2026-12-18 rebuild on a fresh server: the 2026-12-17 private exports were not
+backed up. VRoid Studio 2.5.0 was reinstalled and `soft_yul_a` re-exported
+(new SHA-256 `ea1c5296…`). It has the same five suit materials in a different
+primitive order, so the recipe now checks them by name. Output
+`23c58fe5083e8a4e66b2a8946192c4ed7501783afb9ad890d56dd00cc6623115`. The identity
+checks passed. Inspected the front, side, bust, reach, seated and wave renders,
+plus collar, cuff and raised-arm crops at 1:1: no skin shows through. The owner
+review now uses a private Claude artifact, "YUL first fitting".
+Approval is still pending.
