@@ -954,6 +954,50 @@
           2
         ]
       ]
+    },
+    {
+      "id": "commit-to-you-history",
+      "song": "05-git-story",
+      "kind": "short",
+      "version": 1,
+      "release": "commit-to-you-classic-20261218",
+      "asset": "commit-to-you-classic-history-4k.mp4",
+      "sha256": "30074bd50680bf548e62d33d5ef04cfd3fd45a545fae6debc6989f32212ca913",
+      "resolution": [
+        2160,
+        3840
+      ],
+      "caption_srt": {
+        "original": {
+          "path": "songs/05-git-story/captions/commit-to-you-history.ko.srt",
+          "sha256": "ecfad8e0b7d4541eb89975de8c5a51d175be957ed89d4cd7f2f04e65837b12aa"
+        },
+        "english": {
+          "path": "songs/05-git-story/captions/commit-to-you-history.en.srt",
+          "sha256": "9f44e2dc31c8f297bae9f48191347769eef8268bc0ea5d752f80fb9a3e297802"
+        }
+      },
+      "frames": [
+        [
+          0.83,
+          "left",
+          4
+        ],
+        [
+          7.83,
+          "left",
+          3
+        ],
+        [
+          12.98,
+          "left",
+          2
+        ]
+      ],
+      "window": [
+        0.0,
+        13.2
+      ]
     }
   ],
   "launch_slots": {

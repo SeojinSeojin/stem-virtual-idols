@@ -1,0 +1,63 @@
+1
+00:00:01,500 --> 00:00:03,480
+Git holds the history of my code
+
+2
+00:00:03,540 --> 00:00:06,720
+GitHub, the story we write together
+
+3
+00:00:06,800 --> 00:00:09,590
+Clone a copy, branch out
+
+4
+00:00:09,640 --> 00:00:13,080
+Add to stage, commit a snapshot
+
+5
+00:00:14,190 --> 00:00:15,610
+Push to send, fetch to receive
+
+6
+00:00:15,660 --> 00:00:17,230
+Pull brings changes into my branch
+
+7
+00:00:17,280 --> 00:00:18,790
+Open a pull request for review
+
+8
+00:00:18,840 --> 00:00:20,410
+Resolve the conflict, then on to main
+
+9
+00:00:20,460 --> 00:00:21,870
+A merge commit joins two histories
+
+10
+00:00:21,920 --> 00:00:23,450
+Squash many commits into one
+
+11
+00:00:23,500 --> 00:00:25,070
+Rebase, replay them on main
+
+12
+00:00:25,120 --> 00:00:26,570
+Rewritten commits get new hashes
+
+13
+00:00:26,620 --> 00:00:29,850
+Track tasks with Issues, test with Actions
+
+14
+00:00:29,900 --> 00:00:33,230
+Worktrees give us separate spaces
+
+15
+00:00:33,280 --> 00:00:36,410
+Revert undoes with a new commit
+
+16
+00:00:36,460 --> 00:00:40,000
+GitHub, the story we finish together

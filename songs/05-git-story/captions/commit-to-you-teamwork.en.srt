@@ -1,0 +1,31 @@
+1
+00:00:00,990 --> 00:00:02,410
+Push to send, fetch to receive
+
+2
+00:00:02,460 --> 00:00:04,030
+Pull brings changes into my branch
+
+3
+00:00:04,080 --> 00:00:05,590
+Open a pull request for review
+
+4
+00:00:05,640 --> 00:00:07,210
+Resolve the conflict, then on to main
+
+5
+00:00:07,260 --> 00:00:08,670
+A merge commit joins two histories
+
+6
+00:00:08,720 --> 00:00:10,250
+Squash many commits into one
+
+7
+00:00:10,300 --> 00:00:11,870
+Rebase, replay them on main
+
+8
+00:00:11,920 --> 00:00:13,370
+Rewritten commits get new hashes

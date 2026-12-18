@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:03,217
+Track tasks with Issues, test with Actions
+
+2
+00:00:03,267 --> 00:00:06,597
+Worktrees give us separate spaces
+
+3
+00:00:06,647 --> 00:00:09,777
+Revert undoes with a new commit
+
+4
+00:00:09,827 --> 00:00:13,367
+GitHub, the story we finish together

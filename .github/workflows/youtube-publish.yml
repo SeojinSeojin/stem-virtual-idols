@@ -37,13 +37,13 @@ jobs:
   publish:
     if: >-
       github.event_name == 'workflow_dispatch' &&
-      github.ref == 'refs/heads/upload/differentiate-20261217' &&
+      github.ref == 'refs/heads/upload/commit-to-you-20261218' &&
       (inputs.mode == 'publish-now' || inputs.mode == 'dry-run') &&
-      (inputs.video_id == 'differentiate-mv' ||
-       inputs.video_id == 'differentiate-hook' ||
-       inputs.video_id == 'differentiate-definition' ||
-       inputs.video_id == 'differentiate-full' ||
-       inputs.video_id == 'differentiate-tangent')
+      (inputs.video_id == 'commit-to-you-mv' ||
+       inputs.video_id == 'commit-to-you-history' ||
+       inputs.video_id == 'commit-to-you-teamwork' ||
+       inputs.video_id == 'commit-to-you-full' ||
+       inputs.video_id == 'commit-to-you-actions')
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
