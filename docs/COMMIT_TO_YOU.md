@@ -1,6 +1,6 @@
 # COMMIT TO YOU (Git & GitHub)
 
-[Conformed 46-shot board](COMMIT_TO_YOU_BOARD.md) · [Recovery](../productions/commit/README.md) · [Private assets](https://github.com/SeojinSeojin/stem-virtual-idols-artifacts/releases/tag/commit-to-you-20261217)
+[Conformed 45-shot board](COMMIT_TO_YOU_BOARD.md) · [Recovery](../productions/commit/README.md) · [Private assets](https://github.com/SeojinSeojin/stem-virtual-idols-artifacts/releases/tag/commit-to-you-20261217)
 
 ## Treatment
 
@@ -10,15 +10,15 @@ Every cut hands a question to the next performer. Who is watching the shared rep
 
 **SEOL and YUL.** Cobalt meets burgundy. She sends the change and opens review. He studies her choice of rose. The pause after his comment is hers. She holds his gaze, then makes the edit. The film cuts from the blue and rose disagreement to the shared solution. Their next two-shot sits inside a pair of lit parent paths. A final close profile on stage leaves the space between their faces unobstructed.
 
-**BOMI and HAEON.** She decides what to stage. He receives the next change and turns a little later than she does. The beat between her invitation and his answer gives him time to look surprised. Their hand gestures gather the crystals for the squash example. In the final exchange her teasing smile softens and he answers. Both couples use staged proximity. The hands stop apart. Hugs, lapel contact, a clasp and a kiss were omitted because this production has no validated mixed-pair contact solver.
+**BOMI and HAEON.** She chooses what to stage. He receives the next change and turns a little later than she does. BOMI cups three changes in her palms and HAEON watches the result crystallize. Their last two-shot shows them reading a fictional lights.js assembled from four named contributions. These lines illustrate each member’s role. The file is a stage prop, separate from the fixture’s individual setting files.
 
-**The group.** The camera moves from the shared studio to a smaller lounge with a diff on the back wall. On the first rap accent after the conflict, the luminous paths become the rails of the performance space. A single fork supplies three alternatives. The lights return to the studio for the issue, workflow, and four worktrees. Each member gets a separate live camera pane. The final stage restores the chosen merge and the inverse commit. The paired close-ups give way to a shared line, four individual portraits and a group title.
+**The group.** YUL reviews tint and fade on a wall display while SEOL follows his hand. The later merge has one visible diagram, with two paths running between the performers. Worktree tiles show four separate keyboards, monitors and staggered reading and typing. The shared Repository label stays in the middle. SEOL and YUL keep their close profile shot. The final portraits and title share a stationary four-part recap so viewers can pause on the last group picture.
 
 ## Production choices
 
 This is a new song on the production engine, branched from plan/git-story at 4fdb512. The older Git Story boards, miniature, rehearsal graphics and two short tests remain development history. The source of truth is songs/05-git-story/storyboard.json. Its generator uses the existing shot camera, per-layout overrides, grounded foot plan, face rig, two-bone IK, head targets, wardrobe switching, subtitle and audio pipelines. PRISM at 93c265b informed the staggered reactions, camera push and ending portraits. No PRISM audio or release was changed.
 
-On December 17 the GitHub API returned PR #6 open, unmerged, mergeable and clean. Its author's description still reported failed contact checks. The feature was not merged or imported. The only new moves are gitType and gitOffer. The separate production audit samples the actual renderer at 30 fps. It cannot certify mesh-level separation or subjective acting. A hidden actor is never a visible partner. The paired platform is one fixed 18 cm rise under the shorter performer. No stair traversal.
+On December 17 the GitHub API returned PR #6 open, unmerged, mergeable and clean. Its author's description still reported failed contact checks. The feature was not merged or imported. Song-specific acting includes mouse clicks, worktree typing, a shared-screen reaction, a two-hand gather and duet lean-ins. The separate production audit samples the actual renderer at 30 fps. It cannot certify mesh-level separation or subjective acting. A hidden actor is never a visible partner. The paired platform is one fixed 18 cm rise under the shorter performer. No stair traversal.
 
 |Member|Pinned identity|Studio|Stage|
 |---|---|---|---|

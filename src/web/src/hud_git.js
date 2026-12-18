@@ -256,19 +256,20 @@ export function gitHUD(S,shot,t){
     if(shot.kind==='split'){
       const b=H*(port?.355:.395);
       // All four checkouts remain attached to the same central repository.
-      Object.entries(S.git.worktrees).forEach(([dir,ref],i)=>{
+      ['dev','demo','lights','fix'].forEach((dir,i)=>{
+        const ref=S.git.worktrees[dir];
         const dx=i%2?1:-1,dy=i<2?-1:1;
-        const a=x+dx*(port?149:267),h=b+dy*(port?32:25);
+        const a=x+dx*(port?149:267),h=b+dy*(port?23:16);
         const start=shot.t0+.18+.09*i,v=u(start,start+.56);
         rail(x,b,x+(a-x)*v,b+(h-b)*v,i%2?pink:ice,4);
         if(v<1){gem(x+(a-x)*v,b+(h-b)*v,white,6);return;}
-        plate(a,h,port?159:221,39,i%2?pink:ice);
+        plate(a,h,port?159:221,32,i%2?pink:ice);
         c.fillStyle=gold;c.fillRect(a-(port?74:89),h-8,13,6);c.fillRect(a-(port?74:89),h-5,19,15);
         type('/'+dir+'  ·  '+ref,a+10,h+7,port?16:19);
       });
       plate(x,b,port?127:249,45,gold);
-      type(port?'저장소 1개':'저장소 1개  ·  이력 공유',x,b+7,20,gold);
-    }else card(x,y,'/fix    ·    fix','같은 저장소  ·  별도 작업 폴더');
+      type('Repository',x,b+7,20,gold);
+    }else card(x,y,'/fix    ·    fix','git worktree');
   } else if(n===20){
     if(t<35.18){
       const glow=(1-g.inverse)*(.65+.35*Math.cos((t-33.52)*6));
@@ -287,13 +288,52 @@ export function gitHUD(S,shot,t){
       if(k==='R' && g.inverse<1)continue;
       gem(x+j,y+8,k==='R'?green:ice);type(v,x+j,y+42,18);
     }
-  } else if(n===21 && t>39.03){
-    plate(x,y,310,52,green);type('origin/main   ·   '+id.R,x,y+7,21,green);
-  } else if(n===22 && t>=41.87){
-    const b=port?607:383;
-    c.shadowColor='#110628';c.shadowBlur=9;
-    type('S T E M    P O P     /     Git & GitHub',x,b-42,17,gold);
-    type('COMMIT TO YOU',x,b,port?40:49,white,800);
+  } else if(n===21 && shot.members.includes('bomi')){
+    // A fictional editor view of the four contributions, separate from Git object IDs.
+    const rows=[['SEOL','const lights = {',ice],['YUL','tint: "rose",',gold],
+                ['BOMI','fade: "fast"',pink],['HAEON','};',green]];
+    const b=port?578:345,fold=u(39.12,39.55);
+    if(fold<1){
+      c.save();c.globalAlpha=1-fold;
+      const join=u(38.15,38.72);
+      if(join>0){
+        c.save();c.globalAlpha=join*(1-fold);
+        plate(cx,b,374,160,green);type('lights.js',cx,b-53,19,white);c.restore();
+      }
+      rows.forEach(([name,code,col],i)=>{
+        const k=u(37.8+i*.075,38.52+i*.075),v=1-k*k*(3-2*k);
+        const j=cx+(i%2?1:-1)*v*(port?94:270),h=b-27+i*29;
+        if(v>.08)plate(j,h,port?323:340,28,col);
+        type(name,j-112,h+8,18,col);
+        c.textAlign='left';c.font='bold 20px monospace';c.fillStyle=white;
+        c.fillText(code,j-55+(i===1||i===2?20:0),h+8);
+      });
+      c.restore();
+    }
+    if(fold>0){
+      c.save();c.globalAlpha=fold;plate(cx,b,370,56,green);
+      type('GitHub   ✓   main   ·   '+id.R,cx,b+7,22,green);c.restore();
+    }
+  } else if(n===22){
+    // Keep the recap stationary across the four ending portraits and group frame.
+    const final=shot.kind==='group';
+    if(final){
+      const b=port?545:338;
+      c.shadowColor='#110628';c.shadowBlur=9;
+      type('S T E M    P O P     /     Git & GitHub',cx,b-42,17,gold);
+      type('COMMIT TO YOU',cx,b,port?40:49,white,800);
+      c.shadowBlur=0;
+    }
+    const recap=[['기록','Clone · Branch · Add · Commit',ice],
+      ['협업','Push · Fetch · Pull · PR · Review',pink],
+      ['통합','Conflict 해결 · Merge / Squash / Rebase',gold],
+      ['관리','Issue · Actions · Worktree · Revert',green]];
+    recap.forEach(([topic,ops,col],i)=>{
+      const j=port?cx:cx+(i%2?222:-222),h=port?611+i*54:390+Math.floor(i/2)*63;
+      plate(j,h,port?492:434,port?48:58,col);
+      type(topic,j-(port?202:181),h+7,18,col);
+      type(ops,j+29,h+7,port?19:18,white);
+    });
   }
   c.restore();
 }

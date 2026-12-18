@@ -73,13 +73,13 @@ Intervals are inclusive at entry and exclusive at exit. Camera columns show init
 |36|20|1027–1055|34.233–35.167|15|studio|seol|palm covers flare, preserve original|bust · 1.49 m · 31°|bust · 1.82 m · 43°|
 |37|20|1055–1094|35.167–36.467|15|studio|bomi|warmth restored|face · 0.89 m · 31°|face · 1.09 m · 43°|
 |38|21|1094–1134|36.467–37.800|16|stage|seol, yul|mutual challenge|pair · 0.81 m · 32°|pair · 1.32 m · 45°|
-|39|21|1134–1171|37.800–39.033|16|stage|bomi, haeon|smile and return|pair · 0.81 m · 32°|pair · 1.32 m · 45°|
+|39|21|1134–1171|37.800–39.033|16|stage|bomi, haeon|four contributions assemble into lights.js|pair · 1.38 m · 34°|pair · 1.96 m · 46°|
 |40|21|1171–1209|39.033–40.300|16|stage|yul, seol, bomi, haeon|share the lens|group · 3.05 m · 33°|group · 5.49 m · 49°|
 |41|22|1209–1220|40.300–40.667|tail|stage|haeon|soft smile|face · 0.89 m · 31°|face · 1.09 m · 43°|
 |42|22|1220–1232|40.667–41.067|tail|stage|seol|cool glance|face · 0.89 m · 31°|face · 1.09 m · 43°|
 |43|22|1232–1244|41.067–41.467|tail|stage|yul|knowing smile|face · 0.89 m · 31°|face · 1.09 m · 43°|
 |44|22|1244–1256|41.467–41.867|tail|stage|bomi|laugh|face · 0.89 m · 31°|face · 1.09 m · 43°|
-|45|22|1256–1296|41.867–43.200|tail|stage|yul, seol, bomi, haeon|title and last light|group · 3.05 m · 33°|group · 5.49 m · 49°|
+|45|22|1256–1296|41.867–43.200|tail|stage|yul, seol, bomi, haeon|title and four-part Git recap|group · 3.05 m · 33°|group · 5.49 m · 49°|
 
 ## Actual edit allocation
 

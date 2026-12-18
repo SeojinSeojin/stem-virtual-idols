@@ -141,6 +141,35 @@ function studio(S) {
   wheel.rotation.z=Math.PI/2;
   for(const x of [-.0031,.0031])
     mesh(mouse,new T.CylinderGeometry(.008,.008,.0004,32),x,.024,.101,0x999893).rotation.z=Math.PI/2;
+  // Worktree tiles share furniture geometry but keep their own world-space marks.
+  const offices=group('offices');
+  for(let i=0;i<4;i++){
+    const station=group('station'+i,offices);
+    station.position.set(i*2,[1.158,1.036,1.017,1.144][i],[.042,-.012,-.019,.04][i]);
+    const wall=panel(station,i%2?-1:1,.58,0,5,3,c=>{
+      c.drawImage(skyline.material.map.image,0,0,1024,512);
+    });
+    wall.rotation.y=i%2?Math.PI/2:-Math.PI/2;
+    const accent=['#e5ba76','#81cdff','#f7a8b7','#fce3bd'][i];
+    box(station,0,-.061,.54,1.21,.069,.57,0x302d32,.015);
+    box(station,0,-.013,.41,.444,.021,.193,0x191a22,.006);
+    for(let row=-2;row<=2;row++)for(let col=-6;col<=6;col++)
+      box(station,col*.032,-.004,.405+row*.036,.029,.016,.031,row===-2?0x736d65:0x555960,.003);
+    box(station,0,.126,.715,.039,.31,.04,0x41434a);
+    const bezel=group('bezel'+i,station);
+    bezel.position.set(0,.31,.715);
+    bezel.rotation.y=i%2?-.45:.45;
+    box(bezel,0,0,0,.57,.335,.033,0x282932,.013);
+    const screen=panel(bezel,0,0,-.020,.538,.31,c=>{
+      c.fillStyle='#0d1319';c.fillRect(0,0,1024,512);
+      c.fillStyle=accent;c.font='bold 53px monospace';
+      const ref=Object.values(S.git.worktrees)[[0,1,3,2][i]];
+      ['> '+ref,'  lights.js','  tint: "rose",','  fade: "fast"','✓ saved'].forEach((line,k)=>c.fillText(line,32,75+90*k));
+    });
+    screen.rotation.y=Math.PI;
+    const cursor=group('cursor'+i,bezel);
+    box(cursor,0,0,-.022,.013,.027,.002,accent);
+  }
   const shared=group('shared');
   box(shared,0,1.085,.74,.73,.44,.035,0x202021,.015);
   box(shared,0,1.305,.74,.70,.004,.036,'#e9ce9f');
@@ -173,7 +202,7 @@ function studio(S) {
     gem.scale.y=1.25;
   }
   // Batch stationary geometry by material. Keys and individual ref groups keep separate transforms.
-  for(const g of [sky,dev,pr,stage,desk,...tabletop.children]){
+  for(const g of [sky,dev,pr,stage,desk,...offices.children,...tabletop.children]){
     const buckets=new Map();
     for(const o of [...g.children])if(o.isMesh&&!o.material.map){
       o.updateMatrix();const list=buckets.get(o.material)||[];
@@ -206,6 +235,8 @@ export function gitSet(S,shot,t) {
     for(let i=0;i<4;i++)g['reviewPage'+i].visible=i===step;
   }
   g.shared.visible=shot.git===18;
+  g.offices.visible=shot.git===19 && shot.kind==='split';
+  if(g.offices.visible)g.studio.visible=false;
   g.tables.visible=shot.kind==='room';
   g.desk.visible=shot.typing;
   if(shot.typing){
@@ -231,12 +262,28 @@ export function gitSplit(S,shot,t,draw) {
   for(const [i,id] of shot.members.entries()){
     const m=S.idols[id],a=m.b('head').getWorldPosition(new T.Vector3());
     const w=W/cols,h=(count===4?(port?.71:.79):1)*H/rows;
-    a.y+=.04;
-    S.camera.position.copy(a).add(new T.Vector3((i%2?.12:-.12),.04,.82+.04*Math.cos(t*3+i)));
-    a.y-=port?.038:.018;
-    S.camera.lookAt(a);S.camera.fov=port?42:36;S.camera.aspect=w/h;
+    if(shot.git===19){
+      for(const [j,key] of shot.members.entries()){
+        S.idols[key].root.visible=i===j;
+        S.gitRoom['station'+j].visible=i===j;
+      }
+      const tick=(Math.floor((t-shot.t0)*(13+i))+i*7)%28;
+      S.gitRoom['cursor'+i].position.set(.12-.013*(tick%14),tick<14?.016:-.037,0);
+      const sign=i%2?1:-1;
+      const focus=S.gitRoom['station'+i].position.clone().add(new T.Vector3(0,i<2?.23:.33,.25));
+      S.camera.position.copy(focus).add(new T.Vector3(sign*(port?1.33:1.39),.43,.29));
+      S.camera.lookAt(focus);
+      S.camera.fov=port?43:42;
+    }else{
+      a.y+=.04;
+      S.camera.position.copy(a).add(new T.Vector3((i%2?.12:-.12),.04,.82+.04*Math.cos(t*3+i)));
+      a.y-=port?.038:.018;
+      S.camera.lookAt(a);S.camera.fov=port?42:36;
+    }
+    S.camera.aspect=w/h;
     S.camera.updateProjectionMatrix();draw();
     c.drawImage(S.renderer.domElement,(i%cols)*w+2,Math.floor(i/cols)*h+2,w-4,h-4);
   }
+  if(shot.git===19)for(const key of shot.members)S.idols[key].root.visible=true;
   S.tiles=canvas;
 }

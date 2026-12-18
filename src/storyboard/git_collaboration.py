@@ -51,13 +51,13 @@ cuts=[
 (34.22,20,'bust','S','palm covers flare, preserve original'),
 (35.18,20,'face','B','warmth restored'),
 (36.46,21,'pair','SY','mutual challenge'),
-(37.80,21,'pair','BH','smile and return'),
+(37.80,21,'pair','BH','four contributions assemble into lights.js'),
 (39.03,21,'group',all4,'share the lens'),
 (40.29,22,'face','H','soft smile'),
 (40.68,22,'face','S','cool glance'),
 (41.08,22,'face','Y','knowing smile'),
 (41.47,22,'face','B','laugh'),
-(41.87,22,'group',all4,'title and last light')]
+(41.87,22,'group',all4,'title and four-part Git recap')]
 cast=dict(song=song.name,title='COMMIT TO YOU (Git & GitHub)',mode='mixed_group',
           members=ids('SYBH'),center='seol',parts={'default':ids(all4)})
 night=dict(seol='stage_dress',bomi='stage_dress',haeon='academy',yul='academy')
@@ -104,6 +104,9 @@ for n,(a,num,kind,who,intent) in enumerate(cuts):
     elif num==14:
         camera=cam([-.06,1.39,0],az=0,el=5,dist=1.59,fov=34,rel=False,to=dict(dist=1.46),
                    p=dict(target=[-.12,1.32,0],az=0,el=5,dist=2.18,fov=44,to=dict(dist=2.04)))
+    elif num==21 and who=='BH':
+        camera=cam([0,1.448,0],az=-6,el=5,dist=1.38,fov=34,rel=False,to=dict(az=2,dist=1.26),
+                   p=dict(target=[0,1.362,0],az=0,el=5,dist=1.96,fov=46,to=dict(dist=1.83)))
     elif num==21 and pair:
         camera=cam([0,1.56,0],az=sign*9,el=3,dist=.81,fov=32,rel=False,to=dict(az=-sign*3,dist=.645),
                    p=dict(target=[0,1.485,0],az=sign*7,el=3,dist=1.32,fov=45,to=dict(az=-sign*3,dist=1.12)))
@@ -139,6 +142,9 @@ for n,(a,num,kind,who,intent) in enumerate(cuts):
             depth=.095 if slot in (1,2) else -.13
             yaw=-x*.21
         elif kind=='split': x=slot*2
+        elif num==21 and who=='BH':
+            x=.197 if slot else -.197
+            yaw=-.42 if slot else .42
         elif kind=='review':
             x=.557 if slot else -.557
             yaw=-1.42 if slot else 1.21
@@ -178,6 +184,10 @@ for n,(a,num,kind,who,intent) in enumerate(cuts):
                 if num==21:
                     move='gitLean'
                     extras.update(delay=.11*slot,softPair=soft,headKeys=[[0,.86],[.47,1],[1.29,1]])
+                if num==21 and soft:
+                    move='idle'
+                    extras=dict(lookAt=[0,1.32,.52],headTo=[0,1.32,.52],headAmt=.88)
+                    face=[[0,'thoughtful'],[.73,'warm' if slot else 'bright'],[1.15,'smile']]
                 if num==14:
                     move='idle' if slot else 'gitGather'
                     extras=dict(lookAt=[-.16,1.32,.40],headTo=[-.16,1.32,.40],headAmt=.63)
@@ -197,6 +207,10 @@ for n,(a,num,kind,who,intent) in enumerate(cuts):
                 extras.update(target=[.15,1.21,.34],side='L',hs='point',keys=[[0,.25],[.39,1],[.74,.45]])
             face=[[0,'worried' if num in [11,20] else 'thoughtful' if num<21 else face],
                   [min(.46,(z-a)*.6),['flirt','proud','bright','warm'][i]]]
+        if num==19 and kind=='split':
+            move='gitWork'
+            extras=dict(worker=slot,lookAt=[x,1.34,.71])
+            face=[[0,'thoughtful'],[1.12+.23*slot,['proud','cool','bright','warm'][slot]]]
         if slot>=0 and num==20 and m!='B':
             move='gitRecoil' if m=='Y' else 'gitCover'
             face=[[0,'thoughtful'],[.29,'surprised' if m=='Y' else 'worried'],[.89,'worried' if m=='Y' else 'soft']]

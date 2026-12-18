@@ -795,32 +795,23 @@
      0
     ],
     "yaw": 0,
-    "move": "react",
+    "move": "gitWork",
     "face": [
      [
       0,
       "thoughtful"
      ],
      [
-      0.46,
-      "flirt"
+      1.35,
+      "cool"
      ]
     ],
     "cutPose": true,
-    "headTo": [
-     -0.3,
-     1.25,
-     0.7
-    ],
-    "headKeys": [
-     [
-      0,
-      0.94
-     ],
-     [
-      0.65,
-      0.08
-     ]
+    "worker": 1,
+    "lookAt": [
+     2,
+     1.34,
+     0.71
     ]
    },
    {
@@ -1846,32 +1837,23 @@
      0
     ],
     "yaw": 0,
-    "move": "react",
+    "move": "gitWork",
     "face": [
      [
       0,
       "thoughtful"
      ],
      [
-      0.46,
+      1.12,
       "proud"
      ]
     ],
     "cutPose": true,
-    "headTo": [
-     -0.3,
-     1.25,
-     0.7
-    ],
-    "headKeys": [
-     [
-      0,
-      0.94
-     ],
-     [
-      0.65,
-      0.08
-     ]
+    "worker": 0,
+    "lookAt": [
+     0,
+     1.34,
+     0.71
     ]
    },
    {
@@ -2803,32 +2785,23 @@
      0
     ],
     "yaw": 0,
-    "move": "react",
+    "move": "gitWork",
     "face": [
      [
       0,
       "thoughtful"
      ],
      [
-      0.46,
+      1.58,
       "bright"
      ]
     ],
     "cutPose": true,
-    "headTo": [
-     -0.3,
-     1.25,
-     0.7
-    ],
-    "headKeys": [
-     [
-      0,
-      0.94
-     ],
-     [
-      0.65,
-      0.08
-     ]
+    "worker": 2,
+    "lookAt": [
+     4,
+     1.34,
+     0.71
     ]
    },
    {
@@ -2920,45 +2893,37 @@
     "t0": 37.8,
     "t1": 39.03333333333333,
     "at": [
-     -0.21,
+     -0.197,
      0
     ],
-    "yaw": 0.79,
-    "move": "gitLean",
+    "yaw": 0.42,
+    "move": "idle",
     "face": [
      [
       0,
-      "curious"
+      "thoughtful"
      ],
      [
-      0.38,
-      "bashful"
+      0.73,
+      "bright"
      ],
      [
-      0.92,
-      "giggle"
+      1.15,
+      "smile"
      ]
     ],
     "cutPose": true,
-    "look": "haeon",
-    "headTo": "haeon",
-    "headAmt": 0.98,
-    "headKeys": [
-     [
-      0,
-      0.86
-     ],
-     [
-      0.47,
-      1
-     ],
-     [
-      1.29,
-      1
-     ]
+    "lookAt": [
+     0,
+     1.32,
+     0.52
     ],
-    "delay": 0.0,
-    "softPair": true,
+    "headTo": [
+     0,
+     1.32,
+     0.52
+    ],
+    "headAmt": 0.88,
     "ground": "gitPlatform"
    },
    {
@@ -3607,32 +3572,23 @@
      0
     ],
     "yaw": 0,
-    "move": "react",
+    "move": "gitWork",
     "face": [
      [
       0,
       "thoughtful"
      ],
      [
-      0.46,
+      1.81,
       "warm"
      ]
     ],
     "cutPose": true,
-    "headTo": [
-     -0.3,
-     1.25,
-     0.7
-    ],
-    "headKeys": [
-     [
-      0,
-      0.94
-     ],
-     [
-      0.65,
-      0.08
-     ]
+    "worker": 3,
+    "lookAt": [
+     6,
+     1.34,
+     0.71
     ]
    },
    {
@@ -3723,45 +3679,37 @@
     "t0": 37.8,
     "t1": 39.03333333333333,
     "at": [
-     0.21,
+     0.197,
      0
     ],
-    "yaw": -0.79,
-    "move": "gitLean",
+    "yaw": -0.42,
+    "move": "idle",
     "face": [
      [
       0,
-      "surprised"
+      "thoughtful"
      ],
      [
-      0.53,
-      "tender"
+      0.73,
+      "warm"
      ],
      [
-      0.92,
+      1.15,
       "smile"
      ]
     ],
     "cutPose": true,
-    "look": "bomi",
-    "headTo": "bomi",
-    "headAmt": 0.98,
-    "headKeys": [
-     [
-      0,
-      0.86
-     ],
-     [
-      0.47,
-      1
-     ],
-     [
-      1.29,
-      1
-     ]
+    "lookAt": [
+     0,
+     1.32,
+     0.52
     ],
-    "delay": 0.11,
-    "softPair": true
+    "headTo": [
+     0,
+     1.32,
+     0.52
+    ],
+    "headAmt": 0.88
    },
    {
     "t0": 39.03333333333333,
@@ -5792,31 +5740,30 @@
    "cam": {
     "target": [
      0,
-     1.56,
+     1.448,
      0
     ],
-    "az": -9,
-    "el": 3,
-    "dist": 0.81,
-    "fov": 32,
+    "az": -6,
+    "el": 5,
+    "dist": 1.38,
+    "fov": 34,
     "rel": false,
     "to": {
-     "az": 3,
-     "dist": 0.645
+     "az": 2,
+     "dist": 1.26
     },
     "p": {
      "target": [
       0,
-      1.485,
+      1.362,
       0
      ],
-     "az": -7,
-     "el": 3,
-     "dist": 1.32,
-     "fov": 45,
+     "az": 0,
+     "el": 5,
+     "dist": 1.96,
+     "fov": 46,
      "to": {
-      "az": 3,
-      "dist": 1.12
+      "dist": 1.83
      }
     }
    },
@@ -5829,7 +5776,7 @@
    "sidePanel": false,
    "git": 21,
    "room": "stage",
-   "intent": "smile and return",
+   "intent": "four contributions assemble into lights.js",
    "typing": false
   },
   {
@@ -6109,7 +6056,7 @@
    "sidePanel": false,
    "git": 22,
    "room": "stage",
-   "intent": "title and last light",
+   "intent": "title and four-part Git recap",
    "typing": false
   }
  ],

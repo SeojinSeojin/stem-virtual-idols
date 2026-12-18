@@ -1011,6 +1011,17 @@ export const MOVES = {
       hl:[.18,-.68+.26*pop,.49],hr:[-.18,-.68+.26*pop,.49],
       pl:POLE.down,pr:M(POLE.down),hsL:HS.soft,hsR:HS.soft});
   },
+  gitWork(c) {
+    const i=c.seg.worker,t=c.lt,phase=t*(18+2*i)+1.7*i;
+    const read=keyVal([[0,i%2],[.33+.21*i,0],[.64+.24*i,1],[.97+.23*i,1],[1.21+.22*i,0],[2.32,1]],t);
+    const hand=s=>.5+.5*Math.sin(phase+s*1.57);
+    const fingers=s=>[.13,.14+.15*hand(s),.24-.11*hand(s),.18,.16];
+    const palm={n:[0,-1,0],along:[0,0,1],w:1};
+    const reach=s=>[s*(-.10+.043*Math.sin(t*6+i+s)),-.424-.016*hand(s)*(1-read),.62+.03*Math.cos(phase*.32+s)];
+    return P({hl:reach(1),hr:reach(-1),pl:POLE.down,pr:M(POLE.down),
+      hsL:fingers(1),hsR:fingers(-1),claspL:palm,claspR:palm,
+      head:[.39-.26*read,.12*Math.sin(5*t+i)*read,.038*Math.sin(4*t+i)]});
+  },
   gitType(c) {
     const k = Math.max(...c.seg.press.map(t=>Math.exp(-(((t-c.t)/.074)**2))));
     const tap = .5+.5*Math.cos(26*c.t);

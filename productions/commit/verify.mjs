@@ -80,3 +80,16 @@ for(const tall of [false,true]){
   assert(!draw(370,tall).includes('notes'));
   for(const ref of Object.values(fixture.worktrees))assert(draw(940,tall).includes(ref));
 }
+for(const tall of [false,true]){
+  const merge=draw(647,tall);
+  assert(!merge.includes('roundRect') && merge.includes(f.M));
+  const workspace=draw(947,tall);
+  assert(workspace.includes('Repository') && !workspace.includes('이력 공유'));
+  const file=draw(1166,tall);
+  for(const name of ['SEOL','YUL','BOMI','HAEON','lights.js'])assert(file.includes(name));
+  for(const t of [40.4,42.2]){
+    const recap=draw(Math.round(t*30),tall);
+    for(const op of ['Clone','Commit','Fetch','Review','Merge','Squash','Rebase','Worktree','Revert'])assert(recap.includes(op));
+  }
+}
+console.log('PASS · merge, workspaces, assembled code and closing recap in both layouts');
