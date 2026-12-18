@@ -37,7 +37,7 @@ export function setupSkirtSeat(vrm) {
     if (bones.length >= 2) sides.push({ hips, bones });
   }
   if (chains.length) chains.sides = sides;
-  return chains.length ? { chains, r0: 0.10, r1: 0.07, gap: 0.025, backDrop: 2.5, sideOut: 0.45, sideFwd: 0.6, start: 40, full: 75 } : null;
+  return chains.length ? { chains, r0: 0.10, r1: 0.07, gap: 0.025, backDrop: 0.9, sideOut: 0.45, sideFwd: 0.6, start: 40, full: 75 } : null;
 }
 
 export function applySkirtSeat(st, amount = 1) {

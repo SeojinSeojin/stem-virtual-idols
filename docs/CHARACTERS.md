@@ -51,9 +51,9 @@ seated member's skirt used to swing up over the lap like a tray and the thighs p
 40° to 75°): the chain roots stay pinned at the waist, front chains lie on top of the thighs, back chains lie over the seat,
 and the hip-hung side panels swing slightly out and forward. Standing poses are pixel-identical with and without it (all 18 looks
 checked). Checked seated at 35° and 90° on every skirt and dress look: the long dresses (SEOL `v2_soft_a`/`v2_soft_b`, BOMI
-`v2_soft_a`) now sit over the lap; short skirts were already fine. Remaining: small skirt pieces can still sink into a seat prop,
-and the lace under-layer of SEOL `v2_soft_a` touches the thigh in close-ups. Chair/stool sitting is fine in skirts; kneeling,
-floor sitting and deep squats are not tested, so use a trouser look for those (HAEON/YUL any look; SEOL `v2_street_a`;
+`v2_soft_a`) now sit over the lap; short skirts were already fine. Back panels now rest on the seat top (backDrop 0.9). The studio squat pose was also checked: dresses cover the thighs better than before, and short skirts show the opaque safety shorts (Q1 OK). Remaining: a few pleat pieces of BOMI `v2_academy_b` can poke into a seat prop,
+and the lace under-layer of SEOL `v2_soft_a` touches the thigh in close-ups. Chair/stool sitting is fine in skirts; squats improve too; kneeling
+and floor sitting are not tested, so use a trouser look for those (HAEON/YUL any look; SEOL `v2_street_a`;
 BOMI `v2_street_b`). Run the Q1 scan (`--scan --debugShorts`) on any song that uses a skirt look, and check close-ups at 1:1.
 
 # Beauty refinement (current, 2026-12-09)
