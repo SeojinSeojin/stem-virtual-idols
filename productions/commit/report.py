@@ -34,7 +34,7 @@ The four cast tracks, 46 editorial cuts, individual portrait cameras, keyboard p
 
 The temporary Git repositories reproduced the fixture twice, with explicit parent, tree, ref, rebase, revert and linked-directory checks. All 1,296 random-access states and 2,592 orientation-specific HUD command sequences matched forward playback. The posed-bone audit recorded zero camera clamps, arm-limit interventions or shoulder-behind flags. Coverage scans at 640×360 and 360×640 checked every frame after the wardrobe change and found zero visible diagnostic shorts pixels. These are proxy tests. They cannot certify every hair, garment or finger intersection.
 
-Both native outputs and both previews decode to 43.200 seconds, with no measured audio offset at 16 kHz. The original MP3 checksum was confirmed before and after backup. The distributed MP4 audio is not bit-identical to the MP3. All 16 complete video chunks were verified against remote digests. A termination after 12 completed chunks tested resume from cache. No unfinished files entered the final join.
+Both native outputs and both previews decode to 43.200 seconds, with no measured audio offset at 16 kHz. The original MP3 checksum was confirmed before and after backup. The distributed MP4 audio is not bit-identical to the MP3. All 16 complete video chunks were verified against remote digests. Interruptions after 12 and 14 completed chunks tested resume from cache. No unfinished files entered the final join.
 ''')
     for side in ['landscape','portrait']:
         a=json.loads((out/(side+'-frames.json')).read_text())
