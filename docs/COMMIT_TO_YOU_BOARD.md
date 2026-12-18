@@ -36,7 +36,7 @@ Intervals are inclusive at entry and exclusive at exit. Camera columns show init
 |Shot|GIT|Frames|Seconds|Lyric|Set|Cast|Action / transition|16:9|9:16|
 |---|---|---|---|---|---|---|---|---|---|
 |1|01|0–45|0.000–1.500|1|studio|seol|monitor glow to confident lens|face · 0.89 m · 31°|face · 1.09 m · 43°|
-|2|01|45–77|1.500–2.567|1|studio|seol|Enter · log|keys · 0.57 m · 34°|keys · 0.75 m · 47°|
+|2|01|45–77|1.500–2.567|1|studio|seol|Mouse click · history|keys · 0.57 m · 34°|keys · 0.75 m · 47°|
 |3|01|77–106|2.567–3.533|1|studio|seol|history lights|bust · 1.49 m · 31°|bust · 1.82 m · 43°|
 |4|02|106–137|3.533–4.567|2|studio|yul, seol, bomi, haeon|four desks, one remote|room · 5.70 m · 33°|room · 7.94 m · 49°|
 |5|02|137–154|4.567–5.133|2|studio|bomi|recognition|face · 0.89 m · 31°|face · 1.09 m · 43°|
@@ -66,36 +66,35 @@ Intervals are inclusive at entry and exclusive at exit. Camera columns show init
 |29|16|754–799|25.133–26.633|12|stage|seol, bomi|new identities|pair · 1.63 m · 34°|pair · 2.14 m · 48°|
 |30|17|799–835|26.633–27.833|13|studio|yul, seol, bomi, haeon|assign tasks|room · 5.70 m · 33°|room · 7.94 m · 49°|
 |31|17|835–853|27.833–28.433|13|studio|bomi|accept the issue|face · 0.89 m · 31°|face · 1.09 m · 43°|
-|32|18|853–881|28.433–29.367|13|studio|yul|start CI|bust · 1.49 m · 31°|bust · 1.82 m · 43°|
-|33|18|881–897|29.367–29.900|13|studio|haeon|test passes|face · 0.89 m · 31°|face · 1.09 m · 43°|
-|34|19|897–969|29.900–32.300|14|studio|yul, seol, bomi, haeon|one repo, four worktrees|2×2|2×2 compact|
-|35|19|969–998|32.300–33.267|14|studio|haeon|isolate fix|bust · 1.49 m · 31°|bust · 1.82 m · 43°|
-|36|20|998–1027|33.267–34.233|15|studio|yul|notice flash|face · 0.89 m · 31°|face · 1.09 m · 43°|
-|37|20|1027–1055|34.233–35.167|15|studio|seol|revert, preserve original|bust · 1.49 m · 31°|bust · 1.82 m · 43°|
-|38|20|1055–1094|35.167–36.467|15|studio|bomi|warmth restored|face · 0.89 m · 31°|face · 1.09 m · 43°|
-|39|21|1094–1134|36.467–37.800|16|stage|seol, yul|mutual challenge|pair · 1.09 m · 34°|pair · 2.14 m · 48°|
-|40|21|1134–1171|37.800–39.033|16|stage|bomi, haeon|smile and return|pair · 1.09 m · 34°|pair · 2.14 m · 48°|
-|41|21|1171–1209|39.033–40.300|16|stage|yul, seol, bomi, haeon|share the lens|group · 3.05 m · 33°|group · 5.49 m · 49°|
-|42|22|1209–1220|40.300–40.667|tail|stage|haeon|soft smile|face · 0.89 m · 31°|face · 1.09 m · 43°|
-|43|22|1220–1232|40.667–41.067|tail|stage|seol|cool glance|face · 0.89 m · 31°|face · 1.09 m · 43°|
-|44|22|1232–1244|41.067–41.467|tail|stage|yul|knowing smile|face · 0.89 m · 31°|face · 1.09 m · 43°|
-|45|22|1244–1256|41.467–41.867|tail|stage|bomi|laugh|face · 0.89 m · 31°|face · 1.09 m · 43°|
-|46|22|1256–1296|41.867–43.200|tail|stage|yul, seol, bomi, haeon|title and last light|group · 3.05 m · 33°|group · 5.49 m · 49°|
+|32|18|853–897|28.433–29.900|13|studio|yul, seol, bomi, haeon|watch one screen, gasp at green, laugh|group · 1.93 m · 33°|group · 3.48 m · 48°|
+|33|19|897–969|29.900–32.300|14|studio|yul, seol, bomi, haeon|one repo, four worktrees|2×2|2×2 compact|
+|34|19|969–998|32.300–33.267|14|studio|haeon|isolate fix|bust · 1.49 m · 31°|bust · 1.82 m · 43°|
+|35|20|998–1027|33.267–34.233|15|studio|yul|notice flash|face · 0.89 m · 31°|face · 1.09 m · 43°|
+|36|20|1027–1055|34.233–35.167|15|studio|seol|revert, preserve original|bust · 1.49 m · 31°|bust · 1.82 m · 43°|
+|37|20|1055–1094|35.167–36.467|15|studio|bomi|warmth restored|face · 0.89 m · 31°|face · 1.09 m · 43°|
+|38|21|1094–1134|36.467–37.800|16|stage|seol, yul|mutual challenge|pair · 1.09 m · 34°|pair · 2.14 m · 48°|
+|39|21|1134–1171|37.800–39.033|16|stage|bomi, haeon|smile and return|pair · 1.09 m · 34°|pair · 2.14 m · 48°|
+|40|21|1171–1209|39.033–40.300|16|stage|yul, seol, bomi, haeon|share the lens|group · 3.05 m · 33°|group · 5.49 m · 49°|
+|41|22|1209–1220|40.300–40.667|tail|stage|haeon|soft smile|face · 0.89 m · 31°|face · 1.09 m · 43°|
+|42|22|1220–1232|40.667–41.067|tail|stage|seol|cool glance|face · 0.89 m · 31°|face · 1.09 m · 43°|
+|43|22|1232–1244|41.067–41.467|tail|stage|yul|knowing smile|face · 0.89 m · 31°|face · 1.09 m · 43°|
+|44|22|1244–1256|41.467–41.867|tail|stage|bomi|laugh|face · 0.89 m · 31°|face · 1.09 m · 43°|
+|45|22|1256–1296|41.867–43.200|tail|stage|yul, seol, bomi, haeon|title and last light|group · 3.05 m · 33°|group · 5.49 m · 49°|
 
 ## Actual edit allocation
 
-- SEOL appears for 22.47 s across assigned shots, including 3 solo face shots.
-- YUL appears for 20.80 s across assigned shots, including 5 solo face shots.
-- BOMI appears for 19.77 s across assigned shots, including 6 solo face shots.
-- HAEON appears for 15.00 s across assigned shots, including 4 solo face shots.
+- SEOL appears for 23.93 s across assigned shots, including 3 solo face shots.
+- YUL appears for 21.33 s across assigned shots, including 5 solo face shots.
+- BOMI appears for 21.23 s across assigned shots, including 6 solo face shots.
+- HAEON appears for 15.93 s across assigned shots, including 3 solo face shots.
 
-- face occupies 13.20 s (30.6%).
+- face occupies 12.67 s (29.3%).
 - keys occupies 3.93 s (9.1%).
-- bust occupies 6.50 s (15.0%).
+- bust occupies 5.57 s (12.9%).
 - room occupies 2.23 s (5.2%).
 - split occupies 3.97 s (9.2%).
 - pair occupies 9.53 s (22.1%).
 - review occupies 0.83 s (1.9%).
-- group occupies 3.00 s (6.9%).
+- group occupies 4.47 s (10.3%).
 
 The edit gives more time to shared views than the starting targets. Split portraits contribute another 9.2% beyond the 30.6% solo close-ups. Counting shot membership measures editorial allocation, not face detection or visibility of every landmark.

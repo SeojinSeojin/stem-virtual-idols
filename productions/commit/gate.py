@@ -25,8 +25,8 @@ for shot in board['shots']:
 assert foot<.01 and limb<.11,(foot,limb)
 for f in (58,216,354,426):
     x,y,z=rows[f]['index']
-    # Distal finger joint, not the skin. Enter spans 62 x 32 mm.
-    assert abs(x+.08)<.031 and abs(z-.405)<.032 and .009<y<.023
+    # Distal finger joint, not the skin. The mouse button spans 42 x 61 mm with a pressed top at 15 mm.
+    assert abs(x+.088)<.021 and abs(z-.400)<.0305 and .015<y<.023
 summary=dict(frames=len(rows),armLimits=q['armLimited'],shoulderBehind=q['shoulderBehind'],
              maxFlex=q['maxElbowFlexDeg'],maxFootStep=foot,maxHandOrHeadStep=limb,
              minPairHead=min(r['head'] for r in rows if 'head' in r),

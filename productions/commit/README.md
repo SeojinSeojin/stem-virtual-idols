@@ -1,5 +1,13 @@
 # COMMIT TO YOU · render and recovery
 
+## Crystal preview revision
+
+On production/git-mouse-review use crystal-landscape.mp4 and crystal-portrait.mp4 in the same private release. The earlier 4K masters belong to the previous edit. Keep those files intact. The night and flight clips are intermediate studies. The crystal cut uses 45 shots, with one four-person monitor reaction across the Actions line.
+
+Run the storyboard generator and web build below, then node productions/commit/verify.mjs and bash productions/commit/preview.sh. For pose checks run node scripts/render.mjs --song 05-git-story --w 640 --h 360 --start 0 --end 43.2 --fps 30 --gitAudit work/poses.json and python3 productions/commit/gate.py --poses-only. Renew the coverage scans before any new master and select a new private tag and filenames.
+
+## Original release
+
 [Creative treatment](../../docs/COMMIT_TO_YOU.md) · [46 shots](../../docs/COMMIT_TO_YOU_BOARD.md) · [Private release](https://github.com/SeojinSeojin/stem-virtual-idols-artifacts/releases/tag/commit-to-you-20261217)
 
 The rendering revision is bd189abb02c0fbad537c1e8b57bbd3bb153e665e on production/git-commit-to-you. Subsequent documentation and delivery checks do not change its pictures. Use the current production branch for recovery scripts. Keep main and earlier song manifests unchanged. In the release use commit-to-you-*-4k.mp4 for masters, *-preview.mp4 for full dailies, commit-ko.srt and commit-en.srt for captions, and A/B/C for cover candidates. The fit, Review and Git-Story clips and subtitles-* are earlier tests. No upload to a channel is part of this workflow.

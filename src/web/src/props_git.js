@@ -163,7 +163,7 @@ export function gitSet(S,shot,t) {
   g.desk.visible=shot.typing;
   if(shot.typing){
     const id=shot.members[0];
-    g.desk.position.y={seol:1.036,bomi:1.017,yul:1.177}[id];
+    g.desk.position.y={seol:1.036,bomi:1.017,yul:1.158}[id];
     g.desk.position.z={seol:-.012,bomi:-.019,yul:.042}[id];
     g.desk.position.x=id==='yul'?-.005:.023;
     const press=S.idols[id].choreo.segs.find(s=>s.move==='gitType').press;
