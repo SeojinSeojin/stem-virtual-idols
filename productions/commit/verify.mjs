@@ -54,3 +54,18 @@ for(const tall of [true,false]){
   }
 }
 console.log('PASS · both orientations, 2592 HUD command lists repeat on seek and show fixture IDs');
+for(const tall of [false,true]){
+  for(const [i,who] of [[436,'SEOL'],[457,'YUL']]){
+    const cmds=draw(i,tall);
+    for(const label of [who+'의 PC','GitHub 공동 저장소',f.E,'+ flash: on'])assert(cmds.includes(label));
+    assert(!cmds.includes('roundRect'));
+  }
+}
+const reaction=board.shots.find(s=>s.git===18);
+assert.equal(new Set(reaction.members).size,4);
+for(const id of reaction.members){
+  const seg=board.choreo[id].find(s=>s.t0===reaction.t0);
+  assert.equal(seg.move,'gitGasp');
+  assert.deepEqual(seg.lookAt,[0,1.32,.74]);
+}
+console.log('PASS · airborne change, named endpoints and shared screen');

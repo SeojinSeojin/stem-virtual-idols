@@ -84,22 +84,53 @@ export function gitHUD(S,shot,t){
     type(id.C,x-100,y+26,18);type('snapshot  '+id.E,x+75,y+26,18,gold);
     c.fillStyle='rgba(255,233,192,'+(.38*(1-k))+')';c.fillRect(0,0,W,H);
   } else if(n===7 || n===8){
-    const a=n===7,k=a?g.send:g.receive;
-    // Keep both PCs fixed across the cut. Only a copy travels.
-    const b=port?633:371,d=port?164:184;
-    plate(cx,b,2*d+146,128);
-    for(const [i,name] of ['SEOL의 PC','GitHub','YUL의 PC'].entries()){
-      const j=cx+(i-1)*d,ready=i===0||(i===1?g.send:g.receive)===1;
-      type(name,j,b-32,21,i===1?pink:white);
-      gem(j,b,ready?ice:'#606985',12);
-      type(ready?id.E:id.C,j,b+31,16,ready?ice:white);
-      if(i<2){
-        rail(j+18,b,j+d-18,b,'#526685',2);
-        type(i?'Fetch →':'Push →',j+d/2,b-8,17,i===Number(!a)?green:'#93a0b8');
-      }
+    const pushing=n===7,k=pushing?g.send:g.receive;
+    const hub=port?[402,143]:[802,104],pc=port?[170,632]:[480,350];
+    const point=q=>{
+      const v=pushing?q:1-q;
+      return [pc[0]+(hub[0]-pc[0])*v+(port?132:52)*Math.sin(Math.PI*v),
+              pc[1]+(hub[1]-pc[1])*v];
+    };
+    function label(str,j,h,size,col){
+      c.save();c.textAlign='center';c.font='800 '+size+'px Pretendard, sans-serif';
+      c.strokeStyle='#061321';c.lineWidth=6;c.lineJoin='round';c.strokeText(str,j,h);
+      type(str,j,h,size,col,800);c.restore();
     }
-    gem(cx+(k-(a?1:0))*d,b,'#52caff',11);
-    type(a?'SEOL이 커밋을 공유해요':'YUL이 이력을 받아요  ·  작업 파일은 그대로',cx,b+54,17,green);
+    // Leave a copy at the source. The incoming object is separate from HEAD.
+    for(const [i,pos] of [hub,pc].entries()){
+      const arrived=(i===0?g.send:g.receive)===1;
+      const ready=(i===1&&pushing)||arrived;
+      gem(...pos,ready?ice:'#8594a1',20);
+      if(k<.85||ready)label(ready?id.E:id.C,pos[0],pos[1]+7,19,white);
+    }
+    label('GitHub 공동 저장소',hub[0],hub[1]-42,25,gold);
+    label(pushing?'SEOL의 PC':'YUL의 PC',pc[0],pc[1]+48,24,white);
+    label(pushing?'PUSH  ↑  공유하기':'FETCH  ↓  이력 받기',port?165:758,port?74:365,port?25:30,ice);
+    if(!pushing)label('내 작업 파일은 그대로',port?395:758,port?676:398,21,white);
+    if(k>0 && k<1){
+      const swell=Math.sin(Math.PI*k),[j,h]=point(k);
+      for(let i=16;i>0;i--){
+        const v=Math.max(0,k-i*.023),[a,b]=point(v);
+        rail(a,b,...point(v+.023),'rgba(70,199,255,'+(.74-i*.043)+')',19-i);
+        if(i%3===0)gem(a+Math.sin(i)*27,b+Math.cos(i)*18,ice,8-i*.32);
+      }
+      // Rotating octahedron with a projected equator and eight triangular facets.
+      const r=23+(port?70:90)*swell,ring=Array.from({length:4},(_,i)=>{
+        const theta=i*Math.PI/2+t*4;
+        return [j+r*Math.cos(theta),h+.26*r*Math.sin(theta),Math.sin(theta)];
+      });
+      c.save();c.shadowColor='#16abff';c.shadowBlur=26;
+      for(const sign of [-1,1])for(let i=0;i<4;i++){
+        const a=ring[i],b=ring[(i+1)%4];
+        if(a[2]+b[2]<0)continue;
+        c.beginPath();c.moveTo(j,h+sign*r*.95);c.lineTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.closePath();
+        c.fillStyle=sign<0?(a[2]>b[2]?'#70edff':'#2d9aea'):(a[2]>b[2]?'#1346b3':'#166fe1');
+        c.fill();c.strokeStyle='#adfaff';c.lineWidth=2;c.stroke();
+      }
+      c.restore();
+      if(k<.87)label(id.E,j,h-4,26,white);
+      if(k<.87)label('+ flash: on',j,h+26,22,green);
+    }
   } else if(n===9){
     plate(x,y,434,110);
     type(t<16.13?'Pull  ·  이력 받기':'Pull  ·  내 브랜치에 합치기',x,y-23,20);

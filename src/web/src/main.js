@@ -334,6 +334,8 @@ function shotCamera(shot, t) {
   if (port && !(shot.cam.p && shot.cam.p.fov)) fov = Math.min(80, fov * (dist > 2 ? 1.65 : 1.3));
   const tgt = anchor(c.target).add(V(...(c.offset || [0, 0, 0])));
   if (to.target && to.target !== c.target) tgt.lerp(anchor(to.target).add(V(...(to.offset || [0, 0, 0]))), u);
+  if(S.git && port && shot.kind==="face" && [7,8].includes(shot.git) && !S.cfg.camOverride)
+    tgt.addScaledVector(V(Math.cos(az),0,-Math.sin(az)),dist*.079);
   if(S.git && !port && shot.sidePanel && !S.cfg.camOverride)
     tgt.addScaledVector(V(Math.cos(az),0,-Math.sin(az)),dist*.238);
   const pos = tgt.clone().add(V(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el)).multiplyScalar(dist));
