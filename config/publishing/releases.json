@@ -956,6 +956,90 @@
       ]
     },
     {
+      "id": "commit-to-you-mv",
+      "song": "05-git-story",
+      "kind": "mv",
+      "version": 1,
+      "release": "commit-to-you-classic-20261218",
+      "asset": "commit-to-you-classic-landscape-4k.mp4",
+      "sha256": "cc0a031a599d2293715f3dd5fb94c85631a83b2f2b0dbd255f599779c5c71452",
+      "resolution": [
+        3840,
+        2160
+      ],
+      "caption_srt": {
+        "original": {
+          "path": "songs/05-git-story/captions/commit-to-you-mv.ko.srt",
+          "sha256": "91047580bed3f8bd9a06094a19a120a0efdbd745daab94a7dfa8bfcfa080ff0c"
+        },
+        "english": {
+          "path": "songs/05-git-story/captions/commit-to-you-mv.en.srt",
+          "sha256": "0838d9ae97877477774d13014c5f9d4ac0dc7f38f6832122c606ffeb72bc0629"
+        }
+      },
+      "frames": [
+        [
+          37.36,
+          "left",
+          4
+        ],
+        [
+          12.98,
+          "left",
+          3
+        ],
+        [
+          39.78,
+          "left",
+          2
+        ]
+      ]
+    },
+    {
+      "id": "commit-to-you-full",
+      "song": "05-git-story",
+      "kind": "short",
+      "version": 1,
+      "release": "commit-to-you-classic-20261218",
+      "asset": "commit-to-you-classic-portrait-4k.mp4",
+      "sha256": "8b9a5ff7ae303e5de173d895a2588887658a0d0b751e17a8b4b61a288a3b2fc9",
+      "resolution": [
+        2160,
+        3840
+      ],
+      "caption_srt": {
+        "original": {
+          "path": "songs/05-git-story/captions/commit-to-you-full.ko.srt",
+          "sha256": "91047580bed3f8bd9a06094a19a120a0efdbd745daab94a7dfa8bfcfa080ff0c"
+        },
+        "english": {
+          "path": "songs/05-git-story/captions/commit-to-you-full.en.srt",
+          "sha256": "0838d9ae97877477774d13014c5f9d4ac0dc7f38f6832122c606ffeb72bc0629"
+        }
+      },
+      "frames": [
+        [
+          38.6,
+          "left",
+          4
+        ],
+        [
+          37.36,
+          "left",
+          3
+        ],
+        [
+          0.83,
+          "left",
+          2
+        ]
+      ],
+      "window": [
+        0.0,
+        43.2
+      ]
+    },
+    {
       "id": "commit-to-you-history",
       "song": "05-git-story",
       "kind": "short",
@@ -997,6 +1081,94 @@
       "window": [
         0.0,
         13.2
+      ]
+    },
+    {
+      "id": "commit-to-you-teamwork",
+      "song": "05-git-story",
+      "kind": "short",
+      "version": 1,
+      "release": "commit-to-you-classic-20261218",
+      "asset": "commit-to-you-classic-teamwork-4k.mp4",
+      "sha256": "6fc3e6883fa95843590cb6a36d448c647cc3b562639efaece8b8062dae3540cf",
+      "resolution": [
+        2160,
+        3840
+      ],
+      "caption_srt": {
+        "original": {
+          "path": "songs/05-git-story/captions/commit-to-you-teamwork.ko.srt",
+          "sha256": "399306067d318b015399411cd45f1001eeda891244c20266323830dd37a60594"
+        },
+        "english": {
+          "path": "songs/05-git-story/captions/commit-to-you-teamwork.en.srt",
+          "sha256": "59ea799581de3ddc803d2b524316d9f3098a5d9ab9b60ac0a459a06e2e0ce551"
+        }
+      },
+      "frames": [
+        [
+          8.4,
+          "left",
+          4
+        ],
+        [
+          5.44,
+          "left",
+          3
+        ],
+        [
+          12.8,
+          "left",
+          2
+        ]
+      ],
+      "window": [
+        13.2,
+        26.633333333333333
+      ]
+    },
+    {
+      "id": "commit-to-you-actions",
+      "song": "05-git-story",
+      "kind": "short",
+      "version": 1,
+      "release": "commit-to-you-classic-20261218",
+      "asset": "commit-to-you-classic-actions-4k.mp4",
+      "sha256": "f320eed23c45de72897195eaa153e9ec8dec24e57cef8b38902450c0b266ef73",
+      "resolution": [
+        2160,
+        3840
+      ],
+      "caption_srt": {
+        "original": {
+          "path": "songs/05-git-story/captions/commit-to-you-actions.ko.srt",
+          "sha256": "48f8076536003f7ab94b86b3881575b65499f03627b5e87c992930218d219a07"
+        },
+        "english": {
+          "path": "songs/05-git-story/captions/commit-to-you-actions.en.srt",
+          "sha256": "bfc413b10b3a54fb23c3d1949f56d005ab064919f8c221a2af4bce6bd581e241"
+        }
+      },
+      "frames": [
+        [
+          2.96,
+          "left",
+          4
+        ],
+        [
+          11.96,
+          "left",
+          3
+        ],
+        [
+          10.7,
+          "left",
+          2
+        ]
+      ],
+      "window": [
+        26.633333333333333,
+        43.2
       ]
     }
   ],
