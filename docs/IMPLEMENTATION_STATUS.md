@@ -62,6 +62,9 @@ Evidence paths are under `output/01-backpropagation/` and `output/02-attention/`
 - `armLimited` counts are high (the limiter actively clamps). Poses are clamped, not authored to be in range.
 
 ## Evidence log
+### Wardrobe v2 fix 1 (2026-12-18)
+- Fixed the known issues from the first build. Restored female skin faces (the approved SEOL/BOMI rigs had them cut under their old costumes) and fixed their winding. Added a cleaned SEOL body texture (her old costume was painted on and cut out). Coverage is now alpha-aware and leaves forearms, hands and small floating bands alone. Clearance is shared across layers. Safety shorts are dropped under tight trousers (this was the "pattern" on BOMI street_b). Release `wardrobe-v2-fix1-20261218`.
+- V (stills, 1:1 crops): 18 looks standing, upper body, arm reach and seated; Backpropagation production stills at 1080p, QA shows safety shorts on all six female looks tested. Remaining: skirts clip the thighs when seated (pre-existing VRoid limitation, also in the older outfits); full-song Q1 scans not run.
 ### Wardrobe v2 collections merged to production (2026-12-18, owner-approved)
 - 18 looks from three collections (Soft Romance, Street Beat, Academy) exported from official VRoid 2.5.0 presets, fitted with `tools/idolforge/fit_wardrobe.py`, installed as `assets/characters/<m>/outfits/v2_*.vrm`, registered in `assets/cast.json`, checksummed, and backed up to the private release `wardrobe-v2-20261218` (restore verified on this server).
 - V (stills): front sheet of all 18 looks (owner: "awesome", approved); Backpropagation stills at 20/33/60/90/130/150 s with v2 outfits and changes on cuts render cleanly; QA reports safety shorts on all six female looks tested.

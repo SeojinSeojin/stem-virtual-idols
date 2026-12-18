@@ -278,7 +278,7 @@ The source PNGs are 2160×3840. The wave frame is a diagnostic only.
 
 ## Wardrobe v2 outfits (2026-12-18)
 
-`scripts/restore_release.sh` (core) restores `assets/characters/*/outfits/v2_*.vrm` from `wardrobe-v2-20261218`; then run
+`scripts/restore_release.sh` (core) restores `assets/characters/*/outfits/v2_*.vrm` from `wardrobe-v2-fix1-20261218` (it supersedes `wardrobe-v2-20261218`); then run
 `scripts/checksums.sh verify`. To rebuild instead, export each preset listed in `docs/WARDROBE_V2_PRESETS.tsv` from
 VRoid Studio 2.5.0 to `.tools/vroid/review/<stem>.vrm` (the hash must match), run `.venv/bin/python tools/idolforge/fit_wardrobe.py`
 (writes `.tools/vroid/fitted/`), copy each `<stem>.vrm` to `assets/characters/<member>/outfits/v2_<collection>_<a|b>.vrm`,

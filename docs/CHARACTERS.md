@@ -22,21 +22,32 @@ Changes must land on a shot cut; the renderer enforces it. Each key is listed un
 `assets/cast.json`.
 
 **Get the files.** The models are not in Git (VRoid exports, Redistribution Prohibited). `scripts/restore_release.sh`
-restores them from the private release `wardrobe-v2-20261218` (`wardrobe-v2-collections-20261218.tar`, sha256 in
-`scripts/release_manifest.tsv`); `scripts/checksums.sh verify` checks them.
+restores them from the private release `wardrobe-v2-fix1-20261218` (`wardrobe-v2-collections-fix1-20261218.tar`, which replaces the
+first build in `wardrobe-v2-20261218`; sha256 in `scripts/release_manifest.tsv`). `scripts/checksums.sh verify` checks them.
 
-**How they were made.** `tools/idolforge/fit_wardrobe.py` (≈ 2 s per look) takes the export of each preset
+**How they were made.** `tools/idolforge/fit_wardrobe.py` (about 2 s per look) takes the export of each preset
 (`docs/WARDROBE_V2_PRESETS.tsv`: Whole Sets row/column and export sha256) and transplants every `_CLOTH` primitive onto
-the member: an RBF over J_Bip landmarks, cloth clearance ≥ 4 mm over the member's skin, the member's skin hidden
-only under that look's cloth (its own mask), skirt and coat spring chains copied, and the face, hair, eyes, morphs
-and textures verified byte-identical. YUL `v2_soft_a` is the hand-tuned pilot (`fit_yul_pilot.py`).
+the member:
+- An RBF over J_Bip landmarks maps the cloth onto the member's body.
+- Cloth sits at least 4 mm above the member's skin. The push is shared by every layer, so stacked garments keep their spacing.
+- Skin is hidden only under that look's opaque cloth (alpha-tested). Skin within 2.5 cm of an open hem stays, and so does skin
+  under small floating bands, on forearms and on hands.
+- Safety shorts are dropped only under tight trousers.
+- Skirt and coat spring chains are copied.
+- The face, hair, eyes, morphs and original textures are checked byte-identical.
 
-**Checked:** front stills of all 18 looks (owner reviewed and approved the set, 2026-12-18), and production-renderer stills
-in Backpropagation with outfit changes; the QA line reports safety shorts on all six female looks tested (Q1).
-**Known issues (not fixed yet):** a thin dark ring or gap at some wrist cuffs; on a few dresses some upper-arm or
-ankle skin is hidden (BOMI `v2_soft_a`, SEOL `v2_soft_a`/`v2_soft_b`); the pattern on BOMI `v2_street_b`'s white trousers looks
-wrong. Sitting, big arm raises and low camera angles are untested on these looks. Check close-ups at 1:1 before release, and run the Q1 scan
-(`--scan --debugShorts`) on any song that uses a skirt look.
+For SEOL and BOMI, the approved rigs had their skin faces cut under their earlier costumes. The fitter rebuilds the faces from
+VRoid Fem bodies that share the UV layout, plus the other member's rig. It also fixes their winding. SEOL's body texture had her
+old costume painted on (brown top, black shoulders, purple tights, cut-out shoulders), so her v2 looks use an added, cleaned copy:
+BOMI's clean skin, colour-matched to SEOL's. Her original texture is unchanged, so her bare legs in v2 looks are intended.
+YUL `v2_soft_a` is the hand-tuned pilot (`fit_yul_pilot.py`).
+
+**Checked (2026-12-18, fix 1):** stills of all 18 looks at 1080×1920 in standing, upper-body, arm-reach and seated poses; wrists
+and shoulders at 1:1. Production renderer: Backpropagation stills at 1080p with v2 outfits and changes on cuts. The QA line
+reports safety shorts on every female look tested (Q1).
+**Limitation (same as the older outfits):** when a member sits, VRoid skirts and dresses hang straight and the thighs pass
+through them. Use trouser looks for seated shots (HAEON/YUL any look; SEOL `v2_street_a`; BOMI `v2_street_b`). Run the Q1 scan
+(`--scan --debugShorts`) on any song that uses a skirt look, and check close-ups at 1:1 before release.
 
 # Beauty refinement (current, 2026-12-09)
 

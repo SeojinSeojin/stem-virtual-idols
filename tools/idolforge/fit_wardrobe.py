@@ -46,6 +46,104 @@ def landmarks(g):
     return np.stack([w[g.node_index('J_Bip_' + n)][:3, 3] for n in ANCHORS])
 
 
+_SKIN_CACHE = {}
+
+
+def restore_skin(dst, member):
+    """Female members' approved rigs had their skin faces cut under their earlier costumes (the vertices remain).
+    Rebuild the missing faces from the full-body VRoid Fem exports (same body UV layout): match each source skin
+    vertex to a member vertex by UV (2e-4) and landmark-mapped position (< 3 cm); skip faces already present.
+    Returns extra triangles (indices into the member skin vertex buffer). Male rigs are complete."""
+    if member in _SKIN_CACHE: return _SKIN_CACHE[member]
+    body = dst.j['meshes'][dst.mesh_index('Body.baked')]
+    sk = [q for q in body['primitives'] if '_SKIN' in dst.j['materials'][q['material']]['name']]
+    P = dst.acc(sk[0]['attributes']['POSITION']); UV = dst.acc(sk[0]['attributes']['TEXCOORD_0'])
+    haveT = np.concatenate([dst.acc(q['indices']).reshape(-1, 3) for q in sk[:3] if q['attributes']['POSITION'] == sk[0]['attributes']['POSITION']])
+    have = set(map(tuple, np.sort(haveT, 1)))
+    ctree = cKDTree(P[haveT].mean(1)); uvt = cKDTree(UV); y = landmarks(dst)
+    new, added = {}, []
+    rows = csv.DictReader((ROOT / 'docs/WARDROBE_V2_PRESETS.tsv').open(), delimiter='\t')
+    srcs = [ROOT / f".tools/vroid/review/{r['stem']}.vrm" for r in rows if r['base'] == 'Fem' and r['local_vrm_sha256']]
+    others = [ROOT / f'assets/characters/{o}/model.vrm' for o in ('bomi', 'seol') if o != member]
+    ptree = cKDTree(P)
+
+    def gather(uvtol, ptol, files, by_pos=False):
+        for f in files:
+            g = GLB(f); mi = g.mesh_index('Body (merged).baked')
+            if mi is None: mi = next((i for i, me in enumerate(g.j['meshes']) if 'Body' in me['name']), None)
+            if mi is None: continue
+            delta = RBFInterpolator(landmarks(g), y - landmarks(g), kernel='thin_plate_spline')
+            for p in g.j['meshes'][mi]['primitives']:
+                if 'Body_00_SKIN' not in g.j['materials'][p['material']]['name']: continue
+                Ps, N, UVs, J, W, I = prim_geometry(g, p)
+                u = np.unique(I); mp = np.full(len(Ps), -1); Pm = Ps[u] + delta(Ps[u])
+                cands = ptree.query_ball_point(Pm, ptol) if by_pos else uvt.query_ball_point(UVs[u], uvtol)
+                for a, (vi, cs) in enumerate(zip(u, cands)):
+                    if not cs: continue
+                    cs = np.array(cs)
+                    if by_pos:  # same spot, pick the seam duplicate with the closest UV
+                        du = np.linalg.norm(UV[cs] - UVs[vi], axis=1)
+                        if du.min() < uvtol: mp[vi] = cs[du.argmin()]
+                        continue
+                    dd = np.linalg.norm(P[cs] - Pm[a], axis=1)
+                    if dd.min() < ptol: mp[vi] = cs[dd.argmin()]
+                T = mp[I.reshape(-1, 3)]
+                for t in T[(T >= 0).all(1)]:
+                    k = tuple(np.sort(t))
+                    if k in have or k in new: continue
+                    c = P[t].mean(0)
+                    if np.isfinite(ctree.query(c, distance_upper_bound=.002)[0]): continue
+                    if any(np.linalg.norm(cc - c) < .002 for cc in added[-50:]): continue
+                    new[k] = tuple(t); added.append(c)
+    files = others + [x for x in srcs if x.exists()] + [ROOT / 'assets/sources/avatarsample_e.vrm']
+    gather(2e-4, .03, files)
+    # second pass where the UVs differ between VRoid body versions (SEOL F00_001 vs BOMI F00_002): the vertices
+    # coincide (< 1 mm after the landmark map), so match by position (3 mm) and only fill where no face exists yet
+    ctree = cKDTree(np.concatenate([P[haveT].mean(1), np.array(added).reshape(-1, 3)]))
+    gather(.05, .003, others, by_pos=True)
+    T = np.array(list(new.values()), np.int64).reshape(-1, 3)
+    # source and member vertex orders differ, so fix each face's winding against the member's vertex normals
+    # (a reversed face is culled and MToon's outline shell shows through as a dark-red patch)
+    Nm = dst.acc(sk[0]['attributes']['NORMAL'])
+    fn = np.cross(P[T[:, 1]] - P[T[:, 0]], P[T[:, 2]] - P[T[:, 0]])
+    flip = np.einsum('ij,ij->i', fn, Nm[T].sum(1)) < 0
+    T[flip] = T[flip][:, [0, 2, 1]]
+    _SKIN_CACHE[member] = T.astype(np.uint32)
+    return _SKIN_CACHE[member]
+
+
+def clean_seol_skin(dst):
+    """SEOL's body texture has her earlier costume painted on (brown top, black shoulders, purple tights). The v2 looks
+    show skin there, so add a cleaned copy (original image untouched): costume texels are replaced with BOMI's clean
+    skin texel (same VRoid body UV layout), colour-matched to SEOL's own skin. Painted underwear stays (always under
+    cloth or safety shorts)."""
+    from PIL import Image, ImageFilter
+    mat = next(m for m in dst.j['materials'] if 'Body_00_SKIN' in m['name'])
+    t = mat['pbrMetallicRoughness']['baseColorTexture']['index']
+    A = np.asarray(dst.image(dst.tex_image(t))).astype(np.float32)
+    b = GLB(ROOT / 'assets/characters/bomi/model.vrm')
+    bm = next(m for m in b.j['materials'] if 'Body_00_SKIN' in m['name'])
+    B = np.asarray(b.image(b.tex_image(bm['pbrMetallicRoughness']['baseColorTexture']['index'])).resize(A.shape[1::-1])).astype(np.float32)
+    r, g, bl = A[..., 0], A[..., 1], A[..., 2]
+    costume = (r < 175) | (bl > r - 5) | (np.abs(A[..., :3] - B[..., :3]).sum(-1) > 150)
+    holes = (A[..., 3] < 128) & (B[..., 3] >= 128)   # cut-out texels under the old costume (alpha-tested away)
+    costume = (costume & (A[..., 3] > 0)) | holes
+    m = Image.fromarray((costume * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(3))
+    m = np.asarray(m).astype(np.float32)[..., None] / 255
+    clean = ~costume & (A[..., 3] >= 128)
+    scale = np.median(A[clean][:, :3], 0) / np.median(B[clean][:, :3], 0)
+    Bm = np.clip(B[..., :3] * scale, 0, 255)
+    out = A.copy(); out[..., :3] = A[..., :3] * (1 - m) + Bm * m
+    out[..., 3] = np.where(holes, B[..., 3], A[..., 3])
+    ti = dst.add_image(Image.fromarray(out.astype(np.uint8), 'RGBA'), 'SEOL_Body_v2_clean')
+    for mm in dst.j['materials']:
+        if mm['name'] == mat['name']:
+            mm['pbrMetallicRoughness']['baseColorTexture'] = dict(mm['pbrMetallicRoughness']['baseColorTexture'], index=ti)
+    for vm in dst.j['extensions']['VRM']['materialProperties']:
+        if vm['name'] == mat['name']: vm['textureProperties']['_MainTex'] = ti; vm['textureProperties']['_ShadeTexture'] = ti
+    return float(costume.mean())
+
+
 def fit(stem, member, digest):
     base = ROOT / f'assets/characters/{member}/model.vrm'
     srcp = ROOT / f'.tools/vroid/review/{stem}.vrm'
@@ -58,6 +156,11 @@ def fit(stem, member, digest):
     skin = [p for p in body['primitives'] if '_SKIN' in mname(dst, p)]
     kept = [p for p in body['primitives'] if any(k in mname(dst, p) for k in KEEP_NONSKIN)]
     assert len(skin) == 4, len(skin)
+    if member == 'seol': clean_seol_skin(dst)
+    if member in ('seol', 'bomi'):
+        extra = restore_skin(dst, member)
+        full = np.concatenate([dst.acc(skin[0]['indices']).reshape(-1, 3), extra]).astype(np.uint32)
+        skin[0]['indices'] = dst.add_acc(full.ravel(), target=34963)
 
     # donor -> member landmark map
     x, y = landmarks(src), landmarks(dst)
@@ -82,18 +185,19 @@ def fit(stem, member, digest):
         P, N, UV, J, W, I = prim_geometry(src, pieces[i]); return P[np.unique(I)]
     allP = np.unique(np.concatenate([used(i) for i in ids]), axis=0)
     fitted_all = allP + delta(allP)
+    # Push per member-skin vertex, shared by every cloth layer above it, so stacked layers (shirt under jacket,
+    # bodysuit under trousers) keep their original spacing instead of being flattened onto one surface (z-fighting).
     d, k = stree.query(fitted_all)
-    s = np.einsum('ij,ij->i', fitted_all - SP[k], SN[k])
-    need = np.where(d < REACH, np.clip(CLEAR - s, 0, .03), 0)
-    push = SN[k] * need[:, None]
-    ctree = cKDTree(fitted_all)
-    M = ctree.sparse_distance_matrix(ctree, .02, output_type='coo_matrix')
+    s_ = np.einsum('ij,ij->i', fitted_all - SP[k], SN[k])
+    near = d < REACH
+    need_k = np.zeros(len(SP))
+    np.maximum.at(need_k, k[near], np.clip(CLEAR - s_[near], 0, .03))
     import scipy.sparse as sp
-    w = sp.coo_matrix((np.exp(-(M.data / .01) ** 2), (M.row, M.col)), shape=M.shape).tocsr()
-    w = w + sp.identity(len(fitted_all), format='csr')
-    smooth = (w @ push) / np.asarray(w.sum(1))
-    # never less than the raw need along the normal (smoothing must not reopen pokes)
-    smooth = np.where((np.linalg.norm(push, axis=1) > np.linalg.norm(smooth, axis=1))[:, None], push, smooth)
+    M = stree.sparse_distance_matrix(stree, .02, output_type='coo_matrix')
+    w = sp.coo_matrix((np.exp(-(M.data / .01) ** 2), (M.row, M.col)), shape=M.shape).tocsr() + sp.identity(len(SP), format='csr')
+    need_s = np.maximum(need_k, (w @ need_k) / np.asarray(w.sum(1)).ravel())
+    fade = np.clip((REACH * 1.5 - d) / (REACH * .5), 0, 1)
+    smooth = SN[k] * (need_s[k] * fade)[:, None]
     field = cKDTree(allP)
 
     def mapping(points, normals):
@@ -104,13 +208,46 @@ def fit(stem, member, digest):
 
     # Coverage: hide member skin triangles with fitted cloth directly above them (along the skin normal).
     cloth = fitted_all + smooth
-    tris = []
+    # Only opaque cloth covers skin: the presets are MToon cutout (alpha < 0.5 is a hole: lace, sheer sleeves, legwear gaps).
+    # Skin near an open cloth edge (cuffs, hems, necklines) is never hidden, so no gap shows at the edge.
+    tris, edges, bands = [], [], []
     for i in ids:
         P, N, UV, J, W, I = prim_geometry(src, pieces[i])
-        F = mapping(P, N)[0][I.reshape(-1, 3)]
-        tris.append(F.mean(1)); tris.append(F.reshape(-1, 3))
+        T = I.reshape(-1, 3)
+        F = mapping(P, N)[0]
+        mat = src.j['materials'][pieces[i]['material']]
+        tex = mat.get('pbrMetallicRoughness', {}).get('baseColorTexture', {}).get('index')
+        opaque = np.ones(len(T), bool)
+        if tex is not None:
+            A = np.asarray(src.image(src.tex_image(tex)))[:, :, 3]
+            h, wd = A.shape
+            for bary in ((1/3, 1/3, 1/3), (.6, .2, .2), (.2, .6, .2), (.2, .2, .6)):
+                uv = np.einsum('k,tkc->tc', np.array(bary), UV[T])
+                x = np.clip((uv[:, 0] % 1) * wd, 0, wd - 1).astype(int); y = np.clip((uv[:, 1] % 1) * h, 0, h - 1).astype(int)
+                opaque &= A[y, x] >= 128
+        Fo = F[T[opaque]]
+        for bary in ((1/3, 1/3, 1/3), (.6, .2, .2), (.2, .6, .2), (.2, .2, .6), (.5, .5, 0), (0, .5, .5), (.5, 0, .5)):
+            tris.append(np.einsum('k,tkc->tc', np.array(bary), Fo))
+        # open boundary: edges used by exactly one opaque triangle
+        Tt = T[opaque]
+        e = np.sort(np.concatenate([Tt[:, [0, 1]], Tt[:, [1, 2]], Tt[:, [2, 0]]]), axis=1)
+        ue, cnt = np.unique(e, axis=0, return_counts=True)
+        bv = np.unique(ue[cnt == 1])
+        # floating pieces smaller than 10 cm (wrist frills, straps, garters) are "bands": keep the skin under them
+        from scipy.sparse import coo_matrix
+        from scipy.sparse.csgraph import connected_components
+        nV = len(F); g_ = coo_matrix((np.ones(len(ue)), (ue[:, 0], ue[:, 1])), shape=(nV, nV))
+        _, lab = connected_components(g_, directed=False)
+        small = np.zeros(nV, bool)
+        for L in np.unique(lab[np.unique(Tt)]):
+            vs = np.where(lab == L)[0]
+            if np.ptp(F[vs], 0).max() < .10: small[vs] = True
+        edges.append(F[bv[~small[bv]]]); bands.append(F[np.unique(Tt[small[Tt].all(1)])])
     cpts = np.concatenate(tris)
     cl = cKDTree(cpts)
+    etree = cKDTree(np.concatenate(edges))
+    bandP = np.concatenate(bands)
+    btree = cKDTree(bandP) if len(bandP) else None
     body['primitives'] = []
     hidden = total = 0
     for p in skin:
@@ -119,14 +256,41 @@ def fit(stem, member, digest):
         c = P[faces].mean(1); n = N[faces].mean(1); n /= np.linalg.norm(n, axis=1, keepdims=True) + 1e-9
         cov = np.zeros(len(faces), bool)
         for t in (-.006, 0, .006, .013, .022, .032, .045):
-            dd, _ = cl.query(c + n * t, distance_upper_bound=.011)
+            dd, _ = cl.query(c + n * t, distance_upper_bound=.008)
             cov |= np.isfinite(dd)
+        de, _ = etree.query(c, distance_upper_bound=.025)   # open hems, cuffs, necklines
+        cov &= ~np.isfinite(de)
+        # forearms and hands never hide: sleeve ends, frills and bracelets sit there, and a hidden patch reads as a hole
+        sk_ = dst.j['skins'][next(n['skin'] for n in dst.j['nodes'] if n.get('mesh') == dst.mesh_index('Body.baked'))]
+        Jv = dst.acc(p['attributes']['JOINTS_0']); Wv = dst.acc(p['attributes']['WEIGHTS_0'])
+        top = Jv[np.arange(len(Jv)), Wv.argmax(1)]
+        arm = np.array([any(k in dst.j['nodes'][sk_['joints'][int(j)]].get('name', '') for k in ('LowerArm', 'Hand', 'Thumb', 'Index', 'Middle', 'Ring', 'Little')) for j in range(len(sk_['joints']))])
+        cov &= ~arm[top[faces]].any(1)
+        if btree is not None:  # skin under a small floating band stays (hiding it leaves a hole inside the band)
+            db, _ = btree.query(c, distance_upper_bound=.03)
+            cov &= ~np.isfinite(db)
         keep = ~cov
         hidden += cov.sum(); total += len(faces)
         if keep.any():
             p['indices'] = dst.add_acc(faces[keep].ravel().astype(np.uint32), target=34963)
             body['primitives'].append(p)
-    body['primitives'] += kept
+    for p in kept:
+        if 'SafetyShorts' not in mname(dst, p): body['primitives'].append(p); continue
+        P = dst.acc(p['attributes']['POSITION']); faces = dst.acc(p['indices']).reshape(-1, 3)
+        N = dst.acc(p['attributes']['NORMAL']) if 'NORMAL' in p['attributes'] else None
+        c = P[faces].mean(1)
+        if N is None:
+            n = c - c.mean(0); n[:, 1] = 0
+        else:
+            n = N[faces].mean(1)
+        n /= np.linalg.norm(n, axis=1, keepdims=True) + 1e-9
+        tight = np.zeros(len(faces), bool)
+        for t in (-.004, 0, .004, .009, .015):
+            tight |= np.isfinite(cl.query(c + n * t, distance_upper_bound=.008)[0])
+        # shorts poke through trousers: drop the ones a tight layer covers (skirts sit far off the body, so they keep theirs)
+        if (~tight).any():
+            p['indices'] = dst.add_acc(faces[~tight].ravel().astype(np.uint32), target=34963)
+            body['primitives'].append(p)
 
     for node in src.j['nodes']:
         if '_Bust' in node.get('name', ''): node['name'] = 'J_Bip_C_UpperChest'
