@@ -1026,8 +1026,8 @@ export const MOVES = {
     const k = Math.max(...c.seg.press.map(t=>Math.exp(-(((t-c.t)/.074)**2))));
     const tap = .5+.5*Math.cos(26*c.t);
     const palm = {n:[0,-1,0],along:[0,0,1],w:1};
-    return P({hl:[-.11,-.43,.62],hr:[.09,-.434-.002*k,.62],pl:POLE.down,pr:M(POLE.down),
-      hsL:[.13,.16+.07*tap,.19,.17,.16],hsR:[.12,.247+.038*k,.15,.14,.13],
+    return P({hl:[.115,-.464,.62],hr:[.09,-.434-.002*k,.62],pl:POLE.down,pr:M(POLE.down),
+      hsL:[.13,.16+.07*tap,.19,.17,.16],hsR:[.12,.224+.061*k,.15,.14,.13],
       claspL:palm,claspR:palm,head:[.06+.035*k,.035*Math.sin(c.t*3),.04]});
   },
   gitOffer(c) {

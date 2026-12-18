@@ -34,6 +34,11 @@ export function gitHUD(S,shot,t){
     const [cmd,press]=({1:['View history',1.93],3:['Clone repository',7.19],6:['Commit staged',11.79],7:['Push  ↑',14.19]})[n];
     const a=port?cx:177,b=port?110:59,f=1-u(shot.t0,press-.06);
     plate(a,b,282,54,t>=press?green:ice);
+    const click=n===6?u(press,press+.20):0;
+    if(click>0&&click<1){
+      c.save();c.globalAlpha=1-click;c.strokeStyle=green;c.lineWidth=4;
+      c.beginPath();c.arc(a+101,b+5,8+38*click,0,2*Math.PI);c.stroke();c.restore();
+    }
     type(cmd,a,b+8,23,t>=press?green:ice);
     const j=a+101+40*f,h=b+5+49*f;
     c.beginPath();c.moveTo(j,h);c.lineTo(j+3,h+24);c.lineTo(j+10,h+15);c.lineTo(j+21,h+13);c.closePath();
@@ -78,11 +83,11 @@ export function gitHUD(S,shot,t){
     rail(x,y-15,x,y+29,'#ffffff50',1);
   } else if(n===6){
     const captured=t>=11.79,develop=u(11.91,12.35);
-    const a=port?cx:712,b=port?537:245;
+    const a=port?cx:777-65*develop,b=port?537:293-48*develop;
     // Framing marks close around the staged tree, then lock into a print.
     const shutter=Math.max(0,1-Math.abs(t-11.79)/.086);
     c.save();c.translate(a,b-23*develop);c.rotate(-.058*develop);
-    const scale=(port?.80:1)-.17*develop;c.scale(scale,scale);
+    const scale=(port?.80:.84)-(port?.17:.01)*develop;c.scale(scale,scale);
     c.fillStyle=captured?'#fff6e8':'#455469';
     c.fillRect(-164,-106,328,212);
     c.fillStyle='#0d1a23';c.fillRect(-156,-98,312,162);

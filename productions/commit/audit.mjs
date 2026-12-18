@@ -15,6 +15,7 @@ export async function audit({start,end}) {
    }
    if(shot.typing){
      row.index=at(cast[0],'rightIndexDistal').sub(S.gitRoom.desk.position).toArray();
+     row.leftKeys=['leftIndexDistal','leftMiddleDistal','leftLittleDistal'].map(k=>at(cast[0],k).sub(S.gitRoom.desk.position).toArray());
    }
    row.poses=cast.map(m=>['head','leftHand','rightHand','leftFoot','rightFoot'].map(k=>at(m,k).toArray().map(n=>+n.toFixed(4))));
    rows.push(row);

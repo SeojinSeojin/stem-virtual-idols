@@ -25,6 +25,9 @@ for shot in board['shots']:
 assert foot<.01 and limb<.11,(foot,limb)
 for f in (58,216,354,426):
     x,y,z=rows[f]['index']
+    # Character left is desk +X. Check three distal joints over the keyboard.
+    for lx,ly,lz in rows[f]["leftKeys"]:
+        assert .01<lx<.349 and .317<lz<.493 and .001<ly<.025, (f,lx,ly,lz)
     # Compare the distal joint to the pressed curved crown in mouse coordinates.
     a=.018*math.exp(-((f/30-{58:1.93,216:7.19,354:11.79,426:14.19}[f])/.074)**2)
     z0=((z-.307)*math.cos(a)-(y+.014)*math.sin(a)-.062)/.064
