@@ -139,6 +139,8 @@ async function scene(spec) {
     for (const [n, [x, y, z, order]] of Object.entries(c.bones || {})) vrm.humanoid.getNormalizedBoneNode(n)?.rotation.set(D(x), D(y), D(z), order || 'XYZ');
     // c.hideHair: identity check with the hair hidden (hair / groom meshes only; the painted scalp stays)
     vrm.scene.traverse((o) => { if (o.isMesh && /Hair|Groom/i.test(o.name + ' ' + (o.parent?.name || '')) && !/HairBack/.test(o.material?.name || '')) o.visible = !c.hideHair; });
+    // c.hide: regex on mesh/parent names (inspection, e.g. one hair layer)
+    if (c.hide) { const re = new RegExp(c.hide); vrm.scene.traverse((o) => { if (o.isMesh && re.test(o.name + ' ' + (o.parent?.name || ''))) o.visible = false; }); }
     S.sc.add(vrm.scene); S.chars.push({ vrm, c });
   }
   // optional seat props: spec.seats = [[x, z, height], ...]
@@ -147,6 +149,11 @@ async function scene(spec) {
     const o = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.18, h, 32), new THREE.MeshStandardMaterial({ color: 0x8a8296, roughness: 0.6 }));
     o.position.set(x, h / 2, z); S.sc.add(o); return o;
   });
+  // c.look = [yawDeg, pitchDeg]: eye gaze through the VRM lookAt (as the renderer's partner gaze); c.lookCam: at the camera
+  for (const { vrm, c } of S.chars) if (vrm.lookAt) {
+    vrm.lookAt.target = null; vrm.lookAt.autoUpdate = false;
+    const [yw, pt] = c.look || [0, 0]; vrm.lookAt.yaw = yw; vrm.lookAt.pitch = pt;
+  }
   // settle spring bones in the pose
   for (const { vrm } of S.chars) { vrm.update(0); vrm.springBoneManager?.reset(); }
   for (let i = 0; i < (spec.settle ?? 90); i++) for (const { vrm } of S.chars) vrm.update(1 / 60);
