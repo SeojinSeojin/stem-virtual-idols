@@ -34,7 +34,17 @@ Street Beat shell. Some colorways are approximate. Final member palettes and
 motion coverage are still pending. The editor selections are in
 `.tools/vroid/review`. Keep this private directory out of Git.
 
-**Wait for the owner's selections.** Fit only one approved outfit first.
+**Owner selections received.** [Importable fitting-room backup](WARDROBE_V2_PICKS.json)
+contains the 12 decisions and empty notes in the original display order.
+The owner selected 18 looks for fitting. Only one pilot is authorized before review.
+
+| Collection | SEOL | BOMI | HAEON | YUL |
+|---|---|---|---|---|
+| Soft Romance | A + B | A | A | A + B |
+| Street Beat | A + B | B | A | A |
+| Academy | A + B | B | A + B | A + B |
+
+Fit only one approved outfit first.
 Do not replace a member's identity with a default model. The 2.5.0 Academy
 blazer export also has 3,989 face vertices and 57 targets. Its merged body
 and clothing mesh has 9,041 vertices. Check each export individually.
