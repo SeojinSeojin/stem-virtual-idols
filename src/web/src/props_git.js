@@ -2,6 +2,10 @@ import * as T from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 
+// Diagnostics omit the scenery. Both passes must frame the same desk coordinates.
+function stationPosition(i){
+  return new T.Vector3(i*2,[1.158,1.036,1.017,1.144][i],[.042,-.012,-.019,.04][i]);
+}
 function studio(S) {
   const groups={}, materials=new Map();
   const group=(name,parent=S.scene)=>{
@@ -145,7 +149,7 @@ function studio(S) {
   const offices=group('offices');
   for(let i=0;i<4;i++){
     const station=group('station'+i,offices);
-    station.position.set(i*2,[1.158,1.036,1.017,1.144][i],[.042,-.012,-.019,.04][i]);
+    station.position.copy(stationPosition(i));
     const wall=panel(station,i%2?-1:1,.58,0,5,3,c=>{
       c.drawImage(skyline.material.map.image,0,0,1024,512);
     });
@@ -265,12 +269,12 @@ export function gitSplit(S,shot,t,draw) {
     if(shot.git===19){
       for(const [j,key] of shot.members.entries()){
         S.idols[key].root.visible=i===j;
-        S.gitRoom['station'+j].visible=i===j;
+        if(S.gitRoom)S.gitRoom['station'+j].visible=i===j;
       }
       const tick=(Math.floor((t-shot.t0)*(13+i))+i*7)%28;
-      S.gitRoom['cursor'+i].position.set(.12-.013*(tick%14),tick<14?.016:-.037,0);
+      if(S.gitRoom)S.gitRoom['cursor'+i].position.set(.12-.013*(tick%14),tick<14?.016:-.037,0);
       const sign=i%2?1:-1;
-      const focus=S.gitRoom['station'+i].position.clone().add(new T.Vector3(0,i<2?.23:.33,.25));
+      const focus=stationPosition(i).add(new T.Vector3(0,i<2?.23:.33,.25));
       S.camera.position.copy(focus).add(new T.Vector3(sign*(port?1.33:1.39),.43,.29));
       S.camera.lookAt(focus);
       S.camera.fov=port?43:42;
