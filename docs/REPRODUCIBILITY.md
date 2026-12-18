@@ -248,3 +248,26 @@ node scripts/wardrobe_lookbook.mjs .tools/vroid/still .tools/vroid/book
 The offline HTML and printable PDF use smaller JPEG copies of native
 2160×3840 PNGs. Keep these files, Wine prefixes and VRMs out of Git.
 No release backup or distribution of model files is authorized by this review.
+
+### YUL Soft Romance A pilot
+
+Run in the wardrobe checkout with the existing project virtual environment,
+web dependencies and the approved member and local Studio export. The
+selection JSON can also be imported with My picks / Load choices. Local
+VRMs are deliberately excluded from Git. The recipe checks SHA-256 against
+the approved model and the review manifest. On a different host, restore the
+exact private inputs first. A fresh Studio export may differ. Compare it with
+the reviewed source before changing any expected hash.
+
+```bash
+export PATH="$PWD/.tools/node/bin:$PATH"
+(cd src/web && node build_studio.mjs)
+.venv/bin/python tools/idolforge/fit_yul_pilot.py
+node scripts/character_preview.mjs .tools/vroid/pilot/shots.json .tools/vroid/pilot
+sha256sum .tools/vroid/pilot/pilot.vrm
+```
+
+Two builds produced `84ede40715765a5c3f55cacae616a81e35a4e31f25e5662a731813d4667ab8b6`.
+This pilot is private and unregistered in the cast. Only five review JPEGs
+(front, bust, side, reach, sit) are on the owner-only Site under /pilot/.
+The source PNGs are 2160×3840. The wave frame is a diagnostic only.

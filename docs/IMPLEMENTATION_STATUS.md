@@ -262,3 +262,18 @@ and [24 private file fingerprints and preset choices](WARDROBE_V2_PRESETS.tsv).
   twelve-pick summary and copying. Selections live in the open page.
 - Pending owner picks and one fitted prototype. No identity transfer,
   choreography, coverage scan, release validation or production changes.
+
+### YUL Soft Romance A pilot
+
+The owner sent 12 decisions selecting 18 looks. See WARDROBE_V2_PICKS.json.
+Using the approved YUL model, fit_yul_pilot.py transferred only the selected
+suit. Original nodes, non-body mesh descriptors, existing accessor contents
+and original image bytes were checked against the approved file. The source
+and output catalog are unchanged. Two local builds were byte-identical.
+
+Inspected six native studio renders at review scale and collar and cuff crops
+at 1:1. Corrected skin showing through the collar and sleeve cuff. Inspected
+standing, profile, upper body, reach, bent arm and seated views. The wave
+test foreshortens the arm and does not establish a convincing wave. Five
+views are on the private review Site. Approval, partner interaction, motion
+checks, production QA and the remaining 17 fits are pending.

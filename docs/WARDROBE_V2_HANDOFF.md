@@ -5,6 +5,33 @@ The full brief ("STEM POP — Complete Virtual Idol Wardrobe Expansion") covers 
 HAEON, YUL). Collection IDs: `academy_v2`, `soft_romance`, `street_beat`, `prism`, `midnight`, `daydream`, `stem_lab`,
 `gala`. Phase 1 is Soft Romance, Street Beat and Academy.
 
+## Resume here — first fitting awaiting owner review
+
+The 12 decisions are backed up in commit `cc1118a`. They select 18 outfits,
+including six A+B pairs. See the table below. The only fitted outfit is
+**YUL · Soft Romance A** (`soft_yul_a`, black three-piece). The agent chose
+this pilot to check the neckline and cuff fit. The owner has not approved
+the fitted result yet. **Do not scale to the remaining 17 until approval.**
+
+- Give the next agent [this prompt](WARDROBE_V2_PROMPT.md).
+- Review via **YUL · First fitting** in the existing owner-only ChatGPT Site.
+  The owner cannot use sandbox downloads. Preserve the current audience and
+  existing picks, notes, Both option, backup import and browser storage key.
+  No public links to the private files. The public repo stores code and data
+  about selections. Raw VRMs, rendered stills and the Wine setup stay local.
+- The approved YUL model is the base. The script copies just five official
+  suit primitives and binds them to that rig. It hides covered body triangles,
+  maps donor bust influences to the upper chest, and corrects collar and cuff
+  clearance. It does not run the old garment generator or reapply a face recipe.
+- [Rebuild instructions](REPRODUCIBILITY.md#yul-soft-romance-a-pilot).
+  [Review evidence](IMPLEMENTATION_STATUS.md#yul-soft-romance-a-pilot).
+  The worktree had about 5 GB free when checked. Check space before new exports.
+- After feedback, revise this one fit if needed. After approval, test arm
+  raises, elbows, partner contact, sitting and movement with production cameras.
+  The pilot assumes full coverage of the torso, legs and feet. Never reuse its
+  skin mask on another outfit. The other looks need their own rig and coverage
+  checks. Preserve the approved member assets throughout.
+
 ## What happened
 
 - Round 1–2 of Soft Romance were built in code. The code reshaped the HairSample hoodie onto each member
@@ -31,7 +58,7 @@ Phase 1 has two studies per member per collection. See
 one-based Whole Sets row and column counted from the top left, and changes.
 The review uses the actual built-in preset colors except for YUL's tinted
 Street Beat shell. Some colorways are approximate. Final member palettes and
-motion coverage are still pending. The editor selections are in
+motion coverage are still pending. The original review exports are in
 `.tools/vroid/review`. Keep this private directory out of Git.
 
 **Owner selections received.** [Importable fitting-room backup](WARDROBE_V2_PICKS.json)
@@ -44,37 +71,17 @@ The owner selected 18 looks for fitting. Only one pilot is authorized before rev
 | Street Beat | A + B | B | A | A |
 | Academy | A + B | B | A + B | A + B |
 
-Fit only one approved outfit first.
 Do not replace a member's identity with a default model. The 2.5.0 Academy
 blazer export also has 3,989 face vertices and 57 targets. Its merged body
 and clothing mesh has 9,041 vertices. Check each export individually.
 
-## Original plan
+## Remaining release work
 
-1. Install VRoid Studio 2.14 under Wine, start it on Xvfb, and confirm it can create a new model and export a VRM.
-2. **Shortlist first.** For each member, export full outfits made only from official clothing presets on the
-   default female or male model.
-   - Recolour each outfit to the member's palette, using VRoid's own colour controls and texture editor.
-   - Make 2–3 options per member per collection.
-   - Studio-render them as a lookbook page and **get the owner's picks before building anything.**
-3. **Moving the clothes onto our members.** Face topology differs, so there are two options:
-   - VRoid 2.14 exports have a 3989-vertex face with 57 morphs. Our identities have about 2056–2148 vertices
-     with 41–54 morphs. The bodies differ too: about 7.6k vertices in a 2.14 export, 7.2–7.8k in ours.
-   - Because of that, `wardrobe.py swap_face` (which needs the same topology) cannot simply drop our face onto a
-     2.14 export.
-   - **Option (a):** keep the 2.14 body and clothes, and graft our member's face and head onto them as separate
-     meshes. Check the neck seam and the skin tone match.
-   - **Option (b):** move the 2.14 clothing primitives onto our member's body. Before exporting, match the body
-     sliders in VRoid (height, shoulders, chest, waist, legs) to our member, so the refit is small. Do not
-     re-stretch other garments.
-   - Prototype on one outfit, then show the owner before scaling up.
-   - Then apply the approved final look with `wardrobe_v2.apply_final_identity`
-     (`finalize_group.finalize_file` / `finalize_bomi.make`). Never change faces, hair, eyes or body proportions.
-4. Accessories (`ACC_*` rigid bone nodes) and the material recipe in `couture.MATERIALS` can be reused.
-5. Before anything ships, run the QA checklist:
-   - Pose tests: sit, partner poses, arm raise, elbow bend.
-   - Opaque coverage for the female outfits, then the production `scripts/render.mjs` check.
-   - Catalog, checksums, licence entries and a backup to the artifacts repo, then a PR. Do not merge it.
+Complete member-by-member fit checks and the P0 QA gates before promotion.
+Check opaque coverage for all female looks, use production render scans
+and inspect rendered frames. Update the catalog, licenses and checksums.
+Only back up assets with verified redistribution rights to the private
+artifacts repository. Open a PR for owner review when ready. Do not merge.
 
 ## Fashion direction per member
 
