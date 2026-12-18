@@ -58,6 +58,8 @@ function applyPose(vrm, pose) {
   for (const n of Object.keys(vrm.humanoid.humanBones)) { const x = b(n); if (x) x.quaternion.identity(); }
   if (pose === 'tpose') return;
   const e = (n, x, y, z) => { const o = b(n); if (o) o.rotation.set(D(x), D(y), D(z)); };
+  // legs/torso: forward bends (x) and side tilts (z) flip on the mirrored VRM0 rig; without this the knees bent backward
+  const L = (n, x, y, z) => e(n, x * m, y, z * m);
   e('leftUpperArm', 0, 0, -68 * m); e('rightUpperArm', 0, 0, 68 * m);
   e('leftLowerArm', 0, -12 * m, 0); e('rightLowerArm', 0, 12 * m, 0);
   e('leftHand', 0, 0, -6 * m); e('rightHand', 0, 0, 6 * m);
@@ -66,23 +68,23 @@ function applyPose(vrm, pose) {
   if (pose === 'step') { // dance step: arm raised, knee lifted, torso twist
     e('rightUpperArm', 0, -20 * m, -60 * m); e('rightLowerArm', 0, 70 * m, 0);
     e('leftUpperArm', 30, 0, -50 * m); e('leftLowerArm', 0, -60 * m, 0);
-    e('leftUpperLeg', -55, 0, 4); e('leftLowerLeg', 75, 0, 0); e('leftFoot', -10, 0, 0);
-    e('spine', 0, 12, 0); e('chest', -4, 6, 0); e('hips', 0, -8, 0);
+    L('leftUpperLeg', -55, 0, 4); L('leftLowerLeg', 75, 0, 0); L('leftFoot', -10, 0, 0);
+    L('spine', 0, 12, 0); L('chest', -4, 6, 0); e('hips', 0, -8, 0);
   }
   if (pose === 'wave') {
     e('rightUpperArm', 0, -10 * m, -20 * m); e('rightLowerArm', 0, 110 * m, 0); e('rightHand', 0, 0, 10 * m);
     e('head', 0, 0, -6 * m);
   }
   if (pose === 'kick') { // high back step / turn test
-    e('rightUpperLeg', 40, 0, -6); e('rightLowerLeg', 80, 0, 0);
+    L('rightUpperLeg', 40, 0, -6); L('rightLowerLeg', 80, 0, 0);
     e('leftUpperArm', 0, 0, -30 * m); e('rightUpperArm', 0, 0, 30 * m);
-    e('spine', 8, 0, 0);
+    L('spine', 8, 0, 0);
   }
   if (pose === 'walk') { // mid-stride, contralateral arm swing
-    e('leftUpperLeg', -28, 0, 2); e('leftLowerLeg', 12, 0, 0); e('leftFoot', 8, 0, 0);
-    e('rightUpperLeg', 16, 0, 1); e('rightLowerLeg', 28, 0, 0); e('rightFoot', -12, 0, 0);
+    L('leftUpperLeg', -28, 0, 2); L('leftLowerLeg', 12, 0, 0); L('leftFoot', 8, 0, 0);
+    L('rightUpperLeg', 16, 0, 1); L('rightLowerLeg', 28, 0, 0); L('rightFoot', -12, 0, 0);
     e('leftUpperArm', 18, 0, -70 * m); e('rightUpperArm', -22, 0, 70 * m); e('rightLowerArm', 0, 25 * m, 0);
-    e('hips', 0, 6, 1); e('spine', 2, -5, 0);
+    e('hips', 0, 6, 1); L('spine', 2, -5, 0);
   }
   if (pose === 'sit') { // seated on a stool (use c.y = -seat drop and c.seat = true for the prop)
     // Forward bends (x) flip with the mirrored VRM0 rig too; without m the thighs swung back behind the stool.
@@ -103,8 +105,8 @@ function applyPose(vrm, pose) {
     e('head', 0, (L ? 8 : -8), 0);
   }
   if (pose === 'squat') {
-    e('leftUpperLeg', -70, 0, 14); e('rightUpperLeg', -70, 0, -14); e('leftLowerLeg', 110, 0, 0); e('rightLowerLeg', 110, 0, 0);
-    e('leftFoot', -30, 0, 0); e('rightFoot', -30, 0, 0); e('spine', 20, 0, 0);
+    L('leftUpperLeg', -70, 0, 14); L('rightUpperLeg', -70, 0, -14); L('leftLowerLeg', 110, 0, 0); L('rightLowerLeg', 110, 0, 0);
+    L('leftFoot', -30, 0, 0); L('rightFoot', -30, 0, 0); L('spine', 20, 0, 0);
   }
 }
 
