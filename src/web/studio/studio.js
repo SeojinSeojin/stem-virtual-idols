@@ -85,8 +85,9 @@ function applyPose(vrm, pose) {
     e('hips', 0, 6, 1); e('spine', 2, -5, 0);
   }
   if (pose === 'sit') { // seated on a stool (use c.y = -seat drop and c.seat = true for the prop)
-    e('leftUpperLeg', -86, 4, 6); e('rightUpperLeg', -86, -4, -6); e('leftLowerLeg', 88, 0, 0); e('rightLowerLeg', 88, 0, 0);
-    e('leftFoot', 0, 0, 0); e('rightFoot', 0, 0, 0); e('spine', 4, 0, 0);
+    // Forward bends (x) flip with the mirrored VRM0 rig too; without m the thighs swung back behind the stool.
+    e('leftUpperLeg', -86 * m, 4, 6 * m); e('rightUpperLeg', -86 * m, -4, -6 * m); e('leftLowerLeg', 88 * m, 0, 0); e('rightLowerLeg', 88 * m, 0, 0);
+    e('leftFoot', 0, 0, 0); e('rightFoot', 0, 0, 0); e('spine', 4 * m, 0, 0);
     e('leftUpperArm', 26, 0, -66 * m); e('rightUpperArm', 26, 0, 66 * m); e('leftLowerArm', 0, -50 * m, 0); e('rightLowerArm', 0, 50 * m, 0);
   }
   if (pose === 'reachL' || pose === 'reachR') { // partner hand-hold: one arm out and down toward the partner

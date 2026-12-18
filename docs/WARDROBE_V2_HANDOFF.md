@@ -112,7 +112,7 @@ clearly different silhouette; HAEON and YUL looked too alike before.
 ## Useful paths
 
 - **Studio preview:** `scripts/character_preview.mjs`. Needs `export PATH=$PWD/.tools/node/bin:$PATH`. The
-  sit-pose stool hides the legs.
+  sit pose bent VRM0 legs backward behind the stool until 2026-12-18 (fixed in studio.js).
 - **Identity configs:** `tools/idolforge/wardrobe_v2.py` → `IDENTITY` (base VRMs, hair meshes, final adapters).
 - **Earlier hair-preset pipeline, for reference:** `experiments/bomi_hair/vroid_transplant.py` and
   `experiments/group_refine/hairfit.py`.

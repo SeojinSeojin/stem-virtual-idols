@@ -286,4 +286,9 @@ primitive order, so the recipe now checks them by name. Output
 checks passed. Inspected the front, side, bust, reach, seated and wave renders,
 plus collar, cuff and raised-arm crops at 1:1: no skin shows through. The owner
 review now uses a private Claude artifact, "YUL first fitting".
+Owner flagged the seated view as twisted. Cause: the studio `sit` pose did not
+mirror forward (x) bends for VRM0 rigs, so the thighs swung back behind the stool.
+The approved base showed the same fault. Fixed in `src/web/studio/studio.js`
+(preview only; the production renderer is unchanged). Re-inspected the seated
+front, 3/4 and side views, plus the waist and knees at 1:1: no clipping.
 Approval is still pending.
