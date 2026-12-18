@@ -788,7 +788,7 @@ const duetMoves = {
   handTo: (c) => {
     const s = c.seg, side = s.side || 'R', R_ = side === 'R';
     const me = c.idol, cl = claspAt(c, side, meetPoint(c, side)), pt = cl.pt;
-    if(s.reviewDrop) pt.y-=keyVal(s.reviewDrop,c.lt);
+    if(s.reviewDrop) pt.y+=(c.portrait ? .15 : .02)-keyVal(s.reviewDrop,c.lt);
     const sh = me.b(R_ ? 'rightUpperArm' : 'leftUpperArm').getWorldPosition(new THREE.Vector3());
     const d = pt.clone().sub(sh).applyQuaternion(me.root.quaternion.clone().invert());
     const len = Math.min(0.97, d.length() / me.armLen), dir = d.normalize().multiplyScalar(len);
@@ -804,7 +804,7 @@ const duetMoves = {
       spine: [0.03 * lean, Math.max(-0.25, Math.min(0.25, ang * 0.12 * lean)), (R_ ? 1 : -1) * 0.03 * lean], chest: [0, Math.max(-0.2, Math.min(0.2, ang * 0.1 * lean)), 0], wrist: 0.15, expr: s.expr || { happy: 0.4 } });
     const kc = smooth((k - 0.7) / 0.25);   // palms turn to each other as the hands arrive
     if (cl.n) { p[R_ ? 'claspR' : 'claspL'] = { n: cl.n, w: kc, fingers: s.fingers }; if (kc > 0.5) p[R_ ? 'hsR' : 'hsL'] = HS.press; }
-    if(s.reviewDrop) p.claspR={n:[0,-1,0],along:[-.83,-.1,.55],w:.86*kc};
+    if(s.reviewDrop) p.claspR={n:[-.23,-.89,-.22],along:[-.83,.14,-.55],w:.86*kc};
     if (s.both) { // facing each other: the free hand meets the partner's other hand too
       const os = R_ ? 'L' : 'R', cl2 = claspAt(c, os, meetPoint({ ...c, seg: { ...s, pside: undefined } }, os)), pt2 = cl2.pt;
       if (cl2.n) { p[R_ ? 'claspL' : 'claspR'] = { n: cl2.n, w: kc, fingers: s.fingers }; }

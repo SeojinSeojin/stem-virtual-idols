@@ -75,12 +75,34 @@ function studio(S) {
     mesh(pr,new T.SphereGeometry(.15,20,12),x,1.89,-1.1,'#ffceb0');
     box(pr,x,2.55,-1.1,.009,1.4,.009,'#ffd997');
   }
-  panel(pr,0,1.65,-2.05,1.92,.91,c=>{
-    c.fillStyle='#22132b';c.fillRect(0,0,1024,512);c.font='bold 55px monospace';
-    ['#07  /  REVIEW','feature → main','− blue','+ rose'].forEach((v,i)=>{
-      c.fillStyle=['#ffe8dc','#bfa8ff','#f185aa','#73ffce'][i];c.fillText(v,70,90+105*i);
+  // A single in-world display. Cache the two posted review comments as seekable states.
+  const review=group('review',pr);
+  const portrait=S.H>S.W;
+  review.position.set(0,portrait?1.68:1.55,-.435);
+  review.scale.setScalar(portrait?1.04:1);
+  box(review,0,0,-.03,1.24,.64,.053,0x242629,.022);
+  box(review,0,-.323,-.025,1.17,.004,.015,'#bca87b');
+  for(let step=0;step<4;step++){
+    const page=group('reviewPage'+step,review);
+    panel(page,0,0,0,1.20,.60,c=>{
+      const text=(s,x,y,size,color)=>{
+        c.fillStyle=color;c.font='700 '+size+'px Pretendard, sans-serif';c.fillText(s,x,y);
+      };
+      c.fillStyle='#101820';c.fillRect(0,0,1024,512);
+      text('PR #7',35,66,47,'#ffda91');
+      text('feature  →  main',235,66,44,'#f3f7ff');
+      text('REVIEW',785,66,40,'#86dfff');
+      for(const [i,[code,reply]] of [['tint = "rose"','로즈로 가자'],['fade = "fast"','속도 확인해 줘']].entries()){
+        const y=100+i*198,on=i===Number(step>=2);
+        c.fillStyle=on?'#1a4546':'#202932';c.fillRect(24,y,976,84);
+        text('+  '+code,50,y+59,52,on?'#a4ffe0':'#d4dce4');
+        if(step>=1+2*i){
+          text('↳  YUL',72,y+151,46,'#ffcf79');
+          text(reply,296,y+151,49,'#fffbf6');
+        }
+      }
     });
-  });
+  }
   mesh(pr,new T.CylinderGeometry(.8,.8,.08,48),0,.89,.93,0x3c263b);
   const plinth=group('plinth');
   box(plinth,-.42,.09,0,.84,.18,.68,0x312542);
@@ -178,6 +200,11 @@ export function gitSet(S,shot,t) {
   const g=S.gitRoom ||=studio(S);
   for(const room of ['stage','lounge','studio'])g[room].visible=room===shot.room;
   g.plinth.visible=shot.members.length===2 && shot.members.includes('yul')!==shot.members.includes('haeon') && shot.kind!=='split';
+  g.review.visible=shot.kind==='review';
+  if(g.review.visible){
+    const step=t<17.61?0:t<17.91?1:t<18.12?2:3;
+    for(let i=0;i<4;i++)g['reviewPage'+i].visible=i===step;
+  }
   g.shared.visible=shot.git===18;
   g.tables.visible=shot.kind==='room';
   g.desk.visible=shot.typing;
@@ -190,6 +217,7 @@ export function gitSet(S,shot,t) {
     g.mouse.rotation.x=.018*Math.max(...press.map(a=>Math.exp(-(((a-t)/.074)**2))));
   }
   for(const k of ['A','B','C','D','E','M','R'])g[k].visible=S.gitFrame.active.includes(k);
+  g.stage.visible=shot.room==="stage" && shot.git!==13;
   g.graph.visible=S.gitFrame.variant==='merge' && !(shot.git===21 && shot.kind==='pair');
   if(port && shot.kind==='group')g.graph.position.y=.24;
   else g.graph.position.y=0;

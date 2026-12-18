@@ -170,25 +170,31 @@ export function gitHUD(S,shot,t){
     gem(mx,b-11+50*k,ice,8+5*fetch);
     if(k===1){gem(end,b+39,green,15);type(id.P,end,b+65,16,green);}
     type(fetch<1?'받기 ↓':k<1?'병합 ↓':'완료 ✓',end,b-5,19,green);
-  } else if(n===10){
-    if(shot.kind==='review'){
-      const a=port?137:208,b=port?521:356;
-      plate(a,b,258,126);
-      type('PR #7   feature → main',a,b-32,19);
-      const rose=t>=18.20;
-      type('−  tint = "white"',a,b+4,22,rose?'#b9b5ae':pink);
-      type('+  tint = "rose"',a,b+40,22,rose?green:'#b9b5ae');
-      const joint=S.idols?.yul.b('rightIndexDistal');
-      if(joint && t>17.49 && t<18.54){
-        const tip=joint.getWorldPosition(joint.position.clone()).project(S.camera);
-        const j=(1+tip.x)*W/2,h=(1-tip.y)*H/2;
-        rail(a+106,b+(rose?33:-4),j,h,rose?green:pink,2);
-        gem(j,h,rose?green:pink,5);
-      }
-    }
   } else if(n===11){
     const title=t<19.36?'CONFLICT    /    tint':t<19.74?'rose    ·    git add tint':'test  ✓    /    approved';
     card(x,y,title,t<19.36?'main: blue    ≠    feature: rose':t<19.74?'SEOL   ·   use rose':'ready to merge',t<19.36?'#ff8599':green,390);
+  } else if(n===13){
+    // Preserve both tips and their new parent links in a single uninterrupted shot.
+    const b=port?579:358,d=port?181:216,k=g.combine;
+    const label=(str,a,h,col)=>{
+      c.save();c.shadowColor='#050611';c.shadowBlur=6;
+      c.font='800 23px Pretendard, sans-serif';c.textAlign='center';
+      c.lineWidth=6;c.strokeStyle='#0b0e1e';c.strokeText(str,a,h);
+      type(str,a,h,23,col,800);c.restore();
+    };
+    for(const [i,col] of [ice,pink].entries()){
+      const s=i?1:-1,j=cx+s*d,h=b-64;
+      const a=j-s*d*k,l=h+64*k;
+      c.save();c.shadowBlur=12;c.shadowColor=col;
+      rail(j,h,a,l,col,4);c.restore();
+      gem(j,h,col,21);
+      if(k<1)gem(a,l,white,8);
+      label(i?'feature':'main',j,h-36,col);
+    }
+    if(k===1){
+      gem(cx,b,gold,31+13*(1-u(21.42,21.65)));
+      label('Merge  ·  '+id.M,cx,b+64,gold);
+    }
   } else if(n===14){
     const k=g.compress, m=S.idols?.bomi;
     const hands=['right','left'].map((side,i)=>{
@@ -217,11 +223,11 @@ export function gitHUD(S,shot,t){
         type(id.Q,j,h+6,17,'#271b11');
       }
     }
-  } else if(n===13 || n===15){
-    const b=port?578:side?254:354,mode=g.variant;
+  } else if(n===15){
+    const b=port?578:side?254:354;
     const pos={A:[-179,9],B:[-118,-11],C:[-56,-11],E:[6,-11],D:[-80,36],M:[122,36],Q:[122,36],B2:[-4,36],C2:[67,36],E2:[141,36]};
-    plate(x,b,454,143,mode==='merge'?ice:pink);
-    type(({merge:'MERGE    /    2 parents',squash:'SQUASH    /    1 parent',rebase:'REBASE    /    replay'})[mode],x,b-39,20);
+    plate(x,b,454,143,pink);
+    type('REBASE    /    replay',x,b-39,20);
     type('feature',x+130,b-5,17,pink);type('main',x-155,b+47,17,ice);
     const locate=k=>[x+pos[k][0],b+pos[k][1]];
     for(const key of g.active){
@@ -234,13 +240,9 @@ export function gitHUD(S,shot,t){
     }
     for(const k of g.active)if(pos[k])gem(...locate(k),['B','C','E'].includes(k)?pink:k==='A'||k==='D'?ice:gold,9);
     const mix=(a,d,p)=>a+(d-a)*p;
-    if(mode==='merge' && g.combine<1)for(const k of ['D','E']){
-      const [a,h]=locate(k),[j,l]=locate('M');
-      rail(a,h,mix(a,j,g.combine),mix(h,l,g.combine),gold);
-    }
-    if(mode!=='merge')for(const [i,k] of ['B','C','E'].entries()){
-      const [a,h]=locate(k),[j,l]=locate(mode==='squash'?'Q':k+'2');
-      const p=mode==='squash'?g.compress:Math.min(1,Math.max(0,g.replay*3-i));
+    for(const [i,k] of ['B','C','E'].entries()){
+      const [a,h]=locate(k),[j,l]=locate(k+'2');
+      const p=Math.min(1,Math.max(0,g.replay*3-i));
       if(p>0 && p<1)gem(mix(a,j,p),mix(h,l,p)-16*Math.sin(p*Math.PI),gold,8+6*Math.sin(p*Math.PI));
     }
   } else if(n===16){

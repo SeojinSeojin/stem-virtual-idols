@@ -32,12 +32,12 @@ cuts=[
 (14.90,8,'face','Y','fetch, eyes lift'),
 (15.40,8,'pair','SY','held look'),
 (15.86,9,'pair','BH','lean by shared screen'),
-(17.28,10,'review','SY','YUL points from white to rose as SEOL follows'),
+(17.28,10,'review','SY','YUL comments on tint and fade on the wall display'),
 (18.63,10,'pair','SY','she holds his gaze'),
 (18.84,11,'bust','S','tint conflict'),
 (19.36,11,'bust','Y','stage rose and test'),
 (20.23,12,'group',all4,'rail reveal'),
-(20.63,13,'pair','SY','close the distance'),
+(20.63,13,'pair','SY','two branch tips light one two-parent merge between their hands'),
 (21.92,14,'pair','BH','gather patches'),
 (23.50,15,'face','H','follow replay'),
 (24.24,15,'face','Y','next base'),
@@ -93,11 +93,14 @@ for n,(a,num,kind,who,intent) in enumerate(cuts):
                    to=dict(az=-26,dist=.52),p=dict(el=46,dist=.75,fov=47,to=dict(dist=.7)))
     elif num==18:
         camera=cam([0,1.39,0],az=0,el=4,dist=1.93,fov=33,rel=False,to=dict(dist=1.79),
-                   p=dict(target=[0,1.31,0],dist=3.48,az=0,el=5,fov=48,to=dict(dist=3.34)))
+                   p=dict(target=[0,1.31,0],dist=3.48,az=0,el=5,fov=48,to=dict(dist=3.02)))
     elif group:
         d=5.7 if kind=='room' else 3.05
         camera=cam([0,1.32,0],az=sign*12,el=7,dist=d,fov=33,rel=False,to=dict(az=-sign*5,dist=d*.89),
                    p=dict(target=[0,1.05,0],dist=7.94 if kind=="room" else 5.49,az=3,el=9,fov=49,to=dict(az=-3,dist=7.6 if kind=="room" else 5.18)))
+    elif kind=='review':
+        camera=cam([0,1.51,0],az=0,el=0,dist=1.80,fov=30,rel=False,to=dict(dist=1.66),
+                   p=dict(target=[0,1.55,0],az=0,el=0,dist=3.12,fov=48,to=dict(dist=3.02)))
     elif num==14:
         camera=cam([-.06,1.39,0],az=0,el=5,dist=1.59,fov=34,rel=False,to=dict(dist=1.46),
                    p=dict(target=[-.12,1.32,0],az=0,el=5,dist=2.18,fov=44,to=dict(dist=2.04)))
@@ -136,6 +139,9 @@ for n,(a,num,kind,who,intent) in enumerate(cuts):
             depth=.095 if slot in (1,2) else -.13
             yaw=-x*.21
         elif kind=='split': x=slot*2
+        elif kind=='review':
+            x=.557 if slot else -.557
+            yaw=-1.42 if slot else 1.21
         elif pair:
             x=(-1 if slot==0 else 1)*(.267 if num in [9,14,16] else .21 if num in [8,10,21] else .30)
             yaw=(-1 if slot else 1)*(.79 if num in [8,10,13,21] else .44)
@@ -155,11 +161,11 @@ for n,(a,num,kind,who,intent) in enumerate(cuts):
         elif pair and slot>=0:
             other=names[who[1-slot]]
             if kind=='review':
-                extras=dict(lookAt=[-.09,1.30,.49],headTo=[-.09,1.30,.49],headAmt=.82)
+                extras=dict(lookAt=[0,1.58,-.43],headTo=[0,1.58,-.43],headAmt=.82)
                 move='handTo' if slot else 'idle'
                 if slot:
-                    extras.update(side='R',target=[-.053,1.35,.399],hs='point',keys=[[0,.35],[.28,1],[1.14,1],[1.33,.68]],
-                                  reviewDrop=[[0,0],[.76,0],[1.07,.061],[1.34,.061]],
+                    extras.update(side='R',target=[.24,1.64,-.265],hs='point',keys=[[0,.35],[.28,1],[1.14,1],[1.33,.68]],
+                                  reviewDrop=[[0,0],[.50,0],[.83,.202],[1.34,.202]],
                                   headKeys=[[0,.67],[.54,.85],[.8,.73],[1.15,.96],[1.32,.61]])
                 face=[[0,'thoughtful'],[1.16,'curious' if slot else 'smile']]
             else:

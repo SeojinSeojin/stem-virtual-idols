@@ -54,12 +54,12 @@ Intervals are inclusive at entry and exclusive at exit. Camera columns show init
 |17|08|447–462|14.900–15.400|5|studio|yul|fetch, eyes lift|face · 0.89 m · 31°|face · 1.09 m · 43°|
 |18|08|462–476|15.400–15.867|5|studio|seol, yul|held look|pair · 1.09 m · 34°|pair · 2.14 m · 48°|
 |19|09|476–518|15.867–17.267|6|studio|bomi, haeon|lean by shared screen|pair · 1.63 m · 34°|pair · 2.14 m · 48°|
-|20|10|518–559|17.267–18.633|7|lounge|seol, yul|YUL points from white to rose as SEOL follows|review · 1.88 m · 34°|review · 2.14 m · 48°|
+|20|10|518–559|17.267–18.633|7|lounge|seol, yul|YUL comments on tint and fade on the wall display|review · 1.80 m · 30°|review · 3.12 m · 48°|
 |21|10|559–565|18.633–18.833|7|lounge|seol, yul|she holds his gaze|pair · 1.09 m · 34°|pair · 2.14 m · 48°|
 |22|11|565–581|18.833–19.367|8|lounge|seol|tint conflict|bust · 1.49 m · 31°|bust · 1.82 m · 43°|
 |23|11|581–607|19.367–20.233|8|lounge|yul|stage rose and test|bust · 1.49 m · 31°|bust · 1.82 m · 43°|
 |24|12|607–619|20.233–20.633|9|stage|yul, seol, bomi, haeon|rail reveal|group · 3.05 m · 33°|group · 5.49 m · 49°|
-|25|13|619–658|20.633–21.933|9|stage|seol, yul|close the distance|pair · 1.63 m · 34°|pair · 2.14 m · 48°|
+|25|13|619–658|20.633–21.933|9|stage|seol, yul|two branch tips light one two-parent merge between their hands|pair · 1.63 m · 34°|pair · 2.14 m · 48°|
 |26|14|658–705|21.933–23.500|10|stage|bomi, haeon|gather patches|pair · 1.59 m · 34°|pair · 2.18 m · 44°|
 |27|15|705–727|23.500–24.233|11|stage|haeon|follow replay|face · 0.89 m · 31°|face · 1.09 m · 43°|
 |28|15|727–754|24.233–25.133|11|stage|yul|next base|face · 0.89 m · 31°|face · 1.09 m · 43°|
