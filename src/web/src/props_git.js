@@ -92,13 +92,33 @@ function studio(S) {
   box(desk,.172,-.019,.41,.364,.025,.215,0x12142c,.01);
   for(let row=-2;row<=2;row++)for(let col=0;col<11;col++)
     box(desk,.012+col*.032,-.008,.405+row*.036,.029,.016,.031,row===-2?0x724e90:0x5f637d,.003);
+  // One continuous pearl shell over a recessed graphite base. Dimensions in metres.
   const mouse=group('mouse',desk);
-  box(desk,-.119,-.026,.41,.196,.004,.23,0x171737,.002);
-  box(desk,-.11,-.012,.36,.091,.024,.14,0x171531,.007);
-  box(desk,-.11,0,.36,.089,.003,.137,'#72eaff',.001);
-  box(desk,-.11,.006,.335,.088,.025,.088,0x716693,.012);
-  for(const i of [-1,1])box(i>0?mouse:desk,-.11+i*.022,.007,.4,.042,.02,.061,0xcfdafe,.009);
-  box(desk,-.11,.015,.392,.007,.011,.023,0x191632,.003);
+  mouse.position.set(-.101,-.014,.307);
+  box(desk,-.11,-.026,.39,.19,.004,.226,0x22232a,.002);
+  const base=mesh(desk,new T.CylinderGeometry(1,.94,.012,64),-.101,-.018,.369,0x17181e);
+  base.scale.set(.038,1,.064);
+  const shell=new T.SphereGeometry(1,64,40);
+  const pos=shell.attributes.position;
+  const curve=v=>Math.sign(v)*Math.pow(Math.abs(v),.68);
+  for(let i=0;i<pos.count;i++){
+    const z=curve(pos.getZ(i)), y=pos.getY(i);
+    pos.setXYZ(i,.038*curve(pos.getX(i))*(1-.065*z),
+      (y>0?.036*(1-.19*z):.005)*curve(y),.062+.064*z);
+  }
+  shell.computeVertexNormals();
+  mesh(mouse,shell,0,0,0,0xd7d6ce);
+  // Follow the crown, so the seam stays flush across the curved nose.
+  const seam=[];
+  for(let i=0;i<=40;i++){
+    const z=.15+.85*i/40;
+    seam.push(new T.Vector3(0,.036*(1-.19*z)*curve(Math.sqrt(Math.max(0,1-z**(2/.68)))),.062+.064*z));
+  }
+  mesh(mouse,new T.TubeGeometry(new T.CatmullRomCurve3(seam),48,.00065,6,false),0,0,0,0x303038);
+  const wheel=mesh(mouse,new T.CylinderGeometry(.009,.009,.006,32),0,.024,.101,0x272830);
+  wheel.rotation.z=Math.PI/2;
+  for(const x of [-.0031,.0031])
+    mesh(mouse,new T.CylinderGeometry(.008,.008,.0004,32),x,.024,.101,0x999893).rotation.z=Math.PI/2;
   const shared=group('shared');
   box(shared,0,1.085,.74,.73,.44,.035,0x202021,.015);
   box(shared,0,1.305,.74,.70,.004,.036,'#e9ce9f');
@@ -167,7 +187,7 @@ export function gitSet(S,shot,t) {
     g.desk.position.z={seol:-.012,bomi:-.019,yul:.042}[id];
     g.desk.position.x=id==='yul'?-.005:.023;
     const press=S.idols[id].choreo.segs.find(s=>s.move==='gitType').press;
-    g.mouse.position.y=-.002*Math.max(...press.map(a=>Math.exp(-(((a-t)/.074)**2))));
+    g.mouse.rotation.x=.018*Math.max(...press.map(a=>Math.exp(-(((a-t)/.074)**2))));
   }
   for(const k of ['A','B','C','D','E','M','R'])g[k].visible=S.gitFrame.active.includes(k);
   g.graph.visible=S.gitFrame.variant==='merge';
