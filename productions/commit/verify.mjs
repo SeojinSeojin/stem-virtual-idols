@@ -69,3 +69,14 @@ for(const id of reaction.members){
   assert.deepEqual(seg.lookAt,[0,1.32,.74]);
 }
 console.log('PASS · airborne change, named endpoints and shared screen');
+assert.equal(seek(16).refs.feature,f.myWork);
+assert.equal(seek(16).refs['origin/main'],f.A);
+assert.equal(seek(16.4).refs['origin/main'],f.D);
+assert.equal(seek(16.4).refs.feature,f.myWork);
+assert.deepEqual(fixture.parents[f.P],[f.myWork,f.D]);
+for(const tall of [false,true]){
+  assert(draw(343,tall).includes('STAGED'));
+  assert(draw(370,tall).includes('SNAPSHOT'));
+  assert(!draw(370,tall).includes('notes'));
+  for(const ref of Object.values(fixture.worktrees))assert(draw(940,tall).includes(ref));
+}

@@ -25,8 +25,14 @@ for shot in board['shots']:
 assert foot<.01 and limb<.11,(foot,limb)
 for f in (58,216,354,426):
     x,y,z=rows[f]['index']
-    # Distal finger joint, not the skin. The mouse button spans 42 x 61 mm with a pressed top at 15 mm.
-    assert abs(x+.088)<.021 and abs(z-.400)<.0305 and .015<y<.023
+    # Compare the distal joint to the pressed curved crown in mouse coordinates.
+    a=.018*math.exp(-((f/30-{58:1.93,216:7.19,354:11.79,426:14.19}[f])/.074)**2)
+    z0=((z-.307)*math.cos(a)-(y+.014)*math.sin(a)-.062)/.064
+    y0=(y+.014)*math.cos(a)+(z-.307)*math.sin(a)
+    x0=(x+.101)/(.038*(1-.065*z0))
+    assert 0<x0<1 and 0<z0<1
+    surface=.036*(1-.19*z0)*(1-x0**(2/.68)-z0**(2/.68))**.34
+    assert 0<y0-surface<.010,(f,y0-surface)
 summary=dict(frames=len(rows),armLimits=q['armLimited'],shoulderBehind=q['shoulderBehind'],
              maxFlex=q['maxElbowFlexDeg'],maxFootStep=foot,maxHandOrHeadStep=limb,
              minPairHead=min(r['head'] for r in rows if 'head' in r),

@@ -76,13 +76,37 @@ export function gitHUD(S,shot,t){
     type('WORKTREE',x-106,y-23,18);type('INDEX',x+110,y-23,18,green);
     type('notes',x-106,y+33,17,pink);type('flash',x-106+216*k,y+8,22,gold);
     rail(x,y-15,x,y+29,'#ffffff50',1);
-  } else if(n===6 && t>=11.79){
-    const k=u(11.79,12.18);
-    plate(x,y,382,86);
-    rail(x-100,y-8,x-100+185*k,y-8);
-    gem(x-100,y-8);gem(x-100+185*k,y-8,gold,10+10*Math.sin(k*Math.PI));
-    type(id.C,x-100,y+26,18);type('snapshot  '+id.E,x+75,y+26,18,gold);
-    c.fillStyle='rgba(255,233,192,'+(.38*(1-k))+')';c.fillRect(0,0,W,H);
+  } else if(n===6){
+    const captured=t>=11.79,develop=u(11.91,12.35);
+    const a=port?cx:712,b=port?537:245;
+    // Framing marks close around the staged tree, then lock into a print.
+    const shutter=Math.max(0,1-Math.abs(t-11.79)/.086);
+    c.save();c.translate(a,b-23*develop);c.rotate(-.058*develop);
+    const scale=(port?.80:1)-.17*develop;c.scale(scale,scale);
+    c.fillStyle=captured?'#fff6e8':'#455469';
+    c.fillRect(-164,-106,328,212);
+    c.fillStyle='#0d1a23';c.fillRect(-156,-98,312,162);
+    type(captured?'SNAPSHOT':'STAGED',0,-68,18,ice);
+    type('tint = "rose"',0,-33,22,white);
+    type('fade = "fast"',0,-4,22,white);
+    type('+ flash = "on"',0,31,24,green);
+    if(shutter){
+      c.fillStyle='#050608';
+      for(const sign of [-1,1])c.fillRect(-156,-17+sign*81,312,-sign*82*shutter);
+    }
+    for(const j of [-1,1])for(const h of [-1,1]){
+      rail(j*144,-17+h*70,j*120,-17+h*70,gold);
+      rail(j*144,-17+h*70,j*144,-17+h*46,gold);
+    }
+    type(captured?'COMMIT   '+id.E:'git commit',0,92,22,captured?'#12243b':white);
+    c.restore();
+    if(captured){
+      const h=b+(port?92:124);
+      rail(a-76,h,a-76+152*develop,h);
+      gem(a-76,h);gem(a-76+152*develop,h,gold,14);
+      type(id.C,a-76,h+31,17);type(id.E,a+76,h+31,17,gold);
+      c.fillStyle='rgba(255,249,221,'+(.62*(1-u(11.80,11.96)))+')';c.fillRect(0,0,W,H);
+    }else type('notes  ·  제외',a,b+(port?113:140),20,pink);
   } else if(n===7 || n===8){
     const pushing=n===7,k=pushing?g.send:g.receive;
     const hub=port?[402,143]:[802,104],pc=port?[170,632]:[480,350];
@@ -132,15 +156,36 @@ export function gitHUD(S,shot,t){
       if(k<.87)label('+ flash: on',j,h+26,22,green);
     }
   } else if(n===9){
-    plate(x,y,434,110);
-    type(t<16.13?'Pull  ·  이력 받기':'Pull  ·  내 브랜치에 합치기',x,y-23,20);
-    for(const [i,v] of [id.local,id.E].entries()){
-      const h=y-1+32*i;type(v,x-131,h+6,17,i?gold:ice);
-      rail(x-76,h,x-76+174*g.integrate,h+(16-32*i)*g.integrate,i?gold:ice);
-    }
-    if(g.integrate===1){gem(x+98,y+15,green);type(id.P,x+154,y+21,16);}
+    const b=port?578:342, k=g.integrate, fetch=u(shot.t0,16.13);
+    plate(cx,b,port?510:650,154);
+    const base=cx-53,tip=cx+38,end=cx+171;
+    type('PULL   ·   main을 내 브랜치에 합치기',cx,b-47,21,white);
+    type('GitHub main',cx-157,b-5,21,ice);
+    type('내 feature',cx-157,b+47,21,gold);
+    rail(base,b-11,tip,b-11,ice);rail(base,b-11,tip,b+39,gold);
+    gem(base,b-11,white,8);gem(tip,b-11,ice,11);gem(tip,b+39,gold,11);
+    type(id.D,tip,b-26,15,ice);type(id.myWork,tip,b+62,15,gold);
+    const mx=tip+(end-tip)*k;
+    rail(tip,b+39,mx,b+39,gold);rail(tip,b-11,mx,b-11+50*k,ice);
+    gem(mx,b-11+50*k,ice,8+5*fetch);
+    if(k===1){gem(end,b+39,green,15);type(id.P,end,b+65,16,green);}
+    type(fetch<1?'받기 ↓':k<1?'병합 ↓':'완료 ✓',end,b-5,19,green);
   } else if(n===10){
-    card(x,y,'PR #7    feature → main',t<18.1?'tint      − white     + rose':'YUL   ·   Keep rose?',pink);
+    if(shot.kind==='review'){
+      const a=port?137:208,b=port?521:356;
+      plate(a,b,258,126);
+      type('PR #7   feature → main',a,b-32,19);
+      const rose=t>=18.20;
+      type('−  tint = "white"',a,b+4,22,rose?'#b9b5ae':pink);
+      type('+  tint = "rose"',a,b+40,22,rose?green:'#b9b5ae');
+      const joint=S.idols?.yul.b('rightIndexDistal');
+      if(joint && t>17.49 && t<18.54){
+        const tip=joint.getWorldPosition(joint.position.clone()).project(S.camera);
+        const j=(1+tip.x)*W/2,h=(1-tip.y)*H/2;
+        rail(a+106,b+(rose?33:-4),j,h,rose?green:pink,2);
+        gem(j,h,rose?green:pink,5);
+      }
+    }
   } else if(n===11){
     const title=t<19.36?'CONFLICT    /    tint':t<19.74?'rose    ·    git add tint':'test  ✓    /    approved';
     card(x,y,title,t<19.36?'main: blue    ≠    feature: rose':t<19.74?'SEOL   ·   use rose':'ready to merge',t<19.36?'#ff8599':green,390);
@@ -180,17 +225,33 @@ export function gitHUD(S,shot,t){
   } else if(n===19){
     if(shot.kind==='split'){
       const b=H*(port?.355:.395);
-      plate(x,b,port?280:308,45);
-      type('worktree   /   1 repo',x,b+7,21);
+      // All four checkouts remain attached to the same central repository.
       Object.entries(S.git.worktrees).forEach(([dir,ref],i)=>{
-        const a=W*(i%2?.75:.25),h=b+(i<2?-52:52);
-        plate(a,h,port?200:242,36,i%2?pink:ice);
-        type('/'+dir+'   ·   '+ref,a,h+6,18);
+        const dx=i%2?1:-1,dy=i<2?-1:1;
+        const a=x+dx*(port?149:267),h=b+dy*(port?32:25);
+        const start=shot.t0+.18+.09*i,v=u(start,start+.56);
+        rail(x,b,x+(a-x)*v,b+(h-b)*v,i%2?pink:ice,4);
+        if(v<1){gem(x+(a-x)*v,b+(h-b)*v,white,6);return;}
+        plate(a,h,port?159:221,39,i%2?pink:ice);
+        c.fillStyle=gold;c.fillRect(a-(port?74:89),h-8,13,6);c.fillRect(a-(port?74:89),h-5,19,15);
+        type('/'+dir+'  ·  '+ref,a+10,h+7,port?16:19);
       });
-    }else card(x,y,'/fix    ·    fix','shared history, separate files');
+      plate(x,b,port?127:249,45,gold);
+      type(port?'저장소 1개':'저장소 1개  ·  이력 공유',x,b+7,20,gold);
+    }else card(x,y,'/fix    ·    fix','같은 저장소  ·  별도 작업 폴더');
   } else if(n===20){
+    if(t<35.18){
+      const glow=(1-g.inverse)*(.65+.35*Math.cos((t-33.52)*6));
+      const a=port?433:shot.kind==="bust"?402:595,b=port?468:shot.kind==="bust"?300:144;
+      c.save();c.globalAlpha=glow;
+      for(let i=0;i<10;i++){
+        const ang=i*Math.PI/5;
+        rail(a,b,a+Math.cos(ang)*69,b+Math.sin(ang)*69,'#ffc883',3);
+      }
+      gem(a,b,'#ffae65',39);c.restore();
+    }
     plate(x,y,444,112);
-    type('git revert '+id.E,x,y-26,21,gold);
+    type(g.inverse===1?'Revert  ·  새 커밋 '+id.R:'git revert '+id.E,x,y-26,21,gold);
     rail(x-125,y+8,x+125*g.inverse,y+8);
     for(const [j,k,v] of [[-125,'E','+ flash'],[0,'M','merge'],[125,'R','− flash']]){
       if(k==='R' && g.inverse<1)continue;

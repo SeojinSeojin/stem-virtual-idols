@@ -47,6 +47,13 @@ def build():
         git('push','origin','main')
         git('clone','origin','partner',repo='.')
         snap('clone','partner')
+        # BOMI's checkout starts before main advances. Independent of YUL's fetch.
+        git('clone','origin','duo',repo='.')
+        git('switch','-c','feature',repo='duo')
+        (root/'duo'/'fade').write_text('soft\n')
+        git('commit','-am','Soft fade',repo='duo')
+        record('myWork','duo')
+        snap('beforePull','duo')
         snap('base')
         git('switch','-c','feature')
         snap('branch')
@@ -76,10 +83,12 @@ def build():
         remote={x:git('rev-parse',x,repo='origin')[:7] for x in ['main','feature']}
         git('fetch','origin',repo='partner')
         snap('fetch','partner')
-        git('remote','set-url','origin','../origin',repo='partner')
-        git('pull','--no-rebase','origin','feature',repo='partner')
-        record('P','partner')
-        snap('pull','partner')
+        git('remote','set-url','origin','../origin',repo='duo')
+        git('pull','--no-rebase','origin','main',repo='duo')
+        record('P','duo')
+        snap('pull','duo')
+        assert (root/'duo'/'fade').read_text().strip()=='soft'
+        assert (root/'duo'/'tint').read_text().strip()=='blue'
         git('restore','notes')
         git('switch','main')
         snap('fork')
@@ -131,7 +140,11 @@ def check(f):
     assert f['remote']['feature']==s['fetch']['refs']['origin/feature']==i['E']
     assert s['fetch']['files']==s['beforeFetch']['files']
     assert s['fetch']['refs']['feature']==s['beforeFetch']['refs']['feature']==i['local']
-    assert g[i['P']]==[i['local'],i['E']] and s['pull']['refs']['feature']==i['P']
+    assert s['beforePull']['refs']['origin/main']==i['A']
+    assert s['beforePull']['head']==s['pull']['head']=='feature'
+    assert s['pull']['refs']['origin/main']==f['remote']['main']==i['D']
+    assert g[i['myWork']]==g[i['D']]==[i['A']]
+    assert g[i['P']]==[i['myWork'],i['D']] and s['pull']['refs']['feature']==i['P']
     assert g[i['M']]==[i['D'],i['E']] and g[i['Q']]==[i['D']]
     assert s['squash']['tree']==s['merge']['tree']==s['rebase']['tree']
     assert s['rebase']['refs']['main']==s['beforeRebase']['refs']['main']

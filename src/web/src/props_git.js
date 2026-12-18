@@ -190,7 +190,7 @@ export function gitSet(S,shot,t) {
     g.mouse.rotation.x=.018*Math.max(...press.map(a=>Math.exp(-(((a-t)/.074)**2))));
   }
   for(const k of ['A','B','C','D','E','M','R'])g[k].visible=S.gitFrame.active.includes(k);
-  g.graph.visible=S.gitFrame.variant==='merge';
+  g.graph.visible=S.gitFrame.variant==='merge' && !(shot.git===21 && shot.kind==='pair');
   if(port && shot.kind==='group')g.graph.position.y=.24;
   else g.graph.position.y=0;
 }

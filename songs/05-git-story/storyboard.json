@@ -449,50 +449,39 @@
    },
    {
     "t0": 17.266666666666666,
-    "t1": 18.1,
+    "t1": 18.633333333333333,
     "at": [
      -0.21,
      0
     ],
     "yaw": 0.79,
-    "move": "handTo",
-    "face": "thoughtful",
-    "cutPose": true,
-    "lookAt": [
-     0,
-     1.31,
-     0.48
-    ],
-    "headTo": [
-     0,
-     1.31,
-     0.48
-    ],
-    "side": "L",
-    "target": [
-     0.027,
-     1.24,
-     0.32
-    ],
-    "hs": "point",
-    "keys": [
+    "move": "idle",
+    "face": [
      [
       0,
-      0.2
+      "thoughtful"
      ],
      [
-      0.4,
-      1
-     ],
-     [
-      0.8,
-      0.55
+      1.16,
+      "smile"
      ]
     ],
+    "cutPose": true,
+    "lookAt": [
+     -0.09,
+     1.3,
+     0.49
+    ],
+    "headTo": [
+     -0.09,
+     1.3,
+     0.49
+    ],
+    "headAmt": 0.82,
     "ground": "gitPlatform"
    },
    {
-    "t0": 18.1,
+    "t0": 18.633333333333333,
     "t1": 18.833333333333332,
     "at": [
      -0.21,
@@ -866,15 +855,19 @@
      0
     ],
     "yaw": 0,
-    "move": "react",
+    "move": "gitCover",
     "face": [
      [
       0,
+      "thoughtful"
+     ],
+     [
+      0.29,
       "worried"
      ],
      [
-      0.46,
-      "flirt"
+      0.89,
+      "soft"
      ]
     ],
     "cutPose": true,
@@ -914,7 +907,7 @@
      0
     ],
     "yaw": 0.79,
-    "move": "idle",
+    "move": "gitLean",
     "face": [
      [
       0,
@@ -936,17 +929,19 @@
     "headKeys": [
      [
       0,
-      0.8
+      0.86
      ],
      [
-      0.33,
+      0.47,
       1
      ],
      [
-      1.1533333333333287,
+      1.29,
       1
      ]
     ],
+    "delay": 0.0,
+    "softPair": false,
     "ground": "gitPlatform"
    },
    {
@@ -1450,28 +1445,103 @@
    },
    {
     "t0": 17.266666666666666,
-    "t1": 18.1,
+    "t1": 18.633333333333333,
     "at": [
      0.21,
      0
     ],
     "yaw": -0.79,
-    "move": "react",
-    "face": "thoughtful",
+    "move": "handTo",
+    "face": [
+     [
+      0,
+      "thoughtful"
+     ],
+     [
+      1.16,
+      "curious"
+     ]
+    ],
     "cutPose": true,
     "lookAt": [
-     0,
-     1.31,
-     0.48
+     -0.09,
+     1.3,
+     0.49
     ],
     "headTo": [
-     0,
-     1.31,
-     0.48
+     -0.09,
+     1.3,
+     0.49
+    ],
+    "headAmt": 0.82,
+    "side": "R",
+    "target": [
+     -0.053,
+     1.35,
+     0.399
+    ],
+    "hs": "point",
+    "keys": [
+     [
+      0,
+      0.35
+     ],
+     [
+      0.28,
+      1
+     ],
+     [
+      1.14,
+      1
+     ],
+     [
+      1.33,
+      0.68
+     ]
+    ],
+    "reviewDrop": [
+     [
+      0,
+      0
+     ],
+     [
+      0.76,
+      0
+     ],
+     [
+      1.07,
+      0.061
+     ],
+     [
+      1.34,
+      0.061
+     ]
+    ],
+    "headKeys": [
+     [
+      0,
+      0.67
+     ],
+     [
+      0.54,
+      0.85
+     ],
+     [
+      0.8,
+      0.73
+     ],
+     [
+      1.15,
+      0.96
+     ],
+     [
+      1.32,
+      0.61
+     ]
     ]
    },
    {
-    "t0": 18.1,
+    "t0": 18.633333333333333,
     "t1": 18.833333333333332,
     "at": [
      0.21,
@@ -1824,15 +1894,19 @@
      0
     ],
     "yaw": 0,
-    "move": "idle",
+    "move": "gitRecoil",
     "face": [
      [
       0,
-      "worried"
+      "thoughtful"
      ],
      [
-      0.46,
-      "proud"
+      0.29,
+      "surprised"
+     ],
+     [
+      0.89,
+      "worried"
      ]
     ],
     "cutPose": true,
@@ -1884,7 +1958,7 @@
      0
     ],
     "yaw": -0.79,
-    "move": "idle",
+    "move": "gitLean",
     "face": [
      [
       0,
@@ -1906,17 +1980,19 @@
     "headKeys": [
      [
       0,
-      0.8
+      0.86
      ],
      [
-      0.51,
+      0.47,
       1
      ],
      [
-      1.1533333333333287,
+      1.29,
       1
      ]
-    ]
+    ],
+    "delay": 0.11,
+    "softPair": false
    },
    {
     "t0": 37.8,
@@ -2444,7 +2520,7 @@
    },
    {
     "t0": 17.266666666666666,
-    "t1": 18.1,
+    "t1": 18.633333333333333,
     "at": [
      8,
      0
@@ -2456,7 +2532,7 @@
     "ground": "gitPlatform"
    },
    {
-    "t0": 18.1,
+    "t0": 18.633333333333333,
     "t1": 18.833333333333332,
     "at": [
      8,
@@ -2861,7 +2937,7 @@
      0
     ],
     "yaw": 0.79,
-    "move": "shy",
+    "move": "gitLean",
     "face": [
      [
       0,
@@ -2883,17 +2959,19 @@
     "headKeys": [
      [
       0,
-      0.8
+      0.86
      ],
      [
-      0.33,
+      0.47,
       1
      ],
      [
-      1.0533333333333343,
-      0.84
+      1.29,
+      1
      ]
     ],
+    "delay": 0.0,
+    "softPair": true,
     "ground": "gitPlatform"
    },
    {
@@ -3293,7 +3371,7 @@
    },
    {
     "t0": 17.266666666666666,
-    "t1": 18.1,
+    "t1": 18.633333333333333,
     "at": [
      9,
      0
@@ -3304,7 +3382,7 @@
     "cutPose": true
    },
    {
-    "t0": 18.1,
+    "t0": 18.633333333333333,
     "t1": 18.833333333333332,
     "at": [
      9,
@@ -3675,7 +3753,7 @@
      0
     ],
     "yaw": -0.79,
-    "move": "idle",
+    "move": "gitLean",
     "face": [
      [
       0,
@@ -3697,17 +3775,19 @@
     "headKeys": [
      [
       0,
-      0.8
+      0.86
      ],
      [
-      0.51,
+      0.47,
       1
      ],
      [
-      1.0533333333333343,
+      1.29,
       1
      ]
-    ]
+    ],
+    "delay": 0.11,
+    "softPair": true
    },
    {
     "t0": 39.03333333333333,
@@ -4850,7 +4930,7 @@
   },
   {
    "t0": 17.266666666666666,
-   "t1": 18.1,
+   "t1": 18.633333333333333,
    "zone": "city",
    "set": "black",
    "cam": {
@@ -4892,11 +4972,11 @@
    "sidePanel": false,
    "git": 10,
    "room": "lounge",
-   "intent": "show diff",
+   "intent": "YUL points from white to rose as SEOL follows",
    "typing": false
   },
   {
-   "t0": 18.1,
+   "t0": 18.633333333333333,
    "t1": 18.833333333333332,
    "zone": "city",
    "set": "black",
@@ -5501,7 +5581,7 @@
    "sidePanel": false,
    "git": 19,
    "room": "studio",
-   "intent": "one repo, four worktrees",
+   "intent": "one shared history fans out to four folders",
    "typing": false
   },
   {
@@ -5591,7 +5671,7 @@
    "sidePanel": true,
    "git": 20,
    "room": "studio",
-   "intent": "notice flash",
+   "intent": "recoil from flash",
    "typing": false
   },
   {
@@ -5636,7 +5716,7 @@
    "sidePanel": true,
    "git": 20,
    "room": "studio",
-   "intent": "revert, preserve original",
+   "intent": "palm covers flare, preserve original",
    "typing": false
   },
   {
@@ -5692,30 +5772,31 @@
    "cam": {
     "target": [
      0,
-     1.46,
+     1.56,
      0
     ],
-    "az": 8,
-    "el": 4,
-    "dist": 1.09,
-    "fov": 34,
+    "az": 9,
+    "el": 3,
+    "dist": 0.81,
+    "fov": 32,
     "rel": false,
     "to": {
-     "az": 2,
-     "dist": 0.9919000000000001
+     "az": -3,
+     "dist": 0.645
     },
     "p": {
      "target": [
       0,
-      1.24,
+      1.485,
       0
      ],
-     "az": 12,
-     "el": 6,
-     "dist": 2.14,
-     "fov": 48,
+     "az": 7,
+     "el": 3,
+     "dist": 1.32,
+     "fov": 45,
      "to": {
-      "dist": 2.08
+      "az": -3,
+      "dist": 1.12
      }
     }
    },
@@ -5739,30 +5820,31 @@
    "cam": {
     "target": [
      0,
-     1.46,
+     1.56,
      0
     ],
-    "az": -8,
-    "el": 4,
-    "dist": 1.09,
-    "fov": 34,
+    "az": -9,
+    "el": 3,
+    "dist": 0.81,
+    "fov": 32,
     "rel": false,
     "to": {
-     "az": -2,
-     "dist": 0.9919000000000001
+     "az": 3,
+     "dist": 0.645
     },
     "p": {
      "target": [
       0,
-      1.24,
+      1.485,
       0
      ],
-     "az": -12,
-     "el": 6,
-     "dist": 2.14,
-     "fov": 48,
+     "az": -7,
+     "el": 3,
+     "dist": 1.32,
+     "fov": 45,
      "to": {
-      "dist": 2.08
+      "az": 3,
+      "dist": 1.12
      }
     }
    },

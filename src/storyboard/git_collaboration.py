@@ -32,8 +32,8 @@ cuts=[
 (14.90,8,'face','Y','fetch, eyes lift'),
 (15.40,8,'pair','SY','held look'),
 (15.86,9,'pair','BH','lean by shared screen'),
-(17.28,10,'review','SY','show diff'),
-(18.1,10,'pair','SY','she holds his gaze'),
+(17.28,10,'review','SY','YUL points from white to rose as SEOL follows'),
+(18.63,10,'pair','SY','she holds his gaze'),
 (18.84,11,'bust','S','tint conflict'),
 (19.36,11,'bust','Y','stage rose and test'),
 (20.23,12,'group',all4,'rail reveal'),
@@ -45,10 +45,10 @@ cuts=[
 (26.62,17,'room',all4,'assign tasks'),
 (27.82,17,'face','B','accept the issue'),
 (28.42,18,'group',all4,'watch one screen, gasp at green, laugh'),
-(29.90,19,'split',all4,'one repo, four worktrees'),
+(29.90,19,'split',all4,'one shared history fans out to four folders'),
 (32.3,19,'bust','H','isolate fix'),
-(33.28,20,'face','Y','notice flash'),
-(34.22,20,'bust','S','revert, preserve original'),
+(33.28,20,'face','Y','recoil from flash'),
+(34.22,20,'bust','S','palm covers flare, preserve original'),
 (35.18,20,'face','B','warmth restored'),
 (36.46,21,'pair','SY','mutual challenge'),
 (37.80,21,'pair','BH','smile and return'),
@@ -98,6 +98,9 @@ for n,(a,num,kind,who,intent) in enumerate(cuts):
         d=5.7 if kind=='room' else 3.05
         camera=cam([0,1.32,0],az=sign*12,el=7,dist=d,fov=33,rel=False,to=dict(az=-sign*5,dist=d*.89),
                    p=dict(target=[0,1.05,0],dist=7.94 if kind=="room" else 5.49,az=3,el=9,fov=49,to=dict(az=-3,dist=7.6 if kind=="room" else 5.18)))
+    elif num==21 and pair:
+        camera=cam([0,1.56,0],az=sign*9,el=3,dist=.81,fov=32,rel=False,to=dict(az=-sign*3,dist=.645),
+                   p=dict(target=[0,1.485,0],az=sign*7,el=3,dist=1.32,fov=45,to=dict(az=-sign*3,dist=1.12)))
     elif pair:
         d=1.88 if kind=='review' else 1.09 if num in [8,10,21] else 1.63
         camera=cam([0,1.34 if 13<=num<=16 else 1.46,0],az=sign*8,el=4,dist=d,fov=34,rel=False,to=dict(az=sign*2,dist=d*.91),
@@ -145,10 +148,13 @@ for n,(a,num,kind,who,intent) in enumerate(cuts):
         elif pair and slot>=0:
             other=names[who[1-slot]]
             if kind=='review':
-                extras=dict(lookAt=[0,1.31,.48],headTo=[0,1.31,.48])
-                move='react' if slot else 'handTo'
-                if not slot: extras.update(side='L',target=[.027,1.24,.32],hs='point',keys=[[0,.2],[.4,1],[.8,.55]])
-                face='thoughtful'
+                extras=dict(lookAt=[-.09,1.30,.49],headTo=[-.09,1.30,.49],headAmt=.82)
+                move='handTo' if slot else 'idle'
+                if slot:
+                    extras.update(side='R',target=[-.053,1.35,.399],hs='point',keys=[[0,.35],[.28,1],[1.14,1],[1.33,.68]],
+                                  reviewDrop=[[0,0],[.76,0],[1.07,.061],[1.34,.061]],
+                                  headKeys=[[0,.67],[.54,.85],[.8,.73],[1.15,.96],[1.32,.61]])
+                face=[[0,'thoughtful'],[1.16,'curious' if slot else 'smile']]
             else:
                 soft=who=='BH'
                 extras=dict(look=other,headTo=other,headAmt=.98,headKeys=[[0,.22 if num in [9,13,14] else .8],[.33+.18*slot,1],[max(.6,z-a-.18),.84 if m=='B' else 1]])
@@ -156,6 +162,9 @@ for n,(a,num,kind,who,intent) in enumerate(cuts):
                       [.38+.15*slot,'tender' if slot else 'bashful' if soft else 'flirt'],
                       [.92,'smile' if slot else 'giggle' if soft else 'soft']]
                 move='shy' if m=='B' else 'idle'
+                if num==21:
+                    move='gitLean'
+                    extras.update(delay=.11*slot,softPair=soft,headKeys=[[0,.86],[.47,1],[1.29,1]])
                 if num in [9,13,14]:
                     move='gitOffer'
                     extras.update(offer=1 if not slot else -1,delay=slot*.16,softPair=soft)
@@ -171,6 +180,9 @@ for n,(a,num,kind,who,intent) in enumerate(cuts):
                 extras.update(target=[.15,1.21,.34],side='L',hs='point',keys=[[0,.25],[.39,1],[.74,.45]])
             face=[[0,'worried' if num in [11,20] else 'thoughtful' if num<21 else face],
                   [min(.46,(z-a)*.6),['flirt','proud','bright','warm'][i]]]
+        if slot>=0 and num==20 and m!='B':
+            move='gitRecoil' if m=='Y' else 'gitCover'
+            face=[[0,'thoughtful'],[.29,'surprised' if m=='Y' else 'worried'],[.89,'worried' if m=='Y' else 'soft']]
         seg=dict(t0=a,t1=z,at=pos,yaw=yaw,move=move,face=face,cutPose=True,**extras)
         if pair and m in 'SB' and who!='SB': seg['ground']='gitPlatform'
         board['choreo'][key].append(seg)
