@@ -5,6 +5,7 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { VRMLoaderPlugin, VRMUtils } from '@pixiv/three-vrm';
 import { rng } from './nn.js';
 import { FaceRig } from './face.js';
+import { setupSkirtSeat, applySkirtSeat } from './skirtSeat.js';
 
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const _q = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), _v = V(), _v2 = V(), _v3 = V();
@@ -126,6 +127,7 @@ export async function loadIdol(url, cfg) {
 export class Idol {
   constructor(vrm, cfg) {
     this.vrm = vrm;
+    this.skirtSeat = setupSkirtSeat(vrm); // seated skirt drape (skirtSeat.js); inactive unless a thigh lifts forward
     this.cfg = cfg;
     this.id = cfg.id;
     this.root = new THREE.Group();
@@ -333,6 +335,7 @@ export class Idol {
     }
     if (jumped && this.vrm.springBoneManager) { this.vrm.scene.updateMatrixWorld(true); this.vrm.springBoneManager.reset(); } // cut/teleport: no skirt whip
     this.vrm.update(dt);
+    applySkirtSeat(this.skirtSeat);
     this.face.update(pose.expr, swapped ? 1 : dt); // after vrm.update so the presets cannot overwrite the morphs
   }
 

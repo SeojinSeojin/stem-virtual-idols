@@ -45,9 +45,16 @@ YUL `v2_soft_a` is the hand-tuned pilot (`fit_yul_pilot.py`).
 **Checked (2026-12-18, fix 1):** stills of all 18 looks at 1080×1920 in standing, upper-body, arm-reach and seated poses; wrists
 and shoulders at 1:1. Production renderer: Backpropagation stills at 1080p with v2 outfits and changes on cuts. The QA line
 reports safety shorts on every female look tested (Q1).
-**Limitation (same as the older outfits):** when a member sits, VRoid skirts and dresses hang straight and the thighs pass
-through them. Use trouser looks for seated shots (HAEON/YUL any look; SEOL `v2_street_a`; BOMI `v2_street_b`). Run the Q1 scan
-(`--scan --debugShorts`) on any song that uses a skirt look, and check close-ups at 1:1 before release.
+**Seated skirts (2026-12-18): `src/web/src/skirtSeat.js`.** VRoid hangs the front/back skirt chains off the thighs, so a
+seated member's skirt used to swing up over the lap like a tray and the thighs passed through it. The renderer
+(`character.js`, after `vrm.update`) and the studio now drape skirts automatically once a thigh is lifted forward (blend from
+40° to 75°): the chain roots stay pinned at the waist, front chains lie on top of the thighs, back chains lie over the seat,
+and the hip-hung side panels swing slightly out and forward. Standing poses are pixel-identical with and without it (all 18 looks
+checked). Checked seated at 35° and 90° on every skirt and dress look: the long dresses (SEOL `v2_soft_a`/`v2_soft_b`, BOMI
+`v2_soft_a`) now sit over the lap; short skirts were already fine. Remaining: small skirt pieces can still sink into a seat prop,
+and the lace under-layer of SEOL `v2_soft_a` touches the thigh in close-ups. Chair/stool sitting is fine in skirts; kneeling,
+floor sitting and deep squats are not tested, so use a trouser look for those (HAEON/YUL any look; SEOL `v2_street_a`;
+BOMI `v2_street_b`). Run the Q1 scan (`--scan --debugShorts`) on any song that uses a skirt look, and check close-ups at 1:1.
 
 # Beauty refinement (current, 2026-12-09)
 

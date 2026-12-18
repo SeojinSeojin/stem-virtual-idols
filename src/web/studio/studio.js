@@ -5,6 +5,7 @@ import { VRMLoaderPlugin, VRMUtils } from '@pixiv/three-vrm';
 import { FaceRig, FACES } from '../src/face.js';
 
 import { addSafetyShorts } from '../src/character.js';
+import { setupSkirtSeat, applySkirtSeat, resetSkirtSeat } from '../src/skirtSeat.js';
 
 const S = { chars: [] };
 const D = THREE.MathUtils.degToRad;
@@ -157,8 +158,9 @@ async function scene(spec) {
     const [yw, pt] = c.look || [0, 0]; vrm.lookAt.yaw = yw; vrm.lookAt.pitch = pt;
   }
   // settle spring bones in the pose
-  for (const { vrm } of S.chars) { vrm.update(0); vrm.springBoneManager?.reset(); }
+  for (const { vrm } of S.chars) { resetSkirtSeat(vrm.scene.userData.skirtSeat); vrm.update(0); vrm.springBoneManager?.reset(); }
   for (let i = 0; i < (spec.settle ?? 90); i++) for (const { vrm } of S.chars) vrm.update(1 / 60);
+  if (!spec.noSkirtSeat) for (const { vrm } of S.chars) applySkirtSeat(vrm.scene.userData.skirtSeat ??= setupSkirtSeat(vrm));
   for (const { vrm } of S.chars) { const rig = vrm.scene.userData.face; if (rig && rig.last) for (const { mesh, idx } of rig.binds) { const inf = mesh.morphTargetInfluences; for (const i of Object.values(idx)) inf[i] = 0; for (const [suf, v] of Object.entries(rig.last)) if (idx[suf] !== undefined) inf[idx[suf]] = v; } }
   frame(spec.cam || {});
   S.r.render(S.sc, S.cam);

@@ -62,6 +62,11 @@ Evidence paths are under `output/01-backpropagation/` and `output/02-attention/`
 - `armLimited` counts are high (the limiter actively clamps). Poses are clamped, not authored to be in range.
 
 ## Evidence log
+### Seated skirt drape (2026-12-18)
+- New `src/web/src/skirtSeat.js`, applied after `vrm.update` in the renderer (`character.js`) and in the studio preview. While a thigh is lifted forward (blend 40°→75°), it pins the thigh-hung skirt chain roots at the waist, lays the front chains on top of the thighs, lies the back chains over the seat and swings the side panels slightly out and forward. three-vrm turns matrixAutoUpdate off on spring joints, so the module calls updateMatrix() itself.
+- Verified by inspecting frames: studio stills of all 18 v2 looks. Standing front poses are pixel-identical with and without the drape (AE 0 on all 18). Seated at 35° and 90°, the long dresses (SEOL soft_a/soft_b, BOMI soft_a) now sit over the lap instead of floating like a tray with the thighs through them; short skirts and trousers are unchanged. Backpropagation production stills (20/60/90/130 s) render normally.
+- Not verified: kneeling, floor sitting and deep squats in skirts; a full-song Q1 scan of a song with seated skirt shots. Known remainders: skirt edges can sink into a seat prop, and SEOL soft_a's lace under-layer touches the thigh in close-ups.
+- Studio poses also had backward knees on VRM0 rigs in step/kick/walk/squat (fixed, 29715f3).
 ### Wardrobe v2 fix 1 (2026-12-18)
 - Fixed the known issues from the first build. Restored female skin faces (the approved SEOL/BOMI rigs had them cut under their old costumes) and fixed their winding. Added a cleaned SEOL body texture (her old costume was painted on and cut out). Coverage is now alpha-aware and leaves forearms, hands and small floating bands alone. Clearance is shared across layers. Safety shorts are dropped under tight trousers (this was the "pattern" on BOMI street_b). Release `wardrobe-v2-fix1-20261218`.
 - V (stills, 1:1 crops): 18 looks standing, upper body, arm reach and seated; Backpropagation production stills at 1080p, QA shows safety shorts on all six female looks tested. Remaining: skirts clip the thighs when seated (pre-existing VRoid limitation, also in the older outfits); full-song Q1 scans not run.
