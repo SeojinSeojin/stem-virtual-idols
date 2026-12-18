@@ -67,7 +67,7 @@ Intervals are inclusive at entry and exclusive at exit. Camera columns show init
 |30|17|799–835|26.633–27.833|13|studio|yul, seol, bomi, haeon|assign tasks|room · 5.70 m · 33°|room · 7.94 m · 49°|
 |31|17|835–853|27.833–28.433|13|studio|bomi|accept the issue|face · 0.89 m · 31°|face · 1.09 m · 43°|
 |32|18|853–897|28.433–29.900|13|studio|yul, seol, bomi, haeon|watch one screen, gasp at green, laugh|group · 1.93 m · 33°|group · 3.48 m · 48°|
-|33|19|897–969|29.900–32.300|14|studio|yul, seol, bomi, haeon|one shared history fans out to four folders|2×2|2×2 compact|
+|33|19|897–969|29.900–32.300|14|studio|yul, seol, bomi, haeon|four desks fan out from Repository then cut to individual faces|2×2|2×2 compact|
 |34|19|969–998|32.300–33.267|14|studio|haeon|isolate fix|bust · 1.49 m · 31°|bust · 1.82 m · 43°|
 |35|20|998–1027|33.267–34.233|15|studio|yul|recoil from flash|face · 0.89 m · 31°|face · 1.09 m · 43°|
 |36|20|1027–1055|34.233–35.167|15|studio|seol|palm covers flare, preserve original|bust · 1.49 m · 31°|bust · 1.82 m · 43°|

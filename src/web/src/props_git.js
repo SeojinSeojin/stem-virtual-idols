@@ -274,10 +274,21 @@ export function gitSplit(S,shot,t,draw) {
       const tick=(Math.floor((t-shot.t0)*(13+i))+i*7)%28;
       if(S.gitRoom)S.gitRoom['cursor'+i].position.set(.12-.013*(tick%14),tick<14?.016:-.037,0);
       const sign=i%2?1:-1;
-      const focus=stationPosition(i).add(new T.Vector3(0,i<2?.23:.33,.25));
-      S.camera.position.copy(focus).add(new T.Vector3(sign*(port?1.33:1.39),.43,.29));
+      // Cascade into four close angles. Stay in front of the monitor plane.
+      const dt=t-shot.t0;
+      const punch=dt-.61-i*.18;
+      const focus=stationPosition(i).add(new T.Vector3(0,i<2?.23:.33,.20));
+      if(punch<0){
+        S.camera.position.copy(focus).add(new T.Vector3(sign*(port?1.21:1.24),.40,.65));
+        S.camera.fov=port?46:44;
+      }else{
+        focus.copy(a);
+        focus.y+=i<2?.001:.061;
+        const push=Math.min(1,punch/1.1);
+        S.camera.position.copy(focus).add(new T.Vector3(sign*(.35-.13*push),i<2?.089:.045,.608-.057*push));
+        S.camera.fov=port?45:34;
+      }
       S.camera.lookAt(focus);
-      S.camera.fov=port?43:42;
     }else{
       a.y+=.04;
       S.camera.position.copy(a).add(new T.Vector3((i%2?.12:-.12),.04,.82+.04*Math.cos(t*3+i)));

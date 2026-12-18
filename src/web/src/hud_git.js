@@ -264,7 +264,7 @@ export function gitHUD(S,shot,t){
       ['dev','demo','lights','fix'].forEach((dir,i)=>{
         const ref=S.git.worktrees[dir];
         const dx=i%2?1:-1,dy=i<2?-1:1;
-        const a=x+dx*(port?149:267),h=b+dy*(port?23:16);
+        const a=x+dx*(port?161:267),h=b+dy*(port?23:16);
         const start=shot.t0+.18+.09*i,v=u(start,start+.56);
         rail(x,b,x+(a-x)*v,b+(h-b)*v,i%2?pink:ice,4);
         if(v<1){gem(x+(a-x)*v,b+(h-b)*v,white,6);return;}

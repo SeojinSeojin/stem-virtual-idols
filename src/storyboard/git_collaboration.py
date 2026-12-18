@@ -45,7 +45,7 @@ cuts=[
 (26.62,17,'room',all4,'assign tasks'),
 (27.82,17,'face','B','accept the issue'),
 (28.42,18,'group',all4,'watch one screen, gasp at green, laugh'),
-(29.90,19,'split',all4,'one shared history fans out to four folders'),
+(29.90,19,'split',all4,'four desks fan out from Repository then cut to individual faces'),
 (32.3,19,'bust','H','isolate fix'),
 (33.28,20,'face','Y','recoil from flash'),
 (34.22,20,'bust','S','palm covers flare, preserve original'),
