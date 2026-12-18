@@ -45,7 +45,13 @@
         "stage_dress": "assets/characters/seol/outfits/stage_dress.vrm",
         "cyber_suit": "assets/characters/seol/outfits/cyber_suit.vrm",
         "academy": "assets/characters/seol/outfits/academy.vrm",
-        "casual": "assets/characters/seol/outfits/casual.vrm"
+        "casual": "assets/characters/seol/outfits/casual.vrm",
+        "v2_academy_a": "assets/characters/seol/outfits/v2_academy_a.vrm",
+        "v2_academy_b": "assets/characters/seol/outfits/v2_academy_b.vrm",
+        "v2_soft_a": "assets/characters/seol/outfits/v2_soft_a.vrm",
+        "v2_soft_b": "assets/characters/seol/outfits/v2_soft_b.vrm",
+        "v2_street_a": "assets/characters/seol/outfits/v2_street_a.vrm",
+        "v2_street_b": "assets/characters/seol/outfits/v2_street_b.vrm"
       }
     },
     "bomi": {
@@ -61,7 +67,10 @@
         "cyber_suit": "assets/characters/bomi/outfits/cyber_suit.vrm",
         "academy": "assets/characters/bomi/outfits/academy.vrm",
         "casual": "assets/characters/bomi/outfits/casual.vrm",
-        "champagne_diva": "assets/characters/bomi/outfits/champagne_diva.vrm"
+        "champagne_diva": "assets/characters/bomi/outfits/champagne_diva.vrm",
+        "v2_academy_b": "assets/characters/bomi/outfits/v2_academy_b.vrm",
+        "v2_soft_a": "assets/characters/bomi/outfits/v2_soft_a.vrm",
+        "v2_street_b": "assets/characters/bomi/outfits/v2_street_b.vrm"
       }
     },
     "haeon": {
@@ -75,7 +84,11 @@
       "outfits": {
         "stage": "assets/characters/haeon/outfits/stage.vrm",
         "academy": "assets/characters/haeon/outfits/academy.vrm",
-        "casual": "assets/characters/haeon/outfits/casual.vrm"
+        "casual": "assets/characters/haeon/outfits/casual.vrm",
+        "v2_academy_a": "assets/characters/haeon/outfits/v2_academy_a.vrm",
+        "v2_academy_b": "assets/characters/haeon/outfits/v2_academy_b.vrm",
+        "v2_soft_a": "assets/characters/haeon/outfits/v2_soft_a.vrm",
+        "v2_street_a": "assets/characters/haeon/outfits/v2_street_a.vrm"
       }
     },
     "yul": {
@@ -89,7 +102,12 @@
       "outfits": {
         "stage": "assets/characters/yul/outfits/stage.vrm",
         "academy": "assets/characters/yul/outfits/academy.vrm",
-        "casual": "assets/characters/yul/outfits/casual.vrm"
+        "casual": "assets/characters/yul/outfits/casual.vrm",
+        "v2_academy_a": "assets/characters/yul/outfits/v2_academy_a.vrm",
+        "v2_academy_b": "assets/characters/yul/outfits/v2_academy_b.vrm",
+        "v2_soft_a": "assets/characters/yul/outfits/v2_soft_a.vrm",
+        "v2_soft_b": "assets/characters/yul/outfits/v2_soft_b.vrm",
+        "v2_street_a": "assets/characters/yul/outfits/v2_street_a.vrm"
       }
     }
   },

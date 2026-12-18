@@ -1,3 +1,43 @@
+# Wardrobe v2 collections (current, owner-approved 2026-12-18)
+
+Three outfit collections from official VRoid Studio 2.5.0 presets, picked by the owner and fitted onto the approved
+SEOL, BOMI, HAEON (final v2) and YUL rigs. **Music agents: use these for new songs.** The older outfits below
+(`stage_dress`, `cyber_suit`, `academy`, `casual`, `stage`) still work and stay pinned in frozen productions.
+
+| Collection | SEOL | BOMI | HAEON | YUL |
+|---|---|---|---|---|
+| **Soft Romance** (pastel, romantic) | `v2_soft_a` lace-collar pastel dress, `v2_soft_b` black dress with a white collar | `v2_soft_a` pink off-shoulder dress | `v2_soft_a` beige trench coat, black turtleneck, olive trousers | `v2_soft_a` tailored suit (pilot), `v2_soft_b` black tuxedo |
+| **Street Beat** (energetic, sporty) | `v2_street_a` black and ice-blue crop top with split trousers, `v2_street_b` ice-blue techwear with a belted mini skirt | `v2_street_b` cropped peach jacket, white trousers, white sneakers | `v2_street_a` navy shirt, check trousers, white sneakers | `v2_street_a` black tactical suit |
+| **Academy** (school uniform) | `v2_academy_a` navy blazer with a plaid skirt, `v2_academy_b` navy sailor uniform | `v2_academy_b` beige blazer with a pleated skirt | `v2_academy_a` beige blazer, tie and check trousers, `v2_academy_b` shirt with tie and belt | `v2_academy_a` grey cardigan with a tie, `v2_academy_b` black stand-collar uniform with gold buttons |
+
+Pick one collection per scene so the group reads as a set (for example Academy for classroom scenes, Street Beat for
+drops, Soft Romance for ballads or endings). In `songs/<id>/cast.json`, outfits can differ per member:
+
+```json
+"wardrobe": {"default": {"bomi": "v2_academy_b", "seol": "v2_academy_a", "haeon": "v2_academy_a", "yul": "v2_academy_b"},
+             "changes": [{"t": 45.45, "outfit": {"bomi": "v2_street_b", "seol": "v2_street_b", "haeon": "v2_street_a", "yul": "v2_street_a"}}]}
+```
+
+Changes must land on a shot cut; the renderer enforces it. Each key is listed under the member's `outfits` in
+`assets/cast.json`.
+
+**Get the files.** The models are not in Git (VRoid exports, Redistribution Prohibited). `scripts/restore_release.sh`
+restores them from the private release `wardrobe-v2-20261218` (`wardrobe-v2-collections-20261218.tar`, sha256 in
+`scripts/release_manifest.tsv`); `scripts/checksums.sh verify` checks them.
+
+**How they were made.** `tools/idolforge/fit_wardrobe.py` (≈ 2 s per look) takes the export of each preset
+(`docs/WARDROBE_V2_PRESETS.tsv`: Whole Sets row/column and export sha256) and transplants every `_CLOTH` primitive onto
+the member: an RBF over J_Bip landmarks, cloth clearance ≥ 4 mm over the member's skin, the member's skin hidden
+only under that look's cloth (its own mask), skirt and coat spring chains copied, and the face, hair, eyes, morphs
+and textures verified byte-identical. YUL `v2_soft_a` is the hand-tuned pilot (`fit_yul_pilot.py`).
+
+**Checked:** front stills of all 18 looks (owner reviewed and approved the set, 2026-12-18), and production-renderer stills
+in Backpropagation with outfit changes; the QA line reports safety shorts on all six female looks tested (Q1).
+**Known issues (not fixed yet):** a thin dark ring or gap at some wrist cuffs; on a few dresses some upper-arm or
+ankle skin is hidden (BOMI `v2_soft_a`, SEOL `v2_soft_a`/`v2_soft_b`); the pattern on BOMI `v2_street_b`'s white trousers looks
+wrong. Sitting, big arm raises and low camera angles are untested on these looks. Check close-ups at 1:1 before release, and run the Q1 scan
+(`--scan --debugShorts`) on any song that uses a skirt look.
+
 # Beauty refinement (current, 2026-12-09)
 
 BOMI’s V4 look with HairSet 023 and the YUL look from PR #4 remain approved.

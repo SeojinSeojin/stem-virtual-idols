@@ -62,6 +62,10 @@ Evidence paths are under `output/01-backpropagation/` and `output/02-attention/`
 - `armLimited` counts are high (the limiter actively clamps). Poses are clamped, not authored to be in range.
 
 ## Evidence log
+### Wardrobe v2 collections merged to production (2026-12-18, owner-approved)
+- 18 looks from three collections (Soft Romance, Street Beat, Academy) exported from official VRoid 2.5.0 presets, fitted with `tools/idolforge/fit_wardrobe.py`, installed as `assets/characters/<m>/outfits/v2_*.vrm`, registered in `assets/cast.json`, checksummed, and backed up to the private release `wardrobe-v2-20261218` (restore verified on this server).
+- V (stills): front sheet of all 18 looks (owner: "awesome", approved); Backpropagation stills at 20/33/60/90/130/150 s with v2 outfits and changes on cuts render cleanly; QA reports safety shorts on all six female looks tested.
+- I: sitting, wide arm raises, low angles, full-song Q1 scans. Known issues: dark ring or gap at some wrist cuffs, missing upper-arm or ankle skin on BOMI soft_a and SEOL soft_a/b, wrong pattern on BOMI street_b trousers. See docs/CHARACTERS.md "Wardrobe v2 collections".
 ### HAEON redesign v2 promoted to production (2026-12-17, owner-confirmed)
 - `experiments/group_refine/finalize_group.py --only haeon` now builds HAEON through `experiments/haeon_v2/build.py` candidate `V2` (HairSet 015 donor pinned as `assets/sources/haeon_hair_vroid015.vrm`). Run on the pre-final inputs: model.vrm + stage/casual/academy are "final"; `assets/checksums.sha256` updated; core archive `haeon-final-production-20261217.tar` (release haeon-redesign-v2-20261217, download re-verified).
 - V (stills/clip): MV lighting stills in `00-reinforcementlearning-boys` (40.5-46.8 s, incl. the 43.5 s close-up at 1:1: clean hair edges, iris reads pink under purple light) and `00-reinforcementlearning` (3-47.5 s); 6 s clip `00-reinforcementlearning` 40-46 s at 960x540 sampled frame by frame: hair moves with the head, no breakup or clipping. QA line: camClamped 0, armLimited 0.

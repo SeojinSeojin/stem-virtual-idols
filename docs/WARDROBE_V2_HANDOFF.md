@@ -5,6 +5,13 @@ The full brief ("STEM POP — Complete Virtual Idol Wardrobe Expansion") covers 
 HAEON, YUL). Collection IDs: `academy_v2`, `soft_romance`, `street_beat`, `prism`, `midnight`, `daydream`, `stem_lab`,
 `gala`. Phase 1 is Soft Romance, Street Beat and Academy.
 
+## Status 2026-12-18: merged to main
+
+The owner approved all 18 fitted looks and asked to merge them to main for music agents. Usage, keys and known issues are in
+docs/CHARACTERS.md under "Wardrobe v2 collections". Next: fix the wrist rings and the dress arm and ankle gaps in `fit_wardrobe.py`,
+test sitting and arm raises, then re-fit, re-checksum and re-upload (new release tag; do not overwrite the old one).
+The text below is the history before the merge.
+
 ## Resume here — first fitting awaiting owner review
 
 The 12 decisions are backed up in commit `cc1118a`. They select 18 outfits,
