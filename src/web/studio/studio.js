@@ -87,8 +87,15 @@ function applyPose(vrm, pose) {
   if (pose === 'sit') { // seated on a stool (use c.y = -seat drop and c.seat = true for the prop)
     // Forward bends (x) flip with the mirrored VRM0 rig too; without m the thighs swung back behind the stool.
     e('leftUpperLeg', -86 * m, 4, 6 * m); e('rightUpperLeg', -86 * m, -4, -6 * m); e('leftLowerLeg', 88 * m, 0, 0); e('rightLowerLeg', 88 * m, 0, 0);
-    e('leftFoot', 0, 0, 0); e('rightFoot', 0, 0, 0); e('spine', 4 * m, 0, 0);
-    e('leftUpperArm', 26, 0, -66 * m); e('rightUpperArm', 26, 0, 66 * m); e('leftLowerArm', 0, -50 * m, 0); e('rightLowerArm', 0, 50 * m, 0);
+    e('leftFoot', 0, 0, 0); e('rightFoot', 0, 0, 0);
+    // Slight forward lean; upper arms near vertical, elbows bent, palms resting on the thighs.
+    // Tuned on VRM0 (YUL pilot, 2026-12-18). The old arm values bent the elbows backward.
+    // The forearm bends first, then twists about its own axis (YXZ); with XYZ the twist swung the hands together.
+    // The mirrored VRM0 frame negates x and z only, so VRM1 gets (-x, y, -z). VRM1 not yet checked in renders.
+    const r = (n, x, y, z, order) => { const o = b(n); if (o) o.rotation.set(D(x), D(y), D(z), order || 'XYZ'); };
+    e('spine', 14 * m, 0, 0);
+    e('leftUpperArm', -15 * m, 0, -88 * m); e('rightUpperArm', -15 * m, 0, 88 * m);
+    r('leftLowerArm', 75 * m, -58, 0, 'YXZ'); r('rightLowerArm', 75 * m, 58, 0, 'YXZ');
   }
   if (pose === 'reachL' || pose === 'reachR') { // partner hand-hold: one arm out and down toward the partner
     const L = pose === 'reachL';
@@ -128,6 +135,8 @@ async function scene(spec) {
     if (vrm.scene.userData.baseYaw === undefined) vrm.scene.userData.baseYaw = vrm.scene.rotation.y;
     vrm.scene.position.set(c.x || 0, c.y || 0, c.z || 0); vrm.scene.rotation.y = vrm.scene.userData.baseYaw + D(c.yaw || 0);
     applyPose(vrm, c.pose || 'stand'); setExpr(vrm, c);
+    // c.bones = {boneName: [x, y, z] degrees}: inspection overrides after the named pose (raw, unmirrored)
+    for (const [n, [x, y, z, order]] of Object.entries(c.bones || {})) vrm.humanoid.getNormalizedBoneNode(n)?.rotation.set(D(x), D(y), D(z), order || 'XYZ');
     // c.hideHair: identity check with the hair hidden (hair / groom meshes only; the painted scalp stays)
     vrm.scene.traverse((o) => { if (o.isMesh && /Hair|Groom/i.test(o.name + ' ' + (o.parent?.name || '')) && !/HairBack/.test(o.material?.name || '')) o.visible = !c.hideHair; });
     S.sc.add(vrm.scene); S.chars.push({ vrm, c });

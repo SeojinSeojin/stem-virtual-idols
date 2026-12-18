@@ -291,4 +291,10 @@ mirror forward (x) bends for VRM0 rigs, so the thighs swung back behind the stoo
 The approved base showed the same fault. Fixed in `src/web/studio/studio.js`
 (preview only; the production renderer is unchanged). Re-inspected the seated
 front, 3/4 and side views, plus the waist and knees at 1:1: no clipping.
+The owner then flagged the arms. The old sit-arm angles bent the elbows backward, and the
+forearm twist in XYZ order swung both hands together, so the thumbs went through
+the sleeves. New sit arms: a slight forward lean, near-vertical upper arms, and YXZ
+forearms with the palms resting on the thighs. Checked at 3/4, side, front and
+back-3/4, with hands and sleeves at 1:1. VRM1 mirroring follows the axis math
+but has not been checked in renders. `c.bones` adds per-bone inspection overrides.
 Approval is still pending.
