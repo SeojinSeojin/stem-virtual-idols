@@ -22,27 +22,28 @@ function studio(S) {
   }
   const sky=group('sky'),dev=group('studio'),pr=group('lounge'),stage=group('stage');
   // Stable window lights with three depth layers.
-  panel(sky,0,2,-5,22,9,c=>{
+  const skyline=panel(sky,0,2,-5,22,9,c=>{
     const grad=c.createLinearGradient(0,0,0,440);
-    grad.addColorStop(0,'#060723');grad.addColorStop(.55,'#241b56');grad.addColorStop(1,'#bb537e');
+    grad.addColorStop(0,'#010101');grad.addColorStop(.55,'#030303');grad.addColorStop(1,'#191817');
     c.fillStyle=grad;c.fillRect(0,0,1024,512);
     let seed=31; const rand=()=>((seed=48271*seed%2147483647)/2147483647);
     for(let layer=0;layer<3;layer++) for(let x=0;x<1024;){
       const w=12+~~(rand()*37),y=130+layer*61+rand()*150;
-      c.fillStyle=['#3c316c','#231f48','#101532'][layer];c.fillRect(x,y,w,512);
-      c.fillStyle=rand()>.5?'#fcafae':'#78bcff';c.fillRect(x,y,w,1);
-      for(let v=y+4;v<512;v+=6)for(let u=x+2;u<x+w-3;u+=5)if(rand()>.56)c.fillRect(u,v,2,2);
+      c.fillStyle=[['#474846','#464039','#41454a'],['#343536','#362d23','#283034'],['#14171a','#201e1b','#101012']][layer][~~(3*rand())];c.fillRect(x,y,w,512);
+      c.fillStyle=['#f2cb91','#c5c6c0','#ba956b','#ffe9cb'][~~(4*rand())];c.fillRect(x,y,w,1);
+      for(let v=y+4;v<512;v+=6)for(let u=x+2;u<x+w-3;u+=5)if(rand()>.68)c.fillRect(u,v,2,2);
       x+=w+rand()*6;
     }
   });
+  skyline.material.fog=false;
   for(let i=-6;i<=6;i++){
-    box(sky,i*1.24,2,-3.5,.056,6,.1,0x272339);
-    box(sky,i*1.24+.035,2,-3.43,.009,6,.01,'#a097ee');
+    box(sky,i*1.24,2,-3.5,.056,6,.1,0x191919);
+    box(sky,i*1.24+.035,2,-3.43,.009,6,.01,'#928775');
   }
-  box(sky,0,-.04,0,15,.075,10,'#16142e');
+  box(sky,0,-.04,0,15,.075,10,'#131414');
   const seat=(g,x,z)=>{
-    box(g,x,.48,z,.5,.115,.44,0x41304d,.05);
-    box(g,x,.78,z-.2,.5,.66,.11,0x342636,.05);
+    box(g,x,.48,z,.5,.115,.44,0x33302b,.05);
+    box(g,x,.78,z-.2,.5,.66,.11,0x282726,.05);
     mesh(g,new T.CylinderGeometry(.032,.05,.44),x,.22,z,0x665f7c);
     box(g,x,.05,z,.45,.04,.38,0x262646,.02);
   };
@@ -61,14 +62,14 @@ function studio(S) {
   for(let i=0;i<4;i++){
     const x=(i-1.5)*1.09;
     box(dev,x,.86,-1.32,1.03,.065,.58,0x2e324a,.019);
-    box(dev,x,.86,-1.025,1.01,.009,.01,'#9fdfff');
+    box(dev,x,.86,-1.025,1.01,.009,.01,'#d9c59a');
     for(const j of [-1,1])box(dev,x+.4*j,.42,-1.4,.04,.84,.33,0x383454);
     monitor(dev,x,1.14,-1.48,i);seat(dev,x+.15,-1.99);
     box(dev,x,.91,-1.16,.47,.025,.135,0x141428);
-    for(let j=-7;j<=7;j++)box(dev,x+j*.028,.926,-1.16,.023,.008,.104,'#646396');
+    for(let j=-7;j<=7;j++)box(dev,x+j*.028,.926,-1.16,.023,.008,.104,'#696a6c');
   }
-  box(pr,0,.55,-1.87,4.6,.44,.88,0x5a243f,.13);
-  box(pr,0,1,-2.18,4.6,.88,.28,0x743653,.12);
+  box(pr,0,.55,-1.87,4.6,.44,.88,0x48392e,.13);
+  box(pr,0,1,-2.18,4.6,.88,.28,0x56463a,.12);
   for(const x of [-1.5,1.5]){
     for(let j=-7;j<=7;j++)box(pr,x+j*.053,1.6,-1.96,.024,3.4,.04,0x895046);
     mesh(pr,new T.SphereGeometry(.15,20,12),x,1.89,-1.1,'#ffceb0');
@@ -93,11 +94,15 @@ function studio(S) {
     box(desk,.012+col*.032,-.008,.405+row*.036,.029,.016,.031,row===-2?0x724e90:0x5f637d,.003);
   const mouse=group('mouse',desk);
   box(desk,-.119,-.026,.41,.196,.004,.23,0x171737,.002);
-  box(desk,-.11,-.017,.379,.091,.014,.14,0x171531,.007);
-  box(desk,-.11,-.01,.379,.089,.003,.137,'#72eaff',.001);
-  box(desk,-.11,-.004,.354,.088,.025,.088,0x716693,.012);
-  for(const i of [-1,1])box(i>0?mouse:desk,-.11+i*.022,-.003,.419,.042,.02,.061,0xcfdafe,.009);
-  box(desk,-.11,.005,.411,.007,.011,.023,0x191632,.003);
+  box(desk,-.11,-.012,.36,.091,.024,.14,0x171531,.007);
+  box(desk,-.11,0,.36,.089,.003,.137,'#72eaff',.001);
+  box(desk,-.11,.006,.335,.088,.025,.088,0x716693,.012);
+  for(const i of [-1,1])box(i>0?mouse:desk,-.11+i*.022,.007,.4,.042,.02,.061,0xcfdafe,.009);
+  box(desk,-.11,.015,.392,.007,.011,.023,0x191632,.003);
+  const shared=group('shared');
+  box(shared,0,1.085,.74,.73,.44,.035,0x202021,.015);
+  box(shared,0,1.305,.74,.70,.004,.036,'#e9ce9f');
+  box(shared,0,.82,.76,.064,.2,.04,0x555555);
   const tabletop=group('tables');
   for(let i=0;i<4;i++){
     const clone=desk.clone();clone.position.set((i-1.5)*1.07,.975,.08);tabletop.add(clone);
@@ -153,11 +158,12 @@ export function gitSet(S,shot,t) {
   const g=S.gitRoom ||=studio(S);
   for(const room of ['stage','lounge','studio'])g[room].visible=room===shot.room;
   g.plinth.visible=shot.members.length===2 && shot.members.includes('yul')!==shot.members.includes('haeon') && shot.kind!=='split';
+  g.shared.visible=shot.git===18;
   g.tables.visible=shot.kind==='room';
   g.desk.visible=shot.typing;
   if(shot.typing){
     const id=shot.members[0];
-    g.desk.position.y={seol:1.036,bomi:1.017,yul:1.158}[id];
+    g.desk.position.y={seol:1.036,bomi:1.017,yul:1.177}[id];
     g.desk.position.z={seol:-.012,bomi:-.019,yul:.042}[id];
     g.desk.position.x=id==='yul'?-.005:.023;
     const press=S.idols[id].choreo.segs.find(s=>s.move==='gitType').press;

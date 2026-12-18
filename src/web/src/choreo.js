@@ -979,6 +979,13 @@ const duetMoves = {
 };
 
 export const MOVES = {
+  gitGasp(c) {
+    const dt=c.lt-c.seg.hit;
+    const pop=smooth(dt/.14)*(1-smooth((dt-.17)/.24));
+    return P({spine:[.105-.23*pop,0,0],head:[.06-.16*pop,0,.03*pop],
+      hl:[.18,-.68+.26*pop,.49],hr:[-.18,-.68+.26*pop,.49],
+      pl:POLE.down,pr:M(POLE.down),hsL:HS.soft,hsR:HS.soft});
+  },
   gitType(c) {
     const k = Math.max(...c.seg.press.map(t=>Math.exp(-(((t-c.t)/.074)**2))));
     const tap = .5+.5*Math.cos(26*c.t);

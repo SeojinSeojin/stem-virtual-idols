@@ -763,27 +763,40 @@
    },
    {
     "t0": 28.433333333333334,
-    "t1": 29.366666666666667,
-    "at": [
-     6,
-     0
-    ],
-    "yaw": 0,
-    "move": "idle",
-    "face": "cool",
-    "cutPose": true
-   },
-   {
-    "t0": 29.366666666666667,
     "t1": 29.9,
     "at": [
-     6,
-     0
+     -0.211,
+     0.09
     ],
-    "yaw": 0,
-    "move": "idle",
-    "face": "cool",
-    "cutPose": true
+    "yaw": 0.15192,
+    "move": "gitGasp",
+    "face": [
+     [
+      0,
+      "thoughtful"
+     ],
+     [
+      1.155,
+      "surprised"
+     ],
+     [
+      1.415,
+      "smile"
+     ]
+    ],
+    "cutPose": true,
+    "lookAt": [
+     0,
+     1.32,
+     0.74
+    ],
+    "headTo": [
+     0,
+     1.32,
+     0.74
+    ],
+    "headAmt": 0.83,
+    "hit": 0.985
    },
    {
     "t0": 29.9,
@@ -806,7 +819,7 @@
     ],
     "cutPose": true,
     "headTo": [
-     0.3,
+     -0.3,
      1.25,
      0.7
     ],
@@ -866,7 +879,7 @@
     ],
     "cutPose": true,
     "headTo": [
-     -0.3,
+     0.3,
      1.25,
      0.7
     ],
@@ -1720,51 +1733,40 @@
    },
    {
     "t0": 28.433333333333334,
-    "t1": 29.366666666666667,
+    "t1": 29.9,
     "at": [
-     0,
-     0
+     -0.62,
+     -0.18
     ],
-    "yaw": 0,
-    "move": "react",
+    "yaw": 0.44639999999999996,
+    "move": "gitGasp",
     "face": [
      [
       0,
       "thoughtful"
      ],
      [
-      0.46,
-      "proud"
+      1.1849999999999998,
+      "surprised"
+     ],
+     [
+      1.4449999999999998,
+      "bright"
      ]
     ],
     "cutPose": true,
+    "lookAt": [
+     0,
+     1.32,
+     0.74
+    ],
     "headTo": [
-     0.3,
-     1.25,
-     0.7
+     0,
+     1.32,
+     0.74
     ],
-    "headKeys": [
-     [
-      0,
-      0.94
-     ],
-     [
-      0.65,
-      0.08
-     ]
-    ]
-   },
-   {
-    "t0": 29.366666666666667,
-    "t1": 29.9,
-    "at": [
-     7,
-     0
-    ],
-    "yaw": 0,
-    "move": "idle",
-    "face": "playful",
-    "cutPose": true
+    "headAmt": 0.83,
+    "hit": 1.015
    },
    {
     "t0": 29.9,
@@ -1787,7 +1789,7 @@
     ],
     "cutPose": true,
     "headTo": [
-     0.3,
+     -0.3,
      1.25,
      0.7
     ],
@@ -1835,7 +1837,7 @@
     ],
     "cutPose": true,
     "headTo": [
-     0.3,
+     -0.3,
      1.25,
      0.7
     ],
@@ -2695,27 +2697,40 @@
    },
    {
     "t0": 28.433333333333334,
-    "t1": 29.366666666666667,
-    "at": [
-     8,
-     0
-    ],
-    "yaw": 0,
-    "move": "idle",
-    "face": "warm",
-    "cutPose": true
-   },
-   {
-    "t0": 29.366666666666667,
     "t1": 29.9,
     "at": [
-     8,
-     0
+     0.211,
+     0.09
     ],
-    "yaw": 0,
-    "move": "idle",
-    "face": "warm",
-    "cutPose": true
+    "yaw": -0.15192,
+    "move": "gitGasp",
+    "face": [
+     [
+      0,
+      "thoughtful"
+     ],
+     [
+      1.1099999999999999,
+      "surprised"
+     ],
+     [
+      1.3699999999999999,
+      "giggle"
+     ]
+    ],
+    "cutPose": true,
+    "lookAt": [
+     0,
+     1.32,
+     0.74
+    ],
+    "headTo": [
+     0,
+     1.32,
+     0.74
+    ],
+    "headAmt": 0.83,
+    "hit": 0.94
    },
    {
     "t0": 29.9,
@@ -2738,7 +2753,7 @@
     ],
     "cutPose": true,
     "headTo": [
-     0.3,
+     -0.3,
      1.25,
      0.7
     ],
@@ -2810,7 +2825,7 @@
     ],
     "cutPose": true,
     "headTo": [
-     0.3,
+     -0.3,
      1.25,
      0.7
     ],
@@ -3497,51 +3512,40 @@
    },
    {
     "t0": 28.433333333333334,
-    "t1": 29.366666666666667,
-    "at": [
-     9,
-     0
-    ],
-    "yaw": 0,
-    "move": "idle",
-    "face": "soft",
-    "cutPose": true
-   },
-   {
-    "t0": 29.366666666666667,
     "t1": 29.9,
     "at": [
-     0,
-     0
+     0.62,
+     -0.18
     ],
-    "yaw": 0,
-    "move": "idle",
+    "yaw": -0.44639999999999996,
+    "move": "gitGasp",
     "face": [
      [
       0,
       "thoughtful"
      ],
      [
-      0.31999999999999884,
+      1.14,
+      "surprised"
+     ],
+     [
+      1.4,
       "warm"
      ]
     ],
     "cutPose": true,
-    "headTo": [
-     -0.3,
-     1.25,
-     0.7
+    "lookAt": [
+     0,
+     1.32,
+     0.74
     ],
-    "headKeys": [
-     [
-      0,
-      0.94
-     ],
-     [
-      0.4266666666666652,
-      0.08
-     ]
-    ]
+    "headTo": [
+     0,
+     1.32,
+     0.74
+    ],
+    "headAmt": 0.83,
+    "hit": 0.97
    },
    {
     "t0": 29.9,
@@ -3564,7 +3568,7 @@
     ],
     "cutPose": true,
     "headTo": [
-     0.3,
+     -0.3,
      1.25,
      0.7
     ],
@@ -3600,7 +3604,7 @@
     ],
     "cutPose": true,
     "headTo": [
-     -0.3,
+     0.3,
      1.25,
      0.7
     ],
@@ -4081,7 +4085,7 @@
    "sidePanel": false,
    "git": 1,
    "room": "studio",
-   "intent": "Enter · log",
+   "intent": "Mouse click · history",
    "typing": true
   },
   {
@@ -5406,92 +5410,50 @@
   },
   {
    "t0": 28.433333333333334,
-   "t1": 29.366666666666667,
-   "zone": "city",
-   "set": "black",
-   "cam": {
-    "target": "yul:face",
-    "az": 19,
-    "el": 3,
-    "dist": 1.49,
-    "fov": 31,
-    "offset": [
-     0,
-     -0.145,
-     0
-    ],
-    "to": {
-     "az": 6,
-     "dist": 1.3559
-    },
-    "p": {
-     "az": 13,
-     "dist": 1.8177999999999999,
-     "fov": 43,
-     "offset": [
-      0,
-      -0.245,
-      0
-     ],
-     "to": {
-      "dist": 1.6985999999999999
-     }
-    }
-   },
-   "kind": "bust",
-   "sub": "bc",
-   "members": [
-    "yul"
-   ],
-   "sidePanel": true,
-   "git": 18,
-   "room": "studio",
-   "intent": "start CI",
-   "typing": false
-  },
-  {
-   "t0": 29.366666666666667,
    "t1": 29.9,
    "zone": "city",
    "set": "black",
    "cam": {
-    "target": "haeon:face",
-    "az": -19,
-    "el": 3,
-    "dist": 0.89,
-    "fov": 31,
-    "offset": [
+    "target": [
      0,
-     -0.058,
+     1.39,
      0
     ],
+    "az": 0,
+    "el": 4,
+    "dist": 1.93,
+    "fov": 33,
+    "rel": false,
     "to": {
-     "az": -6,
-     "dist": 0.8099000000000001
+     "dist": 1.79
     },
     "p": {
-     "az": -13,
-     "dist": 1.0858,
-     "fov": 43,
-     "offset": [
+     "target": [
       0,
-      -0.157,
+      1.31,
       0
      ],
+     "dist": 3.48,
+     "az": 0,
+     "el": 5,
+     "fov": 48,
      "to": {
-      "dist": 1.0146
+      "dist": 3.34
      }
     }
    },
-   "kind": "face",
+   "kind": "group",
    "sub": "bc",
    "members": [
+    "yul",
+    "seol",
+    "bomi",
     "haeon"
    ],
-   "sidePanel": true,
+   "sidePanel": false,
    "git": 18,
    "room": "studio",
-   "intent": "test passes",
+   "intent": "watch one screen, gasp at green, laugh",
    "typing": false
   },
   {
@@ -5501,7 +5463,7 @@
    "set": "black",
    "cam": {
     "target": "yul:face",
-    "az": 19,
+    "az": -19,
     "el": 3,
     "dist": 1.49,
     "fov": 31,
@@ -5511,11 +5473,11 @@
      0
     ],
     "to": {
-     "az": 6,
+     "az": -6,
      "dist": 1.3559
     },
     "p": {
-     "az": 13,
+     "az": -13,
      "dist": 1.8177999999999999,
      "fov": 43,
      "offset": [
@@ -5549,7 +5511,7 @@
    "set": "black",
    "cam": {
     "target": "haeon:face",
-    "az": -19,
+    "az": 19,
     "el": 3,
     "dist": 1.49,
     "fov": 31,
@@ -5559,11 +5521,11 @@
      0
     ],
     "to": {
-     "az": -6,
+     "az": 6,
      "dist": 1.3559
     },
     "p": {
-     "az": -13,
+     "az": 13,
      "dist": 1.8177999999999999,
      "fov": 43,
      "offset": [
@@ -5594,7 +5556,7 @@
    "set": "black",
    "cam": {
     "target": "yul:face",
-    "az": 19,
+    "az": -19,
     "el": 3,
     "dist": 0.89,
     "fov": 31,
@@ -5604,11 +5566,11 @@
      0
     ],
     "to": {
-     "az": 6,
+     "az": -6,
      "dist": 0.8099000000000001
     },
     "p": {
-     "az": 13,
+     "az": -13,
      "dist": 1.0858,
      "fov": 43,
      "offset": [
@@ -5639,7 +5601,7 @@
    "set": "black",
    "cam": {
     "target": "seol:face",
-    "az": -19,
+    "az": 19,
     "el": 3,
     "dist": 1.49,
     "fov": 31,
@@ -5649,11 +5611,11 @@
      0
     ],
     "to": {
-     "az": -6,
+     "az": 6,
      "dist": 1.3559
     },
     "p": {
-     "az": -13,
+     "az": 13,
      "dist": 1.8177999999999999,
      "fov": 43,
      "offset": [
@@ -5684,7 +5646,7 @@
    "set": "black",
    "cam": {
     "target": "bomi:face",
-    "az": 19,
+    "az": -19,
     "el": 3,
     "dist": 0.89,
     "fov": 31,
@@ -5694,11 +5656,11 @@
      0
     ],
     "to": {
-     "az": 6,
+     "az": -6,
      "dist": 0.8099000000000001
     },
     "p": {
-     "az": 13,
+     "az": -13,
      "dist": 1.0858,
      "fov": 43,
      "offset": [
@@ -5725,53 +5687,6 @@
   {
    "t0": 36.46666666666667,
    "t1": 37.8,
-   "zone": "city",
-   "set": "black",
-   "cam": {
-    "target": [
-     0,
-     1.46,
-     0
-    ],
-    "az": -8,
-    "el": 4,
-    "dist": 1.09,
-    "fov": 34,
-    "rel": false,
-    "to": {
-     "az": -2,
-     "dist": 0.9919000000000001
-    },
-    "p": {
-     "target": [
-      0,
-      1.24,
-      0
-     ],
-     "az": -12,
-     "el": 6,
-     "dist": 2.14,
-     "fov": 48,
-     "to": {
-      "dist": 2.08
-     }
-    }
-   },
-   "kind": "pair",
-   "sub": "bc",
-   "members": [
-    "seol",
-    "yul"
-   ],
-   "sidePanel": false,
-   "git": 21,
-   "room": "stage",
-   "intent": "mutual challenge",
-   "typing": false
-  },
-  {
-   "t0": 37.8,
-   "t1": 39.03333333333333,
    "zone": "city",
    "set": "black",
    "cam": {
@@ -5807,6 +5722,53 @@
    "kind": "pair",
    "sub": "bc",
    "members": [
+    "seol",
+    "yul"
+   ],
+   "sidePanel": false,
+   "git": 21,
+   "room": "stage",
+   "intent": "mutual challenge",
+   "typing": false
+  },
+  {
+   "t0": 37.8,
+   "t1": 39.03333333333333,
+   "zone": "city",
+   "set": "black",
+   "cam": {
+    "target": [
+     0,
+     1.46,
+     0
+    ],
+    "az": -8,
+    "el": 4,
+    "dist": 1.09,
+    "fov": 34,
+    "rel": false,
+    "to": {
+     "az": -2,
+     "dist": 0.9919000000000001
+    },
+    "p": {
+     "target": [
+      0,
+      1.24,
+      0
+     ],
+     "az": -12,
+     "el": 6,
+     "dist": 2.14,
+     "fov": 48,
+     "to": {
+      "dist": 2.08
+     }
+    }
+   },
+   "kind": "pair",
+   "sub": "bc",
+   "members": [
     "bomi",
     "haeon"
    ],
@@ -5827,13 +5789,13 @@
      1.32,
      0
     ],
-    "az": -12,
+    "az": 12,
     "el": 7,
     "dist": 3.05,
     "fov": 33,
     "rel": false,
     "to": {
-     "az": 5,
+     "az": -5,
      "dist": 2.7144999999999997
     },
     "p": {
@@ -5873,7 +5835,7 @@
    "set": "black",
    "cam": {
     "target": "haeon:face",
-    "az": 19,
+    "az": -19,
     "el": 3,
     "dist": 0.89,
     "fov": 31,
@@ -5883,11 +5845,11 @@
      0
     ],
     "to": {
-     "az": 6,
+     "az": -6,
      "dist": 0.8099000000000001
     },
     "p": {
-     "az": 13,
+     "az": -13,
      "dist": 1.0858,
      "fov": 43,
      "offset": [
@@ -5918,51 +5880,6 @@
    "set": "black",
    "cam": {
     "target": "seol:face",
-    "az": -19,
-    "el": 3,
-    "dist": 0.89,
-    "fov": 31,
-    "offset": [
-     0,
-     -0.058,
-     0
-    ],
-    "to": {
-     "az": -6,
-     "dist": 0.8099000000000001
-    },
-    "p": {
-     "az": -13,
-     "dist": 1.0858,
-     "fov": 43,
-     "offset": [
-      0,
-      -0.157,
-      0
-     ],
-     "to": {
-      "dist": 1.0146
-     }
-    }
-   },
-   "kind": "face",
-   "sub": "bc",
-   "members": [
-    "seol"
-   ],
-   "sidePanel": false,
-   "git": 22,
-   "room": "stage",
-   "intent": "cool glance",
-   "typing": false
-  },
-  {
-   "t0": 41.06666666666667,
-   "t1": 41.46666666666667,
-   "zone": "city",
-   "set": "black",
-   "cam": {
-    "target": "yul:face",
     "az": 19,
     "el": 3,
     "dist": 0.89,
@@ -5993,21 +5910,21 @@
    "kind": "face",
    "sub": "bc",
    "members": [
-    "yul"
+    "seol"
    ],
    "sidePanel": false,
    "git": 22,
    "room": "stage",
-   "intent": "knowing smile",
+   "intent": "cool glance",
    "typing": false
   },
   {
-   "t0": 41.46666666666667,
-   "t1": 41.86666666666667,
+   "t0": 41.06666666666667,
+   "t1": 41.46666666666667,
    "zone": "city",
    "set": "black",
    "cam": {
-    "target": "bomi:face",
+    "target": "yul:face",
     "az": -19,
     "el": 3,
     "dist": 0.89,
@@ -6023,6 +5940,51 @@
     },
     "p": {
      "az": -13,
+     "dist": 1.0858,
+     "fov": 43,
+     "offset": [
+      0,
+      -0.157,
+      0
+     ],
+     "to": {
+      "dist": 1.0146
+     }
+    }
+   },
+   "kind": "face",
+   "sub": "bc",
+   "members": [
+    "yul"
+   ],
+   "sidePanel": false,
+   "git": 22,
+   "room": "stage",
+   "intent": "knowing smile",
+   "typing": false
+  },
+  {
+   "t0": 41.46666666666667,
+   "t1": 41.86666666666667,
+   "zone": "city",
+   "set": "black",
+   "cam": {
+    "target": "bomi:face",
+    "az": 19,
+    "el": 3,
+    "dist": 0.89,
+    "fov": 31,
+    "offset": [
+     0,
+     -0.058,
+     0
+    ],
+    "to": {
+     "az": 6,
+     "dist": 0.8099000000000001
+    },
+    "p": {
+     "az": 13,
      "dist": 1.0858,
      "fov": 43,
      "offset": [
@@ -6057,13 +6019,13 @@
      1.32,
      0
     ],
-    "az": 12,
+    "az": -12,
     "el": 7,
     "dist": 3.05,
     "fov": 33,
     "rel": false,
     "to": {
-     "az": -5,
+     "az": 5,
      "dist": 2.7144999999999997
     },
     "p": {

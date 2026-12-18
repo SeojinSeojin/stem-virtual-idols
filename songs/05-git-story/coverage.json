@@ -1,19 +1,19 @@
 {
  "unit": "frames on camera, nonexclusive",
  "members": {
-  "seol": 674,
-  "yul": 624,
-  "bomi": 593,
-  "haeon": 450
+  "seol": 718,
+  "yul": 640,
+  "bomi": 637,
+  "haeon": 478
  },
  "shots": {
-  "face": 396,
+  "face": 380,
   "keys": 118,
-  "bust": 195,
+  "bust": 167,
   "room": 67,
   "split": 119,
   "pair": 286,
   "review": 25,
-  "group": 90
+  "group": 134
  }
 }

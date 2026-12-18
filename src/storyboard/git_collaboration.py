@@ -14,7 +14,7 @@ def q(t): return frame(t)/30
 # start, GIT number, framing, visible cast, intent
 cuts=[
 (0,1,'face','S','monitor glow to confident lens'),
-(1.5,1,'keys','S','Enter · log'),
+(1.5,1,'keys','S','Mouse click · history'),
 (2.58,1,'bust','S','history lights'),
 (3.54,2,'room',all4,'four desks, one remote'),
 (4.58,2,'face','B','recognition'),
@@ -44,8 +44,7 @@ cuts=[
 (25.12,16,'pair','SB','new identities'),
 (26.62,17,'room',all4,'assign tasks'),
 (27.82,17,'face','B','accept the issue'),
-(28.42,18,'bust','Y','start CI'),
-(29.38,18,'face','H','test passes'),
+(28.42,18,'group',all4,'watch one screen, gasp at green, laugh'),
 (29.90,19,'split',all4,'one repo, four worktrees'),
 (32.3,19,'bust','H','isolate fix'),
 (33.28,20,'face','Y','notice flash'),
@@ -92,6 +91,9 @@ for n,(a,num,kind,who,intent) in enumerate(cuts):
     if keyboard:
         camera=cam([-.126,1.09 if girl else 1.25,.46],az=-37,el=38,dist=.57,fov=34,rel=False,
                    to=dict(az=-26,dist=.52),p=dict(el=46,dist=.75,fov=47,to=dict(dist=.7)))
+    elif num==18:
+        camera=cam([0,1.39,0],az=0,el=4,dist=1.93,fov=33,rel=False,to=dict(dist=1.79),
+                   p=dict(target=[0,1.31,0],dist=3.48,az=0,el=5,fov=48,to=dict(dist=3.34)))
     elif group:
         d=5.7 if kind=='room' else 3.05
         camera=cam([0,1.32,0],az=sign*12,el=7,dist=d,fov=33,rel=False,to=dict(az=-sign*5,dist=d*.89),
@@ -115,6 +117,10 @@ for n,(a,num,kind,who,intent) in enumerate(cuts):
         slot=who.find(m)
         x=yaw=depth=0
         if slot<0: x=6+i
+        elif num==18:
+            x=[-.62,-.211,.211,.62][slot]
+            depth=.09 if slot in (1,2) else -.18
+            yaw=-x*.72
         elif group:
             x=(slot-1.5)*(1.07 if kind=='room' else .61)
             depth=.095 if slot in (1,2) else -.13
@@ -128,7 +134,12 @@ for n,(a,num,kind,who,intent) in enumerate(cuts):
         move='idle'
         extras={}
         face=['cool','playful','warm','soft'][i]
-        if group:
+        if num==18:
+            move='gitGasp'
+            hit=.94+[.045,.075,0,.03][i]
+            extras=dict(lookAt=[0,1.32,.74],headTo=[0,1.32,.74],headAmt=.83,hit=hit)
+            face=[[0,'thoughtful'],[hit+.17,'surprised'],[hit+.43,['smile','bright','giggle','warm'][i]]]
+        elif group:
             face=[[0,face],[.47+i*.07,['flirt','smile','bright','tender'][i]]]
             move=['idle','react','shy','idle'][i]
         elif pair and slot>=0:

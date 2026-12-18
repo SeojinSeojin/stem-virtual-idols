@@ -5,7 +5,7 @@ export function gitHUD(S,shot,t){
   const g=S.gitFrame, id=g.ids, n=shot.git, cx=W/2;
   const u=(a,b)=>Math.min(1,Math.max(0,(t-a)/(b-a)));
   const side=shot.sidePanel&&!port;
-  const x=side?682:cx,y=port?586:side?255:354;
+  const x=!port&&n===3&&shot.kind==="keys"?720:side?682:cx,y=port?586:side?255:354;
   c.save();c.scale(S.W/W,S.H/H);
   function type(str,a,b,size=21,color=white,weight=700) {
     c.fillStyle=color;c.textAlign='center';c.font=weight+' '+size+'px Pretendard, sans-serif';
@@ -14,7 +14,7 @@ export function gitHUD(S,shot,t){
   function plate(a,b,w,h,edge=ice){
     c.beginPath(); c.roundRect(a-w/2,b-h/2,w,h,15);
     const bg=c.createLinearGradient(a-w/2,b,a+w/2,b+h);
-    bg.addColorStop(0,'rgba(10,17,47,.96)');bg.addColorStop(1,'rgba(38,16,54,.94)');
+    bg.addColorStop(0,'rgba(13,16,19,.96)');bg.addColorStop(1,'rgba(29,28,26,.94)');
     c.fillStyle=bg;c.fill();c.lineWidth=1.25;c.strokeStyle=edge;c.stroke();
   }
   function rail(a,b,d,e,col=ice,width=3) {
@@ -86,7 +86,7 @@ export function gitHUD(S,shot,t){
   } else if(n===7 || n===8){
     const a=n===7,k=a?g.send:g.receive;
     // Keep both PCs fixed across the cut. Only a copy travels.
-    const b=port?633:354,d=port?164:184;
+    const b=port?633:371,d=port?164:184;
     plate(cx,b,2*d+146,128);
     for(const [i,name] of ['SEOL의 PC','GitHub','YUL의 PC'].entries()){
       const j=cx+(i-1)*d,ready=i===0||(i===1?g.send:g.receive)===1;
@@ -145,7 +145,7 @@ export function gitHUD(S,shot,t){
   } else if(n===17) {
     card(x,y,'#8   ·   Remove flash',t<27.42?'OPEN   /   BOMI → YUL':'YUL   /   In progress',pink);
   } else if(n===18){
-    card(x,y,'Actions    /    lights.yml','push    →    test    '+(t<28.88?'queued':t<29.38?'running':'passed  ✓'),t<29.38?ice:green);
+    card(x,port?208:55,'Actions    /    lights.yml','push    →    test    '+(t<28.88?'queued':t<29.38?'running':'passed  ✓'),t<29.38?ice:green);
   } else if(n===19){
     if(shot.kind==='split'){
       const b=H*(port?.355:.395);
