@@ -2,18 +2,28 @@
 // VRoid hangs the front/back skirt chains off the thigh joints. When a thigh lifts toward horizontal, the chain roots
 // swing up toward the belly and keep their A-line flare, so the skirt floats over the lap like a tray and the legs
 // pass through the cloth. After the spring update, while a thigh is lifted forward:
-//   1. the chain roots are pinned back at the waist (their hips-space rest position);
+//   1. the chain roots are pinned back at the waist (their hips-space rest position), lifted clear of the thigh top;
 //   2. front chains are laid along the top of the thigh, just outside its surface (r0/r1 radius + gap);
-//   3. back chains lie back and down over the seat; the hip-hung side panels swing a little out and forward,
+//   3. back chains lie back over the seat top; the hip-hung side panels swing a little out and forward,
 //      so the cloth between them and the lap wraps around the outside of the thigh.
 // The blend is 0 while the thigh hangs (standing, walking, dancing: standing stills are pixel-identical) and
 // reaches 1 once the thigh is about 75° forward (seated); a 40° knee lift stays untouched.
+// Chains shorter than ~0.14 m (short pleated skirts) are left alone: their thin pleats tore apart when turned.
 // Bones only; the springs keep their own state. Note: three-vrm turns matrixAutoUpdate off on spring joints, so every
 // change here calls updateMatrix() explicitly. Used by the renderer (character.js) and the studio preview.
 import * as THREE from 'three';
 
 const _a = new THREE.Vector3(), _b = new THREE.Vector3(), _c = new THREE.Vector3(), _d = new THREE.Vector3();
 const _f = new THREE.Vector3(), _fw = new THREE.Vector3(), _q = new THREE.Quaternion(), _pq = new THREE.Quaternion(), _down = new THREE.Vector3(0, -1, 0);
+
+// chain length -> drape weight: long skirts and dresses (~0.28 m chains) get the full drape; short pleated skirts
+// (~0.09 m, the academy uniforms) are left alone: their thin pleats tore apart when turned (checked 2026-12-18)
+const _p = new THREE.Vector3(), _p2 = new THREE.Vector3();
+function chainWeight(bones) {
+  let len = 0;
+  for (let i = 0; i < bones.length - 1; i++) len += bones[i].getWorldPosition(_p).distanceTo(bones[i + 1].getWorldPosition(_p2));
+  return THREE.MathUtils.smoothstep(len, 0.14, 0.22);
+}
 
 export function setupSkirtSeat(vrm) {
   const hb = (n) => vrm.humanoid.getRawBoneNode(n);
@@ -25,7 +35,7 @@ export function setupSkirtSeat(vrm) {
       if (!/skirt/i.test(root.name)) continue;
       const bones = [];
       for (let b = root; b; b = b.children.find((c) => /skirt/i.test(c.name))) bones.push(b);
-      if (bones.length >= 2) chains.push({ side, thigh, knee, bones, rest: root.position.clone(), back: /back/i.test(root.name) || root.position.z > 0.02 });
+      if (bones.length >= 2 && chainWeight(bones) > 0) chains.push({ side, thigh, knee, bones, k: chainWeight(bones), rest: root.position.clone(), back: /back/i.test(root.name) || root.position.z > 0.02 });
     }
   }
   // side panels hang from the hips: collect them too (they swing out and forward over the seat edge when seated)
@@ -34,28 +44,33 @@ export function setupSkirtSeat(vrm) {
     if (!/skirt/i.test(root.name)) continue;
     const bones = [];
     for (let b = root; b; b = b.children.find((c) => /skirt/i.test(c.name))) bones.push(b);
-    if (bones.length >= 2) sides.push({ hips, bones });
+    if (bones.length >= 2 && chainWeight(bones) > 0) sides.push({ hips, bones, k: chainWeight(bones) });
   }
   if (chains.length) chains.sides = sides;
-  return chains.length ? { chains, r0: 0.10, r1: 0.07, gap: 0.025, backDrop: 0.9, sideOut: 0.45, sideFwd: 0.6, start: 40, full: 75 } : null;
+  return chains.length ? { chains, r0: 0.10, r1: 0.07, gap: 0.025, backDrop: 0.3, sideOut: 0.45, sideFwd: 0.6, start: 40, full: 75 } : null;
 }
 
 export function applySkirtSeat(st, amount = 1) {
   if (!st) return;
   let sAll = 0;
-  for (const { thigh, knee, bones, rest, back } of st.chains) {
+  for (const { thigh, knee, bones, rest, back, k } of st.chains) {
     bones[0].position.copy(rest);                             // always start from rest (no drift between frames)
     thigh.getWorldPosition(_a); knee.getWorldPosition(_b);
     const tlen = _b.distanceTo(_a);
     const axis = _b.sub(_a).normalize();                      // hip -> knee
     const deg = THREE.MathUtils.radToDeg(axis.angleTo(_down));
-    const s = amount * THREE.MathUtils.smoothstep(deg, st.start, st.full);
+    const s = amount * k * THREE.MathUtils.smoothstep(deg, st.start, st.full);
     if (s <= 0.001) { bones[0].updateMatrix(); bones[0].updateMatrixWorld(true); continue; }
     // 1) the chain root hangs off the thigh joint, so a lifted thigh swings it up to the belly: pin it to the waist
     //    (VRoid rest bones carry translation only, so its hips-space rest position is thigh.position + root.position)
     const root = bones[0], hips = thigh.parent;
     _c.copy(thigh.position).add(root.position); hips.localToWorld(_c);
     thigh.updateWorldMatrix(true, false); root.updateMatrixWorld(true); root.getWorldPosition(_d); _d.lerp(_c, s);
+    if (!back) {                                               // keep the pinned root outside the thigh's top surface
+      _f.copy(_d).sub(_a); const al = _f.dot(axis); _f.addScaledVector(axis, -al);
+      const need = st.r0 * tlen / 0.42 + st.gap, have = _f.length();
+      if (have > 1e-6 && have < need) _d.addScaledVector(_f.divideScalar(have), (need - have) * s);
+    }
     root.position.copy(thigh.worldToLocal(_d.clone())); root.updateMatrix(); root.updateMatrixWorld(true);
     // 2) lay each segment onto the thigh surface on the side it started on (front -> on top of the lap);
     //    chains on the underside (back panels) hang straight down onto the seat instead of cutting through the thigh
@@ -85,7 +100,7 @@ export function applySkirtSeat(st, amount = 1) {
     sAll += s / st.chains.length;
   }
   // hip-hung side panels: swing outward and forward so the cloth between them and the lap goes around the thigh
-  if (sAll > 0.001) for (const { hips, bones } of st.chains.sides || []) {
+  if (sAll > 0.001) for (const { hips, bones, k } of st.chains.sides || []) {
     hips.getWorldPosition(_a);
     const fwd = _fw.set(0, 0, 0);
     for (const { thigh, knee } of st.chains) { thigh.getWorldPosition(_b); knee.getWorldPosition(_c); fwd.add(_c.sub(_b)); }
@@ -97,7 +112,7 @@ export function applySkirtSeat(st, amount = 1) {
       _f.copy(_c).sub(_a); _f.y = 0; _f.addScaledVector(fwd, -_f.dot(fwd)); if (_f.lengthSq() < 1e-8) continue;
       _f.normalize().multiplyScalar(st.sideOut).addScaledVector(fwd, st.sideFwd).add(_down).normalize();
       if (dir.dot(_f) > 0.9999) continue;
-      _q.setFromUnitVectors(dir, _f); _q.slerp(_pq.identity(), 1 - sAll);
+      _q.setFromUnitVectors(dir, _f); _q.slerp(_pq.identity(), 1 - sAll * k);
       bone.parent.getWorldQuaternion(_pq);
       const pinv = _pq.clone().invert();
       bone.quaternion.premultiply(_pq).premultiply(_q).premultiply(pinv);

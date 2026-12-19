@@ -105,6 +105,20 @@ function applyPose(vrm, pose) {
     e(L ? 'leftUpperArm' : 'rightUpperArm', 0, 0, (L ? -38 : 38) * m); e(L ? 'leftLowerArm' : 'rightLowerArm', 0, (L ? -10 : 10) * m, 0);
     e('head', 0, (L ? 8 : -8), 0);
   }
+  // floor poses (2026-12-18 skirt checks); set c.y to drop the body: kneel ≈ -0.50, seiza ≈ -0.64, floor ≈ -0.72
+  if (pose === 'kneel') { // upright on both knees, shins flat behind
+    L('leftUpperLeg', 0, 0, 3); L('rightUpperLeg', 0, 0, -3); L('leftLowerLeg', 90, 0, 0); L('rightLowerLeg', 90, 0, 0);
+    L('leftFoot', 40, 0, 0); L('rightFoot', 40, 0, 0);
+  }
+  if (pose === 'seiza') { // kneeling, sitting back on the heels; hands on the thighs
+    L('leftUpperLeg', -84, 0, 4); L('rightUpperLeg', -84, 0, -4); L('leftLowerLeg', 165, 0, 0); L('rightLowerLeg', 165, 0, 0);
+    L('leftFoot', 50, 0, 0); L('rightFoot', 50, 0, 0); L('spine', 6, 0, 0);
+  }
+  if (pose === 'floor') { // sitting on the floor, knees up a little, hands on the floor beside the hips
+    L('leftUpperLeg', -86, 0, 6); L('rightUpperLeg', -86, 0, -6); L('leftLowerLeg', 14, 0, 0); L('rightLowerLeg', 14, 0, 0);
+    L('leftFoot', -10, 0, 0); L('rightFoot', -10, 0, 0); L('spine', -6, 0, 0);
+    e('leftUpperArm', 20 * m, 0, -62 * m); e('rightUpperArm', 20 * m, 0, 62 * m);
+  }
   if (pose === 'squat') {
     L('leftUpperLeg', -70, 0, 14); L('rightUpperLeg', -70, 0, -14); L('leftLowerLeg', 110, 0, 0); L('rightLowerLeg', 110, 0, 0);
     L('leftFoot', -30, 0, 0); L('rightFoot', -30, 0, 0); L('spine', 20, 0, 0);

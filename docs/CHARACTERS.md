@@ -47,14 +47,17 @@ and shoulders at 1:1. Production renderer: Backpropagation stills at 1080p with 
 reports safety shorts on every female look tested (Q1).
 **Seated skirts (2026-12-18): `src/web/src/skirtSeat.js`.** VRoid hangs the front/back skirt chains off the thighs, so a
 seated member's skirt used to swing up over the lap like a tray and the thighs passed through it. The renderer
-(`character.js`, after `vrm.update`) and the studio now drape skirts automatically once a thigh is lifted forward (blend from
-40° to 75°): the chain roots stay pinned at the waist, front chains lie on top of the thighs, back chains lie over the seat,
-and the hip-hung side panels swing slightly out and forward. Standing poses are pixel-identical with and without it (all 18 looks
-checked). Checked seated at 35° and 90° on every skirt and dress look: the long dresses (SEOL `v2_soft_a`/`v2_soft_b`, BOMI
-`v2_soft_a`) now sit over the lap; short skirts were already fine. Back panels now rest on the seat top (backDrop 0.9). The studio squat pose was also checked: dresses cover the thighs better than before, and short skirts show the opaque safety shorts (Q1 OK). Remaining: a few pleat pieces of BOMI `v2_academy_b` can poke into a seat prop,
-and the lace under-layer of SEOL `v2_soft_a` touches the thigh in close-ups. Chair/stool sitting is fine in skirts; squats improve too; kneeling
-and floor sitting are not tested, so use a trouser look for those (HAEON/YUL any look; SEOL `v2_street_a`;
-BOMI `v2_street_b`). Run the Q1 scan (`--scan --debugShorts`) on any song that uses a skirt look, and check close-ups at 1:1.
+(`character.js`, after `vrm.update`) and the studio now drape long skirts automatically once a thigh is lifted forward (blend
+40° to 75°): the chain roots stay pinned at the waist and are lifted clear of the thigh top, front chains lie on top of the
+thighs, back chains lie back over the seat top, and the hip-hung side panels swing slightly out and forward. Chains shorter than
+about 0.14 m (the academy pleated skirts, about 0.09 m) are left untouched, because their thin pleats tore apart when turned; they
+were already fine seated. Standing poses are pixel-identical with and without the drape (all 18 looks checked).
+Checked in the studio, by inspecting frames: chair/stool sitting (35°, 90° and a top-down lap view), squat, kneeling upright,
+seiza (sitting back on the heels) and floor sitting (studio poses `kneel`, `seiza`, `floor`) on the six skirt and dress looks.
+All of them may be used in skirts. Close-ups: the lace seen in the middle of SEOL `v2_soft_a` when seated is the dress's
+open-front design, not clipping. Short skirts show the opaque safety shorts in squats and floor sitting (Q1 OK). A seat prop
+can still meet the back of the skirt at a thin seam. Run the Q1 scan (`--scan --debugShorts`) on any song that uses a skirt
+look, and check close-ups at 1:1.
 
 # Beauty refinement (current, 2026-12-09)
 
