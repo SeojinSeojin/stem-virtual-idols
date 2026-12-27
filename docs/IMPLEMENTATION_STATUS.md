@@ -62,6 +62,15 @@ Evidence paths are under `output/01-backpropagation/` and `output/02-attention/`
 - `armLimited` counts are high (the limiter actively clamps). Poses are clamped, not authored to be in range.
 
 ## Evidence log
+### Video-to-motion pipeline, Phases 1 and 2 (2026-12-26)
+- **P**: `scripts/mocap.sh`, `tools/mocap/`, `Idol.applyMotion`. Single person, fixed camera. Details, numbers and artifacts: `docs/MOTION_CAPTURE.md`.
+- Inspected frames: front sheets of four reference clips (YUL), side view of two, SEOL on two. Three of four pass the gate; the burpee is rejected (hidden legs).
+- Fixed the same day: skin through the hoodie shoulder in repaired clips (upper-arm twist now limited and validated; frames re-inspected on four YUL clips, front and side renders regenerated for all clips).
+- Added: skirt review note (`qa.review`): lists times when a thigh is lifted more than 40 degrees on skirt models, for 1:1 inspection. Not a gate failure (skirts may sit since 2026-12-18).
+- 2026-12-27 hands: swapped left/right labels, reversed thumb and doubled wrist bends fixed; checked in close-up frames of four YUL clips. Three unseen videos tried, all refused by the gate (hidden arms or legs).
+- 2026-12-27 contacts: pressed palms, clasped hands and supporting hands on the floor; covered skin hidden during mocap playback. Checked in rendered frames of YUL, HAEON and SEOL.
+- Known remainder: knees unreliable from the side, seat and some supporting hands hover slightly, crossed fingers and hands on the body not matched, thigh through SEOL's skirt on high knees, face not reviewed close up, no Q1 scan for mocap clips.
+- Production unchanged: Backpropagation stills at 40 s and 75 s byte-identical to HEAD. Not wired into storyboards.
 ### Seated skirt drape (2026-12-18)
 - New `src/web/src/skirtSeat.js`, applied after `vrm.update` in the renderer (`character.js`) and in the studio preview. While a thigh is lifted forward (blend 40°→75°), it pins the thigh-hung skirt chain roots at the waist, lays the front chains on top of the thighs, lies the back chains over the seat and swings the side panels slightly out and forward. three-vrm turns matrixAutoUpdate off on spring joints, so the module calls updateMatrix() itself.
 - Verified by inspecting frames: studio stills of all 18 v2 looks. Standing front poses are pixel-identical with and without the drape (AE 0 on all 18). Seated at 35° and 90°, the long dresses (SEOL soft_a/soft_b, BOMI soft_a) now sit over the lap instead of floating like a tray with the thighs through them; short skirts and trousers are unchanged. Backpropagation production stills (20/60/90/130 s) render normally.
