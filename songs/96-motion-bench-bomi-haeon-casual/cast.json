@@ -1,0 +1,19 @@
+{
+ "song": "96-motion-bench-bomi-haeon-casual",
+ "mode": "duo",
+ "members": [
+  "bomi",
+  "haeon"
+ ],
+ "center": "bomi",
+ "parts": {
+  "default": "bomi"
+ },
+ "wardrobe": {
+  "default": {
+   "bomi": "casual",
+   "haeon": "casual"
+  },
+  "note": "school uniforms suit the shy duet acting"
+ }
+}

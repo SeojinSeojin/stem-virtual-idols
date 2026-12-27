@@ -1,0 +1,19 @@
+{
+ "song": "90-idol-motion",
+ "mode": "female_duo",
+ "members": [
+  "seol",
+  "bomi"
+ ],
+ "center": "seol",
+ "parts": {
+  "default": "seol"
+ },
+ "wardrobe": {
+  "default": {
+   "seol": "academy",
+   "bomi": "academy"
+  },
+  "note": "school uniforms suit the shy duet acting"
+ }
+}

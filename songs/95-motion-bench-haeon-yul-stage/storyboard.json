@@ -1,0 +1,158 @@
+{
+ "song": "95-motion-bench-haeon-yul-stage",
+ "version": 1,
+ "duration": 4.0,
+ "note": "idol-motion demonstration: partner contact, gaze and stairs (docs/IDOL_MOTION.md). No audio.",
+ "world": "white",
+ "motion": {
+  "fix": true
+ },
+ "surfaces": [
+  {
+   "id": "stairs",
+   "type": "stairs",
+   "at": [
+    0.8,
+    -0.9
+   ],
+   "yaw": 90,
+   "steps": 3,
+   "rise": 0.16,
+   "tread": 0.38,
+   "width": 1.8,
+   "landing": 1.4
+  }
+ ],
+ "surfaceStyle": {
+  "color": "#f6f1f7",
+  "edge": "#e2c9da"
+ },
+ "start": {
+  "haeon": {
+   "pos": [
+    -0.4,
+    0.2
+   ],
+   "yaw": 0
+  },
+  "yul": {
+   "pos": [
+    0.4,
+    0.2
+   ],
+   "yaw": 0
+  }
+ },
+ "moods": [
+  {
+   "t": 0.0,
+   "fade": 0.1,
+   "name": "white",
+   "skyTop": "#f3f1f9",
+   "skyHorizon": "#ffffff",
+   "glow": "#ffd6ea",
+   "glowAmt": 0.12,
+   "fog": "#f2eff7",
+   "fogDensity": 0.03,
+   "key": 3.0,
+   "hemi": 2.6,
+   "rim": 1.1,
+   "rimA": "#ffc4dd",
+   "rimB": "#c4e8ff",
+   "gridAmt": 0.0,
+   "particles": 0.25,
+   "bloom": 0.3,
+   "netAmt": 0.0,
+   "beatAmt": 0.3
+  },
+  {
+   "t": 20.4,
+   "fade": 1.6,
+   "name": "garden",
+   "skyTop": "#79a6e6",
+   "skyHorizon": "#ffd9ad",
+   "glow": "#ffb070",
+   "glowAmt": 0.5,
+   "fog": "#f4dcc0",
+   "fogDensity": 0.011,
+   "key": 2.9,
+   "hemi": 2.0,
+   "rim": 1.8,
+   "rimA": "#ffc890",
+   "rimB": "#ffe0f0",
+   "gridAmt": 0.0,
+   "particles": 0.6,
+   "bloom": 0.5,
+   "netAmt": 0.0,
+   "beatAmt": 0.5
+  },
+  {
+   "t": 31.0,
+   "fade": 1.4,
+   "name": "white",
+   "skyTop": "#f3f1f9",
+   "skyHorizon": "#ffffff",
+   "glow": "#ffd6ea",
+   "glowAmt": 0.12,
+   "fog": "#f2eff7",
+   "fogDensity": 0.03,
+   "key": 3.0,
+   "hemi": 2.6,
+   "rim": 1.1,
+   "rimA": "#ffc4dd",
+   "rimB": "#c4e8ff",
+   "gridAmt": 0.0,
+   "particles": 0.25,
+   "bloom": 0.3,
+   "netAmt": 0.0,
+   "beatAmt": 0.3
+  }
+ ],
+ "shots": [
+  {
+   "t0": 0,
+   "t1": 4.0,
+   "set": "white",
+   "cam": {
+    "target": "group:1.1",
+    "az": 0,
+    "el": 5,
+    "dist": 3.4,
+    "fov": 35,
+    "shake": 0.08
+   }
+  }
+ ],
+ "choreo": {
+  "haeon": [
+   {
+    "t0": 0,
+    "t1": 4.0,
+    "ground": "stage",
+    "face": "shy"
+   }
+  ],
+  "yul": [
+   {
+    "t0": 0,
+    "t1": 4.0,
+    "ground": "stage",
+    "face": "shy"
+   }
+  ]
+ },
+ "interactions": [],
+ "science": [],
+ "gd": [],
+ "inserts": [],
+ "tags": [],
+ "flashes": [],
+ "fades": [],
+ "rings": [],
+ "letterbox": [],
+ "holos": [],
+ "orbs": [],
+ "whips": [],
+ "singers": {},
+ "spectacle": []
+}
