@@ -178,6 +178,26 @@ class Repair(unittest.TestCase):
         for s in RP.SIDES:
             self.assertLess(np.linalg.norm((P - before)[:, ix[s + 'Foot']], axis=1).max(), 0.01)
 
+    def test_legs_out_of_the_picture_stand_instead_of_following_the_guess(self):
+        d = landmarks(self.loc, self.hips)
+        leg = list(range(25, 33))
+        d['img'][:, leg, 1] = H * 1.1
+        d['vis'][:, leg] = 0.02
+        d['world'][:, 27:33] += np.array([0.5, -0.6, -0.3])        # an invented kick
+        st = {}
+        p, _ = RP.build(d, RIG, FPS, W, H, F, st)
+        P = p.fk()[2]
+        self.assertEqual(st['unseen_pct']['leftLeg'], 100.0)
+        for s in RP.SIDES:
+            v = unit(P[:, RIG.idx[s + 'Foot']] - P[:, RIG.idx[s + 'UpperLeg']])
+            self.assertGreater(-v[:, 1].max(), np.cos(np.radians(15)))
+
+    def test_short_exit_and_visible_joints_are_left_alone(self):
+        d = landmarks(self.loc, self.hips)
+        self.assertFalse(RP.unseen(d, W, H, FPS).any())
+        d['img'][40:43, 27, 1] = H * 1.1
+        self.assertFalse(RP.unseen(d, W, H, FPS).any())
+
     def test_flat_hand_is_thin_along_the_palm_normal(self):
         c = (0, 0, 0.03, np.array([[0, 1., 0]]))
         self.assertAlmostEqual(RP.flat_radius(c, np.array([[0, 1., 0]]))[0], RP.PALM, places=6)

@@ -51,7 +51,7 @@ YUL. Each cell is raw -> repaired.
 - Thresholds were set during development on these same clips, and `low_confidence_span_s`, `misread_frames_pct` and `off_balance_cm` were added after looking at failures. They are not proven on unseen videos.
 - Speed, two-step clip (1080p), GPU job run alone: 133 frames in 7.0 s (19 fps), 323 MB GPU memory added, utilization peak 37%, mean 15%. Solve + repair + validate takes 0.5 to 1.9 s per clip.
 - CPU, arm-step clip (720p): 96 frames in 13.8 s (7 fps), passes the gate. Pose model alone on the same 300 frames: 56 ms/frame CPU, 9 ms GPU.
-- Tests: 27 pass, including browser-versus-Python joint parity (< 1 mm) and refusal of failed clips. Interrupt and resume was checked on a real clip.
+- Tests: 29 pass, including browser-versus-Python joint parity (< 1 mm) and refusal of failed clips. Interrupt and resume was checked on a real clip.
 - MV renderer: Backpropagation stills at 40 s and 75 s are byte-identical with and without the `character.js` addition.
 
 - Sleeve twist: the first version twisted the upper arm up to 107 degrees to orient the elbow, and skin showed through the front of YUL's hoodie shoulder in three clips although the gate said PASS. A twist sweep on YUL and HAEON (casual hoodies) showed skin from about +40 degrees forward, and only near -100 the other way. `hinge_twist_arm` was set to [-95, 50] and on 2026-12-27 to [-70, 50] (a patch was still visible on YUL in the two-step at 3 s, which the first check missed), and `arm_twist_straight` 30 for nearly straight arms; `validate.py` checks the range (5 degrees tolerance). Cost on `authored`: hands 11.8 -> 12.1 cm, misread 0.3 -> 2.5 % (gate 3 %), max collision 2.01 -> 2.95 cm (gate 3 cm).
@@ -61,9 +61,9 @@ YUL. Each cell is raw -> repaired.
 1. **Knees.** Standing figures look slightly crouched at `--az 90`. Single-camera depth is the cause; from the front it is barely visible. Limiting the bend by the leg length seen in the picture was tried on 2026-12-27 and dropped: on `authored`, where the truth is known, the knees are already too straight (median 27 instead of 58 degrees) and it raised the error from 25 to 28 degrees.
 2. **Floor work.** A supporting hand now goes to the floor (`floor_hands`): the arm stretches and the body sinks by at most 12 cm. Where that is not enough (two-step around 2 s, end of the burpee's bend) the hand still hovers a little, and so does the seat.
 3. **Burpee is rejected.** The legs are hidden behind the body for 1.33 s and the pose there is a guess (standing bend instead of a plank). The gate refuses it, correctly.
-4. **Skirts.** With a raised knee SEOL's thigh comes through the skirt front. No underwear was visible in the inspected frames, but the Q1 coverage scan does not run on mocap clips. Sitting, kneeling and squatting in skirts is allowed (owner 2026-12-18, PRODUCTION_BIBLE 4.1a), but must be inspected at 1:1. On models with skirt chains, `solve` therefore lists the times when a thigh is lifted more than 40 degrees (`qa.review` in the clip, `REVIEW` lines, "CHECK SKIRT" in comparisons). This is a note, not a gate failure. It is conservative: it measures the thigh, not the cloth, and also fires on outfits that only inherit skirt bones (cyber_suit).
+4. **Skirts.** SEOL's default costume, whose skirt let the thigh through, is retired; her clips now use `v2_street_a` (trousers), and both pass the gate. In that outfit some ankle skin shows through the boots when the foot bends far. For other skirts: no underwear was visible in the inspected frames, but the Q1 coverage scan does not run on mocap clips. Sitting, kneeling and squatting in skirts is allowed (owner 2026-12-18, PRODUCTION_BIBLE 4.1a), but must be inspected at 1:1. On models with skirt chains, `solve` therefore lists the times when a thigh is lifted more than 40 degrees (`qa.review` in the clip, `REVIEW` lines, "CHECK SKIRT" in comparisons). This is a note, not a gate failure. It is conservative: it measures the thigh, not the cloth, and also fires on outfits that only inherit skirt bones (cyber_suit).
 5. **Softened accents.** Smoothing takes the edge off very fast hits.
-6. **Sleeves.** Skin poked through the hoodie shoulder when the upper arm twisted far (YUL two-step around 3 s, HAEON `mudra`). `src/web/src/coveredSkin.js` now drops shoulder, upper-arm and chest skin that lies fully under a top, once, in the rest pose. Checked in frames of YUL, HAEON and SEOL. It is used by the mocap review page only; music-video rendering is unchanged, so call `hideCoveredSkin(vrm)` there too before using a clip in an MV. BOMI and non-default outfits were not checked.
+6. **Sleeves.** Skin poked through the hoodie shoulder when the upper arm twisted far (YUL two-step around 3 s, HAEON `mudra`). `src/web/src/coveredSkin.js` now drops shoulder, upper-arm and chest skin that lies fully under a top, once, in the rest pose. Tops without real sleeves are skipped (it cut holes at the armholes of SEOL's `v2_street_a`). Checked in frames of YUL, HAEON and SEOL. It is used by the mocap review page only; music-video rendering is unchanged, so call `hideCoveredSkin(vrm)` there too before using a clip in an MV. BOMI and non-default outfits were not checked.
 7. **HAEON:** a stray hair arc above the head while moving. It also appears with authored choreography, so it is a hair-spring issue that predates this work.
 
 8. **Hand contacts.** Palms that meet and face each other are pressed together, and a loose clasp is brought together without overlap (`press_palms`; hands count as 2.8 cm thick, not as 6 cm tubes). Crossed or interlaced fingers and hands resting on the body are still not matched. Loose clasps are not measurably better: in `authored` the wrists stay 14 cm apart on average where the true gap is under 6 cm. The visible gain is on flat, pressed palms (arm-step, `mudra`).
@@ -79,7 +79,22 @@ Face motion is extracted and applied but was not reviewed in close-up.
 - Result on `authored`, against the true hands: palm direction error left 56 -> 27, right 38 -> 34 degrees; finger direction left 29 -> 17, right 25 -> 20. One clip, also used for tuning.
 - A crash on videos where a joint is never visible (seated or cropped people) is fixed.
 
-- SEOL's two-step now narrowly fails the gate (misread 3.4 %, limit 3): a forearm turns just past 40 degrees while reaching the floor. That clip was already unusable in her skirt.
+## Body parts outside the picture (2026-12-27)
+The pose model returns a position for every joint, also for those it cannot see, and that position is invented (HAEON `mudra`: one leg kicked out although the dancer's lower legs are cut off). `rest_unseen` in `repair.py` now handles joints that are out of the picture for more than 0.25 s:
+- **Legs** stand under the body. **Hips** out of the picture: upright trunk under the shoulders. Chest-up videos used to be refused as untracked and can now be solved.
+- **Arms** keep the model's estimate. Hanging, or reaching towards the edge, was worse (hand error 26 cm with the estimate, 38 to 42 cm with the others, side crop).
+- `pipeline.repair.unseen_pct` in the clip lists what was missing. The gate still rejects clips whose legs were never seen: a calm pose is not a measurement.
+
+Mean error in cm against the true pose, `authored` cropped so that parts leave the picture (one clip, YUL):
+
+| crop | knees before -> now | feet before -> now | head before -> now |
+|---|---|---|---|
+| below the knees cut off | 19.8 -> 16.1 | 21.7 -> 17.2 | 6.1 -> 6.1 |
+| below the waist cut off | 16.6 -> 16.0 | 19.4 -> 17.1 | 4.5 -> 2.5 |
+| one side cut off | 20.2 -> 16.1 | 37.5 -> 17.6 | 9.3 -> 4.8 |
+| chest-up | refused -> 16.6 | refused -> 17.4 | refused -> 2.2 |
+
+A seated person with the lower legs cut off becomes a standing one: from the picture alone it is not known what carries the body. Parts that are in the picture but hidden (`ddr`, `stanky`, the burpee) are not covered by this.
 
 ## Unseen videos (2026-12-27)
 Not used to set any threshold. All three are refused by the gate, for real reasons:
@@ -87,7 +102,7 @@ Not used to set any threshold. All three are refused by the gate, for real reaso
 |---|---|---|
 | ddr (HAEON) | full body, arms holding a bar behind the back | FAIL: arms hidden 9.9 s, 1 pop |
 | stanky (HAEON) | full body, hands behind the back | FAIL: hands hidden 2.6 s, off balance 24 cm (deep lean) |
-| mudra (HAEON) | seated hand gestures, legs under a sari | FAIL: legs never visible, 10 pops, slow zoom. Legs are guesses; only the upper body is usable |
+| mudra (HAEON) | seated hand gestures, legs under a sari | FAIL: lower legs never visible, slow zoom, and 56 % misread because the standing legs differ from the visible knees. Only the upper body is usable |
 
 So there is still no unseen full-body clip that passes. A suitable one shows the whole body, both hands in view, from a fixed camera.
 

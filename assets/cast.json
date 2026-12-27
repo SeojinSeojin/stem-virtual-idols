@@ -37,6 +37,8 @@
       "name": "SEOL",
       "gender": "female",
       "vrm": "assets/characters/seol/model.vrm",
+      "new_work_outfit": "v2_street_a",
+      "retired": "model.vrm (default costume) must not be used in new work (owner 2026-12-27); it stays only so finished songs can be rebuilt",
       "personality": "cool, sleek performer; precise, elegant lines (black HairSet 024 ponytail, green jewel eyes)",
       "accent": "#4a72b4",
       "height_scale": 1.0,

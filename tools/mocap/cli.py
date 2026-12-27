@@ -85,7 +85,8 @@ def solve(a):
     cast = json.loads((ROOT / 'assets' / 'cast.json').read_text())['members']
     if a.character not in cast:
         raise SystemExit(f'unknown character {a.character}')
-    vrm = cast[a.character]['vrm'] if not a.outfit else cast[a.character]['outfits'][a.outfit]
+    outfit = a.outfit or cast[a.character].get('new_work_outfit')      # a retired default costume is never picked silently
+    vrm = cast[a.character]['outfits'][outfit] if outfit else cast[a.character]['vrm']
     dev = device(a.device)
     watch = None
     if dev == 'gpu':

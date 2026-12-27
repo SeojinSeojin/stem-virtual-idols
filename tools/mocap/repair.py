@@ -250,8 +250,8 @@ def landmarks(d, fps, stats):
         b, _ = robust(P[:, j], w[:, j], fps, f * 0.6, 0.05)      # depth is by far the noisiest axis
         a[..., 2] = b[..., 2]
         out[:, j], g[:, j] = a, ga
-    if not np.isfinite(out[:, [11, 12, 23, 24]]).all():
-        raise SystemExit('the torso was never tracked: use a clip with the whole person in view')
+    if not np.isfinite(out[:, [11, 12]]).all():
+        raise SystemExit('the shoulders were never tracked: use a clip with at least the upper body in view')
     for j in range(33):          # never confidently seen: use whatever the model guessed
         if not np.isfinite(out[:, j]).all():
             out[:, j] = smooth(P[:, j], ok * 0.3 + 0.0, fps, 2.0)
@@ -302,6 +302,74 @@ def balance(P, w, stats):
     return P
 
 
+UNSEEN_SEC = 0.25       # a joint out of the picture for longer than this is not guessed
+
+
+def unseen(d, W, H, fps):
+    """per landmark: outside the picture (or doubtful right at its edge). The pose model still returns a position there, but it
+    is invented. Short exits are left to the gap recovery."""
+    x, y = d['img'][..., 0] / W, d['img'][..., 1] / H
+    v = np.nan_to_num(d['vis'])
+    edge = lambda m: (x < m) | (x > 1 - m) | (y < m) | (y > 1 - m)
+    off = np.isfinite(x) & (edge(0) | (edge(0.03) & (v < 0.4)))
+    off = np.stack([clean_mask(off[:, j], max(2, int(UNSEEN_SEC * fps)), int(0.3 * fps)) for j in range(33)], 1)
+    return off | (off.mean(0) > 0.8)       # nearly always outside: a few doubtful frames must not make the body sit down and get up
+
+
+def rest_unseen(P, w, off, d, W, H, fps, stats):
+    """replace invented legs and hips by a calm pose that agrees with what is visible: an upright trunk under the shoulders, legs
+    standing under the body. Eases in and out; joints that are seen are not touched. Arms keep the model's estimate."""
+    P, w = P.copy(), w.copy()
+    k = max(2, int(0.2 * fps))
+    stats['unseen_pct'] = {}
+    ln = lambda a, b: np.median(np.linalg.norm(P[:, a] - P[:, b], axis=1))
+
+    def put(j, target, m):
+        u = ramp(m, k)
+        P[:, j] = P[:, j] * (1 - u)[:, None] + target * u[:, None]
+        w[:, j] = np.maximum(w[:, j] * (1 - u), 0.6 * u)
+
+    def note(name, m):
+        if m.any():
+            stats['unseen_pct'][name] = round(100 * float(m.mean()), 1)
+
+    sh, hp = (P[:, 11] + P[:, 12]) / 2, (P[:, 23] + P[:, 24]) / 2
+    m = off[:, 23] | off[:, 24]
+    if m.any():                                      # hips cut off: an upright trunk under the shoulders
+        note('hips', m)
+        tl, hw = np.median(np.linalg.norm(sh - hp, axis=1)), ln(23, 24) / 2
+        across = unit((P[:, 11] - P[:, 12]) * [1, 0, 1])
+        old = P.copy()
+        for j, sg in ((23, 1), (24, -1)):
+            put(j, sh - Y * tl + across * hw * sg, m)
+        for j in range(25, 33):                      # the legs move along
+            P[:, j] += P[:, 23 + (j - 23) % 2] - old[:, 23 + (j - 23) % 2]
+    across = unit((P[:, 23] - P[:, 24]) * [1, 0, 1])
+    fwd = np.cross(across, Y)
+    # a raised thigh whose lower leg is missing says nothing about what carries the body (a seat? the floor?): both legs stand
+    lost = np.zeros((len(P), 2), bool)
+    for i in (0, 1):
+        for a, b in runs(off[:, L['an'][i]]):
+            th = unit(P[a:b, L['kn'][i]] - P[a:b, L['hip'][i]])
+            lost[a:b, i] = np.median(-th[:, 1]) < np.cos(np.radians(50))
+    lost = clean_mask(lost.any(1) & off[:, L['an'][0]] & off[:, L['an'][1]], 1, int(0.5 * fps))
+    for i, s in enumerate(SIDES):
+        sg = 1 if i == 0 else -1
+        h, kn, an, he, to = (L[q][i] for q in ('hip', 'kn', 'an', 'heel', 'toe'))
+        lt, ls = ln(h, kn), ln(kn, an)
+        mk = off[:, kn] | lost
+        ma = off[:, an] | mk
+        mf = ma | (off[:, he] & off[:, to])
+        note(s + 'Leg', ma)
+        put(kn, P[:, h] + unit(-Y + 0.05 * sg * across + 0.09 * fwd) * lt, mk)
+        put(an, P[:, kn] + unit(-Y + 0.03 * sg * across - 0.09 * fwd) * ls, ma)
+        fd = unit(fwd + 0.2 * sg * across)
+        put(he, P[:, an] - Y * 0.05 - fd * 0.05, mf)
+        put(to, P[:, an] - Y * 0.05 + fd * 0.15, mf)
+        note(s + 'Arm', off[:, L['wr'][i]] | off[:, L['el'][i]])       # reported only: the model's guess beat every rest pose tried
+    return P, w
+
+
 def build(d, rig, fps, W, H, f, stats):
     n = len(d['time'])
     p = Pose(rig, n)
@@ -310,6 +378,7 @@ def build(d, rig, fps, W, H, f, stats):
     stats['gravity'] = np.round(G, 5).tolist()
     P = P @ G.T
     P = balance(P, w, stats)
+    P, w = rest_unseen(P, w, unseen(d, W, H, fps), d, W, H, fps, stats)
     tw = w[:, [11, 12, 23, 24]].min(1)
     up, hx, sx = S.trunk(P)
     che = smooth_rot(S.frame_yx(up, sx), 0.05 + tw, fps, 5)
