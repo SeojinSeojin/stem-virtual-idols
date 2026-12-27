@@ -10,6 +10,8 @@ SEOL, BOMI, HAEON (final v2) and YUL rigs. **Music agents: use these for new son
 | **Street Beat** (energetic, sporty) | `v2_street_a` black and ice-blue crop top with split trousers, `v2_street_b` ice-blue techwear with a belted mini skirt | `v2_street_b` cropped peach jacket, white trousers, white sneakers | `v2_street_a` navy shirt, check trousers, white sneakers | `v2_street_a` black tactical suit |
 | **Academy** (school uniform) | `v2_academy_a` navy blazer with a plaid skirt, `v2_academy_b` navy sailor uniform | `v2_academy_b` beige blazer with a pleated skirt | `v2_academy_a` beige blazer, tie and check trousers, `v2_academy_b` shirt with tie and belt | `v2_academy_a` grey cardigan with a tie, `v2_academy_b` black stand-collar uniform with gold buttons |
 
+**SEOL's default costume (`model.vrm`) is retired for new work (owner 2026-12-27):** always give her a v2 outfit.
+
 Pick one collection per scene so the group reads as a set (for example Academy for classroom scenes, Street Beat for
 drops, Soft Romance for ballads or endings). In `songs/<id>/cast.json`, outfits can differ per member:
 

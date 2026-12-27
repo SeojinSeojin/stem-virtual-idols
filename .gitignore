@@ -73,3 +73,7 @@ output/design_exploration/**/*.png
 output/design_exploration/**/*.jpg
 output/design_exploration/**/*.blend
 output/design_exploration/**/bake.json
+
+# video-to-motion pipeline: environment and generated clips/reports (docs/MOTION_CAPTURE.md)
+.venv-mocap/
+output/mocap/

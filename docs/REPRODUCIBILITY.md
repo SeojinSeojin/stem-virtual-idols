@@ -30,6 +30,8 @@ Ubuntu 24.04.5, 16 vCPU, 88 GB RAM, NVIDIA L40S 46 GB, driver 580.178.04 (CUDA 1
 - Node 22.11.0 local in `.tools/node`. npm: three 0.170.0, @pixiv/three-vrm 3.3.3, puppeteer 23.10.4 (bundles Chrome headless shell), esbuild 0.24.0, ws 8.18.0 (`src/web/package-lock.json`).
 - System: ffmpeg 6.1, imagemagick, fonts-noto-cjk, Chrome runtime libs.
 
+- Motion capture (optional, separate from `.venv`): `scripts/mocap.sh setup` creates `.venv-mocap` from `tools/mocap/requirements.txt` (mediapipe 1.5.0) and fetches the models pinned by sha256 in `tools/mocap/models.json` into `.cache/mocap/`. See `docs/MOTION_CAPTURE.md`.
+
 ## Assets and licenses
 `assets/manifest.tsv` (URL, sha256, extraction member, license) and `assets/licenses.json`. Characters are pixiv VRoid Project samples (VRoid Hub license embedded in the VRM meta: corporate commercial use, modification and redistribution allowed, credit unnecessary). Safety shorts are a runtime texture modification, which the license permits. Pretendard font OFL-1.1. Models: Whisper large-v3 and Demucs htdemucs (MIT, analysis only).
 

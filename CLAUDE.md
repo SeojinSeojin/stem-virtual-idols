@@ -10,6 +10,10 @@ Before making ANY visual, animation, camera, choreography, subtitle or typograph
 Never modify the original song audio. Never commit audio, model weights or rendered videos.
 Verification tools: `node scripts/render.mjs --frames ...` (stills), `--cam '{...}'` (inspection camera), `--scan file --debugShorts` (coverage scan), and the `QA:` line (shoulder/elbow counters).
 
+## Motion capture from video
+To turn a dance video into avatar motion, use `scripts/mocap.sh` and read "Guide for agents" in `docs/MOTION_CAPTURE.md` first. Only clips that pass the gate (`solve` exits 0) may be used; never loosen `tools/mocap/limits.json` to make a clip pass. Clips are not connected to song storyboards yet.
+SEOL's default costume (`model.vrm`) is retired for new work: set a v2 outfit in the song's `wardrobe` (owner 2026-12-27).
+
 ## External specialist skills
 Run `scripts/install_skills.sh` once per machine (pinned, project-local). Before working on:
 - animation/choreography/rigging: read `.claude/skills/threejs-animation`, `animation-principles-blender`, `rigging-principles-blender` (principles only, no Blender migration)
