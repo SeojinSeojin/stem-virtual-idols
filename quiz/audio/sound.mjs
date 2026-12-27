@@ -6,7 +6,15 @@ const scale = (i) => 72 + 12 * Math.floor(i / 5) + PENTA[((i % 5) + 5) % 5];
 const VOICE = { seol: 79, bomi: 84, haeon: 76, yul: 74 }; // each idol's caption blip has its own pitch
 const rng = (s) => () => { s = (s + 0x6d2b79f5) | 0; let x = Math.imul(s ^ (s >>> 15), 1 | s); x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x; return ((x ^ (x >>> 14)) >>> 0) / 4294967296; };
 
+// speed quiz: `sound` in the episode picks each cue (or 'none'); every cue sits exactly on its timeline event
+export const SPEED_SOUNDS = { countdown: { tick: { name: 'tick', midi: 86, g: 0.62 }, blip: { name: 'pop', midi: 84, g: 0.55 } }, reveal: { ding: { name: 'ding', midi: 79, g: 0.75 }, chime: { name: 'chime', midi: 72, g: 0.6 } }, transition: { whoosh: { name: 'whoosh', g: 0.42 }, pop: { name: 'pop', midi: 76, g: 0.5 } } };
+function speedCues(ep) {
+  const want = { countdown: 'tick', reveal: 'ding', transition: 'whoosh', ...ep.spec.sound }, out = [], add = (t, kind, o) => { if (want[kind] === 'none') return; const c = SPEED_SOUNDS[kind][want[kind]]; if (!c) throw new Error(`${ep.spec.id}: unknown ${kind} sound "${want[kind]}"`); out.push({ t: Math.round(t * 1000) / 1000, kind, ...c, ...o }); };
+  for (const q of ep.rounds) { add(q.t0, 'transition'); for (let s = 0; q.think + s < q.reveal - 1e-6; s++) add(q.think + s, 'countdown', s === Math.ceil(q.reveal - q.think) - 1 ? { g: 0.8 } : {}); add(q.reveal, 'reveal'); }
+  add(ep.phases.outro[0], 'transition'); out.push({ t: ep.phases.outro[0] + 0.3, name: 'bell', midi: 79, g: 0.45 }); for (const l of ep.lines) out.push({ t: l.t0, name: 'blip', midi: VOICE[l.who] ?? 79, g: 0.3 }); return out.sort((a, b) => a.t - b.t);
+}
 export function cues(ep) {
+  if (ep.rounds) return speedCues(ep);
   const P = ep.phases, e = ep.spec, out = [], add = (t, name, o = {}) => out.push({ t: Math.round(t * 1000) / 1000, name, ...o });
   add(0.02, 'whoosh', { g: 0.5 });
   e.options.forEach((_, i) => add(0.2 + i * 0.09, 'pop', { midi: scale(i), g: 0.45, pan: (i / Math.max(1, e.options.length - 1) - 0.5) * 0.5 }));
@@ -40,6 +48,7 @@ const INST = {
   pluck: { dur: 0.8, f: (t, c) => 0.7 * tone(t, c.midi - 12, 0.18) },
   thump: { dur: 0.45, f: (t) => env(t, 0.003, 0.11) * (Math.sin(TAU * (62 * t + 3.2 * (1 - Math.exp(-t / 0.03)))) + 0.35 * Math.sin(TAU * 190 * t) * Math.exp(-t / 0.04)) },
   chime: { dur: 2.6, wet: 0.35, f: (t, c) => 0.34 * run(t, [0, 4, 7, 12, 16].map((k) => c.midi + k), 0.07, 0.75) },
+  ding: { dur: 1.3, wet: 0.25, f: (t, c) => 0.5 * run(t, [c.midi, c.midi + 5, c.midi + 9], 0.06, 0.34) },
   bell: { dur: 2.4, wet: 0.35, f: (t, c) => 0.36 * run(t, [c.midi, c.midi + 5], 0.13, 0.7) },
   whoosh: { dur: 0.42, noise: (u) => 500 + 2600 * Math.sin(Math.PI * u), f: (t, c, n) => 0.9 * n * Math.sin(Math.PI * Math.min(1, t / 0.42)) ** 2 },
   riser: { noise: (u) => 400 + 4200 * u * u, f: (t, c, n) => { const u = t / c.dur, cut = Math.min(1, (c.dur - t) / 0.05), beat = t % 0.65; return cut * (0.8 * u * u * n + 0.16 * u * Math.sin(TAU * (220 * t + (110 * t * t) / c.dur))) + 0.9 * cut * env(beat, 0.004, 0.08) * Math.sin(TAU * 70 * beat); } },
@@ -48,6 +57,10 @@ const INST = {
 // Fits a finished song to an episode without stretching or looping it. It opens the video, and the cut hides in the suspense dip: the
 // song comes back on the reveal at the earliest downbeat from which its own ending still fits, so the video ends where the song ends.
 export function arrange(track, ep, { downbeats, end }) {
+  if (ep.rounds) { // speed quiz: one uncut stretch of the song that ends with the video
+    const from = [0, ...downbeats].find((d) => end - d <= ep.duration); if (from === undefined) throw new Error(`${ep.spec.id}: this track has no downbeat close enough to its end`);
+    const d0 = Math.round(from * SR); return { from, music: track.map((x) => Float32Array.from({ length: Math.round(ep.duration * SR) }, (_, i) => (x[d0 + i] || 0) * Math.min(1, i / (0.02 * SR)))) };
+  }
   const N = Math.round(ep.duration * SR), t = ep.phases.reveal[0], cut = Math.round(t * SR), from = downbeats.find((d) => end - d <= ep.duration - t) ?? downbeats.at(-1), F = Math.round(0.02 * SR), d0 = Math.round(from * SR);
   if (t > end || end - from > ep.duration - t) throw new Error(`${ep.spec.id}: this track does not fit the episode`);
   return { from, music: track.map((x) => { const y = new Float32Array(N); for (let i = 0; i < cut - F; i++) y[i] = (x[i] || 0) * Math.min(1, (cut - F - i) / (0.4 * SR)); for (let i = cut - F; i < N; i++) y[i] = (x[d0 + i - cut] || 0) * Math.min(1, (i - cut + F) / F); return y; }) };
@@ -58,7 +71,7 @@ export function renderSound(ep, music, o = {}) {
   const N = Math.round(ep.duration * SR), L = new Float32Array(N), R = new Float32Array(N), wet = new Float32Array(N);
   const key = o.transpose || 0; // move the pitched effects into the song's key
   cues(ep).forEach((c, ci) => {
-    if (music && c.name === 'tick' && c.g < 0.5) return; // with music only the last three seconds tick
+    if (music && !ep.rounds && c.name === 'tick' && c.g < 0.5) return; // with music only the last three seconds tick
     if (c.midi) c.midi += key; const I = INST[c.name], dur = c.dur || I.dur, n0 = Math.round(c.t * SR), len = Math.round(dur * SR), rand = rng((ep.spec.seed || 1) * 1009 + ci), pan = c.pan || 0; let lo = 0, bp = 0;
     for (let i = 0; i < len && n0 + i < N; i++) {
       const t = i / SR; let n = rand() * 2 - 1;
@@ -73,7 +86,7 @@ export function renderSound(ep, music, o = {}) {
   const P = ep.phases, mg = o.musicGain ?? 0.5, ramp = (t, a, b) => Math.max(0, Math.min(1, (t - a) / (b - a)));
   for (let i = 0; i < N; i++) {
     const t = i / SR, end = Math.min(1, (N - 1 - i) / (0.3 * SR));
-    if (music) { const dip = 1 - 0.8 * (ramp(t, P.suspense[0] - 0.2, P.suspense[0] + 0.3) - ramp(t, P.reveal[0] - (o.fitted ? 0.02 : 0), P.reveal[0] + (o.fitted ? 0 : 0.15))), g = mg * dip * Math.min(1, t / 0.1) * Math.min(1, (ep.duration - t) / (o.fitted ? 0.3 : 1.5)); L[i] += g * (music[0][i] || 0); R[i] += g * (music[1][i] || 0); }
+    if (music) { const dip = ep.rounds ? 1 : 1 - 0.8 * (ramp(t, P.suspense[0] - 0.2, P.suspense[0] + 0.3) - ramp(t, P.reveal[0] - (o.fitted ? 0.02 : 0), P.reveal[0] + (o.fitted ? 0 : 0.15))), g = mg * dip * Math.min(1, t / 0.1) * Math.min(1, (ep.duration - t) / (o.fitted ? 0.3 : 1.5)); L[i] += g * (music[0][i] || 0); R[i] += g * (music[1][i] || 0); }
     for (const c of [L, R]) { const x = c[i] * end * 0.8, a = Math.abs(x); c[i] = a < 0.6 ? x : Math.sign(x) * (0.6 + 0.2 * Math.tanh((a - 0.6) / 0.2)); } // never above 0.8 (-1.9 dBFS)
   }
   return [L, R];

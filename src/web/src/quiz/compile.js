@@ -2,6 +2,7 @@
 import { PRESETS } from './presets.js';
 import { PERSONA } from './persona.js';
 import { PAIRS } from './pairs.js';
+import { compileSpeed } from './speed.js';
 
 export const CATEGORIES = {
   invariants: 'Impossible states', deduction: 'Logical deduction', evidence: 'Misleading evidence', probability: 'Probability',
@@ -39,6 +40,7 @@ export function timeOf(at, phases) {
 }
 
 export function compile(e) {
+  if (e.format === 'speed') return compileSpeed(e, finishClips);
   const err = validate(e); if (err.length) throw new Error(`episode ${e.id || '?'}:\n  ` + err.join('\n  '));
   const phases = {}; let t = 0;
   for (const p of PHASES) { phases[p] = [r3(t), r3(t + e.timing[p])]; t += e.timing[p]; }

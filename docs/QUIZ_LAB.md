@@ -4,7 +4,7 @@ Vertical quiz Shorts in which one or two idols solve the puzzle along with the v
 page (`src/web/quiz.html`), bundle (`build_quiz.mjs`) and driver (`scripts/quiz.sh`). It reuses the VRMs, outfits, face
 rig, arm/leg solver and idol-motion guard of the music videos.
 
-**Status: the owner approved the look of the three pilots and the reaction library (2026-12-26). The sound effects and the PRISM mix still need the owner's ear.**
+**Status: the owner approved the look of the three pilots and the reaction library (2026-12-26). The Korean versions and the speed quiz pilots (2026-12-27) await the owner's review. The sound effects and the PRISM mix still need the owner's ear.**
 
 ## Commands
 ```bash
@@ -83,6 +83,35 @@ the video, dips for the suspense, and returns on the reveal at a measured downbe
 Pitched effects move into the song's key, and only the last three countdown seconds tick. It sits at -20 LUFS (`--level`).
 `--music none` gives effects only; `--music <file>` takes any other track (for example from the YouTube Audio Library: note any
 attribution it requires). Do not commit music files. The "no added SFX" rule in the production bible is about songs, not quizzes.
+
+To publish finished quizzes, follow `docs/QUIZ_UPLOAD_GUIDE.md`.
+
+## Languages
+`<episode>-ko` is the Korean version of `<episode>`: `quiz/i18n/ko/<episode>.json` replaces the words, `quiz/i18n/ko.json` the fixed
+labels. Puzzle, answer, timing and acting come from the one original, so both are proven by the same check. A missing translation stops
+the render.
+
+## Speed quiz
+Five four-option questions in 29.9 s: 0.4 s to slide in, exactly 3 s to think, 1.9 s of answer with a one-line fact, then a 3.4 s
+"How many did you get?". It is a second format on the same engine (`"format": "speed"`): `speed.js` turns questions into rounds, picks and
+acting clips and draws the card; idols, presets, guard, QA, chunk cache, captions and sound mixing are shared.
+
+    scripts/quiz.sh check                            # proves every fact, refuses repeated questions
+    scripts/quiz.sh facts                            # live cross-check of the answers that have a Wikidata entry
+    scripts/quiz.sh speed-new science --count 3 --seed 7   # batch: new episodes from unused questions, acting chosen and checked
+    scripts/quiz.sh render speed-001-general [speed-001-general-ko]
+
+- **Questions** live in `quiz/speed/bank/<category>.json` (general, science, math, geography, history, technology, language,
+  misconceptions). Each has a difficulty 1 to 5, sources, the date it was checked, a `proof` that is executed against all four options, and
+  optional Korean text. The proof guarantees one right answer *given the values*; a person still has to check those values in the sources.
+- **Episodes** (`quiz/speed/episodes/`) only name five question ids, a cast, a theme and seeds. Answer places are shuffled by the seed.
+- **Acting** is picked from the reaction presets: no per-episode animation. In rounds 2 and 4 one member realises first. `results` fixes
+  who is right. `speed-new` and `speed-fit` try acting combinations until every frame passes the motion gate and store the choice.
+- **Sound**: `"music": "<name in quiz/audio/music.json>"`, `"sound": {"countdown": "tick|blip|none", "reveal": "ding|chime|none",
+  "transition": "whoosh|pop|none"}`. PRISM starts at the downbeat from which its own ending closes the video, without a cut. A new
+  soundtrack needs one entry in `music.json`.
+- Members' answers appear together with the solution, so they never give it away.
+- Do not mass-produce before the owner has approved the three pilots.
 
 ## Shared code touched
 All opt-in, off for songs: `character.js` pose keys `shrug` and `handLocal`; `MotionSystem` option `ease` (guard corrections ease in

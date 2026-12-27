@@ -51,3 +51,14 @@ test('music: the song returns on the reveal at a downbeat and its own ending fit
     const [L] = renderSound(ep, arrange([x, x], ep, S).music, { fitted: true, transpose: 5 }); assert.ok(L.every((v) => Math.abs(v) <= 0.801));
   }
 });
+
+test('Korean versions keep the puzzle, answer, timing and acting, and translate every visible word', async () => {
+  const { loadEpisode, localized } = await import('../../quiz/i18n/localize.mjs'), ids = localized('ko'); assert.deepEqual(ids, eps.map((e) => e.id + '-ko').sort());
+  for (const e of eps) {
+    const k = loadEpisode(e.id + '-ko'), a = compile(e), b = compile(k); assert.deepEqual(await solve(k), [e.answer]); assert.equal(k.answer, e.answer);
+    assert.deepEqual(b.clips, a.clips); assert.deepEqual(b.phases, a.phases); assert.deepEqual(b.picks, a.picks); assert.deepEqual(b.lines.map((l) => [l.t0, l.t1, l.who]), a.lines.map((l) => [l.t0, l.t1, l.who]));
+    for (const s of [k.question.text, k.question.sub, k.visual.note, k.concept.name, k.concept.text, ...k.options.map((o) => o.label), ...k.lines.map((l) => l.text), ...k.explanation.map((s) => s.text), ...(k.puzzle.tasks || []).flatMap((q) => [q.name, q.short])].filter(Boolean)) { assert.match(s, /[가-힣]/, s); assert.doesNotMatch(s, /[A-Za-z]{2,}/, s); assert.equal(s.split('**').length % 2, 1, s); }
+  }
+  const src = ['visuals', 'board'].map((f) => fs.readFileSync(path.join(DIR, `../src/web/src/quiz/${f}.js`), 'utf8')).join(), L = loadEpisode('001-fake-elevator-photo-ko').L;
+  for (const [, s] of src.matchAll(/tr\([\w.]+, '([^']+)'/g)) assert.ok(L[s], `untranslated: ${s}`);
+});

@@ -6,6 +6,9 @@
 //   seams  [id ...]                    chunk joins match a continuous run
 //   render <id> [--w 2160 --h 3840 --jobs 6 --force]   checks + QA + only the chunks that changed + join
 //          sound is added at the join: effects plus the PRISM song. --music <name in quiz/audio/music.json, file or none>, --silent for no sound
+//   speed-new <category> [--count N --seed S]   batch: speed quiz episodes from unused bank questions
+//   speed-fit <id ...>                 choose an acting combination that passes the motion checks (speed-new does this by itself)
+//   facts                              cross-checks answers with Wikidata
 //   sound  [id ...] [--music name] only the soundtrack, as a WAV
 //   pairs  [--only seol-bomi] [--what qa,sheet,video]          paired scenes for every duo
 //   lab    [--only seol] [--w 540] [--what qa,sheet,video]  reaction library: QA, contact sheets, demo clips
@@ -16,17 +19,20 @@ import { compile } from '../src/web/src/quiz/compile.js';
 import { PRESETS, PRESET_NAMES } from '../src/web/src/quiz/presets.js';
 import { PERSONA } from '../src/web/src/quiz/persona.js';
 import { PAIRS } from '../src/web/src/quiz/pairs.js';
+import { loadEpisode, localized, speedAll, LANGS } from '../quiz/i18n/localize.mjs';
+import { checkSpeed, generate, crossCheck } from '../quiz/speed/bank.mjs';
 import { renderSound, arrange, wav, SR } from '../quiz/audio/sound.mjs';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), require = createRequire(path.join(ROOT, 'src/web/package.json'));
 const [cmd, ...rest] = process.argv.slice(2), pos = [], args = {};
 for (let i = 0; i < rest.length; i++) if (rest[i].startsWith('--')) args[rest[i].slice(2)] = rest[i + 1] && !rest[i + 1].startsWith('--') ? rest[++i] : true; else pos.push(rest[i]);
 const FPS = 30, WARM = 1.5, CHUNK = 3, OUT = path.join(ROOT, 'output/quiz'), rel = (f) => path.relative(ROOT, f);
 const sha = (b) => crypto.createHash('sha256').update(b).digest('hex'), shaFile = (f) => sha(fs.readFileSync(f));
-const load = (id) => JSON.parse(fs.readFileSync(path.join(ROOT, 'quiz/episodes', id + '.json'), 'utf8'));
-const allIds = () => fs.readdirSync(path.join(ROOT, 'quiz/episodes')).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5)).sort();
+const load = loadEpisode; // "<id>-ko" is the Korean version of <id>
+const allIds = () => fs.readdirSync(path.join(ROOT, 'quiz/episodes')).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5)).sort().concat(LANGS.flatMap(localized), speedAll());
 
 // ---------- answer checks ----------
 async function check(spec) {
+  if (spec.format === 'speed') { const ep = compile(spec); console.log(`OK  ${spec.id}: ${checkSpeed(spec.id.replace(/-ko$/, ''))}. ${ep.duration}s`); return ep; }
   const ep = compile(spec), { check: run } = await import(path.join(ROOT, 'quiz/verify', spec.verify + '.mjs')), r = run(spec.puzzle, spec);
   const match = spec.options.filter((o) => r.answers.some((a) => Object.entries(a).every(([k, v]) => o[k] === v)));
   if (match.length !== 1 || match[0].id !== spec.answer) throw new Error(`${spec.id}: the check finds ${match.map((o) => o.id).join() || 'no option'}, the episode says ${spec.answer} (${r.detail})`);
@@ -75,6 +81,17 @@ async function surveyEpisode(id) {
   return { spec, ep, s, dir, base: [RENDER_CODE.map((f) => shaFile(path.join(ROOT, f))), models, spec.theme, spec.seed], pass: s.report.pass && !s.faceIssues.length };
 }
 
+// speed quizzes direct themselves: try acting combinations until every frame passes the motion, face and eye checks, and store the choice
+async function fitActing(id) {
+  const file = path.join(ROOT, 'quiz/speed/episodes', id + '.json');
+  for (let k = 0; k < +(args.tries || 10); k++) {
+    const spec = { ...load(id), acting: k }, s = await survey({ spec }, compile(spec).duration), hard = (s.summary.match(/^BLOCK.*$/gm) || []).map((l) => l.split(' -> ')[0]); // eslint-disable-line no-await-in-loop
+    if (s.report.pass && !s.faceIssues.length) { const e = JSON.parse(fs.readFileSync(file)); e.acting = k; fs.writeFileSync(file, JSON.stringify(e, null, 2) + '\n'); console.log(`${id}: acting ${k} passes every check`); return true; }
+    console.log(`${id}: acting ${k} rejected: ${[...hard, ...s.faceIssues].slice(0, 3).join(' | ')}`);
+  }
+  console.error(`${id}: no acting combination passed`); process.exitCode = 1; return false;
+}
+
 // chunks start cold after a short warm-up: every join must land on the pose a continuous run would have
 const ang = (a, b) => 2 * Math.acos(Math.min(1, Math.abs(a.reduce((s, x, i) => s + x * b[i], 0)))) * 57.2958;
 async function seams(id) {
@@ -88,19 +105,19 @@ async function seams(id) {
 
 // ---------- sound ----------
 const SONGS = JSON.parse(fs.readFileSync(path.join(ROOT, 'quiz/audio/music.json'), 'utf8'));
-function song() { // --music <name in music.json | file | none>, default prism; checked before any rendering starts
-  const name = String(args.music || 'prism'); if (name === 'none' || args.silent) return null;
+function song(music) { // --music <name in music.json | file | none>, default prism; checked before any rendering starts
+  const name = String(args.music || music || 'prism'); if (name === 'none' || args.silent) return null;
   const S = SONGS[name], file = S ? path.join(ROOT, S.file) : name;
   if (!fs.existsSync(file)) throw new Error(`music: ${file} is missing${S ? `; restore it with:\n  ${S.restore}\nor use --music none` : ''}`);
   if (S && crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex') !== S.sha256) throw new Error(`music: ${file} is not the original ${name} track`);
   return { ...S, name, file, known: !!S };
 }
 function sound(id, ep) {
-  const dir = path.join(OUT, id), f = path.join(dir, 'sound.wav'), S = song(), o = {}; let music = null; fs.mkdirSync(dir, { recursive: true });
+  const dir = path.join(OUT, id), f = path.join(dir, 'sound.wav'), S = song(ep.spec.music), o = {}; let music = null; fs.mkdirSync(dir, { recursive: true });
   if (S) {
-    const part = S.known ? [] : ['-t', String(ep.duration)], r = spawnSync('ffmpeg', ['-nostdin', '-v', 'error', '-i', S.file, ...part, '-ac', '2', '-ar', String(SR), '-f', 'f32le', '-'], { maxBuffer: 1 << 28 }); if (r.status || !r.stdout?.length) throw new Error(`music: cannot read ${S.file}`);
+    const part = S.downbeats ? [] : ['-t', String(ep.duration)], r = spawnSync('ffmpeg', ['-nostdin', '-v', 'error', '-i', S.file, ...part, '-ac', '2', '-ar', String(SR), '-f', 'f32le', '-'], { maxBuffer: 1 << 28 }); if (r.status || !r.stdout?.length) throw new Error(`music: cannot read ${S.file}`);
     const x = new Float32Array(new Uint8Array(r.stdout).buffer), n = x.length / 2; music = [new Float32Array(n), new Float32Array(n)]; for (let i = 0; i < n; i++) { music[0][i] = x[2 * i]; music[1][i] = x[2 * i + 1]; }
-    if (S.known) { const a = arrange(music, ep, S); music = a.music; o.fitted = true; o.transpose = S.transpose; console.log(`${id}: ${S.name} from its start, back on the reveal (${ep.phases.reveal[0]}s) at ${a.from}s`); }
+    if (S.downbeats) { const a = arrange(music, ep, S); music = a.music; o.fitted = true; o.transpose = S.transpose; console.log(`${id}: ${S.name} ${ep.rounds ? `from ${a.from}s, uncut to its ending` : `from its start, back on the reveal (${ep.phases.reveal[0]}s) at ${a.from}s`}`); }
     else if (n < (ep.duration - 0.5) * SR) console.warn(`warning: the track ends after ${(n / SR).toFixed(1)}s, the episode lasts ${ep.duration}s`);
     const m = spawnSync('ffmpeg', ['-nostdin', '-i', S.file, ...part, '-af', 'ebur128', '-f', 'null', '-']).stderr.toString().match(/I:\s+(-?[\d.]+) LUFS/g); // bring any track to the same level
     o.musicGain = Math.min(4, 10 ** ((+(args.level || S.level || -18) - parseFloat(m.at(-1).slice(2))) / 20)) / 0.8;
@@ -125,7 +142,7 @@ async function encoder(cfg, W, H) { // one browser that can encode any number of
 }
 const packets = (f) => +spawnSync('ffprobe', ['-v', 'error', '-count_packets', '-select_streams', 'v', '-show_entries', 'stream=nb_read_packets', '-of', 'csv=p=0', f]).stdout.toString().trim();
 async function render(id) {
-  song();
+  song(load(id).music);
   const W = +(args.w || 2160), H = +(args.h || 3840), crf = args.crf || 14, preset = args.preset || 'slow', E = await surveyEpisode(id);
   if (!E.pass && !args.draft) { console.error('render stopped: fix the blocking ranges above (or use --draft for a review render)'); return false; }
   const N = E.s.digests.length, dir = path.join(E.dir, `chunks_${W}x${H}`), list = []; fs.mkdirSync(dir, { recursive: true });
@@ -211,7 +228,10 @@ async function pairs() {
 const brief = (r) => `${r.metric || r.type} ${r.regions.join('/')} ${r.unit === 'm' ? (r.worst * 100).toFixed(1) + 'cm' : (+r.worst).toFixed(1)}>${r.unit === 'm' ? (r.tol * 100).toFixed(1) : r.tol} @${r.t0.toFixed(1)}-${r.t1.toFixed(1)}`;
 
 try {
-  if (cmd === 'check') for (const id of pos.length ? pos : allIds()) await check(load(id));
+  if (cmd === 'speed-new') { const made = generate(pos[0], +(args.count || 1), +(args.seed || 1)); for (const id of made) { await check(load(id)); await fitActing(id); } }
+  else if (cmd === 'speed-fit') for (const id of pos) await fitActing(id);
+  else if (cmd === 'facts') { const r = await crossCheck(); for (const x of r) console.log(`${x.ok ? 'OK  ' : 'DIFF'} ${x.id}: Wikidata says ${x.names.join(', ')}`); if (r.some((x) => !x.ok)) process.exitCode = 1; }
+  else if (cmd === 'check') for (const id of pos.length ? pos : allIds()) await check(load(id));
   else if (cmd === 'qa') for (const id of pos.length ? pos : allIds()) { if (!(await surveyEpisode(id)).pass) process.exitCode = 1; }
   else if (cmd === 'render') for (const id of pos) { if (!(await render(id))) process.exitCode = 1; }
   else if (cmd === 'stills') { const id = pos[0], W = +(args.w || 1080), { browser, page } = await open({ spec: load(id), width: W, height: Math.round((W * 16) / 9) }); for (const t of String(args.t || '0').split(',').map(Number)) { const f = path.join(OUT, id, 'stills', `t${t.toFixed(2).padStart(5, '0')}.jpg`); await still(page, t, f); console.log(rel(f)); } await browser.close(); }
