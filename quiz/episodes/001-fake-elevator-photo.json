@@ -1,0 +1,44 @@
+{
+  "id": "001-fake-elevator-photo",
+  "category": "invariants", "difficulty": 2, "theme": "violet", "seed": 21,
+  "verify": "elevator",
+  "question": {
+    "text": "One elevator photo is **fake**. Which floor is **impossible**?",
+    "sub": "This elevator has only two buttons. It can be pressed any number of times."
+  },
+  "visual": { "type": "elevator" },
+  "puzzle": { "start": 1, "up": 6, "down": 9, "floors": 20, "photos": [16, 4, 12, 19], "demoPath": [1, 7, 13, 4, 10, 16, 7, 13, 19] },
+  "options": [
+    { "id": "A", "label": "Floor 16", "floor": 16 }, { "id": "B", "label": "Floor 4", "floor": 4 },
+    { "id": "C", "label": "Floor 12", "floor": 12 }, { "id": "D", "label": "Floor 19", "floor": 19 }
+  ],
+  "answer": "C",
+  "explanation": [
+    { "text": "Both buttons move in **steps of 3**: +6 is two steps, \u22129 is three.", "show": "threes", "weight": 1 },
+    { "text": "So from floor 1, you can only ever land on **1, 4, 7, 10, 13, 16, 19**.", "show": "hops", "weight": 1.35 },
+    { "text": "Floor 12 is **off the track**. No sequence of presses reaches it.", "show": "fake", "weight": 0.9 }
+  ],
+  "concept": { "name": "Invariant", "text": "Find what **never changes**, and you can rule out a state without trying every path." },
+  "timing": { "question": 4.5, "think": 11, "suspense": 1.3, "reveal": 3, "explain": 16, "outro": 5 },
+  "cast": { "members": [{ "id": "seol", "outfit": "v2_academy_a" }, { "id": "bomi", "outfit": "v2_academy_b" }] },
+  "direction": [
+    { "at": 0, "who": "bomi", "r": "curious" }, { "at": 0, "who": "seol", "r": "looking_at_question" },
+    { "at": 2.6, "who": "bomi", "r": "looking_at_camera" }, { "at": "question+4", "who": "seol", "r": "thinking" },
+    { "at": "think+0.2", "who": "bomi", "r": "thinking" }, { "at": "think+3.2", "who": "bomi", "r": "confident", "k": 0.8 },
+    { "at": "think+5.4", "who": "bomi", "r": "confused" }, { "at": "think+4.6", "who": "seol", "r": "deep_thinking" },
+    { "at": "think+7.9", "who": "seol", "r": "eureka" }, { "at": "think+8.9", "who": "bomi", "r": "looking_at_partner", "variant": "glance" },
+    { "at": "think+10.3", "who": "seol", "r": "confident", "variant": "chinUp", "k": 0.8 }, { "at": "think+10.9", "who": "bomi", "r": "looking_at_question", "variant": "lean" },
+    { "at": "reveal+0.3", "who": "bomi", "r": "impressed", "variant": "clap" }, { "at": "reveal+0.7", "who": "seol", "r": "celebrate" },
+    { "at": "explain+0", "who": "seol", "r": "explaining" }, { "at": "explain+0.5", "who": "bomi", "r": "looking_at_question" },
+    { "at": "explain+4.9", "who": "bomi", "r": "curious" }, { "at": "explain+5.3", "who": "seol", "r": "looking_at_question" },
+    { "at": "explain+8.6", "who": "bomi", "r": "eureka" }, { "at": "explain+9.4", "who": "seol", "r": "looking_at_partner", "variant": "amused" },
+    { "at": "explain+11.4", "who": "seol", "r": "explaining" }, { "at": "explain+11.9", "who": "bomi", "r": "impressed", "variant": "nod" },
+    { "at": "outro+0.2", "who": "bomi", "r": "celebrate" }, { "at": "outro+0.6", "who": "seol", "r": "looking_at_camera" }
+  ],
+  "lines": [
+    { "at": "think+3.3", "who": "bomi", "text": "Floor 4! It only jumps by 6." }, { "at": "think+5.7", "who": "bomi", "text": "Wait, 1, 7, 13... then down 9?" },
+    { "at": "think+8.6", "who": "seol", "text": "Look at 6 and 9 together." }, { "at": "suspense+0.1", "who": "seol", "text": "It has to be 12." },
+    { "at": "explain+8.8", "who": "bomi", "text": "So 4 was real all along!" }
+  ],
+  "picks": [ { "at": "think+3.8", "who": "bomi", "option": "B" }, { "at": "think+10.2", "who": "seol", "option": "C" } ]
+}

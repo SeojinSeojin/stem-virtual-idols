@@ -179,7 +179,8 @@ export function classify(m, limits = LIMITS) {
 function setQc(idol, name, q) { const n = idol.b(name); if (n) n.quaternion.copy(idol.anat.Sqi).multiply(q).multiply(idol.anat.Sq); }
 
 // Wrist: soft-limit flexion / deviation / roll, keeping the hand continuous with the forearm.
-export function correctWrists(idol, limits = LIMITS) {
+// exact: rebuild the bend as the same single rotation it was measured as, so the hand does not jump when a limit engages
+export function correctWrists(idol, limits = LIMITS, exact = false) {
   let changed = 0;
   for (const [s, S] of Object.entries(SIDES)) {
     const J = idol.anat.joints[s];
@@ -191,7 +192,9 @@ export function correctWrists(idol, limits = LIMITS) {
     const fl2 = softLimit(fl, limits.wristFlex.lo, limits.wristFlex.hi), dv2 = softLimit(dv, limits.wristDev.lo, limits.wristDev.hi);
     const tw2 = softLimit(tw, limits.wristTwist.lo, limits.wristTwist.hi);
     if (Math.abs(fl2 - fl) + Math.abs(dv2 - dv) + Math.abs(tw2 - tw) < 0.05) continue;
-    const swing = new THREE.Quaternion().setFromAxisAngle(palmAxis, fl2 * DEG).multiply(new THREE.Quaternion().setFromAxisAngle(radAxis, dv2 * DEG));
+    const rv = palmAxis.clone().multiplyScalar(fl2 * DEG).addScaledVector(radAxis, dv2 * DEG), ra = rv.length();
+    const swing = exact ? new THREE.Quaternion().setFromAxisAngle(ra > 1e-6 ? rv.normalize() : palmAxis, ra)
+      : new THREE.Quaternion().setFromAxisAngle(palmAxis, fl2 * DEG).multiply(new THREE.Quaternion().setFromAxisAngle(radAxis, dv2 * DEG));
     const twist = new THREE.Quaternion().setFromAxisAngle(J.dHand, J.supSign * tw2 * DEG);
     setQc(idol, S + 'Hand', swing.multiply(twist));
     changed++;

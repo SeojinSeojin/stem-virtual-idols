@@ -287,3 +287,10 @@ The source PNGs are 2160×3840. The wave frame is a diagnostic only.
 VRoid Studio 2.5.0 to `.tools/vroid/review/<stem>.vrm` (the hash must match), run `.venv/bin/python tools/idolforge/fit_wardrobe.py`
 (writes `.tools/vroid/fitted/`), copy each `<stem>.vrm` to `assets/characters/<member>/outfits/v2_<collection>_<a|b>.vrm`,
 and update `assets/checksums.sha256`. After restoring into a fresh worktree, build the renderer once: `cd src/web && node build.mjs`.
+
+## Quiz Lab and GPU library check (2026-12-26)
+- `scripts/quiz.sh` needs the normal setup (Node, `src/web/node_modules`, restored character VRMs, FFmpeg) plus ImageMagick
+  for contact sheets. It adds no npm packages. See `docs/QUIZ_LAB.md`.
+- `scripts/gpu_env.sh` (source it) compares the loaded NVIDIA kernel module with the installed user libraries. If they differ,
+  for example after an unattended driver upgrade without a reboot, it downloads the matching libraries to `.tools/nvidia/<version>` and
+  points Vulkan at them. The system driver is not changed; a reboot is the permanent fix.

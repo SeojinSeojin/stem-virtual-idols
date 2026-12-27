@@ -349,3 +349,14 @@ Approval is still pending.
 | Old songs unchanged | V | main vs branch | 01-backpropagation frames 20/52.3/95.1 s: 0 differing pixels |
 | Mesh-level (three-mesh-bvh) check on suspicious frames | N | - | evaluated, not built |
 | Demo scene passes the gate | B | `songs/90-idol-motion` | residual ranges listed in its report (arm swing vs skirt, turn-start slide, hug shoulder depth) |
+
+## Quiz Lab (2026-12-26, branch `feature/quiz-lab`)
+Details: `docs/QUIZ_LAB.md`. Evidence: `output/quiz/` (not in git).
+
+| Area | Status | Where | Evidence / notes |
+|---|---|---|---|
+| Reaction library: 18 presets, per-member variants | V (stills), awaiting owner review | `src/web/src/quiz/presets.js`, `persona.js`, `perform.js` | `scripts/quiz.sh lab`: 150/150 pass, 66 with warnings; sheets for all four members inspected |
+| Paired scenes: 8 scenes, 6 duos, both ways round | V (bomi-yul, seol-haeon sheets), I (other duos) | `pairs.js` | `scripts/quiz.sh pairs`: 96/96 pass, 85 with warnings |
+| Three pilots (invariant, insufficient evidence, greedy scheduling) | V (stills and motion strips), awaiting owner review | `quiz/episodes`, `quiz/verify` | answers proved by `scripts/quiz.sh check`; motion QA 0 blocking |
+| Changed-chunk rendering | V | `scripts/quiz.mjs`, `digest.js` | a one-gesture edit redrew 4 of 44 chunks; joins checked with `scripts/quiz.sh seams` |
+| Music videos unchanged by the opt-in hooks (`shrug`, `handLocal`, guard `ease`) | V | `character.js`, `motion/system.js`, `motion/anatomy.js` | 8 Backpropagation frames pixel-identical, 3 with the guard on |

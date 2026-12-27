@@ -274,8 +274,9 @@ export class Idol {
     this.setBoneEuler('neck', pose.neck);
     this.setBoneEuler('head', pose.head);
     // arms relaxed shoulders
-    this.setBoneEuler('leftShoulder', [0, 0, 0]);
-    this.setBoneEuler('rightShoulder', [0, 0, 0]);
+    const lift = (pose.shrug || 0) * 0.35; // optional (quiz module): both shoulders up; 0 for every music video
+    this.setBoneEuler('leftShoulder', [0, 0, lift]);
+    this.setBoneEuler('rightShoulder', [0, 0, -lift]);
     r.updateMatrixWorld(true);
     // arms IK (targets relative to current shoulder position in char-local axes)
     for (const side of ['L', 'R']) {
@@ -323,6 +324,8 @@ export class Idol {
       this.setBoneEuler(S + 'Hand', [0, 0, (side === 'L' ? -1 : 1) * (pose.wrist || 0.1)]);
       const aim = pose.handAim && pose.handAim[side];
       if (aim && aim.weight > 1e-3) this.aimHand(side, aim, pose.twistShare ?? 0.8);
+      const hl = pose.handLocal && pose.handLocal[side]; // opt-in (quiz): {roll, swing} from handLocalFor, already blended in the arm's own frame
+      if (hl) this.applyHandLocal(side, hl);
       this.handShape(S, side === 'L' ? pose.hsL : pose.hsR);
     }
     // legs IK to planted feet
@@ -378,6 +381,24 @@ export class Idol {
       lo.quaternion.multiply(give); hand.quaternion.premultiply(give.invert());
       lo.updateMatrixWorld(true);
     }
+  }
+
+  // Hand orientation expressed in the forearm frame: roll about the forearm axis (radians, + = supination from the
+  // palm-down T-pose) and the remaining wrist bend. Blending these two is continuous and stays anatomical even when
+  // the hand's world direction turns by 180 degrees (hanging arm -> hand at the face).
+  handLocalFor(side, wrist, pole, aim) {
+    const S = side === 'L' ? 'left' : 'right', k = side === 'L' ? -1 : 1;
+    this.solve2(S + 'UpperArm', S + 'LowerArm', S + 'Hand', wrist, pole, new THREE.Vector3(0, 0, 1));
+    this.aimHand(side, { ...aim, weight: 1 }, 0);
+    const d = this._handRest[side].dLoc, q = this.b(S + 'Hand').quaternion.clone();
+    let roll = 2 * Math.atan2(q.x * d.x + q.y * d.y + q.z * d.z, q.w) * k;
+    const lo = -80 * Math.PI / 180; while (roll < lo) roll += 2 * Math.PI; while (roll >= lo + 2 * Math.PI) roll -= 2 * Math.PI;
+    const swing = new THREE.Quaternion().setFromAxisAngle(d, -roll * k).multiply(q); if (swing.w < 0) swing.set(-swing.x, -swing.y, -swing.z, -swing.w);
+    return { roll, swing };
+  }
+  applyHandLocal(side, { roll, swing }, share = 0.8) {
+    const S = side === 'L' ? 'left' : 'right', k = side === 'L' ? -1 : 1, d = this._handRest[side].dLoc, T = (a) => new THREE.Quaternion().setFromAxisAngle(d, a * k);
+    this.b(S + 'LowerArm').quaternion.multiply(T(roll * share)); this.b(S + 'Hand').quaternion.copy(T(roll * (1 - share)).multiply(swing)); this.b(S + 'LowerArm').updateMatrixWorld(true);
   }
 
   finish(pose, dt) {

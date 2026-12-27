@@ -7,6 +7,8 @@ Before making ANY visual, animation, camera, choreography, subtitle or typograph
 4. `docs/IMPLEMENTATION_STATUS.md`: update it when you change something; never mark items verified without inspecting rendered frames
 5. Setup, dependencies or assets: `docs/REPRODUCIBILITY.md` (determinism and backup rules; keep scripts/manifests updated)
 
+Quiz Shorts (not songs): read `docs/QUIZ_LAB.md`; use `scripts/quiz.sh` and the named reactions in episode JSON instead of writing new animation code.
+
 Never modify the original song audio. Never commit audio, model weights or rendered videos.
 Verification tools: `node scripts/render.mjs --frames ...` (stills), `--cam '{...}'` (inspection camera), `--motionDebug` (collision capsules), `--scan file --debugShorts` (coverage scan), the `QA:` line (shoulder/elbow counters) and `scripts/motion_qa.mjs` (frame-by-frame physical validity, no rendering).
 
