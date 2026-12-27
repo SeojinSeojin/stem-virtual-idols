@@ -409,6 +409,10 @@ def main():
     config = load("releases.json")
     metadata = load("metadata.json")
     approved = config["approved"]
+    if args.mode != "dry-run" and any(entry.get("needs_owner_ok") for entry in approved if entry["id"] == args.only):
+        raise ValueError(f"{args.only} still needs the owner's approval (docs/QUIZ_UPLOAD_GUIDE.md)")
+    if args.mode == "scheduled":
+        approved = [entry for entry in approved if entry.get("format") != "quiz"]  # quizzes go out only by publish-now
     if args.only:
         approved = [entry for entry in approved if entry["id"] == args.only]
     entries = discover(approved)

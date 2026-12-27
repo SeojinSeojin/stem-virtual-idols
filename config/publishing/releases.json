@@ -1257,6 +1257,186 @@
         "name": "quiz-003-faster-is-slower-en-thumb.jpg",
         "sha256": "feec4c3a66fc826d83a19612681932ce3426e681f394e5a966214826f0449375"
       }
+    },
+    {
+      "id": "quiz-elevator-ko",
+      "needs_owner_ok": true,
+      "song": "quiz-lab",
+      "format": "quiz",
+      "kind": "short",
+      "version": 1,
+      "release": "quiz-lab-20261227",
+      "asset": "quiz-001-fake-elevator-photo-ko-4k.mp4",
+      "sha256": "ee062a0d78c9241f3eac5adccd568e9a1cf71d928f48c3dd7c4a543291c0c804",
+      "resolution": [
+        2160,
+        3840
+      ],
+      "window": [
+        0.0,
+        40.8
+      ],
+      "frames": [
+        [
+          10.2,
+          "left",
+          4
+        ]
+      ],
+      "thumbnail_asset": {
+        "name": "quiz-001-fake-elevator-photo-ko-thumb.jpg",
+        "sha256": "8e51496d39fd30a257b8d0eef6456805a1812e9c5016ebef35329f4b9aadc53b"
+      }
+    },
+    {
+      "id": "quiz-cameras-ko",
+      "needs_owner_ok": true,
+      "song": "quiz-lab",
+      "format": "quiz",
+      "kind": "short",
+      "version": 1,
+      "release": "quiz-lab-20261227",
+      "asset": "quiz-002-two-cameras-ko-4k.mp4",
+      "sha256": "b864afa3f12e6250907c78a5090c07b86ccebb1a733daa2ce08bdccaeef375c5",
+      "resolution": [
+        2160,
+        3840
+      ],
+      "window": [
+        0.0,
+        39.9
+      ],
+      "frames": [
+        [
+          3.8,
+          "left",
+          4
+        ]
+      ],
+      "thumbnail_asset": {
+        "name": "quiz-002-two-cameras-ko-thumb.jpg",
+        "sha256": "42c4443f012ffac7ecd93a85ea6d7a2ba0625c3c51dcf041fff6f885fa1cd19c"
+      }
+    },
+    {
+      "id": "quiz-robots-ko",
+      "needs_owner_ok": true,
+      "song": "quiz-lab",
+      "format": "quiz",
+      "kind": "short",
+      "version": 1,
+      "release": "quiz-lab-20261227",
+      "asset": "quiz-003-faster-is-slower-ko-4k.mp4",
+      "sha256": "d48004683b902d98ce01280c5e1439db9308326f09347c14e305a6fd33fa6d32",
+      "resolution": [
+        2160,
+        3840
+      ],
+      "window": [
+        0.0,
+        45.9
+      ],
+      "frames": [
+        [
+          9,
+          "left",
+          4
+        ]
+      ],
+      "thumbnail_asset": {
+        "name": "quiz-003-faster-is-slower-ko-thumb.jpg",
+        "sha256": "72b747a6bc2fb944bfc4363bef1db4d62dfb1be7efd7be5a374532a25aa4dda9"
+      }
+    },
+    {
+      "id": "speed-general-en",
+      "needs_owner_ok": true,
+      "song": "quiz-lab",
+      "format": "quiz",
+      "kind": "short",
+      "version": 1,
+      "release": "quiz-lab-20261227",
+      "asset": "speed-001-general-en-4k.mp4",
+      "sha256": "6c80d60cbc1d6b7d3891e4badc1c099352fccdad6df2c14e4d0dabf2e68d208e",
+      "resolution": [
+        2160,
+        3840
+      ],
+      "window": [
+        0.0,
+        29.9
+      ],
+      "frames": [
+        [
+          1.6,
+          "left",
+          4
+        ]
+      ],
+      "thumbnail_asset": {
+        "name": "speed-001-general-en-thumb.jpg",
+        "sha256": "2d3b9813e17e7d984d090052c01b412621630904a1797da56c38db61d41896b0"
+      }
+    },
+    {
+      "id": "speed-science-en",
+      "needs_owner_ok": true,
+      "song": "quiz-lab",
+      "format": "quiz",
+      "kind": "short",
+      "version": 1,
+      "release": "quiz-lab-20261227",
+      "asset": "speed-002-science-en-4k.mp4",
+      "sha256": "328d6297e69efff88380005846b104389484b0502b1a7ceb27261733d875773c",
+      "resolution": [
+        2160,
+        3840
+      ],
+      "window": [
+        0.0,
+        29.9
+      ],
+      "frames": [
+        [
+          1.6,
+          "left",
+          4
+        ]
+      ],
+      "thumbnail_asset": {
+        "name": "speed-002-science-en-thumb.jpg",
+        "sha256": "4d4d20c7ce06d2b0089e4207432a962675dab5a46982872e8c007bb5910aea27"
+      }
+    },
+    {
+      "id": "speed-geography-en",
+      "needs_owner_ok": true,
+      "song": "quiz-lab",
+      "format": "quiz",
+      "kind": "short",
+      "version": 1,
+      "release": "quiz-lab-20261227",
+      "asset": "speed-003-geography-en-4k.mp4",
+      "sha256": "dd2699befdc62bcc78abed96392d8d4b6f6f092990d2c70a76edb885fb022bfb",
+      "resolution": [
+        2160,
+        3840
+      ],
+      "window": [
+        0.0,
+        29.9
+      ],
+      "frames": [
+        [
+          2.3,
+          "left",
+          4
+        ]
+      ],
+      "thumbnail_asset": {
+        "name": "speed-003-geography-en-thumb.jpg",
+        "sha256": "44368af04c70406f4cc281af7d4cedfec8cd6cb0d414e80dfbd395e0ea9a21dc"
+      }
     }
   ],
   "launch_slots": {
