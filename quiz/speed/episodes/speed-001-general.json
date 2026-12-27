@@ -1,0 +1,27 @@
+{
+  "format": "speed",
+  "id": "speed-001-general",
+  "category": "general",
+  "theme": "violet",
+  "seed": 11,
+  "cast": {
+    "members": [
+      {
+        "id": "bomi",
+        "outfit": "v2_academy_b"
+      },
+      {
+        "id": "yul",
+        "outfit": "v2_academy_b"
+      }
+    ]
+  },
+  "questions": [
+    "tallest-animal",
+    "triangle-angles",
+    "mona-lisa",
+    "first-iphone",
+    "true-berry"
+  ],
+  "acting": 1
+}

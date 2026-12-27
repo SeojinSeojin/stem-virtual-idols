@@ -1,7 +1,7 @@
 // Diagrams for quiz boards. Each visual draws from the episode's `puzzle` data, the same object its executable check
 // solves, so the picture and the proof cannot drift apart.
 // draw(g, box, s): s.mode 'question' | 'explain', s.show (explain step key), s.stepT seconds into the step, s.T theme.
-import { rr, font, para, hexA } from './board.js';
+import { rr, font, para, hexA, tr } from './board.js';
 import { simulate } from '../../../../quiz/verify/schedule_core.mjs';
 
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
@@ -21,16 +21,16 @@ export const VISUALS = {
         text(g, v, x + 108, y + h / 2 + 3, 72, T.ink, 800, 'left');
       });
       const x = b.x + 2 * (w + 16); rr(g, x, y, w, h, 28); g.fillStyle = hexA(T.ink, 0.08); g.fill();
-      text(g, 'Starts on', x + w / 2, y + 48, 34, hexA(T.ink, 0.8), 600); text(g, `floor ${data.start}`, x + w / 2, y + 100, 50, T.ink, 800); 
-      if (h > 140) text(g, `${data.floors} floors in all`, x + w / 2, y + 144, 28, hexA(T.ink, 0.7), 600);
+      text(g, tr(s.L, 'Starts on'), x + w / 2, y + 48, 34, hexA(T.ink, 0.8), 600); text(g, tr(s.L, 'floor {0}', data.start), x + w / 2, y + 100, 50, T.ink, 800); 
+      if (h > 140) text(g, tr(s.L, '{0} floors in all', data.floors), x + w / 2, y + 144, 28, hexA(T.ink, 0.7), 600);
     },
-    option(g, w, h, o, { T, right, rv, t }) { // security-camera still: doors, floor display
+    option(g, w, h, o, { T, L, right, rv, t }) { // security-camera still: doors, floor display
       const p = 12; g.save(); rr(g, p, p, w - 2 * p, h - 2 * p - 34, 14); g.clip(); g.fillStyle = '#0c1118'; g.fillRect(0, 0, w, h);
       const dy = 66, bw = w - 60; g.fillStyle = '#39424f'; g.fillRect(30, dy, bw, h); g.fillStyle = '#4b5666'; g.fillRect(36, dy + 6, bw / 2 - 8, h); g.fillRect(30 + bw / 2 + 2, dy + 6, bw / 2 - 8, h);
       g.fillStyle = '#05070b'; rr(g, w / 2 - 52, 18, 104, 50, 8); g.fill(); text(g, String(o.floor), w / 2, 45, 44, '#ff9d3c', 800);
       g.fillStyle = 'rgba(255,255,255,.05)'; for (let y = 0; y < h; y += 6) g.fillRect(0, y, w, 2); g.restore();
-      text(g, `${o.id}`, 34, h - 25, 30, right && rv ? T.good : T.ink, 800); text(g, `Floor ${o.floor}`, w / 2 + 14, h - 25, 30, T.ink, 700);
-      if (right && rv) { g.save(); g.translate(w / 2, h / 2 - 12); g.rotate(-0.2); g.globalAlpha = rv; rr(g, -66, -28, 132, 56, 10); g.fillStyle = T.bad; g.fill(); text(g, 'FAKE', 0, 2, 40, '#fff', 800); g.restore(); }
+      text(g, `${o.id}`, 34, h - 25, 30, right && rv ? T.good : T.ink, 800); text(g, tr(L, 'Floor {0}', o.floor), w / 2 + 14, h - 25, 30, T.ink, 700);
+      if (right && rv) { g.save(); g.translate(w / 2, h / 2 - 12); g.rotate(-0.2); g.globalAlpha = rv; rr(g, -66, -28, 132, 56, 10); g.fillStyle = T.bad; g.fill(); text(g, tr(L, 'FAKE'), 0, 2, 40, '#fff', 800); g.restore(); }
     },
     track(g, b, s) {
       const { T, data, show, stepT } = s, N = data.floors, dx = b.w / N, X = (f) => b.x + (f - 0.5) * dx, y = b.y + b.h * 0.5, fake = data.photos.find((f) => (f - data.start) % 3);
@@ -45,7 +45,7 @@ export const VISUALS = {
       const reach = (f) => (f - data.start) % 3 === 0;
       for (let f = 1; f <= N; f++) { const lit = show === 'hops' ? on.has(f) : reach(f), ph = data.photos.includes(f), r = lit ? 21 : 17;
         g.beginPath(); g.arc(X(f), y, r, 0, 7); g.fillStyle = lit ? T.good : hexA(T.ink, 0.16); g.fill(); text(g, String(f), X(f), y + 1.5, 23, lit ? T.card : hexA(T.ink, 0.85), 800);
-        if (ph && show === 'fake') { const bad = f === fake; g.lineWidth = 5; g.strokeStyle = bad ? T.bad : T.accent2; g.beginPath(); g.arc(X(f), y, r + 9, 0, 7); g.stroke(); if (bad) { const p = 1 + 0.12 * Math.sin(stepT * 6); g.save(); g.translate(X(f), y - 104); g.scale(p, p); rr(g, -84, -36, 168, 72, 18); g.fillStyle = T.bad; g.fill(); text(g, 'never', 0, 2, 44, '#fff', 800); g.restore(); g.fillStyle = T.bad; g.beginPath(); g.moveTo(X(f) - 14, y - 66); g.lineTo(X(f) + 14, y - 66); g.lineTo(X(f), y - 44); g.fill(); } else text(g, 'photo', X(f), y + 62, 28, T.accent2, 700); } }
+        if (ph && show === 'fake') { const bad = f === fake; g.lineWidth = 5; g.strokeStyle = bad ? T.bad : T.accent2; g.beginPath(); g.arc(X(f), y, r + 9, 0, 7); g.stroke(); if (bad) { const p = 1 + 0.12 * Math.sin(stepT * 6); g.save(); g.translate(X(f), y - 104); g.scale(p, p); rr(g, -84, -36, 168, 72, 18); g.fillStyle = T.bad; g.fill(); text(g, tr(s.L, 'never'), 0, 2, 44, '#fff', 800); g.restore(); g.fillStyle = T.bad; g.beginPath(); g.moveTo(X(f) - 14, y - 66); g.lineTo(X(f) + 14, y - 66); g.lineTo(X(f), y - 44); g.fill(); } else text(g, tr(s.L, 'photo'), X(f), y + 62, 28, T.accent2, 700); } }
       if (show === 'hops') for (let i = 0; i < path.length - 1; i++) { const u = clamp(at - i); if (u <= 0) break; const a = X(path[i]), c = X(path[i + 1]), up = path[i + 1] > path[i], ht = (up ? -1 : 1) * Math.min(b.h * 0.36, Math.abs(c - a) * 0.42);
         g.globalAlpha = at - i > 2.5 ? 0.35 : 1; g.strokeStyle = up ? T.accent2 : T.accent; g.lineWidth = 6; g.lineCap = 'round'; g.beginPath(); for (let q = 0; q <= 24; q++) { const v = (q / 24) * smooth(u), px = a + (c - a) * v, py = y + (up ? -26 : 26) + ht * 4 * v * (1 - v); q ? g.lineTo(px, py) : g.moveTo(px, py); } g.stroke(); g.globalAlpha = 1; }
     },
@@ -74,14 +74,14 @@ export const VISUALS = {
     cases(g, b, s) {
       const { T, data, show, stepT } = s, mm = (t) => { const [h, m] = t.split(':').map(Number); return h * 60 + m; }, f = (m) => `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`;
       if (show === 'sync') {
-        const y = b.y + b.h * 0.42; data.cams.forEach((c, i) => { const x = b.x + b.w * (i ? 0.78 : 0.22); rr(g, x - 150, y - 86, 300, 172, 24); g.fillStyle = hexA(c.color, 0.2); g.fill(); g.lineWidth = 3; g.strokeStyle = c.color; g.stroke(); text(g, c.name, x, y - 34, 34, T.ink, 700); text(g, 'same flash', x, y + 28, 38, T.accent, 800); });
+        const y = b.y + b.h * 0.42; data.cams.forEach((c, i) => { const x = b.x + b.w * (i ? 0.78 : 0.22); rr(g, x - 150, y - 86, 300, 172, 24); g.fillStyle = hexA(c.color, 0.2); g.fill(); g.lineWidth = 3; g.strokeStyle = c.color; g.stroke(); text(g, c.name, x, y - 34, 34, T.ink, 700); text(g, tr(s.L, 'same flash'), x, y + 28, 38, T.accent, 800); });
         const a = 0.5 + 0.5 * Math.sin(stepT * 4); g.globalAlpha *= 0.55 + 0.45 * a; g.fillStyle = T.accent; g.beginPath(); const cx = b.x + b.w / 2; g.moveTo(cx + 12, y - 74); g.lineTo(cx - 34, y + 12); g.lineTo(cx - 4, y + 12); g.lineTo(cx - 14, y + 74); g.lineTo(cx + 34, y - 14); g.lineTo(cx + 4, y - 14); g.fill(); return;
       }
-      const rows = data.cams.flatMap((c, i) => [1, -1].map((d) => { const t = data.cams.map((q, k) => mm(q.time) + (k === i ? d * data.error : 0)); return { l: `${c.name} runs ${d > 0 ? 'slow' : 'fast'}`, t, first: t[0] < t[1] ? 0 : 1 }; })), rh = Math.min(92, b.h / 4 - 10);
+      const rows = data.cams.flatMap((c, i) => [1, -1].map((d) => { const t = data.cams.map((q, k) => mm(q.time) + (k === i ? d * data.error : 0)); return { l: tr(s.L, d > 0 ? '{0} runs slow' : '{0} runs fast', c.name), t, first: t[0] < t[1] ? 0 : 1 }; })), rh = Math.min(92, b.h / 4 - 10);
       rows.forEach((r, i) => {
         const a = show === 'cases' ? smooth((stepT - 0.4 - i * 0.75) / 0.35) : 1; if (a <= 0) return; const y = b.y + i * (rh + 10), c = data.cams[r.first]; g.save(); g.globalAlpha *= a; rr(g, b.x, y, b.w, rh, 20); g.fillStyle = hexA(T.ink, 0.08); g.fill();
         text(g, r.l, b.x + 24, y + rh / 2 + 1, 34, T.ink, 700, 'left'); r.t.forEach((v, k) => text(g, f(v), b.x + 470 + k * 118, y + rh / 2 + 1, 36, data.cams[k].color, 800));
-        rr(g, b.x + b.w - 250, y + 10, 234, rh - 20, 16); g.fillStyle = c.color; g.fill(); text(g, `${c.who} first`, b.x + b.w - 133, y + rh / 2 + 1, 34, '#10131c', 800); g.restore();
+        rr(g, b.x + b.w - 250, y + 10, 234, rh - 20, 16); g.fillStyle = c.color; g.fill(); text(g, tr(s.L, '{0} first', tr(s.L, c.who)), b.x + b.w - 133, y + rh / 2 + 1, 34, '#10131c', 800); g.restore();
       });
     },
   },
@@ -96,9 +96,9 @@ export const VISUALS = {
         data.tasks.forEach((q, i) => {
           const y = b.y + i * rh, up = data.upgrade.task === q.id; if (up) { rr(g, b.x - 8, y + 2, b.w + 16, rh - 4, 14); g.fillStyle = hexA(T.accent, 0.17); g.fill(); }
           rr(g, b.x + 2, y + rh / 2 - 15, 30, 30, 9); g.fillStyle = q.color; g.fill(); text(g, String(i + 1), b.x + 17, y + rh / 2 + 1, 22, '#1d1420', 800); text(g, q.name, b.x + 48, y + rh / 2 + 1, 35, T.ink, 700, 'left');
-          if (q.needs?.length) text(g, `after ${data.tasks.find((z) => z.id === q.needs[0]).short}`, b.x + nameW - 30, y + rh / 2 + 1, 32, T.accent2, 700);
-          if (up) { text(g, `${q.min}`, b.x + b.w - 214, y + rh / 2 + 1, 35, hexA(T.ink, 0.6), 700); g.strokeStyle = T.bad; g.lineWidth = 4; g.beginPath(); g.moveTo(b.x + b.w - 232, y + rh / 2 + 10); g.lineTo(b.x + b.w - 196, y + rh / 2 - 10); g.stroke(); text(g, `${data.upgrade.min} min`, b.x + b.w - 8, y + rh / 2 + 1, 37, T.accent, 800, 'right'); }
-          else text(g, `${q.min} min`, b.x + b.w - 8, y + rh / 2 + 1, 35, T.ink, 700, 'right');
+          if (q.needs?.length) text(g, tr(s.L, 'after {0}', data.tasks.find((z) => z.id === q.needs[0]).short), b.x + nameW - 30, y + rh / 2 + 1, 32, T.accent2, 700);
+          if (up) { text(g, `${q.min}`, b.x + b.w - 214, y + rh / 2 + 1, 35, hexA(T.ink, 0.6), 700); g.strokeStyle = T.bad; g.lineWidth = 4; g.beginPath(); g.moveTo(b.x + b.w - 232, y + rh / 2 + 10); g.lineTo(b.x + b.w - 196, y + rh / 2 - 10); g.stroke(); text(g, tr(s.L, '{0} min', data.upgrade.min), b.x + b.w - 8, y + rh / 2 + 1, 37, T.accent, 800, 'right'); }
+          else text(g, tr(s.L, '{0} min', q.min), b.x + b.w - 8, y + rh / 2 + 1, 35, T.ink, 700, 'right');
         });
         this.gantt(g, { x: b.x, y: b.y + 5 * rh + 14, w: b.w, h: b.h - 5 * rh - 14 }, before, s, { label: 'Before', upto: 99, scale: 8 });
       } else {
@@ -109,14 +109,14 @@ export const VISUALS = {
     },
     gantt(g, b, R, s, { label, upto, scale, hot }) {
       const { T, data } = s, lx = 128, u = (b.w - lx - 8) / scale, top = 0, rh = (b.h - 34) / 2;
-      text(g, label, b.x, b.y + rh + 0, 32, T.ink, 800, 'left');
+      text(g, tr(s.L, label), b.x, b.y + rh + 0, 32, T.ink, 800, 'left');
       for (let r = 0; r < 2; r++) { rr(g, b.x + lx, b.y + top + r * rh + 3, scale * u, rh - 6, 10); g.fillStyle = hexA(T.ink, 0.06); g.fill(); }
       for (const j of R.jobs) {
         if (j.t0 >= upto) continue; const q = data.tasks.find((z) => z.id === j.id), x = b.x + lx + j.t0 * u, w = (Math.min(upto, j.t1) - j.t0) * u, y = b.y + top + j.robot * rh + 3; if (w < 2) continue;
         g.save(); rr(g, x + 2, y, w - 4, rh - 6, 10); g.fillStyle = q.color; g.fill(); if (hot === j.id) { g.lineWidth = 5; g.strokeStyle = '#fff'; g.stroke(); } g.clip(); if (w > 60) text(g, q.short, x + w / 2, y + rh / 2 - 2, Math.min(30, rh * 0.62), '#1d1420', 800); g.restore();
       }
       for (let m = 0; m <= scale; m++) text(g, String(m), b.x + lx + m * u, b.y + 2 * rh + 18, 24, hexA(T.ink, 0.7), 600);
-      if (upto >= R.end) { const x = b.x + lx + R.end * u; g.strokeStyle = T.accent; g.lineWidth = 5; g.beginPath(); g.moveTo(x, b.y - 4); g.lineTo(x, b.y + 2 * rh + 4); g.stroke(); const t = `${R.end} min`; font(g, 30, 800); const w = g.measureText(t).width + 26, left = R.end >= scale; rr(g, left ? x - w - 6 : x + 10, b.y + rh * 1.5 - 22, w, 44, 14); g.fillStyle = T.accent; g.fill(); text(g, t, left ? x - 6 - w / 2 : x + 10 + w / 2, b.y + rh * 1.5 + 1, 30, T.card, 800); }
+      if (upto >= R.end) { const x = b.x + lx + R.end * u; g.strokeStyle = T.accent; g.lineWidth = 5; g.beginPath(); g.moveTo(x, b.y - 4); g.lineTo(x, b.y + 2 * rh + 4); g.stroke(); const t = tr(s.L, '{0} min', R.end); font(g, 30, 800); const w = g.measureText(t).width + 26, left = R.end >= scale; rr(g, left ? x - w - 6 : x + 10, b.y + rh * 1.5 - 22, w, 44, 14); g.fillStyle = T.accent; g.fill(); text(g, t, left ? x - 6 - w / 2 : x + 10 + w / 2, b.y + rh * 1.5 + 1, 30, T.card, 800); }
     },
   },
 };

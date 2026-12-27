@@ -1,0 +1,38 @@
+[
+ {
+  "id": "tallest-animal",
+  "difficulty": 1,
+  "q": "Which is the **tallest** land animal?",
+  "answer": "Giraffe",
+  "wrong": [
+   "Elephant",
+   "Camel",
+   "Ostrich"
+  ],
+  "note": "Up to 5.5 m tall",
+  "proof": {
+   "rule": "only",
+   "values": {
+    "Giraffe": true,
+    "Elephant": false,
+    "Camel": false,
+    "Ostrich": false
+   }
+  },
+  "sources": [
+   "https://animals.sandiegozoo.org/node/66",
+   "https://www.guinnessworldrecords.com/world-records/542207-tallest-living-animal"
+  ],
+  "checked": "2026-12-27",
+  "ko": {
+   "q": "육지에서 **가장 키가 큰** 동물은?",
+   "answer": "기린",
+   "wrong": [
+    "코끼리",
+    "낙타",
+    "타조"
+   ],
+   "note": "최대 5.5m까지 자라요"
+  }
+ }
+]

@@ -1,0 +1,192 @@
+[
+ {
+  "id": "capital-japan",
+  "difficulty": 1,
+  "q": "What is the capital of **Japan**?",
+  "answer": "Tokyo",
+  "wrong": [
+   "Kyoto",
+   "Osaka",
+   "Seoul"
+  ],
+  "note": "Kyoto was the old capital",
+  "proof": {
+   "rule": "only",
+   "values": {
+    "Tokyo": true,
+    "Kyoto": false,
+    "Osaka": false,
+    "Seoul": false
+   }
+  },
+  "sources": [
+   "https://en.wikipedia.org/wiki/Kyoto",
+   "https://www.wikidata.org/wiki/Q17"
+  ],
+  "checked": "2026-12-27",
+  "wikidata": [
+   "Q17",
+   "P36"
+  ],
+  "ko": {
+   "q": "**일본**의 수도는?",
+   "answer": "도쿄",
+   "wrong": [
+    "교토",
+    "오사카",
+    "서울"
+   ],
+   "note": "교토는 옛 수도예요"
+  }
+ },
+ {
+  "id": "largest-ocean",
+  "difficulty": 2,
+  "q": "Which is the **largest** ocean?",
+  "answer": "Pacific",
+  "wrong": [
+   "Atlantic",
+   "Indian",
+   "Arctic"
+  ],
+  "note": "It holds over half of Earth’s free water",
+  "proof": {
+   "rule": "max",
+   "values": {
+    "Pacific": 161.76,
+    "Atlantic": 85.133,
+    "Indian": 70.56,
+    "Arctic": 15.558
+   }
+  },
+  "sources": [
+   "https://oceanservice.noaa.gov/facts/biggestocean.html"
+  ],
+  "checked": "2026-12-27",
+  "ko": {
+   "q": "세계에서 **가장 넓은** 바다는?",
+   "answer": "태평양",
+   "wrong": [
+    "대서양",
+    "인도양",
+    "북극해"
+   ],
+   "note": "지구의 물 절반 이상을 담고 있어요"
+  }
+ },
+ {
+  "id": "largest-country",
+  "difficulty": 3,
+  "q": "Which country has the **largest** area?",
+  "answer": "Russia",
+  "wrong": [
+   "Canada",
+   "China",
+   "USA"
+  ],
+  "note": "About 17 million km²",
+  "proof": {
+   "rule": "max",
+   "values": {
+    "Russia": 17098246,
+    "Canada": 9984670,
+    "China": 9596960,
+    "USA": 9833517
+   }
+  },
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+  ],
+  "checked": "2026-12-27",
+  "wikidata": [
+   "Q159",
+   "P2046"
+  ],
+  "wikidataSays": "17098246",
+  "ko": {
+   "q": "**땅이 가장 넓은** 나라는?",
+   "answer": "러시아",
+   "wrong": [
+    "캐나다",
+    "중국",
+    "미국"
+   ],
+   "note": "약 1,700만 km²"
+  }
+ },
+ {
+  "id": "capital-australia",
+  "difficulty": 4,
+  "q": "What is the capital of **Australia**?",
+  "answer": "Canberra",
+  "wrong": [
+   "Sydney",
+   "Melbourne",
+   "Perth"
+  ],
+  "note": "Not Sydney!",
+  "proof": {
+   "rule": "only",
+   "values": {
+    "Canberra": true,
+    "Sydney": false,
+    "Melbourne": false,
+    "Perth": false
+   }
+  },
+  "sources": [
+   "https://en.wikipedia.org/wiki/Canberra",
+   "https://www.wikidata.org/wiki/Q408"
+  ],
+  "checked": "2026-12-27",
+  "wikidata": [
+   "Q408",
+   "P36"
+  ],
+  "ko": {
+   "q": "**호주**의 수도는?",
+   "answer": "캔버라",
+   "wrong": [
+    "시드니",
+    "멜버른",
+    "퍼스"
+   ],
+   "note": "시드니가 아니에요!"
+  }
+ },
+ {
+  "id": "most-time-zones",
+  "difficulty": 5,
+  "q": "Which country spans the **most time zones**?",
+  "answer": "France",
+  "wrong": [
+   "Russia",
+   "USA",
+   "China"
+  ],
+  "note": "12, counting its overseas territories",
+  "proof": {
+   "rule": "max",
+   "values": {
+    "France": 12,
+    "Russia": 11,
+    "USA": 11,
+    "China": 1
+   }
+  },
+  "sources": [
+   "https://en.wikipedia.org/wiki/List_of_time_zones_by_country"
+  ],
+  "checked": "2026-12-27",
+  "ko": {
+   "q": "**시간대가 가장 많은** 나라는?",
+   "answer": "프랑스",
+   "wrong": [
+    "러시아",
+    "미국",
+    "중국"
+   ],
+   "note": "해외 영토까지 합쳐 12개예요"
+  }
+ }
+]

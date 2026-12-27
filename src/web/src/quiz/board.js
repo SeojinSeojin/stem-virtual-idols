@@ -9,18 +9,18 @@ const smooth = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
 const backOut = (x) => { x = clamp(x); const c = 1.4; return 1 + (c + 1) * (x - 1) ** 3 + c * (x - 1) ** 2; };
 export const CARD = { x: 44, y: 148, w: 992, h: 842, r: 44 };
 
+export const tr = (L, s, v) => (L?.[s] ?? s).replace('{0}', v ?? ''); // fixed on-screen words, translated by quiz/i18n
 export function rr(g, x, y, w, h, r) { g.beginPath(); g.roundRect(x, y, w, h, r); }
 export function font(g, px, w = 700) { g.font = `${w} ${px}px ${FONT}`; }
 export function hexA(hex, a) { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; }
 // "plain **highlight** plain" -> wrapped lines of words
 export function layout(g, text, maxW) {
   const words = []; let hi = false;
-  for (const part of text.split('**')) { for (const w of part.split(/\s+/).filter(Boolean)) words.push({ w, hi, glue: false }); if (!/\s$/.test(part) && words.length) words[words.length - 1].tight = true; hi = !hi; }
-  text.split('**').forEach(() => {});
+  for (const part of text.split('**')) { const n = words.length; for (const w of part.split(/\s+/).filter(Boolean)) words.push({ w, hi, stuck: false }); if (!/\s$/.test(part) && words.length) words[words.length - 1].tight = true; if (words[n] && /^[가-힣.,!?:;]/.test(part)) words[n].stuck = true; hi = !hi; }
   const sp = g.measureText(' ').width, lines = [[]]; let x = 0;
   words.forEach((o, i) => {
-    o.wd = g.measureText(o.w).width; const tight = i > 0 && words[i - 1].tight && /^[.,!?:;)']/.test(o.w), gap = x === 0 || tight ? 0 : sp;
-    if (x > 0 && x + gap + o.wd > maxW) { lines.push([]); x = 0; o.x = 0; } else { o.x = x + gap; }
+    o.wd = g.measureText(o.w).width; const tight = i > 0 && words[i - 1].tight && (o.stuck || /^[.,!?:;)']/.test(o.w)), gap = x === 0 || tight ? 0 : sp;
+    if (x > 0 && x + gap + o.wd > maxW) { const l = lines[lines.length - 1], back = tight && o.stuck && l.length > 1 ? l.pop() : null; lines.push(back ? [back] : []); if (back) { back.x = 0; o.x = back.wd; } else o.x = 0; } else { o.x = x + gap; }
     x = o.x + o.wd; lines[lines.length - 1].push(o);
   });
   return lines.map((l) => ({ words: l, w: l.length ? l[l.length - 1].x + l[l.length - 1].wd : 0 }));
@@ -35,11 +35,11 @@ export function para(g, text, x, y, maxW, px, { color = '#fff', hi = '#ffd45e', 
 }
 
 export class Board {
-  constructor(ep, theme, roster) { this.ep = ep; this.T = theme; this.roster = roster; this.V = VISUALS[ep.spec.visual.type]; if (!this.V) throw new Error(`quiz: unknown visual "${ep.spec.visual.type}"`); }
+  constructor(ep, theme, roster) { this.ep = ep; this.T = theme; this.roster = roster; this.V = VISUALS[ep.spec.visual?.type]; if (!this.V && ep.spec.format !== 'speed') throw new Error(`quiz: unknown visual "${ep.spec.visual.type}"`); }
   state(t) {
     const P = this.ep.phases, u = (p) => clamp((t - P[p][0]) / Math.max(1e-3, P[p][1] - P[p][0]));
     const steps = this.ep.steps, si = steps.findIndex((s) => t >= s.t0 && t < s.t1), last = t >= P.explain[1] ? steps.length - 1 : si;
-    return { t, P, u, think: u('think'), reveal: t - P.reveal[0], explain: t - P.explain[0], step: last, stepT: last >= 0 ? t - steps[last].t0 : 0, stepU: last >= 0 ? clamp((t - steps[last].t0) / (steps[last].t1 - steps[last].t0)) : 0, outro: t - P.outro[0] };
+    return { t, P, u, L: this.ep.spec.L, think: u('think'), reveal: t - P.reveal[0], explain: t - P.explain[0], step: last, stepT: last >= 0 ? t - steps[last].t0 : 0, stepU: last >= 0 ? clamp((t - steps[last].t0) / (steps[last].t1 - steps[last].t0)) : 0, outro: t - P.outro[0] };
   }
   draw(ctx, W, H, t, heads) {
     const g = ctx, T = this.T, e = this.ep.spec, st = this.state(t), k = W / 1080;
@@ -61,7 +61,7 @@ export class Board {
     const e = this.ep.spec, T = this.T;
     font(g, 30, 800); g.textAlign = 'left'; g.textBaseline = 'middle'; g.letterSpacing = '3px'; g.fillStyle = '#fff'; g.shadowColor = 'rgba(0,0,0,.4)'; g.shadowBlur = 8;
     g.fillText('STEM POP QUIZ LAB', 60, 112); const w = g.measureText('STEM POP QUIZ LAB').width; g.letterSpacing = '0px';
-    font(g, 28, 600); g.fillStyle = 'rgba(255,255,255,.82)'; g.fillText(CATEGORIES[e.category], 60 + w + 22, 113);
+    font(g, 28, 600); g.fillStyle = 'rgba(255,255,255,.82)'; g.fillText(tr(e.L, CATEGORIES[e.category]), 60 + w + 22, 113);
     for (let i = 0; i < 5; i++) { g.beginPath(); g.arc(1016 - (4 - i) * 24, 112, 7, 0, 7); g.fillStyle = i < e.difficulty ? T.accent : 'rgba(255,255,255,.28)'; g.fill(); }
     g.shadowBlur = 0;
   }
@@ -95,11 +95,11 @@ export class Board {
   }
   // an idol's current guess: name tag on the corner of the option (moves when they change their mind)
   picks(g, cw, o, st) {
-    const cur = {}; for (const p of this.ep.picks) if (p.t0 <= st.t) cur[p.who] = p;
+    const cur = {}; for (const p of this.ep.picks) if (p.t0 <= st.t && p.round === st.round) cur[p.who] = p;
     let x = cw - 14;
     for (const p of Object.values(cur)) if (p.option === o.id) {
-      const M = this.roster[p.who], s = backOut((st.t - p.t0) / 0.3); font(g, 26, 800); const tw = g.measureText(M.name).width + 30;
-      g.save(); g.translate(x - tw / 2, -2); g.scale(s, s); rr(g, -tw / 2, -21, tw, 42, 21); g.fillStyle = PICK[p.who] || M.accent; g.fill(); g.lineWidth = 3; g.strokeStyle = '#fff'; g.stroke(); g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(M.name, 0, 2); g.restore(); x -= tw + 8;
+      const M = this.roster[p.who], s = backOut((st.t - p.t0) / 0.3); font(g, 26, 800); const name = tr(this.ep.spec.L, M.name), tw = g.measureText(name).width + 30;
+      g.save(); g.translate(x - tw / 2, -2); g.scale(s, s); rr(g, -tw / 2, -21, tw, 42, 21); g.fillStyle = PICK[p.who] || M.accent; g.fill(); g.lineWidth = 3; g.strokeStyle = '#fff'; g.stroke(); g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(name, 0, 2); g.restore(); x -= tw + 8;
     }
   }
   explanation(g, x, w, st) {
@@ -113,7 +113,7 @@ export class Board {
       g.globalAlpha = A * (1 - end); this.V.draw(g, { x, y: y + textH, w, h: foot - y - textH }, { ...st, mode: 'explain', show: s.show, data: e.puzzle, vis: e.visual, T, steps: this.ep.steps });
     }
     if (end > 0) {
-      g.globalAlpha = A * end; const cy = CARD.y + 250; font(g, 30, 700); g.fillStyle = T.accent2; g.textAlign = 'center'; g.fillText('THE IDEA', x + w / 2, cy);
+      g.globalAlpha = A * end; const cy = CARD.y + 250; font(g, 30, 700); g.fillStyle = T.accent2; g.textAlign = 'center'; g.fillText(tr(e.L, 'THE IDEA'), x + w / 2, cy);
       const h = para(g, `**${e.concept.name}**`, x, cy + 34, w, 84, { hi: T.accent, weight: 800, align: 'center', max: 2, lh: 1.12 });
       const h2 = para(g, e.concept.text, x + 20, cy + 60 + h, w - 40, 46, { color: T.ink, hi: T.accent, weight: 600, align: 'center', max: 4 });
       if (e.outroQuestion) para(g, e.outroQuestion, x + 20, cy + 110 + h + h2, w - 40, 38, { color: hexA(T.ink, 0.8), hi: T.accent2, weight: 600, align: 'center', max: 2 });

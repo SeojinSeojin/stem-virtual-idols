@@ -8,6 +8,7 @@ import { Performer } from './perform.js';
 import { Stage, THEMES } from './stage.js';
 import { compile, finishClips } from './compile.js';
 import { Board } from './board.js';
+import { SpeedBoard } from './speed.js';
 import { PRESETS } from './presets.js';
 import { Hash, recorder, idolDigest } from './digest.js';
 import { PERSONA } from './persona.js';
@@ -34,6 +35,7 @@ async function init(cfg) {
     const stage = { side, pos: [side * gap, 0], yaw: -side * (S.ep.spec.cast.turn ?? 11) * Math.PI / 180, seed: 1009 * (i + 1) + (S.ep.spec.seed || 7), lead: m.lead, tuck: M.gender === 'female' ? 0.02 : 0.1 };
     S.idols[m.id] = idol; S.actors[m.id] = new Performer(idol, m.id, S.ep.clips[m.id], stage);
     S.stage.scene.add(idol.root); S.stage.polish(idol);
+    if (S.ep.rounds) idol.vrm.scene.traverse((o) => { if (o.isMesh) for (const x of [o.material].flat()) if (x.isOutline) x.polygonOffset = false; }); // the outline shell must stay behind the cloth, or armpit folds show dark slits (speed format only: the approved mystery masters keep their exact pixels)
   }
   // the tallest idol sets the framing; a shorter partner stands on a hidden step so the eye lines stay within 7 cm
   const tallest = Math.max(...Object.values(S.idols).map((i) => i.marks.eyeY)), steps = [];
@@ -43,7 +45,7 @@ async function init(cfg) {
   S.view = { eyeY: tallest, eyeAt: L.eyeAt ?? 0.652, metresWide: L.metresWide ?? (alone ? 0.96 : 1.12) };
   S.out = document.createElement('canvas'); S.out.width = S.W; S.out.height = S.H; S.ctx = S.out.getContext('2d', { willReadFrequently: true });
   document.body.appendChild(S.out);
-  S.board = cfg.spec ? new Board(S.ep, theme, roster) : null;
+  S.board = cfg.spec ? new (S.ep.rounds ? SpeedBoard : Board)(S.ep, theme, roster) : null;
   if (cfg.ws) { S.ws = new WebSocket(cfg.ws); S.ws.binaryType = 'arraybuffer'; await new Promise((ok, no) => { S.ws.onopen = ok; S.ws.onerror = no; }); }
   const gl = S.stage.renderer.getContext(), dbg = gl.getExtension('WEBGL_debug_renderer_info');
   return { gpu: dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : 'unknown', duration: S.ep.duration, clips: S.ep.clips };
