@@ -13,8 +13,8 @@ Titles, descriptions and checksums are on branch **`upload/quiz-20261227`** (`co
 | Video ID | What | Owner approval |
 |---|---|---|
 | `quiz-elevator-en`, `quiz-cameras-en`, `quiz-robots-en` | mystery quizzes, English | **approved for YouTube 2026-12-27** |
-| `quiz-elevator-ko`, `quiz-cameras-ko`, `quiz-robots-ko` | the same in Korean | made on request; ask before publishing |
-| `speed-general-en`, `speed-science-en`, `speed-geography-en` | speed quiz pilots | pilots; ask before publishing |
+| `quiz-elevator-ko`, `quiz-cameras-ko`, `quiz-robots-ko` | the same in Korean | **approved for YouTube 2026-12-27** |
+| `speed-general-en`, `speed-science-en`, `speed-geography-en` | speed quiz pilots | **approved for YouTube 2026-12-27** |
 
 Entries that still need approval carry `"needs_owner_ok": true` in `releases.json`, and `publish-now` refuses them. After the owner says yes,
 delete that line for the approved videos only, commit and push to the upload branch.
