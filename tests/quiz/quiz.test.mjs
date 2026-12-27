@@ -28,3 +28,26 @@ test('bad specs are refused with a readable reason', () => {
   assert.throws(() => timeOf('later', {}), /bad time/);
 });
 test('compiling is deterministic', () => { for (const e of eps) assert.equal(JSON.stringify(compile(e)), JSON.stringify(compile(structuredClone(e)))); });
+
+test('sound: deterministic, full length, no clipping, and the reveal lands on its frame', async () => {
+  const { cues, renderSound, SR } = await import('../../quiz/audio/sound.mjs');
+  for (const e of eps) {
+    const ep = compile(e), [L, R] = renderSound(ep), again = renderSound(ep)[0];
+    assert.equal(L.length, Math.round(ep.duration * SR)); assert.deepEqual(L, again);
+    assert.ok(L.every((x) => Math.abs(x) <= 0.801) && R.every((x) => Math.abs(x) <= 0.801)); // also fails on NaN
+    const rms = (a, b) => Math.sqrt(L.subarray(a * SR, b * SR).reduce((s, x) => s + x * x, 0) / ((b - a) * SR)), t = ep.phases.reveal[0];
+    assert.ok(rms(t, t + 1 / 30) > 3 * rms(t - 1 / 30, t), e.id);
+    assert.equal(new Set(cues(ep).filter((c) => ep.picks.some((p) => p.t0 === c.t) && c.name === 'pop').map((c) => c.midi)).size, 1, 'guesses must not reveal the answer');
+  }
+});
+
+test('music: the song returns on the reveal at a downbeat and its own ending fits', async () => {
+  const { arrange, renderSound, SR } = await import('../../quiz/audio/sound.mjs'), S = JSON.parse(fs.readFileSync(path.join(DIR, 'audio/music.json'), 'utf8')).prism;
+  const x = Float32Array.from({ length: 34 * SR }, (_, i) => i / (34 * SR)); // value = song position
+  for (const e of eps) {
+    const ep = compile(e), t = ep.phases.reveal[0], { from, music: [m] } = arrange([x, x], ep, S);
+    assert.ok(S.downbeats.includes(from)); assert.ok(S.end - from <= ep.duration - t && ep.duration - t - (S.end - from) < 2.2, e.id);
+    assert.ok(Math.abs(m[Math.round(t * SR)] - from / 34) < 1e-4); assert.ok(Math.abs(m[SR] - 1 / 34) < 1e-4);
+    const [L] = renderSound(ep, arrange([x, x], ep, S).music, { fitted: true, transpose: 5 }); assert.ok(L.every((v) => Math.abs(v) <= 0.801));
+  }
+});

@@ -355,8 +355,9 @@ Details: `docs/QUIZ_LAB.md`. Evidence: `output/quiz/` (not in git).
 
 | Area | Status | Where | Evidence / notes |
 |---|---|---|---|
-| Reaction library: 18 presets, per-member variants | V (stills), awaiting owner review | `src/web/src/quiz/presets.js`, `persona.js`, `perform.js` | `scripts/quiz.sh lab`: 150/150 pass, 66 with warnings; sheets for all four members inspected |
+| Reaction library: 18 presets, per-member variants | V (stills), look approved by owner 2026-12-26 | `src/web/src/quiz/presets.js`, `persona.js`, `perform.js` | `scripts/quiz.sh lab`: 150/150 pass, 66 with warnings; sheets for all four members inspected |
 | Paired scenes: 8 scenes, 6 duos, both ways round | V (bomi-yul, seol-haeon sheets), I (other duos) | `pairs.js` | `scripts/quiz.sh pairs`: 96/96 pass, 85 with warnings |
-| Three pilots (invariant, insufficient evidence, greedy scheduling) | V (stills and motion strips), awaiting owner review | `quiz/episodes`, `quiz/verify` | answers proved by `scripts/quiz.sh check`; motion QA 0 blocking |
+| Three pilots (invariant, insufficient evidence, greedy scheduling) | V (stills and motion strips), look approved by owner 2026-12-26 | `quiz/episodes`, `quiz/verify` | answers proved by `scripts/quiz.sh check`; motion QA 0 blocking |
 | Changed-chunk rendering | V | `scripts/quiz.mjs`, `digest.js` | a one-gesture edit redrew 4 of 44 chunks; joins checked with `scripts/quiz.sh seams` |
+| Sound effects from the timeline, PRISM song fitted to each reveal | I (levels, timing and spectrogram measured; not yet heard by anyone) | `quiz/audio/sound.mjs`, `quiz/audio/music.json` | reveal on its frame, -18 LUFS overall, peaks -2 dBFS, video streams identical after adding audio |
 | Music videos unchanged by the opt-in hooks (`shrug`, `handLocal`, guard `ease`) | V | `character.js`, `motion/system.js`, `motion/anatomy.js` | 8 Backpropagation frames pixel-identical, 3 with the guard on |

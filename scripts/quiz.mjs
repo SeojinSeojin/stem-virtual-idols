@@ -5,6 +5,8 @@
 //   stills <id> --t 0,6,12 [--w 1080]  JPEG stills
 //   seams  [id ...]                    chunk joins match a continuous run
 //   render <id> [--w 2160 --h 3840 --jobs 6 --force]   checks + QA + only the chunks that changed + join
+//          sound is added at the join: effects plus the PRISM song. --music <name in quiz/audio/music.json, file or none>, --silent for no sound
+//   sound  [id ...] [--music name] only the soundtrack, as a WAV
 //   pairs  [--only seol-bomi] [--what qa,sheet,video]          paired scenes for every duo
 //   lab    [--only seol] [--w 540] [--what qa,sheet,video]  reaction library: QA, contact sheets, demo clips
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto'; import os from 'node:os';
@@ -14,6 +16,7 @@ import { compile } from '../src/web/src/quiz/compile.js';
 import { PRESETS, PRESET_NAMES } from '../src/web/src/quiz/presets.js';
 import { PERSONA } from '../src/web/src/quiz/persona.js';
 import { PAIRS } from '../src/web/src/quiz/pairs.js';
+import { renderSound, arrange, wav, SR } from '../quiz/audio/sound.mjs';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), require = createRequire(path.join(ROOT, 'src/web/package.json'));
 const [cmd, ...rest] = process.argv.slice(2), pos = [], args = {};
 for (let i = 0; i < rest.length; i++) if (rest[i].startsWith('--')) args[rest[i].slice(2)] = rest[i + 1] && !rest[i + 1].startsWith('--') ? rest[++i] : true; else pos.push(rest[i]);
@@ -83,6 +86,28 @@ async function seams(id) {
   console.log(`${id}: ${at.length} joins, worst bone difference ${worst.toFixed(3)} deg`); if (worst > 0.3) process.exitCode = 1;
 }
 
+// ---------- sound ----------
+const SONGS = JSON.parse(fs.readFileSync(path.join(ROOT, 'quiz/audio/music.json'), 'utf8'));
+function song() { // --music <name in music.json | file | none>, default prism; checked before any rendering starts
+  const name = String(args.music || 'prism'); if (name === 'none' || args.silent) return null;
+  const S = SONGS[name], file = S ? path.join(ROOT, S.file) : name;
+  if (!fs.existsSync(file)) throw new Error(`music: ${file} is missing${S ? `; restore it with:\n  ${S.restore}\nor use --music none` : ''}`);
+  if (S && crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex') !== S.sha256) throw new Error(`music: ${file} is not the original ${name} track`);
+  return { ...S, name, file, known: !!S };
+}
+function sound(id, ep) {
+  const dir = path.join(OUT, id), f = path.join(dir, 'sound.wav'), S = song(), o = {}; let music = null; fs.mkdirSync(dir, { recursive: true });
+  if (S) {
+    const part = S.known ? [] : ['-t', String(ep.duration)], r = spawnSync('ffmpeg', ['-nostdin', '-v', 'error', '-i', S.file, ...part, '-ac', '2', '-ar', String(SR), '-f', 'f32le', '-'], { maxBuffer: 1 << 28 }); if (r.status || !r.stdout?.length) throw new Error(`music: cannot read ${S.file}`);
+    const x = new Float32Array(new Uint8Array(r.stdout).buffer), n = x.length / 2; music = [new Float32Array(n), new Float32Array(n)]; for (let i = 0; i < n; i++) { music[0][i] = x[2 * i]; music[1][i] = x[2 * i + 1]; }
+    if (S.known) { const a = arrange(music, ep, S); music = a.music; o.fitted = true; o.transpose = S.transpose; console.log(`${id}: ${S.name} from its start, back on the reveal (${ep.phases.reveal[0]}s) at ${a.from}s`); }
+    else if (n < (ep.duration - 0.5) * SR) console.warn(`warning: the track ends after ${(n / SR).toFixed(1)}s, the episode lasts ${ep.duration}s`);
+    const m = spawnSync('ffmpeg', ['-nostdin', '-i', S.file, ...part, '-af', 'ebur128', '-f', 'null', '-']).stderr.toString().match(/I:\s+(-?[\d.]+) LUFS/g); // bring any track to the same level
+    o.musicGain = Math.min(4, 10 ** ((+(args.level || S.level || -18) - parseFloat(m.at(-1).slice(2))) / 20)) / 0.8;
+  }
+  fs.writeFileSync(f, wav(renderSound(ep, music, o))); return f;
+}
+
 // ---------- video ----------
 const X264 = (crf, preset) => ['-vf', 'scale=out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int,format=yuv420p', '-c:v', 'libx264', '-preset', preset, '-crf', String(crf), '-tune', 'animation', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-color_range', 'tv'];
 async function encoder(cfg, W, H) { // one browser that can encode any number of frame ranges
@@ -100,6 +125,7 @@ async function encoder(cfg, W, H) { // one browser that can encode any number of
 }
 const packets = (f) => +spawnSync('ffprobe', ['-v', 'error', '-count_packets', '-select_streams', 'v', '-show_entries', 'stream=nb_read_packets', '-of', 'csv=p=0', f]).stdout.toString().trim();
 async function render(id) {
+  song();
   const W = +(args.w || 2160), H = +(args.h || 3840), crf = args.crf || 14, preset = args.preset || 'slow', E = await surveyEpisode(id);
   if (!E.pass && !args.draft) { console.error('render stopped: fix the blocking ranges above (or use --draft for a review render)'); return false; }
   const N = E.s.digests.length, dir = path.join(E.dir, `chunks_${W}x${H}`), list = []; fs.mkdirSync(dir, { recursive: true });
@@ -108,7 +134,7 @@ async function render(id) {
   console.log(`${id}: ${list.length - todo.length}/${list.length} chunks reused, rendering ${todo.length}`);
   await Promise.all(Array.from({ length: Math.min(+(args.jobs || 5), todo.length) }, async () => { let c = todo.shift(); if (!c) return; const e = await encoder({ spec: E.spec }, W, H); for (; c; c = todo.shift()) await e.range(c.n0, c.n1, c.file, crf, preset); await e.close(); }));
   const lst = path.join(dir, 'list.txt'), out = path.join(E.dir, `${id}_${W}x${H}.mp4`); fs.writeFileSync(lst, list.map((c) => `file '${c.file}'`).join('\n'));
-  const r = spawnSync('ffmpeg', ['-nostdin', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-c', 'copy', '-movflags', '+faststart', out + '.part.mp4'], { stdio: 'inherit' }); if (r.status) throw new Error('concat failed');
+  const r = spawnSync('ffmpeg', ['-nostdin', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst, ...(args.silent ? [] : ['-i', sound(id, E.ep), '-map', '0:v', '-map', '1:a', '-c:a', 'aac', '-b:a', '320k']), '-c:v', 'copy', '-movflags', '+faststart', out + '.part.mp4'], { stdio: 'inherit' }); if (r.status) throw new Error('concat failed');
   fs.renameSync(out + '.part.mp4', out); const got = packets(out); if (got !== N) throw new Error(`${out}: ${got} frames, expected ${N}`);
   for (const f of fs.readdirSync(dir)) if (f.endsWith('.mp4') && !list.some((c) => path.basename(c.file) === f)) fs.rmSync(path.join(dir, f)); // stale chunks
   const s = (Date.now() - t0) / 1000; console.log(`wrote ${rel(out)}: ${N} frames, ${(N / FPS).toFixed(1)}s${frames ? `, ${(frames / s).toFixed(1)} fps over ${s.toFixed(0)}s` : ', nothing to redraw'}`); return true;
@@ -190,9 +216,10 @@ try {
   else if (cmd === 'render') for (const id of pos) { if (!(await render(id))) process.exitCode = 1; }
   else if (cmd === 'stills') { const id = pos[0], W = +(args.w || 1080), { browser, page } = await open({ spec: load(id), width: W, height: Math.round((W * 16) / 9) }); for (const t of String(args.t || '0').split(',').map(Number)) { const f = path.join(OUT, id, 'stills', `t${t.toFixed(2).padStart(5, '0')}.jpg`); await still(page, t, f); console.log(rel(f)); } await browser.close(); }
   else if (cmd === 'seams') for (const id of pos.length ? pos : allIds()) await seams(id);
+  else if (cmd === 'sound') for (const id of pos.length ? pos : allIds()) console.log(rel(sound(id, compile(load(id)))));
   else if (cmd === 'lab') await lab();
   else if (cmd === 'pairs') await pairs();
-  else { console.error('usage: scripts/quiz.sh check|qa|seams|stills|render|lab|pairs ... (see scripts/quiz.mjs)'); process.exitCode = 2; }
+  else { console.error('usage: scripts/quiz.sh check|qa|seams|stills|render|sound|lab|pairs ... (see scripts/quiz.mjs)'); process.exitCode = 2; }
 } catch (e) { console.error(e.message.startsWith('episode') || args.trace === undefined ? e.message : e.stack); process.exitCode = 2; }
 server?.close();
 if (process.exitCode) process.exit(process.exitCode); else process.exit(0);

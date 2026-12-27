@@ -4,7 +4,7 @@ Vertical quiz Shorts in which one or two idols solve the puzzle along with the v
 page (`src/web/quiz.html`), bundle (`build_quiz.mjs`) and driver (`scripts/quiz.sh`). It reuses the VRMs, outfits, face
 rig, arm/leg solver and idol-motion guard of the music videos.
 
-**Status: three pilots and the reaction library are waiting for the owner's visual review. Do not mass-produce before that.**
+**Status: the owner approved the look of the three pilots and the reaction library (2026-12-26). The sound effects and the PRISM mix still need the owner's ear.**
 
 ## Commands
 ```bash
@@ -14,6 +14,8 @@ scripts/quiz.sh qa <id>                     # motion, face and eye checks on eve
 scripts/quiz.sh seams [id ...]              # chunk joins match a continuous run
 scripts/quiz.sh render <id> --w 540 --h 960 --preset fast   # draft
 scripts/quiz.sh render <id>                 # 2160x3840 master (CRF 14, slow, animation tune, BT.709)
+scripts/quiz.sh render <id> --music none    # effects without the PRISM song (or a file; --silent: no sound at all)
+scripts/quiz.sh sound [id ...]              # only the soundtrack, output/quiz/<id>/sound.wav
 scripts/quiz.sh lab [--only bomi] [--presets eureka,thinking] [--what qa,sheet,video]
 scripts/quiz.sh pairs [--only seol-bomi] [--what qa,sheet,video]
 node --test tests/quiz/*.test.mjs
@@ -70,6 +72,18 @@ edit re-renders only the chunks it touches; chunks are joined with `-c copy`. Ph
 Changes to the lighting, camera or character code in `RENDER_CODE` invalidate all chunks. If you edit `visuals.js` drawing
 code, the fingerprints pick it up by themselves.
 
+## Sound
+`quiz/audio/sound.mjs` synthesises the effects from the compiled timeline, so new episodes get them without extra work: countdown
+ticks, guess pops, caption blips, suspense riser, reveal chime, explanation cues. Right and wrong guesses sound the same. No samples
+are used. Changing sound never re-encodes the video.
+
+Music is the PRISM teaser song (owner's choice, 2026-12-27), described in `quiz/audio/music.json` with its checksum and restore command.
+The MP3 is private and gitignored; a copy is mixed and the original stays untouched. It plays at its own speed, without looping: it opens
+the video, dips for the suspense, and returns on the reveal at a measured downbeat chosen so the song's own ending closes the video.
+Pitched effects move into the song's key, and only the last three countdown seconds tick. It sits at -20 LUFS (`--level`).
+`--music none` gives effects only; `--music <file>` takes any other track (for example from the YouTube Audio Library: note any
+attribution it requires). Do not commit music files. The "no added SFX" rule in the production bible is about songs, not quizzes.
+
 ## Shared code touched
 All opt-in, off for songs: `character.js` pose keys `shrug` and `handLocal`; `MotionSystem` option `ease` (guard corrections ease in
 instead of flickering, and the wrist limiter rebuilds the exact rotation it measured). Eight Backpropagation frames at 1280x720 are
@@ -78,6 +92,6 @@ pixel-identical before and after, three of them with `--motionFix 1`; five were 
 ## Known limits
 - HAEON `v2_academy_a`: the shirt pokes through the blazer front in the model; `stage.js` hides it with a small depth offset.
 - Do not use HAEON `v2_academy_b` in quizzes: skin shows through a gap at the belt buckle in this framing (model flaw, not changed here).
-- No audio. Captions carry the dialogue; mouths move lightly with them.
+- No voices. Captions carry the dialogue; mouths move lightly with them.
 - Warnings that remain (see `motion_qa.json`): wrists and elbows slightly past the comfort range in hand-to-face poses, and thumbs
   touching in claps.

@@ -1,0 +1,12 @@
+{
+  "prism": {
+    "title": "PRISM group teaser soundtrack (Debut Drop)",
+    "file": "songs/00-debut/audio.mp3",
+    "sha256": "d24530328725b7e33d78065b572012053e22f4cba755f293c510345b43523829",
+    "restore": "mkdir -p songs/00-debut && gh release download song-inputs-new --repo SeojinSeojin/stem-virtual-idols-artifacts --pattern 00-debut.audio.mp3 --output songs/00-debut/audio.mp3",
+    "downbeats": [1.058, 2.806, 4.677, 6.547, 8.414, 10.282, 12.148, 14.011, 15.876, 17.973, 19.84],
+    "end": 33.39,
+    "transpose": 5,
+    "level": -20
+  }
+}
