@@ -454,5 +454,798 @@
       "title": "강화학습: 상태, 행동, 정책과 탐험 | 남돌 듀엣",
       "description": "하온과 율의 노래로 듣는 강화학습의 상태, 행동, 정책과 탐험입니다.\n\n출연: HAEON, YUL\n음악: STEM POP (Suno AI) | 3D 애니메이션: Three.js / VRM\n프로젝트: https://github.com/SeojinSeojin/stem-virtual-idols\n\n#STEMPOP #Kpop #ReinforcementLearning #Shorts"
     }
+  },
+  "under-pressure-pvnrt": {
+    "title": "Ideal Gas Law PV = nRT Song | Boyle's, Charles's & Avogadro's Laws in 1 Minute",
+    "description": "Learn the ideal gas law PV = nRT in one minute with YUL and HAEON. See why PV stays constant when T is fixed (Boyle's law), why V/T stays constant when P is fixed (Charles's law), the pressure law, Avogadro's law, molecular kinetic energy and the first law of thermodynamics, each derived on screen from PV = nRT.\n\n00:00 Ideal gas law PV = nRT\n00:12 Boyle's, Charles's and Avogadro's laws\n00:26 Kinetic energy and the first law\n00:41 Every formula, one more time",
+    "thumbnail": "PV = nRT",
+    "accent": "#ffe14d",
+    "members": [
+      "YUL",
+      "HAEON"
+    ],
+    "keywords": [
+      "이상기체방정식",
+      "이상 기체 상태 방정식",
+      "PV=nRT",
+      "PV = nRT",
+      "기체 법칙",
+      "보일 법칙",
+      "샤를 법칙",
+      "아보가드로 법칙",
+      "중학교 과학",
+      "과학 노래",
+      "공식 암기송",
+      "ideal gas law",
+      "Boyle's law",
+      "Charles's law",
+      "Avogadro's law",
+      "first law of thermodynamics",
+      "K-pop study song"
+    ],
+    "hashtags": [
+      "#이상기체방정식",
+      "#PVnRT",
+      "#과학송",
+      "#STEMPOP"
+    ],
+    "made_for_kids": false,
+    "ko": {
+      "title": "이상기체방정식 PV=nRT 노래로 1분 만에 외우기 | 보일 법칙 샤를 법칙 아보가드로 법칙",
+      "description": "PV=nRT, 처음 배우면 헷갈리죠? 율과 해온의 노래 한 곡이면 1분 만에 외워져요!\n\n✔ 온도(T)가 고정되면 PV가 일정 (보일 법칙)\n✔ 압력(P)이 고정되면 V/T가 일정 (샤를 법칙)\n✔ 부피(V)가 고정되면 P/T가 일정\n✔ 압력과 온도가 같으면 V/n이 일정 (아보가드로 법칙)\n✔ 평균 운동 에너지, Q = mcΔT, W = PΔV, ΔU = Q − W까지\n\n모든 법칙을 이상기체방정식 PV=nRT에서 바로 끌어내니까, 어떤 조건이 고정됐는지만 기억하면 돼요. 기체가 압축되고 뜨거워질 때 분자가 어떻게 움직이는지도 눈으로 확인해 보세요.\n\n00:00 이상기체방정식 PV=nRT\n00:12 보일 법칙, 샤를 법칙, 아보가드로 법칙\n00:26 운동 에너지와 열역학 제1법칙\n00:41 공식 총정리\n\n출연: 율(YUL), 해온(HAEON)\n음악: STEM POP (Suno AI) | 3D 애니메이션: Three.js / VRM\n\n#이상기체방정식 #PVnRT #과학송 #STEMPOP"
+    }
+  },
+  "under-pressure-pvnrt-short": {
+    "accent": "#ffe14d",
+    "description": "The ideal gas law PV = nRT in one minute with YUL and HAEON: Boyle's, Charles's and Avogadro's laws, kinetic energy and the first law of thermodynamics, each derived from PV = nRT.\n\nFull music video: https://youtu.be/OzfLQWDBtzU",
+    "hashtags": [
+      "#이상기체방정식",
+      "#PVnRT",
+      "#과학송",
+      "#STEMPOP",
+      "#Shorts"
+    ],
+    "keywords": [
+      "이상기체방정식",
+      "이상 기체 상태 방정식",
+      "PV=nRT",
+      "PV = nRT",
+      "기체 법칙",
+      "보일 법칙",
+      "샤를 법칙",
+      "아보가드로 법칙",
+      "중학교 과학",
+      "과학 노래",
+      "공식 암기송",
+      "ideal gas law",
+      "Boyle's law",
+      "Charles's law",
+      "Avogadro's law",
+      "first law of thermodynamics",
+      "K-pop study song"
+    ],
+    "ko": {
+      "title": "이상기체방정식 PV=nRT 1분 암기송 | 보일·샤를·아보가드로 법칙 #Shorts",
+      "description": "PV=nRT, 율과 해온의 노래 한 곡이면 1분 만에 외워져요!\n\n✔ 보일 법칙 · 샤를 법칙 · 아보가드로 법칙\n✔ 평균 운동 에너지, Q = mcΔT, W = PΔV, ΔU = Q − W\n\n전체 뮤직비디오: https://youtu.be/OzfLQWDBtzU\n\n출연: 율(YUL), 해온(HAEON)\n음악: STEM POP (Suno AI) | 3D 애니메이션: Three.js / VRM\n\n#이상기체방정식 #PVnRT #과학송 #STEMPOP #Shorts"
+    },
+    "made_for_kids": false,
+    "members": [
+      "YUL",
+      "HAEON"
+    ],
+    "thumbnail": "PV = nRT",
+    "title": "Ideal Gas Law PV = nRT in 1 Minute | Boyle's, Charles's & Avogadro's Laws #Shorts"
+  },
+  "sincos-full": {
+    "accent": "#ff8fbf",
+    "description": "All of basic trigonometry in one 37-second song with BOMI and SEOL: sin, cos and tan on one right triangle, the 30°/45°/60° values, tan = sin/cos, sin²θ + cos²θ = 1, and why sin goes up while cos goes down for acute angles.\n\nFull music video: https://youtu.be/I-AlhgcIiws",
+    "hashtags": [
+      "#삼각함수",
+      "#sincostan",
+      "#수학송",
+      "#STEMPOP",
+      "#Shorts"
+    ],
+    "keywords": [
+      "삼각함수",
+      "삼각비",
+      "사인 코사인 탄젠트",
+      "sin cos tan",
+      "특수각",
+      "30도 45도 60도",
+      "sin²θ+cos²θ=1",
+      "고등학교 수학",
+      "수학 노래",
+      "공식 암기송",
+      "trigonometry",
+      "trig ratios",
+      "special angles",
+      "SOH CAH TOA",
+      "K-pop study song"
+    ],
+    "ko": {
+      "title": "삼각함수 sin cos tan 37초 암기송 | 특수각 · sin²θ+cos²θ=1 #Shorts",
+      "description": "삼각함수, 보미와 설의 노래 한 곡이면 37초 만에 정리돼요!\n\n✔ sin = 높이/빗변, cos = 밑변/빗변, tan = 높이/밑변\n✔ 30° 45° 60°: sin은 √1/2, √2/2, √3/2, cos은 거꾸로\n✔ tan = sin ÷ cos → √3/3, 1, √3\n✔ sin²θ + cos²θ = 1\n✔ 예각에서 sin은 up, cos은 down\n\n전체 뮤직비디오: https://youtu.be/I-AlhgcIiws\n\n출연: 보미(BOMI), 설(SEOL)\n음악: STEM POP (Suno AI) | 3D 애니메이션: Three.js / VRM\n\n#삼각함수 #sincostan #수학송 #STEMPOP #Shorts"
+    },
+    "made_for_kids": false,
+    "members": [
+      "BOMI",
+      "SEOL"
+    ],
+    "thumbnail": "삼각함수 37초 정리",
+    "title": "Trig Song: sin, cos, tan in 37 Seconds | Special Angles & sin²θ + cos²θ = 1 #Shorts"
+  },
+  "sincos-definitions": {
+    "accent": "#ff8fbf",
+    "description": "BOMI and SEOL define sin, cos and tan on one right triangle, then sing the special-angle values: sin goes √1, √2, √3 and cos runs in reverse, each divided by 2.\n\nFull music video: https://youtu.be/I-AlhgcIiws",
+    "hashtags": [
+      "#삼각함수",
+      "#sincostan",
+      "#수학송",
+      "#STEMPOP",
+      "#Shorts"
+    ],
+    "keywords": [
+      "삼각함수",
+      "삼각비",
+      "사인 코사인 탄젠트",
+      "sin cos tan",
+      "특수각",
+      "30도 45도 60도",
+      "sin²θ+cos²θ=1",
+      "고등학교 수학",
+      "수학 노래",
+      "공식 암기송",
+      "trigonometry",
+      "trig ratios",
+      "special angles",
+      "SOH CAH TOA",
+      "K-pop study song"
+    ],
+    "ko": {
+      "title": "sin cos tan 정의 + 30° 45° 60° 값 외우기 | 삼각함수 노래 #Shorts",
+      "description": "sin, cos, tan 정의부터 특수각 값까지 한 번에!\n\n✔ sin = 높이/빗변, cos = 밑변/빗변, tan = 높이/밑변\n✔ 30° 45° 60°: sin은 √1, √2, √3, cos은 그 순서를 거꾸로\n✔ 각각 2로 나누면 끝\n\n전체 뮤직비디오: https://youtu.be/I-AlhgcIiws\n\n출연: 보미(BOMI), 설(SEOL)\n음악: STEM POP (Suno AI) | 3D 애니메이션: Three.js / VRM\n\n#삼각함수 #삼각비 #수학송 #STEMPOP #Shorts"
+    },
+    "made_for_kids": false,
+    "members": [
+      "BOMI",
+      "SEOL"
+    ],
+    "thumbnail": "sin cos tan 정의",
+    "title": "sin, cos, tan Definitions + 30° 45° 60° Values | Trig Song #Shorts"
+  },
+  "sincos-special-angles": {
+    "accent": "#ff8fbf",
+    "description": "The special-angle table in one chant: sin √1/2, √2/2, √3/2, cos in reverse, tan = sin ÷ cos giving √3/3, 1, √3, and sin²θ + cos²θ = 1 from Pythagoras on a triangle with hypotenuse 1.\n\nFull music video: https://youtu.be/I-AlhgcIiws",
+    "hashtags": [
+      "#삼각함수",
+      "#sincostan",
+      "#수학송",
+      "#STEMPOP",
+      "#Shorts"
+    ],
+    "keywords": [
+      "삼각함수",
+      "삼각비",
+      "사인 코사인 탄젠트",
+      "sin cos tan",
+      "특수각",
+      "30도 45도 60도",
+      "sin²θ+cos²θ=1",
+      "고등학교 수학",
+      "수학 노래",
+      "공식 암기송",
+      "trigonometry",
+      "trig ratios",
+      "special angles",
+      "SOH CAH TOA",
+      "K-pop study song"
+    ],
+    "ko": {
+      "title": "특수각 30° 45° 60° 삼각비 값 + sin²θ+cos²θ=1 | 삼각함수 노래 #Shorts",
+      "description": "특수각 삼각비 표, 노래로 외워요!\n\n✔ sin: √1/2, √2/2, √3/2 · cos: 거꾸로\n✔ tan = sin ÷ cos → √3/3, 1, √3\n✔ 빗변이 1인 직각삼각형에서 sin²θ + cos²θ = 1\n\n전체 뮤직비디오: https://youtu.be/I-AlhgcIiws\n\n출연: 보미(BOMI), 설(SEOL)\n음악: STEM POP (Suno AI) | 3D 애니메이션: Three.js / VRM\n\n#특수각 #삼각함수 #수학송 #STEMPOP #Shorts"
+    },
+    "made_for_kids": false,
+    "members": [
+      "BOMI",
+      "SEOL"
+    ],
+    "thumbnail": "특수각 30° 45° 60°",
+    "title": "Special Angles 30° 45° 60°: sin, cos, tan Values & sin²θ + cos²θ = 1 #Shorts"
+  },
+  "sincos-updown": {
+    "accent": "#ff8fbf",
+    "description": "The UP & DOWN finale: tan = sin/cos and its special-angle values, sin²θ + cos²θ = 1, and the hook: for acute angles sin goes up while cos goes down.\n\nFull music video: https://youtu.be/I-AlhgcIiws",
+    "hashtags": [
+      "#삼각함수",
+      "#sincostan",
+      "#수학송",
+      "#STEMPOP",
+      "#Shorts"
+    ],
+    "keywords": [
+      "삼각함수",
+      "삼각비",
+      "사인 코사인 탄젠트",
+      "sin cos tan",
+      "특수각",
+      "30도 45도 60도",
+      "sin²θ+cos²θ=1",
+      "고등학교 수학",
+      "수학 노래",
+      "공식 암기송",
+      "trigonometry",
+      "trig ratios",
+      "special angles",
+      "SOH CAH TOA",
+      "K-pop study song"
+    ],
+    "ko": {
+      "title": "tan = sin/cos, sin²θ+cos²θ=1, 예각에서 sin은 up cos은 down #Shorts",
+      "description": "UP & DOWN 피날레!\n\n✔ tan = sin ÷ cos → √3/3, 1, √3\n✔ sin²θ + cos²θ = 1\n✔ 예각(θ가 0°와 90° 사이)에서 sin은 up, cos은 down\n\n전체 뮤직비디오: https://youtu.be/I-AlhgcIiws\n\n출연: 보미(BOMI), 설(SEOL)\n음악: STEM POP (Suno AI) | 3D 애니메이션: Three.js / VRM\n\n#삼각함수 #sincostan #수학송 #STEMPOP #Shorts"
+    },
+    "made_for_kids": false,
+    "members": [
+      "BOMI",
+      "SEOL"
+    ],
+    "thumbnail": "sin ↑  cos ↓",
+    "title": "tan = sin/cos, sin²θ + cos²θ = 1, sin Up & cos Down | Trig Song #Shorts"
+  },
+  "sincos-mv": {
+    "accent": "#ff8fbf",
+    "description": "A Korean-English K-pop song that teaches basic trigonometry on one right triangle: sin = height/hypotenuse, cos = base/hypotenuse, tan = height/base, the 30°/45°/60° values, tan = sin/cos, sin²θ + cos²θ = 1, and why sin rises while cos falls for acute angles.\n\n00:00 sin, cos, tan definitions\n00:12 Special angles 30°, 45°, 60°\n00:19 tan = sin ÷ cos\n00:25 sin²θ + cos²θ = 1\n00:31 sin goes up, cos goes down",
+    "hashtags": [
+      "#STEMPOP",
+      "#Kpop",
+      "#삼각함수"
+    ],
+    "keywords": [
+      "삼각함수",
+      "삼각비",
+      "사인 코사인 탄젠트",
+      "sin cos tan",
+      "특수각",
+      "30도 45도 60도",
+      "sin²θ+cos²θ=1",
+      "고등학교 수학",
+      "수학 노래",
+      "공식 암기송",
+      "trigonometry",
+      "trig ratios",
+      "special angles",
+      "SOH CAH TOA",
+      "K-pop study song"
+    ],
+    "ko": {
+      "title": "삼각함수 노래: sin cos tan, 특수각, sin²θ+cos²θ=1 한 곡 정리 | K-pop",
+      "description": "직각삼각형 하나로 삼각함수를 노래로 정리합니다.\n\n✔ sin = 높이/빗변, cos = 밑변/빗변, tan = 높이/밑변\n✔ 30° 45° 60°: sin은 √1/2, √2/2, √3/2, cos은 거꾸로\n✔ tan = sin ÷ cos → √3/3, 1, √3\n✔ sin²θ + cos²θ = 1 (빗변이 1인 직각삼각형의 피타고라스 정리)\n✔ 예각에서 sin은 up, cos은 down\n\n00:00 sin cos tan 정의\n00:12 특수각 30° 45° 60°\n00:19 tan = sin ÷ cos\n00:25 sin²θ + cos²θ = 1\n00:31 sin은 up, cos은 down\n\n출연: 보미(BOMI), 설(SEOL)\n음악: STEM POP (Suno AI) | 3D 애니메이션: Three.js / VRM\n프로젝트: https://github.com/SeojinSeojin/stem-virtual-idols\n\n#STEMPOP #Kpop #삼각함수"
+    },
+    "made_for_kids": false,
+    "members": [
+      "BOMI",
+      "SEOL"
+    ],
+    "thumbnail": "삼각함수\nsin cos tan 한 곡 정리",
+    "title": "Trigonometry Song: sin, cos, tan, Special Angles & sin²θ + cos²θ = 1 | K-pop"
+  },
+  "differentiate-mv": {
+    "accent": "#f6c453",
+    "description": "A Korean-English K-pop song that teaches the derivative: two points on a curve close in, the average rate of change Δy/Δx becomes the instantaneous rate f′(a) as Δx → 0, the secant turns into the tangent, plus the power rule (xⁿ)′ = nxⁿ⁻¹, the product rule, the chain rule, and f′(c) = 0 at a differentiable interior extremum.\n\n00:00 Two points close in: secant to tangent\n00:12 Differentiate me: f′(a), the instantaneous rate of change\n00:16 Average rate of change Δy ÷ Δx\n00:19 Δx → 0: the limit is the derivative\n00:23 Power rule (xⁿ)′ = nxⁿ⁻¹\n00:26 Product rule\n00:30 Chain rule\n00:33 Interior extremum: slope 0\n00:37 Final hook: secant to tangent",
+    "hashtags": [
+      "#STEMPOP",
+      "#Kpop",
+      "#미분계수"
+    ],
+    "keywords": [
+      "미분계수",
+      "미분",
+      "순간변화율",
+      "평균변화율",
+      "도함수",
+      "접선의 기울기",
+      "거듭제곱의 미분",
+      "곱의 미분",
+      "합성함수의 미분",
+      "극값",
+      "고등학교 수학",
+      "수학 노래",
+      "공식 암기송",
+      "derivative",
+      "instantaneous rate of change",
+      "power rule",
+      "product rule",
+      "chain rule",
+      "calculus song",
+      "K-pop study song"
+    ],
+    "ko": {
+      "title": "미분계수 노래: 평균변화율에서 순간변화율로, 할선에서 접선으로 한 곡 정리 | K-pop",
+      "description": "곡선 위 두 점이 가까워지면 보이는 기울기, 미분계수를 노래로 정리합니다.\n\n✔ 평균변화율 = Δy/Δx = (f(b) − f(a))/(b − a) (할선의 기울기)\n✔ Δx → 0일 때의 극한 = 미분계수 f′(a) = 순간변화율 = 접선의 기울기\n✔ 거듭제곱의 미분 (xⁿ)′ = nxⁿ⁻¹\n✔ 곱의 미분 {f(x)g(x)}′ = f′(x)g(x) + f(x)g′(x)\n✔ 합성함수의 미분: 겉의 미분 × 속의 미분\n✔ 미분 가능한 내부 극값에서 기울기는 0\n\n00:00 두 점이 가까워지면: 할선에서 접선으로\n00:12 Differentiate me: 미분계수 f′(a)\n00:16 평균변화율 Δy ÷ Δx\n00:19 Δx → 0, 그 극한이 미분계수\n00:23 거듭제곱의 미분\n00:26 곱의 미분\n00:30 합성함수의 미분\n00:33 내부 극값에서 기울기는 0\n00:37 마지막 후렴: 할선에서 접선으로\n\n출연: 보미(BOMI), 설(SEOL)\n음악: STEM POP (Suno AI) | 3D 애니메이션: Three.js / VRM\n프로젝트: https://github.com/SeojinSeojin/stem-virtual-idols\n\n#STEMPOP #Kpop #미분계수"
+    },
+    "made_for_kids": false,
+    "members": [
+      "BOMI",
+      "SEOL"
+    ],
+    "thumbnail": "미분계수\n순간의 변화율",
+    "title": "Derivative Song: Average to Instantaneous Rate of Change, Secant to Tangent | K-pop"
+  },
+  "differentiate-hook": {
+    "accent": "#f6c453",
+    "description": "BOMI and SEOL are two points on one curve. As they close in, the secant through them turns into the tangent, and its slope is the instantaneous rate of change f′(a).\n\nFull music video: https://youtu.be/JdFZnWpH10g",
+    "hashtags": [
+      "#미분계수",
+      "#미분",
+      "#STEMPOP",
+      "#Shorts"
+    ],
+    "keywords": [
+      "미분계수",
+      "미분",
+      "순간변화율",
+      "평균변화율",
+      "도함수",
+      "접선의 기울기",
+      "거듭제곱의 미분",
+      "곱의 미분",
+      "합성함수의 미분",
+      "극값",
+      "고등학교 수학",
+      "수학 노래",
+      "공식 암기송",
+      "derivative",
+      "instantaneous rate of change",
+      "power rule",
+      "product rule",
+      "chain rule",
+      "calculus song",
+      "K-pop study song"
+    ],
+    "ko": {
+      "title": "두 점이 가까워지면 보이는 기울기: 할선에서 접선으로 | 미분계수 노래 #Shorts",
+      "description": "곡선 위의 두 점 P, Q가 가까워지면?\n\n✔ 두 점을 잇는 할선이 접선으로\n✔ 그 기울기가 미분계수 f′(a) = 순간의 변화율\n\n전체 뮤직비디오: https://youtu.be/JdFZnWpH10g\n\n출연: 보미(BOMI), 설(SEOL)\n음악: STEM POP (Suno AI) | 3D 애니메이션: Three.js / VRM\n\n#미분계수 #미분 #수학송 #STEMPOP #Shorts"
+    },
+    "made_for_kids": false,
+    "members": [
+      "BOMI",
+      "SEOL"
+    ],
+    "thumbnail": "두 점이 가까워지면\n보이는 기울기",
+    "title": "When Two Points Close In, the Tangent Slope Appears | Derivative Song #Shorts"
+  },
+  "differentiate-definition": {
+    "accent": "#f6c453",
+    "description": "The average rate of change Δy/Δx = (f(b) − f(a))/(b − a) is the slope of the secant. Let Δx approach 0 and its limit is the derivative f′(a). Then the power rule: (xⁿ)′ = nxⁿ⁻¹.\n\nFull music video: https://youtu.be/JdFZnWpH10g",
+    "hashtags": [
+      "#평균변화율",
+      "#미분계수",
+      "#STEMPOP",
+      "#Shorts"
+    ],
+    "keywords": [
+      "미분계수",
+      "미분",
+      "순간변화율",
+      "평균변화율",
+      "도함수",
+      "접선의 기울기",
+      "거듭제곱의 미분",
+      "곱의 미분",
+      "합성함수의 미분",
+      "극값",
+      "고등학교 수학",
+      "수학 노래",
+      "공식 암기송",
+      "derivative",
+      "instantaneous rate of change",
+      "power rule",
+      "product rule",
+      "chain rule",
+      "calculus song",
+      "K-pop study song"
+    ],
+    "ko": {
+      "title": "평균변화율에서 미분계수로: Δy/Δx, Δx → 0 | 미분 노래 #Shorts",
+      "description": "평균변화율에서 미분계수까지 한 번에!\n\n✔ 평균변화율 = Δy/Δx = (f(b) − f(a))/(b − a), 할선의 기울기\n✔ Δx → 0일 때의 극한 = 미분계수 f′(a)\n✔ 거듭제곱의 미분 (xⁿ)′ = nxⁿ⁻¹\n\n전체 뮤직비디오: https://youtu.be/JdFZnWpH10g\n\n출연: 보미(BOMI), 설(SEOL)\n음악: STEM POP (Suno AI) | 3D 애니메이션: Three.js / VRM\n\n#평균변화율 #미분계수 #수학송 #STEMPOP #Shorts"
+    },
+    "made_for_kids": false,
+    "members": [
+      "BOMI",
+      "SEOL"
+    ],
+    "thumbnail": "평균변화율에서\n미분계수로",
+    "title": "Average Rate of Change → Derivative: Δy/Δx as Δx → 0 | Derivative Song #Shorts"
+  },
+  "differentiate-full": {
+    "accent": "#f6c453",
+    "description": "The whole Differentiate Me song in vertical: average rate of change, the limit Δx → 0, the derivative f′(a), the power, product and chain rules, slope 0 at an interior extremum, and the secant turning into the tangent.\n\nFull music video: https://youtu.be/JdFZnWpH10g",
+    "hashtags": [
+      "#미분계수",
+      "#미분",
+      "#STEMPOP",
+      "#Shorts"
+    ],
+    "keywords": [
+      "미분계수",
+      "미분",
+      "순간변화율",
+      "평균변화율",
+      "도함수",
+      "접선의 기울기",
+      "거듭제곱의 미분",
+      "곱의 미분",
+      "합성함수의 미분",
+      "극값",
+      "고등학교 수학",
+      "수학 노래",
+      "공식 암기송",
+      "derivative",
+      "instantaneous rate of change",
+      "power rule",
+      "product rule",
+      "chain rule",
+      "calculus song",
+      "K-pop study song"
+    ],
+    "ko": {
+      "title": "미분 한 곡 정리: 평균변화율, 미분계수, 곱의 미분, 합성함수의 미분 | K-pop #Shorts",
+      "description": "미분계수를 한 곡으로!\n\n✔ 평균변화율 Δy/Δx와 Δx → 0의 극한\n✔ 미분계수 f′(a) = 순간변화율 = 접선의 기울기\n✔ 거듭제곱의 미분, 곱의 미분, 합성함수의 미분\n✔ 미분 가능한 내부 극값에서 기울기는 0\n\n전체 뮤직비디오: https://youtu.be/JdFZnWpH10g\n\n출연: 보미(BOMI), 설(SEOL)\n음악: STEM POP (Suno AI) | 3D 애니메이션: Three.js / VRM\n\n#미분계수 #미분 #수학송 #STEMPOP #Shorts"
+    },
+    "made_for_kids": false,
+    "members": [
+      "BOMI",
+      "SEOL"
+    ],
+    "thumbnail": "미분계수\n한 곡 정리",
+    "title": "Derivatives in One Song: Rate of Change, Power, Product & Chain Rules | K-pop #Shorts"
+  },
+  "differentiate-tangent": {
+    "accent": "#f6c453",
+    "description": "On the final hook the secant between BOMI and SEOL locks into the tangent at P: its slope is the derivative, here f′(0) = 1.\n\nFull music video: https://youtu.be/JdFZnWpH10g",
+    "hashtags": [
+      "#접선",
+      "#미분계수",
+      "#STEMPOP",
+      "#Shorts"
+    ],
+    "keywords": [
+      "미분계수",
+      "미분",
+      "순간변화율",
+      "평균변화율",
+      "도함수",
+      "접선의 기울기",
+      "거듭제곱의 미분",
+      "곱의 미분",
+      "합성함수의 미분",
+      "극값",
+      "고등학교 수학",
+      "수학 노래",
+      "공식 암기송",
+      "derivative",
+      "instantaneous rate of change",
+      "power rule",
+      "product rule",
+      "chain rule",
+      "calculus song",
+      "K-pop study song"
+    ],
+    "ko": {
+      "title": "할선에서 접선으로: 순간의 기울기 | 미분계수 노래 #Shorts",
+      "description": "마지막 후렴: 할선이 접선으로 바뀌는 순간!\n\n✔ 두 점이 가까워질수록 할선 → 접선\n✔ 접선의 기울기 = 미분계수 (이 곡선에서는 f′(0) = 1)\n\n전체 뮤직비디오: https://youtu.be/JdFZnWpH10g\n\n출연: 보미(BOMI), 설(SEOL)\n음악: STEM POP (Suno AI) | 3D 애니메이션: Three.js / VRM\n\n#접선 #미분계수 #수학송 #STEMPOP #Shorts"
+    },
+    "made_for_kids": false,
+    "members": [
+      "BOMI",
+      "SEOL"
+    ],
+    "thumbnail": "할선에서\n접선으로",
+    "title": "Secant to Tangent: the Slope at One Instant | Derivative Song #Shorts"
+  },
+  "commit-to-you-mv": {
+    "title": "Git & GitHub in 43 Seconds | COMMIT TO YOU · STEM POP Official MV (4K)",
+    "description": "Four developers program their stage lights together. Follow one change from the first commit to a code review, a merge and a live performance.",
+    "ko": {
+      "title": "43초로 듣는 Git과 GitHub | COMMIT TO YOU · STEM POP 공식 MV (4K)",
+      "description": "네 사람이 무대 조명을 함께 만들어요. 첫 커밋부터 코드 리뷰, 병합, 마지막 공연까지 한 번의 변경이 무대에 오르는 과정을 따라가 보세요.\n\n출연 · 설, 율, 보미, 하온\n음악 · STEM POP (Suno AI)\n3D 애니메이션 · Three.js / VRM\n\n#Git #GitHub #STEMPOP"
+    },
+    "members": [
+      "SEOL",
+      "YUL",
+      "BOMI",
+      "HAEON"
+    ],
+    "thumbnail": "COMMIT TO YOU",
+    "accent": "#77eaff",
+    "hashtags": [
+      "#Git",
+      "#GitHub",
+      "#STEMPOP"
+    ],
+    "keywords": [
+      "COMMIT TO YOU",
+      "STEM POP",
+      "Git",
+      "GitHub",
+      "Git tutorial",
+      "Git basics",
+      "K-pop",
+      "깃",
+      "깃허브",
+      "Git 기초",
+      "Git 노래",
+      "개발자",
+      "버전 관리",
+      "commit",
+      "branch",
+      "merge",
+      "rebase",
+      "worktree",
+      "pull request",
+      "GitHub Actions"
+    ],
+    "made_for_kids": false
+  },
+  "commit-to-you-full": {
+    "title": "Git & GitHub Song | COMMIT TO YOU · Full Vertical MV #Shorts",
+    "description": "The full vertical music video. Watch SEOL, YUL, BOMI and HAEON build their show with Git and GitHub.\n\nFull MV • https://youtu.be/FPIZ2TC_tJs",
+    "ko": {
+      "title": "Git과 GitHub 노래 | COMMIT TO YOU 세로 풀버전 #Shorts",
+      "description": "설이, 율이, 보미, 하온이가 Git과 GitHub로 함께 무대를 완성하는 43초 세로 풀버전입니다.\n\n전체 뮤직비디오 • https://youtu.be/FPIZ2TC_tJs\n\n출연 · 설, 율, 보미, 하온\n음악 · STEM POP (Suno AI)\n3D 애니메이션 · Three.js / VRM\n\n#Git #GitHub #STEMPOP #Shorts"
+    },
+    "members": [
+      "SEOL",
+      "YUL",
+      "BOMI",
+      "HAEON"
+    ],
+    "thumbnail": "COMMIT TO YOU",
+    "accent": "#77eaff",
+    "hashtags": [
+      "#Git",
+      "#GitHub",
+      "#STEMPOP",
+      "#Shorts"
+    ],
+    "keywords": [
+      "COMMIT TO YOU",
+      "STEM POP",
+      "Git",
+      "GitHub",
+      "Git tutorial",
+      "Git basics",
+      "K-pop",
+      "깃",
+      "깃허브",
+      "Git 기초",
+      "Git 노래",
+      "개발자",
+      "버전 관리",
+      "commit",
+      "branch",
+      "merge",
+      "rebase",
+      "worktree",
+      "pull request",
+      "GitHub Actions"
+    ],
+    "made_for_kids": false
+  },
+  "commit-to-you-history": {
+    "title": "Git Basics in 13 Seconds | Clone, Branch, Add & Commit · 1/3 #Shorts",
+    "description": "Clone a repository, branch out, stage the changes you want with git add and save a snapshot with git commit.\n\nFull MV • https://youtu.be/FPIZ2TC_tJs",
+    "ko": {
+      "title": "Git 기초 ① 저장소 복제부터 첫 커밋까지 | COMMIT TO YOU #Shorts",
+      "description": "설이가 저장소를 복제하고 브랜치를 나눠요. 보미가 git add로 고른 변경을 git commit으로 기록하는 순간을 사진으로 담았어요.\n\n전체 뮤직비디오 • https://youtu.be/FPIZ2TC_tJs\n\n출연 · 설, 율, 보미, 하온\n음악 · STEM POP (Suno AI)\n3D 애니메이션 · Three.js / VRM\n\n#Git #GitHub #STEMPOP #Shorts"
+    },
+    "members": [
+      "SEOL",
+      "YUL",
+      "BOMI",
+      "HAEON"
+    ],
+    "thumbnail": "Git 기초\n첫 커밋",
+    "accent": "#77eaff",
+    "hashtags": [
+      "#Git",
+      "#GitHub",
+      "#STEMPOP",
+      "#Shorts"
+    ],
+    "keywords": [
+      "COMMIT TO YOU",
+      "STEM POP",
+      "Git",
+      "GitHub",
+      "Git tutorial",
+      "Git basics",
+      "K-pop",
+      "깃",
+      "깃허브",
+      "Git 기초",
+      "Git 노래",
+      "개발자",
+      "버전 관리",
+      "commit",
+      "branch",
+      "merge",
+      "rebase",
+      "worktree",
+      "pull request",
+      "GitHub Actions"
+    ],
+    "made_for_kids": false
+  },
+  "commit-to-you-teamwork": {
+    "title": "Git Collaboration | Pull Requests, Merge & Rebase · 2/3 #Shorts",
+    "description": "SEOL and YUL resolve a conflict. A merge commit joins two histories. Rebase replays changes on a new base, giving the rewritten commits new hashes.\n\nFull MV • https://youtu.be/FPIZ2TC_tJs",
+    "ko": {
+      "title": "Git 협업 ② PR 리뷰부터 Merge와 Rebase까지 | COMMIT TO YOU #Shorts",
+      "description": "설이와 율이가 코드 리뷰를 거쳐 충돌을 풀어요. Merge는 두 이력을 잇고, Rebase로 다시 쓴 커밋에는 새 해시가 생겨요.\n\n전체 뮤직비디오 • https://youtu.be/FPIZ2TC_tJs\n\n출연 · 설, 율, 보미, 하온\n음악 · STEM POP (Suno AI)\n3D 애니메이션 · Three.js / VRM\n\n#Git #GitHub #STEMPOP #Shorts"
+    },
+    "members": [
+      "SEOL",
+      "YUL",
+      "BOMI",
+      "HAEON"
+    ],
+    "thumbnail": "Merge와 Rebase",
+    "accent": "#77eaff",
+    "hashtags": [
+      "#Git",
+      "#GitHub",
+      "#STEMPOP",
+      "#Shorts"
+    ],
+    "keywords": [
+      "COMMIT TO YOU",
+      "STEM POP",
+      "Git",
+      "GitHub",
+      "Git tutorial",
+      "Git basics",
+      "K-pop",
+      "깃",
+      "깃허브",
+      "Git 기초",
+      "Git 노래",
+      "개발자",
+      "버전 관리",
+      "commit",
+      "branch",
+      "merge",
+      "rebase",
+      "worktree",
+      "pull request",
+      "GitHub Actions"
+    ],
+    "made_for_kids": false
+  },
+  "commit-to-you-actions": {
+    "title": "GitHub Actions, Git Worktree & Revert | COMMIT TO YOU · 3/3 #Shorts",
+    "description": "The team runs tests with GitHub Actions, works in separate worktrees and undoes a change with a new revert commit.\n\nFull MV • https://youtu.be/FPIZ2TC_tJs",
+    "ko": {
+      "title": "Git 협업 ③ Actions로 테스트하고 Revert로 되돌리기 | COMMIT TO YOU #Shorts",
+      "description": "GitHub Actions로 테스트하고 Worktree로 작업 공간을 나눠요. Revert로 변경을 취소한 기록도 새 커밋으로 남겨요.\n\n전체 뮤직비디오 • https://youtu.be/FPIZ2TC_tJs\n\n출연 · 설, 율, 보미, 하온\n음악 · STEM POP (Suno AI)\n3D 애니메이션 · Three.js / VRM\n\n#Git #GitHub #STEMPOP #Shorts"
+    },
+    "members": [
+      "SEOL",
+      "YUL",
+      "BOMI",
+      "HAEON"
+    ],
+    "thumbnail": "Actions와 Revert",
+    "accent": "#77eaff",
+    "hashtags": [
+      "#Git",
+      "#GitHub",
+      "#STEMPOP",
+      "#Shorts"
+    ],
+    "keywords": [
+      "COMMIT TO YOU",
+      "STEM POP",
+      "Git",
+      "GitHub",
+      "Git tutorial",
+      "Git basics",
+      "K-pop",
+      "깃",
+      "깃허브",
+      "Git 기초",
+      "Git 노래",
+      "개발자",
+      "버전 관리",
+      "commit",
+      "branch",
+      "merge",
+      "rebase",
+      "worktree",
+      "pull request",
+      "GitHub Actions"
+    ],
+    "made_for_kids": false
+  },
+  "quiz-elevator-en": {
+    "title": "One Elevator Photo Is Fake. Can You Spot It? | Logic Quiz #Shorts",
+    "description": "This elevator has only two buttons: up 6 and down 9. One of the four photos shows a floor it can never reach. SEOL and BOMI solve it with you. Pause if you need more time, then tell us your answer.\n\nThe idea behind it: invariants.\n\nMusic • PRISM by STEM POP (AI-generated music, made with Suno)\nAnimation • STEM POP (Three.js / VRM; VRoid Project sample bases)",
+    "language": "en",
+    "members": [],
+    "hashtags": [
+      "#Quiz",
+      "#LogicPuzzle",
+      "#Math",
+      "#STEMPOP",
+      "#Shorts"
+    ],
+    "keywords": [
+      "STEM POP",
+      "quiz",
+      "logic puzzle",
+      "brain teaser",
+      "riddle",
+      "puzzle",
+      "critical thinking",
+      "invariant",
+      "math puzzle",
+      "elevator puzzle",
+      "modular arithmetic"
+    ],
+    "made_for_kids": false
+  },
+  "quiz-cameras-en": {
+    "title": "Two Cameras, One Wrong Clock. Who Came First? | Logic Quiz #Shorts",
+    "description": "Two security cameras, two visitors, and one clock that is 3 minutes off. YUL is sure. HAEON is not. What do you think?\n\nThe idea behind it: when the evidence is not enough.\n\nMusic • PRISM by STEM POP (AI-generated music, made with Suno)\nAnimation • STEM POP (Three.js / VRM; VRoid Project sample bases)",
+    "language": "en",
+    "members": [],
+    "hashtags": [
+      "#Quiz",
+      "#LogicPuzzle",
+      "#Detective",
+      "#STEMPOP",
+      "#Shorts"
+    ],
+    "keywords": [
+      "STEM POP",
+      "quiz",
+      "logic puzzle",
+      "brain teaser",
+      "riddle",
+      "puzzle",
+      "critical thinking",
+      "detective puzzle",
+      "evidence",
+      "deduction",
+      "mystery quiz"
+    ],
+    "made_for_kids": false
+  },
+  "quiz-robots-en": {
+    "title": "One Step Got Faster. When Will the Robots Finish? | Logic Quiz #Shorts",
+    "description": "Two robots share a list of kitchen jobs, and mixing the dough now takes 1 minute less. So when do they finish? BOMI and HAEON disagree.\n\nThe idea behind it: greedy scheduling.\n\nMusic • PRISM by STEM POP (AI-generated music, made with Suno)\nAnimation • STEM POP (Three.js / VRM; VRoid Project sample bases)",
+    "language": "en",
+    "members": [],
+    "hashtags": [
+      "#Quiz",
+      "#Algorithms",
+      "#ComputerScience",
+      "#STEMPOP",
+      "#Shorts"
+    ],
+    "keywords": [
+      "STEM POP",
+      "quiz",
+      "logic puzzle",
+      "brain teaser",
+      "riddle",
+      "puzzle",
+      "critical thinking",
+      "algorithm",
+      "greedy algorithm",
+      "scheduling",
+      "computer science"
+    ],
+    "made_for_kids": false
   }
 }

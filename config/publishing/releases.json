@@ -475,6 +475,788 @@
           2
         ]
       ]
+    },
+    {
+      "id": "under-pressure-pvnrt",
+      "song": "03-pvnrt",
+      "kind": "mv",
+      "version": 1,
+      "release": "under-pressure-pvnrt-final-004d868",
+      "asset": "under-pressure.landscape.mp4",
+      "sha256": "385ff1ca485959f50c63295ae9de044c6fd01061eaf7f9bc4cf3dba876262153",
+      "resolution": [
+        3840,
+        2160
+      ],
+      "caption_srt": {
+        "original": {
+          "path": "songs/03-pvnrt/subtitles-ko.srt",
+          "sha256": "03d9c5cdb7a78beb697b5f9777c3c067a7891f8979a994ba69c8ba50f22f31d1"
+        },
+        "english": {
+          "path": "songs/03-pvnrt/subtitles-en.srt",
+          "sha256": "508f07e5a96fd027e4f24683c68718bb43f7f73a509ec570632426a58fe0737f"
+        }
+      },
+      "thumbnail_asset": {
+        "name": "under-pressure.thumbnail.jpg",
+        "sha256": "7f0848e0b5d2c9265660ed1e448bd9f8d4062715bf5f41e3c3d967163be6bb27"
+      },
+      "frames": [
+        [
+          2.9,
+          "left",
+          4
+        ],
+        [
+          25.9,
+          "left",
+          3
+        ],
+        [
+          53.1,
+          "right",
+          3
+        ]
+      ]
+    },
+    {
+      "id": "under-pressure-pvnrt-short",
+      "song": "03-pvnrt",
+      "kind": "short",
+      "version": 1,
+      "release": "under-pressure-pvnrt-portrait-004d868",
+      "asset": "under-pressure.portrait.mp4",
+      "sha256": "de4838c6e709b9839f18d12ca7dac496090127fef1736b8763e07e77dd4a0a79",
+      "resolution": [
+        2160,
+        3840
+      ],
+      "caption_srt": {
+        "original": {
+          "path": "songs/03-pvnrt/subtitles-ko.srt",
+          "sha256": "03d9c5cdb7a78beb697b5f9777c3c067a7891f8979a994ba69c8ba50f22f31d1"
+        },
+        "english": {
+          "path": "songs/03-pvnrt/subtitles-en.srt",
+          "sha256": "508f07e5a96fd027e4f24683c68718bb43f7f73a509ec570632426a58fe0737f"
+        }
+      },
+      "frames": [
+        [
+          2.5,
+          "left",
+          4
+        ],
+        [
+          48.4,
+          "left",
+          3
+        ],
+        [
+          4.6,
+          "left",
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sincos-mv",
+      "song": "04-sincos",
+      "kind": "mv",
+      "version": 1,
+      "release": "sincos-v2-0e27f7b",
+      "asset": "04-sincos-v2-full-3840x2160.mp4",
+      "sha256": "583a568a603c99094f61883af6c6cae4669fbe820f9c2609f8ad3e3db0ccb927",
+      "resolution": [
+        3840,
+        2160
+      ],
+      "caption_srt": {
+        "original": {
+          "path": "songs/04-sincos/captions/sincos-full.ko.srt",
+          "sha256": "62d76a3871666abaeb483489d7c9d39d05ecc4976e4cb293be29c87f1bcb843d"
+        },
+        "english": {
+          "path": "songs/04-sincos/captions/sincos-full.en.srt",
+          "sha256": "3531e774482ba6bcb53d5053e6986aa8b520f49429786e7a76f88d018aa70559"
+        }
+      },
+      "frames": [
+        [
+          18.9,
+          "left",
+          4
+        ],
+        [
+          12.6,
+          "left",
+          3
+        ],
+        [
+          24.9,
+          "left",
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sincos-full",
+      "song": "04-sincos",
+      "kind": "short",
+      "version": 1,
+      "release": "sincos-v2-0e27f7b",
+      "asset": "04-sincos-v2-sincos-full-2160x3840.mp4",
+      "sha256": "35662c78c342fd4146a799ebc9eb8258a52bda29651da3fa411f1abc2e3a14c0",
+      "resolution": [
+        2160,
+        3840
+      ],
+      "caption_srt": {
+        "original": {
+          "path": "songs/04-sincos/captions/sincos-full.ko.srt",
+          "sha256": "62d76a3871666abaeb483489d7c9d39d05ecc4976e4cb293be29c87f1bcb843d"
+        },
+        "english": {
+          "path": "songs/04-sincos/captions/sincos-full.en.srt",
+          "sha256": "3531e774482ba6bcb53d5053e6986aa8b520f49429786e7a76f88d018aa70559"
+        }
+      },
+      "frames": [
+        [
+          12.6,
+          "left",
+          4
+        ],
+        [
+          18.9,
+          "left",
+          3
+        ],
+        [
+          24.9,
+          "left",
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sincos-definitions",
+      "song": "04-sincos",
+      "kind": "short",
+      "version": 1,
+      "release": "sincos-v2-0e27f7b",
+      "asset": "04-sincos-v2-sincos-definitions-2160x3840.mp4",
+      "sha256": "c1099d3afb951ee0acb13db7abc64a8cb95998387f074aa6fc5791aaa3d9ffc7",
+      "resolution": [
+        2160,
+        3840
+      ],
+      "caption_srt": {
+        "original": {
+          "path": "songs/04-sincos/captions/sincos-definitions.ko.srt",
+          "sha256": "c7cb10297fc79ecda7ce8bfe2cfb786b0dc97ed9695bb8aa544a14000e743445"
+        },
+        "english": {
+          "path": "songs/04-sincos/captions/sincos-definitions.en.srt",
+          "sha256": "d62657e2d008d47d30b2f5265eb39b988dff7f11c05c0dea99605b19b6655cb5"
+        }
+      },
+      "frames": [
+        [
+          12.6,
+          "left",
+          4
+        ],
+        [
+          18.9,
+          "left",
+          3
+        ]
+      ]
+    },
+    {
+      "id": "sincos-special-angles",
+      "song": "04-sincos",
+      "kind": "short",
+      "version": 1,
+      "release": "sincos-v2-0e27f7b",
+      "asset": "04-sincos-v2-sincos-special-angles-2160x3840.mp4",
+      "sha256": "0d8b9925b9ff348bfdc64c4e59c3454a45b9dd2f470c1f096cddb0dd1e4fbb9a",
+      "resolution": [
+        2160,
+        3840
+      ],
+      "caption_srt": {
+        "original": {
+          "path": "songs/04-sincos/captions/sincos-special-angles.ko.srt",
+          "sha256": "a5ec323805c32c5c7c29d2f57a76f2dc1ec3bb6dedf05767b9da93346d60fd23"
+        },
+        "english": {
+          "path": "songs/04-sincos/captions/sincos-special-angles.en.srt",
+          "sha256": "bd2d08265b641f93ea09daa634c20fa95a671dd51019b49e1e8b0d75824b3bde"
+        }
+      },
+      "frames": [
+        [
+          5.96,
+          "left",
+          4
+        ],
+        [
+          11.96,
+          "left",
+          3
+        ],
+        [
+          13.86,
+          "left",
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sincos-updown",
+      "song": "04-sincos",
+      "kind": "short",
+      "version": 1,
+      "release": "sincos-v2-0e27f7b",
+      "asset": "04-sincos-v2-sincos-updown-2160x3840.mp4",
+      "sha256": "a452ed602983762b1ddad4ee9692277860dd279ebeab58d76a0461efa9275e63",
+      "resolution": [
+        2160,
+        3840
+      ],
+      "caption_srt": {
+        "original": {
+          "path": "songs/04-sincos/captions/sincos-updown.ko.srt",
+          "sha256": "3921fb9060b78207a68482706ae1c40802a99f77949a6e253c490ab69e3722f2"
+        },
+        "english": {
+          "path": "songs/04-sincos/captions/sincos-updown.en.srt",
+          "sha256": "0458819f73a91cf92c137673515d2f453e04372d8671cdbc72c243387359f50d"
+        }
+      },
+      "frames": [
+        [
+          16.2,
+          "left",
+          4
+        ],
+        [
+          15.92,
+          "left",
+          3
+        ],
+        [
+          5.3,
+          "left",
+          2
+        ]
+      ]
+    },
+    {
+      "id": "differentiate-mv",
+      "song": "04-differenciate",
+      "kind": "mv",
+      "version": 1,
+      "release": "differentiate-20261217",
+      "asset": "04-differenciate-full-3840x2160.mp4",
+      "sha256": "220bf574546a642aee9cd78af3696822b518d9059ca32a5ca9935e7db617cb60",
+      "resolution": [
+        3840,
+        2160
+      ],
+      "caption_srt": {
+        "original": {
+          "path": "songs/04-differenciate/captions/differentiate-full.ko.srt",
+          "sha256": "d9896db2cc26e555a69b1ea3568b33de1d281fa2a62bee9b60da5ce1ae6cdc34"
+        },
+        "english": {
+          "path": "songs/04-differenciate/captions/differentiate-full.en.srt",
+          "sha256": "4ce270198647f7c9d7f16a6bab8acb2153077a99665d26de2e3a77e5c2c12ffd"
+        }
+      },
+      "frames": [
+        [
+          50.0,
+          "left",
+          4
+        ],
+        [
+          36.9,
+          "left",
+          3
+        ],
+        [
+          58.3,
+          "left",
+          2
+        ]
+      ]
+    },
+    {
+      "id": "differentiate-hook",
+      "song": "04-differenciate",
+      "kind": "short",
+      "version": 1,
+      "release": "differentiate-20261217",
+      "asset": "04-differenciate-short-hook-2160x3840.mp4",
+      "sha256": "07da18eb93a5a71fd262160c6a9f0763d8acb9f9de5aa51e3338360d6733cc72",
+      "resolution": [
+        2160,
+        3840
+      ],
+      "caption_srt": {
+        "original": {
+          "path": "songs/04-differenciate/captions/differentiate-hook.ko.srt",
+          "sha256": "8fa3cdfc488a50399d7c384af4dd37938d8580fb81bb2a52e0155c367dbec803"
+        },
+        "english": {
+          "path": "songs/04-differenciate/captions/differentiate-hook.en.srt",
+          "sha256": "703dbeced662a548395c962b61569db3bab870ab989abeaafd5fc03f3a710946"
+        }
+      },
+      "frames": [
+        [
+          9.3,
+          "left",
+          4
+        ],
+        [
+          2.5,
+          "left",
+          3
+        ],
+        [
+          0.6,
+          "left",
+          2
+        ]
+      ]
+    },
+    {
+      "id": "differentiate-definition",
+      "song": "04-differenciate",
+      "kind": "short",
+      "version": 1,
+      "release": "differentiate-20261217",
+      "asset": "04-differenciate-short-definition-2160x3840.mp4",
+      "sha256": "01fd2ac09dcfccf12d6be53c6d99be778deec40d93538245eec80fd4f22ff06e",
+      "resolution": [
+        2160,
+        3840
+      ],
+      "caption_srt": {
+        "original": {
+          "path": "songs/04-differenciate/captions/differentiate-definition.ko.srt",
+          "sha256": "4bb32a4fda0527d55f14df00f5cc9586adef7e1f415caca587351a33b15d8581"
+        },
+        "english": {
+          "path": "songs/04-differenciate/captions/differentiate-definition.en.srt",
+          "sha256": "843676be00482d5cc7d8126651d2779ea663365146c10cd43ef5540296b2ed3f"
+        }
+      },
+      "frames": [
+        [
+          3.0,
+          "left",
+          4
+        ],
+        [
+          6.0,
+          "left",
+          3
+        ],
+        [
+          8.0,
+          "left",
+          2
+        ]
+      ]
+    },
+    {
+      "id": "differentiate-full",
+      "song": "04-differenciate",
+      "kind": "short",
+      "version": 1,
+      "release": "differentiate-20261217",
+      "asset": "04-differenciate-vertical-2160x3840.mp4",
+      "sha256": "bd4672fa1cba14e85ad06b73c95626ca46b900ef829c3cb20a2cb4c2aacf0fb9",
+      "resolution": [
+        2160,
+        3840
+      ],
+      "caption_srt": {
+        "original": {
+          "path": "songs/04-differenciate/captions/differentiate-full.ko.srt",
+          "sha256": "d9896db2cc26e555a69b1ea3568b33de1d281fa2a62bee9b60da5ce1ae6cdc34"
+        },
+        "english": {
+          "path": "songs/04-differenciate/captions/differentiate-full.en.srt",
+          "sha256": "4ce270198647f7c9d7f16a6bab8acb2153077a99665d26de2e3a77e5c2c12ffd"
+        }
+      },
+      "frames": [
+        [
+          21.0,
+          "left",
+          4
+        ],
+        [
+          57.0,
+          "left",
+          3
+        ],
+        [
+          30.0,
+          "left",
+          2
+        ]
+      ]
+    },
+    {
+      "id": "differentiate-tangent",
+      "song": "04-differenciate",
+      "kind": "short",
+      "version": 1,
+      "release": "differentiate-20261217",
+      "asset": "04-differenciate-short-tangent-2160x3840.mp4",
+      "sha256": "982deaaeeaca626376caa32c91d7c008cc9998998fcbc99d238059c7bdb9ad8e",
+      "resolution": [
+        2160,
+        3840
+      ],
+      "caption_srt": {
+        "original": {
+          "path": "songs/04-differenciate/captions/differentiate-tangent.ko.srt",
+          "sha256": "ed87f6da5fbd096117d36f01d307b73db8bd47e75ff84261fbf4a89a60bf5c11"
+        },
+        "english": {
+          "path": "songs/04-differenciate/captions/differentiate-tangent.en.srt",
+          "sha256": "e9b6eadfb6d345d93db268a5db64600c7ec62208915f5eb5f7b79f77da654ba5"
+        }
+      },
+      "frames": [
+        [
+          7.6,
+          "left",
+          4
+        ],
+        [
+          12.5,
+          "left",
+          3
+        ],
+        [
+          6.0,
+          "left",
+          2
+        ]
+      ]
+    },
+    {
+      "id": "commit-to-you-mv",
+      "song": "05-git-story",
+      "kind": "mv",
+      "version": 1,
+      "release": "commit-to-you-classic-20261218",
+      "asset": "commit-to-you-classic-landscape-4k.mp4",
+      "sha256": "cc0a031a599d2293715f3dd5fb94c85631a83b2f2b0dbd255f599779c5c71452",
+      "resolution": [
+        3840,
+        2160
+      ],
+      "caption_srt": {
+        "original": {
+          "path": "songs/05-git-story/captions/commit-to-you-mv.ko.srt",
+          "sha256": "91047580bed3f8bd9a06094a19a120a0efdbd745daab94a7dfa8bfcfa080ff0c"
+        },
+        "english": {
+          "path": "songs/05-git-story/captions/commit-to-you-mv.en.srt",
+          "sha256": "0838d9ae97877477774d13014c5f9d4ac0dc7f38f6832122c606ffeb72bc0629"
+        }
+      },
+      "frames": [
+        [
+          37.36,
+          "left",
+          4
+        ],
+        [
+          12.98,
+          "left",
+          3
+        ],
+        [
+          39.78,
+          "left",
+          2
+        ]
+      ]
+    },
+    {
+      "id": "commit-to-you-full",
+      "song": "05-git-story",
+      "kind": "short",
+      "version": 1,
+      "release": "commit-to-you-classic-20261218",
+      "asset": "commit-to-you-classic-portrait-4k.mp4",
+      "sha256": "8b9a5ff7ae303e5de173d895a2588887658a0d0b751e17a8b4b61a288a3b2fc9",
+      "resolution": [
+        2160,
+        3840
+      ],
+      "caption_srt": {
+        "original": {
+          "path": "songs/05-git-story/captions/commit-to-you-full.ko.srt",
+          "sha256": "91047580bed3f8bd9a06094a19a120a0efdbd745daab94a7dfa8bfcfa080ff0c"
+        },
+        "english": {
+          "path": "songs/05-git-story/captions/commit-to-you-full.en.srt",
+          "sha256": "0838d9ae97877477774d13014c5f9d4ac0dc7f38f6832122c606ffeb72bc0629"
+        }
+      },
+      "frames": [
+        [
+          38.6,
+          "left",
+          4
+        ],
+        [
+          37.36,
+          "left",
+          3
+        ],
+        [
+          0.83,
+          "left",
+          2
+        ]
+      ],
+      "window": [
+        0.0,
+        43.2
+      ]
+    },
+    {
+      "id": "commit-to-you-history",
+      "song": "05-git-story",
+      "kind": "short",
+      "version": 1,
+      "release": "commit-to-you-classic-20261218",
+      "asset": "commit-to-you-classic-history-4k.mp4",
+      "sha256": "30074bd50680bf548e62d33d5ef04cfd3fd45a545fae6debc6989f32212ca913",
+      "resolution": [
+        2160,
+        3840
+      ],
+      "caption_srt": {
+        "original": {
+          "path": "songs/05-git-story/captions/commit-to-you-history.ko.srt",
+          "sha256": "ecfad8e0b7d4541eb89975de8c5a51d175be957ed89d4cd7f2f04e65837b12aa"
+        },
+        "english": {
+          "path": "songs/05-git-story/captions/commit-to-you-history.en.srt",
+          "sha256": "9f44e2dc31c8f297bae9f48191347769eef8268bc0ea5d752f80fb9a3e297802"
+        }
+      },
+      "frames": [
+        [
+          0.83,
+          "left",
+          4
+        ],
+        [
+          7.83,
+          "left",
+          3
+        ],
+        [
+          12.98,
+          "left",
+          2
+        ]
+      ],
+      "window": [
+        0.0,
+        13.2
+      ]
+    },
+    {
+      "id": "commit-to-you-teamwork",
+      "song": "05-git-story",
+      "kind": "short",
+      "version": 1,
+      "release": "commit-to-you-classic-20261218",
+      "asset": "commit-to-you-classic-teamwork-4k.mp4",
+      "sha256": "6fc3e6883fa95843590cb6a36d448c647cc3b562639efaece8b8062dae3540cf",
+      "resolution": [
+        2160,
+        3840
+      ],
+      "caption_srt": {
+        "original": {
+          "path": "songs/05-git-story/captions/commit-to-you-teamwork.ko.srt",
+          "sha256": "399306067d318b015399411cd45f1001eeda891244c20266323830dd37a60594"
+        },
+        "english": {
+          "path": "songs/05-git-story/captions/commit-to-you-teamwork.en.srt",
+          "sha256": "59ea799581de3ddc803d2b524316d9f3098a5d9ab9b60ac0a459a06e2e0ce551"
+        }
+      },
+      "frames": [
+        [
+          8.4,
+          "left",
+          4
+        ],
+        [
+          5.44,
+          "left",
+          3
+        ],
+        [
+          12.8,
+          "left",
+          2
+        ]
+      ],
+      "window": [
+        13.2,
+        26.633333333333333
+      ]
+    },
+    {
+      "id": "commit-to-you-actions",
+      "song": "05-git-story",
+      "kind": "short",
+      "version": 1,
+      "release": "commit-to-you-classic-20261218",
+      "asset": "commit-to-you-classic-actions-4k.mp4",
+      "sha256": "f320eed23c45de72897195eaa153e9ec8dec24e57cef8b38902450c0b266ef73",
+      "resolution": [
+        2160,
+        3840
+      ],
+      "caption_srt": {
+        "original": {
+          "path": "songs/05-git-story/captions/commit-to-you-actions.ko.srt",
+          "sha256": "48f8076536003f7ab94b86b3881575b65499f03627b5e87c992930218d219a07"
+        },
+        "english": {
+          "path": "songs/05-git-story/captions/commit-to-you-actions.en.srt",
+          "sha256": "bfc413b10b3a54fb23c3d1949f56d005ab064919f8c221a2af4bce6bd581e241"
+        }
+      },
+      "frames": [
+        [
+          2.96,
+          "left",
+          4
+        ],
+        [
+          11.96,
+          "left",
+          3
+        ],
+        [
+          10.7,
+          "left",
+          2
+        ]
+      ],
+      "window": [
+        26.633333333333333,
+        43.2
+      ]
+    },
+    {
+      "id": "quiz-elevator-en",
+      "song": "quiz-lab",
+      "format": "quiz",
+      "kind": "short",
+      "version": 1,
+      "release": "quiz-lab-20261227",
+      "asset": "quiz-001-fake-elevator-photo-en-4k.mp4",
+      "sha256": "fee72ef08164ae93a508db565cd669fbf984da5ba5f523d80faa74af1002b266",
+      "resolution": [
+        2160,
+        3840
+      ],
+      "window": [
+        0.0,
+        40.8
+      ],
+      "frames": [
+        [
+          10.2,
+          "left",
+          4
+        ]
+      ],
+      "thumbnail_asset": {
+        "name": "quiz-001-fake-elevator-photo-en-thumb.jpg",
+        "sha256": "e72aebd57057171dbf2d07b8e5ee594004005a88d9a4f9bab34dd97ba86a9642"
+      }
+    },
+    {
+      "id": "quiz-cameras-en",
+      "song": "quiz-lab",
+      "format": "quiz",
+      "kind": "short",
+      "version": 1,
+      "release": "quiz-lab-20261227",
+      "asset": "quiz-002-two-cameras-en-4k.mp4",
+      "sha256": "b225b031e51e861836a08d966c77519ec66881cf18f8b5ecd2b21ad039ca03cf",
+      "resolution": [
+        2160,
+        3840
+      ],
+      "window": [
+        0.0,
+        39.9
+      ],
+      "frames": [
+        [
+          3.8,
+          "left",
+          4
+        ]
+      ],
+      "thumbnail_asset": {
+        "name": "quiz-002-two-cameras-en-thumb.jpg",
+        "sha256": "63f4a7bde468376cea2a45ab6d30ffdce4e88ab44cd568e2c5a8a93e7ce17d40"
+      }
+    },
+    {
+      "id": "quiz-robots-en",
+      "song": "quiz-lab",
+      "format": "quiz",
+      "kind": "short",
+      "version": 1,
+      "release": "quiz-lab-20261227",
+      "asset": "quiz-003-faster-is-slower-en-4k.mp4",
+      "sha256": "c8e37020092473890ab658c49943d300fa5094798f9e2cd444a62a3ffbe32eea",
+      "resolution": [
+        2160,
+        3840
+      ],
+      "window": [
+        0.0,
+        45.9
+      ],
+      "frames": [
+        [
+          9,
+          "left",
+          4
+        ]
+      ],
+      "thumbnail_asset": {
+        "name": "quiz-003-faster-is-slower-en-thumb.jpg",
+        "sha256": "feec4c3a66fc826d83a19612681932ce3426e681f394e5a966214826f0449375"
+      }
     }
   ],
   "launch_slots": {
