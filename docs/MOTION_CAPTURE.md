@@ -1,7 +1,7 @@
 # Motion capture from video (Phases 1 and 2)
 
 Offline: one person, one fixed camera, local video file -> reusable VRM motion clip, repaired and checked before it may be rendered.
-Status 2026-12-26: working baseline. Not wired into the song storyboards; authored choreography (`Idol.apply`) is unchanged.
+Status 2026-12-27: working baseline. Not wired into the song storyboards; authored choreography (`Idol.apply`) is unchanged.
 
 ```bash
 scripts/mocap.sh setup                                    # .venv-mocap + pinned models (sha256 checked)
@@ -12,6 +12,41 @@ scripts/mocap.sh evaluate [NAME ...]                      # the table below
 scripts/mocap.sh test                                     # synthetic tests with known answers
 ```
 Outputs: `output/mocap/NAME/` (`NAME.json` repaired, `NAME.raw.json`, `report.json`, videos), not in git.
+
+## Guide for agents
+**1. Pick the video.** One person, fixed camera, no cuts, whole body and both hands in view, 5 to 30 s, a licence that allows reuse. Cut longer videos with `--start` / `--end`. Moving cameras, several people and hidden arms or legs are refused.
+
+**2. Solve it** for the character who will perform it (`yul`, `haeon`, `seol`, `bomi`). Once per machine: `scripts/setup.sh`, then `scripts/mocap.sh setup`.
+```bash
+scripts/mocap.sh solve dance.mp4 --name mydance --character yul --license "CC BY 3.0" --author "NAME" --url "URL"
+```
+- Exit 0 = PASS. Exit 3 = refused; the reason is printed and stored in `output/mocap/mydance/report.json`.
+- `--outfit KEY` picks an outfit from `assets/cast.json`. Without it SEOL gets `v2_street_a`, the others their default model.
+- Solve again for each character and outfit; the landmarks are cached, so this takes seconds.
+
+**3. Look at it.** PASS is not enough: errors have been found by eye in clips that passed.
+```bash
+scripts/mocap.sh compare mydance dance.mp4            # front: output/mocap/mydance/compare.mp4
+scripts/mocap.sh compare mydance dance.mp4 --az 90    # side:  compare_az90.mp4
+(source scripts/_common.sh; source scripts/mocap_env.sh
+ node scripts/mocap_render.mjs --clips output/mocap/mydance/mydance.json --frames 1.0,2.5 --outdir output/mocap/mydance/stills --w 1400 --h 1800 --dist 2.2)
+```
+Check hands, shoulders, knees from the side, feet on the floor, and every time listed under `REVIEW` (thighs under skirts).
+
+**4. If it is refused:**
+| Reason | What to do |
+|---|---|
+| `low_confidence_span_s` | Arms or legs were hidden. Trim to the visible part (`low_confidence_spans` in the report) or use another video |
+| `camera is moving`, `camera cuts` | Solve each fixed shot separately, or use another video |
+| `misread_frames_pct`, `off_balance_cm`, `pops`, collisions | Inspect with `mocap_render.mjs --review`; trim, or fix the cause in `repair.py`. Do not raise the limits |
+
+**5. Using a clip in a music video is not built yet.** The storyboard has no clip field. What has to be done, in `src/web/src/main.js` where `idol.apply(pose, dt)` is called:
+- load the clip with `MotionClip.load(url)` (`motionclip.js`), refuse it if `!clip.passed`, and make sure the clip's `vrm` is the outfit on stage;
+- for that member and time span, call `idol.applyMotion(clip.sample(t - start), dt, { x, z, yaw })` instead of `idol.apply`;
+- call `hideCoveredSkin(idol.vrm)` (`coveredSkin.js`) once per idol that plays clips;
+- blend or cut between authored moves and the clip (cut on a shot change is simplest), then run the Q1 coverage scan and the `QA:` line, which have never been run on clips.
+
+**When changing the code:** run `scripts/mocap.sh test` (29 tests), re-solve the known clips, compare the numbers with the table below, and inspect frames. After editing `src/web/studio/mocap.js` or `src/web/src/*.js`, rebuild with `cd src/web && node build_mocap.mjs` (`compare` renders with the built bundle).
 
 ## How it works
 | Step | File | Notes |

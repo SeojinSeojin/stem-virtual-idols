@@ -12,6 +12,7 @@ if [ "$cmd" = setup ]; then
   [ -x "$MP" ] || "$(command -v python3.12 || command -v python3)" -m venv "$ROOT/.venv-mocap"
   "$MP" -m pip install -q -r tools/mocap/requirements.txt
   (cd tools/mocap && "$MP" -c "import extract; [extract.model(m) for m in extract.MODELS]")
+  (cd src/web && node build_mocap.mjs)          # review page bundle (dist/ is not in git)
   log "mocap environment ready"; exit 0
 fi
 [ -x "$MP" ] || { echo "run scripts/mocap.sh setup first"; exit 1; }
