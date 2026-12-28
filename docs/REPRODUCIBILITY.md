@@ -294,3 +294,12 @@ and update `assets/checksums.sha256`. After restoring into a fresh worktree, bui
 - `scripts/gpu_env.sh` (source it) compares the loaded NVIDIA kernel module with the installed user libraries. If they differ,
   for example after an unattended driver upgrade without a reboot, it downloads the matching libraries to `.tools/nvidia/<version>` and
   points Vulkan at them. The system driver is not changed; a reboot is the permanent fix.
+
+## Content studio (2026-12-28, CPU only)
+
+- Node 22.11 (`scripts/setup.sh`) with `js-yaml` and `ws` now listed in `src/web/package.json`; Python 3.12 with `pyyaml`, `pillow`, `fonttools`, `brotli`; ffmpeg 6.1.
+- Fonts are committed in `assets/fonts` with their licences (six more OFL families, listed in `assets/licenses.json`).
+- Character stills are generated: `scripts/studio.sh sprites`, or restore `studio-sprites.tar` from the private release `content-studio-20261228`.
+- Music video masters for the edits: `scripts/studio.sh masters` (`studio/masters.tsv` holds release, asset and SHA-256).
+- Episodes are deterministic: the same YAML, code and stills give the same timeline and the same pictures. Puzzles are seeded. ffmpeg's x264 output can differ between versions.
+- Finished videos are not in Git; they are in the same private release. `docs/STUDIO.md` has the commands.
