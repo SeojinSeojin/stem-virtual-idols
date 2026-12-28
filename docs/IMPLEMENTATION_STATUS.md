@@ -357,7 +357,7 @@ Direction: `docs/BEYOND_THE_MAZE_DIRECTION.md`. Report: `docs/BEYOND_THE_MAZE_RE
 | Token payment | V (strip) | `interact.js` | hand is 13.8 mm short of the solved point |
 | Planted-foot walking | V (15 fps strips), tested | `gait.js` | not watched at normal speed |
 | Cut-away walls, strict camera, settled hair on cuts | V (first and last frame of every shot, first edit) | `props_maze.js`, `main.js`, `character.js` | `settle` is active only with `strictCam` |
-| Shared engine changes | I for other songs | `character.js`, `choreo.js`, `songworld.js`, `main.js` | other songs were not re-rendered after these changes |
+| Shared engine changes | V (5 stills) | `character.js`, `choreo.js`, `songworld.js`, `main.js` | Backpropagation 30, 63.5, 100 s and Attention 25, 60 s are pixel-identical to commit a86a7bb; no full re-render |
 | Subtitle line shrinks when wider than 93% of the frame | V here, I for other songs | `hud.js drawSubtitle` | affects any song, only when a line would overflow |
 | `JOBS` parallel chunks | V | `scripts/render_full.sh` | default 1 keeps the serial behaviour |
 
