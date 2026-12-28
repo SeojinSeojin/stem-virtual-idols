@@ -7,7 +7,7 @@ import unittest
 from unittest.mock import Mock, patch
 
 from publish import (TRACKS, calendar_publish, calendar_slot, configure_publication, load, publish,
-                     publish_due_reissue, register_captions, release_slot, reschedule_launch)
+                     publish_due_reissue, register_captions, release_now, release_slot, reschedule_launch)
 from youtube import APIError, YouTube
 
 from publish import sync_existing_metadata, METADATA_REVISION, video_body
@@ -195,6 +195,21 @@ class PublishingTests(unittest.TestCase):
         records = journal.data["videos"]
         self.assertEqual(records[mv["sha256"]]["publication_time"], "2026-12-29T23:00:00+00:00")
         self.assertEqual(records[short["sha256"]]["publication_time"], "2026-12-30T17:00:00+00:00")
+
+    def test_release_now_reuses_the_scheduled_video(self):
+        entry = {"id": "x", "sha256": "sha"}
+        record = {"youtube_video_id": "existing", "upload_status": "scheduled",
+                  "publication_time": "2099-01-01T00:00:00+00:00"}
+        journal, yt = Mock(data={"videos": {"sha": record}}), Mock()
+        yt.video.side_effect = [{"status": {"privacyStatus": "private", "publishAt": "2099-01-01T00:00:00Z"}},
+                                {"status": {"privacyStatus": "public"}}]
+        release_now(entry, yt, journal)
+        body = yt.call.call_args.args[2]
+        self.assertEqual((body["id"], body["status"]["privacyStatus"]), ("existing", "public"))
+        self.assertNotIn("publishAt", body["status"])
+        yt.upload.assert_not_called()
+        self.assertEqual(record["upload_status"], "public")
+        self.assertLess(record["publication_time"], "2099")
 
     def test_calendar_publish_refuses_a_master_already_on_the_channel(self):
         config = load("releases.json")

@@ -168,6 +168,29 @@ def calendar_publish(entry, metadata, args, config, yt, journal, now):
     print(f"{entry['id']} reserved for {records[entry['sha256']]['publication_time']}")
 
 
+def release_now(entry, yt, journal):
+    """Owner request: make an already scheduled upload public now, without a new upload."""
+    record = journal.data["videos"].get(entry["sha256"])
+    if not record or record["upload_status"] not in {"scheduled", "public"}:
+        raise ValueError(f"{entry['id']} is not a finished, scheduled upload")
+    vid = record["youtube_video_id"]
+    status = yt.video(vid)["status"]
+    if status["privacyStatus"] == "private":
+        yt.call("PUT", "videos", {"id": vid, "status": publication_status(status, "public")}, retry=False, part="status")
+        # Poll the same video only; the write is never repeated here.
+        for delay in (0, 3, 6, 12, 20):
+            time.sleep(delay)
+            status = yt.video(vid)["status"]
+            if status["privacyStatus"] == "public":
+                break
+    if status["privacyStatus"] != "public":
+        raise ValueError("YouTube did not confirm public visibility; rerun to check the same video")
+    if record["upload_status"] != "public":
+        record.update(upload_status="public", publication_time=datetime.now(timezone.utc).isoformat())
+        journal.save()
+    print(f"{entry['id']} is public")
+
+
 def report_status(entry, yt, journal):
     """Read-only check of an uploaded video. The URL stays in the private manifest."""
     record = journal.data["videos"].get(entry["sha256"])
@@ -432,14 +455,14 @@ def publish(entry, metadata, args, yt, journal, slot, pilot=False):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=("dry-run", "private-pilot", "publish-now", "publish-calendar", "status", "scheduled", "check-auth", "resume-pilot"))
+    parser.add_argument("mode", choices=("dry-run", "private-pilot", "publish-now", "publish-calendar", "release-now", "status", "scheduled", "check-auth", "resume-pilot"))
     parser.add_argument("--only", help="Select one video ID for dry-run or publish-now")
     parser.add_argument("--work", type=Path, default=ROOT / "work/youtube/prepared")
     parser.add_argument("--cache", type=Path, default=ROOT / "work/youtube/cache")
     args = parser.parse_args()
-    single = {"publish-now", "publish-calendar", "status"}
+    single = {"publish-now", "publish-calendar", "release-now", "status"}
     if args.only and args.mode not in single | {"dry-run"}:
-        parser.error("--only requires dry-run, publish-now, publish-calendar or status")
+        parser.error("--only requires dry-run, publish-now, publish-calendar, release-now or status")
     if args.mode in single and not args.only:
         parser.error(f"{args.mode} requires --only")
     if args.mode in {"scheduled", "publish-calendar"} and (not load("releases.json")["publication_enabled"]
@@ -490,6 +513,9 @@ def main():
     pilot_sha = journal.data["pilot_sha256"]
     if args.mode == "status":
         report_status(entries[args.only], yt, journal)
+        return
+    if args.mode == "release-now":
+        release_now(entries[args.only], yt, journal)
         return
     if args.mode == "publish-calendar":
         calendar_publish(entries[args.only], metadata[args.only], args, config, yt, journal, datetime.now(timezone.utc))
