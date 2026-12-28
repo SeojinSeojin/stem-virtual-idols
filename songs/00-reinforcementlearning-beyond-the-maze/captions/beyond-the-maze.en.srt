@@ -1,0 +1,67 @@
+1
+00:00:00,360 --> 00:00:03,250
+Explore, explore, leave the road you know
+
+2
+00:00:03,300 --> 00:00:06,830
+Only exploit, and you'll never find the bigger reward
+
+3
+00:00:06,880 --> 00:00:10,070
+Trial and error: wrong, then try again
+
+4
+00:00:10,120 --> 00:00:13,350
+Reinforcement learning: grow the return all the way
+
+5
+00:00:13,400 --> 00:00:15,430
+The agent looks at the state and picks an action
+
+6
+00:00:15,480 --> 00:00:17,030
+The environment gives back a reward and the next state
+
+7
+00:00:17,080 --> 00:00:19,190
+The rule that picks an action in each state: that's the policy
+
+8
+00:00:19,240 --> 00:00:20,890
+The goal is the sum of rewards: maximize the return
+
+9
+00:00:20,940 --> 00:00:23,070
+Gamma is the discount rate: the farther the reward, the smaller it counts
+
+10
+00:00:23,120 --> 00:00:24,910
+The value function: how good this state is
+
+11
+00:00:24,960 --> 00:00:26,590
+Q is the value of this action in this state
+
+12
+00:00:26,640 --> 00:00:29,610
+Reward plus gamma times the next max Q: the Bellman equation
+
+13
+00:00:29,660 --> 00:00:32,910
+With probability epsilon, go random: between explore and exploit
+
+14
+00:00:32,960 --> 00:00:36,070
+The reward comes late, but I still go
+
+15
+00:00:36,120 --> 00:00:39,450
+Today's loss is tomorrow's return
+
+16
+00:00:39,500 --> 00:00:42,410
+Explore, explore, again even when I'm scared
+
+17
+00:00:42,460 --> 00:00:46,560
+Reinforcement learning: grow the return all the way

@@ -6,7 +6,7 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import Mock, patch
 
-from publish import (TRACKS, calendar_slot, configure_publication, load, publish,
+from publish import (TRACKS, calendar_publish, calendar_slot, configure_publication, load, publish,
                      publish_due_reissue, register_captions, release_slot, reschedule_launch)
 from youtube import APIError, YouTube
 
@@ -172,6 +172,39 @@ class PublishingTests(unittest.TestCase):
         yt.call.reset_mock()
         sync_existing_metadata(yt, journal, {entry["id"]: entry}, metadata)
         yt.call.assert_not_called()
+
+    def test_calendar_publish_puts_the_short_after_its_mv(self):
+        config, metadata = load("releases.json"), {"description": "ready"}
+        entries = {e["id"]: e for e in config["approved"]}
+        mv, short = entries["beyond-the-maze-mv"], entries["beyond-the-maze-full"]
+        now = datetime(2026, 12, 28, 15, 30, tzinfo=timezone.utc)
+        journal, yt = Mock(data={"videos": {}}), Mock()
+        yt.recover_video.return_value = None
+
+        def reserve(entry, _metadata, _args, _yt, journal, slot):
+            journal.data["videos"][entry["sha256"]] = {"id": entry["id"], "sha256": entry["sha256"],
+                                                       "upload_status": "scheduled", "publication_time": slot}
+
+        with patch("publish.publish", side_effect=reserve) as write:
+            with self.assertRaisesRegex(ValueError, "publication time first"):
+                calendar_publish(short, metadata, None, config, yt, journal, now)
+            calendar_publish(mv, metadata, None, config, yt, journal, now)
+            calendar_publish(short, metadata, None, config, yt, journal, now)
+            calendar_publish(mv, metadata, None, config, yt, journal, now)
+            self.assertEqual(write.call_count, 2)
+        records = journal.data["videos"]
+        self.assertEqual(records[mv["sha256"]]["publication_time"], "2026-12-29T23:00:00+00:00")
+        self.assertEqual(records[short["sha256"]]["publication_time"], "2026-12-30T17:00:00+00:00")
+
+    def test_calendar_publish_refuses_a_master_already_on_the_channel(self):
+        config = load("releases.json")
+        entry = next(e for e in config["approved"] if e["id"] == "beyond-the-maze-mv")
+        yt = Mock()
+        yt.recover_video.return_value = "existing"
+        with patch("publish.publish") as write, self.assertRaisesRegex(ValueError, "already on the channel"):
+            calendar_publish(entry, {}, None, config, yt, Mock(data={"videos": {}}),
+                             datetime(2026, 12, 28, tzinfo=timezone.utc))
+        write.assert_not_called()
 
 
 if __name__ == "__main__":

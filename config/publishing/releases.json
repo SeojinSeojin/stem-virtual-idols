@@ -1431,6 +1431,85 @@
         "name": "speed-003-geography-en-thumb.jpg",
         "sha256": "44368af04c70406f4cc281af7d4cedfec8cd6cb0d414e80dfbd395e0ea9a21dc"
       }
+    },
+    {
+      "id": "beyond-the-maze-mv",
+      "song": "00-reinforcementlearning-beyond-the-maze",
+      "kind": "mv",
+      "version": 2,
+      "release": "rl-beyond-the-maze-v2",
+      "asset": "full.mp4",
+      "sha256": "3c3aacbeb5233d75ddd27013829a05959b6b660374d3227c0c819f7bb0fb88aa",
+      "resolution": [
+        3840,
+        2160
+      ],
+      "caption_srt": {
+        "original": {
+          "path": "songs/00-reinforcementlearning-beyond-the-maze/captions/beyond-the-maze.ko.srt",
+          "sha256": "74a4afd8146e9fd8c9fa4386d16ba064e097592281cc37967acbd89cfac3b0d2"
+        },
+        "english": {
+          "path": "songs/00-reinforcementlearning-beyond-the-maze/captions/beyond-the-maze.en.srt",
+          "sha256": "b01981e5dd62ff9f19c606306d5a8a471c760a257442a3551fd37ff6ca5d5d5e"
+        }
+      },
+      "frames": [
+        [
+          11.4,
+          "left",
+          4
+        ]
+      ],
+      "thumbnail_asset": {
+        "name": "beyond-the-maze.thumbnail.jpg",
+        "sha256": "f1decd322823e61be8a467fea2726ae405b627c4370354b0a2133cd62927f6a6"
+      }
+    },
+    {
+      "id": "beyond-the-maze-full",
+      "song": "00-reinforcementlearning-beyond-the-maze",
+      "kind": "short",
+      "version": 2,
+      "release": "rl-beyond-the-maze-v2",
+      "asset": "full_portrait.mp4",
+      "sha256": "52c41f9d576f44d5b17a6e25ad6c91f91ee9717f80be14ebf42d3374107eac0d",
+      "resolution": [
+        2160,
+        3840
+      ],
+      "caption_srt": {
+        "original": {
+          "path": "songs/00-reinforcementlearning-beyond-the-maze/captions/beyond-the-maze.ko.srt",
+          "sha256": "74a4afd8146e9fd8c9fa4386d16ba064e097592281cc37967acbd89cfac3b0d2"
+        },
+        "english": {
+          "path": "songs/00-reinforcementlearning-beyond-the-maze/captions/beyond-the-maze.en.srt",
+          "sha256": "b01981e5dd62ff9f19c606306d5a8a471c760a257442a3551fd37ff6ca5d5d5e"
+        }
+      },
+      "frames": [
+        [
+          41.0,
+          "left",
+          4
+        ],
+        [
+          10.6,
+          "left",
+          2
+        ],
+        [
+          40.2,
+          "left",
+          2
+        ]
+      ],
+      "window": [
+        0.0,
+        47.533333
+      ],
+      "publish_after": "beyond-the-maze-mv"
     }
   ],
   "launch_slots": {

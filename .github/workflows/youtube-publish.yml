@@ -12,6 +12,8 @@ on:
           - check-auth
           - private-pilot
           - publish-now
+          - publish-calendar
+          - status
           - resume-pilot
           - scheduled
       video_id:
@@ -37,9 +39,10 @@ jobs:
   publish:
     if: >-
       github.event_name == 'workflow_dispatch' &&
-      github.ref == 'refs/heads/upload/quiz-20261227' &&
+      github.ref == 'refs/heads/upload/beyond-the-maze-20261227' &&
       (inputs.mode == 'check-auth' ||
-       ((inputs.mode == 'publish-now' || inputs.mode == 'dry-run') && (startsWith(inputs.video_id, 'quiz-') || startsWith(inputs.video_id, 'speed-'))))
+       ((inputs.mode == 'dry-run' || inputs.mode == 'publish-calendar' || inputs.mode == 'status') &&
+        (inputs.video_id == 'beyond-the-maze-mv' || inputs.video_id == 'beyond-the-maze-full')))
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
