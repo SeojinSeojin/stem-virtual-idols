@@ -8,7 +8,7 @@ music: bounce
 scenes:
   - { set: room, actors: [{ who: bomi, pose: confident, tag: "보미 ENFP" }], lines: [{ who: bomi, text: "자, 이제 진짜 공부한다!" }], cap: "저녁 7시", capY: 0.72 }
   - { set: room, actors: [{ who: bomi, pose: thinking }], lines: [{ who: bomi, kind: think, text: "그 전에 책상만 좀 치울까?" }], cap: "7시 1분", capY: 0.72, sting: pop }
-  - { layout: stack, panels: [ { set: flat, color: "#1E46C2", actors: [{ who: bomi, pose: explain }], cap: "펜은 무지개 순서로", capY: 0.66, capSize: 84 }, { set: flat, color: "#F0826A", actors: [{ who: bomi, pose: curious, at: 0.73 }], cap: "바질 잎도 닦아 주고", capY: 0.66, capSize: 84 }, { set: flat, color: "#1F5B47", actors: [{ who: bomi, pose: eureka }], cap: "광합성이 뭐였더라?", capY: 0.66, capSize: 84 } ] }
+  - { layout: stack, panels: [ { set: flat, color: "#1E46C2", actors: [{ who: bomi, pose: explain }], cap: "펜은 무지개 순서로", capY: 0.66, capSize: 84 }, { set: flat, color: "#F0826A", actors: [{ who: bomi, pose: curious, at: 0.73 }], cap: "바질 잎도 닦아 주고", capY: 0.66, capSize: 84 }, { set: flat, color: "#1F5B47", actors: [{ who: bomi, pose: eureka }], cap: "광합성이 뭐였더라?", capY: 0.5, capSize: 78 } ] }
   - { set: street, actors: [], prop: { kind: clock, time: "3:00", y: 0.38 }, cap: "새벽 3시", capY: 0.68, sting: thump, dur: 1.8 }
   - { set: gloom, actors: [{ who: bomi, pose: down }], lines: [{ who: bomi, text: "방은… 정말 깨끗해." }] }
   - { set: classroom, prop: { kind: note, title: "문제 1", lines: ["광합성에 필요한 것을", "모두 쓰시오."], y: 0.3 }, actors: [{ who: bomi, pose: shocked, h: 0.62 }], dur: 3.2, sting: ding }

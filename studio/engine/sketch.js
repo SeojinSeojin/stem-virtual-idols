@@ -16,6 +16,6 @@ export const SKETCH = {
     const done = (o.moves || []).filter((_, j) => age > 1.4 + j * 0.85).length; if (o.moves) p.text(`바로 선 컵 ${done * 2}개`, W / 2, H * 0.78, { f: 'do', s: 66, a: 'center', max: W * 0.9 });
   },
   cupsRule(p, age, W, H, o, look) {
-    const R = [['둘 다 엎어진 컵', [0, 0], [1, 1], '+2'], ['하나씩 섞인 컵', [1, 0], [0, 1], '0'], ['둘 다 바로 선 컵', [1, 1], [0, 0], '−2']]; R.forEach(([t, a, b, d], i) => { const u = clamp((age - 0.2 - i * 0.9) / 0.3); if (!u) return; p.group({ a: u, x: (1 - out(u)) * 60 }, () => { const y = H * (0.18 + i * 0.28); p.text(t, 56, y, { f: 'do', s: 50, va: 'mid', max: 320 }); a.forEach((v, j) => cup(p, 430 + j * 88, y, 0.66, v)); p.arrow(576, y, 652, y, INK, 9, 28); b.forEach((v, j) => cup(p, 708 + j * 88, y, 0.66, v)); p.text(d, W - 50, y, { f: 'han', s: 76, c: look.accent, a: 'right', va: 'mid' }); }); });
+    const R = [['둘 다 엎어진 컵', [0, 0], [1, 1], '+2'], ['하나씩 섞인 컵', [1, 0], [0, 1], '0'], ['둘 다 바로 선 컵', [1, 1], [0, 0], '−2']]; R.forEach(([t, a, b, d], i) => { const u = clamp((age - 0.2 - i * 0.9) / 0.3); if (!u) return; p.group({ a: u, x: (1 - out(u)) * 60 }, () => { const y = H * (0.18 + i * 0.28); p.text(t, 56, y, { f: 'do', s: 50, va: 'mid', max: 320 }); a.forEach((v, j) => cup(p, 430 + j * 88, y, 0.66, v)); p.arrow(576, y, 652, y, INK, 9, 28); b.forEach((v, j) => cup(p, 708 + j * 88, y, 0.66, v)); p.text(d, W - 34, y, { f: 'gas', s: 58, c: look.accent, a: 'right', va: 'mid' }); }); });
   },
 };

@@ -6,7 +6,7 @@ theme: cobalt
 outfit: casual
 music: sneaky
 scenes:
-  - { set: library, actors: [{ who: bomi, pose: smile, tag: "보미 ENFP" }, { who: seol, pose: cool, tag: "설 INTJ" }], lines: [{ who: bomi, text: "설아, 간단한 질문 하나만!" }, { who: seol, text: "1분 줄게." }] }
+  - { set: library, actors: [{ who: bomi, pose: smile, tag: "보미 ENFP", tagY: 0.76 }, { who: seol, pose: cool, tag: "설 INTJ" }], lines: [{ who: bomi, text: "설아, 간단한 질문 하나만!" }, { who: seol, text: "1분 줄게." }] }
   - { set: library, actors: [{ who: bomi, pose: curious }, { who: seol, pose: neutral }], lines: [{ who: bomi, text: "시간은 왜 앞으로만 가?", react: { seol: shocked } }], cap: "안 간단함", capY: 0.74, capLast: true, sting: thump }
   - { set: flat, color: "#1E46C2", actors: [{ who: seol, pose: deep }], lines: [{ who: seol, kind: think, text: "물리 법칙은 대부분 거꾸로 돌려도 성립하는데…" }] }
   - { layout: cols, panels: [ { set: flat, color: "#F6D032", actors: [], prop: { kind: clock, time: "2:00", y: 0.4 }, cap: "2시", capY: 0.66, dur: 0.9 }, { set: flat, color: "#E1283F", actors: [], prop: { kind: clock, time: "5:40", y: 0.4 }, cap: "5시 40분", capY: 0.66, dur: 1.3 } ] }
