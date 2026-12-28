@@ -1,0 +1,22 @@
+id: mystery-001-missing-pudding
+format: mystery
+title: 사라진 푸딩
+accent: red
+detective: seol
+music: sneaky
+think: 7
+verify: { name: liars, puzzle: { people: [bomi, haeon, yul], lies: 1, says: { bomi: { notIn: [bomi, haeon] }, haeon: { is: yul }, yul: { liar: haeon } } }, options: [bomi, haeon, yul] }
+story:
+  - { layout: tall, panels: [ { set: room, actors: [{ who: seol, pose: shocked }], lines: [{ kind: narr, text: "냉장고에 넣어 둔 푸딩이 사라졌다." }] }, { set: speed, actors: [{ who: seol, pose: confident, view: face, h: 1.5, dy: 0.42 }], lines: [{ who: seol, text: "먹은 사람은 한 명." }] } ] }
+  - { layout: stack, panels: [ { set: tone, actors: [{ who: bomi, pose: explain, at: 0.24, h: 1.5, dy: 0.5 }], lines: [{ who: bomi, text: "나도 해온이도 안 먹었어!" }] }, { set: flat, actors: [{ who: haeon, pose: unsure, at: 0.76, h: 1.5, dy: 0.5 }], lines: [{ who: haeon, text: "율이가… 먹었어." }] }, { set: tone, actors: [{ who: yul, pose: confident, at: 0.24, h: 1.5, dy: 0.5 }], lines: [{ who: yul, text: "해온이 말은 거짓말이야." }] } ], hold: 0.5 }
+clues: ["보미: 나도 해온이도 안 먹었어", "해온: 율이가 먹었어", "율: 해온이 말은 거짓말이야", "거짓말한 사람은 **딱 한 명**"]
+question: { text: "거짓말쟁이는 한 명뿐. **푸딩을 먹은 사람**은?", options: [보미, 해온, 율], answer: 2 }
+solution:
+  - { layout: tall, panels: [ { set: tone, actors: [{ who: haeon, pose: neutral }, { who: yul, pose: cool }], lines: [{ kind: narr, text: "해온이 참이면 율은 거짓, 율이 참이면 해온은 거짓." }, { kind: narr, text: "거짓말쟁이는 이 둘 중 하나다." }] }, { set: flat, actors: [{ who: bomi, pose: smile, h: 1.3, dy: 0.3 }], lines: [{ kind: narr, text: "그럼 보미의 말은 무조건 참!" }] } ] }
+  - { set: speed, actors: [{ who: yul, pose: shy }], lines: [{ kind: narr, text: "보미도 해온도 아니라면 남는 건 율." }, { who: yul, text: "…두 개 사 올게." }], hold: 0.4 }
+meta:
+  title: "거짓말쟁이는 딱 한 명. 푸딩은 누가 먹었을까? | 추리 퀴즈 #Shorts"
+  description: "세 사람의 증언, 거짓말은 하나. 서로를 부정하는 두 사람부터 찾아보세요."
+  tags: [추리 퀴즈, 논리 퀴즈, 거짓말 퀴즈, 웹툰, STEM POP]
+  hook: "냉장고에 넣어 둔 푸딩이 사라졌다"
+  thumb: 2

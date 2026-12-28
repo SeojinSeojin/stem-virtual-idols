@@ -1,0 +1,18 @@
+id: balance-001-summer-or-winter
+format: balance
+title: 평생 한 계절
+palette: sun
+music: bounce
+q: "평생 한 계절만 산다면?"
+a: "영원한 여름"
+b: "영원한 겨울"
+lines:
+  - { who: bomi, side: a, pose: celebrate, text: "무조건 여름! 매일 바다!" }
+  - { who: seol, side: b, pose: cool, text: "겨울. 옷은 더 입으면 돼." }
+  - { who: yul, side: a, pose: confident, text: "난 추우면 말이 느려져.", react: { bomi: shocked } }
+  - { who: haeon, side: b, pose: shy, text: "겨울엔 빵이 천천히 상해…" }
+  - { who: bomi, pose: shocked, text: "잠깐, 여름이면 모기도 영원해?" , react: { seol: teasing } }
+  - { who: bomi, side: b, pose: down, text: "나 겨울로 갈래." }
+  - { who: yul, pose: shocked, text: "나만 두고 어디 가!" }
+ask: "여름, 겨울?"
+meta: { title: "평생 여름 vs 평생 겨울, 모기도 영원하다면? | 밸런스 게임 #Shorts", description: "보미가 7초 만에 마음을 바꾼 이유.", tags: [밸런스 게임, 여름 겨울, 선택, 버추얼 아이돌, STEM POP], hook: "평생 한 계절만 산다면?", thumb: 1.8 }

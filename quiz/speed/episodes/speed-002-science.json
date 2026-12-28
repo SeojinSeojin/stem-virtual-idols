@@ -1,0 +1,27 @@
+{
+  "format": "speed",
+  "id": "speed-002-science",
+  "category": "science",
+  "theme": "teal",
+  "seed": 12,
+  "cast": {
+    "members": [
+      {
+        "id": "seol",
+        "outfit": "v2_academy_a"
+      },
+      {
+        "id": "haeon",
+        "outfit": "v2_academy_a"
+      }
+    ]
+  },
+  "questions": [
+    "water-freezes",
+    "photosynthesis-gas",
+    "gold-symbol",
+    "longest-bone",
+    "shortest-day"
+  ],
+  "acting": 1
+}

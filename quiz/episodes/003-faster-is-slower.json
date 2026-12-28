@@ -1,0 +1,50 @@
+{
+  "id": "003-faster-is-slower",
+  "category": "algorithms", "difficulty": 4, "theme": "rose", "seed": 55,
+  "verify": "schedule",
+  "question": {
+    "text": "Mixing now takes **1 minute less**. When will the robots finish?",
+    "sub": "Two robots. A free robot always takes the **first ready task** on the list."
+  },
+  "visual": { "type": "schedule" },
+  "puzzle": {
+    "robots": 2, "before": 6, "long": "cake", "upgrade": { "task": "mix", "min": 1 },
+    "tasks": [
+      { "id": "mix", "name": "Mix the dough", "short": "Mix", "min": 2, "color": "#ffd166" },
+      { "id": "buns", "name": "Shape buns", "short": "Buns", "min": 2, "needs": ["mix"], "color": "#ff9f8f" },
+      { "id": "rolls", "name": "Cut rolls", "short": "Rolls", "min": 2, "needs": ["mix"], "color": "#f7a8d8" },
+      { "id": "fruit", "name": "Wash fruit", "short": "Fruit", "min": 1, "color": "#9be7a6" },
+      { "id": "cake", "name": "Bake the cake", "short": "Cake", "min": 5, "color": "#a9c8ff" }
+    ]
+  },
+  "options": [ { "id": "A", "label": "5 min", "minutes": 5 }, { "id": "B", "label": "6 min", "minutes": 6 }, { "id": "C", "label": "8 min", "minutes": 8 } ],
+  "answer": "C",
+  "explanation": [
+    { "text": "**Before:** the dough was not ready at minute 1, so a robot started the long cake early.", "show": "before", "weight": 1 },
+    { "text": "**Now** the dough is ready at minute 1, so both robots grab the short dough tasks.", "show": "after", "weight": 1 },
+    { "text": "The 5-minute cake starts **last**, at minute 3. Everything ends at **8**, not 6.", "show": "late", "weight": 1.1 }
+  ],
+  "concept": { "name": "Greedy trap", "text": "Taking the next available task can be **locally sensible** and still make the whole plan worse." },
+  "timing": { "question": 6, "think": 13, "suspense": 1.3, "reveal": 3.6, "explain": 17, "outro": 5 },
+  "cast": { "members": [{ "id": "bomi", "outfit": "v2_academy_b" }, { "id": "haeon", "outfit": "v2_academy_a" }] },
+  "direction": [
+    { "at": 0, "who": "haeon", "r": "looking_at_question" }, { "at": 0, "who": "bomi", "r": "curious", "variant": "lean" },
+    { "at": 3.4, "who": "bomi", "r": "looking_at_camera" }, { "at": 5.2, "who": "haeon", "r": "confident", "variant": "fist" },
+    { "at": "think+0.4", "who": "bomi", "r": "thinking" }, { "at": "think+2.6", "who": "haeon", "r": "waiting" },
+    { "at": "think+4.4", "who": "bomi", "r": "confused" }, { "at": "think+5.6", "who": "haeon", "r": "uncertain", "variant": "lips" },
+    { "at": "think+7.3", "who": "bomi", "r": "deep_thinking", "variant": "temple" }, { "at": "think+8.8", "who": "haeon", "r": "thinking", "variant": "plain" },
+    { "at": "think+11.0", "who": "bomi", "r": "eureka", "variant": "finger" }, { "at": "think+12.2", "who": "haeon", "r": "looking_at_partner" },
+    { "at": "reveal+0", "who": "haeon", "r": "wrong_answer" }, { "at": "reveal+0.4", "who": "bomi", "r": "celebrate" },
+    { "at": "reveal+2.3", "who": "bomi", "r": "looking_at_partner", "variant": "warm" }, { "at": "reveal+2.8", "who": "haeon", "r": "embarrassed" },
+    { "at": "explain+0.8", "who": "bomi", "r": "explaining" }, { "at": "explain+2.0", "who": "haeon", "r": "looking_at_question" },
+    { "at": "explain+5.6", "who": "haeon", "r": "curious" }, { "at": "explain+6.2", "who": "bomi", "r": "looking_at_question" },
+    { "at": "explain+11.4", "who": "bomi", "r": "explaining" }, { "at": "explain+12.0", "who": "haeon", "r": "impressed" },
+    { "at": "outro+0.2", "who": "haeon", "r": "looking_at_camera" }, { "at": "outro+0.6", "who": "bomi", "r": "looking_at_camera", "variant": "bright" }
+  ],
+  "lines": [
+    { "at": "think+0", "who": "haeon", "text": "Less work, so 5 minutes!" }, { "at": "think+4.6", "who": "bomi", "text": "Who starts the cake, though?" },
+    { "at": "think+11.4", "who": "bomi", "text": "It gets slower!" }, { "at": "reveal+2.8", "who": "haeon", "text": "I was so sure..." },
+    { "at": "explain+12.2", "who": "haeon", "text": "The faster step stole the good order." }
+  ],
+  "picks": [ { "at": "think+0.6", "who": "haeon", "option": "A" }, { "at": "think+11.8", "who": "bomi", "option": "C" } ]
+}

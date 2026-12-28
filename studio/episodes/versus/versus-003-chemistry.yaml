@@ -1,0 +1,15 @@
+id: versus-003-chemistry
+format: versus
+music: prism
+title: 화학 대결
+category: 화학 대결
+players: [haeon, yul]
+winner: haeon
+rounds:
+  - { q: "원소 기호 **Fe**는?", options: ["철", "플루오린", "페르뮴"], answer: 0, think: 3.5, buzz: yul, at: 0.35, picks: { haeon: 0, yul: 1 }, source: "https://iupac.org/what-we-do/periodic-table-of-elements/", why: "라틴어 **ferrum**에서 왔다. 플루오린은 F" }
+  - { q: "실온(25℃)에서 **액체**인 금속은?", options: ["납", "수은", "주석"], answer: 1, think: 4, picks: { haeon: 1, yul: 1 }, source: "https://pubchem.ncbi.nlm.nih.gov/element/Mercury", why: "수은은 약 **영하 39℃**가 되어야 언다" }
+  - { q: "주기율표에 빈칸을 두고 새 원소를 예측한 사람은?", options: ["멘델레예프", "뉴턴", "다윈"], answer: 0, think: 4.5, buzz: haeon, at: 0.6, picks: { haeon: 0, yul: 0 }, source: "https://en.wikipedia.org/wiki/Mendeleev%27s_predicted_elements", why: "예측한 성질 그대로 **갈륨**이 발견됐다" }
+ending:
+  - { who: haeon, text: "미안… 아는 게 나와서.", pose: shy, react: teasing }
+  - { who: yul, text: "이기고 사과하는 게 제일 얄미워.", pose: teasing, react: shocked }
+meta: { title: "Fe가 뭐였더라? 해온 vs 율 | 아이돌 대 아이돌 #Shorts", description: "원소 기호, 액체 금속, 주기율표의 빈칸.", tags: [화학 퀴즈, 원소 기호, 주기율표, 퀴즈 대결, STEM POP], hook: "원소 기호 Fe는?", thumb: 2.8 }

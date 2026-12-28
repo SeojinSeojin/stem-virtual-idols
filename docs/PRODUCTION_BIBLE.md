@@ -29,6 +29,8 @@ Source of truth: the user's messages in the 2026-12-01 session. Each section end
 
 ## 4. Characters
 
+**Dialogue, comedy and quizzes:** personalities, speech, pair relationships and reactions are written down in `docs/CHARACTER_WRITING.md` (added 2026-12-28, awaiting the owner's review). This section stays the higher authority.
+
 ### 4.1 Attractiveness and appearance
 Beautiful anime faces, fashionable outfits, expressive eyes, good proportions, high-quality materials. **Forbidden:** crude geometric humanoids, stick figures, rectangular faces, placeholder characters.
 

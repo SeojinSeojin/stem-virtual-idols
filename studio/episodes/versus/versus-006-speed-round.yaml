@@ -1,0 +1,16 @@
+id: versus-006-speed-round
+format: versus
+music: prism
+title: 1초 스피드 퀴즈
+category: 스피드 퀴즈
+players: [yul, bomi]
+winner: yul
+rounds:
+  - { q: "28일이 있는 달은 몇 개?", options: ["1개", "4개", "12개"], answer: 2, think: 3.5, check: "Array.from({length:12},(_,m)=>new Date(2025,m+1,0).getDate()).filter(d=>d>=28).length+'개'", buzz: bomi, at: 0.3, picks: { yul: 2, bomi: 0 }, why: "**모든 달**에 28일이 있다" }
+  - { q: "정육면체의 모서리는 몇 개?", options: ["6개", "8개", "12개"], answer: 2, think: 3.5, check: "(()=>{let n=0;for(let a=0;a<8;a++)for(let b=a+1;b<8;b++)if([1,2,4].includes(a^b))n++;return n+'개'})()", picks: { yul: 2, bomi: 2 }, why: "면 6, 꼭짓점 8, **모서리 12**" }
+  - { q: "매일 두 배로 퍼지는 연잎이 30일째 연못을 덮었다. 절반이던 날은?", options: ["15일째", "20일째", "29일째"], answer: 2, think: 5, check: "(()=>{let x=1,d=30;while(x>0.5){x/=2;d--}return d+'일째'})()", buzz: bomi, at: 0.6, picks: { yul: 0, bomi: 2 }, why: "다음 날 두 배가 되니 **하루 전**이 절반" }
+  - { q: "11 × 11 × 11 은?", options: ["1,111", "1,331", "1,441"], answer: 1, think: 4, check: "(11**3).toLocaleString('en-US')", buzz: yul, at: 0.4, picks: { yul: 1, bomi: 0 }, why: "121 × 11, 그러니까 **1210 + 121**" }
+ending:
+  - { who: bomi, text: "28일은 진짜 억울해!", pose: shocked, react: teasing }
+  - { who: yul, text: "문제를 끝까지 들으셔야죠.", pose: confident, react: down }
+meta: { title: "28일이 있는 달은 몇 개? 율 vs 보미 | 아이돌 대 아이돌 #Shorts", description: "빨리 누르면 틀리는 스피드 퀴즈 네 문제.", tags: [스피드 퀴즈, 넌센스, 퀴즈 대결, 순발력, STEM POP], hook: "28일이 있는 달은 몇 개?", thumb: 2.8 }

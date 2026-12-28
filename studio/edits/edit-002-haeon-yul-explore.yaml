@@ -1,0 +1,12 @@
+id: edit-002-haeon-yul-explore
+kind: duet
+size: 4k
+cast: [haeon, yul]
+sound: clips
+clips: # the first and the last "Explore, explore" answer each other
+  - { src: maze-port, in: 0.0, out: 6.87 }
+  - { src: maze-port, in: 39.23, out: 47.50 }
+text:
+  - { t0: 4.6, t1: 6.8, style: strip, text: "아는 보상 +3", sub: "늘 같은 길이면 더 큰 보상은 영영 모른다", bg: "#F7F2E6" }
+  - { t0: 9.0, t1: 11.2, style: strip, text: "새로운 길 +10", sub: "그래서 가끔은 탐험을 한다", bg: "#F7D428" }
+meta: { title: "+3을 건네던 율이 +10을 건네기까지 | 해온 × 율 #Shorts", description: "‘Beyond the Maze’의 처음과 끝을 이어 붙였습니다. 아는 길과 새로운 길의 차이.", tags: [해온, 율, 강화학습, 버추얼 아이돌, STEM POP], hook: "Explore, explore" }

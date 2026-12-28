@@ -1,0 +1,22 @@
+id: comedy-005-quick-question
+format: comedy
+title: 간단한 질문 하나만
+situation: "“간단한 질문 하나만!” 이라고 했을 때"
+theme: cobalt
+outfit: casual
+music: sneaky
+scenes:
+  - { set: library, actors: [{ who: bomi, pose: smile, tag: "보미 ENFP", tagY: 0.76 }, { who: seol, pose: cool, tag: "설 INTJ" }], lines: [{ who: bomi, text: "설아, 간단한 질문 하나만!" }, { who: seol, text: "1분 줄게." }] }
+  - { set: library, actors: [{ who: bomi, pose: curious }, { who: seol, pose: neutral }], lines: [{ who: bomi, text: "시간은 왜 앞으로만 가?", react: { seol: shocked } }], cap: "안 간단함", capY: 0.74, capLast: true, sting: thump }
+  - { set: flat, color: "#1E46C2", actors: [{ who: seol, pose: deep }], lines: [{ who: seol, kind: think, text: "물리 법칙은 대부분 거꾸로 돌려도 성립하는데…" }] }
+  - { layout: cols, panels: [ { set: flat, color: "#F6D032", actors: [], prop: { kind: clock, time: "2:00", y: 0.4 }, cap: "2시", capY: 0.66, dur: 0.9 }, { set: flat, color: "#E1283F", actors: [], prop: { kind: clock, time: "5:40", y: 0.4 }, cap: "5시 40분", capY: 0.66, dur: 1.3 } ] }
+  - { set: library, actors: [{ who: seol, pose: explain }, { who: haeon, pose: unsure, tag: "해온 ISFJ" }], lines: [{ who: seol, text: "결국 엔트로피로 설명해야 해. 그렇지?" }, { who: haeon, text: "저기… 보미는 아까 집에 갔어." , react: { seol: shocked } }] }
+  - { set: gloom, actors: [{ who: seol, pose: shy }], cap: "질문한 사람 없음", capY: 0.72, dur: 2.3 }
+sources:
+  - { claim: "Most fundamental laws are time-reversal symmetric; the arrow of time is usually explained with entropy", url: "https://plato.stanford.edu/entries/time-thermo/" }
+meta:
+  title: "“간단한 질문 하나만”의 최후 | MBTI 상황극 #Shorts"
+  description: "질문은 보미가 했는데 못 빠져나온 건 설. MBTI는 재미로만 봐 주세요."
+  tags: [INTJ, ENFP, 상황극, 엔트로피, 공감, STEM POP]
+  hook: "간단한 질문 하나만!"
+  thumb: 1.5

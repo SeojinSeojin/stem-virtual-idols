@@ -1,0 +1,17 @@
+id: balance-004-cram-or-steady
+format: balance
+title: 어떤 성적표
+palette: pop
+music: sneaky
+q: "둘 중 하나의 학기"
+a: "벼락치기 A"
+b: "꾸준히 B+"
+lines:
+  - { who: yul, side: a, pose: teasing, text: "결과가 A면 과정은 비밀이야." }
+  - { who: haeon, side: b, pose: neutral, text: "꾸준히 한 건 오래 남아." }
+  - { who: bomi, side: a, pose: confident, text: "난 A보다 벼락치기가 이미 익숙해!" }
+  - { who: seol, side: b, pose: cool, text: "다음 학기에 이어지는 과목이 있어." , react: { yul: shocked } }
+  - { who: yul, pose: unsure, text: "아, 그 과목 2도 있어?", react: { haeon: smile } }
+  - { who: seol, pose: teasing, text: "3도 있어.", react: { yul: down, bomi: shocked } }
+ask: "A, 아니면 B+?"
+meta: { title: "벼락치기 A vs 꾸준히 B+ | 밸런스 게임 #Shorts", description: "다음 학기에 이어지는 과목이 있다면 얘기가 달라집니다.", tags: [밸런스 게임, 벼락치기, 대학생, 시험, STEM POP], hook: "벼락치기 A, 꾸준히 B+", thumb: 1.8 }

@@ -1,0 +1,32 @@
+id: chat-006-group-project
+format: chat
+title: 47분 남은 조별 과제
+theme: green
+pov: seol
+mood: cool
+clock: "23:12"
+room: { name: "3조 (마감 23:59)" }
+music: sneaky
+script:
+  - { who: seol, say: "발표 자료 어디까지 했어." }
+  - { who: yul, say: "거의 다 했지" }
+  - { who: haeon, say: "참고 자료는 정리해서 올렸어" }
+  - { who: bomi, say: "난 배경 색 골랐어!! 예쁜 걸로", react: unsure }
+  - { who: seol, photo: { title: "발표 자료", bar: "#1F5B47", lines: ["1쪽  제목", "2쪽  (율이 쓸 거)", "3쪽  (율이 쓸 거)", "!4쪽  감사합니다"] } }
+  - { who: yul, say: "감사합니다는 내가 썼어" , react: cool }
+  - { think: "침착하자" }
+  - { who: seol, say: "율. 지금 어디야." }
+  - { who: yul, say: "…집" }
+  - { who: seol, say: "화면 공유 켜." }
+  - { cut: { who: seol, pose: confident, text: "남은 시간 47분", set: speed } }
+  - { sys: "23:58  과제가 제출되었습니다" , react: smile }
+  - { who: bomi, say: "우리 해냈다!!!!" }
+  - { who: haeon, say: "근데… 파일 이름이 ‘최종_율이는바보’야" }
+  - { who: yul, say: "누가 지었어", react: teasing }
+  - { who: seol, say: "글쎄." }
+meta:
+  title: "마감 47분 전, 발표 자료를 열어 봤더니 | STEM POP 단톡방 #Shorts"
+  description: "4쪽짜리 발표 자료 중에 완성된 건 ‘감사합니다’뿐이었습니다."
+  tags: [조별 과제, 팀플, 대학생 공감, 단톡방, STEM POP]
+  hook: "거의 다 했지"
+  thumb: 9

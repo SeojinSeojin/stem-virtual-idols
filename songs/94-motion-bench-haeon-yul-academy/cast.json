@@ -1,0 +1,19 @@
+{
+ "song": "94-motion-bench-haeon-yul-academy",
+ "mode": "duo",
+ "members": [
+  "haeon",
+  "yul"
+ ],
+ "center": "haeon",
+ "parts": {
+  "default": "haeon"
+ },
+ "wardrobe": {
+  "default": {
+   "haeon": "academy",
+   "yul": "academy"
+  },
+  "note": "school uniforms suit the shy duet acting"
+ }
+}

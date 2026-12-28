@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ko">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>STEM POP: 수학과 과학을 노래하는 버추얼 아이돌</title>
+<meta name="description" content="설, 보미, 해온, 율. 미분과 역전파를 노래하는 네 명의 버추얼 아이돌. 뮤직비디오, 프로필, 직접 푸는 퀴즈.">
+<meta property="og:title" content="STEM POP"><meta property="og:description" content="수학과 과학을 노래하는 네 사람"><meta property="og:image" content="{{base}}media/mv/prism.webp"><meta property="og:type" content="website">
+<link rel="stylesheet" href="style.css">
+<nav><a href="#top" class="logo">STEM POP</a><a href="#members">멤버</a><a href="#mv">뮤비</a><a href="#chart">관계도</a><a href="quiz.html">퀴즈</a></nav>
+<header id="top"><h1><span>STEM</span><span>POP</span></h1><div class="cast">{{cast}}</div><p>수학과 과학을 노래하는 네 사람</p></header>
+<main>
+<section id="members">{{members}}</section>
+<section id="chart"><h2>네 사람의 속마음</h2><div class="faces">{{faces}}</div><div id="says" aria-live="polite"></div></section>
+<section id="mv"><h2>뮤직비디오</h2>{{lead}}<div class="reel">{{videos}}</div></section>
+<section id="topics"><h2>노래로 외우는 개념</h2>{{topics}}</section>
+<section id="quiz"><h2>멤버와 같이 풀기</h2><div class="games">{{games}}</div></section>
+</main>
+<footer><p class="big"><a href="{{channel}}">유튜브에서 만나기</a></p><p>설, 보미, 해온, 율은 가상의 인물입니다. MBTI는 재미로 정한 설정입니다. 영상은 누르면 YouTube에서 불러옵니다.</p><p><a href="{{code}}">만드는 과정과 코드</a></p></footer>
+<script>
+const R={{relations}},N={{names}},box=document.getElementById('says');
+function show(m){document.querySelectorAll('.faces button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));box.replaceChildren(...Object.entries(R[m]).map(([k,[say,real]])=>{const d=document.createElement('div');d.className=k;const a=document.createElement('b'),q=document.createElement('q'),r=document.createElement('span');a.textContent=N[m]+' → '+N[k];q.textContent=say;r.textContent=real;d.append(a,q,r);return d}))}
+document.querySelector('.faces').onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.m)};show('seol');
+document.getElementById('mv').onclick=e=>{const a=e.target.closest('a.mv');if(!a||e.metaKey||e.ctrlKey)return;e.preventDefault();const s=a.querySelector('.shot');if(s.querySelector('iframe'))return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+a.dataset.v+'?autoplay=1&rel=0';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.title=a.querySelector('strong').textContent;s.replaceChildren(f);a.classList.add('on')};
+</script>
+</html>

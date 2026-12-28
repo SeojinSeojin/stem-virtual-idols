@@ -1,0 +1,33 @@
+[
+ {
+  "id": "triangle-angles",
+  "difficulty": 2,
+  "q": "The angles of a flat triangle add up to…",
+  "answer": "180°",
+  "wrong": [
+   "90°",
+   "270°",
+   "360°"
+  ],
+  "note": "True for every flat triangle",
+  "proof": {
+   "rule": "equals",
+   "expr": "(3 - 2) * 180"
+  },
+  "sources": [
+   "https://mathworld.wolfram.com/Triangle.html"
+  ],
+  "checked": "2026-12-27",
+  "sort": true,
+  "ko": {
+   "q": "평면 삼각형의 세 각을 더하면?",
+   "answer": "180°",
+   "wrong": [
+    "90°",
+    "270°",
+    "360°"
+   ],
+   "note": "모든 평면 삼각형이 똑같아요"
+  }
+ }
+]

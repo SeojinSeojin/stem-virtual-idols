@@ -405,6 +405,18 @@ scripts/restore.sh backups/stem-pop-artifacts-<stamp>.tar.gz
 
 ---
 
+## Content Studio (no GPU)
+
+Group chats, comics, quizzes, observation games and music video edits, made on an ordinary CPU from one YAML file per episode, plus a searchable
+asset catalog and a website with quizzes you can play. Guide: [`docs/STUDIO.md`](docs/STUDIO.md). How the members talk: [`docs/CHARACTER_WRITING.md`](docs/CHARACTER_WRITING.md).
+
+```bash
+scripts/studio.sh list                      # 48 episodes in 8 formats
+scripts/studio.sh validate                  # answers are executed, computed or solved by brute force
+scripts/studio.sh render chat-001 --draft   # a small preview video; without --draft it is 2160x3840
+scripts/studio.sh site --serve              # the website on http://127.0.0.1:8087
+```
+
 ## Creating a New Music Video
 
 ```text

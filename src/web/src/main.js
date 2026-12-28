@@ -8,7 +8,7 @@ import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
 import { BokehPass } from 'three/examples/jsm/postprocessing/BokehPass.js';
 import { SMAAPass } from 'three/examples/jsm/postprocessing/SMAAPass.js';
 import { loadIdol } from './character.js';
-import { Choreo } from './choreo.js';
+import { Choreo, setPlantYaw } from './choreo.js';
 import { buildWorld, Holo } from './world.js';
 import { trainHistory, gdPath, surfGrad, surf } from './nn.js';
 import { drawSubtitle, drawTag, drawTitle, PANELS, FONT } from './hud.js';
@@ -20,6 +20,11 @@ import { Spectacle } from './spectacle.js';
 import { ATTN_PANELS } from './hud_attn.js';
 import { TokenWorld } from './tokenworld.js';
 import { SongWorld, SONG_PANELS } from './songworld.js';
+import { runBench } from './motion/bench.js';
+import { MotionSystem } from './motion/system.js';
+import { MotionDebug } from './motion/debug.js';
+import { summarize } from './motion/qa.js';
+import { eyes, lookObj } from './motion/contact.js';
 Object.assign(PANELS, ATTN_PANELS, SONG_PANELS);
 
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
@@ -142,6 +147,10 @@ async function init(cfg) {
   // song-specific worlds (Next Token / Gradient Descent): sets, fixtures, hand-carried words; ground 'sw'
   S.songWorld = new SongWorld(S.scene, S.sb);
   S.grounds.sw = (x, z) => S.songWorld.groundAt(x, z);
+  // idol-motion: support surfaces (ground "stage"), partner interactions, validators and (opt-in) corrections
+  S.motion = new MotionSystem(S.sb, { fix: cfg.motionFix, fps: cfg.fps || 30 }); setPlantYaw(S.motion.fix);
+  S.grounds.stage = S.motion.surfaces.ground; S.grounds.__surfaces = S.motion.surfaces;
+  if (S.motion.surfaces.boxes.length || S.motion.surfaces.slopes.length) S.scene.add(S.motion.surfaces.buildMeshes(S.sb.surfaceStyle || {}));
   // cast
   // cast + wardrobe: one Idol per (member, outfit) with identical choreography; dressAt(t) shows the active
   // one. Outfit changes (song cast.json "wardrobe") must land on a shot cut, so a costume never pops mid-shot.
@@ -164,6 +173,7 @@ async function init(cfg) {
       if (!file) throw new Error(`wardrobe: member ${char} has no outfit "${o}" in assets/cast.json`);
       const idol = await loadIdol('/' + file, { id, seed: 11 + k * 17, female: m.gender === 'female', debugShorts: !!cfg.debugShorts });
       idol.outfit = o; idol.character = char;
+      S.motion.attach(idol); // calibrate proxies/anatomy/soles from this model's rest geometry
       idol.root.visible = false;
       S.scene.add(idol.root);
       idol.choreo = new Choreo(idol, S.sb.choreo[id], beats, S.sb.start[id], S.grounds);
@@ -171,6 +181,8 @@ async function init(cfg) {
     }
   }
   dressAt(0);
+  S.motionLinked = await S.motion.link(Object.values(S.wardrobe).flatMap((w) => Object.values(w)));
+  if (cfg.motionDebug) S.motionDebug = new MotionDebug(S.scene);
   S.holos = {};
   for (const h of S.sb.holos || []) {
     const holo = new Holo(1280, 800, h.width || 3.6);
@@ -364,6 +376,7 @@ function poseAll(t, dt) {
   const cue = cueAt(t);
   const sing = singers(t, cue);
   const ctx = { E: energy(t), portrait: S.layout === 'portrait' };
+  const poses = {};
   for (const [id, idol] of Object.entries(S.idols)) {
     const pose = idol.choreo.pose(t, ctx);
     const blink = idol.blinkAt(t);
@@ -378,10 +391,15 @@ function poseAll(t, dt) {
     if (cs.lookAt) { idol._lookObj = idol._lookObj || new THREE.Object3D(); idol._lookObj.position.set(...cs.lookAt); idol._lookObj.updateMatrixWorld(); pose.look = idol._lookObj; }
     const shot = at(S.sb.shots, t);
     if (shot && shot.lookAway && shot.lookAway.includes(id)) pose.look = null;
-    const prevSh = idol.qaShoulder || 0;
-    idol.apply(pose, dt);
-    if ((idol.qaShoulder || 0) > prevSh) (S.qa.shoulderTimes = S.qa.shoulderTimes || []).push([+t.toFixed(2), id, idol.choreo.segs[idol.choreo.segAt(t)].move]);
+    if (S.motion.fix && cs.look && S.idols[cs.look]) pose._lookEyes = cs.look; // eye contact targets the eyes, not the head bone
+    poses[id] = pose;
   }
+  const prevSh = Object.fromEntries(Object.entries(S.idols).map(([id, idol]) => [id, idol.qaShoulder || 0]));
+  S.motion.frame(t, dt, poses, S.idols, { beforeGaze: (id, pose) => {
+    if (!pose._lookEyes) return; const o = lookObj(S.idols[id]); o.position.copy(eyes(S.idols[pose._lookEyes])); o.updateMatrixWorld(); pose.look = o;
+  } });
+  for (const [id, idol] of Object.entries(S.idols)) if ((idol.qaShoulder || 0) > prevSh[id]) (S.qa.shoulderTimes = S.qa.shoulderTimes || []).push([+t.toFixed(2), id, idol.choreo.segs[idol.choreo.segAt(t)].move]);
+  if (S.motionDebug) S.motionDebug.update(S.idols, S.motion.last);
   const ob = at(S.sb.orbs || [], t);
   S.orb.visible = !!ob;
   if (ob) {
@@ -695,4 +713,13 @@ function snapshot(type = 'image/jpeg') { return S.out.toDataURL(type, 0.92); }
 function qa() { const st = S.qa.shoulderTimes || []; const byMove = {}; st.forEach(([t, id, m]) => { byMove[m] = (byMove[m] || 0) + 1; });
   const q = { ...S.qa, shoulderTimes: undefined, shoulderByMove: byMove, shoulderSample: st.filter((_, i) => i % 15 === 0).slice(0, 40), shoulderBehind: 0, maxElbowFlexDeg: 0 }; for (const idol of Object.values(S.wardrobe || {}).flatMap((w) => Object.values(w))) { q.armLimited += idol.qaArm || 0; q.shoulderBehind += idol.qaShoulder || 0; q.maxElbowFlexDeg = Math.max(q.maxElbowFlexDeg, Math.round((idol.qaFlexMax || 0) * 57.3)); q['shorts_' + idol.character + '_' + idol.outfit] = idol.shorts; } return q; }
 function greenCount() { const d = S.ctx.getImageData(0, 0, S.W, S.H).data; let n = 0; for (let i = 0; i < d.length; i += 4) if (d[i + 1] > 140 && d[i] < 90 && d[i + 2] < 90) n++; return n; }
-window.STEM = { init, frame, snapshot, qa, greenCount, S, FACES };
+// idol-motion validator API (scripts/motion_qa.mjs)
+function motionStart() { S.motion.record = true; S.motion.frameNo = 0; S.motion.report = new S.motion.report.constructor(S.cfg.fps || 30); S.motion.timing = { frames: 0, ms: 0 }; }
+function motionReport(meta = {}) {
+  const rep = S.motion.report.finish({ fix: S.motion.fix, ...meta, msPerFrame: +(S.motion.timing.ms / Math.max(1, S.motion.timing.frames)).toFixed(2),
+    linkedSpringJoints: S.motionLinked, proxies: Object.fromEntries(Object.entries(S.wardrobe).flatMap(([id, w]) => Object.values(w).map((i) => [id + ':' + i.outfit, i.proxyMeta]))) });
+  return { report: rep, log: S.motion.report.log, summary: summarize(rep) };
+}
+function setCam(cam) { S.cfg.camOverride = cam; }
+function motionInfo(t) { return { last: S.motion.last && { t: S.motion.last.t, violations: S.motion.last.violations.map(({ n, pA, pB, ...v }) => ({ ...v, at: pA ? pA.clone().lerp(pB, 0.5).toArray() : null })), active: S.motion.last.active } }; }
+window.STEM = { init, frame, snapshot, qa, greenCount, S, FACES, motionStart, motionReport, setCam, motionInfo, motionBench: (o) => runBench(S, o) };

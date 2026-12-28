@@ -1,0 +1,27 @@
+{
+  "format": "speed",
+  "id": "speed-003-geography",
+  "category": "geography",
+  "theme": "rose",
+  "seed": 13,
+  "cast": {
+    "members": [
+      {
+        "id": "haeon",
+        "outfit": "v2_academy_a"
+      },
+      {
+        "id": "bomi",
+        "outfit": "v2_academy_b"
+      }
+    ]
+  },
+  "questions": [
+    "capital-japan",
+    "largest-ocean",
+    "largest-country",
+    "capital-australia",
+    "most-time-zones"
+  ],
+  "acting": 0
+}

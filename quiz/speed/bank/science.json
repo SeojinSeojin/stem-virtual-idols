@@ -1,0 +1,184 @@
+[
+ {
+  "id": "water-freezes",
+  "difficulty": 1,
+  "q": "At what temperature does water **freeze**?",
+  "answer": "0 °C",
+  "wrong": [
+   "10 °C",
+   "32 °C",
+   "100 °C"
+  ],
+  "note": "At normal pressure (32 °F)",
+  "proof": {
+   "rule": "only",
+   "values": {
+    "0 °C": true,
+    "10 °C": false,
+    "32 °C": false,
+    "100 °C": false
+   }
+  },
+  "sources": [
+   "https://www.nist.gov/pml/owm/si-units-temperature"
+  ],
+  "checked": "2026-12-27",
+  "sort": true,
+  "ko": {
+   "q": "물은 보통 **몇 도에서 얼까요**?",
+   "answer": "0 °C",
+   "wrong": [
+    "10 °C",
+    "32 °C",
+    "100 °C"
+   ],
+   "note": "화씨로는 32도예요"
+  }
+ },
+ {
+  "id": "photosynthesis-gas",
+  "difficulty": 2,
+  "q": "Which gas do plants use to **make food**?",
+  "answer": "Carbon dioxide",
+  "wrong": [
+   "Oxygen",
+   "Nitrogen",
+   "Helium"
+  ],
+  "note": "They give off oxygen",
+  "proof": {
+   "rule": "only",
+   "values": {
+    "Carbon dioxide": true,
+    "Oxygen": false,
+    "Nitrogen": false,
+    "Helium": false
+   }
+  },
+  "sources": [
+   "https://science.nasa.gov/kids/earth/what-is-the-carbon-cycle/",
+   "https://www.grc.nasa.gov/www/k-12/Aero2000/studweb/glossary/photosyn.html"
+  ],
+  "checked": "2026-12-27",
+  "ko": {
+   "q": "식물이 **양분을 만들 때** 쓰는 기체는?",
+   "answer": "이산화탄소",
+   "wrong": [
+    "산소",
+    "질소",
+    "헬륨"
+   ],
+   "note": "대신 산소를 내보내요"
+  }
+ },
+ {
+  "id": "gold-symbol",
+  "difficulty": 3,
+  "q": "What is the chemical symbol for **gold**?",
+  "answer": "Au",
+  "wrong": [
+   "Ag",
+   "Go",
+   "Gd"
+  ],
+  "note": "From the Latin “aurum”",
+  "proof": {
+   "rule": "only",
+   "values": {
+    "Au": true,
+    "Ag": false,
+    "Go": false,
+    "Gd": false
+   }
+  },
+  "sources": [
+   "https://periodic-table.rsc.org/element/79/gold"
+  ],
+  "checked": "2026-12-27",
+  "wikidata": [
+   "Q897",
+   "P246"
+  ],
+  "ko": {
+   "q": "**금**의 원소 기호는?",
+   "answer": "Au",
+   "wrong": [
+    "Ag",
+    "Go",
+    "Gd"
+   ],
+   "note": "라틴어 ‘아우룸’에서 왔어요"
+  }
+ },
+ {
+  "id": "longest-bone",
+  "difficulty": 4,
+  "q": "What is the **longest** bone in your body?",
+  "answer": "Femur",
+  "wrong": [
+   "Tibia",
+   "Humerus",
+   "Fibula"
+  ],
+  "note": "Your thigh bone",
+  "proof": {
+   "rule": "only",
+   "values": {
+    "Femur": true,
+    "Tibia": false,
+    "Humerus": false,
+    "Fibula": false
+   }
+  },
+  "sources": [
+   "https://statpearls.com/point-of-care/32218",
+   "https://my.clevelandclinic.org/health/body/22503-femur"
+  ],
+  "checked": "2026-12-27",
+  "ko": {
+   "q": "우리 몸에서 **가장 긴** 뼈는?",
+   "answer": "넙다리뼈",
+   "wrong": [
+    "정강뼈",
+    "위팔뼈",
+    "종아리뼈"
+   ],
+   "note": "허벅지에 있는 뼈예요"
+  }
+ },
+ {
+  "id": "shortest-day",
+  "difficulty": 5,
+  "q": "Which planet has the **shortest day**?",
+  "answer": "Jupiter",
+  "wrong": [
+   "Mercury",
+   "Earth",
+   "Neptune"
+  ],
+  "note": "One day lasts under 10 hours",
+  "proof": {
+   "rule": "min",
+   "values": {
+    "Jupiter": 9.9,
+    "Mercury": 4222.6,
+    "Earth": 24.0,
+    "Neptune": 16.1
+   }
+  },
+  "sources": [
+   "https://nssdc.gsfc.nasa.gov/planetary/factsheet/"
+  ],
+  "checked": "2026-12-27",
+  "ko": {
+   "q": "**하루가 가장 짧은** 행성은?",
+   "answer": "목성",
+   "wrong": [
+    "수성",
+    "지구",
+    "해왕성"
+   ],
+   "note": "하루가 10시간도 안 돼요"
+  }
+ }
+]
