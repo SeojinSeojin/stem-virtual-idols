@@ -4,7 +4,7 @@ title: 하루에 한 번
 palette: mint
 music: bounce
 q: "매일 쓸 수 있다면?"
-a: "순간이동 1번"
+a: "순간이동\n1번"
 b: "1시간 더"
 lines:
   - { who: bomi, side: a, pose: celebrate, text: "눈 뜨자마자 강의실로 이동!" }

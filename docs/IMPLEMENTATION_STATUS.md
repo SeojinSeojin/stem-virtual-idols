@@ -376,3 +376,20 @@ Masters: release `rl-beyond-the-maze-v2`, uploaded unchanged (SHA-256 checked by
 - `publish-calendar` uploads one approved video privately and takes the next free slot of `releases.json`; `publish_after` keeps a Short behind its MV. `status` is a read-only check. `release-now` makes a scheduled upload public at once; the owner asked for that here.
 - Korean and English captions are serving. The MV uses the release thumbnail; the Short uses its own 41.0 s frame, because the release thumbnail is 16:9.
 - Both public pages offer 2160p. Playback has not been reviewed.
+
+## Content studio (2026-12-28, branch `feature/content-studio`)
+Guide: `docs/STUDIO.md`. Media: private release `content-studio-20261228`. Everything ran on the CPU. V here means contact sheets (12 or more stills per video) were looked at by an agent; **nobody has played the videos or listened to them yet**.
+
+| Area | Status | Where | Evidence / notes |
+|---|---|---|---|
+| Episode engine and eight formats, 48 episodes in 2160x3840 | V (sheets of all 48), I (motion at normal speed) | `studio/`, `scripts/studio/studio.mjs` | answers computed, executed or sourced by `validate`; `audit` 48/48; `qa` 48/48; about 21 minutes of video, about 2 hours of rendering in total on a shared 16-core machine |
+| Edits of existing music videos, 11 | V (sheets) | `studio/edits/`, `scripts/studio/edits.py` | 7 in 4K, 4 member introductions in 1080p because they are close crops; `qa` 11/11. In the HAEON and YUL introductions some half-second shots from other songs show a moving mouth |
+| Member stills, 179 | V (sheets) | `studio/sprites.mjs` | 2880x3600 with transparency, approved Quiz Lab poses and v2 outfits |
+| Sound | I | `studio/lib/audio.mjs`, `beds.mjs` | measured only: -19.3 to -15.3 LUFS, peaks at or below -1.5 dBFS |
+| Captions | I | `studio.mjs srt()` | present and in time for all 48; observation games caption the question only |
+| Video QA | V | `scripts/studio/qa.py`, `studio/reviews.yaml` | `tests/studio/test_qa.py` plants 10 faults and finds them; does not judge anatomy, clothing or humour |
+| Asset catalog, 497 entries | V | `studio/catalog.html`, `studio/lib/assets.mjs` | lookup by meaning, Korean and English |
+| Website and browser quizzes, 45 questions | V (phone and desktop) | `site/` | 16 browser tests; not deployed, Pages is off |
+| Views report and experiment log | I | `scripts/studio/analytics.py`, `studio/experiments.yaml` | public feed read only; watch time and retention need another sign-in scope |
+| Character writing guide | P (new facts await the owner) | `docs/CHARACTER_WRITING.md` | new facts are marked in the text |
+| Korean wording and jokes | P | episodes | written by an agent, not yet read by the owner |

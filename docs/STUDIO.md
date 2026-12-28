@@ -19,7 +19,7 @@ scripts/studio.sh catalog | site | report | masters | test
 
 1. `scripts/setup.sh` (pinned Node and packages), `scripts/restore_release.sh` (character models), ffmpeg 6, Python 3.12 with `pyyaml pillow fonttools brotli`.
 2. `scripts/studio.sh sprites --jobs 4`: renders the character stills on the CPU. Interrupted runs continue where they stopped.
-   They are also in the release `content-studio-20261228` as `studio-sprites.tar`; extract it in the repository root to skip this step.
+   They are also in the private release `content-studio-20261228`: `scripts/restore_release.sh --all` restores them, `--media` the finished videos.
 3. `scripts/studio.sh masters` if you want edits: downloads the finished music videos and checks their hashes.
 
 ## How a video is made
@@ -69,7 +69,7 @@ Nothing is enlarged. Because text is drawn over finished pictures, an edit is a 
 | size, frame rate, length, colour tags, decoding errors | faces, hands, clothing, crops |
 | black, blank and frozen pictures | whether a joke works |
 | missing sound, silence, clipping, loudness | whether timing feels right with sound |
-| subtitle file present and in time | whether the Korean sounds natural |
+| subtitle file present and in time; no word cut at a line end | whether the Korean sounds natural |
 | near-duplicate videos (12 picture fingerprints each) | whether two edits feel the same |
 | text size, margins, overflow, reading time, reveal time (from the real layout, `audit`) | taste |
 

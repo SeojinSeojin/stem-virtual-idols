@@ -10,7 +10,7 @@ export default {
     return { duration: r2(end + 2.9), lines, end, moves, acts, cues, answers: [], sprites: M.flatMap((m) => acts[m].map((a) => `${m}/soft/${a.pose}.bust`)), subs: lines.map((l) => ({ t0: l.t0, t1: l.t1, who: l.who, text: l.text })) };
   },
   draw(p, t, ep) {
-    const e = ep.spec, [A, B] = PAL[e.palette], ua = out(t / 0.28), ub = out((t - 0.5) / 0.28), fin = t >= ep.end; p.rect(0, 0, W, H, '#FFFFFF'); const top = [[0, 0], [W, 0], [W, y(W)], [0, y(0)]], bot = [[0, y(0)], [W, y(W)], [W, H], [0, H]]; p.group({ x: (ua - 1) * W }, () => p.poly(top, A)); p.group({ x: (1 - ub) * W }, () => p.poly(bot, B));
+    const e = ep.spec, [A, B] = PAL[e.palette], ua = out((t + 0.2) / 0.28), ub = out((t - 0.5) / 0.28), fin = t >= ep.end; p.rect(0, 0, W, H, '#FFFFFF'); const top = [[0, 0], [W, 0], [W, y(W)], [0, y(0)]], bot = [[0, y(0)], [W, y(W)], [W, H], [0, H]]; p.group({ x: (ua - 1) * W }, () => p.poly(top, A)); p.poly(bot, B);
     const big = t < ep.lines[0].t0 - 0.35 ? 1 : 1 - smooth((t - ep.lines[0].t0 + 0.35) / 0.35), place = (s, up, c, u) => p.group({ x: 540 + (up ? ua - 1 : 1 - ub) * W, y: up ? 250 + 330 * big : (two(p, s) ? 1236 : 1170) + 190 * big, s: 1 + 0.35 * big, a: Math.min(1, u * 3) }, () => p.text(s, 0, 0, { f: 'han', s: 148, c, a: 'center', va: 'mid', max: 730, lines: 2, bal: true, lh: 1.08, min: 84 })); place(e.a, true, on(A), ua); place(e.b, false, on(B), ub);
     if (big > 0.5) p.text(e.q, 540, 190, { f: 'do', s: 76, c: on(A), a: 'center', va: 'mid', max: 940, lines: 2, bal: true, a0: ua });
     // members: position in their half; a change of mind slides across the cut
