@@ -51,7 +51,7 @@ export function planTravel(s, P, stc, beat) {
     ev.push({ side: q.side, t0: q.tk - sw, t1: q.tk, from: f.p, to: q.p, y0: f.yaw, y1: f.yaw + wrap(q.yaw - f.yaw), lift: 0.035 + 0.05 * Math.min(1, dist / 0.8), roll: Math.min(1, dist / 0.7) });
     prev[q.side] = q;
   }
-  const info = { kind: 'travel', t0: s.t0, ev, init: prev0(s, P, plant), root: (t) => C.at(arc(t)), yaw, h, speed: v, stride: v * h, amp: (t) => Math.min(1, (arc(t + 0.05) - arc(t - 0.05)) / 0.1 / Math.max(0.1, v)) * Math.min(1, v * h / 0.5),
+  const info = { kind: 'travel', t0: s.t0, rollIn: !!s.rollIn, ev, init: prev0(s, P, plant), root: (t) => C.at(arc(t)), yaw, h, speed: v, stride: v * h, amp: (t) => Math.min(1, (arc(t + 0.05) - arc(t - 0.05)) / 0.1 / Math.max(0.1, v)) * Math.min(1, v * h / 0.5),
     phase: (t) => Math.cos(Math.PI * ((t - s.t0) / h + first)), end: C.at(C.len), endYaw: yaw(s.t1), len: C.len };
   return info;
 }
@@ -73,7 +73,9 @@ export function planPivot(s, P, stc) {
 
 // push the plan's steps into the shared FootPlan (footstep effects, following segments)
 export function commit(info, P) {
-  for (const e of info.ev) P.events.push({ t0: e.t0, t1: e.t1, side: e.side, from: e.from, to: e.to, lift: e.lift });
+  // cut into a walk: the segment's own teleport event sits at t0, so state both feet again just after it
+  if (info.rollIn) for (const sd of ['L', 'R']) { let q = info.init[sd].p; for (const e of info.ev) if (e.side === sd && e.t1 <= info.t0 + 1e-6) q = e.to; P.events.push({ t0: info.t0 + 5e-4, t1: info.t0 + 1e-3, side: sd, from: q, to: q, lift: 0 }); }
+  for (const e of info.ev) if (!info.rollIn || e.t1 > info.t0 + 1e-6) P.events.push({ t0: e.t0, t1: e.t1, side: e.side, from: e.from, to: e.to, lift: e.lift });
   P.events.sort((a, b) => a.t0 - b.t0);
   for (const sd of ['L', 'R']) { const l = info.ev.filter((e) => e.side === sd).pop(); P.cur[sd] = (l ? l.to : info.init[sd].p).slice(); }
   P.cur.pos = info.end.slice();

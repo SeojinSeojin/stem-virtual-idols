@@ -3,6 +3,7 @@
 #   scripts/render_full.sh [song] [W] [H] [layout-tag]      e.g. scripts/render_full.sh 01-backpropagation 2560 1440 full
 #   Default size 3840x2160 (owner 2026-12-09: best quality even if slow; docs/QUALITY_AUDIT_1440P.md); 2560 1440 and 1920 1080 still work.
 #   env: CHUNK (seconds, default 20), PRESET (x264 preset, default slow), CRF (default 14), TUNE (x264 tune, default animation), STEM_GL (GL backend),
+#        JOBS (chunks rendered at the same time, default 1; the renderer is CPU/readback-bound, so 4-6 on a 16-core machine),
 #        STEM_QUALITY (render profile, default hq; legacy = published 1080p look), START/END (smoke test range)
 # Completed chunks (atomic rename by render.mjs) are reused only if ffprobe confirms size and duration.
 # Every subprocess gets stdin from /dev/null, and the script is fully parsed before it runs (main() wrapper),
@@ -27,6 +28,17 @@ main() {
   N=$(python3 -c "import math;print(math.ceil(($T1-$T0)/$CH - 1e-9))")
   [ "$N" -ge 1 ] || { echo "empty range $T0..$T1" >&2; exit 1; }
   local i S E LEN F
+  # optional parallel pass: frames are addressed by time, so chunks are independent; the loop below verifies every chunk
+  if [ "${JOBS:-1}" -gt 1 ]; then
+    for ((i = 0; i < N; i++)); do
+      S=$(python3 -c "print(f'{$T0+$i*$CH:.3f}')"); E=$(python3 -c "print(f'{min($T0+($i+1)*$CH,$T1):.3f}')"); LEN=$(python3 -c "print(f'{$E-$S:.3f}')")
+      F="$CDIR/chunk_$(printf %03d "$i")_${S}.mp4"; [ -f "$F" ] && media_ok "$F" "$W" "$H" "$LEN" && continue
+      while [ "$(jobs -rp | wc -l)" -ge "$JOBS" ]; do wait -n || true; done
+      log "chunk $i  $S-$E (parallel)"
+      node scripts/render.mjs --song "$SONG" --w "$W" --h "$H" --start "$S" --end "$E" --out "$F" --preset "${PRESET:-slow}" --crf "${CRF:-14}" --tune "${TUNE:-animation}" --quality "$STEM_QUALITY" </dev/null > "$F.log" 2>&1 &
+    done
+    wait || true
+  fi
   : > "$CDIR/list.txt.tmp"
   for ((i = 0; i < N; i++)); do
     S=$(python3 -c "print(f'{$T0+$i*$CH:.3f}')"); E=$(python3 -c "print(f'{min($T0+($i+1)*$CH,$T1):.3f}')")

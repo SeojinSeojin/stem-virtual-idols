@@ -14,11 +14,11 @@ function rich(ctx, s, size, parts, x, y, al = 'left') { // parts: [text, colour,
 function gem(ctx, x, y, r, col, a = 1) { ctx.save(); ctx.globalAlpha *= a; ctx.fillStyle = col; ctx.shadowColor = col; ctx.shadowBlur = r * 1.1; ctx.beginPath(); ctx.moveTo(x, y - r * 1.35); ctx.lineTo(x + r * 0.8, y - r * 0.25); ctx.lineTo(x, y + r * 1.35); ctx.lineTo(x - r * 0.8, y - r * 0.25); ctx.closePath(); ctx.fill(); ctx.shadowBlur = 0; ctx.fillStyle = 'rgba(255,255,255,0.4)'; ctx.beginPath(); ctx.moveTo(x, y - r * 1.35); ctx.lineTo(x - r * 0.8, y - r * 0.25); ctx.lineTo(x, y); ctx.closePath(); ctx.fill(); ctx.restore(); }
 
 export function drawOverlays(ctx, W, H, t, list, mz, layout, title) {
-  const port = layout === 'portrait', s = port ? W / 1080 : H / 1080;
+  const port = layout === 'portrait', s = port ? W / 1080 * (1.38) : H / 1080 * 1.15;
   for (const o of list || []) {
     if (t < o.t0 || t >= o.t1) continue; const lt = t - o.t0, a = Math.min(smooth(lt / (o.in ?? 0.3)), smooth((o.t1 - t) / (o.out ?? 0.25)));
     ctx.save(); ctx.globalAlpha = a; ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left'; ctx.lineJoin = 'round'; ctx.strokeStyle = 'rgba(8,6,28,0.8)'; ctx.lineWidth = 7 * s; ctx.shadowColor = 'rgba(6,4,26,0.95)'; ctx.shadowBlur = 20 * s;
-    const pl = port ? 'tc' : o.place || 'tr', al = pl.endsWith('r') ? 'right' : pl.endsWith('l') ? 'left' : 'center', x = al === 'right' ? W - 96 * s : al === 'left' ? 96 * s : W / 2, y = port ? (o.py ?? 0.135) * H : (o.y ?? 0.13) * H;
+    if (o.kind === 'title' && !port) { ctx.lineWidth /= 1.15; } const pl = port ? 'tc' : o.place || 'tr', al = pl.endsWith('r') ? 'right' : pl.endsWith('l') ? 'left' : 'center', x = al === 'right' ? W - 96 * s : al === 'left' ? 96 * s : W / 2, y = port ? (o.py ?? 0.135) * H : (o.y ?? 0.13) * H;
     KIND[o.kind]?.({ ctx, s, x, y, al, lt, o, mz, W, H, port, t, title }); ctx.restore();
   }
 }
@@ -55,10 +55,10 @@ const KIND = {
     if (o.land !== undefined) { const u = smooth(lt / o.settle), p = X + w * (0.5 + 0.48 * Math.sin(lt * 9) * (1 - u) + (o.land - 0.5) * u); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.moveTo(p, Y - 3 * s); ctx.lineTo(p - 10 * s, Y - 20 * s); ctx.lineTo(p + 10 * s, Y - 20 * s); ctx.fill(); }
   },
   title({ ctx, s, W, H, port, lt }) {
-    const e = 1 - Math.pow(1 - clamp(lt / 0.7), 3), cy = H * (port ? 0.2 : 0.2), k = 1.05 - 0.05 * e; ctx.globalAlpha = e; ctx.textAlign = 'center'; ctx.translate(W / 2, cy); ctx.scale(k, k);
+    const e = 1 - Math.pow(1 - clamp(lt / 0.7), 3), cy = H * (port ? 0.21 : 0.2), k = 1.05 - 0.05 * e; ctx.globalAlpha = e; ctx.textAlign = 'center'; ctx.translate(W / 2, cy); ctx.scale(k, k);
     if (e < 0.97) ctx.filter = `blur(${((1 - e) * 8 * s).toFixed(1)}px)`;
     ctx.shadowColor = 'rgba(10,6,40,0.9)'; ctx.shadowBlur = 34 * s; ctx.letterSpacing = `${15 * s}px`; ctx.font = `700 ${Math.round(27 * s)}px ${FONT}`; ctx.fillStyle = '#ffe2a8'; ctx.fillText('STEM POP', 7 * s, -84 * s);
-    const g = ctx.createLinearGradient(0, -60 * s, 0, 30 * s); g.addColorStop(0, '#ffffff'); g.addColorStop(1, '#ffd890'); ctx.fillStyle = g; ctx.letterSpacing = `${(port ? 5 : 12) * s}px`; ctx.font = `800 ${Math.round((port ? 86 : 104) * s)}px ${FONT}`; ctx.fillText('BEYOND THE MAZE', (port ? 2.5 : 6) * s, 14 * s);
+    const g = ctx.createLinearGradient(0, -60 * s, 0, 30 * s); g.addColorStop(0, '#ffffff'); g.addColorStop(1, '#ffd890'); ctx.fillStyle = g; ctx.letterSpacing = `${(port ? 5 : 12) * s}px`; ctx.font = `800 ${Math.round((port ? 68 : 104) * s)}px ${FONT}`; ctx.fillText('BEYOND THE MAZE', (port ? 2.5 : 6) * s, 14 * s);
     ctx.letterSpacing = `${7 * s}px`; ctx.font = `600 ${Math.round(33 * s)}px ${FONT}`; ctx.fillStyle = '#e9ecff'; ctx.fillText('Reinforcement Learning', 3 * s, 74 * s);
   },
 };

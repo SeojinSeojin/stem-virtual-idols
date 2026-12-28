@@ -44,9 +44,12 @@ export function drawSubtitle(ctx, W, H, cue, t, place = 'bl', layout = 'landscap
   const ko = cue.original;
   const norm = (x) => (x || '').toLowerCase().replace(/[^a-z]/g, '');
   const en = norm(cue.english) === norm(cue.original) ? '' : cue.english;
-  const kSize = layout === 'portrait' ? 54 : 50, eSize = layout === 'portrait' ? 36 : 33;
-  f(ctx, 700, s, kSize); const kw = measureRich(ctx, ko);
-  f(ctx, 500, s, eSize); const ew = measureRich(ctx, en);
+  let kSize = layout === 'portrait' ? 54 : 50, eSize = layout === 'portrait' ? 36 : 33;
+  f(ctx, 700, s, kSize); let kw = measureRich(ctx, ko);
+  f(ctx, 500, s, eSize); let ew = measureRich(ctx, en);
+  const maxW = W * 0.93; // a line that would leave the frame is set smaller
+  if (kw > maxW) { kSize *= maxW / kw; f(ctx, 700, s, kSize); kw = measureRich(ctx, ko); }
+  if (ew > maxW) { eSize *= maxW / ew; f(ctx, 500, s, eSize); ew = measureRich(ctx, en); }
   const bw = Math.max(kw, ew);
   const margin = (layout === 'portrait' ? 70 : 110) * s;
   let x, yK, yE;

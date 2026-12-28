@@ -4,11 +4,11 @@
 import * as THREE from 'three';
 export function recolorOutfit(vrm, rules) {
   const done = new Map(), log = [];
-  const tint = (tex, r, dark) => { if (!tex || !tex.image) return; const k = tex.uuid + r.match; if (done.has(k)) return; done.set(k, 1);
+  const tint = (tex, r, dark) => { if (!tex || !tex.image) return tex; const k = tex.uuid + r.match + dark; if (done.has(k)) return done.get(k);
     const im = tex.image, cv = document.createElement('canvas'); cv.width = im.width; cv.height = im.height; const g = cv.getContext('2d', { willReadFrequently: true }); g.drawImage(im, 0, 0); const d = g.getImageData(0, 0, cv.width, cv.height), q = d.data, c = new THREE.Color(r.to).convertLinearToSRGB(), m = r.mix ?? 1;
     let sum = 0, n = 0; for (let i = 0; i < q.length; i += 64) if (q[i + 3] > 128) { sum += 0.3 * q[i] + 0.59 * q[i + 1] + 0.11 * q[i + 2]; n++; } const mean = Math.max(8, sum / Math.max(1, n));
     for (let i = 0; i < q.length; i += 4) { const l = (0.3 * q[i] + 0.59 * q[i + 1] + 0.11 * q[i + 2]) / mean * (dark ? r.shade ?? 0.72 : 1) * (r.gain ?? 1); q[i] += (Math.min(255, l * c.r * 255) - q[i]) * m; q[i + 1] += (Math.min(255, l * c.g * 255) - q[i + 1]) * m; q[i + 2] += (Math.min(255, l * c.b * 255 + (dark ? 8 : 0)) - q[i + 2]) * m; }
-    g.putImageData(d, 0, 0); tex.image = cv; tex.needsUpdate = true; };
-  vrm.scene.traverse((o) => { if (!o.isMesh) return; for (const m of Array.isArray(o.material) ? o.material : [o.material]) for (const r of rules) if (new RegExp(r.match).test(m.name) && /CLOTH/i.test(m.name)) { tint(m.map, r, false); if (m.shadeMultiplyTexture && m.shadeMultiplyTexture !== m.map) tint(m.shadeMultiplyTexture, r, true); log.push(m.name); } });
+    g.putImageData(d, 0, 0); const out = tex.clone(); out.source = new THREE.Source(cv); out.needsUpdate = true; done.set(k, out); return out; }; // base and shade maps share one image: never write in place
+  vrm.scene.traverse((o) => { if (!o.isMesh) return; for (const m of Array.isArray(o.material) ? o.material : [o.material]) for (const r of rules) if (new RegExp(r.match).test(m.name) && /CLOTH/i.test(m.name)) { const a = m.map, b = m.shadeMultiplyTexture; m.map = tint(a, r, false); if (b) m.shadeMultiplyTexture = tint(b, r, true); if (r.outline && m.outlineColorFactor) m.outlineColorFactor.set(r.outline); log.push(m.name); } });
   return log;
 }

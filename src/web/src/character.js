@@ -190,7 +190,7 @@ export class Idol {
     const hLoc = dLoc.clone().cross(fLoc).normalize();
     return (this._hinge[key] = { dLoc, hLoc });
   }
-  solve2(upperN, lowerN, endN, target, pole, flexRest) {
+  solve2(upperN, lowerN, endN, target, pole, flexRest, exact = 0) {
     const up = this.b(upperN), lo = this.b(lowerN), en = this.b(endN);
     const hd = this.hingeData(upperN, lowerN, flexRest);
     up.quaternion.identity(); lo.quaternion.identity();
@@ -221,6 +221,8 @@ export class Idol {
     up.updateMatrixWorld(true);
     const flex = Math.acos(Math.min(1, Math.max(-1, d1.dot(s1))));
     lo.quaternion.setFromAxisAngle(hd.hLoc, flex);
+    // the hand is not exactly on the upper arm's rest line (about 5 degrees): contacts need the wrist on its target
+    if (exact > 0) lo.quaternion.multiply(new THREE.Quaternion().slerp(new THREE.Quaternion().setFromUnitVectors(en.position.clone().normalize(), hd.dLoc), exact));
     lo.updateMatrixWorld(true);
     this.qaFlexMax = Math.max(this.qaFlexMax || 0, flex);
   }
@@ -317,7 +319,7 @@ export class Idol {
       const pv = side === 'L' ? pose.pl : pose.pr;
       const cP = Math.cos(thP), sP = Math.sin(thP);
       const pole = this.dirWorld([pv[0] * cP + pv[2] * sP, pv[1], -pv[0] * sP + pv[2] * cP]);
-      this.solve2(S + 'UpperArm', S + 'LowerArm', S + 'Hand', tgt, pole, new THREE.Vector3(0, 0, 1));
+      this.solve2(S + 'UpperArm', S + 'LowerArm', S + 'Hand', tgt, pole, new THREE.Vector3(0, 0, 1), goal ? goal.w : 0);
       {
         const e = this.b(S + 'LowerArm').getWorldPosition(V()).sub(this.b(S + 'UpperArm').getWorldPosition(V())).normalize();
         const chestQ = this.b('chest').getWorldQuaternion(new THREE.Quaternion());
@@ -357,6 +359,11 @@ export class Idol {
       else this.vrm.lookAt.target = null;
     }
     if (jumped && this.vrm.springBoneManager) { this.vrm.scene.updateMatrixWorld(true); this.vrm.springBoneManager.reset(); } // cut/teleport: no skirt whip
+    if (this.settle && this.vrm.springBoneManager) { // opt-in: after a cut the hair hangs already (the rest shape would show for a few frames)
+      const turn = this._lastYaw === undefined ? 9 : Math.abs(Math.atan2(Math.sin(pose.yaw - this._lastYaw), Math.cos(pose.yaw - this._lastYaw)));
+      this._lastYaw = pose.yaw;
+      if (jumped || turn > 0.6) { this.vrm.humanoid.update(); this.vrm.scene.updateMatrixWorld(true); this.vrm.springBoneManager.reset(); for (let i = 0; i < 60; i++) this.vrm.springBoneManager.update(1 / 30); }
+    }
     this.vrm.update(dt);
     applySkirtSeat(this.skirtSeat);
     this.face.update(pose.expr, swapped ? 1 : dt); // after vrm.update so the presets cannot overwrite the morphs

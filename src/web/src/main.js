@@ -170,6 +170,7 @@ async function init(cfg) {
       if (!file) throw new Error(`wardrobe: member ${char} has no outfit "${o}" in assets/cast.json`);
       const idol = await loadIdol('/' + file, { id, seed: 11 + k * 17, female: m.gender === 'female', debugShorts: !!cfg.debugShorts });
       idol.outfit = o; idol.character = char;
+      idol.settle = !!S.sb.strictCam;
       if ((S.cast.recolor || {})[`${char}/${o}`]) recolorOutfit(idol.vrm, S.cast.recolor[`${char}/${o}`]);
       idol.root.visible = false;
       S.scene.add(idol.root);
@@ -328,6 +329,7 @@ function shotCamera(shot, t) {
   const tgt = anchor(c.target).add(V(...(c.offset || [0, 0, 0])));
   if (to.target && to.target !== c.target) tgt.lerp(anchor(to.target).add(V(...(to.offset || [0, 0, 0]))), u);
   const pos = c.pos ? V(...c.pos).lerp(V(...(to.pos || c.pos)), u) : tgt.clone().add(V(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el)).multiplyScalar(dist));
+  if (c.sx) { const rt = tgt.clone().sub(pos).cross(V(0, 1, 0)).normalize().multiplyScalar(-c.sx); tgt.add(rt); pos.add(rt); } // subject right of centre by sx metres
   // handheld / energy-driven drift (deterministic)
   const sh = (c.shake ?? 0.4) * (0.4 + energy(t));
   const n = (f, p) => Math.sin(t * f + p) * 0.6 + Math.sin(t * f * 2.3 + p * 1.7) * 0.4;
@@ -702,7 +704,7 @@ async function frame(t, opts = {}) {
     const put = (l, da, y) => l.position.set(Math.sin(a + da) * 8, y, Math.cos(a + da) * 8); put(L.key, k, 5.5); put(L.rim, k + 2.6, 5); put(L.rim2, k - 2.9, 4);
   }
   S.songWorld.post(t, { shot: info.shot, setName: S.setName, camera: S.camera, bp: info.bp, idols: S.idols, hide: !!S.cfg.debugShorts });
-  S.fx.update(t, S.idols, { orbs: S.sb.orbs, camera: S.camera });
+  S.fx.update(t, S.sb.motionFx === false ? {} : S.idols, { orbs: S.sb.orbs, camera: S.camera });
   S.qa.frames++;
   if (opts.warm) return;
   renderSelective(info);
