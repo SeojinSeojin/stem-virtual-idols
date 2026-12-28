@@ -21,7 +21,7 @@ await Promise.all(Array.from({ length: Math.min(+(args.jobs || 4), jobs.length) 
   for (let J; (J = jobs.shift());) {
     const { m, o } = J, todo = J.poses.filter((p) => !done(m, o, p)); if (!todo.length) continue;
     const b = await require('puppeteer').launch({ headless: 'new', protocolTimeout: 0, args: ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), page = await b.newPage();
-    page.on('pageerror', (e) => console.error('[page]', e.message)); await page.goto(`http://127.0.0.1:${server.address().port}/sprites`);
+    page.on('pageerror', (e) => console.error('[page]', e.message)); await page.goto(`http://127.0.0.1:${server.address().port}/sprites`, { timeout: 0 });
     await page.evaluate((c) => window.QUIZ.init(c), { fps: 30, width: SIZE[0], height: SIZE[1], msaa: 0, lab: { members: [{ id: m, outfit: WARDROBE[o][m] }], clips: { [m]: [{ at: 0, r: 'neutral' }] }, duration: 6 } });
     if (args.materials) console.log(m, o, await page.evaluate(() => window.materials()));
     for (const p of todo) {

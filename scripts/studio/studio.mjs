@@ -25,7 +25,7 @@ async function renderAll(list) {
   const draft = !!args.draft, k = draft ? 0.5 : 2, jobs = +(args.jobs || Math.max(1, Math.floor(CPU / 4))), CODE = code(), plan = [];
   for (const e of list) {
     const c = good(e), miss = missing(c); if (miss.length) throw new Error(`${e.id}: character pictures missing, e.g. ${miss[0]}. Run scripts/studio.sh sprites`);
-    const key = sha(JSON.stringify([visual(c), spriteKeys(c), CODE, k, 1])).slice(0, 14), ck = path.join(ROOT, 'work/studio/chunks', key), frames = Math.round(c.duration * FPS), n = Math.ceil(frames / CHUNK), out = path.join(dirOf(e), draft ? 'draft.mp4' : `${e.id}-4k.mp4`), snd = sha(JSON.stringify([c.cues, e.music, c.duration, 2])).slice(0, 14), stamp = out + '.key';
+    const key = sha(JSON.stringify([visual(c), spriteKeys(c), CODE, k, 1])).slice(0, 14), ck = path.join(ROOT, 'work/studio/chunks', key), frames = Math.round(c.duration * FPS), n = Math.ceil(frames / CHUNK), out = path.join(dirOf(e), draft ? 'draft.mp4' : `${e.id}-4k.mp4`), snd = sha(JSON.stringify([c.cues, e.music, c.duration, 3])).slice(0, 14), stamp = out + '.key';
     if (!args.force && fs.existsSync(out) && fs.existsSync(stamp) && fs.readFileSync(stamp, 'utf8') === key + snd) { console.log(`${e.id}: up to date`); continue; }
     fs.mkdirSync(ck, { recursive: true }); fs.mkdirSync(dirOf(e), { recursive: true }); plan.push({ e, c, key, ck, frames, n, out, snd, stamp, left: n, cpu: 0 });
   }

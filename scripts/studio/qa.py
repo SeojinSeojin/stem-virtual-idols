@@ -4,11 +4,11 @@
 Automatic: file format, size, length, black or blank pictures, frozen pictures, sound present, silence, clipping, loudness, near-duplicate
 videos, and the text-layout results of `studio.sh audit`. NOT automatic: whether pictures look right (faces, hands, clothes, crops), whether
 jokes work, whether timing feels natural. Those are listed as "needs a person" until someone writes them into studio/reviews.yaml."""
-import sys, json, re, subprocess, pathlib, io
+import os, sys, json, re, subprocess, pathlib
 from concurrent.futures import ThreadPoolExecutor
 import yaml
 from PIL import Image, ImageDraw, ImageFont, ImageStat
-ROOT = pathlib.Path(__file__).resolve().parents[2]; OUT = ROOT/'output/studio'; QA = OUT/'qa'
+ROOT = pathlib.Path(__file__).resolve().parents[2]; OUT = pathlib.Path(os.environ.get('STUDIO_OUT', ROOT/'output/studio')); QA = OUT/'qa'
 def sh(*a): return subprocess.run(['nice', '-n', '10', *map(str, a)], capture_output=True)
 def videos(ids):
     L = []
@@ -41,6 +41,12 @@ def check(e):
         pk = re.findall(r'Peak level dB: (-?[\d.]+|-?inf)', log); tp = re.findall(r'Peak:\s+(-?[\d.]+) dBFS', log); I = re.findall(r'I:\s+(-?[\d.]+) LUFS', log)
         if tp: F['true_peak_db'] = float(tp[-1]); (E if F['true_peak_db'] > 0.5 else W if F['true_peak_db'] > -0.3 else []).append(f"sound clips (true peak {F['true_peak_db']} dB)")
         if I: F['lufs'] = float(I[-1]); (W if not -20 <= F['lufs'] <= -9 else []).append(f"loudness {F['lufs']} LUFS")
+    # subtitle file of a spoken/written episode: present, in order, inside the video
+    if e['format'] != 'edit':
+        srt = v.parent/'captions.ko.srt'; q = [[int(h) * 3600 + int(m) * 60 + int(x) + int(y) / 1000 for h, m, x, y in re.findall(r'(\d+):(\d+):(\d+),(\d+)', l)] for l in srt.read_text().splitlines() if '-->' in l] if srt.exists() else []
+        if not q: E.append('no subtitle file')
+        elif any(len(c) != 2 or c[1] <= c[0] for c in q) or any(a[0] > b[0] for a, b in zip(q, q[1:])) or q[-1][1] > e['duration'] + 0.05: E.append('subtitle times are wrong')
+        F['subtitles'] = len(q)
     # pictures: contact sheet, blank frames, fingerprint
     D = F['seconds']; T = [0.05] + [D * (i + 0.5) / 11 for i in range(11)]; T = sorted(T + [min(D - 0.1, x + 0.5) for x in e.get('reveals', [])]); im = []
     raw = sh('ffmpeg', '-v', 'error', '-i', v, '-vf', 'fps=10,scale=216:384:flags=area', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-').stdout; n = len(raw) // (216 * 384 * 3)
@@ -72,5 +78,5 @@ def main():
     for r in R: f = r['facts']; md.append(f"| [{r['id']}](sheets/{r['id']}.jpg) | {f.get('seconds', '')} | {'x'.join(map(str, f.get('size', [])))} | {f.get('lufs', '')} | {f.get('true_peak_db', '')} | {'FAIL: ' + '; '.join(r['errors']) if r['errors'] else 'pass' + (' (' + '; '.join(r['warnings']) + ')' if r['warnings'] else '')} | {r['text']} | {r['person']} |")
     (QA/'report.md').write_text('\n'.join(md) + '\n')
     for r in R: print('FAIL' if r['errors'] else 'ok  ', r['id'], '; '.join(r['errors'] + ['(warning) ' + w for w in r['warnings']]))
-    print(f"{len(R) - len(bad)}/{len(R)} pass; report: {(QA/'report.md').relative_to(ROOT)}"); sys.exit(1 if bad else 0)
+    print(f"{len(R) - len(bad)}/{len(R)} pass; report: {QA/'report.md'}"); sys.exit(1 if bad else 0)
 main()

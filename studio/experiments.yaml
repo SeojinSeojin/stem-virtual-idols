@@ -1,0 +1,256 @@
+# Which video tested what. Add studio videos with: scripts/studio.sh report --publish <id> <youtube id>
+# hook, style and length are blank for videos made before this log existed.
+videos:
+  WDOmxNYT9l0:
+    format: full MV
+    title: 'How LLMs Learn: Next-Token Prediction, Fine-Tuning & RLHF | K-pop'
+    published: '2026-12-04'
+  LFWTM3pbRJg:
+    format: MV Short
+    title: Next-Token Prediction & LLM Pretraining | K-pop
+    published: '2026-12-05'
+  xRf7utC0ag4:
+    format: full MV
+    title: 'Gradient Descent: Learning Rate, SGD, Momentum & Adam | K-pop'
+    published: '2026-12-04'
+  Ei5WaXT2y64:
+    format: MV Short
+    title: 'Gradient Descent: Local Minima & Learning Rate | K-pop'
+    published: '2026-12-04'
+  ooyYGZw0lZU:
+    format: MV Short
+    title: 'RLHF & Reasoning: How LLMs Learn from Feedback | K-pop'
+    published: '2026-12-04'
+  613Ne5DM6k8:
+    format: full MV
+    title: 'Backpropagation: Neural Networks & the Chain Rule | K-pop'
+    published: '2026-12-05'
+  lQgo8HPg5wk:
+    format: MV Short
+    title: 'Backpropagation: Forward Pass & Gradients | K-pop'
+    published: '2026-12-06'
+  vJD-oTt_vOY:
+    format: MV Short
+    title: 'Machine Learning Optimizers: SGD, Momentum & Adam | K-pop'
+    published: '2026-12-07'
+  E-yPg4Am5i4:
+    format: full MV
+    title: 'Transformer Attention: Query, Key, Value & Softmax | K-pop'
+    published: '2026-12-05'
+  rjW_OC7lGT4:
+    format: full MV
+    title: 'Reinforcement Learning: Policy, Return & Bellman Equation | K-pop'
+    published: '2026-12-05'
+    characters: &id001
+    - seol
+    - bomi
+    - haeon
+    - yul
+  06lT1tffiaU:
+    format: full MV
+    title: 'Reinforcement Learning: Return & Bellman Equation | K-pop Duet'
+    published: '2026-12-06'
+    characters: &id002
+    - haeon
+    - yul
+  HMP6eD0dGgQ:
+    format: MV Short
+    title: 'Reinforcement Learning: Exploration vs. Exploitation | K-pop'
+    published: '2026-12-05'
+    characters: *id001
+  pgUYm-JosdY:
+    format: MV Short
+    title: 'Reinforcement Learning: Bellman Equation & Return | K-pop Duet'
+    published: '2026-12-06'
+    characters: *id002
+  aKO610envyI:
+    format: MV Short
+    title: 'Reinforcement Learning: Bellman Equation & Epsilon-Greedy | K-pop'
+    published: '2026-12-08'
+    characters: *id001
+  UKKlJ8cViHY:
+    format: MV Short
+    title: 'Reinforcement Learning: State, Action & Policy | K-pop Duet'
+    published: '2026-12-09'
+    characters: *id002
+  MGuqmPimu60:
+    format: full MV
+    title: 'Quantum Superposition: Qubits, Measurement & Interference | K-pop'
+    published: '2026-12-09'
+  a9psmdR4KvI:
+    format: MV Short
+    title: Quantum Superposition with BOMI | K-pop Shorts
+    published: '2026-12-09'
+  1Gtr4-ITb8E:
+    format: full MV
+    title: STEM POP – PRISM | Official Debut Teaser (4K)
+    published: ''
+    characters: &id003
+    - seol
+    - bomi
+    - haeon
+    - yul
+  IHR5Zxc8XO0:
+    format: MV Short
+    title: STEM POP – PRISM | Official Debut Teaser (Vertical 4K)
+    published: ''
+    characters: *id003
+  OzfLQWDBtzU:
+    format: full MV
+    title: Ideal Gas Law PV = nRT Song | Boyle's, Charles's & Avogadro's Laws in 1
+      Minute
+    published: '2026-12-16'
+    characters: &id004
+    - haeon
+    - yul
+  yQVavUS1PGU:
+    format: MV Short
+    title: 'Ideal Gas Law PV = nRT in 1 Minute | Boyle''s, Charles''s & Avogadro''s
+      Laws #Shorts'
+    published: '2026-12-17'
+    characters: *id004
+  ais8zySrN1k:
+    format: MV Short
+    title: 'PV = nRT in 13 Seconds | What P, V, n, R, T Mean + Boyle''s & Charles''s
+      Laws #Shorts'
+    published: '2026-12-17'
+    characters: *id004
+  Ond7_s3ogIU:
+    format: MV Short
+    title: 'ΔU = Q − W Rap | First Law of Thermodynamics: Isothermal, Isochoric, Adiabatic
+      #Shorts'
+    published: '2026-12-17'
+    characters: *id004
+  QwgAmi43Zis:
+    format: MV Short
+    title: 'Boyle Multiplies, Charles Divides | PV = nRT Memory Trick in 15 Seconds
+      #Shorts'
+    published: '2026-12-17'
+    characters: *id004
+  I-AlhgcIiws:
+    format: full MV
+    title: 'Trigonometry Song: sin, cos, tan, Special Angles & sin²θ + cos²θ = 1 |
+      K-pop'
+    published: '2026-12-17'
+    characters: &id005
+    - seol
+    - bomi
+  rpfRlESwgcU:
+    format: MV Short
+    title: 'Trig Song: sin, cos, tan in 37 Seconds | Special Angles & sin²θ + cos²θ
+      = 1 #Shorts'
+    published: '2026-12-17'
+    characters: *id005
+  gwRTXAbSZng:
+    format: MV Short
+    title: 'sin, cos, tan Definitions + 30° 45° 60° Values | Trig Song #Shorts'
+    published: '2026-12-17'
+    characters: *id005
+  f6Fca9SnBm8:
+    format: MV Short
+    title: 'Special Angles 30° 45° 60°: sin, cos, tan Values & sin²θ + cos²θ = 1 #Shorts'
+    published: '2026-12-17'
+    characters: *id005
+  kqHgYFWDU4k:
+    format: MV Short
+    title: 'tan = sin/cos, sin²θ + cos²θ = 1, sin Up & cos Down | Trig Song #Shorts'
+    published: '2026-12-17'
+    characters: *id005
+  JdFZnWpH10g:
+    format: full MV
+    title: 'Derivative Song: Average to Instantaneous Rate of Change, Secant to Tangent
+      | K-pop'
+    published: '2026-12-17'
+    characters: &id006
+    - seol
+    - bomi
+  dq_Uixlmq_0:
+    format: MV Short
+    title: 'When Two Points Close In, the Tangent Slope Appears | Derivative Song
+      #Shorts'
+    published: '2026-12-17'
+    characters: *id006
+  WBtwNk2PRuk:
+    format: MV Short
+    title: 'Average Rate of Change → Derivative: Δy/Δx as Δx → 0 | Derivative Song
+      #Shorts'
+    published: '2026-12-17'
+    characters: *id006
+  47VPktAcZGw:
+    format: MV Short
+    title: 'Secant to Tangent: the Slope at One Instant | Derivative Song #Shorts'
+    published: '2026-12-17'
+    characters: *id006
+  Onn5kO5Esi8:
+    format: MV Short
+    title: 'Derivatives in One Song: Rate of Change, Power, Product & Chain Rules
+      | K-pop #Shorts'
+    published: '2026-12-17'
+    characters: *id006
+  FPIZ2TC_tJs:
+    format: full MV
+    title: Git & GitHub in 43 Seconds | COMMIT TO YOU · STEM POP Official MV (4K)
+    published: '2026-12-18'
+    characters: &id007
+    - seol
+    - bomi
+    - haeon
+    - yul
+  P62meZqIrZ4:
+    format: MV Short
+    title: 'Git & GitHub Song | COMMIT TO YOU · Full Vertical MV #Shorts'
+    published: '2026-12-18'
+    characters: *id007
+  9CN_bB1TFHw:
+    format: MV Short
+    title: 'Git Basics in 13 Seconds | Clone, Branch, Add & Commit · 1/3 #Shorts'
+    published: '2026-12-18'
+    characters: *id007
+  PGvwyerBRJs:
+    format: MV Short
+    title: 'Git Collaboration | Pull Requests, Merge & Rebase · 2/3 #Shorts'
+    published: '2026-12-18'
+    characters: *id007
+  DHFlo9vFPso:
+    format: MV Short
+    title: 'GitHub Actions, Git Worktree & Revert | COMMIT TO YOU · 3/3 #Shorts'
+    published: '2026-12-18'
+    characters: *id007
+  c8JG4eEmuVE:
+    format: 3D quiz
+    title: 'One Elevator Photo Is Fake. Can You Spot It? | Logic Quiz #Shorts'
+    published: '2026-12-27'
+  JR3QzdUKMR8:
+    format: 3D quiz
+    title: 'Two Cameras, One Wrong Clock. Who Came First? | Logic Quiz #Shorts'
+    published: '2026-12-27'
+  Rmny8Q5TFvM:
+    format: 3D quiz
+    title: 'One Step Got Faster. When Will the Robots Finish? | Logic Quiz #Shorts'
+    published: '2026-12-27'
+  uLGGDVBynRU:
+    format: 3D quiz
+    title: '엘리베이터 사진 중 하나는 가짜! 찾을 수 있나요? | 논리 퀴즈 #Shorts'
+    published: '2026-12-27'
+  Y3-QFPm2mUE:
+    format: 3D quiz
+    title: '카메라 두 대, 틀린 시계 하나. 누가 먼저 왔을까? | 추리 퀴즈 #Shorts'
+    published: '2026-12-27'
+  koj7DH1lu30:
+    format: 3D quiz
+    title: '한 단계가 빨라졌다! 로봇들은 몇 분 만에 끝낼까? | 논리 퀴즈 #Shorts'
+    published: '2026-12-27'
+  P7ulgmBrJkY:
+    format: full MV
+    title: 'Reinforcement Learning Song: Q-Values, Bellman Equation & ε-Greedy | BEYOND
+      THE MAZE (4K)'
+    published: '2026-12-28'
+    characters: &id008
+    - haeon
+    - yul
+  a-_GVDaCGKU:
+    format: MV Short
+    title: 'Reinforcement Learning in 47 Seconds: Bellman Equation, Q-Values & ε-Greedy
+      | K-pop #Shorts'
+    published: '2026-12-28'
+    characters: *id008

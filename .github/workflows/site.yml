@@ -1,0 +1,24 @@
+# Publishes site/public to GitHub Pages. Runs only when someone starts it by hand, and needs Settings > Pages > Source: GitHub Actions.
+name: STEM POP website
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: stem-pop-site
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site/public
+      - id: deploy
+        uses: actions/deploy-pages@v4
