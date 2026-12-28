@@ -114,18 +114,18 @@ shot(C1, C2, cam("yul:face", -20, 2, 0.80, 29, to={"az": -10, "dist": 0.72}), pc
 shot(C2, C3, cam("haeon:chest", pos=[-3.9, 1.62, 0.42], fov=36, offset=[0, 0.18, 0], to={"pos": [-4.75, 1.6, 0.42]}), pc("haeon:chest", pos=[-3.9, 1.62, 0.3], fov=50, offset=[0, 0.12, 0], to={"pos": [-4.75, 1.58, 0.3]}), see=["haeon"], autoCut=True, key=0.45)
 
 # ================= RL-02 · the familiar route: +3 from YUL's hand; the far light =================
-C4, C5, C6 = B(4.95), B(5.75), B(6.97)
+C4, C5, C6 = B(4.505), B(5.75), B(6.97)
 mood(C3, "gold")
 ev("path", C3, C5, pts=via("S0", "A"), color="gold", grow=0.01, a=0.7, **{"in": 0.01})
 walk("haeon", C3, 3.95, [on(TA, -0.3), TA], cut=True, headTo=[[0, "prop:r3a"]], face="soft")
 mv("haeon", 3.95, C5, "react", headTo=[[0, "prop:r3a"], [0.75, "yul"]], face=[[0, "curious"], [0.35, "amazed"], [0.9, "warm"]])
 mv("haeon", C5, C6, "react", yaw=N, headTo=[7.0, 3.4, -16.0], face=[[0, "curious"], [0.5, "amazed"]])
-put("yul", C3, on(TA, GAP), W_, C4, headTo=[[0, "haeon"]], face="playful"); mv("yul", C4, C6, "react", headTo="haeon", face="cool")
+put("yul", C3, on(TA, GAP), W_, C4, headTo=[[0, "haeon"]], face="playful"); mv("yul", C4, C5, "react", headTo="cam", headW=1.0, face=[[0, "cool"], [0.6, "playful"]]); mv("yul", C5, C6, "react", headTo="haeon", face="cool")
 crystal("r3a", 3, C3, C6, "yul:R", labelOff=[[r(C4), r(C5)]])
 handoff("r3a", "yul:R", "haeon:R", [TA[0] + GAP / 2, HY, 0.0], 3.1, 4.12, 4.36, 4.95)
 hud("term", C3 + 0.1, C4, en="KNOWN ROUTE", ko="아는 길: 바로 받는 보상", place="tl", color="#ffd27a")
 shot(C3, C4, cam([TA[0] + GAP / 2 - 0.2, 1.27, 0], 14, 5, 2.25, 31, to={"dist": 1.75, "az": 6}), pc([TA[0] + GAP / 2, 1.3, 0], 2.75, 50, az=12, el=5, to={"dist": 2.45}), sub="bc", see=["haeon", "yul"], autoCut=True)
-shot(C4, C5, cam("yul:face", -48, 2, 0.80, 29, to={"az": -42}), pc("yul:face", 0.86, 35, az=-48, el=2, to={"az": -42}), see=["yul"], autoCut=True)   # YUL sings this line
+shot(C4, C5, cam("yul:head", -12, 1, 0.62, 18, offset=[0, -0.012, 0], to={"fov": 12, "az": -18}), pc("yul:head", 0.66, 24, az=-12, el=1, offset=[0, -0.018, 0], sx=-0.002, to={"fov": 22, "az": -18}), see=["yul"], autoCut=True, sub="bc")   # extreme close-up on YUL's eyes (owner)
 shot(C5, C6, cam([6.4, 1.75, -0.4], pos=[5.9, 2.3, 2.6], fov=38, to={"pos": [6.4, 6.6, 4.6], "target": [6.4, 1.6, -12.0]}), pc([6.4, 1.75, -0.4], pos=[5.6, 2.3, 2.6], fov=52, to={"pos": [5.4, 7.2, 4.8], "target": [6.4, 1.6, -11.0]}), see=["haeon"], autoCut=True, sub="bl")
 ev("door", C5 - 0.5, C5 - 0.4, id="golden", open=0.55); ev("ghost", C5, C6, at=[6.4, 3.9, -13.6], scale=9.0, op=0.8, label="?")
 ev("door", C6, C6 + 0.001, id="golden", open=0)
@@ -151,12 +151,12 @@ shot(D3, D4, cam([DC[0], 1.28, WALL + 0.9], pos=[DC[0] + 0.5, 1.6, -1.35], fov=3
 # ================= RL-04 · duet on the terrace =================
 E1, E2 = B(11.86), B(13.47)
 mood(D4, "stage"); flashes.append({"t": r(D4), "dur": 0.3, "amt": 0.35, "color": "#cdd8ff"})
-for who, u, mir in (("haeon", -0.5, False), ("yul", 0.5, True)):
-    put(who, D4, ter(u), FY, E1, "rlreturn8", mirror=mir, ground="sw", headTo=[[0, "cam"]], headW=0.5, face=[[0, "cool" if who == "yul" else "bright"], [1.0, "excited"]])
-    mv(who, E1, E2, "rlreturn8", mirror=mir, phase=4, ground="sw", headTo=[[0, "cam"]], headW=0.5, face=[[0, "determined"], [0.8, "bright" if who == "haeon" else "playful"]])
+for who, u in (("haeon", -0.5), ("yul", 0.9)):
+    # recorded dance (tools/mocap, songs/<id>/motion): in unison, speed and start fitted to the beats
+    put(who, D4, ter(u), FY, E2, "react", ground="sw", clip="dance", clip0=0.26, rate=1.08, face=[[0, "cool" if who == "yul" else "bright"], [1.2, "excited"], [2.4, "playful" if who == "yul" else "bright"]])
 ev("pulse", E1, E2 + 0.4, at=TC, v=17)
-shot(D4, E1, cam(terc(0, 1.3), FA - 10, 3, 2.35, 32, to={"az": FA + 6, "dist": 2.1}), pc(terc(0, 1.2), 3.3, 48, az=FA - 6, el=4, to={"dist": 3.0}), sub="bc")
-shot(E1, E2, cam(terc(0, 1.05), FA + 4, 11, 3.4, 38, to={"dist": 6.2, "el": 21, "az": FA - 6}), pc(terc(0, 1.05), 3.6, 56, az=FA, el=12, to={"dist": 6.0, "el": 24}), sub="bc")
+shot(D4, E1, cam(terc(-0.05, 1.0), FA - 12, 4, 3.5, 34, to={"az": FA + 4, "dist": 3.3, "target": terc(0.25, 0.98)}), pc(terc(-0.2, 0.98), 4.9, 46, az=FA + 28, el=5, to={"dist": 4.7, "az": FA + 20, "target": terc(0.08, 0.98)}), sub="bc")
+shot(E1, E2, cam(terc(0.3, 0.95), FA + 6, 9, 3.6, 38, to={"dist": 4.6, "el": 15, "az": FA - 6, "target": terc(0.15, 0.95)}), pc(terc(0.22, 0.95), 4.9, 50, az=FA + 14, el=8, to={"dist": 5.3, "el": 15, "az": FA + 2, "target": terc(0.45, 0.95)}), sub="bc")
 
 # ================= RL-05 · state, action =================
 G1, G2 = B(14.3), B(15.53)
@@ -203,13 +203,13 @@ shot(I2, J1, cam(terc(0.5, 1.27), FA + 6, 4, 2.6, 32, to={"az": FA - 3}), pc(ter
 # ================= RL-09 · discount =================
 K1 = B(23.1)
 mood(J1, "deep"); away("yul", J1, K1)
-put("haeon", J1, on(S2, -0.62, -0.25), 0.35, K1, "point", target=[S2[0] + 0.75, 1.15, S2[1] - 1.6], headTo=[[0, [S2[0] + 0.6, 1.3, S2[1] - 1.2]], [0.75, [S2[0] + 0.6, 1.3, S2[1] - 4.5]], [1.6, "cam"]], face=[[0, "curious"], [0.8, "thoughtful"], [1.6, "warm"]])
+put("haeon", J1, on(S2, -0.52, -0.25), 0.3, K1, "react", handsOn={"R": "lips", "L": "across"}, headTo=[[0, [S2[0] + 0.7, 1.75, S2[1] + 0.6]], [0.95, [S2[0] + 0.4, 0.9, S2[1] + 0.9]], [1.75, [S2[0] + 0.7, 1.75, S2[1] + 0.6]]], face="ponder")   # the pondering look of the speed quiz (owner)
 g_ = MZ["gamma"]
 for k in range(4):
     v = 10 * g_ ** k                                # label text is produced by the same expression as mazemath.discountRow
-    ev("ghost", J1 + (0.05 if k == 0 else 0.45 + 0.32 * k), K1, at=[r(S2[0] + (0.56, 0.6, 0.42, 0.14)[k]), 1.26, r(S2[1] - 0.15 - 1.05 * k)], scale=r(1.7 * g_ ** k), lab=r(1 + 0.42 * k), op=r(0.95 * 0.86 ** k), label=f"{v:.2f}".rstrip("0").rstrip("."))
+    ev("ghost", J1 + (0.05 if k == 0 else 0.45 + 0.32 * k), K1, at=[r(S2[0] + (0.3, 0.32, 0.26, -0.02)[k]), 1.26, r(S2[1] - 0.6 - 0.95 * k)], scale=r(1.7 * g_ ** k), lab=r(1 + 0.42 * k), op=r(0.95 * 0.86 ** k), label=f"{v:.2f}".rstrip("0").rstrip("."))
 hud("gamma", J1 + 0.1, K1, place="tr")
-shot(J1, K1, cam([S2[0] + 0.12, 1.32, S2[1] - 1.0], pos=[S2[0] - 0.05, 1.72, S2[1] + 1.26], fov=44, to={"pos": [S2[0] + 0.1, 1.68, S2[1] + 1.2]}), pc([S2[0] - 0.02, 1.36, S2[1] - 1.0], pos=[S2[0] + 0.0, 1.78, S2[1] + 2.5], fov=52, to={"pos": [S2[0] + 0.05, 1.74, S2[1] + 2.3]}), sub="bl", see=["haeon"], autoCut=True)
+shot(J1, K1, cam([S2[0] - 0.08, 1.34, S2[1] - 1.0], pos=[S2[0] - 0.24, 1.6, S2[1] + 0.92], fov=42, to={"pos": [S2[0] - 0.26, 1.58, S2[1] + 0.8]}), pc([S2[0] - 0.14, 1.3, S2[1] - 1.0], pos=[S2[0] - 0.33, 1.72, S2[1] + 1.3], fov=57, to={"pos": [S2[0] - 0.33, 1.7, S2[1] + 1.18]}), sub="bl", see=["haeon"], autoCut=True)
 
 # ================= RL-10 · V(s)   RL-11 · Q(s,a) (matched camera) =================
 L1, L2, L3 = B(24.93), B(25.75), B(26.6)
@@ -313,7 +313,7 @@ ev("path", Q3, R1, pts=[[0, 6.4]] + best, color="gold", grow=0.5, w=0.8, a=1.5);
 shot(Q3, R1, cam([1.6, 0, -5.8], pos=[2.0, 21.0, 9.0], fov=42, to={"pos": [3.4, 24.0, 2.5], "target": [2.6, 0, -7.0]}, shake=0.0), pc([2.2, 0, -6.0], pos=[2.6, 26.0, 9.0], fov=52, to={"pos": [3.2, 28.0, 2.5], "target": [2.6, 0, -6.6]}, shake=0.0), sub="bl")
 
 # ================= RL-17 · the sanctuary =================
-U1, U2, U3, U4 = B(43.7), B(45.0), B(45.37), B(46.4)
+U1, U2, U3, U4 = B(43.7), B(45.37), B(45.79), B(46.4)
 mood(R1, "sanct")
 YP = [TBx, TBz - GAP]
 walk("haeon", R1, U1 + 0.1, [[TBx, TBz + 0.42], [TBx, TBz]], cut=True, headTo=[[0, "yul"]], face=[[0, "amazed"]])
@@ -323,7 +323,9 @@ crystal("goal", 10, R1, U4, "yul:R", 1.3, labelOff=[[r(U2), r(U4)]]); handoff("g
 ev("state", 44.3, U4, s="TB", color="gold"); ev("path", R1, U2, pts=best, color="gold", grow=0.01, w=0.45, a=0.9, **{"in": 0.01})
 hud("term", 44.35, U2 - 0.03, en="+10", ko="늦게 온 보상", place="tl")
 shot(R1, U1, cam([TBx, 1.32, TBz - 0.35], pos=[TBx + 2.1, 1.75, TBz + 1.6], fov=38, to={"pos": [TBx + 2.0, 1.68, TBz + 0.9]}), pc([TBx, 1.3, TBz - 0.4], pos=[TBx + 1.7, 1.85, TBz + 1.7], fov=52, to={"pos": [TBx + 1.7, 1.7, TBz + 1.1]}), sub="bl", see=["haeon", "yul"], autoCut=True)
-shot(U1, U2, cam([TBx, HY + 0.02, TBz - GAP / 2], 78, 6, 1.12, 31, to={"target": [TBx, 1.42, TBz - GAP / 2], "dist": 1.75, "el": 3, "az": 84}), pc([TBx, HY + 0.04, TBz - GAP / 2], 1.55, 46, az=78, el=7, to={"target": [TBx, 1.3, TBz - GAP / 2], "dist": 2.55, "el": 3, "az": 84}), sub="bc")
+# the reward turns the school uniform into the coat: a gold ring climbs from the shoes to the collar right after the transfer
+MORPH = {"who": "haeon", "from": "academy", "to": "v2_soft_a", "shot0": r(U1), "end": r(U2), "t0": 44.56, "t1": 45.16, "y0": 0.0, "y1": 1.5}
+shot(U1, U2, cam([TBx, HY + 0.02, TBz - GAP / 2], 78, 6, 1.35, 31, to={"target": [TBx, 1.13, TBz - 0.3], "dist": 3.1, "el": 4, "az": 116}), pc([TBx, HY + 0.04, TBz - GAP / 2], 1.55, 46, az=78, el=7, to={"target": [TBx, 0.95, TBz - 0.2], "dist": 3.1, "el": 4, "az": 124}), sub="bc")
 put("haeon", U2, [TBx, TBz], 0.0, U4, headTo=[[0, "prop:goal"], [0.3, "cam"]], face=[[0, "amazed"], [0.4, "bright"]])
 put("yul", U2, YP, 0.0, U4, headTo=[[0, "haeon"], [0.3, "cam"]], face=[[0, "warm"], [0.75, "playful"]])
 shot(U2, U3, cam("haeon:face", 12, 2, 0.80, 29, offset=[0, -0.05, 0], to={"az": 4, "dist": 0.70}), pc("haeon:face", 0.86, 37, az=10, el=2, offset=[0, -0.06, 0], to={"dist": 0.78}), sub="bl")
@@ -347,7 +349,8 @@ for w in CHO:
     for a, b in zip(CHO[w], CHO[w][1:]): assert abs(a["t1"] - b["t0"]) < 0.002, (w, a["t0"], a["t1"], b["t0"], b["move"])
 for lst in (land, port):
     for a, b in zip(lst, lst[1:]): assert abs(a["t1"] - b["t0"]) < 0.002, (a["t1"], b["t0"])
+CLIPS = {"dance": {"haeon": f"songs/{SONG.name}/motion/dance_haeon_academy.json", "yul": f"songs/{SONG.name}/motion/dance_yul_v2_soft_b.json"}}
 sb = {"song": SONG.name, "world": "maze", "motionFx": False, "aim": True, "strictCam": True, "maze": MZ, "titleText": {"en": "BEYOND THE MAZE", "ko": "강화학습"}, "start": {w: {"pos": CHO[w][0]["at"], "yaw": CHO[w][0]["yaw"]} for w in CHO},
-      "choreo": CHO, "shots": land, "shotsPortrait": port, "moods": moods, "singers": singers, "swev": swev, "overlays": overlays, "props": props, "contacts": contacts, "flashes": flashes, "spectacle": [], "science": [], "inserts": [], "tags": [], "holos": []}
+      "choreo": CHO, "shots": land, "shotsPortrait": port, "moods": moods, "singers": singers, "swev": swev, "overlays": overlays, "clips": CLIPS, "morph": MORPH, "props": props, "contacts": contacts, "flashes": flashes, "spectacle": [], "science": [], "inserts": [], "tags": [], "holos": []}
 (SONG / "storyboard.json").write_text(json.dumps(sb, ensure_ascii=False, indent=1))
 print(f"{len(land)} shots, {len(swev)} events, {len(contacts)} contacts")

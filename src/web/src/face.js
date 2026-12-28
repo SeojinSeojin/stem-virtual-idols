@@ -37,6 +37,7 @@ export const FACES = {
   relieved: { brwSad: 0.25, eyeJoy: 0.42, mthFun: 0.55, tilt: [0.03, 0, 0.06] },
   amazed: { brwUp: 0.7, eyeWide: 0.5, mthJoy: 0.25, mthO: 0.15, sparkle: 0.8, tilt: [-0.06, 0, 0] },
   aha: { brwUp: 0.6, eyeWide: 0.42, mthJoy: 0.45, sparkle: 0.7 },
+  ponder: { brwSad: 0.374, brwAngry: 0.1, mthDown: 0.14, eyeJoy: 0.05, mthU: 0.14 },   // HAEON's pondering face from the Quiz Lab speed quiz
   worried: { brwSad: 0.6, eyeSad: 0.25, mthSad: 0.25 },
   pout: { brwSad: 0.38, brwAngry: 0.1, mthU: 0.35, tilt: [0.02, 0, -0.08] },   // cute "hmph" after a stumble
   bright: { brwJoy: 0.35, eyeWide: 0.12, mthFun: 0.55, sparkle: 1.0, tilt: [0, 0, 0.14] }, // ending fairy: bright eyes, no wink

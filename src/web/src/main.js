@@ -24,6 +24,10 @@ import { Interact } from './interact.js';
 import { drawOverlays } from './hud_maze.js';
 import { recolorOutfit } from './recolor.js';
 import { aimHead } from './aim.js';
+import { MotionClip } from './motionclip.js';
+import { hideCoveredSkin } from './coveredSkin.js';
+import { measureMarks } from './handmarks.js';
+import { Morph } from './morph.js';
 Object.assign(PANELS, ATTN_PANELS, SONG_PANELS);
 
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
@@ -178,6 +182,9 @@ async function init(cfg) {
       S.wardrobe[id][o] = idol;
     }
   }
+  for (const [id, segs] of Object.entries(S.sb.choreo)) if (segs.some((q) => q.handsOn)) Object.values(S.wardrobe[id] || {}).forEach((i) => measureMarks(i));
+  await loadClips();
+  if (S.sb.morph) S.morph = new Morph(S.scene, S.sb.morph, S.wardrobe[S.sb.morph.who], S.renderer);
   dressAt(0);
   S.holos = {};
   for (const h of S.sb.holos || []) {
@@ -375,11 +382,32 @@ function placeRoots(t) {
     idol.root.position.set(l.root[0], l.rootY || 0, l.root[1]); idol.root.rotation.set(0, l.yaw, 0); idol.root.updateMatrixWorld(true);
   }
 }
+// recorded motion (tools/mocap): segment {clip, clip0, rate}; the face, lip sync and eyes stay ours
+function playClip(id, idol, cs, pose, t, dt) {
+  if (idol._clipSeg !== cs) { idol._clipSeg = cs; idol._forceReset = true; }
+  const c = S.clips[cs.clip][id], m = c.sample((cs.clip0 || 0) + (t - cs.t0) * (cs.rate || 1));
+  m.expr = pose.expr; m.look = pose.look;
+  idol.applyMotion(m, dt, { x: pose.root[0], y: pose.rootY || 0, z: pose.root[1], yaw: pose.yaw });
+  idol._lastRoot = [1e6, 1e6]; // the next authored segment starts on a cut: its springs settle again
+}
+async function loadClips() {
+  S.clips = {};
+  for (const [name, files] of Object.entries(S.sb.clips || {})) for (const [id, file] of Object.entries(files)) {
+    const c = await MotionClip.load(`/${file}`); if (!c.passed) throw new Error(`clip ${file} did not pass the motion gate`);
+    for (const s of S.sb.choreo[id].filter((q) => q.clip === name)) {
+      const e = S.wardrobePlan.filter((w) => w.t <= s.t0 + 1e-6).pop(), idol = S.wardrobe[id][outfitOf(e, id, S.wardrobe[id] && Object.values(S.wardrobe[id])[0].character)];
+      if (S.castAll.members[idol.character].outfits[idol.outfit] !== c.data.vrm) throw new Error(`clip ${file} was solved for ${c.data.vrm}, not for ${idol.character}/${idol.outfit}`);
+      if ((s.clip0 || 0) + (s.t1 - s.t0) * (s.rate || 1) > c.duration + 0.04) throw new Error(`clip ${file} is too short for ${s.t0}s`);
+      if (!idol.skinCut) { hideCoveredSkin(idol.vrm); idol.skinCut = true; }
+    }
+    (S.clips[name] = S.clips[name] || {})[id] = c;
+  }
+}
 function poseAll(t, dt) {
   const cue = cueAt(t);
   const sing = singers(t, cue);
   const ctx = { E: energy(t), portrait: S.layout === 'portrait' };
-  for (const [id, idol] of Object.entries(S.idols)) {
+  const poseOne = (id, idol, cast) => {
     const pose = idol.choreo.pose(t, ctx);
     const blink = idol.blinkAt(t);
     if (S.cfg.faceOverride && S.cfg.faceOverride[id] !== undefined) { // QA: --face '{"hana":"shy"}'
@@ -393,11 +421,22 @@ function poseAll(t, dt) {
     if (cs.lookAt) { idol._lookObj = idol._lookObj || new THREE.Object3D(); idol._lookObj.position.set(...cs.lookAt); idol._lookObj.updateMatrixWorld(); pose.look = idol._lookObj; }
     const shot = at(S.sb.shots, t);
     if (shot && shot.lookAway && shot.lookAway.includes(id)) pose.look = null;
+    if (cs.clip) return playClip(id, idol, cs, pose, t, dt);
+    idol._clipSeg = null;
+    if (cs.handsOn) pose.handsOn = cs.handsOn;
     if (S.sb.aim) aimHead(S, idol, id, pose, t);
-    if (S.interact) S.interact.pose(id, pose, t, S.idols);
+    if (S.interact) S.interact.pose(id, pose, t, cast);
     const prevSh = idol.qaShoulder || 0;
     idol.apply(pose, dt);
     if ((idol.qaShoulder || 0) > prevSh) (S.qa.shoulderTimes = S.qa.shoulderTimes || []).push([+t.toFixed(2), id, idol.choreo.segs[idol.choreo.segAt(t)].move]);
+  };
+  for (const [id, idol] of Object.entries(S.idols)) poseOne(id, idol, S.idols);
+  if (S.morph) { // outfit transformation: the next outfit plays the same pose while the ring passes
+    const d = S.morph.d, on = S.morph.active(t), G = S.morph.B, A = S.idols[d.who];
+    if (on !== S.morph.on) { S.morph.on = on; S.idolMeshes = null; if (on) G._forceReset = true; }
+    if (on) { G.root.visible = true; G.root.position.copy(A.root.position); G.root.rotation.copy(A.root.rotation); G.root.updateMatrixWorld(true); poseOne(d.who, G, { ...S.idols, [d.who]: G }); }
+    else if (A !== G) G.root.visible = false;
+    S.morph.update(t, { x: A.root.position.x, y: A.root.position.y, z: A.root.position.z, yaw: A.root.rotation.y });
   }
   const ob = at(S.sb.orbs || [], t);
   S.orb.visible = !!ob;
@@ -634,9 +673,9 @@ function composite(t, info) {
 
 function renderSelective(info) {
   // 1) bloom-only pass with performers painted black
-  if (!S.idolMeshes) { S.idolMeshes = []; Object.values(S.idols).forEach((i) => i.vrm.scene.traverse((o) => { if (o.isMesh) S.idolMeshes.push(o); })); }
+  if (!S.idolMeshes) { S.idolMeshes = []; Object.values(S.idols).concat(S.morph && S.morph.on ? [S.morph.B] : []).forEach((i) => i.vrm.scene.traverse((o) => { if (o.isMesh) S.idolMeshes.push(o); })); }
   const saved = S.idolMeshes.map((m) => m.material);
-  S.idolMeshes.forEach((m) => { m.material = Array.isArray(m.material) ? m.material.map(() => S.darkMat) : S.darkMat; });
+  S.idolMeshes.forEach((m) => { m.material = Array.isArray(m.material) ? m.material.map(darkOf) : darkOf(m.material); });
   S.bloomComposer.render();
   if (S.perfMask) { // white where a performer is visible; hair cards keep their texture alpha cut-out
     const r = S.renderer, bg = S.scene.background, fog = S.scene.fog, cc = r.getClearColor(new THREE.Color()), ca = r.getClearAlpha();
@@ -660,6 +699,14 @@ function renderSelective(info) {
   S.composer.render();
 }
 
+// black stand-in for the bloom pass; clothes hidden by an outfit transformation must not darken what is behind them
+function darkOf(m) {
+  if (m.visible && !m.clippingPlanes) return S.darkMat;
+  let d = DARKS.get(m); if (!d) { d = S.darkMat.clone(); DARKS.set(m, d); }
+  d.visible = m.visible; d.clippingPlanes = m.clippingPlanes; return d;
+}
+const DARKS = new WeakMap();
+
 // white mask material per performer material: skinned/morphed like the original, cut out by its map alpha
 const MASKS = new WeakMap();
 function maskMat(m) {
@@ -669,6 +716,7 @@ function maskMat(m) {
     w.onBeforeCompile = (sh) => { sh.fragmentShader = sh.fragmentShader.replace('#include <opaque_fragment>', 'gl_FragColor = vec4(1.0);'); };
     MASKS.set(m, w);
   }
+  w.clippingPlanes = m.clippingPlanes; w.visible = m.visible;
   return w;
 }
 

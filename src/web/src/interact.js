@@ -64,7 +64,7 @@ function makeDie(env) {
 }
 
 // anatomical frame of a hand: F along the fingers, N out of the palm, T toward the thumb
-function handQ(idol, side, F, N) { // world rotation of the hand bone for given world F and N
+export function handQ(idol, side, F, N) { // world rotation of the hand bone for given world F and N
   const S = side === 'L' ? 'left' : 'right';
   const f0 = idol.b(S + 'MiddleProximal').position.clone().normalize(), n0 = V(0, -1, 0); n0.sub(f0.clone().multiplyScalar(n0.dot(f0))).normalize();
   const f = F.clone().normalize(), n = N.clone().sub(f.clone().multiplyScalar(N.dot(f))).normalize();

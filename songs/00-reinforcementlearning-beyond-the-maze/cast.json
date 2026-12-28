@@ -5,7 +5,7 @@
  "center": "haeon",
  "voice_analysis": "Not used for casting (one lead vocal on the recording). Lines are shared by the story: see storyboard singers.",
  "parts": {"default": ["haeon", "yul"]},
- "wardrobe": {"default": {"haeon": "v2_soft_a", "yul": "v2_soft_b"}, "changes": []},
+ "wardrobe": {"note": "HAEON explores in the school uniform; the +10 reward turns it into the coat (storyboard \"morph\"), worn from the next cut on.", "default": {"haeon": "academy", "yul": "v2_soft_b"}, "changes": [{"t": 45.357, "outfit": {"haeon": "v2_soft_a", "yul": "v2_soft_b"}}]},
  "recolor": {
   "note": "Load-time colourway only (src/web/src/recolor.js); the approved VRMs are unchanged. HAEON's trench coat becomes moonlit ivory with midnight-navy trousers (Moonlight Explorer).",
   "haeon/v2_soft_a": [

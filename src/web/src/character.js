@@ -1,5 +1,7 @@
 // Idol character: VRM loading, grounded procedural choreography (foot plan + 2-bone IK),
 // semantic move library, expressions (blink / singing mouth / mood) and look-at.
+import { handsOnMarks } from './handmarks.js';
+import { handQ } from './interact.js';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { VRMLoaderPlugin, VRMUtils } from '@pixiv/three-vrm';
@@ -288,6 +290,7 @@ export class Idol {
     this.setBoneEuler('leftShoulder', [0, 0, 0]);
     this.setBoneEuler('rightShoulder', [0, 0, 0]);
     r.updateMatrixWorld(true);
+    if (pose.handsOn) { pose.hand = { ...(pose.hand || {}) }; handsOnMarks(this, pose, handQ); } // opt-in: hands resting on the own body
     // arms IK (targets relative to current shoulder position in char-local axes)
     for (const side of ['L', 'R']) {
       const S = side === 'L' ? 'left' : 'right';
@@ -396,7 +399,10 @@ export class Idol {
     const em = this.vrm.expressionManager;
     if (em) for (const k of Object.keys(em.expressionMap || {})) em.setValue(k, 0);
     if (this.vrm.lookAt) this.vrm.lookAt.target = m.look || null;
-    if (jumped && this.vrm.springBoneManager) { this.vrm.scene.updateMatrixWorld(true); this.vrm.springBoneManager.reset(); }
+    if (jumped && this.vrm.springBoneManager) {
+      this.vrm.humanoid.update(); this.vrm.scene.updateMatrixWorld(true); this.vrm.springBoneManager.reset();
+      if (this.settle) for (let i = 0; i < 60; i++) this.vrm.springBoneManager.update(1 / 30); // hair and coat already hang on the first frame
+    }
     this.vrm.update(dt);
     applySkirtSeat(this.skirtSeat);
     this.face.update(m.expr, swapped ? 1 : dt);
