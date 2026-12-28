@@ -1,0 +1,17 @@
+{
+ "_comment": "Joint limits (degrees) and gate thresholds shared by repair.py and validate.py. Arm rules follow docs/QUALITY_STANDARDS.md Q2 and Idol.apply/solve2: elbow hinge only, flexion <= 150, elbow never more than 0.5 of the upper arm behind the torso plane.",
+ "elbow": [0, 150], "knee": [0, 150], "hinge_twist_arm": [-70, 50], "arm_twist_straight": 30, "hinge_twist_leg": [-80, 80],
+ "elbow_behind": 0.5, "upper_arm_across": 0.75,
+ "hip_flex": [-35, 130], "hip_abduct": [-35, 80],
+ "forearm_twist": 90, "wrist_flex": 70, "wrist_dev": 30,
+ "ankle_pitch": [-55, 35], "ankle_yaw": 35, "ankle_roll": 25,
+ "spine_total": [45, 45, 35], "neck_total": [55, 80, 40],
+ "finger": [[-10, 95], [0, 110], [0, 80]],
+ "skirt_review_deg": 40,
+ "tolerance_deg": 1.0, "camera_pan_pct_per_s": 4.0, "camera_zoom_pct": 8.0,
+ "gate": {
+  "limit_violation_frames_pct": 0.5, "hyperextension_frames": 0, "elbow_behind_frames": 0, "quaternion_flips": 0,
+  "ground_penetration_cm": 1.5, "foot_slide_cm_s": 4.0, "collision_frames_pct": 2.0, "collision_max_cm": 3.0,
+  "jitter_m_s2": 12.0, "pops": 0, "untracked_pct": 25.0, "misread_frames_pct": 3.0, "off_balance_cm": 12.0, "low_confidence_span_s": 0.5
+ }
+}

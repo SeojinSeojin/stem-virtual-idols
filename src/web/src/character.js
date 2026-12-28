@@ -423,6 +423,39 @@ export class Idol {
     this.face.update(pose.expr, swapped ? 1 : dt); // after vrm.update so the presets cannot overwrite the morphs
   }
 
+  // Motion-capture playback (tools/mocap, motionclip.js). Alternative to apply(): sets every humanoid bone from a sampled
+  // clip instead of solving a choreography pose. place = { x, z, yaw } puts the clip on the stage. Updates the same Q2 counters.
+  applyMotion(m, dt, place = {}) {
+    const r = this.root, s = this.v0 ? -1 : 1;
+    const jumped = !!this._forceReset || (this._lastHips && Math.hypot(m.hips[0] - this._lastHips[0], m.hips[2] - this._lastHips[2]) > 0.5);
+    const swapped = !!this._forceReset;
+    this._forceReset = false;
+    this._lastHips = m.hips;
+    r.position.set(place.x || 0, place.y || 0, place.z || 0);
+    r.rotation.set(0, place.yaw || 0, 0);
+    for (const [name, q] of Object.entries(m.rot)) {
+      const n = this.b(name);
+      if (n) n.quaternion.set(q.x * s, q.y, q.z * s, q.w); // VRM0 rigs are turned by 180 deg about y inside vrm.scene
+    }
+    this.b('hips').position.set(m.hips[0] * s, m.hips[1], m.hips[2] * s);
+    r.updateMatrixWorld(true);
+    // Q2 counters, measured on the final skeleton
+    const fwd = new THREE.Vector3(0, 0, s).applyQuaternion((this.b('upperChest') || this.b('chest')).getWorldQuaternion(new THREE.Quaternion()));
+    for (const S of ['left', 'right']) {
+      const a = this.b(S + 'UpperArm').getWorldPosition(V()), e = this.b(S + 'LowerArm').getWorldPosition(V()), w = this.b(S + 'Hand').getWorldPosition(V());
+      const u = e.clone().sub(a).normalize();
+      if (-u.dot(fwd) > 0.5) this.qaShoulder = (this.qaShoulder || 0) + 1;
+      this.qaFlexMax = Math.max(this.qaFlexMax || 0, u.angleTo(w.sub(e)));
+    }
+    const em = this.vrm.expressionManager;
+    if (em) for (const k of Object.keys(em.expressionMap || {})) em.setValue(k, 0);
+    if (this.vrm.lookAt) this.vrm.lookAt.target = m.look || null;
+    if (jumped && this.vrm.springBoneManager) { this.vrm.scene.updateMatrixWorld(true); this.vrm.springBoneManager.reset(); }
+    this.vrm.update(dt);
+    applySkirtSeat(this.skirtSeat);
+    this.face.update(m.expr, swapped ? 1 : dt);
+  }
+
   // hs: [thumb, index, middle, ring, little] curl 0..1
   handShape(S, hs) {
     hs = hs || [0.25, 0.25, 0.32, 0.38, 0.45];

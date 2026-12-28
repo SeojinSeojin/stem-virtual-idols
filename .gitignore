@@ -80,3 +80,7 @@ output/quiz/
 
 # Content studio: finished videos, sheets, sounds and QA pictures (docs/STUDIO.md); the text reports stay out too, they are regenerated
 output/studio/
+
+# video-to-motion pipeline: environment and generated clips/reports (docs/MOTION_CAPTURE.md)
+.venv-mocap/
+output/mocap/

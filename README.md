@@ -530,6 +530,7 @@ Up-to-date, evidence-based status: [docs/IMPLEMENTATION_STATUS.md](docs/IMPLEMEN
 | [Characters](docs/CHARACTERS.md) | how the idols and outfits are built, licensing |
 | [Creative library](docs/CREATIVE_LIBRARY.md) | reusable moves, shots and visual ideas |
 | [Reproducibility](docs/REPRODUCIBILITY.md) | setup, determinism, backup and restore |
+| [Motion capture](docs/MOTION_CAPTURE.md) | video to VRM motion clips: usage, results, limits |
 | [Implementation status](docs/IMPLEMENTATION_STATUS.md) | what is implemented and verified, with evidence |
 | Song direction | [Backpropagation](docs/BACKPROPAGATION_DIRECTION.md) · [Attention](docs/ATTENTION_DIRECTION.md) · [Next Token](docs/NEXTTOKEN_DIRECTION.md) · [Gradient Descent](docs/GRADIENTDESCENT_DIRECTION.md) · [Reinforcement Learning](docs/REINFORCEMENT_DIRECTION.md) |
 | [External skills](docs/EXTERNAL_SKILLS.md) | pinned agent skills and how they are used |
