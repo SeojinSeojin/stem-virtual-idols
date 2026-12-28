@@ -368,11 +368,11 @@ Details: `docs/QUIZ_LAB.md`. Evidence: `output/quiz/` (not in git).
 ## BEYOND THE MAZE v2 on YouTube (2026-12-28, branch `upload/beyond-the-maze-20261227`)
 Masters: release `rl-beyond-the-maze-v2`, uploaded unchanged (SHA-256 checked by the publisher). Rebuilt from `upload/quiz-20261227`; the earlier local upload branch was never pushed.
 
-| Video ID | Link | Publication (New York time) |
+| Video ID | Link | Published (New York time) |
 |---|---|---|
-| `beyond-the-maze-mv` | https://youtu.be/P7ulgmBrJkY | reserved, Tue 2026-12-29 18:00 |
-| `beyond-the-maze-full` | https://youtu.be/a-_GVDaCGKU | reserved, Wed 2026-12-30 12:00 (first Shorts slot after the MV, so that its link works) |
+| `beyond-the-maze-mv` | https://youtu.be/P7ulgmBrJkY | public, 2026-12-28 10:28 |
+| `beyond-the-maze-full` | https://youtu.be/a-_GVDaCGKU | public, 2026-12-28 10:28 |
 
-- `publish-calendar` uploads one approved video privately and takes the next free slot of `releases.json`; `publish_after` keeps a Short behind its MV. `status` is a read-only check.
+- `publish-calendar` uploads one approved video privately and takes the next free slot of `releases.json`; `publish_after` keeps a Short behind its MV. `status` is a read-only check. `release-now` makes a scheduled upload public at once; the owner asked for that here.
 - Korean and English captions are serving. The MV uses the release thumbnail; the Short uses its own 41.0 s frame, because the release thumbnail is 16:9.
-- Playback on YouTube has not been reviewed.
+- Both public pages offer 2160p. Playback has not been reviewed.
