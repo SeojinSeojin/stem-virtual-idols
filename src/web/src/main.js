@@ -20,6 +20,10 @@ import { Spectacle } from './spectacle.js';
 import { ATTN_PANELS } from './hud_attn.js';
 import { TokenWorld } from './tokenworld.js';
 import { SongWorld, SONG_PANELS } from './songworld.js';
+import { Interact } from './interact.js';
+import { drawOverlays } from './hud_maze.js';
+import { recolorOutfit } from './recolor.js';
+import { aimHead } from './aim.js';
 Object.assign(PANELS, ATTN_PANELS, SONG_PANELS);
 
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
@@ -56,6 +60,7 @@ async function init(cfg) {
   [S.beats, S.cues, S.sb, S.castAll, S.cast, S.events] = await Promise.all([
     j(`/songs/${song}/beats.json`), j(`/output/${song}/cues.json`), j(`/songs/${song}/storyboard.json`), j('/assets/cast.json'), j(`/songs/${song}/cast.json`), j(`/songs/${song}/events.json`),
   ]);
+  if (S.layout === 'portrait' && S.sb.shotsPortrait) S.sb.shots = S.sb.shotsPortrait; // independently composed vertical edit
   S.qa = { camClamped: 0, armLimited: 0, frames: 0 };
   // environment clock: almost freezes during musical pauses (suspended particles), normal otherwise
   { const ev = S.events.events, N = Math.ceil((S.beats.duration + 2) * 100); S.envClock = new Float32Array(N + 1); let acc = 0;
@@ -140,7 +145,8 @@ async function init(cfg) {
   S.spec = new Spectacle(S.scene);
   S.tokens = new TokenWorld(S.scene);
   // song-specific worlds (Next Token / Gradient Descent): sets, fixtures, hand-carried words; ground 'sw'
-  S.songWorld = new SongWorld(S.scene, S.sb);
+  S.songWorld = new SongWorld(S.scene, S.sb, S.renderer);
+  S.interact = S.sb.props || S.sb.contacts ? new Interact(S.scene, S.sb, S.renderer) : null; // hand contacts and carried objects
   S.grounds.sw = (x, z) => S.songWorld.groundAt(x, z);
   // cast
   // cast + wardrobe: one Idol per (member, outfit) with identical choreography; dressAt(t) shows the active
@@ -164,6 +170,7 @@ async function init(cfg) {
       if (!file) throw new Error(`wardrobe: member ${char} has no outfit "${o}" in assets/cast.json`);
       const idol = await loadIdol('/' + file, { id, seed: 11 + k * 17, female: m.gender === 'female', debugShorts: !!cfg.debugShorts });
       idol.outfit = o; idol.character = char;
+      if ((S.cast.recolor || {})[`${char}/${o}`]) recolorOutfit(idol.vrm, S.cast.recolor[`${char}/${o}`]);
       idol.root.visible = false;
       S.scene.add(idol.root);
       idol.choreo = new Choreo(idol, S.sb.choreo[id], beats, S.sb.start[id], S.grounds);
@@ -320,7 +327,7 @@ function shotCamera(shot, t) {
   if (port && !(shot.cam.p && shot.cam.p.fov)) fov = Math.min(80, fov * (dist > 2 ? 1.65 : 1.3));
   const tgt = anchor(c.target).add(V(...(c.offset || [0, 0, 0])));
   if (to.target && to.target !== c.target) tgt.lerp(anchor(to.target).add(V(...(to.offset || [0, 0, 0]))), u);
-  const pos = tgt.clone().add(V(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el)).multiplyScalar(dist));
+  const pos = c.pos ? V(...c.pos).lerp(V(...(to.pos || c.pos)), u) : tgt.clone().add(V(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el)).multiplyScalar(dist));
   // handheld / energy-driven drift (deterministic)
   const sh = (c.shake ?? 0.4) * (0.4 + energy(t));
   const n = (f, p) => Math.sin(t * f + p) * 0.6 + Math.sin(t * f * 2.3 + p * 1.7) * 0.4;
@@ -360,6 +367,12 @@ function scienceState(t) {
 }
 
 // ---------------- frame ----------------
+function placeRoots(t) {
+  for (const idol of Object.values(S.idols)) {
+    const l = idol.choreo.lower(t, idol.choreo.segs[idol.choreo.segAt(t)]);
+    idol.root.position.set(l.root[0], l.rootY || 0, l.root[1]); idol.root.rotation.set(0, l.yaw, 0); idol.root.updateMatrixWorld(true);
+  }
+}
 function poseAll(t, dt) {
   const cue = cueAt(t);
   const sing = singers(t, cue);
@@ -378,6 +391,8 @@ function poseAll(t, dt) {
     if (cs.lookAt) { idol._lookObj = idol._lookObj || new THREE.Object3D(); idol._lookObj.position.set(...cs.lookAt); idol._lookObj.updateMatrixWorld(); pose.look = idol._lookObj; }
     const shot = at(S.sb.shots, t);
     if (shot && shot.lookAway && shot.lookAway.includes(id)) pose.look = null;
+    if (S.sb.aim) aimHead(S, idol, id, pose, t);
+    if (S.interact) S.interact.pose(id, pose, t, S.idols);
     const prevSh = idol.qaShoulder || 0;
     idol.apply(pose, dt);
     if ((idol.qaShoulder || 0) > prevSh) (S.qa.shoulderTimes = S.qa.shoulderTimes || []).push([+t.toFixed(2), id, idol.choreo.segs[idol.choreo.segAt(t)].move]);
@@ -429,7 +444,7 @@ function update(t, dt) {
   for (const [id, idol] of Object.entries(S.idols)) {
     let sh = S.setP.shadows[id];
     if (!sh) { sh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: S.setP.pool.material.map, color: '#2a1f3a', transparent: true, opacity: 0.55, depthWrite: false })); sh.rotation.x = -Math.PI / 2; S.scene.add(sh); S.setP.shadows[id] = sh; }
-    sh.visible = lightFloor || ownFloor; sh.position.set(idol.root.position.x, 0.006, idol.root.position.z); sh.scale.set(0.9, 0.9, 0.9);
+    sh.visible = lightFloor || ownFloor; sh.position.set(idol.root.position.x, (S.sb.world === 'maze' ? idol.root.position.y : 0) + 0.006, idol.root.position.z); sh.scale.set(0.9, 0.9, 0.9);
   }
   S.bloom.threshold = setName === 'library' ? 1.2 : setName === 'dawn' ? 1.1 : setName === 'white' ? 1.4 : setName === 'classroom' ? 1.3 : setName === 'garden' ? 1.15 : setName === 'pink' ? 1.05 : 0.92;
   if (swSet && S.songWorld.bloomThreshold(setName) !== undefined) S.bloom.threshold = S.songWorld.bloomThreshold(setName);
@@ -440,6 +455,7 @@ function update(t, dt) {
   w.sky.material.uniforms.time.value = t;
   S.scene.fog.color.copy(mood.fog); S.scene.fog.density = mood.fogDensity;
   // MToon is lit directly by these: keep them modest so skin never blooms
+  if (mood.keyCol) w.lights.key.color.copy(mood.keyCol);
   w.lights.key.intensity = mood.key * 0.42 * (1 + 0.06 * bp); w.lights.hemi.intensity = mood.hemi * 0.42;
   w.lights.rim.color.copy(mood.rimA); w.lights.rim.intensity = mood.rim * 0.38 * (1 + 0.25 * bp);
   w.lights.rim2.color.copy(mood.rimB); w.lights.rim2.intensity = mood.rim * 0.3;
@@ -497,6 +513,7 @@ function update(t, dt) {
       h.holo.draw((ctx, cw, ch) => drawPanel(ctx, 0, 0, cw, ch, cw / 1280 * 1.15, tr.panel, p, tr));
     }
   }
+  if (S.sb.strictCam) placeRoots(t); // exact on cuts: the camera sees this frame's positions, not the previous frame's
   // camera then pose (pose uses camera for lookAt; camera uses performers -> use previous pose positions)
   shotCamera(S.cfg.camOverride ? { ...shot, t0: shot.t0, t1: shot.t1, cam: { shake: 0, ...S.cfg.camOverride } } : shot, t);
   // v6 spectacle: tower activation wave, constellation awakening, valley flowers blooming, fireworks
@@ -592,6 +609,7 @@ function composite(t, info) {
     ctx.fillText(S.cfg.short, W / 2, 190 * sc);
     ctx.restore();
   }
+  if (S.sb.overlays && !S.cfg.noHud) drawOverlays(ctx, W, H, t, S.sb.overlays, S.songWorld.maze, S.layout);
   const cue = cueAt(t);
   const place = (ins && ia > 0.3) ? (teach && !port ? 'br' : 'bc') : (shot.sub || 'bl');
   if (!S.cfg.noHud) drawSubtitle(ctx, W, H, cue, t, place, S.layout);
@@ -677,7 +695,13 @@ async function frame(t, opts = {}) {
   dressAt(t);
   const info = update(t, dt);
   poseAll(t, dt);
-  S.songWorld.post(t, { setName: S.setName, camera: S.camera, bp: info.bp, idols: S.idols, hide: !!S.cfg.debugShorts });
+  if (S.interact) S.interact.update(t, S.idols, S.camera);
+  if (S.sb.strictCam) { // reframe on the final skeleton, and light faces from the camera side
+    const sh = info.shot; shotCamera(S.cfg.camOverride ? { ...sh, cam: { shake: 0, ...S.cfg.camOverride } } : sh, t);
+    const c = S.camera, f = new THREE.Vector3(0, 0, 1).applyQuaternion(c.quaternion), a = Math.atan2(f.x, f.z), L = S.world.lights, k = sh.key ?? 0.6;
+    const put = (l, da, y) => l.position.set(Math.sin(a + da) * 8, y, Math.cos(a + da) * 8); put(L.key, k, 5.5); put(L.rim, k + 2.6, 5); put(L.rim2, k - 2.9, 4);
+  }
+  S.songWorld.post(t, { shot: info.shot, setName: S.setName, camera: S.camera, bp: info.bp, idols: S.idols, hide: !!S.cfg.debugShorts });
   S.fx.update(t, S.idols, { orbs: S.sb.orbs, camera: S.camera });
   S.qa.frames++;
   if (opts.warm) return;
@@ -693,6 +717,6 @@ async function frame(t, opts = {}) {
 function snapshot(type = 'image/jpeg') { return S.out.toDataURL(type, 0.92); }
 
 function qa() { const st = S.qa.shoulderTimes || []; const byMove = {}; st.forEach(([t, id, m]) => { byMove[m] = (byMove[m] || 0) + 1; });
-  const q = { ...S.qa, shoulderTimes: undefined, shoulderByMove: byMove, shoulderSample: st.filter((_, i) => i % 15 === 0).slice(0, 40), shoulderBehind: 0, maxElbowFlexDeg: 0 }; for (const idol of Object.values(S.wardrobe || {}).flatMap((w) => Object.values(w))) { q.armLimited += idol.qaArm || 0; q.shoulderBehind += idol.qaShoulder || 0; q.maxElbowFlexDeg = Math.max(q.maxElbowFlexDeg, Math.round((idol.qaFlexMax || 0) * 57.3)); q['shorts_' + idol.character + '_' + idol.outfit] = idol.shorts; } return q; }
+  const q = { ...S.qa, shoulderTimes: undefined, shoulderByMove: byMove, shoulderSample: st.filter((_, i) => i % 15 === 0).slice(0, 40), shoulderBehind: 0, maxElbowFlexDeg: 0 }; for (const idol of Object.values(S.wardrobe || {}).flatMap((w) => Object.values(w))) { q.armLimited += idol.qaArm || 0; q.shoulderBehind += idol.qaShoulder || 0; q.maxElbowFlexDeg = Math.max(q.maxElbowFlexDeg, Math.round((idol.qaFlexMax || 0) * 57.3)); q['shorts_' + idol.character + '_' + idol.outfit] = idol.shorts; if (idol.qaWristMax) q['wrist_' + idol.character] = { bendDeg: Math.round(idol.qaWristMax * 57.3), rollDeg: Math.round(idol.qaRollMax * 57.3), clamped: idol.qaWristClamp || 0 }; } if (S.interact) q.interact = S.interact.qa; if (S.songWorld.impl && S.songWorld.impl.qa) q.maze = S.songWorld.impl.qa; return q; }
 function greenCount() { const d = S.ctx.getImageData(0, 0, S.W, S.H).data; let n = 0; for (let i = 0; i < d.length; i += 4) if (d[i + 1] > 140 && d[i] < 90 && d[i + 2] < 90) n++; return n; }
 window.STEM = { init, frame, snapshot, qa, greenCount, S, FACES };

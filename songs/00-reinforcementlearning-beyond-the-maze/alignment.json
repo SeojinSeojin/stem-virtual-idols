@@ -1,0 +1,861 @@
+{
+  "audio_used": "work/00-reinforcementlearning/demucs/htdemucs/audio/vocals.wav",
+  "model": "large-v3",
+  "method": "Transcript-guided lyric alignment with stable-ts (Whisper forced alignment).\n\nMethod (documented for the confidence values):\n  * The known lyrics are force-aligned to the Demucs-separated vocal stem with\n    stable_whisper `model.align(..., original_split=True)` so each lyric line\n    becomes one segment.\n  * Word confidence = Whisper's token probability for that word under forced\n    decoding (stable-ts `word.probability`).\n  * Line confidence = mean word probability of the line.\n  * A line is flagged `needs_review` if: confidence < 0.35, duration < 0.35 s\n    or > 9 s, words implausibly dense (> 9 syllable-ish chars/s for Korean-heavy\n    lines is not used; we use > 7 words/s), it overlaps the previous line, or it\n    starts before the previous line.\n  * A free transcription of the same stem is stored for side-by-side review.",
+  "lines": [
+    {
+      "line_id": 0,
+      "section": "hook",
+      "section_label": "Hook",
+      "stanza": 1,
+      "original": "Explore, explore, 아는 길을 벗어나",
+      "start": 0.36,
+      "end": 3.2,
+      "confidence": 0.727,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "Explore,",
+          "start": 0.36,
+          "end": 0.94,
+          "probability": 0.449
+        },
+        {
+          "word": "explore,",
+          "start": 0.98,
+          "end": 1.44,
+          "probability": 0.255
+        },
+        {
+          "word": "아는",
+          "start": 1.84,
+          "end": 2.22,
+          "probability": 0.953
+        },
+        {
+          "word": "길을",
+          "start": 2.22,
+          "end": 2.7,
+          "probability": 0.985
+        },
+        {
+          "word": "벗어나",
+          "start": 2.7,
+          "end": 3.2,
+          "probability": 0.994
+        }
+      ],
+      "aligned_start": 0.36,
+      "aligned_end": 3.2,
+      "display_end": 3.25
+    },
+    {
+      "line_id": 1,
+      "section": "hook",
+      "section_label": "Hook",
+      "stanza": 1,
+      "original": "Exploit만 하면 더 큰 reward는 못 찾아",
+      "start": 3.3,
+      "end": 6.42,
+      "confidence": 0.783,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "Exploit만",
+          "start": 3.3,
+          "end": 4.26,
+          "probability": 0.446
+        },
+        {
+          "word": "하면",
+          "start": 4.26,
+          "end": 4.58,
+          "probability": 0.89
+        },
+        {
+          "word": "더",
+          "start": 4.58,
+          "end": 4.86,
+          "probability": 0.965
+        },
+        {
+          "word": "큰",
+          "start": 4.86,
+          "end": 5.06,
+          "probability": 0.992
+        },
+        {
+          "word": "reward는",
+          "start": 5.06,
+          "end": 5.9,
+          "probability": 0.393
+        },
+        {
+          "word": "못",
+          "start": 5.9,
+          "end": 6.14,
+          "probability": 0.997
+        },
+        {
+          "word": "찾아",
+          "start": 6.14,
+          "end": 6.42,
+          "probability": 0.8
+        }
+      ],
+      "aligned_start": 3.3,
+      "aligned_end": 6.42,
+      "display_end": 6.83
+    },
+    {
+      "line_id": 2,
+      "section": "hook",
+      "section_label": "Hook",
+      "stanza": 1,
+      "original": "Trial and error, 틀려도 다시",
+      "start": 6.88,
+      "end": 9.92,
+      "confidence": 0.823,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "Trial",
+          "start": 6.88,
+          "end": 7.46,
+          "probability": 0.627
+        },
+        {
+          "word": "and",
+          "start": 7.46,
+          "end": 7.78,
+          "probability": 0.826
+        },
+        {
+          "word": "error,",
+          "start": 7.78,
+          "end": 8.3,
+          "probability": 0.968
+        },
+        {
+          "word": "틀려도",
+          "start": 8.5,
+          "end": 9.4,
+          "probability": 0.746
+        },
+        {
+          "word": "다시",
+          "start": 9.4,
+          "end": 9.92,
+          "probability": 0.95
+        }
+      ],
+      "aligned_start": 6.88,
+      "aligned_end": 9.92,
+      "display_end": 10.07
+    },
+    {
+      "line_id": 3,
+      "section": "hook",
+      "section_label": "Hook",
+      "stanza": 1,
+      "original": "강화학습, 리턴을 끝까지 키워",
+      "start": 10.12,
+      "end": 13.24,
+      "confidence": 0.809,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "강화학습,",
+          "start": 10.12,
+          "end": 10.84,
+          "probability": 0.556
+        },
+        {
+          "word": "리턴을",
+          "start": 10.96,
+          "end": 11.74,
+          "probability": 0.7
+        },
+        {
+          "word": "끝까지",
+          "start": 11.74,
+          "end": 12.62,
+          "probability": 0.989
+        },
+        {
+          "word": "키워",
+          "start": 12.62,
+          "end": 13.24,
+          "probability": 0.993
+        }
+      ],
+      "aligned_start": 10.12,
+      "aligned_end": 13.24,
+      "display_end": 13.35
+    },
+    {
+      "line_id": 4,
+      "section": "verse_1",
+      "section_label": "Verse 1",
+      "stanza": 3,
+      "original": "에이전트는 state를 보고 action을 골라",
+      "start": 13.4,
+      "end": 15.42,
+      "confidence": 0.8,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "에이전트는",
+          "start": 13.4,
+          "end": 14.14,
+          "probability": 0.726
+        },
+        {
+          "word": "state를",
+          "start": 14.14,
+          "end": 14.5,
+          "probability": 0.384
+        },
+        {
+          "word": "보고",
+          "start": 14.5,
+          "end": 14.7,
+          "probability": 0.991
+        },
+        {
+          "word": "action을",
+          "start": 14.7,
+          "end": 15.18,
+          "probability": 0.914
+        },
+        {
+          "word": "골라",
+          "start": 15.18,
+          "end": 15.42,
+          "probability": 0.986
+        }
+      ],
+      "aligned_start": 13.4,
+      "aligned_end": 15.42,
+      "display_end": 15.43
+    },
+    {
+      "line_id": 5,
+      "section": "verse_1",
+      "section_label": "Verse 1",
+      "stanza": 3,
+      "original": "환경은 reward와 다음 state를 돌려줘",
+      "start": 15.48,
+      "end": 17.0,
+      "confidence": 0.574,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "환경은",
+          "start": 15.48,
+          "end": 15.82,
+          "probability": 0.885
+        },
+        {
+          "word": "reward와",
+          "start": 15.82,
+          "end": 16.14,
+          "probability": 0.313
+        },
+        {
+          "word": "다음",
+          "start": 16.14,
+          "end": 16.24,
+          "probability": 0.001
+        },
+        {
+          "word": "state를",
+          "start": 16.24,
+          "end": 16.58,
+          "probability": 0.694
+        },
+        {
+          "word": "돌려줘",
+          "start": 16.58,
+          "end": 17.0,
+          "probability": 0.975
+        }
+      ],
+      "aligned_start": 15.48,
+      "aligned_end": 17.0,
+      "display_end": 17.03
+    },
+    {
+      "line_id": 6,
+      "section": "verse_1",
+      "section_label": "Verse 1",
+      "stanza": 3,
+      "original": "상태마다 행동을 고르는 규칙, 그게 policy",
+      "start": 17.08,
+      "end": 19.06,
+      "confidence": 0.966,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "상태마다",
+          "start": 17.08,
+          "end": 17.4,
+          "probability": 0.983
+        },
+        {
+          "word": "행동을",
+          "start": 17.4,
+          "end": 17.84,
+          "probability": 0.992
+        },
+        {
+          "word": "고르는",
+          "start": 17.84,
+          "end": 18.2,
+          "probability": 0.988
+        },
+        {
+          "word": "규칙,",
+          "start": 18.2,
+          "end": 18.6,
+          "probability": 0.998
+        },
+        {
+          "word": "그게",
+          "start": 18.62,
+          "end": 18.82,
+          "probability": 0.894
+        },
+        {
+          "word": "policy",
+          "start": 18.82,
+          "end": 19.06,
+          "probability": 0.94
+        }
+      ],
+      "aligned_start": 17.08,
+      "aligned_end": 19.06,
+      "display_end": 19.19
+    },
+    {
+      "line_id": 7,
+      "section": "verse_1",
+      "section_label": "Verse 1",
+      "stanza": 3,
+      "original": "목표는 보상의 합, 리턴을 최대로",
+      "start": 19.24,
+      "end": 20.82,
+      "confidence": 0.399,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "목표는",
+          "start": 19.24,
+          "end": 19.56,
+          "probability": 0.629
+        },
+        {
+          "word": "보상의",
+          "start": 19.56,
+          "end": 19.9,
+          "probability": 0.436
+        },
+        {
+          "word": "합,",
+          "start": 19.9,
+          "end": 20.04,
+          "probability": 0.001
+        },
+        {
+          "word": "리턴을",
+          "start": 20.16,
+          "end": 20.32,
+          "probability": 0.282
+        },
+        {
+          "word": "최대로",
+          "start": 20.32,
+          "end": 20.82,
+          "probability": 0.648
+        }
+      ],
+      "aligned_start": 19.24,
+      "aligned_end": 20.82,
+      "display_end": 20.89
+    },
+    {
+      "line_id": 8,
+      "section": "verse_1",
+      "section_label": "Verse 1",
+      "stanza": 3,
+      "original": "감마는 할인율, 먼 보상일수록 작게",
+      "start": 20.94,
+      "end": 23.1,
+      "confidence": 0.521,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "감마는",
+          "start": 20.94,
+          "end": 21.38,
+          "probability": 0.316
+        },
+        {
+          "word": "할인율,",
+          "start": 21.38,
+          "end": 21.88,
+          "probability": 0.399
+        },
+        {
+          "word": "먼",
+          "start": 21.96,
+          "end": 22.06,
+          "probability": 0.009
+        },
+        {
+          "word": "보상일수록",
+          "start": 22.06,
+          "end": 22.76,
+          "probability": 0.92
+        },
+        {
+          "word": "작게",
+          "start": 22.76,
+          "end": 23.1,
+          "probability": 0.963
+        }
+      ],
+      "aligned_start": 20.94,
+      "aligned_end": 23.1,
+      "display_end": 23.07
+    },
+    {
+      "line_id": 9,
+      "section": "verse_1",
+      "section_label": "Verse 1",
+      "stanza": 3,
+      "original": "가치 함수는 이 상태가 얼마나 좋은지",
+      "start": 23.12,
+      "end": 24.92,
+      "confidence": 0.691,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "가치",
+          "start": 23.12,
+          "end": 23.34,
+          "probability": 0.508
+        },
+        {
+          "word": "함수는",
+          "start": 23.34,
+          "end": 23.72,
+          "probability": 0.69
+        },
+        {
+          "word": "이",
+          "start": 23.72,
+          "end": 23.8,
+          "probability": 0.006
+        },
+        {
+          "word": "상태가",
+          "start": 23.8,
+          "end": 24.18,
+          "probability": 0.98
+        },
+        {
+          "word": "얼마나",
+          "start": 24.18,
+          "end": 24.44,
+          "probability": 0.982
+        },
+        {
+          "word": "좋은지",
+          "start": 24.44,
+          "end": 24.92,
+          "probability": 0.979
+        }
+      ],
+      "aligned_start": 23.12,
+      "aligned_end": 24.92,
+      "display_end": 24.91
+    },
+    {
+      "line_id": 10,
+      "section": "verse_1",
+      "section_label": "Verse 1",
+      "stanza": 3,
+      "original": "큐는 이 상태에서 이 행동의 가치",
+      "start": 24.96,
+      "end": 26.64,
+      "confidence": 0.844,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "큐는",
+          "start": 24.96,
+          "end": 25.16,
+          "probability": 0.651
+        },
+        {
+          "word": "이",
+          "start": 25.16,
+          "end": 25.32,
+          "probability": 0.938
+        },
+        {
+          "word": "상태에서",
+          "start": 25.32,
+          "end": 25.86,
+          "probability": 0.993
+        },
+        {
+          "word": "이",
+          "start": 25.86,
+          "end": 26.02,
+          "probability": 0.933
+        },
+        {
+          "word": "행동의",
+          "start": 26.02,
+          "end": 26.4,
+          "probability": 0.7
+        },
+        {
+          "word": "가치",
+          "start": 26.4,
+          "end": 26.64,
+          "probability": 0.846
+        }
+      ],
+      "aligned_start": 24.96,
+      "aligned_end": 26.64,
+      "display_end": 26.59
+    },
+    {
+      "line_id": 11,
+      "section": "verse_1",
+      "section_label": "Verse 1",
+      "stanza": 3,
+      "original": "보상 더하기 감마 곱하기 다음 최대 큐, 벨만 방정식",
+      "start": 26.64,
+      "end": 29.64,
+      "confidence": 0.398,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "보상",
+          "start": 26.64,
+          "end": 26.84,
+          "probability": 0.08
+        },
+        {
+          "word": "더하기",
+          "start": 26.84,
+          "end": 27.18,
+          "probability": 0.564
+        },
+        {
+          "word": "감마",
+          "start": 27.18,
+          "end": 27.58,
+          "probability": 0.551
+        },
+        {
+          "word": "곱하기",
+          "start": 27.58,
+          "end": 27.96,
+          "probability": 0.311
+        },
+        {
+          "word": "다음",
+          "start": 27.96,
+          "end": 28.16,
+          "probability": 0.187
+        },
+        {
+          "word": "최대",
+          "start": 28.16,
+          "end": 28.42,
+          "probability": 0.389
+        },
+        {
+          "word": "큐,",
+          "start": 28.42,
+          "end": 28.72,
+          "probability": 0.767
+        },
+        {
+          "word": "벨만",
+          "start": 28.72,
+          "end": 29.14,
+          "probability": 0.26
+        },
+        {
+          "word": "방정식",
+          "start": 29.14,
+          "end": 29.64,
+          "probability": 0.477
+        }
+      ],
+      "aligned_start": 26.64,
+      "aligned_end": 29.64,
+      "display_end": 29.61
+    },
+    {
+      "line_id": 12,
+      "section": "verse_1",
+      "section_label": "Verse 1",
+      "stanza": 3,
+      "original": "엡실론만큼은 랜덤으로, explore와 exploit 사이",
+      "start": 29.66,
+      "end": 32.86,
+      "confidence": 0.439,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "엡실론만큼은",
+          "start": 29.66,
+          "end": 30.54,
+          "probability": 0.487
+        },
+        {
+          "word": "랜덤으로,",
+          "start": 30.54,
+          "end": 31.06,
+          "probability": 0.969
+        },
+        {
+          "word": "explore와",
+          "start": 31.14,
+          "end": 31.7,
+          "probability": 0.15
+        },
+        {
+          "word": "exploit",
+          "start": 31.7,
+          "end": 32.16,
+          "probability": 0.156
+        },
+        {
+          "word": "사이",
+          "start": 32.16,
+          "end": 32.86,
+          "probability": 0.435
+        }
+      ],
+      "aligned_start": 29.66,
+      "aligned_end": 32.86,
+      "display_end": 32.91
+    },
+    {
+      "line_id": 13,
+      "section": "final_hook",
+      "section_label": "Final Hook",
+      "stanza": 5,
+      "original": "늦게 오는 reward, 그래도 난 가",
+      "start": 32.96,
+      "end": 35.9,
+      "confidence": 0.698,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "늦게",
+          "start": 32.96,
+          "end": 33.28,
+          "probability": 0.973
+        },
+        {
+          "word": "오는",
+          "start": 33.28,
+          "end": 33.74,
+          "probability": 0.925
+        },
+        {
+          "word": "reward,",
+          "start": 33.74,
+          "end": 34.12,
+          "probability": 0.333
+        },
+        {
+          "word": "그래도",
+          "start": 34.62,
+          "end": 34.92,
+          "probability": 0.962
+        },
+        {
+          "word": "난",
+          "start": 34.92,
+          "end": 35.52,
+          "probability": 0.992
+        },
+        {
+          "word": "가",
+          "start": 35.52,
+          "end": 35.9,
+          "probability": 0.001
+        }
+      ],
+      "aligned_start": 32.96,
+      "aligned_end": 35.9,
+      "display_end": 36.07
+    },
+    {
+      "line_id": 14,
+      "section": "final_hook",
+      "section_label": "Final Hook",
+      "stanza": 5,
+      "original": "지금의 손해가 내일의 return",
+      "start": 36.12,
+      "end": 39.18,
+      "confidence": 0.613,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "지금의",
+          "start": 36.12,
+          "end": 36.86,
+          "probability": 0.65
+        },
+        {
+          "word": "손해가",
+          "start": 36.86,
+          "end": 37.64,
+          "probability": 0.347
+        },
+        {
+          "word": "내일의",
+          "start": 37.64,
+          "end": 38.5,
+          "probability": 0.971
+        },
+        {
+          "word": "return",
+          "start": 38.5,
+          "end": 39.18,
+          "probability": 0.485
+        }
+      ],
+      "aligned_start": 36.12,
+      "aligned_end": 39.18,
+      "display_end": 39.45
+    },
+    {
+      "line_id": 15,
+      "section": "final_hook",
+      "section_label": "Final Hook",
+      "stanza": 5,
+      "original": "Explore, explore, 두려워도 다시",
+      "start": 39.5,
+      "end": 42.44,
+      "confidence": 0.784,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "Explore,",
+          "start": 39.5,
+          "end": 40.24,
+          "probability": 0.831
+        },
+        {
+          "word": "explore,",
+          "start": 40.24,
+          "end": 40.72,
+          "probability": 0.332
+        },
+        {
+          "word": "두려워도",
+          "start": 40.9,
+          "end": 41.84,
+          "probability": 0.986
+        },
+        {
+          "word": "다시",
+          "start": 41.84,
+          "end": 42.44,
+          "probability": 0.986
+        }
+      ],
+      "aligned_start": 39.5,
+      "aligned_end": 42.44,
+      "display_end": 42.41
+    },
+    {
+      "line_id": 16,
+      "section": "final_hook",
+      "section_label": "Final Hook",
+      "stanza": 5,
+      "original": "강화학습, 리턴을 끝까지 키워",
+      "start": 42.46,
+      "end": 45.96,
+      "confidence": 0.809,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "강화학습,",
+          "start": 42.46,
+          "end": 43.58,
+          "probability": 0.573
+        },
+        {
+          "word": "리턴을",
+          "start": 43.62,
+          "end": 44.44,
+          "probability": 0.685
+        },
+        {
+          "word": "끝까지",
+          "start": 44.44,
+          "end": 45.36,
+          "probability": 0.991
+        },
+        {
+          "word": "키워",
+          "start": 45.36,
+          "end": 45.96,
+          "probability": 0.989
+        }
+      ],
+      "aligned_start": 42.46,
+      "aligned_end": 45.96,
+      "display_end": 46.56
+    }
+  ],
+  "unlisted_vocals": [],
+  "qc": "Cross-check alignment.json against measured vocal activity (beats.json).\n\n* If a line starts inside a no-vocal region, snap its start to the first vocal frame\n  within the line and flag `start_snapped_to_vocal_onset`.\n* Report vocal regions (>= 1.5 s) not covered by any lyric line as `unlisted_vocals`\n  (ad-libs / repetitions Suno sang that are not in lyrics.txt).\n* Lines with end-of-line gaps are extended up to 0.6 s (bounded by the next line) for\n  subtitle display; raw alignment values are kept as `aligned_start/aligned_end`."
+}

@@ -225,6 +225,26 @@ export class Idol {
     this.qaFlexMax = Math.max(this.qaFlexMax || 0, flex);
   }
 
+  // Turn the hand to a world orientation the way an arm does it: the roll is shared by the forearm (pronation /
+  // supination) and the wrist, and the remaining bend is capped at a comfortable wrist range.
+  orientHand(S, worldQ, w) {
+    const lo = this.b(S + 'LowerArm'), hand = this.b(S + 'Hand'), ax = hand.position.clone().normalize();
+    lo.updateMatrixWorld(true);
+    const rel = lo.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(worldQ);
+    if (rel.w < 0) rel.set(-rel.x, -rel.y, -rel.z, -rel.w);
+    const d = rel.x * ax.x + rel.y * ax.y + rel.z * ax.z;
+    let roll = 2 * Math.atan2(d, rel.w); roll = Math.atan2(Math.sin(roll), Math.cos(roll));
+    const tw = new THREE.Quaternion().setFromAxisAngle(ax, roll), bend = rel.clone().multiply(tw.clone().invert()); // rel = bend * roll
+    let ang = 2 * Math.acos(Math.min(1, Math.abs(bend.w))); if (bend.w < 0) bend.set(-bend.x, -bend.y, -bend.z, -bend.w);
+    const lim = 1.05; if (ang > lim) { bend.slerp(new THREE.Quaternion(), 1 - lim / ang); this.qaWristClamp = (this.qaWristClamp || 0) + 1; ang = lim; }
+    this.qaWristMax = Math.max(this.qaWristMax || 0, ang * w); this.qaRollMax = Math.max(this.qaRollMax || 0, Math.abs(roll) * w);
+    const r = roll * w, share = 0.6;
+    lo.quaternion.multiply(new THREE.Quaternion().setFromAxisAngle(ax, r * share));
+    const b = new THREE.Quaternion().slerp(bend, w), un = new THREE.Quaternion().setFromAxisAngle(ax, -r * share);
+    hand.quaternion.copy(un.multiply(b).multiply(new THREE.Quaternion().setFromAxisAngle(ax, r)));
+    hand.updateMatrixWorld(true);
+  }
+
   orientEnd(endN, worldQ) {
     const en = this.b(endN);
     const pq = en.parent.getWorldQuaternion(_q).invert();
@@ -290,6 +310,8 @@ export class Idol {
         }
       }
       const tgt = sh.clone().add(this.dirWorld([rel[0] * this.mirror ** 0, rel[1], rel[2]]).multiplyScalar(Math.hypot(...rel) * this.armLen));
+      const goal = pose.hand && pose.hand[side]; // interact.js: world-space wrist target and hand orientation
+      if (goal && goal.w > 0) tgt.lerp(goal.p, goal.w);
       // elbow guide vectors follow the torso's yaw (they are authored relative to the torso, not the root)
       const thP = (pose.hipRot[1] || 0) + (pose.spine[1] || 0) + (pose.chest[1] || 0);
       const pv = side === 'L' ? pose.pl : pose.pr;
@@ -307,6 +329,7 @@ export class Idol {
       }
       // wrist: slight natural bend
       this.setBoneEuler(S + 'Hand', [0, 0, (side === 'L' ? -1 : 1) * (pose.wrist || 0.1)]);
+      if (goal && goal.q && goal.qw > 0) this.orientHand(S, goal.q, goal.qw);
       this.handShape(S, side === 'L' ? pose.hsL : pose.hsR);
     }
     // legs IK to planted feet

@@ -7,6 +7,7 @@
 import * as THREE from 'three';
 import { FootPlan } from './character.js';
 import { faceAt } from './face.js';
+import { planTravel, planPivot, commit, lowerGait } from './gait.js';
 
 const smooth = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
 const sstep = (a, b, x) => smooth((x - a) / (b - a));
@@ -346,6 +347,9 @@ export class Choreo {
         P.step(s.t1 - 0.002, 0.001, 'R', [e[0] - l[0] * stc, e[1] - l[1] * stc], 0);
         P.setYaw(s.t1 - 0.002, yawE, true);
         P.cur.pos = e.slice();
+      } else if (s.move === 'travel' || s.move === 'pivot') { // continuous gait (gait.js)
+        s._gait = s.move === 'travel' ? planTravel(s, P, stc, bl) : planPivot(s, P, stc);
+        commit(s._gait, P); P.setYaw(s.t1, s._gait.endYaw, true);
       } else if (s.move === 'spin') {
       } else if (bts.length) {
         const fL = P.cur.L, fR = P.cur.R;
@@ -386,6 +390,11 @@ export class Choreo {
       const gL = this.ground(seg, ...fL), gR = this.ground(seg, ...fR);
       return { root: p, rootY: Math.min(gL, gR), yaw, hipX: 0, drop: 0.06, swingL: -1, swingR: -1, slide: true,
         feet: { L: [fL[0], gL, fL[1], 0, 0], R: [fR[0], gR, fR[1], 0, 0] } };
+    }
+    if (seg && seg._gait) {
+      const g = lowerGait(seg._gait, t, this.idol.legLen);
+      if (seg.ground) { const y = this.ground(seg, ...g.root); g.rootY = y; g.feet.L[1] += y; g.feet.R[1] += y; }
+      return g;
     }
     const fl = P.footAt('L', t), fr = P.footAt('R', t);
     let yaw = P.yawAt(t);
@@ -479,6 +488,7 @@ const ARMS = {
   holdR: () => ({ hr: [-0.5, -0.78, 0.18], hsR: HS.soft }),
   card: () => ({ hr: [-0.5, 0.12, 0.42], hsR: HS.peace }),
   stream: (c) => ({ hl: [0.3, 0.05 + 0.03 * Math.sin(c.t * 2), 0.66], hr: [-0.3, 0.05 + 0.03 * Math.sin(c.t * 2 + 1), 0.66], hsL: HS.open, hsR: HS.open }),
+  chest: () => ({ hr: [0.25, -0.42, 0.42], hsR: HS.soft }),
   offer: () => ({ hr: [-0.18, -0.1, 0.62], hsR: HS.open }),
   type: (c) => ({ hl: [0.12, -0.46, 0.44], hr: [-0.12, -0.46 + 0.025 * Math.max(0, Math.sin(c.t * 9.5)), 0.44], hsL: HS.relax, hsR: HS.point }),
   tap: (c) => ({ hr: [-0.16, -0.12 - 0.06 * Math.max(0, Math.sin(c.lt * 8)), 0.55], hsR: HS.point }),
@@ -489,6 +499,7 @@ const ARMS = {
   brow: () => ({ hr: [-0.1, 0.4, 0.32], hsR: HS.open, hl: [0.16, -0.62, 0.2], hsL: HS.soft }),
   globe: (c) => { const a = (c.lt / 0.395) * Math.PI * 2; return { hl: [0.2 + 0.06 * Math.cos(a), 0.02 + 0.08 * Math.sin(a), 0.55], hr: [-0.2 - 0.06 * Math.cos(a), 0.02 - 0.08 * Math.sin(a), 0.55], hsL: HS.claw, hsR: HS.claw }; },
   pushup: () => ({ hl: [0.17, 0.38, 0.78], hr: [-0.17, 0.38, 0.78], hsL: HS.open, hsR: HS.open }),
+  lookpalm: () => ({ hl: [0.0, -0.42, 0.5], hr: [-0.05, -0.4, 0.52], hsL: HS.open, hsR: HS.open, pl: POLE.down, pr: M(POLE.down) }),
   palmup: () => ({ hr: [-0.18, -0.2, 0.55], hsR: HS.open }),
   wait: () => ({ hr: [-0.34, -0.16, 0.6], hsR: HS.open, hl: [0.16, -0.62, 0.2], hsL: HS.soft }),
   catch: () => ({ hl: [0.08, -0.05, 0.55], hr: [-0.08, -0.05, 0.55], hsL: HS.open, hsR: HS.open }),
@@ -766,6 +777,13 @@ export const MOVES = {
   },
   idle: (c) => addG(P({ head: [0, 0.05 * Math.sin(c.t * 0.6), 0.03] }), groove(c, 0.3)),
   walk: (c) => addG(P({ ...walkArms(c, 1.1), chest: [0.04, 0, 0], expr: { happy: 0.3 } }), groove(c, 0.5)),
+  // continuous walk / turn on the spot (gait.js): counter-swinging arms, shoulders against hips, soft elbows
+  travel: (c) => {
+    const g = c.low.gait ?? 0, a = c.low.gaitAmp ?? 0, sw = c.seg.swing ?? 1; // g = +1: right foot forward, left arm forward
+    return addG(P({ hl: [0.2, -0.88, 0.1 + 0.34 * g * sw], hr: [-0.2, -0.88, 0.1 - 0.34 * g * sw], hsL: HS.soft, hsR: HS.soft,
+      hipRot: [0, 0.09 * g, 0], spine: [0.02 + 0.03 * a, -0.06 * g, 0], chest: [0.02, -0.09 * g, 0], neck: [0, 0.03 * g, 0], head: [-0.03, 0.03 * g, 0], expr: c.seg.expr || {} }), groove(c, 0.1));
+  },
+  pivot: (c) => MOVES.travel(c),
   backwalk: (c) => addG(P({ ...walkArms(c, 0.7), spine: [-0.06, 0, 0], expr: {} }), groove(c, 0.4)),
   tiptoe: (c) => addG(P({ hl: [0.3, -0.55, 0.45], hr: [-0.3, -0.55, 0.45], hsL: HS.claw, hsR: HS.claw, spine: [0.12, 0, 0], head: [0.15, 0.15 * Math.sin(c.t * 2), 0], expr: { sad: 0.35 } }), groove(c, 0.2)),
   goto: (c) => addG(P({ ...walkArms(c, 1.0), expr: c.seg.expr || { happy: 0.3 } }), groove(c, 0.4)),

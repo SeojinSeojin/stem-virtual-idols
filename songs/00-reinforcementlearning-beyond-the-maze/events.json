@@ -1,0 +1,64 @@
+{
+ "note": "Curated musical event timeline for 강화학습 (editable). Measured from the Demucs stems at bar resolution (instrumental RMS E, <150 Hz energy L, spectral flux F, vocal V; normalised per song) and the forced alignment. 143.6 BPM, beat 0.418 s, bar 1.67 s. Interpretations are the agent's creative judgment, not ground truth.",
+ "events": [
+  {
+   "t": 0.0,
+   "end": 10.61,
+   "type": "intro_hook",
+   "intensity": 0.25,
+   "note": "no kick (L 0.00-0.09), soft pad; hook vocal from 0.36"
+  },
+  {
+   "t": 10.61,
+   "end": 13.89,
+   "type": "build",
+   "intensity": 0.5,
+   "note": "hats/flux enter (F 0.51) under '강화학습, 리턴을…'"
+  },
+  {
+   "t": 12.3,
+   "end": 13.5,
+   "type": "instrumental_pause",
+   "note": "held breath before the drop"
+  },
+  {
+   "t": 13.89,
+   "type": "drop",
+   "intensity": 0.75,
+   "note": "verse beat enters (L 0.43, F 0.55) on the agent/state line"
+  },
+  {
+   "t": 25.33,
+   "end": 26.96,
+   "type": "dip",
+   "intensity": 0.3,
+   "note": "low end drops out (L 0.10) under 'Q는 이 상태에서…': the stair rest scene"
+  },
+  {
+   "t": 26.96,
+   "type": "drop",
+   "intensity": 0.9,
+   "note": "big hit (E 0.66, F 1.00) on the Bellman line"
+  },
+  {
+   "t": 30.23,
+   "type": "drop",
+   "intensity": 0.95,
+   "note": "second hit (E 0.92) on the epsilon line"
+  },
+  {
+   "t": 33.51,
+   "end": 43.31,
+   "type": "final_chorus",
+   "intensity": 1.0,
+   "note": "fullest section (E 0.84-1.00, V up to 1.00)"
+  },
+  {
+   "t": 43.31,
+   "end": 47.52,
+   "type": "outro",
+   "intensity": 0.6,
+   "note": "energy eases (E 0.57); tail after 46.0"
+  }
+ ]
+}

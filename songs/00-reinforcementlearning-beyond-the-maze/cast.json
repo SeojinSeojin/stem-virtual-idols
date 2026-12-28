@@ -1,0 +1,16 @@
+{
+ "song": "00-reinforcementlearning-beyond-the-maze",
+ "mode": "duo",
+ "members": ["haeon", "yul"],
+ "center": "haeon",
+ "voice_analysis": "Not used for casting (one lead vocal on the recording). Lines are shared by the story: see storyboard singers.",
+ "parts": {"default": ["haeon", "yul"]},
+ "wardrobe": {"default": {"haeon": "v2_soft_a", "yul": "v2_soft_b"}, "changes": []},
+ "recolor": {
+  "note": "Load-time colourway only (src/web/src/recolor.js); the approved VRMs are unchanged. HAEON's trench coat becomes moonlit ivory with midnight-navy trousers (Moonlight Explorer).",
+  "haeon/v2_soft_a": [
+   {"match": "^Look_N00_007_01_Tops_01_CLOTH_02", "to": "#e9e6f2", "shade": 0.74},
+   {"match": "^Look_N00_001_01_Bottoms", "to": "#2b3159", "shade": 0.7}
+  ]
+ }
+}

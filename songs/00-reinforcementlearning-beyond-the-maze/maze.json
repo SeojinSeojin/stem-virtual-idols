@@ -1,0 +1,45 @@
+{
+ "note": "Single source of truth for BEYOND THE MAZE: geometry, state graph, rewards. The renderer builds the walls from it, the storyboard takes its waypoints from it, tests/maze check it. Cells are [col,row]; world x=(col-origin[0])*cell, z=(row-origin[1])*cell; north is -z.",
+ "gamma": 0.9,
+ "epsilon": 0.2,
+ "cell": 3.2, "wallH": 3.0, "wallT": 0.3, "cols": 9, "rows": 9, "origin": [4, 6], "seed": 77,
+ "corridors": [
+  {"id": "entrance", "cells": [[4,8],[4,7],[4,6]]},
+  {"id": "A", "cells": [[4,6],[5,6],[6,6],[7,6]]},
+  {"id": "C", "cells": [[4,6],[3,6],[2,6],[2,5]]},
+  {"id": "B0", "cells": [[4,6],[4,5],[4,4]]},
+  {"id": "S1go", "cells": [[4,4],[5,4],[6,4]]},
+  {"id": "S1side", "cells": [[4,4],[3,4]]},
+  {"id": "S2go", "cells": [[6,4],[6,3],[6,2],[6,1]]},
+  {"id": "S2side", "cells": [[6,4],[7,4]]}
+ ],
+ "rooms": [{"id": "sanctuary", "from": [5,0], "to": [7,1]}],
+ "terrace": {"from": [1,1], "to": [2,2], "height": 4.4},
+ "doors": [
+  {"id": "doorA", "edge": [[4,6],[5,6]], "kind": "arch"},
+  {"id": "doorC", "edge": [[4,6],[3,6]], "kind": "door"},
+  {"id": "doorB", "edge": [[4,6],[4,5]], "kind": "arch"},
+  {"id": "gate", "edge": [[4,5],[4,4]], "kind": "gate"},
+  {"id": "golden", "edge": [[6,2],[6,1]], "kind": "golden"}
+ ],
+ "states": {
+  "S0": {"cell": [4,6], "label": "S₀"},
+  "S1": {"cell": [4,4], "label": "S₁"},
+  "S2": {"cell": [6,4], "label": "S₂"},
+  "TA": {"cell": [6,6], "label": "end", "terminal": true, "kind": "familiar reward"},
+  "TB": {"cell": [6,1], "label": "goal", "terminal": true, "kind": "sanctuary"},
+  "DC": {"cell": [2,5], "label": "dead end", "terminal": true, "kind": "dead end"},
+  "D1": {"cell": [3,4], "label": "dead end", "terminal": true, "kind": "dead end"},
+  "D2": {"cell": [7,4], "label": "dead end", "terminal": true, "kind": "dead end"}
+ },
+ "actions": {
+  "S0": {"A": {"to": "TA", "r": 3, "via": [[4,6],[5,6],[6,6]]},
+         "B": {"to": "S1", "r": -1, "via": [[4,6],[4,5],[4,4]], "gate": "gate"},
+         "C": {"to": "DC", "r": 0, "via": [[4,6],[3,6],[2,6],[2,5]]}},
+  "S1": {"go": {"to": "S2", "r": 0, "via": [[4,4],[5,4],[6,4]]},
+         "side": {"to": "D1", "r": 0, "via": [[4,4],[3,4]]}},
+  "S2": {"go": {"to": "TB", "r": 10, "via": [[6,4],[6,3],[6,2],[6,1]], "gate": "golden"},
+         "side": {"to": "D2", "r": 0, "via": [[6,4],[7,4]]}}
+ },
+ "conventions": "Deterministic, episodic. A dead end is a terminal state with reward 0, so a failed attempt returns 0 and the next attempt is a new episode from S0. The -1 is the reward of the transition S0 -B-> S1; the token paid at the gate comes from the explorer's starting inventory and is not itself the return."
+}

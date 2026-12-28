@@ -1,0 +1,869 @@
+[
+ {
+  "line_id": 0,
+  "section": "hook",
+  "start": 0.36,
+  "end": 3.25,
+  "sung_end": 3.2,
+  "original": "Explore, explore, 아는 길을 벗어나",
+  "korean": "탐험해, 탐험해, 아는 길을 벗어나",
+  "english": "Explore, explore, leave the road you know",
+  "highlight_terms": [
+   "Explore",
+   "explore"
+  ],
+  "needs_review": false,
+  "words": [
+   {
+    "word": "Explore,",
+    "start": 0.36,
+    "end": 0.94,
+    "probability": 0.449
+   },
+   {
+    "word": "explore,",
+    "start": 0.98,
+    "end": 1.44,
+    "probability": 0.255
+   },
+   {
+    "word": "아는",
+    "start": 1.84,
+    "end": 2.22,
+    "probability": 0.953
+   },
+   {
+    "word": "길을",
+    "start": 2.22,
+    "end": 2.7,
+    "probability": 0.985
+   },
+   {
+    "word": "벗어나",
+    "start": 2.7,
+    "end": 3.2,
+    "probability": 0.994
+   }
+  ],
+  "ko_display": "Explore, explore, 아는 길을 벗어나"
+ },
+ {
+  "line_id": 1,
+  "section": "hook",
+  "start": 3.3,
+  "end": 6.83,
+  "sung_end": 6.42,
+  "original": "Exploit만 하면 더 큰 reward는 못 찾아",
+  "korean": "활용만 하면 더 큰 보상은 못 찾아",
+  "english": "Only exploit, and you'll never find the bigger reward",
+  "highlight_terms": [
+   "Exploit",
+   "exploit",
+   "reward"
+  ],
+  "needs_review": false,
+  "words": [
+   {
+    "word": "Exploit만",
+    "start": 3.3,
+    "end": 4.26,
+    "probability": 0.446
+   },
+   {
+    "word": "하면",
+    "start": 4.26,
+    "end": 4.58,
+    "probability": 0.89
+   },
+   {
+    "word": "더",
+    "start": 4.58,
+    "end": 4.86,
+    "probability": 0.965
+   },
+   {
+    "word": "큰",
+    "start": 4.86,
+    "end": 5.06,
+    "probability": 0.992
+   },
+   {
+    "word": "reward는",
+    "start": 5.06,
+    "end": 5.9,
+    "probability": 0.393
+   },
+   {
+    "word": "못",
+    "start": 5.9,
+    "end": 6.14,
+    "probability": 0.997
+   },
+   {
+    "word": "찾아",
+    "start": 6.14,
+    "end": 6.42,
+    "probability": 0.8
+   }
+  ],
+  "ko_display": "Exploit만 하면 더 큰 reward는 못 찾아"
+ },
+ {
+  "line_id": 2,
+  "section": "hook",
+  "start": 6.88,
+  "end": 10.07,
+  "sung_end": 9.92,
+  "original": "Trial and error, 틀려도 다시",
+  "korean": "시행착오, 틀려도 다시",
+  "english": "Trial and error: wrong, then try again",
+  "highlight_terms": [
+   "Trial and error"
+  ],
+  "needs_review": false,
+  "words": [
+   {
+    "word": "Trial",
+    "start": 6.88,
+    "end": 7.46,
+    "probability": 0.627
+   },
+   {
+    "word": "and",
+    "start": 7.46,
+    "end": 7.78,
+    "probability": 0.826
+   },
+   {
+    "word": "error,",
+    "start": 7.78,
+    "end": 8.3,
+    "probability": 0.968
+   },
+   {
+    "word": "틀려도",
+    "start": 8.5,
+    "end": 9.4,
+    "probability": 0.746
+   },
+   {
+    "word": "다시",
+    "start": 9.4,
+    "end": 9.92,
+    "probability": 0.95
+   }
+  ],
+  "ko_display": "Trial and error, 틀려도 다시"
+ },
+ {
+  "line_id": 3,
+  "section": "hook",
+  "start": 10.12,
+  "end": 13.35,
+  "sung_end": 13.24,
+  "original": "강화학습, 리턴을 끝까지 키워",
+  "korean": "강화학습, 리턴을 끝까지 키워",
+  "english": "Reinforcement learning: grow the return all the way",
+  "highlight_terms": [
+   "강화학습",
+   "리턴",
+   "return",
+   "Reinforcement learning"
+  ],
+  "needs_review": false,
+  "words": [
+   {
+    "word": "강화학습,",
+    "start": 10.12,
+    "end": 10.84,
+    "probability": 0.556
+   },
+   {
+    "word": "리턴을",
+    "start": 10.96,
+    "end": 11.74,
+    "probability": 0.7
+   },
+   {
+    "word": "끝까지",
+    "start": 11.74,
+    "end": 12.62,
+    "probability": 0.989
+   },
+   {
+    "word": "키워",
+    "start": 12.62,
+    "end": 13.24,
+    "probability": 0.993
+   }
+  ],
+  "ko_display": "강화학습, 리턴을 끝까지 키워"
+ },
+ {
+  "line_id": 4,
+  "section": "verse_1",
+  "start": 13.4,
+  "end": 15.43,
+  "sung_end": 15.42,
+  "original": "에이전트는 state를 보고 action을 골라",
+  "korean": "에이전트는 상태를 보고 행동을 골라",
+  "english": "The agent looks at the state and picks an action",
+  "highlight_terms": [
+   "에이전트",
+   "state",
+   "action",
+   "agent"
+  ],
+  "needs_review": false,
+  "words": [
+   {
+    "word": "에이전트는",
+    "start": 13.4,
+    "end": 14.14,
+    "probability": 0.726
+   },
+   {
+    "word": "state를",
+    "start": 14.14,
+    "end": 14.5,
+    "probability": 0.384
+   },
+   {
+    "word": "보고",
+    "start": 14.5,
+    "end": 14.7,
+    "probability": 0.991
+   },
+   {
+    "word": "action을",
+    "start": 14.7,
+    "end": 15.18,
+    "probability": 0.914
+   },
+   {
+    "word": "골라",
+    "start": 15.18,
+    "end": 15.42,
+    "probability": 0.986
+   }
+  ],
+  "ko_display": "에이전트는 state를 보고 action을 골라"
+ },
+ {
+  "line_id": 5,
+  "section": "verse_1",
+  "start": 15.48,
+  "end": 17.03,
+  "sung_end": 17.0,
+  "original": "환경은 reward와 다음 state를 돌려줘",
+  "korean": "환경은 보상과 다음 상태를 돌려줘",
+  "english": "The environment gives back a reward and the next state",
+  "highlight_terms": [
+   "환경",
+   "reward",
+   "state",
+   "environment"
+  ],
+  "needs_review": false,
+  "words": [
+   {
+    "word": "환경은",
+    "start": 15.48,
+    "end": 15.82,
+    "probability": 0.885
+   },
+   {
+    "word": "reward와",
+    "start": 15.82,
+    "end": 16.14,
+    "probability": 0.313
+   },
+   {
+    "word": "다음",
+    "start": 16.14,
+    "end": 16.24,
+    "probability": 0.001
+   },
+   {
+    "word": "state를",
+    "start": 16.24,
+    "end": 16.58,
+    "probability": 0.694
+   },
+   {
+    "word": "돌려줘",
+    "start": 16.58,
+    "end": 17.0,
+    "probability": 0.975
+   }
+  ],
+  "ko_display": "환경은 reward와 다음 state를 돌려줘"
+ },
+ {
+  "line_id": 6,
+  "section": "verse_1",
+  "start": 17.08,
+  "end": 19.19,
+  "sung_end": 19.06,
+  "original": "상태마다 행동을 고르는 규칙, 그게 policy",
+  "korean": "상태마다 행동을 고르는 규칙, 그게 정책",
+  "english": "The rule that picks an action in each state: that's the policy",
+  "highlight_terms": [
+   "policy"
+  ],
+  "needs_review": false,
+  "words": [
+   {
+    "word": "상태마다",
+    "start": 17.08,
+    "end": 17.4,
+    "probability": 0.983
+   },
+   {
+    "word": "행동을",
+    "start": 17.4,
+    "end": 17.84,
+    "probability": 0.992
+   },
+   {
+    "word": "고르는",
+    "start": 17.84,
+    "end": 18.2,
+    "probability": 0.988
+   },
+   {
+    "word": "규칙,",
+    "start": 18.2,
+    "end": 18.6,
+    "probability": 0.998
+   },
+   {
+    "word": "그게",
+    "start": 18.62,
+    "end": 18.82,
+    "probability": 0.894
+   },
+   {
+    "word": "policy",
+    "start": 18.82,
+    "end": 19.06,
+    "probability": 0.94
+   }
+  ],
+  "ko_display": "상태마다 행동을 고르는 규칙, 그게 policy"
+ },
+ {
+  "line_id": 7,
+  "section": "verse_1",
+  "start": 19.24,
+  "end": 20.89,
+  "sung_end": 20.82,
+  "original": "목표는 보상의 합, 리턴을 최대로",
+  "korean": "목표는 보상의 합, 리턴을 최대로",
+  "english": "The goal is the sum of rewards: maximize the return",
+  "highlight_terms": [
+   "보상의 합",
+   "리턴",
+   "return",
+   "sum of rewards"
+  ],
+  "needs_review": false,
+  "words": [
+   {
+    "word": "목표는",
+    "start": 19.24,
+    "end": 19.56,
+    "probability": 0.629
+   },
+   {
+    "word": "보상의",
+    "start": 19.56,
+    "end": 19.9,
+    "probability": 0.436
+   },
+   {
+    "word": "합,",
+    "start": 19.9,
+    "end": 20.04,
+    "probability": 0.001
+   },
+   {
+    "word": "리턴을",
+    "start": 20.16,
+    "end": 20.32,
+    "probability": 0.282
+   },
+   {
+    "word": "최대로",
+    "start": 20.32,
+    "end": 20.82,
+    "probability": 0.648
+   }
+  ],
+  "ko_display": "목표는 보상의 합, 리턴을 최대로"
+ },
+ {
+  "line_id": 8,
+  "section": "verse_1",
+  "start": 20.94,
+  "end": 23.07,
+  "sung_end": 23.1,
+  "original": "감마는 할인율, 먼 보상일수록 작게",
+  "korean": "감마는 할인율, 먼 보상일수록 작게",
+  "english": "Gamma is the discount rate: the farther the reward, the smaller it counts",
+  "highlight_terms": [
+   "감마",
+   "할인율",
+   "Gamma",
+   "discount rate"
+  ],
+  "needs_review": false,
+  "words": [
+   {
+    "word": "감마는",
+    "start": 20.94,
+    "end": 21.38,
+    "probability": 0.316
+   },
+   {
+    "word": "할인율,",
+    "start": 21.38,
+    "end": 21.88,
+    "probability": 0.399
+   },
+   {
+    "word": "먼",
+    "start": 21.96,
+    "end": 22.06,
+    "probability": 0.009
+   },
+   {
+    "word": "보상일수록",
+    "start": 22.06,
+    "end": 22.76,
+    "probability": 0.92
+   },
+   {
+    "word": "작게",
+    "start": 22.76,
+    "end": 23.1,
+    "probability": 0.963
+   }
+  ],
+  "ko_display": "감마는 할인율, 먼 보상일수록 작게"
+ },
+ {
+  "line_id": 9,
+  "section": "verse_1",
+  "start": 23.12,
+  "end": 24.91,
+  "sung_end": 24.92,
+  "original": "가치 함수는 이 상태가 얼마나 좋은지",
+  "korean": "가치 함수는 이 상태가 얼마나 좋은지",
+  "english": "The value function: how good this state is",
+  "highlight_terms": [
+   "가치 함수",
+   "value function"
+  ],
+  "needs_review": false,
+  "words": [
+   {
+    "word": "가치",
+    "start": 23.12,
+    "end": 23.34,
+    "probability": 0.508
+   },
+   {
+    "word": "함수는",
+    "start": 23.34,
+    "end": 23.72,
+    "probability": 0.69
+   },
+   {
+    "word": "이",
+    "start": 23.72,
+    "end": 23.8,
+    "probability": 0.006
+   },
+   {
+    "word": "상태가",
+    "start": 23.8,
+    "end": 24.18,
+    "probability": 0.98
+   },
+   {
+    "word": "얼마나",
+    "start": 24.18,
+    "end": 24.44,
+    "probability": 0.982
+   },
+   {
+    "word": "좋은지",
+    "start": 24.44,
+    "end": 24.92,
+    "probability": 0.979
+   }
+  ],
+  "ko_display": "가치 함수는 이 상태가 얼마나 좋은지"
+ },
+ {
+  "line_id": 10,
+  "section": "verse_1",
+  "start": 24.96,
+  "end": 26.59,
+  "sung_end": 26.64,
+  "original": "큐는 이 상태에서 이 행동의 가치",
+  "korean": "큐는 이 상태에서 이 행동의 가치",
+  "english": "Q is the value of this action in this state",
+  "highlight_terms": [
+   "큐",
+   "Q"
+  ],
+  "needs_review": false,
+  "words": [
+   {
+    "word": "큐는",
+    "start": 24.96,
+    "end": 25.16,
+    "probability": 0.651
+   },
+   {
+    "word": "이",
+    "start": 25.16,
+    "end": 25.32,
+    "probability": 0.938
+   },
+   {
+    "word": "상태에서",
+    "start": 25.32,
+    "end": 25.86,
+    "probability": 0.993
+   },
+   {
+    "word": "이",
+    "start": 25.86,
+    "end": 26.02,
+    "probability": 0.933
+   },
+   {
+    "word": "행동의",
+    "start": 26.02,
+    "end": 26.4,
+    "probability": 0.7
+   },
+   {
+    "word": "가치",
+    "start": 26.4,
+    "end": 26.64,
+    "probability": 0.846
+   }
+  ],
+  "ko_display": "큐는 이 상태에서 이 행동의 가치"
+ },
+ {
+  "line_id": 11,
+  "section": "verse_1",
+  "start": 26.64,
+  "end": 29.61,
+  "sung_end": 29.64,
+  "original": "보상 더하기 감마 곱하기 다음 최대 큐, 벨만 방정식",
+  "korean": "보상 더하기 감마 곱하기 다음 최대 큐, 벨만 방정식",
+  "english": "Reward plus gamma times the next max Q: the Bellman equation",
+  "highlight_terms": [
+   "벨만 방정식",
+   "감마",
+   "최대 큐",
+   "Bellman equation",
+   "gamma",
+   "max Q"
+  ],
+  "needs_review": false,
+  "words": [
+   {
+    "word": "보상",
+    "start": 26.64,
+    "end": 26.84,
+    "probability": 0.08
+   },
+   {
+    "word": "더하기",
+    "start": 26.84,
+    "end": 27.18,
+    "probability": 0.564
+   },
+   {
+    "word": "감마",
+    "start": 27.18,
+    "end": 27.58,
+    "probability": 0.551
+   },
+   {
+    "word": "곱하기",
+    "start": 27.58,
+    "end": 27.96,
+    "probability": 0.311
+   },
+   {
+    "word": "다음",
+    "start": 27.96,
+    "end": 28.16,
+    "probability": 0.187
+   },
+   {
+    "word": "최대",
+    "start": 28.16,
+    "end": 28.42,
+    "probability": 0.389
+   },
+   {
+    "word": "큐,",
+    "start": 28.42,
+    "end": 28.72,
+    "probability": 0.767
+   },
+   {
+    "word": "벨만",
+    "start": 28.72,
+    "end": 29.14,
+    "probability": 0.26
+   },
+   {
+    "word": "방정식",
+    "start": 29.14,
+    "end": 29.64,
+    "probability": 0.477
+   }
+  ],
+  "ko_display": "보상 더하기 감마 곱하기 다음 최대 큐, 벨만 방정식"
+ },
+ {
+  "line_id": 12,
+  "section": "verse_1",
+  "start": 29.66,
+  "end": 32.91,
+  "sung_end": 32.86,
+  "original": "엡실론만큼은 랜덤으로, explore와 exploit 사이",
+  "korean": "엡실론만큼은 랜덤으로, 탐험과 활용 사이",
+  "english": "With probability epsilon, go random: between explore and exploit",
+  "highlight_terms": [
+   "엡실론",
+   "epsilon",
+   "explore",
+   "exploit"
+  ],
+  "needs_review": false,
+  "words": [
+   {
+    "word": "엡실론만큼은",
+    "start": 29.66,
+    "end": 30.54,
+    "probability": 0.487
+   },
+   {
+    "word": "랜덤으로,",
+    "start": 30.54,
+    "end": 31.06,
+    "probability": 0.969
+   },
+   {
+    "word": "explore와",
+    "start": 31.14,
+    "end": 31.7,
+    "probability": 0.15
+   },
+   {
+    "word": "exploit",
+    "start": 31.7,
+    "end": 32.16,
+    "probability": 0.156
+   },
+   {
+    "word": "사이",
+    "start": 32.16,
+    "end": 32.86,
+    "probability": 0.435
+   }
+  ],
+  "ko_display": "엡실론만큼은 랜덤으로, explore와 exploit 사이"
+ },
+ {
+  "line_id": 13,
+  "section": "final_hook",
+  "start": 32.96,
+  "end": 36.07,
+  "sung_end": 35.9,
+  "original": "늦게 오는 reward, 그래도 난 가",
+  "korean": "늦게 오는 보상, 그래도 난 가",
+  "english": "The reward comes late, but I still go",
+  "highlight_terms": [
+   "reward"
+  ],
+  "needs_review": false,
+  "words": [
+   {
+    "word": "늦게",
+    "start": 32.96,
+    "end": 33.28,
+    "probability": 0.973
+   },
+   {
+    "word": "오는",
+    "start": 33.28,
+    "end": 33.74,
+    "probability": 0.925
+   },
+   {
+    "word": "reward,",
+    "start": 33.74,
+    "end": 34.12,
+    "probability": 0.333
+   },
+   {
+    "word": "그래도",
+    "start": 34.62,
+    "end": 34.92,
+    "probability": 0.962
+   },
+   {
+    "word": "난",
+    "start": 34.92,
+    "end": 35.52,
+    "probability": 0.992
+   },
+   {
+    "word": "가",
+    "start": 35.52,
+    "end": 35.9,
+    "probability": 0.001
+   }
+  ],
+  "ko_display": "늦게 오는 reward, 그래도 난 가"
+ },
+ {
+  "line_id": 14,
+  "section": "final_hook",
+  "start": 36.12,
+  "end": 39.45,
+  "sung_end": 39.18,
+  "original": "지금의 손해가 내일의 return",
+  "korean": "지금의 손해가 내일의 리턴",
+  "english": "Today's loss is tomorrow's return",
+  "highlight_terms": [
+   "return"
+  ],
+  "needs_review": false,
+  "words": [
+   {
+    "word": "지금의",
+    "start": 36.12,
+    "end": 36.86,
+    "probability": 0.65
+   },
+   {
+    "word": "손해가",
+    "start": 36.86,
+    "end": 37.64,
+    "probability": 0.347
+   },
+   {
+    "word": "내일의",
+    "start": 37.64,
+    "end": 38.5,
+    "probability": 0.971
+   },
+   {
+    "word": "return",
+    "start": 38.5,
+    "end": 39.18,
+    "probability": 0.485
+   }
+  ],
+  "ko_display": "지금의 손해가 내일의 return"
+ },
+ {
+  "line_id": 15,
+  "section": "final_hook",
+  "start": 39.5,
+  "end": 42.41,
+  "sung_end": 42.44,
+  "original": "Explore, explore, 두려워도 다시",
+  "korean": "탐험해, 탐험해, 두려워도 다시",
+  "english": "Explore, explore, again even when I'm scared",
+  "highlight_terms": [
+   "Explore",
+   "explore"
+  ],
+  "needs_review": false,
+  "words": [
+   {
+    "word": "Explore,",
+    "start": 39.5,
+    "end": 40.24,
+    "probability": 0.831
+   },
+   {
+    "word": "explore,",
+    "start": 40.24,
+    "end": 40.72,
+    "probability": 0.332
+   },
+   {
+    "word": "두려워도",
+    "start": 40.9,
+    "end": 41.84,
+    "probability": 0.986
+   },
+   {
+    "word": "다시",
+    "start": 41.84,
+    "end": 42.44,
+    "probability": 0.986
+   }
+  ],
+  "ko_display": "Explore, explore, 두려워도 다시"
+ },
+ {
+  "line_id": 16,
+  "section": "final_hook",
+  "start": 42.46,
+  "end": 46.56,
+  "sung_end": 45.96,
+  "original": "강화학습, 리턴을 끝까지 키워",
+  "korean": "강화학습, 리턴을 끝까지 키워",
+  "english": "Reinforcement learning: grow the return all the way",
+  "highlight_terms": [
+   "강화학습",
+   "리턴",
+   "return",
+   "Reinforcement learning"
+  ],
+  "needs_review": false,
+  "words": [
+   {
+    "word": "강화학습,",
+    "start": 42.46,
+    "end": 43.58,
+    "probability": 0.573
+   },
+   {
+    "word": "리턴을",
+    "start": 43.62,
+    "end": 44.44,
+    "probability": 0.685
+   },
+   {
+    "word": "끝까지",
+    "start": 44.44,
+    "end": 45.36,
+    "probability": 0.991
+   },
+   {
+    "word": "키워",
+    "start": 45.36,
+    "end": 45.96,
+    "probability": 0.989
+   }
+  ],
+  "ko_display": "강화학습, 리턴을 끝까지 키워"
+ }
+]
