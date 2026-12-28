@@ -1,0 +1,20 @@
+id: comedy-003-team-ghost
+format: comedy
+title: 팀원이 아무것도 안 했을 때
+situation: "팀원이 아무것도 안 했을 때"
+theme: forest
+outfit: casual
+music: sneaky
+scenes:
+  - { set: cafe, actors: [{ who: bomi, pose: unsure, tag: "보미 ENFP" }, { who: haeon, pose: neutral, tag: "해온 ISFJ" }], lines: [{ who: bomi, text: "그분 아직도 답이 없어?" }, { who: haeon, text: "바쁘실 수도 있으니까…" }] }
+  - { set: flat, prop: { kind: phone, title: "해온이 보낸 메시지", lines: ["월  혹시 시간 되실 때", "수  부담 갖지 마시고", "금  괜찮으시다면요 ㅎㅎ"], y: 0.36 }, actors: [], cap: "천사인가?", capY: 0.7 }
+  - { set: cafe, actors: [{ who: bomi, pose: confident }, { who: haeon, pose: unsure }], lines: [{ who: bomi, kind: shout, text: "내가 전화한다!" , react: { haeon: shocked } }, { who: haeon, text: "아니야, 내가 잘 정리했어.", pose: smile }] }
+  - { set: flat, color: "#1F5B47", prop: { kind: table, rows: [["이름", "맡은 일"], ["보미", "발표"], ["해온", "조사"], ["　", "　"]], y: 0.36 }, actors: [], dur: 3.6, cap: "한 줄이 비었다", capLast: true, capY: 0.68 }
+  - { set: hall, actors: [{ who: bomi, pose: shocked }, { who: haeon, pose: smile }], lines: [{ who: bomi, text: "이름을… 뺐어?" }, { who: haeon, text: "응, 메일은 교수님께도 같이 보냈어." }], hold: 0.2 }
+  - { set: speed, actors: [{ who: haeon, pose: smile, view: face, h: 1.1, dy: 0.08 }], cap: "제일 무서운 사람", capY: 0.72, sting: thump, dur: 2.4 }
+meta:
+  title: "팀플 무임승차를 만난 ISFJ가 제일 무섭다 | MBTI 상황극 #Shorts"
+  description: "화 한 번 안 내고 끝내는 해온식 해결법. MBTI는 재미로만 봐 주세요."
+  tags: [팀플, 무임승차, ISFJ, ENFP, 대학생 공감, STEM POP]
+  hook: "그분 아직도 답이 없어?"
+  thumb: 1.2

@@ -1,0 +1,16 @@
+id: science-004-balloon-in-a-car
+format: science
+title: 차 안의 헬륨 풍선
+paper: beige
+cast: [seol]
+music: bounce
+rounds:
+  - q: "차가 **앞으로 출발**하는 순간, 차 안의 헬륨 풍선은?"
+    given: "창문은 모두 닫혀 있고, 풍선은 바닥에 실로 묶여 있다"
+    viz: balloon
+    options: ["앞으로 기운다", "그대로 있다", "뒤로 기운다"]
+    answer: 0
+    think: 5
+    why: "무거운 **공기가 뒤로 몰리고**, 가벼운 풍선은 앞으로 밀려난다."
+sources: [{ claim: "A helium balloon in an accelerating car moves in the direction of the acceleration", url: "https://en.wikipedia.org/wiki/Buoyancy" }, { claim: "Demonstration and explanation", url: "https://sciencedemonstrations.fas.harvard.edu/presentations/helium-balloon-accelerating-frame" }]
+meta: { title: "차가 출발하면 풍선은 어디로 갈까? | 물리 퀴즈 #Shorts", description: "몸은 뒤로 쏠리는데 헬륨 풍선은 반대로 움직입니다.", tags: [물리 퀴즈, 부력, 관성, 과학 상식, STEM POP], hook: "차가 출발하는 순간", thumb: 2 }

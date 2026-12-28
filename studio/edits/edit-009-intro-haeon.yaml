@@ -1,0 +1,15 @@
+id: edit-009-intro-haeon
+kind: intro
+size: 1080
+cast: [haeon]
+sound: { src: prism-port, in: 13.57 }
+clips:
+  - { src: maze-port, in: 34.73, out: 35.17, crop: [360, 100, 1480] }
+  - { src: maze-port, in: 0.10, out: 1.17, crop: [420, 150, 1440] }
+  - { bg: "#1D4D3B", dur: 1.0, card: [{ text: "해온", size: 460 }] }
+  - { src: maze-port, in: 8.17, out: 9.0, crop: [480, 480, 1240] }
+  - { bg: "#F4E8CF", dur: 1.2, card: [{ text: "썼다가 지운 말이", size: 130, ink: "#1D4D3B" }, { text: "보낸 말보다 많다", size: 130, ink: "#1D4D3B" }] }
+  - { src: maze-port, in: 39.27, out: 40.0, crop: [420, 330, 1320] }
+  - { bg: "#1D4D3B", dur: 1.2, card: [{ text: "이기고", size: 210 }, { text: "사과하는 편", size: 150, ink: "#F6B23C" }] }
+  - { src: maze-port, in: 37.23, out: 37.97, crop: [300, 250, 1350] }
+meta: { title: "이기고 나서 사과하는 멤버 | 해온 소개 #Shorts", description: "STEM POP의 해온. 확률과 화학에 강하고, 빨리 고르는 일에 약합니다.", tags: [해온, 멤버 소개, 버추얼 아이돌, STEM POP], hook: "머리카락 사이의 눈" }

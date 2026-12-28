@@ -1,0 +1,10 @@
+id: observe-004-hidden-rule
+format: observe
+title: 숨은 규칙
+theme: ivory
+host: seol
+music: quiz
+rounds:
+  - { type: pattern, seed: 3, q: "**빈칸**에 들어갈 것은?", think: 8, why: "가로도 세로도 모양 셋, 색 셋. 개수는 오른쪽으로 하나씩 는다." }
+  - { type: pattern, seed: 12, q: "한 번 더, **빈칸**은?", think: 6, why: "모양, 색, 개수 세 가지를 따로 보면 쉽다." }
+meta: { title: "빈칸에 들어갈 그림은? 규칙은 3개 | 패턴 퀴즈 #Shorts", description: "모양, 색, 개수. 세 가지 규칙을 동시에 만족하는 답은 하나뿐입니다.", tags: [패턴 퀴즈, 추론 퀴즈, 규칙 찾기, 두뇌 게임, STEM POP], hook: "빈칸에 들어갈 것은?", thumb: 3 }

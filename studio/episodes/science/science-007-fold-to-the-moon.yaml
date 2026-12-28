@@ -1,0 +1,17 @@
+id: science-007-fold-to-the-moon
+format: science
+title: 종이를 42번 접으면
+paper: beige
+cast: [bomi]
+music: walk
+rounds:
+  - q: "두께 0.1mm 종이를 **42번** 반으로 접을 수 있다면, 그 두께는?"
+    given: "실제로는 못 접는다. 두께만 계산해 보면?"
+    viz: fold
+    options: ["한라산 높이쯤", "서울에서 부산 거리쯤", "달까지 가고도 남는다"]
+    answer: 2
+    think: 5
+    compute: fold
+    why: "접을 때마다 두 배. 42번이면 **약 44만 km**, 달은 평균 38만 km."
+sources: [{ claim: "Average Earth-Moon distance 384,400 km", url: "https://science.nasa.gov/moon/facts/" }]
+meta: { title: "종이를 42번 접으면 벌어지는 일 | 직관을 배신하는 수학 #Shorts", description: "0.1mm가 두 배씩 커지면 어디까지 갈까요?", tags: [수학 퀴즈, 지수, 거듭제곱, 달, STEM POP], hook: "종이를 42번 접으면", thumb: 2 }

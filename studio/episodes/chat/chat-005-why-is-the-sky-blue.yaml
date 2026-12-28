@@ -1,0 +1,33 @@
+id: chat-005-why-is-the-sky-blue
+format: chat
+title: 조카가 물어봤는데
+theme: lemon
+pov: seol
+mood: neutral
+clock: "16:20"
+room: { name: "질문 하나만" }
+music: bounce
+script:
+  - { who: bomi, say: "하늘이 왜 파란지 아는 사람? 조카가 물어봐" }
+  - { who: seol, say: "빛이 산란해서." }
+  - { who: bomi, say: "다섯 살이야" , react: thinking }
+  - { draft: "산란 세기는 파장의 네제곱에 반비례" }
+  - { who: seol, say: "파란빛이 공기에 더 잘 튕겨서 사방에서 와." }
+  - { who: bomi, say: "오 통과래!!", react: confident }
+  - { who: bomi, say: "근데 보라색이 더 잘 튕기지 않냐는데" , react: shocked }
+  - { who: yul, say: "조카 혹시 대학원생이야?" }
+  - { who: haeon, say: "햇빛엔 보라색이 더 적고, 우리 눈도 보라색엔 둔해서…" }
+  - { who: bomi, say: "해온이도 통과!!!", react: impressed }
+  - { who: bomi, say: "그럼 노을은 왜 빨개?" }
+  - { think: "끝이 없어" , react: deep }
+  - { who: seol, say: "조카 바꿔 줘. 직접 얘기할게." }
+  - { who: bomi, say: "아 조카는 아까 잠들었어" }
+  - { who: bomi, say: "이제부턴 내가 궁금한 거야", react: teasing }
+sources:
+  - { claim: "Rayleigh scattering ~ 1/wavelength^4; the sky is blue rather than violet because of the solar spectrum and the eye's sensitivity", url: "https://math.ucr.edu/home/baez/physics/General/BlueSky/blue_sky.html" }
+meta:
+  title: "다섯 살 조카의 질문이 점점 이상해진다 | STEM POP 단톡방 #Shorts"
+  description: "하늘은 왜 파랄까? 보라색이 더 잘 산란되는데도 하늘이 보라색이 아닌 이유까지."
+  tags: [하늘이 파란 이유, 과학, 단톡방, 레일리 산란, STEM POP]
+  hook: "하늘이 왜 파란지 아는 사람?"
+  thumb: 11

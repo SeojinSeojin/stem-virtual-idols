@@ -1,0 +1,16 @@
+id: versus-002-body-and-space
+format: versus
+music: prism
+title: 과학 상식 대결
+category: 과학 상식
+players: [bomi, seol]
+winner: bomi
+rounds:
+  - { q: "우리 몸에서 가장 작은 뼈가 있는 곳은?", options: ["귀", "코", "새끼발가락"], answer: 0, think: 4, picks: { bomi: 0, seol: 2 }, source: "https://en.wikipedia.org/wiki/Stapes", why: "귓속의 **등자뼈**. 길이가 3mm쯤" }
+  - { q: "문어의 심장은 몇 개?", options: ["1개", "2개", "3개"], answer: 2, think: 4, picks: { bomi: 2, seol: 2 }, source: "https://ocean.si.edu/ocean-life/invertebrates/how-many-hearts-does-octopus-have", why: "둘은 아가미로, 하나는 **온몸으로** 피를 보낸다" }
+  - { q: "햇빛이 지구까지 오는 데 걸리는 시간은?", options: ["약 1초", "약 8분", "약 하루"], answer: 1, think: 4, picks: { bomi: 0, seol: 1 }, check: "'약 '+Math.round(149597870.7/299792.458/60)+'분'", why: "1억 5천만 km를 빛의 속도로 **8분 남짓**" }
+  - { q: "다 자란 사람의 뼈가 더 많을까, 아기의 뼈가 더 많을까?", options: ["어른", "아기", "같다"], answer: 1, think: 4.5, buzz: bomi, at: 0.5, picks: { bomi: 1, seol: 0 }, source: "https://kidshealth.org/en/kids/bones.html", why: "자라면서 여러 뼈가 **하나로 붙는다**" }
+ending:
+  - { who: bomi, text: "설아, 나 이겼어! 진짜로!", pose: celebrate, react: impressed }
+  - { who: seol, text: "빛의 속도로 자랑하네.", pose: cool, react: teasing }
+meta: { title: "문어의 심장은 몇 개? 보미 vs 설 | 아이돌 대 아이돌 #Shorts", description: "몸과 우주에 관한 과학 상식 네 문제.", tags: [과학 상식, 퀴즈 대결, 인체, 우주, STEM POP], hook: "가장 작은 뼈가 있는 곳은?", thumb: 2.8 }

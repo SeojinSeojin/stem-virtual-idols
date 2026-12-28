@@ -1,0 +1,21 @@
+id: code-006-twenty-guesses
+format: code
+title: 백만 개 중에 하나
+music: bounce
+cast: [yul, seol]
+rounds:
+  - q: "1부터 **100만** 중 숫자 하나. ‘업/다운’만 듣고 늦어도 몇 번이면 맞힐까?"
+    options: ["20번", "1,000번", "50만 번"]
+    answer: 0
+    think: 5
+    compute: binary
+    why: "반씩 자르면 된다. 2를 20번 곱하면 **1,048,576**, 백만보다 크다."
+    picks: { yul: 1, seol: 0 }
+  - q: "마지막에 넣은 것부터 꺼내는 **뒤로 가기** 버튼, 어울리는 자료구조는?"
+    options: ["큐", "스택", "집합"]
+    answer: 1
+    think: 4
+    why: "접시 쌓기처럼 맨 위부터 꺼내는 게 **스택**. 큐는 줄 서기."
+    picks: { yul: 1, seol: 1 }
+sources: [{ claim: "Binary search needs at most floor(log2 n)+1 comparisons", url: "https://en.wikipedia.org/wiki/Binary_search" }, { claim: "Stack: last in, first out", url: "https://en.wikipedia.org/wiki/Stack_(abstract_data_type)" }]
+meta: { title: "100만 개 중 하나, 스무 번이면 찾는다 | 알고리즘 퀴즈 #Shorts", description: "이진 탐색의 힘과 뒤로 가기 버튼의 정체.", tags: [알고리즘, 이진 탐색, 자료구조, 코딩 퀴즈, STEM POP], hook: "1부터 100만 중 숫자 하나", thumb: 2 }

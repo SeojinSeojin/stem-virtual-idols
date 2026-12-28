@@ -1,0 +1,20 @@
+id: comedy-001-crush-text
+format: comedy
+title: 좋아하는 사람한테 연락이 왔을 때
+situation: "좋아하는 사람한테 연락이 왔을 때"
+theme: cherry
+outfit: casual
+music: walk
+scenes:
+  - { set: room, actors: [{ who: haeon, pose: shocked, tag: "해온 ISFJ" }], lines: [{ who: haeon, kind: think, text: "‘내일 시간 돼?’ 라고 왔다…" }], cap: "3분째 정지", sting: thump }
+  - { set: flat, prop: { kind: phone, title: "답장 후보", lines: ["응", "응!", "응 ㅎㅎ", "네, 됩니다"], y: 0.36 }, actors: [], cap: "‘응’만 네 가지", capY: 0.72 }
+  - { set: cafe, actors: [{ who: seol, pose: cool, tag: "설 INTJ" }, { who: haeon, pose: unsure }], lines: [{ who: haeon, text: "뭐가 제일 자연스러워?" }, { who: seol, text: "그냥 된다고 해." }, { who: haeon, text: "느낌표는… 붙일까?", pose: shy }, { who: seol, text: "안 붙이면 화난 줄 알더라.", pose: unsure }], capY: 0.75 }
+  - { set: burst, actors: [{ who: haeon, pose: celebrate }], lines: [{ who: haeon, kind: shout, text: "보냈다!" }], cap: "40분 걸림", capY: 0.76 }
+  - { set: flat, color: "#1E46C2", prop: { kind: phone, title: "답장 도착", lines: ["아 다행이다 ㅎㅎ", "그럼 내일 청소 좀", "바꿔 줄 수 있어?"], y: 0.4 }, actors: [], sting: ding, dur: 3.6 }
+  - { layout: tall, panels: [ { set: gloom, actors: [{ who: haeon, pose: down }], lines: [{ who: haeon, text: "…응!" }] }, { set: cafe, actors: [{ who: seol, pose: impressed }], lines: [{ who: seol, text: "느낌표 잘 붙였네." }], sayAt: 0.08 } ], hold: 0.6 }
+meta:
+  title: "좋아하는 사람한테 “내일 시간 돼?”가 왔다 | MBTI 상황극 #Shorts"
+  description: "‘응’ 하나 보내는 데 40분. ISFJ 해온의 답장 과정. MBTI는 재미로만 봐 주세요."
+  tags: [MBTI, ISFJ, INTJ, 짝사랑, 상황극, STEM POP]
+  hook: "내일 시간 돼?"
+  thumb: 2.2

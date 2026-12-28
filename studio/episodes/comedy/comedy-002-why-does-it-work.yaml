@@ -1,0 +1,21 @@
+id: comedy-002-why-does-it-work
+format: comedy
+title: 코드가 돌아가는데 이유를 모를 때
+situation: "코드가 돌아가는데 이유를 모를 때"
+theme: cobalt
+outfit: casual
+music: bounce
+scenes:
+  - { set: burst, actors: [{ who: yul, pose: celebrate, tag: "율 ENTP" }], lines: [{ who: yul, kind: shout, text: "된다!" }], sting: ding }
+  - { set: room, actors: [{ who: yul, pose: confident }, { who: seol, pose: thinking, tag: "설 INTJ" }], lines: [{ who: seol, text: "왜 되는데?" }, { who: yul, text: "…그걸 왜 물어?", pose: unsure }], cap: "묻지 마세요", capY: 0.74 }
+  - { set: flat, prop: { kind: note, title: "율의 코드", font: mono, lines: ["load_data()", "sleep(1)  # 지우지 마!!", "show_data()"], y: 0.34 }, actors: [{ who: seol, pose: curious, at: right, h: 0.62 }], lines: [], dur: 3.2 }
+  - { set: room, actors: [{ who: seol, pose: explain }, { who: yul, pose: shocked }], lines: [{ who: seol, text: "이 줄 지워도 되지?" }, { who: yul, kind: shout, text: "안 돼!!" }], shake: true }
+  - { set: gloom, actors: [], prop: { kind: note, title: "실행 결과", font: mono, lines: ["**데이터가 없습니다**"], y: 0.36 }, cap: "1초의 비밀", capY: 0.66, sting: thump }
+  - { set: room, actors: [{ who: seol, pose: explain }, { who: yul, pose: confused }], lines: [{ who: seol, text: "다 불러오기 전에 보여 주려고 했네." }, { who: seol, text: "운 좋게 1초 안에 끝난 거야." }, { who: yul, text: "그럼 2초로 늘리면?", pose: eureka, react: { seol: shocked } }], hold: 0.2 }
+  - { set: flat, color: "#E1283F", actors: [{ who: seol, pose: deep }], cap: "그게 아니잖아", capY: 0.72, dur: 2.2 }
+meta:
+  title: "코드가 되는데 왜 되는지 모를 때 | 개발자 MBTI 상황극 #Shorts"
+  description: "sleep(1)로 고친 코드는 고쳐진 게 아닙니다. 경쟁 상태를 다룬 짧은 상황극."
+  tags: [개발자 공감, 코딩, 경쟁 상태, ENTP, INTJ, STEM POP]
+  hook: "된다! …왜?"
+  thumb: 5

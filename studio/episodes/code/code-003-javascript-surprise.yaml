@@ -1,0 +1,28 @@
+id: code-003-javascript-surprise
+format: code
+title: 자바스크립트가 또
+music: bounce
+cast: [yul, bomi]
+rounds:
+  - q: "정렬한 결과는?"
+    lang: js
+    code: |
+      let n = [10, 9, 1]
+      n.sort()
+      console.log(n)
+    options: ["[1, 9, 10]", "[1, 10, 9]", "[10, 9, 1]"]
+    answer: 1
+    hot: [2]
+    why: "그냥 sort()는 숫자도 **글자처럼** 비교한다. \"10\"은 \"9\"보다 앞."
+    expect: "[ 1, 10, 9 ]"
+    picks: { yul: 1, bomi: 0 }
+  - q: "이 계산의 답은?"
+    lang: js
+    code: |
+      console.log("5" + 2 - 2)
+    options: ["5", "50", "52"]
+    answer: 1
+    why: "+는 글자를 이어 **\"52\"**, −는 숫자로 바꿔 52 − 2 = 50."
+    picks: { yul: 0, bomi: 1 }
+sources: [{ claim: "Array.prototype.sort compares UTF-16 strings by default", url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort" }]
+meta: { title: "[10, 9, 1]을 정렬했더니… | 자바스크립트 퀴즈 #Shorts", description: "sort()와 +, −가 숫자와 글자를 다루는 방식.", tags: [자바스크립트, 코딩 퀴즈, 정렬, 개발자 유머, STEM POP], hook: "정렬한 결과는?", thumb: 2 }

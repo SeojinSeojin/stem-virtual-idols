@@ -1,0 +1,15 @@
+id: edit-008-intro-bomi
+kind: intro
+size: 1080
+cast: [bomi]
+sound: { src: prism-port, in: 7.27 }
+clips:
+  - { src: prism-port, in: 4.70, out: 5.87 }
+  - { bg: "#E8364F", dur: 1.0, card: [{ text: "보미", size: 460 }] }
+  - { src: prism-port, in: 5.87, out: 6.57 }
+  - { bg: "#FFF4DC", dur: 1.1, card: [{ text: "설명은 최고", size: 150, ink: "#E8364F" }, { text: "부호는 실수", size: 150, ink: "#14182B" }] }
+  - { src: diff-port, in: 9.07, out: 10.30, crop: [420, 560, 1200] }
+  - { bg: "#E8364F", dur: 1.1, card: [{ text: "키우는 바질 이름은", size: 104 }, { text: "에포크", size: 260 }] }
+  - { src: prism-port, in: 25.33, out: 26.17 }
+  - { src: prism-port, in: 14.97, out: 16.37 }
+meta: { title: "바질에게 이름을 지어 준 멤버 | 보미 소개 #Shorts", description: "STEM POP의 보미. 물리와 생물에 강하고, 플러스 마이너스에 약합니다.", tags: [보미, 멤버 소개, 버추얼 아이돌, STEM POP], hook: "소파 앞 보미" }

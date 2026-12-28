@@ -1,0 +1,17 @@
+id: balance-005-teleport-or-extra-hour
+format: balance
+title: 하루에 한 번
+palette: mint
+music: bounce
+q: "매일 쓸 수 있다면?"
+a: "순간이동 1번"
+b: "1시간 더"
+lines:
+  - { who: bomi, side: a, pose: celebrate, text: "눈 뜨자마자 강의실로 이동!" }
+  - { who: haeon, side: b, pose: smile, text: "아무도 안 부르는 한 시간이 갖고 싶어." }
+  - { who: seol, side: a, pose: neutral, text: "길을 안 찾아도 되니까." , react: { bomi: teasing } }
+  - { who: yul, side: b, pose: confident, text: "일 년이면 365시간. 보름을 더 사는 거지." }
+  - { who: seol, pose: thinking, text: "잠깐, 하루 한 번이면…" }
+  - { who: seol, pose: shocked, text: "집엔 어떻게 와?", react: { bomi: shocked, yul: teasing } }
+ask: "이동, 시간?"
+meta: { title: "매일 순간이동 1번 vs 매일 1시간 더 | 밸런스 게임 #Shorts", description: "길치 설이 순간이동을 고르고 후회하기까지.", tags: [밸런스 게임, 순간이동, 초능력, 버추얼 아이돌, STEM POP], hook: "매일 쓸 수 있다면?", thumb: 1.8 }

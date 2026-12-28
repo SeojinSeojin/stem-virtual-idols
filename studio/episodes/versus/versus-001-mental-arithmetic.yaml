@@ -1,0 +1,15 @@
+id: versus-001-mental-arithmetic
+format: versus
+music: prism
+title: 암산 대결
+category: 암산 대결
+players: [seol, yul]
+winner: yul
+rounds:
+  - { q: "25 × 16 은?", options: ["375", "400", "425"], answer: 1, think: 3.5, check: "25*16", buzz: yul, at: 0.45, picks: { seol: 1, yul: 1 }, why: "25 × 4 × 4, 그러니까 **100 × 4**" }
+  - { q: "1부터 20까지 모두 더하면?", options: ["190", "200", "210"], answer: 2, think: 4.5, check: "Array.from({length:20},(_,i)=>i+1).reduce((a,b)=>a+b)", buzz: seol, at: 0.5, picks: { seol: 2, yul: 1 }, why: "양 끝을 묶으면 21이 열 쌍, **21 × 10**" }
+  - { q: "4만 원짜리를 35% 할인하면?", options: ["24,000원", "26,000원", "28,000원"], answer: 1, think: 4.5, check: "(40000*65/100).toLocaleString('en-US')+'원'", buzz: yul, at: 0.6, picks: { seol: 1, yul: 1 }, why: "65%만 내면 된다. **400 × 65**" }
+ending:
+  - { who: yul, text: "할인 계산은 매일 하거든.", pose: teasing, react: unsure }
+  - { who: seol, text: "한 판 더.", pose: cool, react: shocked }
+meta: { title: "설 vs 율, 암산은 누가 빠를까? | 아이돌 대 아이돌 #Shorts", description: "25 × 16을 3초 안에. 보면서 같이 풀어 보세요.", tags: [암산, 수학 퀴즈, 퀴즈 대결, 버추얼 아이돌, STEM POP], hook: "25 × 16 은?", thumb: 2.8 }

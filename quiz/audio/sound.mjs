@@ -14,6 +14,7 @@ function speedCues(ep) {
   add(ep.phases.outro[0], 'transition'); out.push({ t: ep.phases.outro[0] + 0.3, name: 'bell', midi: 79, g: 0.45 }); for (const l of ep.lines) out.push({ t: l.t0, name: 'blip', midi: VOICE[l.who] ?? 79, g: 0.3 }); return out.sort((a, b) => a.t - b.t);
 }
 export function cues(ep) {
+  if (ep.cues) return ep.cues.map((c) => ({ ...c })).sort((a, b) => a.t - b.t); // content studio episodes compile their own cue list
   if (ep.rounds) return speedCues(ep);
   const P = ep.phases, e = ep.spec, out = [], add = (t, name, o = {}) => out.push({ t: Math.round(t * 1000) / 1000, name, ...o });
   add(0.02, 'whoosh', { g: 0.5 });
@@ -72,7 +73,7 @@ export function renderSound(ep, music, o = {}) {
   const key = o.transpose || 0; // move the pitched effects into the song's key
   cues(ep).forEach((c, ci) => {
     if (music && !ep.rounds && c.name === 'tick' && c.g < 0.5) return; // with music only the last three seconds tick
-    if (c.midi) c.midi += key; const I = INST[c.name], dur = c.dur || I.dur, n0 = Math.round(c.t * SR), len = Math.round(dur * SR), rand = rng((ep.spec.seed || 1) * 1009 + ci), pan = c.pan || 0; let lo = 0, bp = 0;
+    if (c.midi) c.midi += key; const I = INST[c.name]; if (!I) throw new Error(`unknown sound "${c.name}"`); const dur = c.dur || I.dur, n0 = Math.round(c.t * SR), len = Math.round(dur * SR), rand = rng((ep.spec.seed || 1) * 1009 + ci), pan = c.pan || 0; let lo = 0, bp = 0;
     for (let i = 0; i < len && n0 + i < N; i++) {
       const t = i / SR; let n = rand() * 2 - 1;
       if (I.noise) { const f = 2 * Math.sin((Math.PI * I.noise(i / len)) / SR); lo += f * bp; bp += f * (n - lo - 0.8 * bp); n = bp; } // sweeping band-pass

@@ -1,0 +1,14 @@
+id: edit-004-lyric-rl-words
+kind: lyric
+size: 4k
+cast: [haeon, yul]
+sound: clips
+clips:
+  - { src: maze-port, in: 13.47, out: 23.30 }
+text:
+  - { t0: 0.0, t1: 2.0, style: strip, text: "state 와 action", sub: "지금 어디인가, 무엇을 할까", bg: "#F7D428" }
+  - { t0: 2.0, t1: 3.65, style: strip, text: "reward", sub: "행동하면 돌아오는 점수", bg: "#F7D428" }
+  - { t0: 3.65, t1: 5.75, style: strip, text: "policy", sub: "상태마다 행동을 고르는 규칙", bg: "#F7D428" }
+  - { t0: 5.75, t1: 7.45, style: strip, text: "return", sub: "앞으로 받을 보상의 합", bg: "#F7D428" }
+  - { t0: 7.45, t1: 9.8, style: strip, text: "감마 = 0.9", sub: "한 걸음 멀어질 때마다 0.9배로 친다", bg: "#F7D428" }
+meta: { title: "강화학습 단어 6개를 10초에 외우는 노래 | 가사 해설 #Shorts", description: "state, action, reward, policy, return, 감마. 가사 한 줄에 뜻 한 줄.", tags: [강화학습, 인공지능, 가사 해설, 머신러닝, STEM POP], hook: "에이전트는 state를 보고" }

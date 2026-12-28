@@ -1,0 +1,22 @@
+id: mystery-002-mirror-clock
+format: mystery
+title: 거울 속의 알리바이
+accent: cobalt
+detective: seol
+music: sneaky
+think: 7
+verify: { name: mirror, puzzle: { seen: "4:50" }, options: ["4:50", "5:10", "7:10", "8:10"] }
+story:
+  - { layout: tall, panels: [ { set: practice, actors: [{ who: seol, pose: curious }], lines: [{ kind: narr, text: "연습실은 6시에 문을 닫는다." }, { who: seol, text: "그런데 어제 불이 켜져 있었대." }] }, { set: tone, actors: [{ who: yul, pose: confident, h: 1.3, dy: 0.3 }], lines: [{ who: yul, text: "난 5시 전에 나갔어. 사진도 있어." }] } ] }
+  - { layout: tall, panels: [ { set: flat, prop: { kind: sketch, name: mirrorClock, seen: "4:50", dur: 3.4 }, actors: [], lines: [{ kind: narr, text: "율이 거울을 보고 찍은 사진." }] }, { set: speed, actors: [{ who: seol, pose: deep, h: 1.3, dy: 0.3 }], lines: [{ who: seol, text: "숫자가 없는 시계네." }] } ], hold: 0.4 }
+clues: ["연습실은 6시에 닫는다", "사진은 **거울에 비친 모습**이다", "사진 속 시계는 4시 50분처럼 보인다"]
+question: { text: "사진을 찍은 **진짜 시각**은?", options: ["4:50", "5:10", "7:10", "8:10"], answer: 2 }
+solution:
+  - { layout: tall, panels: [ { set: flat, prop: { kind: sketch, name: mirrorClock, seen: "4:50", solve: true, dur: 4 }, actors: [], lines: [{ kind: narr, text: "거울은 시계의 왼쪽과 오른쪽을 바꾼다." }] }, { set: tone, actors: [{ who: seol, pose: explain, h: 1.3, dy: 0.3 }], lines: [{ who: seol, text: "12시에서 4시 50분을 빼면 7시 10분." }] } ] }
+  - { set: practice, actors: [{ who: seol, pose: neutral }, { who: yul, pose: shy }], lines: [{ who: seol, text: "닫힌 뒤에 뭐 했어?" }, { who: yul, text: "…2절 안무 틀린 거, 혼자 연습했어." }, { who: seol, text: "다음엔 같이 해.", pose: smile }], hold: 0.4 }
+meta:
+  title: "이 사진엔 거짓말이 숨어 있다. 진짜 시각은? | 추리 퀴즈 #Shorts"
+  description: "거울에 비친 시계가 4시 50분으로 보인다면 실제 시각은 몇 시일까요?"
+  tags: [추리 퀴즈, 시계 퀴즈, 거울, 웹툰, STEM POP]
+  hook: "연습실은 6시에 문을 닫는다"
+  thumb: 9

@@ -1,0 +1,15 @@
+id: edit-010-intro-yul
+kind: intro
+size: 1080
+cast: [yul]
+sound: { src: prism-port, in: 24.3 }
+clips:
+  - { src: prism-port, in: 10.30, out: 11.70 }
+  - { bg: "#111111", dur: 1.0, card: [{ text: "율", size: 620, ink: "#FFC93A" }] }
+  - { src: prism-port, in: 11.70, out: 12.63 }
+  - { bg: "#FFC93A", dur: 1.2, card: [{ text: "암산은 빠르고", size: 150, ink: "#111111" }, { text: "인정은 느리다", size: 150, ink: "#111111" }] }
+  - { src: maze-port, in: 40.07, out: 40.83, crop: [380, 300, 1350] }
+  - { bg: "#111111", dur: 1.2, card: [{ text: "놀림엔 강한데", size: 140 }, { text: "진심엔 약하다", size: 140, ink: "#FFC93A" }] }
+  - { src: prism-port, in: 26.17, out: 27.07 }
+  - { src: prism-port, in: 20.57, out: 21.87 }
+meta: { title: "놀리는 건 잘하는데 칭찬엔 고장 | 율 소개 #Shorts", description: "STEM POP의 율. 암산과 도형에 강하고, 모른다고 말하는 데 약합니다.", tags: [율, 멤버 소개, 버추얼 아이돌, STEM POP], hook: "정면 클로즈업" }
