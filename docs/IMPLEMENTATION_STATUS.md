@@ -364,3 +364,15 @@ Details: `docs/QUIZ_LAB.md`. Evidence: `output/quiz/` (not in git).
 | Speed quiz format, question bank, three pilots | V (stills and 1:1 crops inspected; motion gate 0 blocking; owner review pending) | `src/web/src/quiz/speed.js`, `quiz/speed/` | 15 facts proven and sourced; 3.000 s thinking time; dark armpit slits on HAEON's blazer fixed for this format |
 | YouTube publication of the mystery quizzes, English and Korean | Public 2026-12-27 (publisher confirmed visibility; playback not reviewed) | `config/publishing/`, `docs/QUIZ_UPLOAD_GUIDE.md` | EN: elevator https://youtu.be/c8JG4eEmuVE, cameras https://youtu.be/JR3QzdUKMR8, robots https://youtu.be/Rmny8Q5TFvM. KO: elevator https://youtu.be/uLGGDVBynRU, cameras https://youtu.be/Y3-QFPm2mUE, robots https://youtu.be/koj7DH1lu30. The three speed quizzes are approved and not yet uploaded (daily quota) |
 | Music videos unchanged by the opt-in hooks (`shrug`, `handLocal`, guard `ease`) | V | `character.js`, `motion/system.js`, `motion/anatomy.js` | 8 Backpropagation frames pixel-identical, 3 with the guard on |
+
+## BEYOND THE MAZE v2 on YouTube (2026-12-28, branch `upload/beyond-the-maze-20261227`)
+Masters: release `rl-beyond-the-maze-v2`, uploaded unchanged (SHA-256 checked by the publisher). Rebuilt from `upload/quiz-20261227`; the earlier local upload branch was never pushed.
+
+| Video ID | Link | Publication (New York time) |
+|---|---|---|
+| `beyond-the-maze-mv` | https://youtu.be/P7ulgmBrJkY | reserved, Tue 2026-12-29 18:00 |
+| `beyond-the-maze-full` | https://youtu.be/a-_GVDaCGKU | reserved, Wed 2026-12-30 12:00 (first Shorts slot after the MV, so that its link works) |
+
+- `publish-calendar` uploads one approved video privately and takes the next free slot of `releases.json`; `publish_after` keeps a Short behind its MV. `status` is a read-only check.
+- Korean and English captions are serving. The MV uses the release thumbnail; the Short uses its own 41.0 s frame, because the release thumbnail is 16:9.
+- Playback on YouTube has not been reviewed.
