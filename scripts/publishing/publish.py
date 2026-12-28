@@ -22,22 +22,7 @@ def load(name):
     return json.loads((CONFIG / name).read_text(encoding="utf-8"))
 
 
-def quiz_body(entry, metadata, marker):
-    """Quiz Shorts: Education category, one language, all words on screen and no speech."""
-    description = metadata["description"] + "\n\n" + " ".join(metadata["hashtags"])
-    tags = metadata["keywords"] + [marker]
-    if (not 0 < len(metadata["title"]) <= 100 or len(description.encode()) > 5000
-            or any(c in metadata["title"] + description for c in "<>") or sum(len(t) + 3 for t in tags) > 500):
-        raise ValueError(f"Metadata length or characters are invalid for {entry['id']}")
-    return {"snippet": {"title": metadata["title"], "description": description, "tags": tags,
-                        "categoryId": "27", "defaultLanguage": metadata["language"]},
-            "status": {"privacyStatus": "private", "containsSyntheticMedia": True,
-                       "selfDeclaredMadeForKids": metadata["made_for_kids"]}}
-
-
 def video_body(entry, metadata, marker):
-    if entry.get("format") == "quiz":
-        return quiz_body(entry, metadata, marker)
     title = metadata["title"]
     description = (f"{metadata['description']}\n\nPerformers • {', '.join(metadata['members'])}\n"
                    "Music • STEM POP (AI-generated music, made with Suno)\n"
@@ -140,81 +125,6 @@ def release_slot(entry, config, records, now):
     return calendar_slot(entry["kind"], config["schedule"], reserved_records, now)
 
 
-def calendar_publish(entry, metadata, args, config, yt, journal, now):
-    """Upload one approved video privately and give it the next free slot of the channel calendar."""
-    records = journal.data["videos"]
-    record = records.get(entry["sha256"])
-    if record and record["upload_status"] in {"runner_scheduled", "scheduled", "public"}:
-        print(f"{entry['id']} is already {record['upload_status']}; nothing to upload")
-        return
-    if "@MV@" in json.dumps(metadata):
-        raise ValueError("Add the music video link to the description first")
-    if any(item["id"] == entry["id"] and item["sha256"] != entry["sha256"] for item in records.values()):
-        raise ValueError(f"Another cut of {entry['id']} is already in the publishing manifest")
-    if record is None and yt.recover_video("stempop-sha256-" + entry["sha256"]):
-        raise ValueError("This master is already on the channel but not in the manifest; reconcile it first")
-    earliest = now
-    if "publish_after" in entry:
-        times = [item.get("publication_time") for item in records.values() if item["id"] == entry["publish_after"]]
-        if len(times) != 1 or not times[0]:
-            raise ValueError(f"{entry['publish_after']} needs a publication time first")
-        earliest = max(now, datetime.fromisoformat(times[0]) - timedelta(hours=config["schedule"]["lead_hours"]))
-    slot = (record or {}).get("publication_time")
-    if slot is None or datetime.fromisoformat(slot) <= now + timedelta(minutes=5):
-        slot = release_slot(entry, config, records.values(), earliest)
-    if not slot:
-        raise ValueError("No calendar slot is available")
-    publish(entry, metadata, args, yt, journal, slot)
-    print(f"{entry['id']} reserved for {records[entry['sha256']]['publication_time']}")
-
-
-def release_now(entry, yt, journal):
-    """Owner request: make an already scheduled upload public now, without a new upload."""
-    record = journal.data["videos"].get(entry["sha256"])
-    if not record or record["upload_status"] not in {"scheduled", "public"}:
-        raise ValueError(f"{entry['id']} is not a finished, scheduled upload")
-    vid = record["youtube_video_id"]
-    status = yt.video(vid)["status"]
-    if status["privacyStatus"] == "private":
-        yt.call("PUT", "videos", {"id": vid, "status": publication_status(status, "public")}, retry=False, part="status")
-        # Poll the same video only; the write is never repeated here.
-        for delay in (0, 3, 6, 12, 20):
-            time.sleep(delay)
-            status = yt.video(vid)["status"]
-            if status["privacyStatus"] == "public":
-                break
-    if status["privacyStatus"] != "public":
-        raise ValueError("YouTube did not confirm public visibility; rerun to check the same video")
-    if record["upload_status"] != "public":
-        record.update(upload_status="public", publication_time=datetime.now(timezone.utc).isoformat())
-        journal.save()
-    print(f"{entry['id']} is public")
-
-
-def report_status(entry, yt, journal):
-    """Read-only check of an uploaded video. The URL stays in the private manifest."""
-    record = journal.data["videos"].get(entry["sha256"])
-    if not record or not record.get("youtube_video_id"):
-        raise ValueError(f"{entry['id']} has no upload in the manifest")
-    vid = record["youtube_video_id"]
-    item, = yt.call("GET", "videos", id=vid,
-                    part="snippet,status,contentDetails,fileDetails,processingDetails,localizations")["items"]
-    if item["snippet"]["channelId"] != yt.channel:
-        raise ValueError("The video belongs to another channel")
-    status, details = item["status"], item["contentDetails"]
-    print(json.dumps({
-        "id": entry["id"], "manifest": record["upload_status"], "publication_time": record["publication_time"],
-        "privacy": status["privacyStatus"], "publishAt": status.get("publishAt"), "upload": status["uploadStatus"],
-        "processing": item.get("processingDetails"), "definition": details.get("definition"),
-        "duration": details.get("duration"),
-        "source_video": [{k: v.get(k) for k in ("widthPixels", "heightPixels", "frameRateFps", "codec")}
-                         for v in item.get("fileDetails", {}).get("videoStreams", [])],
-        "thumbnail": record["thumbnail_status"], "thumbnail_sizes": sorted(item["snippet"].get("thumbnails", {})),
-        "localizations": sorted(item.get("localizations", {})),
-        "captions": [{k: t["snippet"].get(k) for k in ("language", "name", "status", "isDraft")}
-                     for t in yt.caption_tracks(vid)]}, ensure_ascii=False, indent=2))
-
-
 def reschedule_launch(yt, journal, record, old_slot, target_slot, now):
     """Move a known private scheduled upload without inserting a new video."""
     if record["upload_status"] != "scheduled":
@@ -257,13 +167,12 @@ def prepare(entry, metadata, work, cache):
     out.mkdir(parents=True, exist_ok=True)
     path = download(entry, cache)
     duration = verify_video(path, entry)
-    counts = "on screen" if entry.get("format") == "quiz" else captions(entry, duration, out)
+    counts = captions(entry, duration, out)
     selected = thumbnail(path, entry, metadata, duration, out)
     body = video_body(entry, metadata, "stempop-sha256-" + entry["sha256"])
     (out / "metadata.json").write_text(json.dumps(body, ensure_ascii=False, indent=2) + "\n",
                                       encoding="utf-8")
-    chosen = "approved asset" if selected is None else f"{selected:.3f}s"
-    print(f"{entry['id']} v{entry['version']} verified, {duration:.3f}s, thumbnail {chosen}, captions {counts}")
+    print(f"{entry['id']} v{entry['version']} verified, {duration:.3f}s, thumbnail {selected:.3f}s, captions {counts}")
     return path, out, body
 
 
@@ -378,14 +287,7 @@ def publish_due_reissue(yt, journal, record, now):
             return
         update = publication_status(status, "public")
         yt.call("PUT", "videos", {"id": video_id, "status": update}, retry=False, part="status")
-        # A successful privacy update can take a few seconds to appear in videos.list.
-        # Only poll the same upload, never repeat the write in this loop.
-        for delay in (0, 3, 6, 12, 20):
-            if delay:
-                time.sleep(delay)
-            status = yt.video(video_id)["status"]
-            if status["privacyStatus"] == "public":
-                break
+        status = yt.video(video_id)["status"]
     if status["privacyStatus"] != "public":
         raise ValueError("YouTube did not confirm the planned public reissue")
     record["upload_status"] = "public"
@@ -432,8 +334,7 @@ def publish(entry, metadata, args, yt, journal, slot, pilot=False):
             yt.verify_processing(video_id)
             record["upload_status"] = "processed"
             journal.save()
-        if entry.get("format") != "quiz":  # no speech or lyrics to caption
-            register_captions(yt, journal, record, out)
+        register_captions(yt, journal, record, out)
         if record["thumbnail_status"] != "set":
             yt.thumbnail(video_id, out / "thumbnail.jpg")
             record["thumbnail_status"] = "set"
@@ -447,7 +348,7 @@ def publish(entry, metadata, args, yt, journal, slot, pilot=False):
             record["playlist_status"] = "unconfigured"
         record["upload_status"] = "ready"
         journal.save()
-    if not pilot and slot is not None:
+    if not pilot:
         configure_publication(yt, journal, record, slot,
                               allow_republish=sha == journal.data["pilot_sha256"])
     print(f"{entry['id']} {record['upload_status']}. Video URL is in the private manifest.")
@@ -455,17 +356,14 @@ def publish(entry, metadata, args, yt, journal, slot, pilot=False):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=("dry-run", "private-pilot", "publish-now", "publish-calendar", "release-now", "status", "scheduled", "check-auth", "resume-pilot"))
-    parser.add_argument("--only", help="Select one video ID for dry-run or publish-now")
+    parser.add_argument("mode", choices=("dry-run", "private-pilot", "scheduled", "check-auth", "resume-pilot"))
+    parser.add_argument("--only", help="Prepare only this video ID in dry-run")
     parser.add_argument("--work", type=Path, default=ROOT / "work/youtube/prepared")
     parser.add_argument("--cache", type=Path, default=ROOT / "work/youtube/cache")
     args = parser.parse_args()
-    single = {"publish-now", "publish-calendar", "release-now", "status"}
-    if args.only and args.mode not in single | {"dry-run"}:
-        parser.error("--only requires dry-run, publish-now, publish-calendar, release-now or status")
-    if args.mode in single and not args.only:
-        parser.error(f"{args.mode} requires --only")
-    if args.mode in {"scheduled", "publish-calendar"} and (not load("releases.json")["publication_enabled"]
+    if args.only and args.mode != "dry-run":
+        parser.error("--only requires dry-run")
+    if args.mode == "scheduled" and (not load("releases.json")["publication_enabled"]
                                      or os.getenv("PUBLISH_ENABLED") != "true"):
         print("Automatic publishing is disabled")
         return
@@ -484,14 +382,7 @@ def main():
         return
     config = load("releases.json")
     metadata = load("metadata.json")
-    approved = config["approved"]
-    if args.mode != "dry-run" and any(entry.get("needs_owner_ok") for entry in approved if entry["id"] == args.only):
-        raise ValueError(f"{args.only} still needs the owner's approval (docs/QUIZ_UPLOAD_GUIDE.md)")
-    if args.mode == "scheduled":
-        approved = [entry for entry in approved if entry.get("format") != "quiz"]  # quizzes go out only by publish-now
-    if args.only:
-        approved = [entry for entry in approved if entry["id"] == args.only]
-    entries = discover(approved)
+    entries = discover(config["approved"])
     if len({entry["sha256"] for entry in entries.values()}) != len(entries):
         raise ValueError("Duplicate approved asset checksums under different video IDs")
     if args.mode == "dry-run":
@@ -511,36 +402,6 @@ def main():
     journal.data["channel_id"] = yt.channel
     records = journal.data["videos"]
     pilot_sha = journal.data["pilot_sha256"]
-    if args.mode == "status":
-        report_status(entries[args.only], yt, journal)
-        return
-    if args.mode == "release-now":
-        release_now(entries[args.only], yt, journal)
-        return
-    if args.mode == "publish-calendar":
-        calendar_publish(entries[args.only], metadata[args.only], args, config, yt, journal, datetime.now(timezone.utc))
-        return
-    if args.mode == "publish-now":
-        entry = entries[args.only]
-        record = records.get(entry["sha256"])
-        if record and record["upload_status"] == "public":
-            if yt.video(record["youtube_video_id"])["status"]["privacyStatus"] != "public":
-                raise ValueError("The prior publication is no longer public")
-            print("Verified the existing public upload")
-            return
-        if record and record["upload_status"] in {"runner_scheduled", "scheduled"}:
-            raise ValueError("The approved master already has a publication slot")
-        publish(entry, metadata[args.only], args, yt, journal, slot=None)
-        record = records[entry["sha256"]]
-        now = datetime.now(timezone.utc)
-        if not record.get("publication_time"):
-            record["publication_time"] = now.isoformat()
-            journal.save()
-        publish_due_reissue(yt, journal, record, now)
-        if record["upload_status"] != "public":
-            raise ValueError("YouTube did not confirm public visibility")
-        print("Verified public visibility for the processed upload")
-        return
     if args.mode == "resume-pilot":
         record = records.get(pilot_sha, {})
         video_id = record.get("youtube_video_id")

@@ -11,14 +11,10 @@ on:
           - dry-run
           - check-auth
           - private-pilot
-          - publish-now
-          - publish-calendar
-          - release-now
-          - status
           - resume-pilot
           - scheduled
       video_id:
-        description: Video ID for dry-run or publish-now
+        description: Optional video ID for dry-run
         required: false
         type: string
   schedule:
@@ -38,12 +34,7 @@ concurrency:
 
 jobs:
   publish:
-    if: >-
-      github.event_name == 'workflow_dispatch' &&
-      github.ref == 'refs/heads/upload/beyond-the-maze-20261227' &&
-      (inputs.mode == 'check-auth' ||
-       ((inputs.mode == 'dry-run' || inputs.mode == 'publish-calendar' || inputs.mode == 'release-now' || inputs.mode == 'status') &&
-        (inputs.video_id == 'beyond-the-maze-mv' || inputs.video_id == 'beyond-the-maze-full')))
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'schedule' || vars.PUBLISH_ENABLED == 'true' || (github.event.schedule == '23 2,8,14,20 * * *' && vars.PILOT_RETRY_UNTIL != ''))
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
