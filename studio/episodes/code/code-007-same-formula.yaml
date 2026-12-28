@@ -10,7 +10,7 @@ rounds:
       print(1 < 5 < 3)
     options: ["True", "False"]
     answer: 1
-    why: "파이썬은 수학처럼 읽는다. 1 < 5 **그리고** 5 < 3 이니까 거짓."
+    why: "파이썬은 수학처럼 읽는다. 1 < 5 **그리고** 5 < 3 이니까 거짓."
     picks: { bomi: 1, haeon: 1 }
   - q: "똑같은 식, **자바스크립트**에서는?"
     lang: js
