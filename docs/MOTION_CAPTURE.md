@@ -1,7 +1,7 @@
 # Motion capture from video (Phases 1 and 2)
 
 Offline: one person, one fixed camera, local video file -> reusable VRM motion clip, repaired and checked before it may be rendered.
-Status 2026-12-27: working baseline. Not wired into the song storyboards; authored choreography (`Idol.apply`) is unchanged.
+Status 2026-12-27: working baseline. First used in a song in Beyond the Maze (branch `production/rl-beyond-the-maze`).
 
 ```bash
 scripts/mocap.sh setup                                    # .venv-mocap + pinned models (sha256 checked)
@@ -40,7 +40,7 @@ Check hands, shoulders, knees from the side, feet on the floor, and every time l
 | `camera is moving`, `camera cuts` | Solve each fixed shot separately, or use another video |
 | `misread_frames_pct`, `off_balance_cm`, `pops`, collisions | Inspect with `mocap_render.mjs --review`; trim, or fix the cause in `repair.py`. Do not raise the limits |
 
-**5. Using a clip in a music video is not built yet.** The storyboard has no clip field. What has to be done, in `src/web/src/main.js` where `idol.apply(pose, dt)` is called:
+**5. Using a clip in a music video.** Add `"clips": {"name": {"haeon": "songs/<id>/motion/file.json"}}` to the storyboard and `clip`, `clip0` (start in the clip, s) and `rate` to a choreography segment that starts and ends on shot cuts; its `at`, `yaw` and `ground` place the dancer. Example: RL-04 in `src/storyboard/rl_beyond_the_maze.py`. There is no blending with authored moves. What `main.js` (`loadClips`, `playClip`) does:
 - load the clip with `MotionClip.load(url)` (`motionclip.js`), refuse it if `!clip.passed`, and make sure the clip's `vrm` is the outfit on stage;
 - for that member and time span, call `idol.applyMotion(clip.sample(t - start), dt, { x, z, yaw })` instead of `idol.apply`;
 - call `hideCoveredSkin(idol.vrm)` (`coveredSkin.js`) once per idol that plays clips;

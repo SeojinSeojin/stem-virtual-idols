@@ -352,7 +352,7 @@ Direction: `docs/BEYOND_THE_MAZE_DIRECTION.md`. Report: `docs/BEYOND_THE_MAZE_RE
 
 | Area | Status | Where | Evidence / notes |
 |---|---|---|---|
-| Maze set, state graph, on-screen numbers from one file | V (stills), tested | `maze.json`, `props_maze.js`, `mazemath.js`, `hud_maze.js` | `node --test tests/maze/*.test.mjs`: 19 pass |
+| Maze set, state graph, on-screen numbers from one file | V (stills), tested | `maze.json`, `props_maze.js`, `mazemath.js`, `hud_maze.js` | `node --test tests/maze/*.test.mjs`: 22 pass |
 | Physical handoff primitive, contact-solved grip | V (stills, strips) | `interact.js`, `ownership.js` | wrist to contact 0 mm in three handoffs, 5.6 mm for HAEON giving YUL the +10; fingertip overlap with the crystal up to 2.4 mm by the solver's own model |
 | Token payment | V (strip) | `interact.js` | hand is 13.8 mm short of the solved point |
 | Planted-foot walking | V (15 fps strips), tested | `gait.js` | not watched at normal speed |
@@ -360,4 +360,8 @@ Direction: `docs/BEYOND_THE_MAZE_DIRECTION.md`. Report: `docs/BEYOND_THE_MAZE_RE
 | Shared engine changes | V (5 stills) | `character.js`, `choreo.js`, `songworld.js`, `main.js` | Backpropagation 30, 63.5, 100 s and Attention 25, 60 s are pixel-identical to commit a86a7bb; no full re-render |
 | Subtitle line shrinks when wider than 93% of the frame | V here, I for other songs | `hud.js drawSubtitle` | affects any song, only when a line would overflow |
 | `JOBS` parallel chunks | V | `scripts/render_full.sh` | default 1 keeps the serial behaviour |
+| Recorded dance in RL-04 (v2) | V (6 fps strips and 1080p stills, both layouts), tested | `main.js playClip`, `songs/<id>/motion/` | clips pass the unchanged gate; dancers' hips stay over 1.2 m apart |
+| Uniform-to-coat transformation (v2) | V (7 fps strips and 1080p stills, both layouts), tested | `morph.js` | hard clip edge, no alpha-to-coverage, for 1.6 s |
+| Pondering pose with hands on chin and waist (v2) | V (stills, both layouts) | `handmarks.js`, face `ponder` | ported from Quiz Lab |
+| Engine changes for v2 | V (6 stills) | `character.js`, `main.js`, `face.js` | Backpropagation and Attention at 20, 45.5, 80 s identical to commit 415f74c |
 
