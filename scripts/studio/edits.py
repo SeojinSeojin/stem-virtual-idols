@@ -60,7 +60,7 @@ def plate(t, k, path):
         for l in L:
             w = d.textlength(l, font=f); x = (1080*k - w)/2; d.rectangle([x-26*k, y, x+w+26*k, y+s*1.22*k], fill=bg); d.text((x, y+s*0.61*k), l, font=f, fill=ink, anchor='lm'); y += s*1.22*k
     elif st == 'strip':
-        f = font('do', 66*k); g = font('pre', 42*k); y = t.get('y', 1480)*k; sub = wrap(d, t.get('sub', ''), g, 900*k); h = (96 + 56*len(sub))*k; d.rectangle([50*k, y, 1030*k, y+h], fill=bg); d.rectangle([50*k, y, 66*k, y+h], fill=ink); d.text((96*k, y+50*k), t['text'], font=f, fill=ink, anchor='lm')
+        f = font('do', 66*k); g = font('pre', 42*k); y = t.get('y', 1460)*k; sub = wrap(d, t.get('sub', ''), g, 900*k); h = (96 + 56*len(sub))*k; d.rectangle([0, y, 1080*k, y+h], fill=bg); d.rectangle([0, y, 34*k, y+h], fill=ink); d.text((96*k, y+50*k), t['text'], font=f, fill=ink, anchor='lm')
         for i, l in enumerate(sub): d.text((96*k, y+(108+56*i)*k), l, font=g, fill=ink, anchor='lm')
     elif st == 'tag':
         f = font('do', 58*k); w = d.textlength(t['text'], font=f); y = t.get('y', 150)*k; d.rectangle([50*k, y, 50*k+w+56*k, y+88*k], fill=bg); d.text((78*k, y+44*k), t['text'], font=f, fill=ink, anchor='lm')
