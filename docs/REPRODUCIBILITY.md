@@ -30,6 +30,8 @@ Ubuntu 24.04.5, 16 vCPU, 88 GB RAM, NVIDIA L40S 46 GB, driver 580.178.04 (CUDA 1
 - Node 22.11.0 local in `.tools/node`. npm: three 0.170.0, @pixiv/three-vrm 3.3.3, puppeteer 23.10.4 (bundles Chrome headless shell), esbuild 0.24.0, ws 8.18.0 (`src/web/package-lock.json`).
 - System: ffmpeg 6.1, imagemagick, fonts-noto-cjk, Chrome runtime libs.
 
+- Motion capture (optional, separate from `.venv`): `scripts/mocap.sh setup` creates `.venv-mocap` from `tools/mocap/requirements.txt` (mediapipe 1.5.0) and fetches the models pinned by sha256 in `tools/mocap/models.json` into `.cache/mocap/`. See `docs/MOTION_CAPTURE.md`.
+
 ## Assets and licenses
 `assets/manifest.tsv` (URL, sha256, extraction member, license) and `assets/licenses.json`. Characters are pixiv VRoid Project samples (VRoid Hub license embedded in the VRM meta: corporate commercial use, modification and redistribution allowed, credit unnecessary). Safety shorts are a runtime texture modification, which the license permits. Pretendard font OFL-1.1. Models: Whisper large-v3 and Demucs htdemucs (MIT, analysis only).
 
@@ -141,3 +143,165 @@ with the release backups. See [YouTube publishing](YOUTUBE_PUBLISHING.md) for th
 ### SEOL HairSet 024 follow-up
 
 On `production/seol-final`, run `scripts/restore_release.sh` followed by `scripts/checksums.sh verify`. The manifest restores the PR #4 assets first, then overlays the SEOL candidate model, four outfits and HairSet 024 donor from the private `seol-final-candidate-20261209` release. That release has a SHA-256 file, an archive inventory and the studio review sheet. For a SEOL-only rebuild in an isolated checkout, stage the pre-final SEOL outfits from `group-pre-final-production-20261209.tar` into `assets/characters/seol/outfits/`, then run `.venv/bin/python experiments/group_refine/finalize_group.py --only seol` and verify the asset hashes. SEOL’s pre-final identity base and source Shino model come from the existing core restoration. Use the original frozen checkout and asset manifest for any active render.
+
+## Wardrobe v2 editor setup (2026-12-17)
+
+Run from the isolated wardrobe worktree on Ubuntu with Wine 9 (including i386),
+Xvfb and xdotool. Use a free display. The [official Studio page](https://vroid.com/en/studio)
+linked 2.17.1 when tested. The earlier 2.14 hair exports remain pinned separately.
+Keep the installer, prefix and logs local and ignored.
+
+```bash
+mkdir -p .tools/vroid
+cd .tools/vroid
+export DISPLAY=:77 WINEPREFIX="$PWD/prefix" WINEDEBUG=-all
+Xvfb "$DISPLAY" -screen 0 1600x900x24 -nolisten tcp >x.log 2>&1 &
+curl -fLsS https://download.vroid.com/dist/JJz6DYf3Yh/VRoidStudio-v2.17.1-win.exe -o installer.exe
+echo '3ff3321a81e9f90c6755de5429840bbd6d18666bd3b6a862874974eb39bf71c3  installer.exe' | sha256sum -c - &&
+  wineboot -u && wine installer.exe /VERYSILENT /NORESTART '/LOG=C:\setup.log'
+```
+
+Launch in the same shell with the display running.
+
+```bash
+wine "$WINEPREFIX/drive_c/users/$USER/AppData/Local/Programs/VRoidStudio/2.17.1/VRoidStudio.exe" -screen-fullscreen 0 -screen-width 1600 -screen-height 900 -logFile 'C:\studio.log' >wine.log 2>&1
+```
+
+The welcome screen rendered. The Get Started button did not respond under
+Wine 9 in either windowed or virtual desktop mode. The same issue occurred
+with WineHQ stable 11.0 (Noble 11.0.0.0~noble-1 packages extracted locally
+under `.tools/vroid/local`, separate `test11` prefix). A Win32 mouse probe
+confirmed focus and the window at the click point. Neither that probe nor
+xdotool advanced the screen. The log reports EnableMouseInPointer as
+unimplemented. Its role in the failure is unknown. No export was verified.
+
+### Reproducing the 2.14.0 test
+
+From `.tools/vroid` on the same Xvfb display, use a separate prefix.
+The [package listing](https://community.chocolatey.org/packages/vroid-studio/2.14.0)
+identified the original URL. Download only from pixiv's host.
+
+```bash
+export WINEPREFIX="$PWD/p214"
+curl -fsSL https://download.vroid.com/dist/VHpx0Opa4q/VRoidStudio-v2.14.0-win.exe -o setup214.exe
+echo 'd59ad962cebcaa3375b7add4c457f653b4b82d1b554b3040ce1b092caea18f38  setup214.exe' | sha256sum -c - &&
+  wineboot -u && wine setup214.exe /VERYSILENT /NORESTART '/LOG=C:\setup.log'
+wine "$WINEPREFIX/drive_c/users/$USER/AppData/Local/Programs/VRoidStudio/2.14.0/VRoidStudio.exe" -screen-fullscreen 0 -screen-width 1280 -screen-height 720 -logFile 'C:\studio.log'
+```
+
+The 2.14.0 download matched the host's MD5 and installed on Wine 9.
+Startup reached 19/19. Get Started remained unresponsive with and without
+xfwm4. No bridge was installed.
+
+For the compatibility test, repeat the 2.14.0 commands with prefix
+`p25`, filename `setup25.exe`, version directory `2.5.0`, and these values
+from the [2.5.0 listing](https://community.chocolatey.org/packages/vroid-studio/2.5.0)
+and the downloaded file.
+
+- https://download.vroid.com/dist/hwxajUtQsO/VRoidStudio-v2.5.0-win.exe
+- SHA-256 `89672e5bfeff0bc3608a75ecc99cff63f720b7264f405e1d5db55205bca669cf`
+
+### Working headless wardrobe editor (2026-12-17)
+
+Use the 2.5.0 installer and SHA-256 above. This is the working alternative to
+the unsuccessful 2.14 and 2.17 input tests. Wine 9, the Ubuntu Noble Xorg
+dummy video driver at **60 Hz**, DXVK 2.5.3 and NVIDIA Vulkan on the L40S
+reached the editor and exported VRM 0.0. Xvfb reported 0 Hz here and the
+DXVK runs crashed inside DXGI. VRoid 2.14 still ignored clicks on the
+60 Hz display. No third-party editor bridge is required.
+
+From the isolated wardrobe checkout, after installing Studio in
+`.tools/vroid/p25`, prepare the driver and DXVK locally. System prerequisites
+include Xorg, xauth, xrandr, mcookie, Wine, xdotool, curl and ImageMagick.
+
+```bash
+(
+  set -eu
+  cd .tools/vroid
+  apt download xserver-xorg-video-dummy=1:0.4.0-1build1
+  deb=$(ls xserver-xorg-video-dummy_*0.4.0-1build1_amd64.deb)
+  echo "8a8b5ce3e7a9bbc37808d82261363d47ec71783d5d659a990529ab6fcc07d9f1  $deb" | sha256sum -c -
+  dpkg-deb -x "$deb" dummy
+  curl -fsSL https://github.com/doitsujin/dxvk/releases/download/v2.5.3/dxvk-2.5.3.tar.gz -o dx.tar.gz
+  echo 'd8e6ef7d1168095165e1f8a98c7d5a4485b080467bb573d2a9ef3e3d79ea1eb8  dx.tar.gz' | sha256sum -c -
+  tar xf dx.tar.gz
+  cp dxvk-2.5.3/x64/{dxgi,d3d11}.dll "p25/drive_c/users/$USER/AppData/Local/Programs/VRoidStudio/2.5.0/"
+)
+scripts/vroid_studio.sh
+```
+
+Use the displayed shell exports for screenshots and xdotool. A new prefix
+presents pixiv's terms. The owner authorized agreement for this project.
+Choose Create New, Fem or Masc, Outfit, Whole Sets. Use the row and column
+in the review manifest, counting from the top. Wait for the outfit to load.
+Use Export as VRM, unchanged reduction settings and **VRM 0.0**. The review
+title is PresetStudy, creator STEM POP, redistribution prohibited. Save
+privately into C:\looks using the manifest stem and .vrm. Do not upload to Hub.
+The source exports include stock faces. Do not use them as member assets.
+
+For local review, put the exported files under .tools/vroid/review.
+Use one neutral standing view per outfit. These previews enable the opaque
+shorts layer on the Fem base and straighten its lower edge by clipping the
+paint mask in UV space. Production rendering retains its existing defaults.
+
+```bash
+export PATH="$PWD/.tools/node/bin:$PATH"
+(cd src/web && node build_studio.mjs)
+node scripts/wardrobe_stills.mjs .tools/vroid/still .tools/vroid/review/*.vrm
+node scripts/wardrobe_lookbook.mjs .tools/vroid/still .tools/vroid/book
+```
+
+The offline HTML and printable PDF use smaller JPEG copies of native
+2160×3840 PNGs. Keep these files, Wine prefixes and VRMs out of Git.
+No release backup or distribution of model files is authorized by this review.
+
+### YUL Soft Romance A pilot
+
+Run in the wardrobe checkout with the existing project virtual environment,
+web dependencies and the approved member and local Studio export. The
+selection JSON can also be imported with My picks / Load choices. Local
+VRMs are deliberately excluded from Git. The recipe checks SHA-256 against
+the approved model and the review manifest. On a different host, restore the
+exact private inputs first. A fresh Studio export may differ. Compare it with
+the reviewed source before changing any expected hash.
+
+```bash
+export PATH="$PWD/.tools/node/bin:$PATH"
+(cd src/web && node build_studio.mjs)
+.venv/bin/python tools/idolforge/fit_yul_pilot.py
+node scripts/character_preview.mjs .tools/vroid/pilot/shots.json .tools/vroid/pilot
+sha256sum .tools/vroid/pilot/pilot.vrm
+```
+
+Two builds produced `84ede40715765a5c3f55cacae616a81e35a4e31f25e5662a731813d4667ab8b6`
+from the 2026-12-17 export. The 2026-12-18 re-export (`ea1c5296…`, recorded in the
+manifest) builds `23c58fe5083e8a4e66b2a8946192c4ed7501783afb9ad890d56dd00cc6623115`.
+The Inno Setup installer ignores `/S`: click through it on the dummy display.
+Studio exports are not backed up; re-export them after a server move.
+This pilot is private and unregistered in the cast. Only five review JPEGs
+(front, bust, side, reach, sit) are on the owner-only Site under /pilot/.
+The source PNGs are 2160×3840. The wave frame is a diagnostic only.
+
+## Wardrobe v2 outfits (2026-12-18)
+
+`scripts/restore_release.sh` (core) restores `assets/characters/*/outfits/v2_*.vrm` from `wardrobe-v2-fix1-20261218` (it supersedes `wardrobe-v2-20261218`); then run
+`scripts/checksums.sh verify`. To rebuild instead, export each preset listed in `docs/WARDROBE_V2_PRESETS.tsv` from
+VRoid Studio 2.5.0 to `.tools/vroid/review/<stem>.vrm` (the hash must match), run `.venv/bin/python tools/idolforge/fit_wardrobe.py`
+(writes `.tools/vroid/fitted/`), copy each `<stem>.vrm` to `assets/characters/<member>/outfits/v2_<collection>_<a|b>.vrm`,
+and update `assets/checksums.sha256`. After restoring into a fresh worktree, build the renderer once: `cd src/web && node build.mjs`.
+
+## Quiz Lab and GPU library check (2026-12-26)
+- `scripts/quiz.sh` needs the normal setup (Node, `src/web/node_modules`, restored character VRMs, FFmpeg) plus ImageMagick
+  for contact sheets. It adds no npm packages. See `docs/QUIZ_LAB.md`.
+- `scripts/gpu_env.sh` (source it) compares the loaded NVIDIA kernel module with the installed user libraries. If they differ,
+  for example after an unattended driver upgrade without a reboot, it downloads the matching libraries to `.tools/nvidia/<version>` and
+  points Vulkan at them. The system driver is not changed; a reboot is the permanent fix.
+
+## Content studio (2026-12-28, CPU only)
+
+- Node 22.11 (`scripts/setup.sh`) with `js-yaml` and `ws` now listed in `src/web/package.json`; Python 3.12 with `pyyaml`, `pillow`, `fonttools`, `brotli`; ffmpeg 6.1.
+- Fonts are committed in `assets/fonts` with their licences (six more OFL families, listed in `assets/licenses.json`).
+- Character stills are generated: `scripts/studio.sh sprites`, or restore `studio-sprites.tar` from the private release `content-studio-20261228`.
+- Music video masters for the edits: `scripts/studio.sh masters` (`studio/masters.tsv` holds release, asset and SHA-256).
+- Episodes are deterministic: the same YAML, code and stills give the same timeline and the same pictures. Puzzles are seeded. ffmpeg's x264 output can differ between versions.
+- Finished videos are not in Git; they are in the same private release. `docs/STUDIO.md` has the commands.

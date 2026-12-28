@@ -1,0 +1,17 @@
+id: science-005-positive-test
+format: science
+title: 양성이 나왔다
+paper: ice
+cast: [haeon]
+music: walk
+rounds:
+  - q: "1,000명 중 1명이 걸리는 병. 검사가 **양성**이면 진짜 환자일 확률은?"
+    given: "환자는 반드시 양성, 건강한 사람도 1%는 양성이 나온다"
+    viz: test
+    options: ["99%", "약 50%", "약 9%"]
+    answer: 2
+    think: 6
+    compute: test
+    why: "건강한 사람이 훨씬 많아서 **잘못 나온 양성**이 10배쯤 많다."
+sources: [{ claim: "Base rate fallacy / false positive paradox", url: "https://en.wikipedia.org/wiki/Base_rate_fallacy" }]
+meta: { title: "정확도 99% 검사에서 양성이면? | 확률 퀴즈 #Shorts", description: "가상의 검사로 알아보는 기저율의 함정. 실제 검사 결과는 의사와 상의하세요.", tags: [확률 퀴즈, 기저율, 베이즈 정리, 통계, STEM POP], hook: "검사가 양성이면", thumb: 2 }

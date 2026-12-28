@@ -1,0 +1,11 @@
+id: edit-003-seol-bomi-closer
+kind: duet
+size: 4k
+cast: [seol, bomi]
+sound: clips
+clips:
+  - { src: diff-port, in: 37.40, out: 45.10 }
+  - { src: diff-port, in: 48.67, out: 52.47 }
+text:
+  - { t0: 0.6, t1: 3.6, style: strip, text: "두 점의 거리 → 0", sub: "두 점이 가까워지면 할선은 접선이 된다", bg: "#F7F2E6" }
+meta: { title: "가까이, 가까이, 두 점의 거리 | 설 × 보미 #Shorts", description: "미분계수를 노래한 ‘Differentiate Me’의 후렴. 두 점이 가까워지면 평균 변화율은 순간의 변화율이 됩니다.", tags: [설, 보미, 미분, 버추얼 아이돌, STEM POP], hook: "가까이, 가까이" }

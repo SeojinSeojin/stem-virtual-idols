@@ -1,0 +1,24 @@
+id: code-002-computers-cant-count
+format: code
+title: 컴퓨터의 산수
+music: bounce
+cast: [yul, haeon]
+rounds:
+  - q: "참일까 거짓일까?"
+    lang: python
+    code: |
+      print(0.1 + 0.2 == 0.3)
+    options: ["True", "False"]
+    answer: 1
+    why: "0.1도 0.2도 이진수로 딱 떨어지지 않아 합이 **0.30000000000000004**"
+    picks: { yul: 0, haeon: 1 }
+  - q: "반올림하면?"
+    lang: python
+    code: |
+      print(round(2.5))
+    options: ["2", "3"]
+    answer: 0
+    why: "파이썬의 round는 딱 중간이면 **가까운 짝수**로 간다. round(3.5)는 4."
+    picks: { yul: 1, haeon: 1 }
+sources: [{ claim: "Floating point representation error", url: "https://docs.python.org/3/tutorial/floatingpoint.html" }, { claim: "round() rounds halves to the even choice", url: "https://docs.python.org/3/library/functions.html#round" }]
+meta: { title: "0.1 + 0.2 는 0.3이 아니다? | 파이썬 퀴즈 #Shorts", description: "컴퓨터의 소수 계산과 파이썬 round의 반전.", tags: [파이썬, 부동소수점, 코딩 퀴즈, 반올림, STEM POP], hook: "0.1 + 0.2 == 0.3", thumb: 1.5 }

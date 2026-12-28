@@ -1,18 +1,85 @@
+# Wardrobe v2 collections (current, owner-approved 2026-12-18)
+
+Three outfit collections from official VRoid Studio 2.5.0 presets, picked by the owner and fitted onto the approved
+SEOL, BOMI, HAEON (final v2) and YUL rigs. **Music agents: use these for new songs.** The older outfits below
+(`stage_dress`, `cyber_suit`, `academy`, `casual`, `stage`) still work and stay pinned in frozen productions.
+
+| Collection | SEOL | BOMI | HAEON | YUL |
+|---|---|---|---|---|
+| **Soft Romance** (pastel, romantic) | `v2_soft_a` lace-collar pastel dress, `v2_soft_b` black dress with a white collar | `v2_soft_a` pink off-shoulder dress | `v2_soft_a` beige trench coat, black turtleneck, olive trousers | `v2_soft_a` tailored suit (pilot), `v2_soft_b` black tuxedo |
+| **Street Beat** (energetic, sporty) | `v2_street_a` black and ice-blue crop top with split trousers, `v2_street_b` ice-blue techwear with a belted mini skirt | `v2_street_b` cropped peach jacket, white trousers, white sneakers | `v2_street_a` navy shirt, check trousers, white sneakers | `v2_street_a` black tactical suit |
+| **Academy** (school uniform) | `v2_academy_a` navy blazer with a plaid skirt, `v2_academy_b` navy sailor uniform | `v2_academy_b` beige blazer with a pleated skirt | `v2_academy_a` beige blazer, tie and check trousers, `v2_academy_b` shirt with tie and belt | `v2_academy_a` grey cardigan with a tie, `v2_academy_b` black stand-collar uniform with gold buttons |
+
+**SEOL's default costume (`model.vrm`) is retired for new work (owner 2026-12-27):** always give her a v2 outfit.
+
+Pick one collection per scene so the group reads as a set (for example Academy for classroom scenes, Street Beat for
+drops, Soft Romance for ballads or endings). In `songs/<id>/cast.json`, outfits can differ per member:
+
+```json
+"wardrobe": {"default": {"bomi": "v2_academy_b", "seol": "v2_academy_a", "haeon": "v2_academy_a", "yul": "v2_academy_b"},
+             "changes": [{"t": 45.45, "outfit": {"bomi": "v2_street_b", "seol": "v2_street_b", "haeon": "v2_street_a", "yul": "v2_street_a"}}]}
+```
+
+Changes must land on a shot cut; the renderer enforces it. Each key is listed under the member's `outfits` in
+`assets/cast.json`.
+
+**Get the files.** The models are not in Git (VRoid exports, Redistribution Prohibited). `scripts/restore_release.sh`
+restores them from the private release `wardrobe-v2-fix1-20261218` (`wardrobe-v2-collections-fix1-20261218.tar`, which replaces the
+first build in `wardrobe-v2-20261218`; sha256 in `scripts/release_manifest.tsv`). `scripts/checksums.sh verify` checks them.
+
+**How they were made.** `tools/idolforge/fit_wardrobe.py` (about 2 s per look) takes the export of each preset
+(`docs/WARDROBE_V2_PRESETS.tsv`: Whole Sets row/column and export sha256) and transplants every `_CLOTH` primitive onto
+the member:
+- An RBF over J_Bip landmarks maps the cloth onto the member's body.
+- Cloth sits at least 4 mm above the member's skin. The push is shared by every layer, so stacked garments keep their spacing.
+- Skin is hidden only under that look's opaque cloth (alpha-tested). Skin within 2.5 cm of an open hem stays, and so does skin
+  under small floating bands, on forearms and on hands.
+- Safety shorts are dropped only under tight trousers.
+- Skirt and coat spring chains are copied.
+- The face, hair, eyes, morphs and original textures are checked byte-identical.
+
+For SEOL and BOMI, the approved rigs had their skin faces cut under their earlier costumes. The fitter rebuilds the faces from
+VRoid Fem bodies that share the UV layout, plus the other member's rig. It also fixes their winding. SEOL's body texture had her
+old costume painted on (brown top, black shoulders, purple tights, cut-out shoulders), so her v2 looks use an added, cleaned copy:
+BOMI's clean skin, colour-matched to SEOL's. Her original texture is unchanged, so her bare legs in v2 looks are intended.
+YUL `v2_soft_a` is the hand-tuned pilot (`fit_yul_pilot.py`).
+
+**Checked (2026-12-18, fix 1):** stills of all 18 looks at 1080×1920 in standing, upper-body, arm-reach and seated poses; wrists
+and shoulders at 1:1. Production renderer: Backpropagation stills at 1080p with v2 outfits and changes on cuts. The QA line
+reports safety shorts on every female look tested (Q1).
+**Seated skirts (2026-12-18): `src/web/src/skirtSeat.js`.** VRoid hangs the front/back skirt chains off the thighs, so a
+seated member's skirt used to swing up over the lap like a tray and the thighs passed through it. The renderer
+(`character.js`, after `vrm.update`) and the studio now drape long skirts automatically once a thigh is lifted forward (blend
+40° to 75°): the chain roots stay pinned at the waist and are lifted clear of the thigh top, front chains lie on top of the
+thighs, back chains lie back over the seat top, and the hip-hung side panels swing slightly out and forward. Chains shorter than
+about 0.14 m (the academy pleated skirts, about 0.09 m) are left untouched, because their thin pleats tore apart when turned; they
+were already fine seated. Standing poses are pixel-identical with and without the drape (all 18 looks checked).
+Checked in the studio, by inspecting frames: chair/stool sitting (35°, 90° and a top-down lap view), squat, kneeling upright,
+seiza (sitting back on the heels) and floor sitting (studio poses `kneel`, `seiza`, `floor`) on the six skirt and dress looks.
+All of them may be used in skirts. Close-ups: the lace seen in the middle of SEOL `v2_soft_a` when seated is the dress's
+open-front design, not clipping. Short skirts show the opaque safety shorts in squats and floor sitting (Q1 OK). A seat prop
+can still meet the back of the skirt at a thin seam. Run the Q1 scan (`--scan --debugShorts`) on any song that uses a skirt
+look, and check close-ups at 1:1.
+
 # Beauty refinement (current, 2026-12-09)
 
-BOMI’s V4 look with HairSet 023 and the HAEON and YUL looks from PR #4 remain approved.
+BOMI’s V4 look with HairSet 023 and the YUL look from PR #4 remain approved.
+**HAEON redesign v2 (owner-confirmed 2026-12-17):** HairSet 015, a softly downturned eye shape (K1), raspberry gem
+irises (P3), thinner lashes and no lip gloss or upper-lip shade (candidate `V2` in
+`experiments/haeon_v2/candidates.json`; boards and models in the private release `haeon-redesign-v2-20261217`).
+It replaces the 2026-12-09 look (HairSet 020, warm-brown irises); earlier HAEON rows are historical.
 **SEOL final (owner-confirmed 2026-12-09):** HairSet 024 with the green jewel irises (`seol_L024g`) is the
 production look, replacing interim look b (HairSet 004, sapphire irises). Earlier rows that describe her with
 sapphire/blue eyes are historical.
 
 | | SEOL (final) | HAEON (final) | YUL (final) |
 |---|---|---|---|
-| Hair | VRoid HairSet 024 ponytail, own black | VRoid HairSet 020 soft tousled, own black | VRoid HairSet 027 layered, own gold |
-| Face | 60% blend toward SHINO's face (same-topology pairing) | his v3 face; mouth interior rebuilt from the base head | rebuilt on VRoid Base_Male (kai, CC0) + face_sculpt "A Soft Glamour": softer oval jaw, rounded chin, almond eyes |
-| Eyes | green jewel iris, crease lines removed | warm-brown jewel iris | amber jewel iris at 0.9 size, thicker golden brows |
-| Makeup | cool rose-mauve | light natural | soft taupe, rose-beige lips (heavy black wing removed) |
+| Hair | VRoid HairSet 024 ponytail, own black | VRoid HairSet 015, fringe over one eye, own black | VRoid HairSet 027 layered, own gold |
+| Face | 60% blend toward SHINO's face (same-topology pairing) | his v3 face; mouth interior rebuilt from the base head; outer eye corners softly lowered, rounder lids | rebuilt on VRoid Base_Male (kai, CC0) + face_sculpt "A Soft Glamour": softer oval jaw, rounded chin, almond eyes |
+| Eyes | green jewel iris, crease lines removed | raspberry gem iris (P3), iris +15%, thinner lashes | amber jewel iris at 0.9 size, thicker golden brows |
+| Makeup | cool rose-mauve | light natural; no lip gloss or upper-lip tint | soft taupe, rose-beige lips (heavy black wing removed) |
 
-Build: recipes `seol_L024g`, `haeon_final`, `yul_final` in `experiments/group_refine/recipes.json`, applied to
+Build: recipes `seol_L024g`, `haeon_final` (+ the haeon_v2 `V2` steps), `yul_final` in `experiments/group_refine/recipes.json`, applied to
 `model.vrm` and every outfit by `experiments/group_refine/finalize_group.py` (run by `scripts/build_wardrobe.sh`)
 from `identity_base.vrm` (the pre-refinement models). Hair donors are pinned in `assets/sources/*_hair_vroid*.vrm`.
 The SEOL preview sheet and production candidate archive are in the [private SEOL follow-up release](https://github.com/SeojinSeojin/stem-virtual-idols-artifacts/releases/tag/seol-final-candidate-20261209). The original interim archive and comparison boards remain in `group-refine-20261209`. Frozen productions retain their existing asset pins.

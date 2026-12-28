@@ -1,0 +1,17 @@
+id: science-003-shared-birthday
+format: science
+title: 생일이 같은 두 사람
+paper: cream
+cast: [bomi]
+music: walk
+rounds:
+  - q: "**23명**이 모였다. 생일이 같은 두 사람이 있을 확률은?"
+    given: "1년은 365일, 모든 날의 생일 확률이 같다고 할 때"
+    viz: birthday
+    options: ["약 6%", "약 25%", "50%가 넘는다"]
+    answer: 2
+    think: 5
+    compute: birthday
+    why: "사람은 23명이지만 비교할 **짝은 253쌍**이나 된다."
+sources: [{ claim: "Birthday problem: 23 people give 50.7 %", url: "https://en.wikipedia.org/wiki/Birthday_problem" }]
+meta: { title: "23명만 모여도 생일이 겹친다? | 확률 퀴즈 #Shorts", description: "생일 문제를 23명의 그림으로 확인해 보세요.", tags: [확률 퀴즈, 생일 문제, 수학, 직관, STEM POP], hook: "23명이 모였다", thumb: 2 }

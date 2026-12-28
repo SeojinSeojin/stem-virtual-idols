@@ -1,0 +1,32 @@
+id: code-001-same-list
+format: code
+title: 복사한 줄 알았는데
+music: bounce
+cast: [bomi, seol]
+rounds:
+  - q: "출력 결과는?"
+    lang: python
+    code: |
+      a = [1, 2]
+      b = a
+      b.append(3)
+      print(a)
+    options: ["[1, 2]", "[1, 2, 3]", "오류"]
+    answer: 1
+    hot: [2]
+    why: "**b = a** 는 복사가 아니라 같은 리스트에 이름을 하나 더 붙인 것."
+    picks: { bomi: 0, seol: 1 }
+  - q: "그럼 이건?"
+    lang: python
+    code: |
+      a = "hi"
+      b = a
+      b += "!"
+      print(a)
+    options: ["hi", "hi!", "오류"]
+    answer: 0
+    hot: [3]
+    why: "문자열은 못 바꾼다. **새 문자열**을 만들어 b에만 붙인다."
+    picks: { bomi: 0, seol: 0 }
+sources: [{ claim: "Assignment binds names; lists are mutable, strings immutable", url: "https://docs.python.org/3/faq/programming.html#why-did-changing-list-y-also-change-list-x" }]
+meta: { title: "b를 바꿨는데 a도 바뀐다? | 파이썬 퀴즈 #Shorts", description: "b = a 는 복사일까요? 리스트와 문자열이 다르게 움직이는 이유.", tags: [파이썬, 코딩 퀴즈, 리스트, 프로그래밍 기초, STEM POP], hook: "출력 결과는?", thumb: 2 }

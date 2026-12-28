@@ -1,0 +1,33 @@
+id: chat-001-one-line-fix
+format: chat
+title: 한 줄 고쳤을 뿐인데
+theme: night
+pov: bomi
+mood: smile
+clock: "23:47"
+room: { name: "공연 D-1 홈페이지" }
+music: lofi
+script:
+  - { who: bomi, say: "나 방금 main에 push했어 ㅎㅎ" }
+  - { who: seol, say: "리뷰는?" , react: unsure }
+  - { who: bomi, say: "딱 한 줄 고친 거라 괜찮아" }
+  - { who: haeon, say: "얘들아 홈페이지가 안 열려…" }
+  - { who: yul, say: "ㅋㅋㅋ 나도 하얀 화면", react: shocked }
+  - { think: "설마 내 한 줄?" }
+  - { who: seol, photo: { title: "방금 올라온 그 한 줄", lines: ["- if (user === null)", "!+ if (user = null)"] } }
+  - { who: seol, say: "등호 두 개 어디 갔어.", react: down }
+  - { draft: "키보드가 좀 이상한가 봐" }
+  - { who: bomi, say: "내 실수야ㅠㅠ 바로 되돌릴게!!" }
+  - { who: seol, say: "이미 되돌렸어." }
+  - { who: seol, say: "테스트도 하나 추가했고.", fast: true, react: impressed }
+  - { who: bomi, say: "설아 너 진짜 멋있다" }
+  - { who: seol, say: "다음엔 리뷰 받고." }
+  - { who: yul, say: "근데 이걸 통과시킨 자동 검사는 누가 만들었더라?" , react: curious }
+  - { wait: 1.1, who: seol, say: "…나." }
+  - { who: yul, sticker: teasing, react: teasing }
+meta:
+  title: "딱 한 줄 고쳤는데 홈페이지가 사라짐 | STEM POP 단톡방 #Shorts"
+  description: "공연 하루 전, 보미가 고친 한 줄. = 하나와 === 의 차이는 생각보다 큽니다."
+  tags: [개발자 유머, git, 코드 리뷰, 자바스크립트, STEM POP]
+  hook: "방금 main에 push했어"
+  thumb: 12

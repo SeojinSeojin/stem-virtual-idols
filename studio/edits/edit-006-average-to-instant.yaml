@@ -1,0 +1,11 @@
+id: edit-006-average-to-instant
+kind: concept
+size: 4k
+cast: [seol, bomi]
+sound: clips
+clips:
+  - { src: diff-port, in: 16.30, out: 23.97 }
+text:
+  - { t0: 0.2, t1: 3.6, style: strip, text: "서울에서 부산까지 평균 속도", sub: "두 점 사이의 변화를 나눈 값", bg: "#F7F2E6" }
+  - { t0: 3.7, t1: 7.6, style: strip, text: "계기판이 가리키는 속도", sub: "구간을 0에 가깝게 줄인 순간의 값, 미분계수", bg: "#F7D428" }
+meta: { title: "평균 속도가 계기판 숫자가 되는 순간 | Differentiate Me #Shorts", description: "평균 변화율에서 미분계수까지, 노래 한 대목으로.", tags: [미분, 수학, 순간 변화율, 고등 수학, STEM POP], hook: "두 점 사이 평균 변화율" }

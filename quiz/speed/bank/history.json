@@ -1,0 +1,41 @@
+[
+ {
+  "id": "mona-lisa",
+  "difficulty": 3,
+  "q": "Who painted the **Mona Lisa**?",
+  "answer": "Leonardo da Vinci",
+  "wrong": [
+   "Michelangelo",
+   "Raphael",
+   "Caravaggio"
+  ],
+  "note": "He never parted with it",
+  "proof": {
+   "rule": "only",
+   "values": {
+    "Leonardo da Vinci": true,
+    "Michelangelo": false,
+    "Raphael": false,
+    "Caravaggio": false
+   }
+  },
+  "sources": [
+   "https://www.louvre.fr/en/explore/visitor-trails/the-louvre-s-masterpieces/a-superstar-facing-a-crowd-of-132"
+  ],
+  "checked": "2026-12-27",
+  "wikidata": [
+   "Q12418",
+   "P170"
+  ],
+  "ko": {
+   "q": "**모나리자**를 그린 화가는?",
+   "answer": "레오나르도 다빈치",
+   "wrong": [
+    "미켈란젤로",
+    "라파엘로",
+    "카라바조"
+   ],
+   "note": "평생 곁에 두었던 그림이에요"
+  }
+ }
+]

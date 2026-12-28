@@ -1,0 +1,22 @@
+id: code-004-git-rescue
+format: code
+title: 깃 응급실
+music: bounce
+cast: [seol, yul]
+rounds:
+  - q: "팀이 쓰는 main에 실수를 **push**했다. 안전하게 되돌리려면?"
+    options: ["git reset --hard", "git revert", "저장소를 다시 만든다"]
+    answer: 1
+    think: 4.5
+    why: "revert는 기록을 지우지 않고 **취소하는 커밋**을 새로 쌓는다."
+    git: revert
+    picks: { seol: 1, yul: 0 }
+  - q: "이미 커밋한 파일을 **.gitignore**에 적으면?"
+    options: ["바로 추적을 멈춘다", "계속 추적한다", "파일이 삭제된다"]
+    answer: 1
+    think: 4.5
+    why: "이미 추적 중인 파일엔 효과가 없다. **git rm --cached**가 먼저."
+    git: ignore
+    picks: { seol: 1, yul: 1 }
+sources: [{ claim: "git revert records new commits to reverse earlier ones", url: "https://git-scm.com/docs/git-revert" }, { claim: "gitignore does not affect files already tracked", url: "https://git-scm.com/docs/gitignore" }]
+meta: { title: "main에 실수를 push했다면? | 깃 퀴즈 #Shorts", description: "revert와 reset의 차이, 그리고 .gitignore의 함정.", tags: [git, 깃허브, 코딩 퀴즈, 개발자, STEM POP], hook: "main에 실수를 push했다", thumb: 2 }

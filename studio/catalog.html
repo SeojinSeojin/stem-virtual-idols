@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>STEM POP asset catalog</title>
+<style>
+@font-face{font-family:Han;src:url(../../../assets/fonts/BlackHanSans-Regular.ttf)}@font-face{font-family:Pre;font-weight:500;src:url(../../../assets/fonts/Pretendard-Medium.otf)}@font-face{font-family:Pre;font-weight:700;src:url(../../../assets/fonts/Pretendard-Bold.otf)}
+*{box-sizing:border-box}body{margin:0;background:#fffdf4;color:#14182b;font:500 15px/1.45 Pre,sans-serif}
+header{position:sticky;top:0;z-index:2;background:#f7d428;border-bottom:3px solid #14182b;padding:14px 20px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+h1{font:400 30px/1 Han,sans-serif;margin:0 12px 0 0}input{font:inherit;font-size:17px;padding:9px 12px;border:2px solid #14182b;background:#fff;min-width:250px;flex:1}
+select,label{font:inherit}select{padding:9px;border:2px solid #14182b;background:#fff}label{display:flex;gap:6px;align-items:center;font-weight:700}
+#n{font-weight:700}main{padding:20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(172px,1fr));gap:22px 16px}
+h2{grid-column:1/-1;font:400 26px/1 Han;margin:18px 0 0;padding-top:12px;border-top:3px solid #14182b}
+figure{margin:0;cursor:pointer;min-width:0}.p{height:190px;background:#dfe9ee;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}.p img{max-width:100%;max-height:100%;display:block}.none{align-items:center;background:#14182b;color:#f7d428;font:400 22px Han;text-align:center;padding:8px;overflow-wrap:anywhere}
+figcaption{padding-top:6px;overflow-wrap:anywhere}b{display:block}.m{color:#54586b;font-size:13px}audio{width:100%;margin-top:6px;height:34px}.d3 b::after{content:" 3D";color:#c2202e}.off{opacity:.45}
+dialog{border:3px solid #14182b;padding:22px;max-width:640px;width:92vw;background:#fffdf4}dialog img{max-width:100%;max-height:44vh;display:block;margin:0 auto 14px;background:#dfe9ee}dialog p{margin:4px 0;overflow-wrap:anywhere}code{font-size:13px;background:#f1ecd6;padding:2px 4px}button{font:inherit;font-weight:700;padding:8px 16px;border:2px solid #14182b;background:#f7d428;margin-top:12px;cursor:pointer}
+</style>
+<header><h1>STEM POP assets</h1><input id="q" placeholder="thinking, embarrassed, 놀람, 보미 축하, countdown" autofocus><select id="k"></select><select id="m"><option value="">everyone</option><option>seol</option><option>bomi</option><option>haeon</option><option>yul</option></select><label><input type="checkbox" id="c" style="min-width:0;flex:none"> usable on CPU</label><span id="n"></span></header><main></main><dialog></dialog>
+<script>
+/*DATA*/
+const KO={생각:'thinking',고민:'deep',당황:'embarrassed',부끄:'embarrassed',놀람:'surprised',놀란:'surprised',축하:'celebrating',기쁨:'joy',신남:'excited',자신:'confident',헷갈:'confused',궁금:'curious',깨달:'idea',슬픔:'sad',실망:'disappointed',감탄:'admiring',놀리:'teasing',설명:'explaining',무표정:'calm',웃음:'happy',미소:'happy',기다:'waiting',음악:'music',효과음:'sfx',배경:'background',의상:'outfit',정답:'reveal',설:'seol',보미:'bomi',해온:'haeon',율:'yul'};
+const $=s=>document.querySelector(s),E=(t,o={},...c)=>{const e=Object.assign(document.createElement(t),o);e.append(...c);return e};
+$('#k').append(new Option('every kind',''),...[...new Set(A.map(a=>a.kind))].map(k=>new Option(k)));
+function show(a){const d=$('dialog');d.replaceChildren();if(a.pic)d.append(E('img',{src:a.pic,alt:a.name}));if(a.sound)d.append(E('audio',{src:a.sound,controls:true}));const p=(k,v)=>v&&d.append(E('p',{},E('b',{textContent:k}),v));p('Asset',a.id);p('Use',(a.use==='cpu'?'Directly on the CPU. ':'Needs a 3D render (possible on the CPU, slow). ')+a.for);p('Members',a.members.join(', '));p('Tags',a.tags.join(', '));p('Size',a.size&&a.size.join(' x ')+(a.transparent?', transparent':''));p('Length',a.duration&&a.duration+' s');p('Variants',(a.variants||a.states||[]).join(', '));p('File',a.file);p('Licence',a.licence);if(!a.ready||a.make)p(a.ready?'Made by':'Not made yet. Make it with',a.make);d.append(E('button',{textContent:'Close',onclick:()=>d.close()}));d.showModal()}
+function draw(){const w=$('#q').value.toLowerCase().split(/[\s,]+/).filter(Boolean).map(x=>KO[Object.keys(KO).find(k=>x===k||k.length>1&&x.startsWith(k))]||x),k=$('#k').value,m=$('#m').value,c=$('#c').checked;
+const L=A.filter(a=>(!k||a.kind===k)&&(!m||a.members.includes(m))&&(!c||a.use==='cpu')&&w.every(x=>[...a.tags,...a.members,a.kind,a.name].some(t=>String(t).toLowerCase().includes(x))));$('#n').textContent=L.length+' of '+A.length;const M=$('main');M.replaceChildren();let last;
+for(const a of L){if(a.kind!==last)M.append(E('h2',{textContent:last=a.kind}));const f=E('figure',{className:(a.use==='cpu'?'':'d3 ')+(a.ready?'':'off')}),b=E('div',{className:'p'+(a.pic?'':' none')},a.pic?E('img',{src:a.pic,loading:'lazy',alt:''}):a.name);f.append(b,E('figcaption',{},E('b',{textContent:a.name}),E('span',{className:'m',textContent:[a.tags.slice(0,4).join(', '),a.size&&a.size.join('x'),a.duration&&a.duration+' s'].filter(Boolean).join(' / ')})));if(a.sound)f.append(E('audio',{src:a.sound,controls:true,preload:'none',onclick:e=>e.stopPropagation()}));f.onclick=e=>e.target.tagName!=='AUDIO'&&show(a);M.append(f)}}
+for(const i of ['q','k','m','c'])$('#'+i).oninput=draw;draw();
+</script></html>

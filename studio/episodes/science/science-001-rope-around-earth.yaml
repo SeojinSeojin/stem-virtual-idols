@@ -1,0 +1,17 @@
+id: science-001-rope-around-earth
+format: science
+title: 지구를 감은 밧줄
+paper: beige
+cast: [haeon]
+music: walk
+rounds:
+  - q: "지구에 딱 맞게 감은 밧줄을 **1m만** 늘리면, 땅에서 얼마나 뜰까?"
+    given: "지구를 매끈한 공으로 보고, 어디서나 똑같이 띄웠을 때"
+    viz: rope
+    options: ["종이 한 장도 못 들어간다", "약 16cm", "약 1m"]
+    answer: 1
+    think: 5
+    compute: rope
+    why: "둘레 = 2π × 반지름. 늘어난 반지름은 **1m ÷ 2π**, 축구공에 감아도 똑같다."
+sources: [{ claim: "String girdling Earth: 1 m more gives 1/(2 pi) m = 15.9 cm", url: "https://en.wikipedia.org/wiki/String_girdling_Earth" }]
+meta: { title: "지구를 감은 밧줄을 1m 늘리면 생기는 일 | 직관을 배신하는 수학 #Shorts", description: "4만 km 밧줄에 고작 1m. 그런데 고양이가 지나갈 틈이 생깁니다.", tags: [수학 퀴즈, 원의 둘레, 직관, 과학 상식, STEM POP], hook: "지구를 감은 밧줄을 1m만 늘리면", thumb: 2 }

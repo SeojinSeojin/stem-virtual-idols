@@ -1,0 +1,18 @@
+id: balance-003-languages-or-instruments
+format: balance
+title: 하루아침에 천재
+palette: cobalt
+music: bounce
+q: "자고 일어나니 생긴 능력!"
+a: "모든 언어"
+b: "모든 악기"
+lines:
+  - { who: yul, side: a, pose: confident, text: "전 세계에서 농담할 수 있잖아." }
+  - { who: bomi, side: b, pose: celebrate, text: "혼자서 밴드 전체를 할 수 있어!" }
+  - { who: seol, side: a, pose: curious, text: "프로그래밍 언어도 포함이야?", react: { yul: shocked } }
+  - { who: haeon, side: b, pose: smile, text: "말이 안 나올 때 연주하면 되니까." }
+  - { who: seol, pose: neutral, text: "…방금 그 말은 좋다." , react: { haeon: shy } }
+  - { who: seol, side: b, pose: smile, text: "악기로 바꿀게." }
+  - { who: yul, pose: unsure, text: "설득은 내 담당인데?" }
+ask: "언어, 악기?"
+meta: { title: "모든 언어 vs 모든 악기, 하나만 가질 수 있다면? | 밸런스 게임 #Shorts", description: "설의 마음을 바꾼 해온의 한마디.", tags: [밸런스 게임, 외국어, 악기, 버추얼 아이돌, STEM POP], hook: "자고 일어나니 생긴 능력", thumb: 1.8 }

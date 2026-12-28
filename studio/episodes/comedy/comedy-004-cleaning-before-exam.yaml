@@ -1,0 +1,21 @@
+id: comedy-004-cleaning-before-exam
+format: comedy
+title: 시험이 내일인데 청소가 하고 싶을 때
+situation: "시험이 내일인데 방 청소가 하고 싶을 때"
+theme: lemon
+outfit: casual
+music: bounce
+scenes:
+  - { set: room, actors: [{ who: bomi, pose: confident, tag: "보미 ENFP" }], lines: [{ who: bomi, text: "자, 이제 진짜 공부한다!" }], cap: "저녁 7시", capY: 0.72 }
+  - { set: room, actors: [{ who: bomi, pose: thinking }], lines: [{ who: bomi, kind: think, text: "그 전에 책상만 좀 치울까?" }], cap: "7시 1분", capY: 0.72, sting: pop }
+  - { layout: stack, panels: [ { set: flat, color: "#1E46C2", actors: [{ who: bomi, pose: explain }], cap: "펜은 무지개 순서로", capY: 0.66, capSize: 84 }, { set: flat, color: "#F0826A", actors: [{ who: bomi, pose: curious, at: 0.73 }], cap: "바질 잎도 닦아 주고", capY: 0.66, capSize: 84 }, { set: flat, color: "#1F5B47", actors: [{ who: bomi, pose: eureka }], cap: "광합성이 뭐였더라?", capY: 0.5, capSize: 78 } ] }
+  - { set: street, actors: [], prop: { kind: clock, time: "3:00", y: 0.38 }, cap: "새벽 3시", capY: 0.68, sting: thump, dur: 1.8 }
+  - { set: gloom, actors: [{ who: bomi, pose: down }], lines: [{ who: bomi, text: "방은… 정말 깨끗해." }] }
+  - { set: classroom, prop: { kind: note, title: "문제 1", lines: ["광합성에 필요한 것을", "모두 쓰시오."], y: 0.3 }, actors: [{ who: bomi, pose: shocked, h: 0.62 }], dur: 3.2, sting: ding }
+  - { set: burst, actors: [{ who: bomi, pose: celebrate }], lines: [{ who: bomi, kind: shout, text: "바질아 고마워!" }], cap: "이걸 맞히네", capY: 0.76, hold: 0.3 }
+meta:
+  title: "시험 전날 청소가 하고 싶은 과학적이지 않은 이유 | MBTI 상황극 #Shorts"
+  description: "보미의 시험 전날. 바질을 닦다가 광합성을 외운 사람."
+  tags: [시험 전날, 공감, ENFP, 상황극, STEM POP]
+  hook: "이제 진짜 공부한다!"
+  thumb: 1.2

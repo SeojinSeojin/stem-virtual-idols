@@ -5,6 +5,7 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { VRMLoaderPlugin, VRMUtils } from '@pixiv/three-vrm';
 import { rng } from './nn.js';
 import { FaceRig } from './face.js';
+import { setupSkirtSeat, applySkirtSeat } from './skirtSeat.js';
 
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const _q = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), _v = V(), _v2 = V(), _v3 = V();
@@ -15,7 +16,7 @@ const lerp3 = (a, b, t) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2],
 // Opaque dance safety shorts: VRoid bodies have underwear painted on the skin atlas, so we repaint every
 // body triangle between mid-thigh and the hips (from this model's own bone heights) in both the base and
 // the MToon shade texture. Generic for VRoid-style models; allowed by the asset license (modification OK).
-function addSafetyShorts(vrm, color = '#1d1a33', shade = '#121022', debugBand = false) {
+export function addSafetyShorts(vrm, color = '#1d1a33', shade = '#121022', debugBand = false, straightHem = false) {
   const h = vrm.humanoid;
   const wy = (n) => h.getNormalizedBoneNode(n).getWorldPosition(new THREE.Vector3()).y;
   vrm.scene.updateMatrixWorld(true);
@@ -54,6 +55,25 @@ function addSafetyShorts(vrm, color = '#1d1a33', shade = '#121022', debugBand = 
         const v = [0, 1, 2].map((k) => (idx ? idx.getX(i + k) : i + k));
         const ys = v.map((q) => pos.getY(q));
         const cy = (ys[0] + ys[1] + ys[2]) / 3;
+        // In studio close-ups, clip the safety layer at mid-thigh in UV
+        // space. Selecting by triangle centroids alone leaves a sawtooth.
+        if (straightHem && Math.min(...ys) < y0 && Math.max(...ys) >= y0) {
+          const polygon = [];
+          for (let a = 0; a < 3; a++) {
+            const b = (a + 1) % 3;
+            const u = uv.getX(v[a]), w = uv.getY(v[a]);
+            if (ys[a] >= y0) polygon.push(u, w);
+            if ((ys[a] >= y0) !== (ys[b] >= y0)) {
+              const t = (y0 - ys[a]) / (ys[b] - ys[a]);
+              polygon.push(lerp(u, uv.getX(v[b]), t), lerp(w, uv.getY(v[b]), t));
+            }
+          }
+          for (let j = 2; j + 3 < polygon.length; j += 2) {
+            tris.push([polygon[0], polygon[1], ...polygon.slice(j, j + 4)]);
+            bandFlags.push(false);
+          }
+          continue;
+        }
         if (cy < y0 || cy > y1) continue;
         tris.push(v.flatMap((q) => [uv.getX(q), uv.getY(q)]));
         bandFlags.push(cy > ul - 0.09 && cy < hip + 0.07);
@@ -108,6 +128,7 @@ const angDiff = (a, b) => { let d = a - b; while (d > Math.PI) d -= 2 * Math.PI;
 export class Idol {
   constructor(vrm, cfg) {
     this.vrm = vrm;
+    this.skirtSeat = setupSkirtSeat(vrm); // seated skirt drape (skirtSeat.js); inactive unless a thigh lifts forward
     this.cfg = cfg;
     this.id = cfg.id;
     this.root = new THREE.Group();
@@ -253,8 +274,9 @@ export class Idol {
     this.setBoneEuler('neck', pose.neck);
     this.setBoneEuler('head', pose.head);
     // arms relaxed shoulders
-    this.setBoneEuler('leftShoulder', [0, 0, 0]);
-    this.setBoneEuler('rightShoulder', [0, 0, 0]);
+    const lift = (pose.shrug || 0) * 0.35; // optional (quiz module): both shoulders up; 0 for every music video
+    this.setBoneEuler('leftShoulder', [0, 0, lift]);
+    this.setBoneEuler('rightShoulder', [0, 0, -lift]);
     r.updateMatrixWorld(true);
     // arms IK (targets relative to current shoulder position in char-local axes)
     for (const side of ['L', 'R']) {
@@ -302,6 +324,8 @@ export class Idol {
       this.setBoneEuler(S + 'Hand', [0, 0, (side === 'L' ? -1 : 1) * (pose.wrist || 0.1)]);
       const aim = pose.handAim && pose.handAim[side];
       if (aim && aim.weight > 1e-3) this.aimHand(side, aim, pose.twistShare ?? 0.8);
+      const hl = pose.handLocal && pose.handLocal[side]; // opt-in (quiz): {roll, swing} from handLocalFor, already blended in the arm's own frame
+      if (hl) this.applyHandLocal(side, hl);
       this.handShape(S, side === 'L' ? pose.hsL : pose.hsR);
     }
     // legs IK to planted feet
@@ -359,6 +383,24 @@ export class Idol {
     }
   }
 
+  // Hand orientation expressed in the forearm frame: roll about the forearm axis (radians, + = supination from the
+  // palm-down T-pose) and the remaining wrist bend. Blending these two is continuous and stays anatomical even when
+  // the hand's world direction turns by 180 degrees (hanging arm -> hand at the face).
+  handLocalFor(side, wrist, pole, aim) {
+    const S = side === 'L' ? 'left' : 'right', k = side === 'L' ? -1 : 1;
+    this.solve2(S + 'UpperArm', S + 'LowerArm', S + 'Hand', wrist, pole, new THREE.Vector3(0, 0, 1));
+    this.aimHand(side, { ...aim, weight: 1 }, 0);
+    const d = this._handRest[side].dLoc, q = this.b(S + 'Hand').quaternion.clone();
+    let roll = 2 * Math.atan2(q.x * d.x + q.y * d.y + q.z * d.z, q.w) * k;
+    const lo = -80 * Math.PI / 180; while (roll < lo) roll += 2 * Math.PI; while (roll >= lo + 2 * Math.PI) roll -= 2 * Math.PI;
+    const swing = new THREE.Quaternion().setFromAxisAngle(d, -roll * k).multiply(q); if (swing.w < 0) swing.set(-swing.x, -swing.y, -swing.z, -swing.w);
+    return { roll, swing };
+  }
+  applyHandLocal(side, { roll, swing }, share = 0.8) {
+    const S = side === 'L' ? 'left' : 'right', k = side === 'L' ? -1 : 1, d = this._handRest[side].dLoc, T = (a) => new THREE.Quaternion().setFromAxisAngle(d, a * k);
+    this.b(S + 'LowerArm').quaternion.multiply(T(roll * share)); this.b(S + 'Hand').quaternion.copy(T(roll * (1 - share)).multiply(swing)); this.b(S + 'LowerArm').updateMatrixWorld(true);
+  }
+
   finish(pose, dt) {
     const swapped = !!this._forceReset; // wardrobe swap: this body was hidden, so its springs and face state are stale
     const jumped = swapped || (this._lastRoot && Math.hypot(pose.root[0] - this._lastRoot[0], pose.root[1] - this._lastRoot[1]) > 0.5);
@@ -377,7 +419,41 @@ export class Idol {
     }
     if (jumped && this.vrm.springBoneManager) { this.vrm.scene.updateMatrixWorld(true); this.vrm.springBoneManager.reset(); } // cut/teleport: no skirt whip
     this.vrm.update(dt);
+    applySkirtSeat(this.skirtSeat);
     this.face.update(pose.expr, swapped ? 1 : dt); // after vrm.update so the presets cannot overwrite the morphs
+  }
+
+  // Motion-capture playback (tools/mocap, motionclip.js). Alternative to apply(): sets every humanoid bone from a sampled
+  // clip instead of solving a choreography pose. place = { x, z, yaw } puts the clip on the stage. Updates the same Q2 counters.
+  applyMotion(m, dt, place = {}) {
+    const r = this.root, s = this.v0 ? -1 : 1;
+    const jumped = !!this._forceReset || (this._lastHips && Math.hypot(m.hips[0] - this._lastHips[0], m.hips[2] - this._lastHips[2]) > 0.5);
+    const swapped = !!this._forceReset;
+    this._forceReset = false;
+    this._lastHips = m.hips;
+    r.position.set(place.x || 0, place.y || 0, place.z || 0);
+    r.rotation.set(0, place.yaw || 0, 0);
+    for (const [name, q] of Object.entries(m.rot)) {
+      const n = this.b(name);
+      if (n) n.quaternion.set(q.x * s, q.y, q.z * s, q.w); // VRM0 rigs are turned by 180 deg about y inside vrm.scene
+    }
+    this.b('hips').position.set(m.hips[0] * s, m.hips[1], m.hips[2] * s);
+    r.updateMatrixWorld(true);
+    // Q2 counters, measured on the final skeleton
+    const fwd = new THREE.Vector3(0, 0, s).applyQuaternion((this.b('upperChest') || this.b('chest')).getWorldQuaternion(new THREE.Quaternion()));
+    for (const S of ['left', 'right']) {
+      const a = this.b(S + 'UpperArm').getWorldPosition(V()), e = this.b(S + 'LowerArm').getWorldPosition(V()), w = this.b(S + 'Hand').getWorldPosition(V());
+      const u = e.clone().sub(a).normalize();
+      if (-u.dot(fwd) > 0.5) this.qaShoulder = (this.qaShoulder || 0) + 1;
+      this.qaFlexMax = Math.max(this.qaFlexMax || 0, u.angleTo(w.sub(e)));
+    }
+    const em = this.vrm.expressionManager;
+    if (em) for (const k of Object.keys(em.expressionMap || {})) em.setValue(k, 0);
+    if (this.vrm.lookAt) this.vrm.lookAt.target = m.look || null;
+    if (jumped && this.vrm.springBoneManager) { this.vrm.scene.updateMatrixWorld(true); this.vrm.springBoneManager.reset(); }
+    this.vrm.update(dt);
+    applySkirtSeat(this.skirtSeat);
+    this.face.update(m.expr, swapped ? 1 : dt);
   }
 
   // hs: [thumb, index, middle, ring, little] curl 0..1

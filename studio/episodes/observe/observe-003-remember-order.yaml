@@ -1,0 +1,10 @@
+id: observe-003-remember-order
+format: observe
+title: 순서를 기억해
+theme: coral
+host: haeon
+music: bounce
+rounds:
+  - { type: sequence, seed: 8, n: 4, ask: 2, q: "나오는 **순서**를 기억해", think: 3.5 }
+  - { type: sequence, seed: 31, n: 6, ask: 4, q: "이번엔 **여섯 개**", think: 4 }
+meta: { title: "4번째로 나온 건 뭐였을까? | 순서 기억 게임 #Shorts", description: "한 번만 보여 드립니다. 순서를 얼마나 기억할 수 있나요?", tags: [기억력 테스트, 두뇌 게임, 순서 기억, 퀴즈, STEM POP], hook: "나오는 순서를 기억해", thumb: 3.4 }

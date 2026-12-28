@@ -32,6 +32,7 @@ export class MotionSystem {
     const cfg = sb.motion || {};
     this.fix = opts.fix ?? cfg.fix ?? false;
     this.sweep = opts.sweep ?? 2;
+    this.ease = opts.ease || 0; // opt-in (quiz close shots): corrections approach their target by this fraction per frame instead of at a capped speed
     this.surfaces = new Surfaces(sb.surfaces || []);
     this.interactions = (sb.interactions || []).filter((i) => PRIMITIVES[i.type]);
     this.cuts = (sb.shots || []).map((s) => s.t0).concat(cfg.cuts || []);
@@ -170,7 +171,7 @@ export class MotionSystem {
         for (const side of ['L', 'R']) {
           const want = p.handWorld?.[side] && (p.handWorld[side] !== b[side]) ? p.handWorld[side].clone().sub(b[side]) : V();
           const prev = st.corr[side], d = want.clone().sub(prev), l = d.length();
-          const next = l > MAXD ? prev.clone().addScaledVector(d, MAXD / l) : want;
+          const next = this.ease ? prev.clone().addScaledVector(d, this.ease) : l > MAXD ? prev.clone().addScaledVector(d, MAXD / l) : want;
           st.corr[side] = next;
           if (next.lengthSq() > 1e-8 || b['had' + side]) {
             if (!b['had' + side] || p.handWorld[side].distanceTo(b[side].clone().add(next)) > 1e-5) again = true;
@@ -178,16 +179,16 @@ export class MotionSystem {
           } else if (p.handWorld) delete p.handWorld[side];
           const wantP = idols[id].poleFor(p, side), prevP = st.corr['p' + side] || b['p' + side];
           const ang = prevP.angleTo(wantP);
-          const nextP = ang > MAXA ? prevP.clone().applyQuaternion(new THREE.Quaternion().slerp(new THREE.Quaternion().setFromUnitVectors(prevP.clone().normalize(), wantP), MAXA / ang)) : wantP;
+          const nextP = this.ease || ang > MAXA ? prevP.clone().applyQuaternion(new THREE.Quaternion().slerp(new THREE.Quaternion().setFromUnitVectors(prevP.clone().normalize(), wantP), this.ease || MAXA / ang)) : wantP;
           st.corr['p' + side] = nextP.angleTo(b['p' + side]) < 1e-3 ? null : nextP;
-          if (ang > MAXA) { p.poleWorld = { ...(p.poleWorld || {}), [side]: nextP }; again = true; }
+          if (ang > MAXA || (this.ease && ang > 1e-4)) { p.poleWorld = { ...(p.poleWorld || {}), [side]: nextP }; again = true; }
         }
       }
       if (again) for (const id of ids) muted(idols[id], () => idols[id].poseSkeleton(poses[id]));
     }
     for (const id of ids) {
       idols[id].poseSkeleton(poses[id]); // final solve (QA counters count once)
-      if (fix) { correctWrists(idols[id]); correctFingers(idols[id]); }
+      if (fix) { correctWrists(idols[id], LIMITS, !!this.ease); correctFingers(idols[id]); }
     }
     for (const id of ids) idols[id].finish(poses[id], dt);
     for (const id of ids) updateProxies(idols[id]);

@@ -62,6 +62,53 @@ Evidence paths are under `output/01-backpropagation/` and `output/02-attention/`
 - `armLimited` counts are high (the limiter actively clamps). Poses are clamped, not authored to be in range.
 
 ## Evidence log
+### Video-to-motion pipeline, Phases 1 and 2 (2026-12-26)
+- **P**: `scripts/mocap.sh`, `tools/mocap/`, `Idol.applyMotion`. Single person, fixed camera. Details, numbers and artifacts: `docs/MOTION_CAPTURE.md`.
+- Inspected frames: front sheets of four reference clips (YUL), side view of two, SEOL on two. Three of four pass the gate; the burpee is rejected (hidden legs).
+- Fixed the same day: skin through the hoodie shoulder in repaired clips (upper-arm twist now limited and validated; frames re-inspected on four YUL clips, front and side renders regenerated for all clips).
+- Added: skirt review note (`qa.review`): lists times when a thigh is lifted more than 40 degrees on skirt models, for 1:1 inspection. Not a gate failure (skirts may sit since 2026-12-18).
+- 2026-12-27 hands: swapped left/right labels, reversed thumb and doubled wrist bends fixed; checked in close-up frames of four YUL clips. Three unseen videos tried, all refused by the gate (hidden arms or legs).
+- 2026-12-27 contacts: pressed palms, clasped hands and supporting hands on the floor; covered skin hidden during mocap playback. Checked in rendered frames of YUL, HAEON and SEOL.
+- 2026-12-27 out of the picture: legs and hips that leave the frame take a calm standing pose instead of an invented one; checked in frames of `mudra` and two crops. SEOL's default costume retired for new work; mocap uses `v2_street_a`.
+- Known remainder: knees unreliable from the side, seat and some supporting hands hover slightly, crossed fingers and hands on the body not matched, ankle skin through SEOL's `v2_street_a` boots when the foot bends far, face not reviewed close up, no Q1 scan for mocap clips.
+- Production unchanged: Backpropagation stills at 40 s and 75 s byte-identical to HEAD. Not wired into storyboards.
+### Seated skirt drape (2026-12-18)
+- New `src/web/src/skirtSeat.js`, applied after `vrm.update` in the renderer (`character.js`) and in the studio preview. While a thigh is lifted forward (blend 40°→75°), it pins the thigh-hung skirt chain roots at the waist, lays the front chains on top of the thighs, lies the back chains over the seat and swings the side panels slightly out and forward. three-vrm turns matrixAutoUpdate off on spring joints, so the module calls updateMatrix() itself.
+- Verified by inspecting frames: studio stills of all 18 v2 looks. Standing front poses are pixel-identical with and without the drape (AE 0 on all 18). Seated at 35° and 90°, the long dresses (SEOL soft_a/soft_b, BOMI soft_a) now sit over the lap instead of floating like a tray with the thighs through them; short skirts and trousers are unchanged. Backpropagation production stills (20/60/90/130 s) render normally.
+- Follow-up: back panels now rest on the seat top (backDrop 0.9; verified at 35° and 90° on five skirt looks). Studio squat checked on six skirt looks: dresses cover the thighs better, and short skirts show opaque shorts.
+- Follow-up 2: chain roots lifted clear of the thigh top (fixes thighs showing through the lap in a top-down view), back panels lie on the seat top (backDrop 0.3), and chains shorter than 0.14 m (academy pleated skirts) are skipped: the drape tore their pleats (verified identical to no-drape on academy SEOL A and BOMI B). New studio poses `kneel`, `seiza`, `floor`; checked on six skirt looks.
+- Not verified: a full-song Q1 scan of a song with seated skirt shots (no song on main has seated choreography yet). Known remainder: a seat prop can meet the back of the skirt at a thin seam. The lace seen on SEOL soft_a when seated is its open-front design.
+- Studio poses also had backward knees on VRM0 rigs in step/kick/walk/squat (fixed, 29715f3).
+### Wardrobe v2 fix 1 (2026-12-18)
+- Fixed the known issues from the first build. Restored female skin faces (the approved SEOL/BOMI rigs had them cut under their old costumes) and fixed their winding. Added a cleaned SEOL body texture (her old costume was painted on and cut out). Coverage is now alpha-aware and leaves forearms, hands and small floating bands alone. Clearance is shared across layers. Safety shorts are dropped under tight trousers (this was the "pattern" on BOMI street_b). Release `wardrobe-v2-fix1-20261218`.
+- V (stills, 1:1 crops): 18 looks standing, upper body, arm reach and seated; Backpropagation production stills at 1080p, QA shows safety shorts on all six female looks tested. Remaining: skirts clip the thighs when seated (pre-existing VRoid limitation, also in the older outfits); full-song Q1 scans not run.
+### Wardrobe v2 collections merged to production (2026-12-18, owner-approved)
+- 18 looks from three collections (Soft Romance, Street Beat, Academy) exported from official VRoid 2.5.0 presets, fitted with `tools/idolforge/fit_wardrobe.py`, installed as `assets/characters/<m>/outfits/v2_*.vrm`, registered in `assets/cast.json`, checksummed, and backed up to the private release `wardrobe-v2-20261218` (restore verified on this server).
+- V (stills): front sheet of all 18 looks (owner: "awesome", approved); Backpropagation stills at 20/33/60/90/130/150 s with v2 outfits and changes on cuts render cleanly; QA reports safety shorts on all six female looks tested.
+- I: sitting, wide arm raises, low angles, full-song Q1 scans. Known issues: dark ring or gap at some wrist cuffs, missing upper-arm or ankle skin on BOMI soft_a and SEOL soft_a/b, wrong pattern on BOMI street_b trousers. See docs/CHARACTERS.md "Wardrobe v2 collections".
+### HAEON redesign v2 promoted to production (2026-12-17, owner-confirmed)
+- `experiments/group_refine/finalize_group.py --only haeon` now builds HAEON through `experiments/haeon_v2/build.py` candidate `V2` (HairSet 015 donor pinned as `assets/sources/haeon_hair_vroid015.vrm`). Run on the pre-final inputs: model.vrm + stage/casual/academy are "final"; `assets/checksums.sha256` updated; core archive `haeon-final-production-20261217.tar` (release haeon-redesign-v2-20261217, download re-verified).
+- V (stills/clip): MV lighting stills in `00-reinforcementlearning-boys` (40.5-46.8 s, incl. the 43.5 s close-up at 1:1: clean hair edges, iris reads pink under purple light) and `00-reinforcementlearning` (3-47.5 s); 6 s clip `00-reinforcementlearning` 40-46 s at 960x540 sampled frame by frame: hair moves with the head, no breakup or clipping. QA line: camClamped 0, armLimited 0.
+- README images re-rendered with the new model: members/haeon.webp and lookbook/haeon.webp (studio), members/duo_haeon_yul.webp (boys version 46.8 s, no HUD), banner.webp (four-member version 12.9 s, no HUD).
+- Not verified: native 4K close-up of HAEON, a full-length render with the new look. Existing released videos keep the old look.
+
+### HAEON redesign v2 owner pick V2 (2026-12-17)
+- Owner notes this round: lashes (not brows) thinner; remove lip gloss and upper-lip shade; P3 iris; restyled hair rejected, unmodified presets only; first eye candidates indistinguishable.
+- Owner pick: VRoid HairSet 015 (unmodified) + K1 eye shape (= E2) + P3 raspberry gem iris + lashes squashed to 60% (`lashes.py`, FaceEyeline band) + original brows + gloss and upper-lip tint filled with skin (`lips.py`). Candidate `V2` in experiments/haeon_v2/candidates.json.
+- Inspected renders (studio light): close-up/smile/shy/three-quarter/profile/bust vs approved, stage/casual/academy front and back, group with YUL/SEOL/BOMI, 6 s motion (blink, shy, smile, head turn, visemes). No clipping or holes seen. HairSet 015 covers most of his right eye from the front (preset design) and has a small curl on top.
+- Not verified: hair spring sway, MV stage lighting, native 4K close-ups. Backup: release haeon-redesign-v2-20261217, haeon-redesign-v2-pick-20261217.tar.
+
+### HAEON redesign v2 candidates (2026-12-17, branch experiment/haeon-redesign-v2; production untouched, awaiting owner)
+- Code: `experiments/haeon_v2/` (README.md). Candidates in `candidates.json`; `build.py` rebuilds approved `haeon_final`
+  byte-identically, then applies hair restyle, eye geometry and gem iris. Deterministic (F1 rebuild hash-identical).
+- Verified on rendered Three.js studio stills (production face rig): E2 eyes blink/close cleanly, all visemes and
+  smile/shy/surprised work, no iris clipping at the studio's gaze range. Fixed: face_sculpt boundary fade pinned eye edits
+  at the eye openings (eye_shape.py excludes them).
+- Known defects: F1/F2 (forehead-revealing restyles of VRoid HairSet 014) show a skin notch at one temple and torn card
+  tips at the part in three-quarter views; F3 is clean. Hair spring motion and MV stage lighting were NOT checked
+  (the studio motion preview re-settles springs per frame). Pre-existing: a tooth glint under the lip at neutral.
+- Evidence and models: private release `haeon-redesign-v2-20261217` (manifest row, group extra).
+
 ### BOMI visual pipeline comparison (2026-12-08, branch experiment/bomi-pipeline; production untouched)
 - Experiment only: no production renderer, asset or song changed. Report: `output/experiments/bomi_pipeline_comparison/REPORT.md`, machine summary `summary.json`, code `experiments/bomi_pipeline/` (`run_all.sh`).
 - Variants rendered and inspected as stills + 2 fps strips (`comparison_board.jpg`, `motion_board.jpg`, `comparison_motion_ABCD.mp4`): A current Three.js look, B improved Three.js lighting/post, C Blender 5.2.5 EEVEE with a MToon port, D Blender-upgraded BOMI (portable VRM upgrade + Blender-only shading), D2 the upgraded VRM in the production Three.js renderer. E (Unreal) blocked: no Epic-linked account on this machine.
@@ -228,6 +275,77 @@ Evidence paths are under `output/01-backpropagation/` and `output/02-attention/`
 
 Main at `ae4f010` retains HairSet 004 and sapphire irises as the interim production look. The SEOL-only follow-up uses the owner-selected HairSet 024 and the archived green-iris candidate. In the isolated follow-up worktree, the character studio rendered and we inspected 30 frames covering the main model and all four outfits, with front, three-quarter, side, full-body, blink and ee poses. Full-motion QA and approval of the complete look are pending. The private `seol-final-candidate-20261209` release stores the candidate VRMs, pinned hair donor, archive SHA-256, archive inventory and studio review sheet.
 
+### Wardrobe v2 editor setup (2026-12-17)
+
+The official VRoid Studio 2.17.1 installer passed the download checksum and
+the app displayed Get Started on Xvfb. Input is blocked there. No new model,
+VRM export, preset shortlist, member fitting or visual QA yet. See
+[setup notes](REPRODUCIBILITY.md#wardrobe-v2-editor-setup-2026-12-17).
+
+On the same server, Wine 9 launched the original 2.14.0 installer's build
+but Get Started did not advance, including under a Wine virtual desktop.
+The 2.5.0 comparison reached startup step 19/19 and displayed a black
+client area. No outfit or production asset was changed.
+
+### Wardrobe v2 Phase 1 shortlist (2026-12-17)
+
+The setup blocker above is resolved for **2.5.0**. The new launcher was
+retested from startup through the base chooser. With Wine 9, DXVK 2.5.3
+and the 60 Hz Xorg dummy screen, both Fem and Masc can export VRM 0.0.
+See [reproduction steps](REPRODUCIBILITY.md#working-headless-wardrobe-editor-2026-12-17)
+and [24 private file fingerprints and preset choices](WARDROBE_V2_PRESETS.tsv).
+
+- Soft Romance, Street Beat and Academy each have A/B looks per member.
+  The renders use unmodified default identities. All wardrobe items are
+  official presets. BOMI Street B and YUL Academy B combine presets.
+  YUL Street B uses a garnet shell tinted in Studio. Exact palette matching
+  remains open for the other selections.
+- Inspected all 24 standing views on the three PDF pages. Native sources
+  are 2160×3840. The opt-in studio safety layer now clips the lower paint
+  boundary at mid-thigh. Checked the corrected blazer/skirt hem at 1:1.
+  Dropped a bamboo-print option with a seam artifact.
+- Tested the self-contained HTML in Chromium at 320, 390 and 1440 pixels
+  wide. All 24 photos loaded. Tested enlargement, switching choices, the
+  twelve-pick summary and copying. Selections live in the open page.
+- Pending owner picks and one fitted prototype. No identity transfer,
+  choreography, coverage scan, release validation or production changes.
+
+### YUL Soft Romance A pilot
+
+The owner sent 12 decisions selecting 18 looks. See WARDROBE_V2_PICKS.json.
+Using the approved YUL model, fit_yul_pilot.py transferred only the selected
+suit. Original nodes, non-body mesh descriptors, existing accessor contents
+and original image bytes were checked against the approved file. The source
+and output catalog are unchanged. Two local builds were byte-identical.
+
+Inspected six native studio renders at review scale and collar and cuff crops
+at 1:1. Corrected skin showing through the collar and sleeve cuff. Inspected
+standing, profile, upper body, reach, bent arm and seated views. The wave
+test foreshortens the arm and does not establish a convincing wave. Five
+views are on the private review Site. Approval, partner interaction, motion
+checks, production QA and the remaining 17 fits are pending.
+
+2026-12-18 rebuild on a fresh server: the 2026-12-17 private exports were not
+backed up. VRoid Studio 2.5.0 was reinstalled and `soft_yul_a` re-exported
+(new SHA-256 `ea1c5296…`). It has the same five suit materials in a different
+primitive order, so the recipe now checks them by name. Output
+`23c58fe5083e8a4e66b2a8946192c4ed7501783afb9ad890d56dd00cc6623115`. The identity
+checks passed. Inspected the front, side, bust, reach, seated and wave renders,
+plus collar, cuff and raised-arm crops at 1:1: no skin shows through. The owner
+review now uses a private Claude artifact, "YUL first fitting".
+Owner flagged the seated view as twisted. Cause: the studio `sit` pose did not
+mirror forward (x) bends for VRM0 rigs, so the thighs swung back behind the stool.
+The approved base showed the same fault. Fixed in `src/web/studio/studio.js`
+(preview only; the production renderer is unchanged). Re-inspected the seated
+front, 3/4 and side views, plus the waist and knees at 1:1: no clipping.
+The owner then flagged the arms. The old sit-arm angles bent the elbows backward, and the
+forearm twist in XYZ order swung both hands together, so the thumbs went through
+the sleeves. New sit arms: a slight forward lean, near-vertical upper arms, and YXZ
+forearms with the palms resting on the thighs. Checked at 3/4, side, front and
+back-3/4, with hands and sleeves at 1:1. VRM1 mirroring follows the axis math
+but has not been checked in renders. `c.bones` adds per-bone inspection overrides.
+Approval is still pending.
+
 ## idol-motion: physical validity (2026-12-17, branch feature/idol-motion-skills; docs/IDOL_MOTION.md)
 | Area | Status | Where | Evidence / notes |
 |---|---|---|---|
@@ -241,3 +359,48 @@ Main at `ae4f010` retains HairSet 004 and sapphire irises as the interim product
 | Old songs unchanged | V | main vs branch | 01-backpropagation frames 20/52.3/95.1 s: 0 differing pixels |
 | Mesh-level (three-mesh-bvh) check on suspicious frames | N | - | evaluated, not built |
 | Demo scene passes the gate | B | `songs/90-idol-motion` | residual ranges listed in its report (arm swing vs skirt, turn-start slide, hug shoulder depth) |
+
+## Quiz Lab (2026-12-26, branch `feature/quiz-lab`)
+Details: `docs/QUIZ_LAB.md`. Evidence: `output/quiz/` (not in git).
+
+| Area | Status | Where | Evidence / notes |
+|---|---|---|---|
+| Reaction library: 18 presets, per-member variants | V (stills), look approved by owner 2026-12-26 | `src/web/src/quiz/presets.js`, `persona.js`, `perform.js` | `scripts/quiz.sh lab`: 150/150 pass, 66 with warnings; sheets for all four members inspected |
+| Paired scenes: 8 scenes, 6 duos, both ways round | V (bomi-yul, seol-haeon sheets), I (other duos) | `pairs.js` | `scripts/quiz.sh pairs`: 96/96 pass, 85 with warnings |
+| Three pilots (invariant, insufficient evidence, greedy scheduling) | V (stills and motion strips), look approved by owner 2026-12-26 | `quiz/episodes`, `quiz/verify` | answers proved by `scripts/quiz.sh check`; motion QA 0 blocking |
+| Changed-chunk rendering | V | `scripts/quiz.mjs`, `digest.js` | a one-gesture edit redrew 4 of 44 chunks; joins checked with `scripts/quiz.sh seams` |
+| Sound effects from the timeline, PRISM song fitted to each reveal | I (levels, timing and spectrogram measured; not yet heard by anyone) | `quiz/audio/sound.mjs`, `quiz/audio/music.json` | reveal on its frame, -18 LUFS overall, peaks -2 dBFS, video streams identical after adding audio |
+| Korean versions of the three mystery quizzes | V (contact sheets of the 4K masters inspected 2026-12-27; wording awaits the owner) | `quiz/i18n/` | same timing, acting and answer check as the English originals |
+| Speed quiz format, question bank, three pilots | V (stills and 1:1 crops inspected; motion gate 0 blocking; owner review pending) | `src/web/src/quiz/speed.js`, `quiz/speed/` | 15 facts proven and sourced; 3.000 s thinking time; dark armpit slits on HAEON's blazer fixed for this format |
+| YouTube publication of the mystery quizzes, English and Korean | Public 2026-12-27 (publisher confirmed visibility; playback not reviewed) | `config/publishing/`, `docs/QUIZ_UPLOAD_GUIDE.md` | EN: elevator https://youtu.be/c8JG4eEmuVE, cameras https://youtu.be/JR3QzdUKMR8, robots https://youtu.be/Rmny8Q5TFvM. KO: elevator https://youtu.be/uLGGDVBynRU, cameras https://youtu.be/Y3-QFPm2mUE, robots https://youtu.be/koj7DH1lu30. The three speed quizzes are approved and not yet uploaded (daily quota) |
+| Music videos unchanged by the opt-in hooks (`shrug`, `handLocal`, guard `ease`) | V | `character.js`, `motion/system.js`, `motion/anatomy.js` | 8 Backpropagation frames pixel-identical, 3 with the guard on |
+
+## BEYOND THE MAZE v2 on YouTube (2026-12-28, branch `upload/beyond-the-maze-20261227`)
+Masters: release `rl-beyond-the-maze-v2`, uploaded unchanged (SHA-256 checked by the publisher). Rebuilt from `upload/quiz-20261227`; the earlier local upload branch was never pushed.
+
+| Video ID | Link | Published (New York time) |
+|---|---|---|
+| `beyond-the-maze-mv` | https://youtu.be/P7ulgmBrJkY | public, 2026-12-28 10:28 |
+| `beyond-the-maze-full` | https://youtu.be/a-_GVDaCGKU | public, 2026-12-28 10:28 |
+
+- `publish-calendar` uploads one approved video privately and takes the next free slot of `releases.json`; `publish_after` keeps a Short behind its MV. `status` is a read-only check. `release-now` makes a scheduled upload public at once; the owner asked for that here.
+- `publish-now`, `publish-calendar`, `release-now` and `status` exist only on the `upload/*` branches. `main` keeps its scheduled publisher unchanged (owner 2026-12-28); bring them over separately if wanted. Merging those branches does not do it, because their commits are already in the history of `feature/content-studio`.
+- Korean and English captions are serving. The MV uses the release thumbnail; the Short uses its own 41.0 s frame, because the release thumbnail is 16:9.
+- Both public pages offer 2160p. Playback has not been reviewed.
+
+## Content studio (2026-12-28, branch `feature/content-studio`)
+Guide: `docs/STUDIO.md`. Media: private release `content-studio-20261228`. Everything ran on the CPU. V here means contact sheets (12 or more stills per video) were looked at by an agent; **nobody has played the videos or listened to them yet**.
+
+| Area | Status | Where | Evidence / notes |
+|---|---|---|---|
+| Episode engine and eight formats, 48 episodes in 2160x3840 | V (sheets of all 48), I (motion at normal speed) | `studio/`, `scripts/studio/studio.mjs` | answers computed, executed or sourced by `validate`; `audit` 48/48; `qa` 48/48; about 21 minutes of video, about 2 hours of rendering in total on a shared 16-core machine |
+| Edits of existing music videos, 11 | V (sheets) | `studio/edits/`, `scripts/studio/edits.py` | 7 in 4K, 4 member introductions in 1080p because they are close crops; `qa` 11/11. In the HAEON and YUL introductions some half-second shots from other songs show a moving mouth |
+| Member stills, 179 | V (sheets) | `studio/sprites.mjs` | 2880x3600 with transparency, approved Quiz Lab poses and v2 outfits |
+| Sound | I | `studio/lib/audio.mjs`, `beds.mjs` | measured only: -19.3 to -15.3 LUFS, peaks at or below -1.5 dBFS |
+| Captions | I | `studio.mjs srt()` | present and in time for all 48; observation games caption the question only |
+| Video QA | V | `scripts/studio/qa.py`, `studio/reviews.yaml` | `tests/studio/test_qa.py` plants 10 faults and finds them; does not judge anatomy, clothing or humour |
+| Asset catalog, 497 entries | V | `studio/catalog.html`, `studio/lib/assets.mjs` | lookup by meaning, Korean and English |
+| Website and browser quizzes, 45 questions | V (phone and desktop) | `site/` | 16 browser tests; not deployed, Pages is off |
+| Views report and experiment log | I | `scripts/studio/analytics.py`, `studio/experiments.yaml` | public feed read only; watch time and retention need another sign-in scope |
+| Character writing guide | P (new facts await the owner) | `docs/CHARACTER_WRITING.md` | new facts are marked in the text |
+| Korean wording and jokes | P | episodes | written by an agent, not yet read by the owner |

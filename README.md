@@ -405,6 +405,18 @@ scripts/restore.sh backups/stem-pop-artifacts-<stamp>.tar.gz
 
 ---
 
+## Content Studio (no GPU)
+
+Group chats, comics, quizzes, observation games and music video edits, made on an ordinary CPU from one YAML file per episode, plus a searchable
+asset catalog and a website with quizzes you can play. Guide: [`docs/STUDIO.md`](docs/STUDIO.md). How the members talk: [`docs/CHARACTER_WRITING.md`](docs/CHARACTER_WRITING.md).
+
+```bash
+scripts/studio.sh list                      # 48 episodes in 8 formats
+scripts/studio.sh validate                  # answers are executed, computed or solved by brute force
+scripts/studio.sh render chat-001 --draft   # a small preview video; without --draft it is 2160x3840
+scripts/studio.sh site --serve              # the website on http://127.0.0.1:8087
+```
+
 ## Creating a New Music Video
 
 ```text
@@ -518,6 +530,7 @@ Up-to-date, evidence-based status: [docs/IMPLEMENTATION_STATUS.md](docs/IMPLEMEN
 | [Characters](docs/CHARACTERS.md) | how the idols and outfits are built, licensing |
 | [Creative library](docs/CREATIVE_LIBRARY.md) | reusable moves, shots and visual ideas |
 | [Reproducibility](docs/REPRODUCIBILITY.md) | setup, determinism, backup and restore |
+| [Motion capture](docs/MOTION_CAPTURE.md) | video to VRM motion clips: usage, results, limits |
 | [Implementation status](docs/IMPLEMENTATION_STATUS.md) | what is implemented and verified, with evidence |
 | Song direction | [Backpropagation](docs/BACKPROPAGATION_DIRECTION.md) · [Attention](docs/ATTENTION_DIRECTION.md) · [Next Token](docs/NEXTTOKEN_DIRECTION.md) · [Gradient Descent](docs/GRADIENTDESCENT_DIRECTION.md) · [Reinforcement Learning](docs/REINFORCEMENT_DIRECTION.md) |
 | [External skills](docs/EXTERNAL_SKILLS.md) | pinned agent skills and how they are used |

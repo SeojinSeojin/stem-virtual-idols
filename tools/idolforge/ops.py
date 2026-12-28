@@ -209,7 +209,7 @@ def copy_material(dst, src, mi, prefix, recolor=None, tex_cache=None):
 
 
 def transplant(dst, src, src_mesh, prim_ids, fmap, mesh_name, prefix='X_', recolor=None, head='J_Bip_C_Head',
-               prim_fmap=None, log=print, copy_chain=None):
+               prim_fmap=None, log=print, copy_chain=None, chain_parents=()):
     """Copy hair-like primitives (skinned to `head` and to their own spring-bone chains) from src into dst.
     fmap(P[n,3], N[n,3]) -> (P', N') maps src rest world space to dst rest world space.
     prim_fmap: optional {prim_id: fn(P,N)->(P,N)} applied after fmap (per-primitive deformation; bones follow
@@ -236,6 +236,14 @@ def transplant(dst, src, src_mesh, prim_ids, fmap, mesh_name, prefix='X_', recol
         st = subtree(src, c, ch)
         is_chain = copy_chain(sj['nodes'][c]['name']) if copy_chain else not sj['nodes'][c]['name'].startswith('J_')
         if used & set(st) and is_chain: copy_nodes += st
+    # cloth spring chains (skirts, coat tails): J_Sec_ children of the named body joints, parented by name in dst
+    for pn in chain_parents:
+        pi_ = src.node_index(pn)
+        if pi_ is None: continue
+        for c in ch.get(pi_, []):
+            if not sj['nodes'][c]['name'].startswith('J_Sec_') or dst.node_index(sj['nodes'][c]['name']) is not None: continue
+            st = subtree(src, c, ch)
+            if used & set(st): copy_nodes += st
     copy_set = set(copy_nodes)
     # map other used joints by name
     name_map = {}
@@ -260,7 +268,7 @@ def transplant(dst, src, src_mesh, prim_ids, fmap, mesh_name, prefix='X_', recol
         par[k] = pk
     for k in copy_nodes:
         ni = new_index[k]; pk = par[k]
-        pi = new_index.get(pk, dhead)
+        pi = new_index[pk] if pk in new_index else (dst.node_index(sj['nodes'][pk]['name']) if chain_parents and pk is not None and dst.node_index(sj['nodes'][pk]['name']) is not None else dhead)
         dj['nodes'][ni]['translation'] = [float(x) for x in (wpos[ni] - (wpos[pi] if pi in wpos else Wd[pi][:3, 3]))]
         dj['nodes'][pi].setdefault('children', []).append(ni)
     # skin

@@ -1,0 +1,18 @@
+id: comedy-006-compliment
+format: comedy
+title: 칭찬을 들었을 때
+situation: "“너 오늘 진짜 잘했어” 라고 들었을 때"
+theme: cherry
+outfit: casual
+music: walk
+scenes:
+  - { layout: grid, hold: 0.7, panels: [ { set: flat, color: "#F6D032", actors: [{ who: bomi, pose: celebrate }], lines: [{ who: bomi, text: "그치!! 나도 알아!" }] }, { set: flat, color: "#1E46C2", actors: [{ who: seol, pose: cool }], lines: [{ who: seol, text: "…확인." }] }, { set: flat, color: "#BFE3EE", actors: [{ who: haeon, pose: shy }], lines: [{ who: haeon, text: "아니야, 네가 더…" }] }, { set: flat, color: "#1F5B47", actors: [{ who: yul, pose: confident }], lines: [{ who: yul, text: "한 번만 더 말해 봐." }] } ] }
+  - { set: practice, actors: [{ who: yul, pose: confident, tag: "율 ENTP" }, { who: haeon, pose: smile }], lines: [{ who: yul, text: "칭찬은 받을수록 좋은 거야." }, { who: haeon, text: "아까 네가 뒤에서 맞춰 줘서 다들 안 틀렸어." }, { who: haeon, text: "고마워. 진심이야.", react: { yul: shocked } }] }
+  - { set: flat, color: "#E1283F", actors: [{ who: yul, pose: shy }], cap: "고장 남", capY: 0.7, sting: thump, dur: 2.0 }
+  - { set: practice, actors: [{ who: haeon, pose: curious }, { who: yul, pose: shy }], lines: [{ who: yul, text: "흠흠. 오늘 좀 덥지 않아?" }, { who: haeon, text: "12월인데…" }], cap: "진심에 약한 편", capY: 0.75, capLast: true, hold: 0.4 }
+meta:
+  title: "칭찬받으면 고장 나는 사람 | MBTI 상황극 #Shorts"
+  description: "농담 섞인 칭찬엔 강하고 진심엔 약한 율. MBTI는 재미로만 봐 주세요."
+  tags: [ENTP, MBTI, 칭찬, 공감, 상황극, STEM POP]
+  hook: "너 오늘 진짜 잘했어"
+  thumb: 5

@@ -1,0 +1,17 @@
+id: balance-006-reply-speed
+format: balance
+title: 답장의 온도
+palette: olive
+music: walk
+q: "어떤 친구가 더 좋아?"
+a: "1초 만에 “ㅇㅇ”"
+b: "3일 뒤에 장문"
+lines:
+  - { who: seol, side: a, pose: cool, text: "빠르고 정확하네." }
+  - { who: haeon, side: b, pose: smile, text: "사흘 동안 생각해 준 거잖아." }
+  - { who: bomi, side: a, pose: unsure, text: "사흘이면 뭘 물어봤는지 잊어버려!" }
+  - { who: yul, side: b, pose: teasing, text: "장문은 저장해 두고 놀릴 수 있어.", react: { haeon: shocked } }
+  - { who: haeon, pose: unsure, text: "율아, 혹시 내 것도 저장했어?" }
+  - { who: yul, pose: shy, text: "…그건 안 놀리려고 저장한 거야.", react: { haeon: shy, bomi: shocked } }
+ask: "넌 어느 쪽?"
+meta: { title: "1초 만에 ㅇㅇ vs 3일 뒤 장문 | 밸런스 게임 #Shorts", description: "답장 속도와 답장 길이, 둘 중 하나만 고른다면?", tags: [밸런스 게임, 카톡 답장, 친구, 공감, STEM POP], hook: "어떤 친구가 더 좋아?", thumb: 1.8 }

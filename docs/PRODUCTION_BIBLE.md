@@ -29,6 +29,8 @@ Source of truth: the user's messages in the 2026-12-01 session. Each section end
 
 ## 4. Characters
 
+**Dialogue, comedy and quizzes:** personalities, speech, pair relationships and reactions are written down in `docs/CHARACTER_WRITING.md` (added 2026-12-28, awaiting the owner's review). This section stays the higher authority.
+
 ### 4.1 Attractiveness and appearance
 Beautiful anime faces, fashionable outfits, expressive eyes, good proportions, high-quality materials. **Forbidden:** crude geometric humanoids, stick figures, rectangular faces, placeholder characters.
 
@@ -38,6 +40,9 @@ Beautiful anime faces, fashionable outfits, expressive eyes, good proportions, h
 - If a preset is too revealing, add opaque coverage (dance safety shorts, bike shorts, leggings, a bodysuit under-layer). Mandatory for skirts, short dresses, dancing, backward stepping and low or moving cameras. Never visible underwear.
 - Outfit changes are allowed between scene transitions, visual sets or songs. Keep each character recognizable (face, hair, signature colour), make changes intentional, and don't change so often that the MV feels chaotic (default: at most 2 changes per song, each on a set-change cut).
 - **Cast (2026-12-02): the MVs star SEOL and BOMI**, the two idols designed for the project. Keep their faces, hairstyles, eye colours and identities. Change only their outfits. **Do not redesign or re-dress the original HANA and SHINO.** Storyboards keep role ids `hana`/`shino`; songs map BOMI → `hana` and SEOL → `shino` (`docs/CHARACTERS.md`).
+- **Wardrobe v2 collections (owner-approved 2026-12-18; use for new songs):** Soft Romance, Street Beat and Academy, 18 VRoid preset looks keyed `v2_<collection>_<a|b>` (table and usage in `docs/CHARACTERS.md` "Wardrobe v2 collections"). Dress the group from one collection per scene so the members read as a set.
+- **SEOL's default costume is retired (owner, 2026-12-27).** The blue jacket and skirt in `assets/characters/seol/model.vrm` must not be used in new work. Use her v2 looks; `v2_street_a` is the default (`new_work_outfit` in `assets/cast.json`). New songs must therefore set SEOL's `wardrobe` in `songs/<id>/cast.json`, because the renderer still falls back to `model.vrm`. The file stays only so finished songs can be rebuilt.
+- **Skirts and sitting (owner, 2026-12-18).** Members in skirts or dresses may sit on chairs, stools, benches or the floor, kneel and squat: the renderer drapes long skirts over the lap automatically (`src/web/src/skirtSeat.js`; details and checks in `docs/CHARACTERS.md`). Check seated frames at 1:1 for thighs through cloth, and keep the opaque safety shorts (Q1) in mind for short skirts in squats and floor sitting.
 - Costumes should be colourful and sparkling. Implementation: a small wardrobe (`tools/idolforge/wardrobe.py`, details in `docs/CHARACTERS.md`). Current presets: **stage_dress** (idol dress: bright, sweet, hopeful scenes) and **cyber_suit** (futuristic stage suit with an opaque bodysuit under-layer: rap, drops, neon/holo sets), each in a per-member colourway with stage sparkle (SEOL cobalt/blue, BOMI rose/pink). Songs pick outfits in `songs/<id>/cast.json` → `wardrobe`.
 
 ### 4.2 Roster (reusable across songs): `assets/cast.json`
@@ -203,6 +208,7 @@ No concept-only shots. Whenever a diagram is shown, at least one member is visib
 ## 24. Conflicts and supersessions log
 | Earlier | Later (current) |
 |---|---|
+| HAEON look 2026-12-09: VRoid HairSet 020, warm-brown jewel irises | **2026-12-17 (owner):** HAEON redesign v2: HairSet 015 (fringe over one eye), softly downturned eyes (K1), raspberry gem irises (P3), thinner lashes, no lip gloss or upper-lip tint. Still black-haired, adult and masculine, clearly distinct from YUL. See docs/CHARACTERS.md. |
 | Subtitles: Korean translation + English translation | Top line = original lyric verbatim; bottom = English |
 | Subtitle translucent background box | No box; halo + outline |
 | Single neural-network world | Multiple sets and background palettes rotated by section |
@@ -216,6 +222,8 @@ No concept-only shots. Whenever a diagram is shown, at least one member is visib
 | Each new song reuses the shared set rotation (classroom / lab / garden / stage / pink / white) | **Attention v2 (2026-12-01, owner: "too many things are repeated from the previous song"):** each song gets its own sets built around its concept. Attention: word library, attention theatre (one spotlight per token, brightness = real attention weight), prism room (multi-head), transformer tower (stacked layers + residual light pipes), lantern lake at dawn (candidate next words, glow = probability), iris stage. Shared sets stay available but a new song must not lean on them. |
 | Board beats: the presenter teaches, the partner watches | **Attention v2 (owner: characters beside the board should not only teach but be surprised / motivated / enthusiastic about its content):** board beats cut to the partner beside the same board reacting (`boardWow` surprised take, `boardCheer` clapping then pointing, `hwaiting` fighting fists, `boardNod` impressed), or the presenter is surprised by her own result. Vary the reaction from beat to beat. |
 | Landscape 1920×1080 / portrait 1080×1920, x264 CRF 16 medium, untagged (BT.601 matrix) | **Quality audit (2026-12-09, owner: "adopt 2560×1440 / 1440×2560 at 30 fps if testing shows a meaningful improvement"):** tested 1440p; then owner: "make the best quality video even if it takes a long time" → native 3840×2160 and 2160×3840, render profile `hq` (MSAA 8, alpha-to-coverage on hair/cloth cut-outs, anisotropic 8, bloom at 1080p-equivalent size), CRF 14 slow tune animation, BT.709 matrix + tags. 1080p/1440p masters stay valid. Evidence: `docs/QUALITY_AUDIT_1440P.md`. |
+| SEOL's default costume (blue jacket and skirt, `model.vrm`) | **Retired for new work (2026-12-27, owner).** Use her v2 looks, `v2_street_a` by default (§4.1a). |
+| Any outfit in any pose | **Wardrobe v2 (2026-12-18, owner):** new songs use the v2 collections; skirt and dress looks may sit (chairs, stools, floor), kneel and squat (automatic seated drape, `skirtSeat.js`, §4.1a). Supersedes the same-day "skirts never sit" rule. |
 | Fully custom procedural costumes for new idols (idolforge v2 sportswear, v3 "concert" outfits for SEOL/BOMI) | **Wardrobe (2026-12-02, owner: "stop trying to force fully custom outfit designs if the results look awkward or unattractive"):** attractive preset/stock idol outfits, with opaque coverage layers where a preset is too revealing; a small reusable wardrobe; intentional outfit changes on set-change cuts are allowed (§4.1a). Later the same day (owner): the MVs use SEOL and BOMI with these presets instead of HANA/SHINO; their faces, hair and eyes stay unchanged, and HANA/SHINO's original outfits are not to be changed. |
 
 ## 25. Missing context

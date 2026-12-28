@@ -1,0 +1,17 @@
+id: science-006-pizza
+format: science
+title: 피자는 큰 걸로
+paper: cream
+cast: [yul]
+music: bounce
+rounds:
+  - q: "같은 값이면 **더 많은 쪽**은?"
+    given: "두께와 토핑은 똑같다"
+    viz: pizza
+    options: ["45cm 한 판", "30cm 두 판", "똑같다"]
+    answer: 0
+    think: 4.5
+    compute: pizza
+    why: "지름이 1.5배면 넓이는 **2.25배**. 두 판보다 많다."
+sources: [{ claim: "Area of a circle grows with the square of the diameter", url: "https://en.wikipedia.org/wiki/Area_of_a_circle" }]
+meta: { title: "큰 피자 한 판 vs 작은 피자 두 판 | 수학 퀴즈 #Shorts", description: "지름 45cm 한 판과 30cm 두 판. 넓이로 비교하면 답이 달라집니다.", tags: [수학 퀴즈, 피자, 원의 넓이, 생활 수학, STEM POP], hook: "어느 쪽이 더 많을까?", thumb: 2 }

@@ -1,0 +1,17 @@
+id: balance-002-past-or-future
+format: balance
+title: 시간 여행 한 번
+palette: ink
+music: walk
+q: "딱 한 번, 어디로 갈까?"
+a: "10년 전"
+b: "10년 뒤"
+lines:
+  - { who: haeon, side: a, pose: smile, text: "옛날 목소리들을 다시 듣고 싶어." }
+  - { who: yul, side: b, pose: confident, text: "미래의 내가 얼마나 멋있는지 봐야지." }
+  - { who: seol, side: b, pose: neutral, text: "아직 안 풀린 문제의 답을 보고 올래." }
+  - { who: bomi, side: a, pose: teasing, text: "초등학생 나한테 수학 숙제 하라고 할래!" }
+  - { who: yul, pose: teasing, text: "그 숙제, 지금은 다 했어?", react: { bomi: shocked } }
+  - { who: bomi, pose: shy, text: "…미래로 가서 확인해 줘." }
+ask: "과거, 미래?"
+meta: { title: "10년 전 vs 10년 뒤, 딱 한 번 간다면? | 밸런스 게임 #Shorts", description: "목소리를 들으러 가는 사람과 답을 보러 가는 사람.", tags: [밸런스 게임, 시간 여행, 선택, 버추얼 아이돌, STEM POP], hook: "딱 한 번, 어디로 갈까?", thumb: 1.8 }

@@ -1,0 +1,25 @@
+id: code-005-one-indent
+format: code
+title: 평균이 왜 이래
+music: sneaky
+cast: [haeon, bomi]
+rounds:
+  - q: "평균이 4가 아니라 0.67. **범인은 몇 번째 줄?**"
+    lang: python
+    code: |
+      def avg(nums):
+          total = 0
+          for n in nums:
+              total += n
+              return total/len(nums)
+
+      print(avg([2, 4, 6]))
+    options: ["2번", "4번", "5번", "7번"]
+    answer: 2
+    hot: [5]
+    think: 7
+    bug: { from: "        return total", to: "    return total", good: "4.0", bad: "0.67" }
+    why: "return이 반복문 **안**에 있어서 첫 숫자만 더하고 끝난다."
+    picks: { haeon: 2, bomi: 1 }
+sources: [{ claim: "return leaves the current function call", url: "https://docs.python.org/3/reference/simple_stmts.html#the-return-statement" }]
+meta: { title: "버그는 몇 번째 줄에 있을까? | 파이썬 퀴즈 #Shorts", description: "2, 4, 6의 평균이 0.67이 나오는 코드. 범인을 찾아보세요.", tags: [파이썬, 버그 찾기, 디버깅, 코딩 퀴즈, STEM POP], hook: "평균이 4가 아니라 0.67", thumb: 3 }
