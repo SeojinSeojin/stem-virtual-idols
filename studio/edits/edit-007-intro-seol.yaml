@@ -9,7 +9,7 @@ clips:
   - { src: prism-port, in: 1.77, out: 3.07 }
   - { bg: "#F4EFE4", dur: 1.1, card: [{ text: "말끝에 마침표.", size: 150, ink: "#1238C8" }] }
   - { src: prism-port, in: 3.07, out: 3.87 }
-  - { src: diff-port, in: 23.97, out: 24.93, crop: [560, 780, 1080] }
-  - { bg: "#1238C8", dur: 1.2, card: [{ text: "알고리즘은 정확", size: 140 }, { text: "길 찾기는 오류", size: 140, ink: "#FFC928" }] }
+  - { src: diff-port, in: 11.70, out: 12.16, crop: [540, 640, 1080] }
+  - { bg: "#1238C8", dur: 1.70, card: [{ text: "알고리즘은 정확", size: 140 }, { text: "길 찾기는 오류", size: 140, ink: "#FFC928" }] }
   - { src: prism-port, in: 13.57, out: 14.97 }
 meta: { title: "말끝에 항상 마침표를 찍는 멤버 | 설 소개 #Shorts", description: "STEM POP의 설. 증명과 알고리즘에 강하고 길 찾기에 약합니다.", tags: [설, 멤버 소개, 버추얼 아이돌, STEM POP], hook: "눈만 보이는 클로즈업" }

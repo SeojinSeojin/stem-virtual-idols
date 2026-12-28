@@ -56,7 +56,7 @@ ones used in the existing files. Write dialogue with `docs/CHARACTER_WRITING.md`
 ## Music video edits
 
 `studio/edits/<id>.yaml` lists shots of the masters and the text on them. A shot whose mouth moves keeps its own sound; only PRISM, which has no lip
-sync, may carry a montage. Size `4k` uses whole 2160x3840 frames. Size `1080` allows a crop of at least 1080 pixels and is labelled 1080p in its file name.
+sync, may carry a montage. In the introductions of HAEON and YUL a few half-second close-ups from other songs still show a moving mouth. Size `4k` uses whole 2160x3840 frames. Size `1080` allows a crop of at least 1080 pixels and is labelled 1080p in its file name.
 Nothing is enlarged. Because text is drawn over finished pictures, an edit is a second encode (CRF 14): the one exception to "one lossy encode only".
 
 ## Video QA
