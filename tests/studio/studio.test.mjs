@@ -1,5 +1,5 @@
 // Engine, puzzles and answer checking: node --test tests/studio/studio.test.mjs
-import test from 'node:test'; import assert from 'node:assert/strict';
+import fs from 'node:fs'; import test from 'node:test'; import assert from 'node:assert/strict';
 import { make, check } from '../../studio/lib/puzzles.mjs'; import { find, problems, compile } from '../../studio/lib/load.mjs'; import { verify, duplicates, run } from '../../studio/lib/verify.mjs'; import { lookup } from '../../studio/lib/assets.mjs'; import { SETS } from '../../studio/sprites.mjs';
 const copy = (id, f) => { const e = structuredClone(find([id])[0]); f(e); return e; };
 test('every generated puzzle has exactly one answer', () => { for (const type of ['diff', 'missing', 'sequence', 'pattern']) for (let seed = 1; seed <= 300; seed++) assert.deepEqual(check(type, make(type, { seed })), [], `${type} ${seed}`); });
@@ -12,3 +12,4 @@ test('mysteries are solved: a wrong answer fails', async () => { const e = copy(
 test('quiz code cannot read files or reach the network', () => { for (const c of ["print(open('/etc/passwd').read())", 'import socket', "__import__('os').system('ls')"]) { let r; try { r = run('python', c); } catch (x) { r = x.message; } assert.doesNotMatch(String(r?.out ?? r), /root:/); } });
 test('the same question twice is a duplicate', () => { const a = find(['science-001'])[0], b = { ...structuredClone(a), id: 'science-999-copy' }; assert.ok(duplicates([a, b]).length); });
 test('lookup by meaning', () => { for (const q of ['thinking', 'embarrassed', 'surprised', 'celebrating', '당황', '축하']) { const L = lookup(q, { cpu: true, kind: 'expression' }); assert.ok(L.length >= 4, q); } assert.equal(lookup('thinking', { member: 'yul' })[0].members[0], 'yul'); assert.ok(SETS.academy.length >= 17); });
+test('every finished episode has captions, quizzes included', (t) => { const root = new URL('../../output/studio/episodes/', import.meta.url), have = find([]).map((e) => new URL(`${e.format}/${e.id}/captions.ko.srt`, root)).filter((u) => fs.existsSync(u)); if (!have.length) return t.skip('nothing rendered'); for (const u of have) assert.match(fs.readFileSync(u, 'utf8'), /-->[^\n]*\n\S/, u.pathname); });

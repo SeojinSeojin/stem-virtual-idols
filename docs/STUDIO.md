@@ -27,7 +27,8 @@ scripts/studio.sh catalog | site | report | masters | test
 `studio/episodes/<format>/<id>.yaml` → `studio/formats/<format>.js` `compile()` turns it into a timeline (reading time decides the pace) →
 `studio/engine/` draws any moment of it on a canvas in headless Chrome → frames go to ffmpeg in chunks of 150, each stored under a key made
 from the episode, the code and the pictures it uses → chunks are joined without re-encoding and the soundtrack is added. Changing one episode
-re-renders only that one. Changing the drawing code re-renders everything.
+re-renders only that one. Changing a file in `studio/formats/` re-renders
+that format; changing `studio/engine/` re-renders everything. Don't edit drawing code while a render runs: it is read live.
 
 - **Pictures of the members** (`studio/sprites.mjs`): 17 poses from the approved Quiz Lab presets, three outfits, 2880x3600 with transparency,
   each with open, blinking and talking versions. The crop always ends above a skirt's hem.
