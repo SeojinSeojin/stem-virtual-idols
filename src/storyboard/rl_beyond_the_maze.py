@@ -92,16 +92,25 @@ def crystal(id_, value, t0, t1, owner, scale=1.0, **kw): props.append({"id": id_
 GAP = 0.90            # distance between two members during a handoff
 HY = 1.17             # height of the crystal at the handoff
 
+# terrace frame (used by RL-01, 04, 08, 18)
+FY = math.atan2(-0.6, -0.8)                       # facing: away from the moon, toward the camera; the maze lies behind them
+FA = math.degrees(FY)
+PX = [math.cos(FY), -math.sin(FY)]                # their left (screen right)
+def ter(u, f=0.0): return [TC[0] + PX[0] * u + math.sin(FY) * f, TC[1] + PX[1] * u + math.cos(FY) * f]
+def terc(u, y, f=0.0): p = ter(u, f); return [r(p[0]), r(TY + y), r(p[1])]
+
 # ================= RL-01 · the known corridor, the unknown door =================
 C1, C2, C3 = B(1.207), B(2.043), B(3.29)
 mood(0, "moon")
 walk("haeon", 0, C3, [[0, 1.9], S0, on(S0, -2.6)], cut=True, rollOut=True, headTo=[[0, "cam"], [0.42, [-1.6, 1.5, 0.0]], [1.75, [-5.0, 1.45, 0.0]]],
      face=[[0, "soft"], [0.5, "curious"], [1.5, "determined"], [2.2, "bright"]])
-away("yul", 0, C3)
+away("yul", 0, C1); away("yul", C2, C3)
+put("yul", C1, ter(0.0), FY, C2, ground="sw", headTo=[[0, "cam"]], face=[[0, "cool"], [0.4, "playful"]])       # the Keeper has noticed
+CHO["yul"].sort(key=lambda s_: s_["t0"])
 ev("door", 1.35, 2.15, id="doorC"); ev("path", 0, 2.2, pts=[[0, 6.4], S0, TA], color="gold", grow=0.01, a=0.55, **{"in": 0.01})
 ev("path", 1.5, C3, pts=[S0, on(S0, -3.2), [-6.4, 0], DC], color="violet", grow=1.8, a=0.8)
 shot(0, C1, cam("haeon:face", 17, 2, 0.80, 28, offset=[0, -0.045, 0], sx=0.12, to={"dist": 0.70, "az": 10}, shake=0.1), pc("haeon:face", 0.72, 31, az=12, el=2, to={"dist": 0.62}, shake=0.1), see=["haeon"], autoCut=True)
-shot(C1, C2, cam("haeon:head", 38, 4, 1.25, 33, offset=[0, -0.1, 0], to={"az": 12}), pc("haeon:head", 1.35, 40, az=30, el=4, offset=[0, -0.12, 0], to={"az": 8}), see=["haeon"], autoCut=True)
+shot(C1, C2, cam("yul:face", -20, 2, 0.80, 29, to={"az": -10, "dist": 0.72}), pc("yul:face", 0.84, 35, az=-16, el=2, to={"dist": 0.76}), see=["yul"], autoCut=True)
 shot(C2, C3, cam("haeon:chest", pos=[-3.9, 1.62, 0.42], fov=36, offset=[0, 0.18, 0], to={"pos": [-4.75, 1.6, 0.42]}), pc("haeon:chest", pos=[-3.9, 1.62, 0.3], fov=50, offset=[0, 0.12, 0], to={"pos": [-4.75, 1.58, 0.3]}), see=["haeon"], autoCut=True, key=0.45)
 
 # ================= RL-02 · the familiar route: +3 from YUL's hand; the far light =================
@@ -116,7 +125,7 @@ crystal("r3a", 3, C3, C6, "yul:R", labelOff=[[r(C4), r(C5)]])
 handoff("r3a", "yul:R", "haeon:R", [TA[0] + GAP / 2, HY, 0.0], 3.1, 4.12, 4.36, 4.95)
 hud("term", C3 + 0.1, C4, en="KNOWN ROUTE", ko="아는 길: 바로 받는 보상", place="tl", color="#ffd27a")
 shot(C3, C4, cam([TA[0] + GAP / 2 - 0.2, 1.27, 0], 14, 5, 2.25, 31, to={"dist": 1.75, "az": 6}), pc([TA[0] + GAP / 2, 1.3, 0], 2.75, 50, az=12, el=5, to={"dist": 2.45}), sub="bc", see=["haeon", "yul"], autoCut=True)
-shot(C4, C5, cam("haeon:face", 26, 2, 0.74, 28, to={"az": 16}), pc("haeon:face", 0.82, 33, az=22, el=2, to={"az": 12}), see=["haeon"], autoCut=True)
+shot(C4, C5, cam("yul:face", -48, 2, 0.80, 29, to={"az": -42}), pc("yul:face", 0.86, 35, az=-48, el=2, to={"az": -42}), see=["yul"], autoCut=True)   # YUL sings this line
 shot(C5, C6, cam([6.4, 1.75, -0.4], pos=[5.9, 2.3, 2.6], fov=38, to={"pos": [6.4, 6.6, 4.6], "target": [6.4, 1.6, -12.0]}), pc([6.4, 1.75, -0.4], pos=[5.6, 2.3, 2.6], fov=52, to={"pos": [5.4, 7.2, 4.8], "target": [6.4, 1.6, -11.0]}), see=["haeon"], autoCut=True, sub="bl")
 ev("door", C5 - 0.5, C5 - 0.4, id="golden", open=0.55); ev("ghost", C5, C6, at=[6.4, 3.9, -13.6], scale=9.0, op=0.8, label="?")
 ev("door", C6, C6 + 0.001, id="golden", open=0)
@@ -141,11 +150,6 @@ shot(D3, D4, cam([DC[0], 1.28, WALL + 0.9], pos=[DC[0] + 0.5, 1.6, -1.35], fov=3
 
 # ================= RL-04 · duet on the terrace =================
 E1, E2 = B(11.86), B(13.47)
-FY = math.atan2(-0.6, -0.8)                       # facing: away from the moon, toward the camera; the maze lies behind them
-FA = math.degrees(FY)
-PX = [math.cos(FY), -math.sin(FY)]                # their left (screen right)
-def ter(u, f=0.0): return [TC[0] + PX[0] * u + math.sin(FY) * f, TC[1] + PX[1] * u + math.cos(FY) * f]
-def terc(u, y, f=0.0): p = ter(u, f); return [r(p[0]), r(TY + y), r(p[1])]
 mood(D4, "stage"); flashes.append({"t": r(D4), "dur": 0.3, "amt": 0.35, "color": "#cdd8ff"})
 for who, u, mir in (("haeon", -0.5, False), ("yul", 0.5, True)):
     put(who, D4, ter(u), FY, E1, "rlreturn8", mirror=mir, ground="sw", headTo=[[0, "cam"]], headW=0.5, face=[[0, "cool" if who == "yul" else "bright"], [1.0, "excited"]])
@@ -265,7 +269,7 @@ ev("door", N3, N3 + 0.001, id="doorC", open=0)
 
 # ================= RL-14 · the long corridor =================
 O1, O2, O3 = B(34.63), B(35.3), B(36.12)
-mood(N3, "deep"); mood(O1, "gold", 1.6); away("yul", N3, B(39.42))
+mood(N3, "deep"); mood(O1, "gold", 1.6); away("yul", N3, B(38.02))
 walk("haeon", N3, O3, [on(S2, 0, -1.9), on(S2, 0, -5.7)], cut=True, rollOut=True, headTo=[[0, [S2[0], 1.5, -15]]], face=[[0, "thoughtful"], [1.2, "determined"]])
 ev("path", N3, O3 + 1.1, pts=[S2, on(S2, 0, -7.6)], color="gold", grow=3.2, a=0.45)
 shot(N3, O1, cam("haeon:chest", 84, 3, 1.95, 32, offset=[0, 0.16, -0.12], to={"az": 62, "dist": 1.75}), pc("haeon:chest", 1.95, 46, az=74, el=3, offset=[0, 0.12, 0], to={"az": 54}), see=["haeon"], autoCut=True)
@@ -280,16 +284,20 @@ mv("haeon", P1, P2, "react", headTo=[S2[0] + 0.05, 1.62, -15.0], face=[[0, "worr
 hud("ledger", O3 + 0.08, P1, rewards=[-1, 0], place="tl", title="reward so far", at=0.0)
 ev("door", 37.45, 38.7, id="golden"); ev("door", P2, P2 + 0.001, id="golden", open=0)
 shot(O3, P1, cam("haeon:chest", 26, 9, 1.35, 34, offset=[0, 0.1, 0], to={"az": 16, "dist": 1.2}), pc("haeon:chest", 1.6, 48, az=20, el=9, offset=[0, 0.26, 0], to={"dist": 1.35}), see=["haeon"], autoCut=True)
-shot(P1, P2, cam("haeon:face", 20, 2, 0.70, 28, to={"az": 6, "dist": 0.50}), pc("haeon:face", 0.8, 33, az=16, el=2, to={"az": 5, "dist": 0.6}), see=["haeon"], autoCut=True, shake=0.05)
+PM = B(38.02)
+shot(P1, PM, cam("haeon:face", 20, 2, 0.70, 28, to={"az": 10, "dist": 0.56}), pc("haeon:face", 0.8, 33, az=16, el=2, to={"az": 8, "dist": 0.66}), see=["haeon"], autoCut=True, shake=0.05)
+put("yul", PM, on(TB, 0, 0.1), S, P2, headTo=[[0, "haeon"]], face=[[0, "cool"], [0.45, "warm"]])        # who was waiting behind the golden door
+shot(PM, P2, cam("yul:chest", pos=[TB[0] + 0.12, 1.55, -13.2], fov=26, offset=[0, 0.14, 0], to={"pos": [TB[0] + 0.06, 1.52, -13.75]}), pc("yul:chest", pos=[TB[0] + 0.1, 1.55, -13.2], fov=42, offset=[0, 0.06, 0], to={"pos": [TB[0] + 0.05, 1.52, -13.7]}), see=["yul"], autoCut=True)
 
 # ================= RL-16 · explore again =================
 Q1, Q2, Q3 = B(40.03), B(40.87), B(41.9)
 mood(P2, "fail"); mood(Q1, "moon"); mood(Q2, "sanct"); mood(Q3, "map")
 put("haeon", P2, [DC[0] + 0.02, WALL + 0.75], S, Q1, "react", headTo=[DC[0] - 0.3, 1.0, 0.5], face="worried"); ev("rune", P2 - 0.2, Q1); ev("steps", P2, Q1, pts=trail, color="red", a=0.7)
-away("yul", P2, Q2)
-walk("haeon", Q1, Q2, [on(S1, 1.7), on(S1, 2.8)], cut=True, rollOut=True, headTo=[[0, [9, 1.5, S1[1]]], [0.2, "cam"]], face=[[0, "determined"], [0.3, "bright"]])
+away("yul", P2, Q1)
+away("haeon", Q1, Q2)
+walk("yul", Q1, Q2, [on(S2, 0, -4.2), on(S2, 0, -5.3)], cut=True, rollOut=True, headTo=[[0, [S2[0], 1.5, -15]], [0.2, "cam"]], face=[[0, "determined"], [0.3, "bright"]])   # YUL's own episode
 shot(P2, Q1, cam("haeon:face", 14, 3, 0.85, 30), pc("haeon:face", 0.92, 36, az=10, el=3), see=["haeon"], autoCut=True)
-shot(Q1, Q2, cam("haeon:face", 14, 3, 0.85, 30, to={"dist": 0.78}), pc("haeon:face", 0.92, 36, az=10, el=3, to={"dist": 0.85}), see=["haeon"], autoCut=True)
+shot(Q1, Q2, cam("yul:face", -16, 3, 0.85, 30, to={"dist": 0.76}), pc("yul:face", 0.9, 36, az=-12, el=3, to={"dist": 0.82}), see=["yul"], autoCut=True)
 # YUL's own episode ends in the sanctuary: HAEON is the giver
 TBx, TBz = TB[0], TB[1] - 0.9
 put("yul", Q2, [TBx - GAP / 2, TBz], E_, Q3, headTo=[[0, "prop:r10y"], [0.6, "haeon"]], face=[[0, "surprised"], [0.55, "bright"]])
@@ -305,7 +313,7 @@ ev("path", Q3, R1, pts=[[0, 6.4]] + best, color="gold", grow=0.5, w=0.8, a=1.5);
 shot(Q3, R1, cam([1.6, 0, -5.8], pos=[2.0, 21.0, 9.0], fov=42, to={"pos": [3.4, 24.0, 2.5], "target": [2.6, 0, -7.0]}, shake=0.0), pc([2.2, 0, -6.0], pos=[2.6, 26.0, 9.0], fov=52, to={"pos": [3.2, 28.0, 2.5], "target": [2.6, 0, -6.6]}, shake=0.0), sub="bl")
 
 # ================= RL-17 · the sanctuary =================
-U1, U2, U3, U4 = B(43.7), B(45.0), B(45.75), B(46.4)
+U1, U2, U3, U4 = B(43.7), B(45.0), B(45.37), B(46.4)
 mood(R1, "sanct")
 YP = [TBx, TBz - GAP]
 walk("haeon", R1, U1 + 0.1, [[TBx, TBz + 0.42], [TBx, TBz]], cut=True, headTo=[[0, "yul"]], face=[[0, "amazed"]])
@@ -317,7 +325,7 @@ hud("term", 44.35, U2 - 0.03, en="+10", ko="늦게 온 보상", place="tl")
 shot(R1, U1, cam([TBx, 1.32, TBz - 0.35], pos=[TBx + 2.1, 1.75, TBz + 1.6], fov=38, to={"pos": [TBx + 2.0, 1.68, TBz + 0.9]}), pc([TBx, 1.3, TBz - 0.4], pos=[TBx + 1.7, 1.85, TBz + 1.7], fov=52, to={"pos": [TBx + 1.7, 1.7, TBz + 1.1]}), sub="bl", see=["haeon", "yul"], autoCut=True)
 shot(U1, U2, cam([TBx, HY + 0.02, TBz - GAP / 2], 78, 6, 1.12, 31, to={"target": [TBx, 1.42, TBz - GAP / 2], "dist": 1.75, "el": 3, "az": 84}), pc([TBx, HY + 0.04, TBz - GAP / 2], 1.55, 46, az=78, el=7, to={"target": [TBx, 1.3, TBz - GAP / 2], "dist": 2.55, "el": 3, "az": 84}), sub="bc")
 put("haeon", U2, [TBx, TBz], 0.0, U4, headTo=[[0, "prop:goal"], [0.3, "cam"]], face=[[0, "amazed"], [0.4, "bright"]])
-put("yul", U2, YP, 0.0, U4, headTo=[[0, "haeon"], [0.8, "cam"]], face=[[0, "warm"], [0.85, "playful"]])
+put("yul", U2, YP, 0.0, U4, headTo=[[0, "haeon"], [0.3, "cam"]], face=[[0, "warm"], [0.75, "playful"]])
 shot(U2, U3, cam("haeon:face", 12, 2, 0.80, 29, offset=[0, -0.05, 0], to={"az": 4, "dist": 0.70}), pc("haeon:face", 0.86, 37, az=10, el=2, offset=[0, -0.06, 0], to={"dist": 0.78}), sub="bl")
 shot(U3, U4, cam("yul:face", -16, 2, 0.74, 28, to={"az": -6, "dist": 0.66}), pc("yul:face", 0.8, 34, az=-12, el=2, to={"dist": 0.72}), sub="bl", see=["yul"])
 
