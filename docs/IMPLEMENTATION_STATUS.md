@@ -345,3 +345,19 @@ forearms with the palms resting on the thighs. Checked at 3/4, side, front and
 back-3/4, with hands and sleeves at 1:1. VRM1 mirroring follows the axis math
 but has not been checked in renders. `c.bones` adds per-bone inspection overrides.
 Approval is still pending.
+
+## Beyond the Maze (Reinforcement Learning remake, 2026-12-27)
+
+Direction: `docs/BEYOND_THE_MAZE_DIRECTION.md`. Report: `docs/BEYOND_THE_MAZE_REPORT.md`. Song folder `00-reinforcementlearning-beyond-the-maze`; earlier Reinforcement Learning productions are unchanged.
+
+| Area | Status | Where | Evidence / notes |
+|---|---|---|---|
+| Maze set, state graph, on-screen numbers from one file | V (stills), tested | `maze.json`, `props_maze.js`, `mazemath.js`, `hud_maze.js` | `node --test tests/maze/*.test.mjs`: 19 pass |
+| Physical handoff primitive, contact-solved grip | V (stills, strips) | `interact.js`, `ownership.js` | wrist to contact 0 mm in three handoffs, 5.6 mm for HAEON giving YUL the +10; fingertip overlap with the crystal up to 2.4 mm by the solver's own model |
+| Token payment | V (strip) | `interact.js` | hand is 13.8 mm short of the solved point |
+| Planted-foot walking | V (15 fps strips), tested | `gait.js` | not watched at normal speed |
+| Cut-away walls, strict camera, settled hair on cuts | V (first and last frame of every shot, first edit) | `props_maze.js`, `main.js`, `character.js` | `settle` is active only with `strictCam` |
+| Shared engine changes | I for other songs | `character.js`, `choreo.js`, `songworld.js`, `main.js` | other songs were not re-rendered after these changes |
+| Subtitle line shrinks when wider than 93% of the frame | V here, I for other songs | `hud.js drawSubtitle` | affects any song, only when a line would overflow |
+| `JOBS` parallel chunks | V | `scripts/render_full.sh` | default 1 keeps the serial behaviour |
+

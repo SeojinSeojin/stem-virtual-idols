@@ -19,12 +19,12 @@ HAEON (curious, brave) explores a moonlit marble labyrinth. YUL (confident, play
 The −1 is the reward of the transition S0 → S1. The token is its physical picture, charged once, from HAEON's starting inventory.
 
 ## Shots
-43 cuts on the beat grid per orientation. Landscape (`shots`) and portrait (`shotsPortrait`) are framed separately over one performance. The generator `src/storyboard/rl_beyond_the_maze.py` has one block per RL section.
+44 shots on the beat grid per orientation. Landscape (`shots`) and portrait (`shotsPortrait`) are framed separately over one performance. The generator `src/storyboard/rl_beyond_the_maze.py` has one block per RL section.
 
 | Section | Time (s) | Lyric | Picture |
 |---|---|---|---|
-| RL-01 | 0–3.26 | Explore, explore, 아는 길을 벗어나 | HAEON's face; the known corridor and the unknown door |
-| RL-02 | 3.26–6.92 | Exploit만 하면 더 큰 reward는 못 찾아 | +3 from YUL's hand; the far golden light |
+| RL-01 | 0–3.26 | Explore, explore, 아는 길을 벗어나 | HAEON's face; YUL has noticed, from the terrace; the known corridor and the unknown door |
+| RL-02 | 3.26–6.92 | Exploit만 하면 더 큰 reward는 못 찾아 | +3 from YUL's hand; YUL sings the line; the far golden light |
 | RL-03 | 6.92–10.22 | Trial and error, 틀려도 다시 | dead end, palm on the wall, turning back |
 | RL-04 | 10.22–13.46 | 강화학습, 리턴을 끝까지 키워 | duet on the terrace |
 | RL-05 | 13.46–15.52 | state, action | HAEON looks, then chooses |
@@ -36,12 +36,14 @@ The −1 is the reward of the transition S0 → S1. The token is its physical pi
 | RL-12 | 26.56–29.82 | 벨만 방정식 | the token is paid; the equation |
 | RL-13 | 29.82–33.09 | 엡실론만큼은 랜덤으로 | YUL, 80 / 20 |
 | RL-14 | 33.09–35.92 | 늦게 오는 reward | the long corridor |
-| RL-15 | 35.92–39.22 | 지금의 손해가 내일의 return | the empty palm |
-| RL-16 | 39.22–42.89 | Explore, explore, 두려워도 다시 | HAEON hands YUL the +10 (YUL's episode), maze from above |
+| RL-15 | 35.92–39.22 | 지금의 손해가 내일의 return | the empty palm; the golden door opens and YUL is behind it |
+| RL-16 | 39.22–42.89 | Explore, explore, 두려워도 다시 | HAEON at the dead end; YUL walks on in YUL's own episode and HAEON hands over the +10; maze from above |
 | RL-17 | 42.89–44.96 | 강화학습, 리턴을 끝까지 키워 | YUL hands HAEON the +10 in the sanctuary |
 | RL-18 | 44.96–47.54 | (outro) | close-ups, title |
 
 `storyboard.json` has the exact cuts.
+
+Solo framing: HAEON 12.3 s, YUL 8.2 s, both or the maze 27.0 s. HAEON leads because HAEON is the main explorer.
 
 ## Reusable pieces
 - **Handoff** (`interact.js`, `ownership.js`): a contact states giver, taker, prop and transfer time. Both hands are solved onto the object in world space; ownership is a function of time, so seeking and chunked rendering agree. `solveGrip` closes each finger until it touches the crystal and stops there.

@@ -285,3 +285,22 @@ The source PNGs are 2160×3840. The wave frame is a diagnostic only.
 VRoid Studio 2.5.0 to `.tools/vroid/review/<stem>.vrm` (the hash must match), run `.venv/bin/python tools/idolforge/fit_wardrobe.py`
 (writes `.tools/vroid/fitted/`), copy each `<stem>.vrm` to `assets/characters/<member>/outfits/v2_<collection>_<a|b>.vrm`,
 and update `assets/checksums.sha256`. After restoring into a fresh worktree, build the renderer once: `cd src/web && node build.mjs`.
+
+## Beyond the Maze (2026-12-27)
+
+```bash
+git checkout production/rl-beyond-the-maze
+scripts/restore_release.sh                       # characters, original song inputs
+SID=00-reinforcementlearning-beyond-the-maze
+cp songs/00-reinforcementlearning/audio.mp3 songs/$SID/audio.mp3
+sha256sum songs/$SID/audio.mp3                   # 1642aacd9f3bafce216014e79d0b178bcc0cf86094026e5f526badcdd54513e6
+python3 src/storyboard/rl_beyond_the_maze.py     # storyboard.json
+python3 src/captions/build.py songs/$SID output/$SID
+node --test tests/maze/*.test.mjs
+source scripts/gpu_env.sh
+CHUNK=4 JOBS=3 scripts/render_full.sh $SID 3840 2160 full &
+CHUNK=4 JOBS=3 scripts/render_full.sh $SID 2160 3840 full_portrait & wait
+```
+
+Both 4K masters together took about 12 minutes on 16 cores and an L40S. Rerunning the same command resumes from the verified chunks. A fresh-server restore of this variant has not been tried.
+
