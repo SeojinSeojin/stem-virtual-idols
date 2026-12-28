@@ -1435,10 +1435,10 @@
   },
   "beyond-the-maze-full": {
     "title": "Reinforcement Learning in 47 Seconds: Bellman Equation, Q-Values & ε-Greedy | K-pop #Shorts",
-    "description": "The full vertical music video of BEYOND THE MAZE.\n\n• State, action, reward and policy\n• Return and the discount factor: with γ = 0.9, the long route is worth −1 + 0.9·0 + 0.81·10 = 7.1, more than the easy +3\n• State value V*(s) and action value Q*(s, a)\n• The Bellman equation: Q*(s, a) = r + γ max Q*(s′, a′), for this maze's deterministic steps\n• ε-greedy: exploit 80%, explore 20%\n\nFull music video: @MV@",
+    "description": "The full vertical music video of BEYOND THE MAZE.\n\n• State, action, reward and policy\n• Return and the discount factor: with γ = 0.9, the long route is worth −1 + 0.9·0 + 0.81·10 = 7.1, more than the easy +3\n• State value V*(s) and action value Q*(s, a)\n• The Bellman equation: Q*(s, a) = r + γ max Q*(s′, a′), for this maze's deterministic steps\n• ε-greedy: exploit 80%, explore 20%\n\nFull music video: https://youtu.be/P7ulgmBrJkY",
     "ko": {
       "title": "강화학습 47초 정리: 가치 함수, Q함수, 벨만 방정식 | K-pop #Shorts",
-      "description": "BEYOND THE MAZE 세로 풀버전!\n\n✔ 상태(state), 행동(action), 보상(reward), 정책(policy)\n✔ 리턴과 할인율: γ = 0.9일 때 먼 길의 가치는 −1 + 0.9·0 + 0.81·10 = 7.1, 가까운 +3보다 커요\n✔ 상태 가치 V*(s)와 행동 가치 Q*(s, a)\n✔ 벨만 방정식: Q*(s, a) = r + γ max Q*(s′, a′) (다음 상태가 정해진 미로 기준)\n✔ 엡실론 그리디: 활용 80%, 탐험 20%\n\n전체 뮤직비디오: @MV@\n\n출연: 하온(HAEON), 율(YUL)\n음악: STEM POP (Suno AI) | 3D 애니메이션: Three.js / VRM\n프로젝트: https://github.com/SeojinSeojin/stem-virtual-idols\n\n#강화학습 #ReinforcementLearning #STEMPOP #Shorts"
+      "description": "BEYOND THE MAZE 세로 풀버전!\n\n✔ 상태(state), 행동(action), 보상(reward), 정책(policy)\n✔ 리턴과 할인율: γ = 0.9일 때 먼 길의 가치는 −1 + 0.9·0 + 0.81·10 = 7.1, 가까운 +3보다 커요\n✔ 상태 가치 V*(s)와 행동 가치 Q*(s, a)\n✔ 벨만 방정식: Q*(s, a) = r + γ max Q*(s′, a′) (다음 상태가 정해진 미로 기준)\n✔ 엡실론 그리디: 활용 80%, 탐험 20%\n\n전체 뮤직비디오: https://youtu.be/P7ulgmBrJkY\n\n출연: 하온(HAEON), 율(YUL)\n음악: STEM POP (Suno AI) | 3D 애니메이션: Three.js / VRM\n프로젝트: https://github.com/SeojinSeojin/stem-virtual-idols\n\n#강화학습 #ReinforcementLearning #STEMPOP #Shorts"
     },
     "hashtags": [
       "#ReinforcementLearning",
