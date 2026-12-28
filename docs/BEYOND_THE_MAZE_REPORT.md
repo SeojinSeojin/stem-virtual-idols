@@ -1,6 +1,6 @@
 # BEYOND THE MAZE: production report (2026-12-27)
 
-Branch `production/rl-beyond-the-maze`, render source commit `018fa4c`. **Nothing is pushed or backed up remotely yet: the server has no GitHub login.** All binaries are on this server only, under `output/00-reinforcementlearning-beyond-the-maze/`.
+Branch `production/rl-beyond-the-maze`, render source commit `018fa4c`. The branch is pushed and the binaries are in the private artifacts repository (see below). Working copies are under `output/00-reinforcementlearning-beyond-the-maze/`.
 
 ## Masters
 | File | Size | Video | SHA-256 |
@@ -27,16 +27,23 @@ First and last frame of every shot in both final masters; 1:1 crops of close-ups
 Both masters, nine preview scenes in both orientations (`previews/`, cut from the final masters), three thumbnails. Before the final render the risk scenes were reviewed as 540p full-song passes and stills. Thumbnail C uses a camera angle that is not in the video.
 
 ## Remotely backed up
-Nothing yet. Once logged in to GitHub (`gh auth login`, then `gh auth setup-git`):
+Private repository `stem-virtual-idols-artifacts`, release `rl-beyond-the-maze-v1`, uploaded 2026-12-27. Each file was downloaded again and its SHA-256 matched. Checksums are in `scripts/release_manifest.tsv`.
+
+| Asset | Contents |
+|---|---|
+| `full.mp4`, `full_portrait.mp4` | 4K masters |
+| `rl-beyond-the-maze-evidence.tar.gz` | previews, QA sheets, thumbnails, SRTs, cues, song folder with the original audio |
+| `rl-beyond-the-maze-chunks.tar` | verified 4K chunks of both masters |
+
+Character models and the original song inputs were already in earlier releases (`scripts/restore_release.sh`). To fetch only this production, from the repository root:
 ```bash
-git push -u origin production/rl-beyond-the-maze
-O=output/00-reinforcementlearning-beyond-the-maze
-tar czf backups/rl-beyond-the-maze-evidence.tar.gz $O/previews $O/qa $O/thumbnails $O/*.srt $O/cues.json songs/00-reinforcementlearning-beyond-the-maze
-tar cf backups/rl-beyond-the-maze-chunks.tar $O/chunks_*_87155e6a97
-scripts/push_artifact.sh rl-beyond-the-maze-v1 file media "Beyond the Maze 4K masters" $O/full.mp4 $O/full_portrait.mp4
-scripts/push_artifact.sh rl-beyond-the-maze-v1 file media "Beyond the Maze evidence and chunks" backups/rl-beyond-the-maze-evidence.tar.gz backups/rl-beyond-the-maze-chunks.tar
+mkdir -p backups/rl-maze
+gh release download rl-beyond-the-maze-v1 --repo SeojinSeojin/stem-virtual-idols-artifacts --dir backups/rl-maze
+grep rl-beyond-the-maze-v1 scripts/release_manifest.tsv | awk -F'\t' '{print $3"  backups/rl-maze/"$2}' | sha256sum -c
+tar xzf backups/rl-maze/rl-beyond-the-maze-evidence.tar.gz
+tar xf backups/rl-maze/rl-beyond-the-maze-chunks.tar
 ```
-Restore: `scripts/restore_release.sh --media` downloads them; `docs/REPRODUCIBILITY.md` has the commands to render again.
+A full restore on a fresh server has not been tried.
 
 ## Incomplete or needing owner review
 - HAEON's recoloured costume, thumbnail and title choice.
