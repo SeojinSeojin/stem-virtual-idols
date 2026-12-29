@@ -698,7 +698,7 @@ async function frame(t, opts = {}) {
   const info = update(t, dt);
   poseAll(t, dt);
   S.songWorld.post(t, { setName: S.setName, camera: S.camera, bp: info.bp, idols: S.idols, hide: !!S.cfg.debugShorts });
-  S.fx.update(t, S.idols, { orbs: S.sb.orbs, camera: S.camera });
+  if (S.sb.world !== 'memory') S.fx.update(t, S.idols, { orbs: S.sb.orbs, camera: S.camera });
   S.qa.frames++;
   if (opts.warm) return;
   renderSelective(info);

@@ -421,3 +421,9 @@ zero shoulder-behind counts and maximum elbow flexion of 108 degrees.
 This does not establish full-resolution clearance. Motion evidence and source
 are stored under let-me-go-20261228. scripts/let_me_go_stills.sh reproduces
 beauty checks and thumbnail camera overrides after motion gating.
+
+Preview review at 1 s intervals in each layout and 5-frame intervals across
+contact shots found unrelated cyan foot rings and a cut that hid the release.
+Disable the default FX layer in this world and return to hands at 2.34 s.
+Portrait push-ins now end at their own distance. Review via extracted frames,
+without normal-speed listening. Final masters pending.

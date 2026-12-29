@@ -69,7 +69,7 @@ export function garden(sw) {
   }
   const gem=add(jewel,rose,0,0,0);
   const band=add(new T.TorusGeometry(.055,.003,8,32),metal,0,0,0);
-  const thread=add(rod,new T.MeshBasicMaterial({color:0xffb08f,transparent:true}),0,0,0);
+  const thread=add(rod,new T.MeshBasicMaterial({color:0xffca94,transparent:true}),0,0,0);
   const up=V(0,1,0);
   return {post(t,{idols,camera}){
     archive.visible=!!sw.sb.shots.find(s=>t>=s.t0&&t<s.t1)?.graph;
@@ -87,11 +87,11 @@ export function garden(sw) {
     camera.updateMatrixWorld();
     sw.memoryOrigin=origin.clone().project(camera);
     const end=solo?origin.clone().add(V(-.8,.1,0)):a;
-    thread.visible=t<2.86||give||solo&&t<37.92||t>=19.92&&t<21.52;
+    thread.visible=t<2.8||give||solo&&t<37.92||t>=19.92&&t<21.52;
     thread.position.lerpVectors(b,end,.5);
     thread.quaternion.setFromUnitVectors(up,end.clone().sub(b).normalize());
     thread.scale.set(.005,b.distanceTo(end),.005);
-    thread.material.opacity=t<3?1-ease(t,1.8,2.86):1-ease(t,37.6,37.92);
+    thread.material.opacity=t<3?1-ease(t,2.42,2.8):1-ease(t,37.6,37.92);
     moon.material.color.set(0xffe6fe).lerp(new T.Color(0xffd39e),ease(t,36,38.7));
   }};
 }

@@ -20,9 +20,10 @@ def cut(t,subject,y,dist,angle=0,arc=5,graph=False):
     target=f'{subject}:{y}'
     pair=subject=='group'
     off=[-.47,0,0] if graph else [0,0,0]
-    p=dict(fov=49 if pair else 42,dist=max(dist,1.95 if pair else 1.15),
+    p=dict(fov=49 if pair else 42,dist=max(dist,2.16 if pair else 1.15),
            offset=[0,-.24 if graph else -.05,0])
     if graph: p.update(dist=2.55,fov=53)
+    p["to"] = dict(dist=p["dist"]*.96,az=angle+arc)
     if shots: shots[-1]['t1']=t
     shots.append(dict(t0=t,t1=end,set='conservatory',graph=graph,
         cam=cam(target,az=angle,dist=dist,fov=32,rel=False,offset=off,p=p,
@@ -31,6 +32,7 @@ def archive(t): cut(t,'group',1.23,2.44,0,0,True)
 cut(0,'group',.87,.98,4)
 cut(1.1,B,'face',1.01,-16)
 cut(1.96,A,'face',1.02,16,-6)
+cut(2.34,'group',.88,1.16,-5)
 archive(2.8)
 cut(4.68,A,'eyes',.83,29,-9)
 cut(6,'group',1.29,1.85,12,-15)
