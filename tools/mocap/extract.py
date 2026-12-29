@@ -25,7 +25,7 @@ def sha256(p):
 
 def model(name):
     m = MODELS[name]
-    p = MODEL_DIR / f'{name}.task'
+    p = MODEL_DIR / (name + Path(m['url']).suffix)
     if not p.exists():
         import urllib.request
         MODEL_DIR.mkdir(parents=True, exist_ok=True)
@@ -93,6 +93,10 @@ def one(lm, bgr, ts, out, k, names):
     vis = np.array([min(p.visibility, p.presence) for p in P])
     vis[(img[:, 0] < 0) | (img[:, 0] > W) | (img[:, 1] < 0) | (img[:, 1] > H)] *= 0.2   # extrapolated outside the frame
     out['vis'][k] = vis
+    hands_face(lm, bgr, img, vis, out, k, names)
+
+
+def hands_face(lm, bgr, img, vis, out, k, names):
     size = max(np.linalg.norm(img[11, :2] - img[23, :2]), np.linalg.norm(img[12, :2] - img[24, :2]), np.linalg.norm(img[11, :2] - img[12, :2]), 20)
     for s, (e, w, kn) in enumerate(((13, 15, 19), (14, 16, 20))):
         if vis[w] < 0.3:
@@ -136,8 +140,10 @@ class CameraCheck:
         g = cv2.cvtColor(cv2.resize(bgr, None, fx=k, fy=k, interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2GRAY)
         hist = cv2.calcHist([g], [0], None, [32], [0, 256]).ravel() / g.size
         mask = np.full_like(g, 255)
-        if np.isfinite(img[0, 0]):
-            p = img[:, :2] * k
+        for q in (img if np.ndim(img) == 3 else [img]):        # one person's landmarks, or a list of people
+            if not np.isfinite(q[0, 0]):
+                continue
+            p = q[:, :2] * k
             m = 0.12 * (p[:, 1].max() - p[:, 1].min()) + 6
             x0, y0, x1, y1 = [int(v) for v in (*(p.min(0) - m), *(p.max(0) + m))]
             mask[max(0, y0):max(0, y1), max(0, x0):max(0, x1)] = 0

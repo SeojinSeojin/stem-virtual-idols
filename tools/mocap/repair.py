@@ -964,11 +964,27 @@ def nearest(mask):
     return np.where(np.abs(t - a) <= np.abs(b - t), a, b)
 
 
-def repair(d, rig, fps, W, H, f):
+def stand_at(p, fps, Q, w):
+    """horizontal root from the floor positions of the feet; the lower foot counts most, because a lifted one is seen too far away"""
+    p.hips[:, [0, 2]] = 0
+    _, Rw, P = p.fk()
+    so = p.rig.soles(Rw, P)
+    h = so[..., 1].min(2)
+    w = w * np.exp(-(h - h.min(1, keepdims=True)) / 0.05)
+    x = np.nan_to_num(Q) - so.mean(2)[..., [0, 2]]
+    x = (x * w[..., None]).sum(1) / np.maximum(w.sum(1), 1e-6)[:, None]
+    x = np.stack([x[:, 0], np.zeros(p.n), x[:, 1]], 1)
+    p.hips[:, [0, 2]] = robust(x[:, None], some(w.max(1))[:, None], fps, 2.5, 0.06)[0][:, 0][:, [0, 2]]
+
+
+def repair(d, rig, fps, W, H, f, place=None):
+    """place: optional (floor position of each foot (T,2,2), weights (T,2)) in character metres; the body then stands there (group.py)"""
     stats = {}
     d, stats['swap_frames_fixed'] = fix_swaps(d)
     p, conf = build(d, rig, fps, W, H, f, stats)
     resolve_legs(p, fps)
+    if place is not None:
+        stand_at(p, fps, *place)
     air = ground(p, fps, stats, image_heights(d, rig, fps), np.nan_to_num(d['vis'][:, 27:29].min(1)))
     c = lock_feet(p, fps, air)
     hf = floor_hands(p, d, fps)
@@ -987,6 +1003,8 @@ def repair(d, rig, fps, W, H, f):
             so, w = rig.soles(Rw, P)[:, i, :, 1].min(1), ramp(c[:, i], 2)
             leg_ik(p, s, P[:, rig.idx[s + 'Foot']] - Y * (np.minimum(so, 0.2) * w + np.minimum(so, 0) * (1 - w))[:, None])
     polish(p, fps, c)
+    if place is not None:
+        stats['calmed_arm_frames'] = calm_arms(p, fps)
     loc, Rw, P = p.fk()
     expr = expressions(d, fps, conf)
     return loc, p.hips, c, conf, expr, stats
@@ -1021,6 +1039,45 @@ def polish(p, fps, c):
         p.hips[:, 1] += 0.5 * np.linalg.norm(envelope(sink[:, None] * Y, fps), axis=1)
         for s in SIDES:
             leg_ik(p, s, feet[s])
+
+
+def calm_arms(p, fps, rounds=8):
+    """an arm that is hidden by a partner for a moment comes back with a jump. Only around joints that turn faster than the gate allows
+    (with margin), or that still overlap the body, the arm is smoothed harder and pushed out again; everything else stays as it is."""
+    touched = np.zeros((p.n, 2), bool)
+    k = max(3, int(0.12 * fps))
+    best = None
+    for it in range(rounds + 1):
+        loc, Rw, P = p.fk()
+        C = capsules(p.rig, Rw, P)
+        bad = np.zeros((p.n, 2), bool)
+        for i, s in enumerate(SIDES):
+            for b in ('UpperArm', 'LowerArm', 'Hand'):
+                w = np.degrees(np.linalg.norm(rotvec(tr(loc[s + b][:-1]) @ loc[s + b][1:]), axis=1)) * fps
+                bad[:-1, i] |= w > 1500
+                bad[1:, i] |= w > 1500
+            deep = np.max([depth(C[a], C[b])[0] for a, b in arm_pairs(s)], 0) > 0.022
+            bad[:, i] |= deep
+        if best is None or bad.sum() < best[0]:            # pushing out and smoothing can trade one fault for another: keep the best round
+            best = (bad.sum(), [{q: v.copy() for q, v in x.items()} for x in (p.d, p.psi, p.fx, p.hand)])
+        if not bad.any() or it == rounds:
+            break
+        touched |= bad
+        one = np.ones(p.n)
+        for i, s in enumerate(SIDES):
+            if not bad[:, i].any():
+                continue
+            q, w = s + 'Arm', ramp(bad[:, i], k)
+            fc = 3.5 if it < 3 else 2.2
+            mix = lambda x, y: x + (y - x) * w.reshape((-1,) + (1,) * (x.ndim - 1))
+            p.d[q] = unit(mix(p.d[q], unit(smooth(p.d[q], one, fps, fc))))
+            p.psi[q] = mix(p.psi[q], smooth(p.psi[q], one, fps, fc))
+            p.fx[q] = np.maximum(mix(p.fx[q], smooth(p.fx[q], one, fps, fc)), np.radians(0.5))
+            h = rotvec(tr(p.hand[s]) @ smooth_rot(p.hand[s], one, fps, fc))
+            p.hand[s] = p.hand[s] @ from_rotvec(h * w[:, None])
+        resolve_arms(p, fps, 8)
+    p.d, p.psi, p.fx, p.hand = best[1]
+    return [int(x) for x in touched.sum(0)]
 
 
 def rig_soles(p, Rw, P):

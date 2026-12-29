@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Render motion clips with the production character class (review quality, not a music-video render).
 //   node scripts/mocap_render.mjs --clips a.raw.json,a.json --out cmp.mp4 [--w 720 --h 1080] [--az 90] [--start 0 --end 5]
+//   node scripts/mocap_render.mjs --group g.json --views video,top --out g.mp4     several dancers on one floor
 //   ... --frames 1.0,1.5 --outdir dir      stills instead of video
 //   ... --joints out.json                  also export world joint positions per frame (parity test, ground truth)
 //   ... --choreo segs.json --character haeon   film authored choreography instead of a clip
@@ -25,6 +26,15 @@ const panels = [];
 if (args.choreo) {
   const m = cast[args.character || 'haeon'];
   panels.push({ vrm: '/' + m.vrm, female: m.gender === 'female', ...JSON.parse(fs.readFileSync(args.choreo)) });
+} else if (args.group) {
+  const g = JSON.parse(fs.readFileSync(args.group)), dir = path.dirname(args.group);
+  if (!g.qa?.passed && !args.review) { console.error(`${args.group}: validation failed (${(g.qa?.failed || []).join('; ')}). Not rendering; use --review for a diagnostic render.`); process.exit(3); }
+  const members = g.members.map((m) => ({ vrm: '/' + m.vrm, female: cast[m.character]?.gender === 'female', clip: rel(path.join(dir, m.clip)) }));
+  if (!args.fps) fps = g.fps;
+  end = end ?? g.duration;
+  // --views video,top,front,side: one panel per view
+  const V = { video: { view: g.view }, top: { el: 89.9 }, front: { el: 12 }, side: { el: 12, az: 90 }, high: { el: 35 } };
+  for (const v of String(args.views || 'video').split(',')) panels.push({ members, ...V[v] });
 } else for (const f of String(args.clips).split(',')) {
   const c = JSON.parse(fs.readFileSync(f));
   if (!c.qa?.passed && !args.review) { console.error(`${f}: validation failed (${(c.qa?.failed || []).join('; ')}). Not rendering; use --review for a diagnostic render.`); process.exit(3); }

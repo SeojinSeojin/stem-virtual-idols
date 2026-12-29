@@ -154,9 +154,23 @@ def main():
     s.add_argument('--author', default='')
     s.add_argument('--out')
     s.add_argument('--stop-after', type=int, help=argparse.SUPPRESS)
+    g = sub.add_parser('group', help='several people on one floor')
+    g.add_argument('video')
+    g.add_argument('--name', required=True)
+    g.add_argument('--people', type=int, required=True)
+    g.add_argument('--cast', required=True, help='members, left to right at the start')
+    g.add_argument('--start', type=float, default=0.0)
+    g.add_argument('--end', type=float, required=True)
+    g.add_argument('--no-stabilise', action='store_true', help='the camera stands on a tripod')
+    for k in ('license', 'url', 'author'):
+        g.add_argument('--' + k, default='')
+    g.add_argument('--out')
     a = ap.parse_args()
     if not Path(a.video).is_file():
         raise SystemExit(f'no such file: {a.video}')
+    if a.cmd == 'group':
+        import group
+        sys.exit(group.run(a, CODE, to_clip))
     sys.exit(solve(a))
 
 
