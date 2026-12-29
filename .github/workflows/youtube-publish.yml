@@ -40,10 +40,9 @@ jobs:
   publish:
     if: >-
       github.event_name == 'workflow_dispatch' &&
-      github.ref == 'refs/heads/upload/beyond-the-maze-20261227' &&
+      github.ref == 'refs/heads/upload/let-me-go-20261229' &&
       (inputs.mode == 'check-auth' ||
-       ((inputs.mode == 'dry-run' || inputs.mode == 'publish-calendar' || inputs.mode == 'release-now' || inputs.mode == 'status') &&
-        (inputs.video_id == 'beyond-the-maze-mv' || inputs.video_id == 'beyond-the-maze-full')))
+       ((inputs.mode == 'dry-run' || inputs.mode == 'publish-now' || inputs.mode == 'status') && startsWith(inputs.video_id, 'let-me-go-')))
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:

@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:02,940
+New objects are born on the heap
+
+2
+00:00:03,000 --> 00:00:05,960
+References link our memories
+
+3
+00:00:06,000 --> 00:00:09,180
+Follow references from the root and mark
+
+4
+00:00:09,220 --> 00:00:11,840
+Reachable objects stay alive

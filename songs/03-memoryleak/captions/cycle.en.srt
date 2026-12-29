@@ -1,0 +1,7 @@
+1
+00:00:00,000 --> 00:00:04,180
+Even a cycle can lose its path from the root
+
+2
+00:00:04,220 --> 00:00:07,320
+Sweep the unreachable objects away

@@ -1510,6 +1510,252 @@
         47.533333
       ],
       "publish_after": "beyond-the-maze-mv"
+    },
+    {
+      "id": "let-me-go-mv",
+      "song": "03-memoryleak",
+      "kind": "mv",
+      "version": 1,
+      "release": "let-me-go-v2.6-20261229",
+      "asset": "mv.mp4",
+      "sha256": "1c90e4a34684d5ee9c5abc46f3aa803ecbc73be996603b7d9c2a673882174491",
+      "resolution": [
+        3840,
+        2160
+      ],
+      "caption_sha256": "e9f19662cbef265ee0eac685e517957f3f690e76620fb6f389f646c448145d0a",
+      "frames": [
+        [
+          26.9,
+          "left",
+          4
+        ],
+        [
+          37.7,
+          "left",
+          2
+        ],
+        [
+          18.5,
+          "left",
+          2
+        ]
+      ]
+    },
+    {
+      "id": "let-me-go-full",
+      "song": "03-memoryleak",
+      "kind": "short",
+      "version": 1,
+      "release": "let-me-go-v2.6-20261229",
+      "asset": "full_portrait.mp4",
+      "sha256": "66914de425c2b488e2baa26926b770ab4cae2b483a0e805e74e0f62364beba35",
+      "resolution": [
+        2160,
+        3840
+      ],
+      "caption_sha256": "e9f19662cbef265ee0eac685e517957f3f690e76620fb6f389f646c448145d0a",
+      "frames": [
+        [
+          26.2,
+          "left",
+          4
+        ],
+        [
+          38.5,
+          "left",
+          2
+        ],
+        [
+          18.5,
+          "left",
+          2
+        ]
+      ],
+      "window": [
+        0,
+        38.766667
+      ]
+    },
+    {
+      "id": "let-me-go-reachable",
+      "song": "03-memoryleak",
+      "kind": "short",
+      "version": 1,
+      "release": "let-me-go-v2.6-20261229",
+      "asset": "reachable.mp4",
+      "sha256": "b4ecc70aa7bf9af2bbfac1b4aa236f0cca0e9cb6828f52a33340cedaffcacd0a",
+      "resolution": [
+        2160,
+        3840
+      ],
+      "frames": [
+        [
+          10.9,
+          "left",
+          4
+        ],
+        [
+          2.2,
+          "left",
+          2
+        ],
+        [
+          7.0,
+          "left",
+          2
+        ]
+      ],
+      "window": [
+        6.0,
+        17.9
+      ],
+      "highlight": "reachable",
+      "caption_srt": {
+        "original": {
+          "path": "songs/03-memoryleak/captions/reachable.ko.srt",
+          "sha256": "bddf54aa3ab9949a1d8a57b0812df8ae5bb240bfb36290feaf62f75abbbf90ba"
+        },
+        "english": {
+          "path": "songs/03-memoryleak/captions/reachable.en.srt",
+          "sha256": "ad65b18bde8107b2f51b52b3a5e0ac144689b1ed6393926d000a2957ce640e1e"
+        }
+      }
+    },
+    {
+      "id": "let-me-go-cycle",
+      "song": "03-memoryleak",
+      "kind": "short",
+      "version": 1,
+      "release": "let-me-go-v2.6-20261229",
+      "asset": "cycle.mp4",
+      "sha256": "9f29a232a1dd5b729f2e8b1b6ce3dbf1fbd60b53a960e16efca9bdbe76ad851e",
+      "resolution": [
+        2160,
+        3840
+      ],
+      "frames": [
+        [
+          0.8,
+          "left",
+          4
+        ],
+        [
+          5.0,
+          "left",
+          2
+        ],
+        [
+          3.0,
+          "left",
+          1
+        ]
+      ],
+      "window": [
+        17.9,
+        25.266667
+      ],
+      "highlight": "cycle",
+      "caption_srt": {
+        "original": {
+          "path": "songs/03-memoryleak/captions/cycle.ko.srt",
+          "sha256": "13de13719575f9f375ea6aab33373cb67b7df77057bb293c518fbf22128b04ef"
+        },
+        "english": {
+          "path": "songs/03-memoryleak/captions/cycle.en.srt",
+          "sha256": "ec9db19179e209f990eb1e76fcc409b46f1aaecd582f2b324aae9a2ebf39846d"
+        }
+      }
+    },
+    {
+      "id": "let-me-go-no-free",
+      "song": "03-memoryleak",
+      "kind": "short",
+      "version": 1,
+      "release": "let-me-go-v2.6-20261229",
+      "asset": "no-free.mp4",
+      "sha256": "46d7589d280273c9fbc8b10d8914e314634a6c76a7b8d940f7e534deb39cb6d8",
+      "resolution": [
+        2160,
+        3840
+      ],
+      "frames": [
+        [
+          5.3,
+          "left",
+          4
+        ],
+        [
+          4.6,
+          "left",
+          2
+        ],
+        [
+          1.6,
+          "left",
+          1
+        ]
+      ],
+      "window": [
+        25.266667,
+        31.366667
+      ],
+      "highlight": "no-free",
+      "caption_srt": {
+        "original": {
+          "path": "songs/03-memoryleak/captions/no-free.ko.srt",
+          "sha256": "bc26e88a6eae6acfcc849aac93aa4e8b78d81dfbd84c094fbe332567b4a96c64"
+        },
+        "english": {
+          "path": "songs/03-memoryleak/captions/no-free.en.srt",
+          "sha256": "ef30105ef329c8dad27e1cee3a2506289346ba42c019bf9230f17b4da0cc87fd"
+        }
+      }
+    },
+    {
+      "id": "let-me-go-leak",
+      "song": "03-memoryleak",
+      "kind": "short",
+      "version": 1,
+      "release": "let-me-go-v2.6-20261229",
+      "asset": "leak.mp4",
+      "sha256": "8c93cd20a1cfeb1a7d90902fb5cc29166387ea659c19dd6d2478737b378b4d82",
+      "resolution": [
+        2160,
+        3840
+      ],
+      "frames": [
+        [
+          6.33,
+          "left",
+          4
+        ],
+        [
+          4.9,
+          "left",
+          2
+        ],
+        [
+          7.1,
+          "left",
+          2
+        ]
+      ],
+      "window": [
+        31.366667,
+        38.766667
+      ],
+      "highlight": "leak",
+      "caption_srt": {
+        "original": {
+          "path": "songs/03-memoryleak/captions/leak.ko.srt",
+          "sha256": "4f64786317b7c110237a499f286a73c31559cdd56a74d4281d0d4809927d6508"
+        },
+        "english": {
+          "path": "songs/03-memoryleak/captions/leak.en.srt",
+          "sha256": "84d3a9ad77ecc32c6dd36c2397ff9273598c707b37eaa5c82187cecfdaab63f9"
+        }
+      }
     }
   ],
   "launch_slots": {

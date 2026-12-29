@@ -1,0 +1,19 @@
+[Hook]
+Garbage collection, let me go
+쓰지 않는 메모리를 돌려줘
+새 객체가 태어나는 곳은 heap
+Reference로 이어지는 memory
+
+[Melodic Rap]
+Root에서 참조를 따라가 mark
+닿을 수 있는 객체는 살아남아
+서로를 가리켜도 root와 끊기면
+Unreachable, sweep으로 회수해
+
+[Final Hook]
+Garbage collection, let me go
+직접 free 없이 공간을 돌려줘
+안 쓰는 객체도 참조가 남으면
+Memory leak, 놓아주지 못한 너
+
+[End]
