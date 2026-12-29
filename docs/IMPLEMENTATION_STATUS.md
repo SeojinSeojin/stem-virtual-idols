@@ -541,5 +541,5 @@ angular-speed warnings. Shoulder-behind 0 (8 in 2.2), maximum elbow flexion
 Graph tests and motion unit tests pass. All five review encodes pass the audio
 and format check. Stills of 00-nexttoken and 01-backpropagation match the
 previous code pixel for pixel. Reviewed by sampled frames, not by normal-speed
-playback with sound. Output is in `output/03-memoryleak/v2-machine` on this
-machine only; it is not in a release yet.
+playback with sound. Review files are in the
+private release `let-me-go-machine-20261229`.

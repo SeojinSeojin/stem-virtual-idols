@@ -55,12 +55,12 @@ L is no longer needed but remains reachable.
 
 ## Restore and review
 
-Use the production/let-me-go-relaxed-arms branch with the dependencies in REPRODUCIBILITY.md.
+Use the production/let-me-go-v2.3 branch with the dependencies in REPRODUCIBILITY.md.
 The original audio remains in the private let-me-go-20261228 release.
 For the review files alone, use an authenticated GitHub CLI in an empty directory.
 
 ```sh
-gh release download let-me-go-arms-20261229 -R SeojinSeojin/stem-virtual-idols-artifacts
+gh release download let-me-go-machine-20261229 -R SeojinSeojin/stem-virtual-idols-artifacts
 sha256sum -c SHA256SUMS
 ```
 
