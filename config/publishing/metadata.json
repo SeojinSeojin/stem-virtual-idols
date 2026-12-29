@@ -1515,10 +1515,10 @@
   },
   "let-me-go-full": {
     "title": "Garbage Collection in 39 Seconds: Mark & Sweep, Cycles, Memory Leaks | K-pop #Shorts",
-    "description": "The full vertical music video of LET ME GO.\n\n• Reachable: start at the roots, follow every reference, mark what you find\n• Unreachable: whatever was not marked is swept away, and its space is reused\n• Cycles: two objects that point at each other are still collected once no root reaches them\n• Memory leak: an object nobody needs stays alive while a cache still references it\n\nFull music video: @MV@",
+    "description": "The full vertical music video of LET ME GO.\n\n• Reachable: start at the roots, follow every reference, mark what you find\n• Unreachable: whatever was not marked is swept away, and its space is reused\n• Cycles: two objects that point at each other are still collected once no root reaches them\n• Memory leak: an object nobody needs stays alive while a cache still references it\n\nFull music video: https://youtu.be/OjZNO_woPj8",
     "ko": {
       "title": "가비지 컬렉션 39초 정리: Mark & Sweep, 순환 참조, 메모리 누수 | K-pop #Shorts",
-      "description": "LET ME GO 세로 풀버전!\n\n✔ 도달 가능: root에서 참조를 따라가며 만나는 객체를 mark\n✔ 도달 불가능: mark되지 않은 객체는 sweep으로 회수하고, 공간은 다시 사용\n✔ 순환 참조: 서로를 가리켜도 root와 끊기면 회수 대상\n✔ 메모리 누수: 더는 쓰지 않아도 캐시가 참조하면 계속 살아남아요\n\n전체 뮤직비디오: @MV@\n\n출연: 설(SEOL), 보미(BOMI)\n음악: STEM POP (Suno AI) | 3D 애니메이션: Three.js / VRM\n프로젝트: https://github.com/SeojinSeojin/stem-virtual-idols\n\n#가비지컬렉션 #GarbageCollection #STEMPOP #Shorts"
+      "description": "LET ME GO 세로 풀버전!\n\n✔ 도달 가능: root에서 참조를 따라가며 만나는 객체를 mark\n✔ 도달 불가능: mark되지 않은 객체는 sweep으로 회수하고, 공간은 다시 사용\n✔ 순환 참조: 서로를 가리켜도 root와 끊기면 회수 대상\n✔ 메모리 누수: 더는 쓰지 않아도 캐시가 참조하면 계속 살아남아요\n\n전체 뮤직비디오: https://youtu.be/OjZNO_woPj8\n\n출연: 설(SEOL), 보미(BOMI)\n음악: STEM POP (Suno AI) | 3D 애니메이션: Three.js / VRM\n프로젝트: https://github.com/SeojinSeojin/stem-virtual-idols\n\n#가비지컬렉션 #GarbageCollection #STEMPOP #Shorts"
     },
     "hashtags": [
       "#GarbageCollection",
@@ -1553,10 +1553,10 @@
   },
   "let-me-go-reachable": {
     "title": "How Does Garbage Collection Know What to Keep? | Mark Phase, K-pop #Shorts",
-    "description": "New objects are born on the heap and references link them. The collector starts at the root, follows every reference and marks what it reaches. BOMI survives because SEOL still holds on to her.\n\nFull music video: @MV@",
+    "description": "New objects are born on the heap and references link them. The collector starts at the root, follows every reference and marks what it reaches. BOMI survives because SEOL still holds on to her.\n\nFull music video: https://youtu.be/OjZNO_woPj8",
     "ko": {
       "title": "가비지 컬렉터는 살릴 객체를 어떻게 알까? | Mark 단계 K-pop #Shorts",
-      "description": "새 객체는 힙에서 태어나고 참조로 이어져요. 컬렉터는 root에서 출발해 참조를 따라가며 닿는 객체를 mark합니다. 보미가 살아남은 건 설이가 붙잡고 있어서!\n\n전체 뮤직비디오: @MV@\n\n출연: 설(SEOL), 보미(BOMI)\n음악: STEM POP (Suno AI) | 3D 애니메이션: Three.js / VRM\n프로젝트: https://github.com/SeojinSeojin/stem-virtual-idols\n\n#가비지컬렉션 #GarbageCollection #STEMPOP #Shorts"
+      "description": "새 객체는 힙에서 태어나고 참조로 이어져요. 컬렉터는 root에서 출발해 참조를 따라가며 닿는 객체를 mark합니다. 보미가 살아남은 건 설이가 붙잡고 있어서!\n\n전체 뮤직비디오: https://youtu.be/OjZNO_woPj8\n\n출연: 설(SEOL), 보미(BOMI)\n음악: STEM POP (Suno AI) | 3D 애니메이션: Three.js / VRM\n프로젝트: https://github.com/SeojinSeojin/stem-virtual-idols\n\n#가비지컬렉션 #GarbageCollection #STEMPOP #Shorts"
     },
     "hashtags": [
       "#GarbageCollection",
@@ -1593,10 +1593,10 @@
   },
   "let-me-go-cycle": {
     "title": "Two Objects Point at Each Other. Are They Garbage? | Mark & Sweep K-pop #Shorts",
-    "description": "X and Y reference each other, but the root no longer reaches either of them. A tracing collector never marks them, so both are swept away. Simple reference counting alone would miss this cycle.\n\nFull music video: @MV@",
+    "description": "X and Y reference each other, but the root no longer reaches either of them. A tracing collector never marks them, so both are swept away. Simple reference counting alone would miss this cycle.\n\nFull music video: https://youtu.be/OjZNO_woPj8",
     "ko": {
       "title": "서로를 가리켜도 회수된다? 순환 참조와 Sweep | K-pop #Shorts",
-      "description": "X와 Y는 서로를 가리키지만, root와 끊기면 아무도 mark하지 못해요. 그래서 둘 다 sweep으로 회수됩니다. 단순한 참조 카운팅만으로는 이 순환을 찾지 못해요.\n\n전체 뮤직비디오: @MV@\n\n출연: 설(SEOL), 보미(BOMI)\n음악: STEM POP (Suno AI) | 3D 애니메이션: Three.js / VRM\n프로젝트: https://github.com/SeojinSeojin/stem-virtual-idols\n\n#가비지컬렉션 #GarbageCollection #STEMPOP #Shorts"
+      "description": "X와 Y는 서로를 가리키지만, root와 끊기면 아무도 mark하지 못해요. 그래서 둘 다 sweep으로 회수됩니다. 단순한 참조 카운팅만으로는 이 순환을 찾지 못해요.\n\n전체 뮤직비디오: https://youtu.be/OjZNO_woPj8\n\n출연: 설(SEOL), 보미(BOMI)\n음악: STEM POP (Suno AI) | 3D 애니메이션: Three.js / VRM\n프로젝트: https://github.com/SeojinSeojin/stem-virtual-idols\n\n#가비지컬렉션 #GarbageCollection #STEMPOP #Shorts"
     },
     "hashtags": [
       "#GarbageCollection",
@@ -1634,10 +1634,10 @@
   },
   "let-me-go-no-free": {
     "title": "No free() Needed: Garbage Collection Gives Memory Back | K-pop Dance #Shorts",
-    "description": "Once objects are unreachable, the collector reclaims their space without an explicit free(), and new objects C and D move in. First a goodbye, then a dance.\n\nFull music video: @MV@",
+    "description": "Once objects are unreachable, the collector reclaims their space without an explicit free(), and new objects C and D move in. First a goodbye, then a dance.\n\nFull music video: https://youtu.be/OjZNO_woPj8",
     "ko": {
       "title": "free() 없이 메모리를 돌려준다고? 가비지 컬렉션 댄스 | K-pop #Shorts",
-      "description": "닿을 수 없게 된 객체의 공간은 직접 free하지 않아도 컬렉터가 회수해요. 비워진 자리에는 새 객체 C와 D가 들어옵니다. 이별 다음엔 댄스!\n\n전체 뮤직비디오: @MV@\n\n출연: 설(SEOL), 보미(BOMI)\n음악: STEM POP (Suno AI) | 3D 애니메이션: Three.js / VRM\n프로젝트: https://github.com/SeojinSeojin/stem-virtual-idols\n\n#가비지컬렉션 #GarbageCollection #STEMPOP #Shorts"
+      "description": "닿을 수 없게 된 객체의 공간은 직접 free하지 않아도 컬렉터가 회수해요. 비워진 자리에는 새 객체 C와 D가 들어옵니다. 이별 다음엔 댄스!\n\n전체 뮤직비디오: https://youtu.be/OjZNO_woPj8\n\n출연: 설(SEOL), 보미(BOMI)\n음악: STEM POP (Suno AI) | 3D 애니메이션: Three.js / VRM\n프로젝트: https://github.com/SeojinSeojin/stem-virtual-idols\n\n#가비지컬렉션 #GarbageCollection #STEMPOP #Shorts"
     },
     "hashtags": [
       "#GarbageCollection",
@@ -1674,10 +1674,10 @@
   },
   "let-me-go-leak": {
     "title": "Memory Leaks Happen Even With Garbage Collection. Here's Why | K-pop #Shorts",
-    "description": "Nobody needs L any more, but the cache still references it: Root → Cache → L. It stays reachable, so the collector has to keep it, and leaked objects pile up. Drop the reference, and it can finally let go.\n\nFull music video: @MV@",
+    "description": "Nobody needs L any more, but the cache still references it: Root → Cache → L. It stays reachable, so the collector has to keep it, and leaked objects pile up. Drop the reference, and it can finally let go.\n\nFull music video: https://youtu.be/OjZNO_woPj8",
     "ko": {
       "title": "가비지 컬렉션이 있어도 메모리 누수가 생기는 이유 | K-pop #Shorts",
-      "description": "더는 쓰지 않는 L을 캐시가 아직 참조하고 있어요: Root → Cache → L. 닿을 수 있으니 컬렉터는 회수하지 못하고, 이런 객체가 계속 쌓입니다. 참조를 놓아야 비로소 보내줄 수 있어요.\n\n전체 뮤직비디오: @MV@\n\n출연: 설(SEOL), 보미(BOMI)\n음악: STEM POP (Suno AI) | 3D 애니메이션: Three.js / VRM\n프로젝트: https://github.com/SeojinSeojin/stem-virtual-idols\n\n#가비지컬렉션 #GarbageCollection #STEMPOP #Shorts"
+      "description": "더는 쓰지 않는 L을 캐시가 아직 참조하고 있어요: Root → Cache → L. 닿을 수 있으니 컬렉터는 회수하지 못하고, 이런 객체가 계속 쌓입니다. 참조를 놓아야 비로소 보내줄 수 있어요.\n\n전체 뮤직비디오: https://youtu.be/OjZNO_woPj8\n\n출연: 설(SEOL), 보미(BOMI)\n음악: STEM POP (Suno AI) | 3D 애니메이션: Three.js / VRM\n프로젝트: https://github.com/SeojinSeojin/stem-virtual-idols\n\n#가비지컬렉션 #GarbageCollection #STEMPOP #Shorts"
     },
     "hashtags": [
       "#GarbageCollection",
