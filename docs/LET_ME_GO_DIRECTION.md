@@ -58,3 +58,29 @@ node scripts/motion_qa.mjs --song "$s" &&
 CHUNK=10 scripts/render_full.sh "$s" 3840 2160 full &&
 CHUNK=10 scripts/render_full.sh "$s" 2160 3840 portrait
 ```
+
+Run `scripts/let_me_go_stills.sh` for native samples. With both previews and
+both masters in output/03-memoryleak, run
+`.venv/bin/python scripts/check_let_me_go.py` using Python 3.11+ and NumPy.
+This decodes all frames and checks the presentation timestamps, resolution,
+color tags and similarity of decoded audio to the input on a common sample grid.
+This test cannot confirm the avatar assigned to a vocal or the quality of acting.
+
+### Restoring rendered media
+
+The release tag is `let-me-go-20261228`. From the repository root, download
+to a fresh directory and verify the files against the tracked manifest.
+
+```bash
+dest=$(mktemp -d)
+gh release download let-me-go-20261228 -R SeojinSeojin/stem-virtual-idols-artifacts -D "$dest"
+awk -F '\t' '$1=="let-me-go-20261228" {print $3 "  " $2}' scripts/release_manifest.tsv > "$dest/checksums"
+(cd "$dest" && sha256sum -c checksums)
+```
+
+For interrupted render recovery on the original worktree, rerun the commands
+above with the same 10-second chunk size. The wrapper validates and reuses
+complete chunks. The release stores each video-only chunk with its directory
+name followed by a hyphen and its original filename. Restore only into a
+matching render key. Joining uses stream copy. No upload to a publishing
+platform is part of this workflow.

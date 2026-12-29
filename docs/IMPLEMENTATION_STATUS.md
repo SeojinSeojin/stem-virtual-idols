@@ -432,3 +432,11 @@ Native samples showed a forearm-angle issue with the opposed clasp at 20.78 s
 and skirt occlusion in the release at 2.52 s. The release now finishes later,
 and face-to-face finger contact replaces the folded wrist pose. Inspected
 2.36, 2.50, 2.70, 20.60, 21.16, 25.94 and 27.50 s in landscape.
+
+Final production source 4fae933a29794ffea9515a5cb54f5cff54d503ac.
+Full-range gate a0a3796f9b2703e5 passed with 42 warning ranges and zero
+blocking ranges. The rescan at each aspect ratio counted zero shorts pixels.
+Both muxed previews passed scripts/check_let_me_go.py --preview (38.760 s
+audio, 1,163 frames each). Production evidence lives in production-evidence.tar.gz
+in the private let-me-go-20261228 release. The earlier let-me-go-qa.tar.gz
+and let-me-go-source.tar.gz are pre-revision checkpoints.
