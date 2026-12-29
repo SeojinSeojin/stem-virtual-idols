@@ -489,3 +489,11 @@ and eye-contact flashback passed with zero blockers, 72 warning ranges
 and 251 auto-fixed ranges. Silver direction dashes and alternating cycle
 accents follow the 152 BPM grid. Gold traversal and slot impacts are driven
 by the graph. All outputs go to v2-scenes. The 4K approval hold remains.
+
+Reviewed three director sequences and full-length contact sheets in both
+orientations, including the animated X/Y arrows at mobile size. The two
+single-pixel landscape alerts at 7.467 and 9.633 showed no visible exposure.
+Portrait scan was clear. Eight walking shoulder flags remain per full cut.
+Audio length 38.760 s, correlation 0.999818 in each preview. Normal-speed
+audiovisual review remains outstanding. The development mocap branch has
+no song playback integration, so both performers use authored motion.
