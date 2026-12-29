@@ -26,8 +26,10 @@ def shot(t, focus, dist, az=0, arc=0, *, vertical=None, el=5, graph=False, push=
     portrait = dict(dist=vd, fov=48 if pair else 40, to=dict(dist=vd*push, az=az+arc*.6))
     lens = cam(target, az=az, el=el, dist=dist, fov=33, shake=.06,
                rel=False, p=portrait, to=dict(az=az+arc, dist=dist*push))
-    flashback = 6 <= t < 17.88 or 34.76 <= t < 35.87
-    shots.append(dict(t0=t, t1=end, set='garden' if flashback else 'conservatory',
+    location = ('coast' if 6 <= t < 8 else 'promenade' if 8.86 <= t < 10.47 else
+                'pier' if 15.52 <= t < 17.88 or 34.76 <= t < 35.87 else
+                'archive' if t >= 31.34 else 'roof')
+    shots.append(dict(t0=t, t1=end, set=location,
                       graph=graph, cam=lens, sub='bc'))
 
 
@@ -91,12 +93,13 @@ touch('holdHands',8.86,10.47,.35,.31,forward=.218,reach=.91)
 diagram(10.47)
 graph_block(10.47)
 
-# Coordinated open-arm turn into the shoulder embrace.
+# Coordinated open-arm turn into the mirrored step turn.
 shot(15.52,1.1,3.45,14,-34,vertical=3.65,push=.73)
 cue(A,15.52,'walk',-.95,1.18,'laugh',stride=.26,arms='welcome',look=B)
 cue(B,15.52,'walk',.95,-1.18,'smile',stride=.26,arms='welcome',look=A)
-shot(16.48,1.27,1.93,-66,15,vertical=1.68,push=.79)
-embrace(16.48,17.88,True)
+shot(16.48,1.27,2.94,-12,26,vertical=3.6,push=.88)
+cue(A,16.48,'walk',-.64,.38,'laugh',stride=.16,endYaw=1.2,arms='welcome',look=B)
+cue(B,16.48,'walk',.64,-.38,'playful',stride=.16,endYaw=-1.2,arms='welcome',look=A)
 diagram(17.88)
 graph_block(17.88)
 
@@ -124,8 +127,10 @@ shot(31.34,'bomi:1.31',1.73,-34,30)
 alone(31.34)
 diagram(32.49)
 graph_block(32.49)
-shot(34.76,1.37,1.38,-56,9,vertical=1.51)
-embrace(34.76,35.87,True)
+shot(34.76,1.45,1.49,-12,24,vertical=1.82)
+cue(A,34.76,'gather',-.35,1.02,[[0,'warm'],[.48,'laugh']])
+cue(B,34.76,'gather',.35,-1.02,[[0,'shy'],[.45,'smile']])
+touch('eyeContact',34.76,35.87,.24,.16)
 shot(35.87,'bomi:1.29',1.95,18,-42,vertical=2.05,push=.78)
 shot(37.39,'bomi:1.35',1.56,-21,8,vertical=1.72,push=.82)
 alone(35.87)
@@ -133,7 +138,8 @@ alone(35.87)
 night = dict(moods()[1], t=0, fade=.01, glow='#7974a0', glowAmt=.15, skyTop='#120f25',
              skyHorizon='#3e345a', fog='#392837', rimA='#b5bbea', rimB='#ffa6b0', bloom=.24, particles=.14)
 day = dict(moods()[1], fogDensity=.05, fog='#ffd6c5',skyTop='#79b7eb',skyHorizon='#ffe1c0',bloom=.26)
-light = [night]+[dict(m,t=t,fade=.025) for t,m in [(5.8,day),(17.9,night),(34.65,day),(35.8,night)]]
+sunset = dict(day,skyHorizon='#ffab73',skyTop='#804b78',fog='#ffb18b',rimA='#ffb47c')
+light = [night]+[dict(m,t=t,fade=.025) for t,m in [(5.8,day),(15.3,sunset),(17.9,night),(34.65,sunset),(35.8,night)]]
 sb = dict(song=song,version=2,duration=end,world='memory',motion=dict(fix=True),
           start={k:dict(pos=v[0]['at'],yaw=v[0]['yaw']) for k,v in ch.items()},
           moods=light,shots=shots,choreo=ch,interactions=interactions,

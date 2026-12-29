@@ -2,8 +2,8 @@ import * as T from 'three';
 const V=(...v)=>new T.Vector3(...v);
 const ease=(t,a,b)=>T.MathUtils.smoothstep(t,a,b);
 export function garden(sw) {
-  const g=sw.sets.conservatory=new T.Group();
-  sw.bloomMap.conservatory=1.14;
+  let g;
+
   function add(geo,mat,x,y,z) {
     const m=new T.Mesh(geo,mat);g.add(m);m.position.set(x,y,z);return m;
   }
@@ -15,29 +15,94 @@ export function garden(sw) {
   const jewel=new T.OctahedronGeometry(1);
   const rod=new T.CylinderGeometry(1,1,1,10);
   const box=new T.BoxGeometry();
-  add(box,stone,0,-.062,-6).scale.set(30,.12,34);
-  const moon=add(new T.SphereGeometry(2,48,24),ivory,-1,4,-21);
-  const arch=new T.TorusGeometry(2.45,.034,8,72,Math.PI);
-  for(let i=0;i<11;i++){
-    const z=4-i*2;
-    add(arch,metal,0,2.6,z);
-    add(box,metal,0,.001,z).scale.set(5,.002,.014);
-    for(const s of [-1,1]){
-      const x=s*2.45;
-      add(rod,stone,x,1.3,z).scale.set(.085,2.6,.085);
-      for(const y of [.14,2.48,2.59]) add(rod,metal,x,y,z).scale.set(.12,.065,.12);
-      add(box,pane,x,1.35,z-1).scale.set(.015,2.7,2);
-      add(box,metal,x,.82,z-1).scale.set(.04,.035,2);
-      add(box,metal,x*.84,.001,z-1).scale.set(.015,.002,2);
-      const h=1.52+.84*Math.sin(i*7+s);
-      add(rod,metal,s*1.74,h/2+2,z).scale.set(.006,4-h,.006);
-      add(jewel,ivory,s*1.74,h,z).scale.set(.055,.18,.055);
-      for(let j=0;j<14;j++){
-        const a=j*1.62+i;
-        add(jewel,j%3?rose:metal,x+.16*Math.cos(a),j*.145,.15*Math.sin(a)+z)
-          .scale.set(.085,.06,.075);
+  // Cylindrical panoramas keep the horizon continuous through tracking shots.
+  function panorama(mode){
+    const canvas=document.createElement('canvas');
+    canvas.width=6144;canvas.height=1536;
+    const ctx=canvas.getContext('2d'), W=canvas.width;
+    let seed=183;
+    const rand=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
+    const city=mode==='roof'||mode==='archive', dusk=mode==='pier';
+    const sky=ctx.createLinearGradient(0,200,0,805);
+    const tones=city?['#0b0e28','#382f60','#b17691']:dusk?['#604672','#e88787','#ffda96']:['#478ac4','#89c7dc','#ffebd6'];
+    tones.forEach((c,i)=>sky.addColorStop([0,.7,1][i],c));
+    ctx.fillStyle=sky;ctx.fillRect(0,0,W,1536);
+    if(city)for(let i=0;i<1900;i++){
+      ctx.fillStyle='rgba(255,243,226,'+rand()+')';ctx.fillRect(rand()*W,rand()*745,1.7,1.7);
+    }
+    for(let i=0;i<4;i++){
+      const x=360+i*1536,y=dusk?742:575;
+      ctx.fillStyle=city?'#e6ebff':'#fff5c8';ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=65;
+      ctx.beginPath();ctx.arc(x,y,city?34:57,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
+    }
+    if(city){
+      for(let layer=0;layer<3;layer++){
+        for(let x=0;x<W;){
+          const w=18+rand()*64,y=525+layer*121+rand()*240;
+          ctx.fillStyle=['#51436a','#292840','#16162e'][layer];ctx.fillRect(x,y,w,1200);
+          if(rand()<.28)ctx.fillRect(x+w*.52,y-45,2,50);
+          for(let a=x+5;a<x+w-6;a+=8)for(let b=y+6;b<1140;b+=11){
+            if(rand()<.58)continue;
+            ctx.fillStyle=rand()<.62?'#ffca90':'#a3bce6';ctx.globalAlpha=.2+.68*rand();
+            ctx.fillRect(a,b,4,5);
+          }
+          ctx.globalAlpha=1;x+=w+rand()*6;
+        }
+      }
+    }else{
+      for(let x=0;x<W;x++){
+        ctx.fillStyle=dusk?'#915975':'#739ab2';
+        ctx.fillRect(x,791-58*Math.pow(.5+.5*Math.sin(x*.011),3)-6*Math.sin(x*.06),1,120);
+      }
+      const water=ctx.createLinearGradient(0,797,0,1100);
+      water.addColorStop(0,dusk?'#ec9b82':'#69bbce');water.addColorStop(1,dusk?'#50365c':'#26587b');
+      ctx.fillStyle=water;ctx.fillRect(0,797,W,800);
+      for(let j=0;j<17500;j++){
+        const x=rand()*W,y=rand()*350;
+        ctx.fillStyle=Math.abs(x%1536-360)<50+rand()*y?'#fff3bc':'#ffffff55';
+        ctx.fillRect(x,797+y,4+rand()*32,rand()*2.4);
       }
     }
+    const map=new T.CanvasTexture(canvas);map.colorSpace=T.SRGBColorSpace;
+    const wall=add(new T.CylinderGeometry(19,19,29.85,160,1,true),new T.MeshBasicMaterial({map,side:T.BackSide,fog:false}),0,1.3,0);
+    wall.rotation.y=.56;
+  }
+  const beam=(m,x,y,z,w,h,d)=>{const a=add(box,m,x,y,z);a.scale.set(w,h,d);return a;};
+  const cream=new T.MeshStandardMaterial({color:0xffe1b8});
+  const wood=new T.MeshStandardMaterial({color:0x945947});
+  const strip=new T.MeshBasicMaterial({color:0xffd39a});
+  for(const mode of ['roof','coast','promenade','pier','archive']){
+    g=sw.sets[mode]=new T.Group();sw.bloomMap[mode]=1.16;
+    panorama(mode);
+    const night=mode==='roof'||mode==='archive', dock=mode==='pier';
+    beam(night?stone:dock?wood:cream,0,-.063,2,24,.12,10);
+    for(let j=-3;j<7;j+=dock?.24:1.25)beam(night?metal:stone,0,0,j,24,.002,.009);
+    if(mode==='archive')continue;
+    for(const y of [.12,.91])beam(night?strip:metal,0,y,-2.9,24,.025,.03);
+    for(let i=-10;i<=10;i++){
+      beam(dock?wood:metal,i*1.2,.47,-2.9,.043,.94,.043);
+      if(mode==='promenade'&&i%2===0){
+        for(const sign of [-1,1]){
+          const x=sign*2.28,z=i*1.2;
+          beam(cream,x,1.72,z,.24,3.44,.24);
+          beam(metal,x,3.17,z,.33,.11,.33);
+          beam(cream,x,3.42,z,4.65,.16,.24);
+        }
+      }
+    }
+    if(dock){
+      for(const sign of [-1,1]){
+        beam(wood,sign*2.7,1.75,-2.6,.1,3.5,.1);
+        for(let i=0;i<12;i++)add(new T.SphereGeometry(.048,10,8),strip,sign*(i+.5)*.23,2.42+.007*i*i,-2.6);
+      }
+    }
+    if(mode==='roof'){
+      for(let i=-5;i<=5;i++)beam(pane,i*1.2+.6,.5,-2.91,1.18,.79,.015);
+    }
+  }
+  // The archive is enclosed by a ribbed brass vault.
+  for(let i=-3;i<4;i++){
+    add(new T.TorusGeometry(3,.038,8,64,Math.PI),metal,0,.8,i*1.15);
   }
   // Two wings of the archive frame the central aisle.
   const archive=new T.Group();g.add(archive);
@@ -52,18 +117,6 @@ export function garden(sw) {
         shell.scale.set(.08,.16,.08);archive.add(shell);
         const frame=add(box,metal,x+.24*side,y+.25,-2.7);
         frame.scale.set(.009,.51,.14);archive.add(frame);
-      }
-    }
-    for(let n=0;n<7;n++){
-      const pts=Array.from({length:36},(_,j)=>V(side*2.45+.16*Math.cos(j*.66),j*.064,.15*Math.sin(j*.66)-n*2));
-      add(new T.TubeGeometry(new T.CatmullRomCurve3(pts),60,.018,5),stone,0,0,0);
-      for(let j=2;j<35;j+=3){
-        const q=pts[j];
-        for(let k=0;k<5;k++){
-          const angle=k*Math.PI*.4;
-          const petal=add(jewel,rose,q.x+.057*Math.cos(angle),q.y+.057*Math.sin(angle),q.z+.04);
-          petal.scale.set(.071,.038,.043);petal.rotation.z=angle;
-        }
       }
     }
   }
@@ -93,6 +146,6 @@ export function garden(sw) {
     thread.quaternion.setFromUnitVectors(up,end.clone().sub(start).normalize());
     thread.scale.set(.0035,start.distanceTo(end),.0035);
     thread.material.opacity=solo?.86:1-ease(t,2.25,2.75);
-    moon.material.color.set(0xeae1ff);
+
   }};
 }

@@ -479,3 +479,13 @@ Review evidence for render source 9ab8681, private tag let-me-go-v2-20261228
   master production. The seven single-pixel coverage alerts across the two
   scans showed no visible exposure on inspection.
 - No v2 master render or publication. V1 remains on its original release.
+
+## LET ME GO · scenery and rhythm revision
+
+The branch production/let-me-go-v2-scenery replaces the blossom path with a
+coast, promenade, sunset pier, rooftop and vaulted archive. One rooftop hug
+remains. A full spin failed foot contact tests. The revised mirrored steps
+and eye-contact flashback passed with zero blockers, 72 warning ranges
+and 251 auto-fixed ranges. Silver direction dashes and alternating cycle
+accents follow the 152 BPM grid. Gold traversal and slot impacts are driven
+by the graph. All outputs go to v2-scenes. The 4K approval hold remains.

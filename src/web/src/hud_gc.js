@@ -42,12 +42,24 @@ export function drawMemory(c,W,H,t,shot){
     text('Root  →  Cache  →  L',x,y+33,46);
     c.restore();return;
   }
+  // Beat zero and tempo come from the measured song grid. Seek-safe, no timers.
+  const beat=(t-.36)*152/60, phase=beat%1;
+  const kick=(1-phase)**3;
   const replay=t>=17.88&&t<20.4;
   const time=replay?11.22+(t-17.88)*.39:t;
   const h=stateAt(time), [label,title,detail]=caption(t,replay);
   const bg=c.createLinearGradient(0,0,0,H/s);
   bg.addColorStop(0,'#32203d');bg.addColorStop(1,ink);
   c.fillStyle=bg;c.fillRect(0,0,w,H/s);
+  // A travelling pool of light behind the stage, with a beat meter beside the chapter.
+  const px=w*(.5+.34*Math.sin(beat*.56));
+  const halo=c.createRadialGradient(px,540,1,px,540,920);
+  halo.addColorStop(0,'#84497c66');halo.addColorStop(1,'#84497c00');
+  c.fillStyle=halo;c.fillRect(0,0,w,H/s);
+  for(const sign of [-1,1]) for(let j=0;j<7;j++){
+    const bar=6+31*Math.pow(Math.max(0,Math.cos(phase*6.283-j*.71)),3);
+    rect(w/2+sign*(296+16*j)-4,(port?139:65)-bar/2,8,bar,4,j<4?rose:gold);
+  }
   text(label,w/2,port?139:65,port?39:33,rose);
   text(t>=4&&t<6?detail:title,w/2,port?241:151,port?80:78);
   const row=t<6?0:t>=17.88&&t<31?1:t>=31?2:null;
@@ -94,6 +106,21 @@ export function drawMemory(c,W,H,t,shot){
     const end=points.at(-1),pre=points.at(-2);
     c.save();c.translate(...end);c.rotate(Math.atan2(end[1]-pre[1],end[0]-pre[0]));
     c.fillStyle=col;c.beginPath();c.moveTo(0,0);c.lineTo(-39,-23);c.lineTo(-39,23);c.fill();c.restore();
+    // Silver moving dashes are direction cues only. Solid gold is reserved for tracing.
+    if(!active && (double||cache||t<12.44)){
+      c.save();c.beginPath();for(const p of points)c.lineTo(...p);
+      c.lineWidth=8;c.strokeStyle=double?'#9168b7':cache&&a==='Cache'?'#af395d':'#9f755a';
+      c.setLineDash([24,62]);c.lineDashOffset=-beat*86;c.stroke();c.restore();
+    }
+    if(double&&cycle){
+      const travel=(beat*.5+(a==='Y'?.5:0))%1;
+      const dir=Math.sign(end[0]-pre[0]);
+      c.save();c.translate(pre[0]+(end[0]-pre[0])*travel,end[1]);
+      c.scale(dir,1);c.globalAlpha=Math.min(1,Math.sin(travel*Math.PI)*3);
+      c.shadowColor=rose;c.shadowBlur=20*s;c.strokeStyle=rose;c.lineWidth=14;
+      c.beginPath();c.moveTo(-25,-22);c.lineTo(6,0);c.lineTo(-25,22);c.stroke();
+      c.restore();
+    }
     if(active){
       const lengths=points.slice(1).map(([x,y],i)=>Math.hypot(x-points[i][0],y-points[i][1]));
       let left=h.pulse[2]*lengths.reduce((sum,l)=>sum+l,0);
@@ -110,11 +137,27 @@ export function drawMemory(c,W,H,t,shot){
     if(!visible(i))return;
     const [x,y]=pos(i), marked=h.marked.includes(id);
     const color=!id?mint:marked?gold:cache&&id==='L'?rose:dim;
-    const pop=single?8.36:i===2?29.25:i===3?29.85:-1;
+    const visit=h.trace().findIndex(e=>e[1]===id);
+    const arrival=(t>=32.5?32.5:12.44)+(visit+1)*(t>=32.5?.36:.59);
+    const pop=marked?arrival:single?8.36:!id?(row===0?4:23.56):i===2?29.25:i===3?29.85:-1;
+    const hit=t-pop;
+    if(hit>=0&&hit<.36){
+      const pad=hit*95;
+      c.save();c.globalAlpha=1-hit/.36;
+      rect(x-sx/2-pad,y-sy/2-pad,sx+2*pad,sy+2*pad,24+pad,'transparent',color,8);
+      c.restore();
+    }
+    if(!id&&!single){
+      const ripple=(beat*.5+i*.5)%1, r=56*ripple;
+      c.save();c.globalAlpha=.84*(1-ripple);
+      rect(x-sx/2-r,y-sy/2-r,sx+2*r,sy+2*r,24+r,'transparent',mint,9);
+      c.restore();
+    }
     const k=clamp((t-pop)/.25);
-    c.save();c.translate(x,y);const zoom=1+.105*Math.sin(k*Math.PI);c.scale(zoom,zoom);
+    c.save();c.translate(x,y);const accent=cycle&&id&&i%2===Math.floor(beat)%2;
+    const zoom=1+.105*Math.sin(k*Math.PI)+(accent?.066*kick:0);c.scale(zoom,zoom);
     rect(-sx/2,-sy/2,sx,sy,24,marked?gold:!id?'#173533':'#392e49',color,6);
-    if(id&&!marked)gem(-sx*.34,0,.59,cache?rose:dim);
+    if(id&&!marked)gem(-sx*.34,5*Math.sin(beat*2+i),.59+.1*kick,cache?rose:dim);
     text(id?(marked?'✓ '+id:id):'FREE',id&&!marked?26:0,1,id==='Cache'?55:70,marked?ink:id?paper:mint,sx-48);
     c.restore();
     const sweptAt=row===0?4:23.56, age=t-sweptAt;
@@ -122,10 +165,29 @@ export function drawMemory(c,W,H,t,shot){
       for(let j=0;j<13;j++)gem(x+Math.sin(j*15)*age*317,y+age*(101*Math.cos(j*3)-190),.28*(1-age/.58),mint);
     }
   });
+  // New allocations enter from above. Their slots stay FREE until impact.
+  if(t>=28.36&&t<29.85)for(const [i,when] of [[2,29.25],[3,29.85]]){
+    const k=1-(when-t)/.47;
+    if(k>0&&k<1){
+      const [x,y]=pos(i);
+      gem(x,y-sy/2-50-(1-k*k)*(port?278:147),k,rose);
+    }
+  }
   if(single){
     text('Object A',...pos(1),55,gold);
     const k=clamp((t-7.95)/.41);
     if(k<1)gem(pos(1)[0]-k*(pos(1)[0]-pos(0)[0]),pos(0)[1]-103*Math.sin(k*Math.PI),1.08,rose);
+  }
+  // At the cut, snap the severed ends apart. No line crosses the gap.
+  for(const cut of [2.95,11.62,17.88+.4/.39]){
+    const k=(t-cut)/.46;
+    if(k<0||k>1)continue;
+    const [x,y]=port?[57,focused?660:866]:[485,536];
+    c.save();c.translate(x,y);c.globalAlpha=1-k;c.strokeStyle=rose;c.lineWidth=11;
+    for(let j=0;j<8;j++){
+      c.rotate(Math.PI/4);c.beginPath();c.moveTo(16+k*82,0);c.lineTo(58+k*82,0);c.stroke();
+    }
+    c.restore();
   }
   if(cycle&&!replay){
     text('✓  A     ✓  B     ✓  Cache     ✓  L',w/2,port?1200:789,port?51:47,gold);
@@ -136,6 +198,9 @@ export function drawMemory(c,W,H,t,shot){
     const k=(t-stop+.5)/.92;
     if(k>=0&&k<1){
       const x=(port?44:475)+k*(port?991:1360);
+      const trail=c.createLinearGradient(x-253,0,x,0);
+      trail.addColorStop(0,'#8bf3d300');trail.addColorStop(1,'#8bf3d355');
+      c.fillStyle=trail;c.fillRect(x-253,top+20,253,height-40);
       c.fillStyle=mint;c.fillRect(x,top+20,9,height-40);
     }
   }

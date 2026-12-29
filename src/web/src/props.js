@@ -238,48 +238,6 @@ function flowers(n, radius, seed, ground, cols, clear, size = 1) {
   return m;
 }
 
-// Instanced blossom sprays along the sides of the path and the overhead boughs.
-function orchard() {
-  const random = rng(319), group = new THREE.Group();
-  const petal = new THREE.SphereGeometry(1, 7, 5);
-  const petals = new THREE.InstancedMesh(petal, std('#ffffff', {roughness:.85}), 30000);
-  const leaf = new THREE.Object3D(), color = new THREE.Color();
-  const bark = std('#725448'), stem = std('#779a69');
-  let count=0;
-  function scatter(x,y,z,radius,amount,palette) {
-    for(let i=0;i<amount;i++){
-      const theta=random()*TAU, d=Math.sqrt(random())*radius;
-      leaf.position.set(x+d*Math.cos(theta),y+(random()-.5)*radius,z+d*Math.sin(theta));
-      leaf.rotation.set(random()-.5,random()*TAU,random()-.5);
-      leaf.scale.set(.15,.038,.075).multiplyScalar(.4+random()*.74);
-      leaf.updateMatrix();petals.setMatrixAt(count,leaf.matrix);
-      petals.setColorAt(count++,color.set(palette[Math.floor(random()*palette.length)]));
-    }
-  }
-  const petalColors=['#f596a7','#ffbec4','#ffede4','#ffd2dc','#fff8db'];
-  for(const sign of [-1,1]){
-    for(let i=0;i<5;i++){
-      const z=1.1-3.8*i,x=sign*(3.8+random());
-      const trunk = [V(x,0,z),V(x-sign*.25,1.7,z+.15),V(x-sign*.73,2.75,z)];
-      group.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(trunk),10,.135,8),bark));
-      for(let k=0;k<5;k++){
-        const tip=V(x-sign*(1.4+random()*2),2.7+random()*1.6,z+random()*3-1.5);
-        const points=[trunk[1],trunk[2],tip];
-        group.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points),10,.05,6),bark));
-        scatter(tip.x,tip.y,tip.z,1.26,426,petalColors);
-      }
-    }
-    for(let i=0;i<80;i++){
-      const z=1.3-i*.17, x=sign*(1.45+random()*.55), y=.32+random()*.46;
-      group.add(cyl(.008,.012,y,stem,x,y/2,z,5));
-      scatter(x,y*.57,z,.22,11,['#73a765','#617c5a','#aabe64']);
-      scatter(x,y,z,.12,12,petalColors);
-    }
-  }
-  petals.count=count;petals.frustumCulled=false;group.add(petals);
-  return group;
-}
-
 export class Props {
   constructor(scene, opts = {}) {
     this.scene = scene; this.sets = {}; this.anim = []; this.small = [];
@@ -344,11 +302,10 @@ export class Props {
       const path = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 30), std('#e8d6b4', { roughness: 0.95 })); path.rotation.x = -Math.PI / 2; path.position.set(0, 0.006, -6); g.add(path);
       this.gardenGrass = grass(26000, 18, (x, z) => Math.abs(x) < 1.5 && z < 8, 77);
       g.add(this.gardenGrass);
-      if (this.board === "memory") g.add(orchard());
       g.add(flowers(2200, 20, 78, null, ['#ffffff', '#ffd1e3', '#ffe680', '#c9b6ff', '#ff9fbf'], (x, z) => Math.hypot(x, z) < 3.2 || (Math.abs(x) < 1.5 && z < 8)));
       for (let i = 0; i < 16; i++) {
         const a = -Math.PI * 0.95 + (i / 15) * Math.PI * 0.9 + (r() - 0.5) * 0.15, d = 9 + r() * 12;
-        const tr = tree(r, i % 3 !== 1); tr.position.set(Math.cos(a) * d, 0, Math.sin(a) * d * 0.9 - 2); tr.scale.setScalar(1 + r() * 0.5); if (this.board !== "memory") g.add(tr);
+        const tr = tree(r, i % 3 !== 1); tr.position.set(Math.cos(a) * d, 0, Math.sin(a) * d * 0.9 - 2); tr.scale.setScalar(1 + r() * 0.5); g.add(tr);
       }
       for (const [x, z, a] of [[-4.2, -3.2, 0.5], [4.6, -2.6, -0.6]]) { const b = bench(); b.position.set(x, 0, z); b.rotation.y = a; g.add(b); }
       for (const [x, z] of [[-2.2, -7], [2.2, -7], [-2.2, -12], [2.2, -12], [-6.5, 1], [6.5, 1]]) { const l = lamp(); l.position.set(x, 0, z); g.add(l); }
