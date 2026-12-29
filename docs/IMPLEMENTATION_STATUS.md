@@ -364,3 +364,13 @@ Details: `docs/QUIZ_LAB.md`. Evidence: `output/quiz/` (not in git).
 | Speed quiz format, question bank, three pilots | V (stills and 1:1 crops inspected; motion gate 0 blocking; owner review pending) | `src/web/src/quiz/speed.js`, `quiz/speed/` | 15 facts proven and sourced; 3.000 s thinking time; dark armpit slits on HAEON's blazer fixed for this format |
 | YouTube publication of the mystery quizzes, English and Korean | Public 2026-12-27 (publisher confirmed visibility; playback not reviewed) | `config/publishing/`, `docs/QUIZ_UPLOAD_GUIDE.md` | EN: elevator https://youtu.be/c8JG4eEmuVE, cameras https://youtu.be/JR3QzdUKMR8, robots https://youtu.be/Rmny8Q5TFvM. KO: elevator https://youtu.be/uLGGDVBynRU, cameras https://youtu.be/Y3-QFPm2mUE, robots https://youtu.be/koj7DH1lu30. The three speed quizzes are approved and not yet uploaded (daily quota) |
 | Music videos unchanged by the opt-in hooks (`shrug`, `handLocal`, guard `ease`) | V | `character.js`, `motion/system.js`, `motion/anatomy.js` | 8 Backpropagation frames pixel-identical, 3 with the guard on |
+
+## YouTube uploads 2026-12-28 (branch `upload/studio-pilots-20261228`)
+
+| Item | Status | Where | Notes |
+|---|---|---|---|
+| Speed quizzes, English | Public (publisher confirmed visibility; playback not reviewed) | `speed-*` entries, `docs/QUIZ_UPLOAD_GUIDE.md` | general https://youtu.be/8p3jT-5JdGY, science https://youtu.be/F2suwmsAn4I, geography https://youtu.be/DZ9ITBtm2_I |
+| Eight content studio pilots, one per format, Korean | **Private**, waiting for the owner to watch them | `studio-*` entries; links in the private publishing manifest | mode `upload-private`; `needs_owner_ok` makes `publish-now` refuse them |
+
+To publish an approved pilot: remove `needs_owner_ok` from that entry only, allow `publish-now` in this branch's workflow condition, push, and run
+`publish-now` with its ID. It reuses the private upload. Update `test_studio_entries_wait_for_the_owner` to match. Do not merge this branch into `main`: its workflow would switch off scheduled publishing.
