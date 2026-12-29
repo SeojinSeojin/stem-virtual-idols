@@ -404,3 +404,6 @@ Guide: `docs/STUDIO.md`. Media: private release `content-studio-20261228`. Every
 | Views report and experiment log | I | `scripts/studio/analytics.py`, `studio/experiments.yaml` | public feed read only; watch time and retention need another sign-in scope |
 | Character writing guide | P (new facts await the owner) | `docs/CHARACTER_WRITING.md` | new facts are marked in the text |
 | Korean wording and jokes | P | episodes | written by an agent, not yet read by the owner |
+
+## LET ME GO · 03-memoryleak
+SEOL and BOMI. Graph model and reverse-seek tests in scripts/test_gc.mjs. Visual review pending.

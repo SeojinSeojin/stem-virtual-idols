@@ -1,0 +1,60 @@
+// All times are absolute song seconds. Slots never move during tracing or sweep.
+export class Heap {
+  slots = Array(6).fill(null);
+  edges = [];
+  marked = [];
+  allocate(slot, id) {
+    if (!Number.isInteger(slot) || this.slots[slot] !== null || !id || id === 'Root' || this.slots.includes(id))
+      throw Error('invalid allocation');
+    this.slots[slot] = id;
+  }
+  link(a,b) {
+    if (!b || !a || !this.slots.includes(b) || (a !== 'Root' && !this.slots.includes(a))) throw Error('invalid edge');
+    this.edges.push([a,b]);
+  }
+  drop(a,b) { this.edges = this.edges.filter(([u,v]) => u !== a || v !== b); }
+  trace() {
+    const seen = new Set(['Root']), visits = [];
+    for (const u of seen) for (const [a,b] of this.edges) {
+      if (a !== u || seen.has(b)) continue;
+      seen.add(b);
+      visits.push([a,b]);
+    }
+    return visits;
+  }
+  collect() {
+    this.marked = this.trace().map(e => e[1]);
+    const dead = this.slots.filter(id => id && !this.marked.includes(id));
+    this.slots = this.slots.map(id => dead.includes(id) ? null : id);
+    this.edges = this.edges.filter(e => !e.some(id => dead.includes(id)));
+    return dead;
+  }
+}
+export const links = [['Root','A'],['A','B'],['Root','X'],['X','Y'],['Y','X'],['Root','Cache'],['Cache','L']];
+export function stateAt(t) {
+  const h = new Heap();
+  if (t < 6) {
+    h.allocate(0,'P'); h.allocate(1,'Q'); h.link('P','Q');
+    if (t < 2.95) h.link('Root','P');
+    if (t >= 4) h.collect();
+    return h;
+  }
+  ['A','B','X','Y','Cache','L'].forEach((id,i) => {
+    if (t >= [7.85,8.4,8.5,8.6,8.7,10.1][i]) h.allocate(i,id);
+  });
+  links.forEach(([a,b],i) => { if (t >= 9.25 + i*.2) h.link(a,b); });
+  if (t >= 11.62) h.drop('Root','X');
+  if (t >= 23.56) h.collect();
+  if (t >= 29.25) h.allocate(2,'C');
+  if (t >= 29.85) h.allocate(3,'D');
+  if (t >= 34.22) h.collect();
+  h.unneeded = t >= 31.3;
+  if (t >= 37.86) h.drop('Cache','L');
+  const start = t >= 32.5 ? 32.5 : 12.44;
+  const step = start > 30 ? .36 : .59;
+  const progress = (t-start)/step;
+  const visits = h.trace();
+  h.marked = t >= 37.86 ? [] : visits.slice(0, Math.max(0,Math.floor(progress))).map(e => e[1]);
+  if (visits[Math.floor(progress)]) h.pulse = [...visits[Math.floor(progress)], progress%1];
+  return h;
+}
