@@ -427,3 +427,8 @@ contact shots found unrelated cyan foot rings and a cut that hid the release.
 Disable the default FX layer in this world and return to hands at 2.34 s.
 Portrait push-ins now end at their own distance. Review via extracted frames,
 without normal-speed listening. Final masters pending.
+
+Native samples showed a forearm-angle issue with the opposed clasp at 20.78 s
+and skirt occlusion in the release at 2.52 s. The release now finishes later,
+and face-to-face finger contact replaces the folded wrist pose. Inspected
+2.36, 2.50, 2.70, 20.60, 21.16, 25.94 and 27.50 s in landscape.

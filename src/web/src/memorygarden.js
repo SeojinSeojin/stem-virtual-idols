@@ -74,7 +74,8 @@ export function garden(sw) {
   return {post(t,{idols,camera}){
     archive.visible=!!sw.sb.shots.find(s=>t>=s.t0&&t<s.t1)?.graph;
     const hand=(id,side)=>idols[id].b(side+'MiddleProximal').getWorldPosition(V());
-    const a=hand('seol','left'), b=hand('bomi','right');
+    const facing=t>=19.92&&t<21.52;
+    const a=hand('seol',facing?'right':'left'), b=hand('bomi',facing?'left':'right');
     const solo=t>=31.34&&t<34.6||t>=36.26;
     const give=t>=8.66&&t<10.36;
     const origin=give?a.clone().lerp(b,ease(t,9.12,9.64)):b.clone();

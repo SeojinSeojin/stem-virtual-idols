@@ -702,15 +702,15 @@
    "set": "conservatory",
    "graph": false,
    "cam": {
-    "target": "group:1.42",
+    "target": "group:1.34",
     "az": -6,
     "el": 5,
-    "dist": 1.47,
+    "dist": 1.65,
     "fov": 32,
     "shake": 0.08,
     "to": {
      "az": 6,
-     "dist": 1.3818
+     "dist": 1.551
     },
     "rel": false,
     "offset": [
@@ -1579,7 +1579,7 @@
    "a": "seol",
    "b": "bomi",
    "t0": -0.6,
-   "t1": 2.8,
+   "t1": 3.17,
    "in": 0.5,
    "out": 1.6
   },
@@ -1644,7 +1644,7 @@
    "out": 0.5
   },
   {
-   "type": "holdHands",
+   "type": "fingertipTouch",
    "nearHands": false,
    "a": "seol",
    "b": "bomi",
@@ -1654,7 +1654,7 @@
    "out": 0.5
   },
   {
-   "type": "holdHands",
+   "type": "fingertipTouch",
    "nearHands": false,
    "a": "seol",
    "b": "bomi",

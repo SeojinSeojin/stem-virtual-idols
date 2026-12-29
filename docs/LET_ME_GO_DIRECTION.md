@@ -29,7 +29,7 @@ singer identities or harmony parts. Solo and shared lines are editorial casting.
 |06|15.22|BOMI leans into SEOL|
 |07|17.88|Labelled replay, cycle intact, uncertain gaze|
 |08|22.12|Sweep X and Y at 23.56|
-|09|25.26|Farewell clasp and fingertip release|
+|09|25.26|Farewell fingertip contact, separation and renewed reach|
 |10|28.36|C and D reuse those slots, SEOL walks away|
 |11|31.34|BOMI alone with L. Another sweep reclaims C and D|
 |12|34.48|Flashback, then the unused memory still held by Cache|
