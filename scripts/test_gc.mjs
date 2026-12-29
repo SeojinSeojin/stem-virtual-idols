@@ -27,3 +27,22 @@ for(let i=1162;i>=0;i--){
   for(const id of f.marked) assert.ok(f.trace().some(e=>e[1]===id));
 }
 console.log('PASS 1163 frames, directed traversal, cycle, reuse, retention and later collection');
+// Check each interval the editor exposes, including the cycle replay.
+assert.deepEqual(stateAt(2.9).trace(),[['Root','P'],['P','Q']]);
+assert.deepEqual(stateAt(3.9).slots.slice(0,2),['P','Q']);
+assert.ok(stateAt(4).slots.every(x=>x===null));
+assert.equal(stateAt(7.85).slots[0],'A');
+assert.equal(stateAt(11.61).edges.length,7);
+assert.deepEqual(stateAt(11.62).edges.filter(([a])=>a==='X'||a==='Y'),[['X','Y'],['Y','X']]);
+assert.deepEqual(stateAt(12.6).pulse.slice(0,2),['Root','A']);
+assert.deepEqual(stateAt(13.2).marked,['A']);
+assert.deepEqual(stateAt(14).marked,['A','Cache']);
+assert.deepEqual(stateAt(15).marked,['A','Cache','B','L']);
+assert.deepEqual(stateAt(23.55).slots.slice(2,4),['X','Y']);
+assert.deepEqual(stateAt(23.56).slots.slice(2,4),[null,null]);
+assert.deepEqual(stateAt(33.8).pulse.slice(0,2),['Cache','L']);
+assert.ok(stateAt(34.3).unneeded && stateAt(34.3).marked.includes('L'));
+assert.ok(!stateAt(37.86).trace().some(([,v])=>v==='L'));
+assert.throws(()=>new Heap().allocate(0,'Root'));
+assert.throws(()=>stateAt(11).link('Root','Root'));
+console.log('PASS timed allocation, detach, traversal, sweep, retention and release');

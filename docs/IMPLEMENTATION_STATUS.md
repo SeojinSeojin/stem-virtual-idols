@@ -414,3 +414,10 @@ Changed to a cradled arm position, face-to-face clasp and short walking steps.
 Motion QA now passes 1,163 samples with 52 warning ranges, including arm speed,
 wrist angles and contact residuals. Review still required. First still sheets inspected
 at 24 times per layout before the final lighting and lean adjustments.
+
+The final walking pass has zero blocking ranges and 52 warnings. Scans at
+480×270 and 270×480 sampled every frame and returned zero shorts pixels,
+zero shoulder-behind counts and maximum elbow flexion of 108 degrees.
+This does not establish full-resolution clearance. Motion evidence and source
+are stored under let-me-go-20261228. scripts/let_me_go_stills.sh reproduces
+beauty checks and thumbnail camera overrides after motion gating.

@@ -60,3 +60,5 @@ let-me-go-20261228	03-memoryleak.audio.mp3	cc7984d4993ef1842ff9d5ee14c202269d67f
 let-me-go-20261228	03-memoryleak.lyrics.txt	728014b6b515f3e58f0b4bc7c67bb9874a5e8729f3942b3ed9894f47ecc27148	song	core	LET ME GO original input
 let-me-go-20261228	subtitles-en.srt	03d4f793c59404fede31fec807501c2a5485cee1d51603f72151778106664af1	file	media	LET ME GO captions
 let-me-go-20261228	subtitles-ko.srt	3fe740258077951e59c8a2f32b8cde228775cb6f4bdf882b6c5312d13783b02b	file	media	LET ME GO captions
+let-me-go-20261228	let-me-go-qa.tar.gz	08e5490f13895c0ba1dc5426ce60bbdcac568fba486fdd8d316918d7539fe3cf	file	media	LET ME GO renderer source and motion evidence
+let-me-go-20261228	let-me-go-source.tar.gz	403b3550d7c3f7c95edc1bdcfe5cd7a305f76ed4066af037664a6a8f53d3fed0	file	media	LET ME GO renderer source and motion evidence
