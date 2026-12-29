@@ -1,110 +1,143 @@
-"""Build LET ME GO from the checked-in vocal timing and caption inputs."""
+"""LET ME GO v2. Cuts reset marks on the floor. Between cuts, FootPlan owns travel."""
 from pathlib import Path
-import json, sys
+import json
+import sys
 from idol_motion_demo import cam, moods
+
 root = Path(__file__).resolve().parents[2]
-sys.path.insert(0,str(root/'src'))
+sys.path.insert(0, str(root/'src'))
 from captions.build import build
 
-song='03-memoryleak'
-d=root/'songs'/song
-build(d,root/'output'/song)
-A,B='seol','bomi'
-def save(name,data):
-    (d/(name+'.json')).write_text(json.dumps(data,indent=1))
-save('cast',dict(song=song,mode='female_duo',members=[A,B],center=A,parts=dict(default=B),
-                 wardrobe=dict(default={A:'v2_soft_b',B:'v2_soft_a'})))
-end=38.76
-shots=[]
-def cut(t,subject,y,dist,angle=0,arc=5,graph=False):
-    target=f'{subject}:{y}'
-    pair=subject=='group'
-    off=[-.47,0,0] if graph else [0,0,0]
-    p=dict(fov=49 if pair else 42,dist=max(dist,2.16 if pair else 1.15),
-           offset=[0,-.24 if graph else -.05,0])
-    if graph: p.update(dist=2.55,fov=53)
-    p["to"] = dict(dist=p["dist"]*.96,az=angle+arc)
-    if shots: shots[-1]['t1']=t
-    shots.append(dict(t0=t,t1=end,set='conservatory',graph=graph,
-        cam=cam(target,az=angle,dist=dist,fov=32,rel=False,offset=off,p=p,
-                to=dict(az=angle+arc,dist=dist*.94)),))
-def archive(t): cut(t,'group',1.23,2.44,0,0,True)
-cut(0,'group',.87,.98,4)
-cut(1.1,B,'face',1.01,-16)
-cut(1.96,A,'face',1.02,16,-6)
-cut(2.34,'group',.88,1.16,-5)
-archive(2.8)
-cut(4.68,A,'eyes',.83,29,-9)
-cut(6,'group',1.29,1.85,12,-15)
-archive(7.46)
-cut(8.66,'group',1.02,2.63,-18,22)
-archive(9.83)
-archive(12)
-cut(15.3,'group',1.39,1.54,-12,18)
-archive(17.88)
-cut(19.92,'group',1.34,1.68,12,-14)
-archive(21.52)
-cut(24.52,B,'face',.94,-22)
-cut(25.26,'group',1.18,2.28,19,-22)
-cut(26.65,'group',1.34,1.65,-6,12)
-archive(28.36)
-cut(30.18,A,'face',1.14,-12,11)
-cut(31.34,B,1.32,1.61,-8)
-cut(32.48,B,1.27,2.36,0,0,True)
-cut(34.6,A,'face',.94,18)
-cut(35.24,'group',1.4,1.6,-9,13)
-cut(36.26,B,1.32,2.25,0,0,True)
-ch={A:[],B:[]}
-def act(t,a,b,x=.31,yaw=.4,walk=None,palm=None):
-    for who,side,face in [(A,-1,a),(B,1,b)]:
-        shift={0:('soft','thoughtful'),6:('warm','playful'),15.3:('smile','relieved'),19.92:('worried','thoughtful'),25.26:('soft','worried'),31.34:('soft','worried'),36.26:('soft','thoughtful')}.get(t)
-        if shift: face=[[0,face],[1.05,shift[who==B]]]
-        if ch[who]: ch[who][-1]['t1']=t
-        s=dict(t0=t,t1=end,move='idle',ground='stage',face=face,at=[side*x,0],yaw=-side*yaw)
-        if walk and (t<30 or who==A):
-            s.update(move='walk',stride=walk)
-        if who==palm: s.update(move='freeze',pose='cradle' if t in (15.3,34.6) else 'palm',side='L' if who==A else 'R')
-        ch[who].append(s)
-act(0,'thoughtful','worried')
-act(2.8,'thoughtful','shy')
-act(6,'curious','smile',palm=B)
-act(8.66,'warm','smile',yaw=0,walk=.12)
-act(9.83,'smile','warm')
-act(12,'determined','soft',palm=A)
-act(15.3,'warm','shy',.252,0,palm=B)
-act(17.88,'thoughtful','curious')
-act(19.92,'thoughtful','worried',.33,1.35)
-act(21.52,'thoughtful','worried')
-act(25.26,'worried','thoughtful',.32,1.45)
-act(26.65,'soft','worried',.32,1.45)
-act(28.36,'thoughtful','worried')
-act(30.18,'relieved','worried',x=1.13,yaw=-.32,walk=.12)
-act(31.34,'soft','thoughtful',1.13,.1,palm=B)
-act(34.6,'smile','warm',.252,0,palm=B)
-act(36.26,'soft','worried',1.13,.1,palm=B)
-act(37.86,'soft','relieved',1.13,.1)
-inter=[]
-def contact(kind,start,stop,attack=.5,release=.5,reverse=False):
+song = '03-memoryleak'
+d = root/'songs'/song
+build(d, root/'output'/song)
+A, B = 'seol', 'bomi'
+end = 38.76
+shots, interactions = [], []
+ch = {A: [], B: []}
 
-    inter.append(dict(type=kind,nearHands=False,a=B if reverse else A,b=A if reverse else B,t0=start,t1=stop,**{'in':attack,'out':release}))
-contact('holdHands',-.6,3.17,.5,1.6)
-contact('eyeContact',0,2.8)
-contact('reach',6.2,7.85)
-contact('eyeContact',6,8.55)
-contact('holdHands',8.66,11.6)
-contact('shoulderLean',15.3,17.88,.77,.55,True)
-contact('eyeContact',19.92,21.52)
-contact('fingertipTouch',19.92,21.52)
-contact('fingertipTouch',25.26,26.65,.58,.48)
-contact('eyeContact',26.65,28.36)
-contact('fingertipTouch',26.65,28.36)
-contact('shoulderLean',34.6,36.26,.55,.5,True)
-night=dict(moods()[1],t=0,fade=.01,glow='#9986c9',glowAmt=.21,skyTop='#241831',skyHorizon='#725371',fog='#493551',
-           rimA='#a9b8ca',rimB='#e4b5af',bloom=.27,particles=.23)
-sb=dict(song=song,version=1,duration=end,world='memory',motion=dict(fix=True),
-        start={k:dict(pos=v[0]['at'],yaw=v[0]['yaw']) for k,v in ch.items()},
-        moods=[night,dict(moods()[1],t=36.27,fade=2.35,skyTop='#b9828b',bloom=.27)],
-        shots=shots,choreo=ch,interactions=inter,
-        singers={i:([A,B] if x=='d' else [A if x=='s' else B]) for i,x in enumerate('bsbdssbbdsbb')})
-for k in 'science gd inserts tags flashes fades rings letterbox holos orbs whips spectacle'.split(): sb[k]=[]
-save('storyboard',sb)
+
+def shot(t, focus, dist, az=0, arc=0, *, vertical=None, el=5, graph=False, push=.93):
+    if shots:
+        shots[-1]['t1'] = t
+    pair = type(focus) != str
+    target = f'group:{focus}' if pair else focus
+    vd = vertical or (max(2.1, dist*1.15) if pair else dist*1.17)
+    portrait = dict(dist=vd, fov=48 if pair else 40, to=dict(dist=vd*push, az=az+arc*.6))
+    lens = cam(target, az=az, el=el, dist=dist, fov=33, shake=.06,
+               rel=False, p=portrait, to=dict(az=az+arc, dist=dist*push))
+    flashback = 6 <= t < 17.88 or 34.76 <= t < 35.87
+    shots.append(dict(t0=t, t1=end, set='garden' if flashback else 'conservatory',
+                      graph=graph, cam=lens, sub='bc'))
+
+
+def diagram(t):
+    shot(t, 1.1, 4, graph=True)
+
+
+def cue(who, t, move, x, yaw, face, z=0, **opts):
+    track = ch[who]
+    if track:
+        track[-1]['t1'] = t
+    track.append(dict(t0=t, t1=end, move=move, at=[x,z], yaw=yaw,
+                      ground='stage', face=face, **opts))
+
+
+def touch(kind, start, stop, attack=.5, release=.5, reverse=False, **opts):
+    interactions.append(dict(type=kind, a=B if reverse else A, b=A if reverse else B,
+                             t0=start, t1=stop, **{'in':attack,'out':release}, **opts))
+
+
+def graph_block(t):
+    # Neutral off-camera blocking prevents crossing the stage between unrelated shots.
+    for who, x in [(A,-1.6),(B,1.6)]:
+        cue(who,t,'react',x,0,'thoughtful')
+
+
+def embrace(t, stop, happy):
+    cue(A,t,'gather',-.16,0,[[0,'warm'],[.6,'laugh']] if happy else 'thoughtful',z=-.265)
+    cue(B,t,'gather',0,0,[[0,'smile'],[.64,'shy']] if happy else 'worried')
+    touch('backHug',t,stop,.48,.44,waistSpan=.118)
+
+
+# Cold open. SEOL accelerates while BOMI trails a step behind.
+shot(0,1.14,2.45,-23,21)
+shot(.79,'seol:face',1.05,-30,11)
+shot(1.39,'bomi:face',1.12,-18,8)
+shot(1.94,1.04,1.64,8,-13,vertical=2.42,push=1.36)
+cue(A,0,'walk',-.31,-.26,[[0,'thoughtful'],[1.25,'worried']],stride=.195)
+cue(B,0,'walk',.31,-.12,'worried',stride=.15,look=A)
+touch('holdHands',-.62,2.27,.5,1.17,forward=.217,reach=.91)
+touch('reach',2.24,2.8,.28,.22,True,sideA='R')
+diagram(2.8)
+graph_block(2.8)
+
+# The crystal passes from BOMI's right palm to SEOL's left palm.
+shot(6,1.05,3.85,-12,21,vertical=4.5,push=.73)
+shot(6.78,'bomi:face',1.1,-42,12)
+shot(7.12,1.28,1.73,6,-9)
+cue(A,6,'walk',-.92,1.28,'curious',stride=.215,look=B)
+cue(B,6,'walk',.92,-1.28,[[0,'playful'],[.63,'laugh']],stride=.215,arms='offer',look=A)
+cue(A,7.12,'exchange',-.326,.58,'warm',receiver=True)
+cue(B,7.12,'exchange',.326,-.58,'smile')
+touch('eyeContact',7.12,7.95,.23,.2)
+diagram(7.95)
+graph_block(7.95)
+shot(8.86,1.05,3.4,30,-47,vertical=3.24,push=.79)
+shot(9.99,'seol:face',1.22,12,10)
+cue(A,8.86,'walk',-.335,0,[[0,'smile'],[.84,'laugh']],stride=.218,look=B)
+cue(B,8.86,'walk',.335,0,'playful',-.13,stride=.25,look=A)
+touch('holdHands',8.86,10.47,.35,.31,forward=.218,reach=.91)
+diagram(10.47)
+graph_block(10.47)
+
+# Coordinated open-arm turn into the shoulder embrace.
+shot(15.52,1.1,3.45,14,-34,vertical=3.65,push=.73)
+cue(A,15.52,'walk',-.95,1.18,'laugh',stride=.26,arms='welcome',look=B)
+cue(B,15.52,'walk',.95,-1.18,'smile',stride=.26,arms='welcome',look=A)
+shot(16.48,1.27,1.93,-66,15,vertical=1.68,push=.79)
+embrace(16.48,17.88,True)
+diagram(17.88)
+graph_block(17.88)
+
+# A second attempt to stay together. Hold the retreat in one travelling two-shot.
+shot(25.26,1.09,3.34,-26,21,vertical=3.97,push=.79)
+cue(A,25.26,'walk',-.48,-.17,'thoughtful',stride=.11)
+cue(B,25.26,'walk',.62,-.68,'worried',-.5,stride=.315,look=A)
+shot(26.09,1.28,1.79,-39,-22,vertical=1.68)
+embrace(26.09,27.25,False)
+shot(27.25,1.15,2.38,2,8,vertical=2.83,push=1.4)
+cue(A,27.25,'walk',-.29,-1.06,'thoughtful',stride=.285)
+cue(B,27.25,'plead',.29,-.73,'worried',look=A)
+diagram(28.36)
+graph_block(28.36)
+shot(30.27,'seol:face',1.55,-29,30,push=.76)
+cue(A,30.27,'walk',-.85,-.8,'worried',stride=.207,arms='farewell')
+cue(B,30.27,'plead',1.48,-.85,'thoughtful',look=A)
+
+# The last shared image cuts directly to the empty place beside BOMI.
+def alone(t):
+    cue(A,t,'react',-5,0,'soft')
+    cue(B,t,'keepsake',0,-.19,[[0,'soft'],[.58,'thoughtful'],[1.42,'worried'],[2.69,'shy']])
+
+shot(31.34,'bomi:1.31',1.73,-34,30)
+alone(31.34)
+diagram(32.49)
+graph_block(32.49)
+shot(34.76,1.37,1.38,-56,9,vertical=1.51)
+embrace(34.76,35.87,True)
+shot(35.87,'bomi:1.29',1.95,18,-42,vertical=2.05,push=.78)
+shot(37.39,'bomi:1.35',1.56,-21,8,vertical=1.72,push=.82)
+alone(35.87)
+
+night = dict(moods()[1], t=0, fade=.01, glow='#7974a0', glowAmt=.15, skyTop='#120f25',
+             skyHorizon='#3e345a', fog='#392837', rimA='#b5bbea', rimB='#ffa6b0', bloom=.24, particles=.14)
+day = dict(moods()[1], fogDensity=.05, fog='#ffd6c5',skyTop='#79b7eb',skyHorizon='#ffe1c0',bloom=.26)
+light = [night]+[dict(m,t=t,fade=.025) for t,m in [(5.8,day),(17.9,night),(34.65,day),(35.8,night)]]
+sb = dict(song=song,version=2,duration=end,world='memory',motion=dict(fix=True),
+          start={k:dict(pos=v[0]['at'],yaw=v[0]['yaw']) for k,v in ch.items()},
+          moods=light,shots=shots,choreo=ch,interactions=interactions,
+          singers={i:([A,B] if x=='d' else [A if x=='s' else B]) for i,x in enumerate('bsbdssbbdsbb')})
+for k in 'science gd inserts tags flashes fades rings letterbox holos orbs whips spectacle'.split():
+    sb[k]=[]
+(d/'storyboard.json').write_text(json.dumps(sb,indent=1))

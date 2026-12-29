@@ -40,21 +40,20 @@ export function stateAt(t) {
     return h;
   }
   ['A','B','X','Y','Cache','L'].forEach((id,i) => {
-    if (t >= [7.85,8.4,8.5,8.6,8.7,10.1][i]) h.allocate(i,id);
+    if (t >= [8.36,8.52,8.58,8.64,8.7,10.1][i]) h.allocate(i,id);
   });
-  links.forEach(([a,b],i) => { if (t >= 9.25 + i*.2) h.link(a,b); });
+  links.forEach(([a,b],i) => { if (t >= 10.48 + i*.118) h.link(a,b); });
   if (t >= 11.62) h.drop('Root','X');
   if (t >= 23.56) h.collect();
   if (t >= 29.25) h.allocate(2,'C');
   if (t >= 29.85) h.allocate(3,'D');
   if (t >= 34.22) h.collect();
   h.unneeded = t >= 31.3;
-  if (t >= 37.86) h.drop('Cache','L');
   const start = t >= 32.5 ? 32.5 : 12.44;
   const step = start > 30 ? .36 : .59;
   const progress = (t-start)/step;
   const visits = h.trace();
-  h.marked = t >= 37.86 ? [] : visits.slice(0, Math.max(0,Math.floor(progress))).map(e => e[1]);
+  h.marked = visits.slice(0, Math.max(0,Math.floor(progress))).map(e => e[1]);
   if (visits[Math.floor(progress)]) h.pulse = [...visits[Math.floor(progress)], progress%1];
   return h;
 }

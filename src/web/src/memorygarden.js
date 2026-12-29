@@ -67,32 +67,32 @@ export function garden(sw) {
       }
     }
   }
+  const props=new T.Group();sw.scene.add(props);
   const gem=add(jewel,rose,0,0,0);
   const band=add(new T.TorusGeometry(.055,.003,8,32),metal,0,0,0);
   const thread=add(rod,new T.MeshBasicMaterial({color:0xffca94,transparent:true}),0,0,0);
+  props.add(gem,band,thread);
   const up=V(0,1,0);
   return {post(t,{idols,camera}){
-    archive.visible=!!sw.sb.shots.find(s=>t>=s.t0&&t<s.t1)?.graph;
+    archive.visible=t>=31.34;
     const hand=(id,side)=>idols[id].b(side+'MiddleProximal').getWorldPosition(V());
-    const facing=t>=19.92&&t<21.52;
-    const a=hand('seol',facing?'right':'left'), b=hand('bomi',facing?'left':'right');
-    const solo=t>=31.34&&t<34.6||t>=36.26;
-    const give=t>=8.66&&t<10.36;
-    const origin=give?a.clone().lerp(b,ease(t,9.12,9.64)):b.clone();
-    origin.y+=.071;
-    const size=give?ease(t,8.66,9)*(1-ease(t,9.94,10.36)):
-      solo?1-ease(t,37.65,37.92):ease(t,6,6.43)*(1-ease(t,7.41,7.46));
+    const a=hand('seol','left'), b=hand('bomi','right');
+    const solo=t>=31.34 && t<32.49 || t>=35.87;
+    const give=t>=6 && t<7.95;
+    const origin=b.clone().lerp(a,give?ease(t,7.31,7.59):0);
+    origin.y+=.064;
+    const size=give?ease(t,6,6.23):solo?1:0;
     gem.visible=band.visible=size>0;
-    gem.position.copy(origin);gem.rotation.y=t*1.8;gem.scale.set(.047,.068,.047).multiplyScalar(size);
+    gem.position.copy(origin);gem.rotation.y=t*1.8;gem.scale.set(.043,.06,.043).multiplyScalar(size);
     band.position.copy(origin);band.rotation.set(.45,t,.6);band.scale.setScalar(size);
-    camera.updateMatrixWorld();
-    sw.memoryOrigin=origin.clone().project(camera);
-    const end=solo?origin.clone().add(V(-.8,.1,0)):a;
-    thread.visible=t<2.8||give||solo&&t<37.92||t>=19.92&&t<21.52;
-    thread.position.lerpVectors(b,end,.5);
-    thread.quaternion.setFromUnitVectors(up,end.clone().sub(b).normalize());
-    thread.scale.set(.005,b.distanceTo(end),.005);
-    thread.material.opacity=t<3?1-ease(t,2.42,2.8):1-ease(t,37.6,37.92);
-    moon.material.color.set(0xffe6fe).lerp(new T.Color(0xffd39e),ease(t,36,38.7));
+    const end=solo?new T.Vector3(-1.5,1.36,-2.7):a;
+    const start=solo?origin:b;
+    thread.visible=t<2.8 || solo;
+    thread.material.color.set(solo?0xff89ac:0xffdfae);
+    thread.position.lerpVectors(start,end,.5);
+    thread.quaternion.setFromUnitVectors(up,end.clone().sub(start).normalize());
+    thread.scale.set(.0035,start.distanceTo(end),.0035);
+    thread.material.opacity=solo?.86:1-ease(t,2.25,2.75);
+    moon.material.color.set(0xeae1ff);
   }};
 }

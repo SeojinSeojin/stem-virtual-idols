@@ -342,9 +342,14 @@ export const PRIMITIVES = {
       const palm = fb.clone().negate();
       for (const side of ['L', 'R']) {
         const sg = side === 'L' ? 1 : -1;
-        const P = C.clone().addScaledVector(lb, -sg * 0.025).addScaledVector(UP, side === 'R' ? 0.035 : 0).addScaledVector(fb, side === 'R' ? 0.012 : 0);
-        const f = lb.clone().multiplyScalar(-sg).addScaledVector(DOWN, 0.15).normalize();
-        placeHand(poses[s.a], A, side, P.clone().addScaledVector(f, -handLens(A, side).palm).addScaledVector(palm, -0.012), f, palm, w, HS_.cup);
+        // A wider clasp closes around the waist from outside the ribs. Keep
+        // the hands on their own sides and bring them together only at the front.
+        const span = s.waistSpan;
+        const P = C.clone().addScaledVector(lb, span ? sg * (span + .24*(1-w)) : -sg * 0.025).addScaledVector(UP, side === 'R' ? 0.035 : 0).addScaledVector(fb, side === 'R' ? 0.012 : 0);
+        const grip = span && side === 'R' ? palm.clone().addScaledVector(DOWN,.95).normalize() : palm;
+        if (span) P.addScaledVector(fb,.034).addScaledVector(UP,.038);
+        const f = lb.clone().multiplyScalar(-sg).addScaledVector(fb,span?.46:0).addScaledVector(DOWN, 0.15).normalize();
+        placeHand(poses[s.a], A, side, P.clone().addScaledVector(f, -handLens(A, side).palm).addScaledVector(palm, -0.012), f, grip, w, HS_.cup);
       }
       setPole(poses[s.a], A, 'L', axes(A).left.addScaledVector(DOWN, 0.5), w); setPole(poses[s.a], A, 'R', axes(A).left.negate().addScaledVector(DOWN, 0.5), w);
       addRot(poses[s.a], 'chest', [0.06, 0, 0], w);

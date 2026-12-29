@@ -445,3 +445,18 @@ Both native masters completed, decoded and matched remote copies by SHA-256.
 Verified timebase and BT.709 tags. Reviewed selected output frames and joins in
 both layouts. See docs/LET_ME_GO_DIRECTION.md for scope and limitations.
 The 30 s stream-copy review clip awaits audio playback review. No distribution.
+
+## LET ME GO v2 · director review only
+
+The owner rejected the first cut. Its archived source is at 98ea98d on
+production/garbage-collection-let-me-go. Work on production/let-me-go-v2
+is isolated. Do not produce 4K masters before explicit owner approval.
+The v2 timing and review procedure supersede the v1 ending and render
+instructions. Run scripts/let_me_go_review.sh check, then clips. Inspect
+A-memory, B-trace and C-farewell before running the previews target.
+
+V2 replaces the default idle/freeze blocking with walking, hand leading,
+a palm transfer, coordinated open-arm approach, a back embrace, a reach after
+separation, a look back and a solo phrase. The daylight orchard and moonlit
+corridor alternate. Full-frame inserts have independent portrait and
+landscape layouts. The last frame keeps the cache reference.

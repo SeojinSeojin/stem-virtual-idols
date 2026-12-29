@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {Heap,stateAt} from '../src/web/src/gcgraph.mjs';
-const h = stateAt(11);
+const h = stateAt(11.35);
 assert.throws(()=>h.allocate(1,'E'));
 assert.throws(()=>h.link('A','Z'));
 assert.deepEqual(h.collect(),[]);
@@ -14,6 +14,9 @@ assert.deepEqual(stateAt(30).slots.slice(2,4),['C','D']);
 assert.deepEqual(stateAt(35).slots,h.slots);
 assert.deepEqual(stateAt(35).marked,['A','Cache','B','L']);
 const end=stateAt(38);
+assert.equal(end.slots[5],'L');
+assert.deepEqual(end.collect(),[]);
+end.drop('Cache','L');
 assert.equal(end.slots[5],'L');
 assert.deepEqual(end.collect(),['L']);
 const g=new Heap();
@@ -31,7 +34,7 @@ console.log('PASS 1163 frames, directed traversal, cycle, reuse, retention and l
 assert.deepEqual(stateAt(2.9).trace(),[['Root','P'],['P','Q']]);
 assert.deepEqual(stateAt(3.9).slots.slice(0,2),['P','Q']);
 assert.ok(stateAt(4).slots.every(x=>x===null));
-assert.equal(stateAt(7.85).slots[0],'A');
+assert.equal(stateAt(8.36).slots[0],'A');
 assert.equal(stateAt(11.61).edges.length,7);
 assert.deepEqual(stateAt(11.62).edges.filter(([a])=>a==='X'||a==='Y'),[['X','Y'],['Y','X']]);
 assert.deepEqual(stateAt(12.6).pulse.slice(0,2),['Root','A']);
@@ -42,7 +45,13 @@ assert.deepEqual(stateAt(23.55).slots.slice(2,4),['X','Y']);
 assert.deepEqual(stateAt(23.56).slots.slice(2,4),[null,null]);
 assert.deepEqual(stateAt(33.8).pulse.slice(0,2),['Cache','L']);
 assert.ok(stateAt(34.3).unneeded && stateAt(34.3).marked.includes('L'));
-assert.ok(!stateAt(37.86).trace().some(([,v])=>v==='L'));
+assert.ok(stateAt(38.76).trace().some(([,v])=>v==='L'));
 assert.throws(()=>new Heap().allocate(0,'Root'));
-assert.throws(()=>stateAt(11).link('Root','Root'));
-console.log('PASS timed allocation, detach, traversal, sweep, retention and release');
+assert.throws(()=>stateAt(11.35).link('Root','Root'));
+console.log('PASS timed allocation, detach, traversal, sweep, retention and hypothetical release');
+for (let n=1035; n<=1162; n++) {
+  const h=stateAt(n/30);
+  assert.ok(h.unneeded && h.marked.includes('L'));
+  assert.deepEqual(h.trace().filter(e=>['Cache','L'].includes(e[1])),[['Root','Cache'],['Cache','L']]);
+}
+console.log('PASS unresolved ending stays marked through last frame');

@@ -487,7 +487,7 @@ export class Choreo {
     c.ph = c.b - Math.floor(c.b);
     let up = evalMove(s, c, this);
     const blendT = s.move === 'freeze' || s.move === 'stumble' ? 0.12 : 0.25;
-    if (i > 0 && c.lt < blendT) {
+    if (i > 0 && c.lt < blendT && s.move !== 'gather') {
       const p = this.segs[i - 1];
       const prev = evalMove(p, { ...c, seg: p, lt: t - p.t0, lb: c.b - this.beatF(p.t0) }, this);
       up = blendPose(prev, up, smooth(c.lt / blendT));
@@ -536,6 +536,16 @@ function evalMove(s, c, ch) {
 
 // arm overlays (seg.arms) for story props: replace only the hand targets/shapes, keep the move's body
 const ARMS = {
+  welcome: c => {
+    const u=smooth(c.lt/.65), f=.23+.48*u;
+    return {hl:[f,-.53+.56*u,.47],hr:[-f,-.53+.56*u,.47],hsL:HS.open,hsR:HS.open,
+      chest:[-.12*u,.26*Math.sin(c.lt*6),0],head:[-.08*u,0,.17*Math.sin(c.lt*5)]};
+  },
+  farewell: c => {
+    const u=smooth((c.lt-.18)/.77);
+    return {head:[.08,.55*u,-.09*u],neck:[0,.21*u,0],chest:[.04,.29*u,0],
+      spine:[.02,.15*u,0],hl:[.28,-.62,.38+.31*u],hsL:HS.soft};
+  },
   push: () => ({ hl: [0.2, 0.12, 0.72], hr: [-0.2, 0.12, 0.72], hsL: HS.open, hsR: HS.open }),
   book: (c) => ({ hl: [0.13, -0.32, 0.5 + 0.01 * Math.sin(c.t * 1.3)], hr: [-0.13, -0.32, 0.5], hsL: HS.soft, hsR: HS.soft }),
   hold: () => ({ hl: [0.1, -0.35, 0.45], hr: [-0.1, -0.35, 0.45], hsL: HS.soft, hsR: HS.soft }),
@@ -653,6 +663,37 @@ function env3(c, rise = 0.35, settle = 0.3) {
   return Math.min(sstep(0, rise, lt), 1 - sstep(d - settle, d, lt));
 }
 export const MOVES = {
+  // LET ME GO. The receiver follows the giver, then folds her arm back.
+  exchange: (c) => {
+    const r = c.seg.receiver, u = smooth((c.lt - (r ? .31 : .12)) / .45);
+    const f = r ? 1 - u : u;
+    const hand = [.12, -.34 + .21*f, .49 + .32*f], rest = [.24,-.61,.46];
+    return P({hl:r?hand:rest,hr:M(r?rest:hand),hsL:HS.soft,hsR:HS.soft,
+      hipX:(r?1:-1)*.035*f,head:[.13*f,0,.09*(1-u)],spine:[.095*f,0,0]});
+  },
+  gather: (c) => {
+    const k = Math.sin(Math.PI * Math.min(1,c.lt/(c.seg.t1-c.seg.t0)));
+    const d = c.seg.at[0] < 0 ? 1 : -1;
+    const open=d>0?[.63,-.33,.38]:[.23-.22*k,-.19-.24*k,.68-.20*k];
+    return P({hl:open,hr:M(open),hsL:HS.soft,hsR:HS.soft,
+      hipY:-.038*k,hipX:d*.018*k,chest:[.04*k,.13*d*k,0],
+      spine:[.03*k,0,-d*.06*k],head:[.05*k,d>0?-.51:-.35*k,-d*.13*k]});
+  },
+  plead: (c) => {
+    const k = Math.sin(Math.PI*smooth(c.lt/1.28));
+    return P({hl:[.07,-.28,.59],hr:[-.22,-.51+.52*k,.48+.41*k],hsR:HS.open,
+      hipX:-.05*k,hipY:-.05*k,chest:[.115*k,-.18*k,0],head:[.1-.2*k,-.16,.1]});
+  },
+  keepsake: (c) => {
+    // Reach for the shelf, stop, then bring the stone back to the heart.
+    const reach = smooth(c.lt/.91) - smooth((c.lt-1.05)/.86);
+    const close = smooth((c.lt-1.35)/.86), breath = Math.sin(c.lt*4);
+    return P({hr:[-.12+.28*close,-.28+.21*reach+.025*breath,.58+.33*reach-.16*close],
+      hl:[.36-.28*close,-.61+.24*close,.46+.09*close],hsR:HS.soft,hsL:HS.soft,
+      hipX:-.07*reach+.045*close,hipY:-.04*close,spine:[.12*reach+.065*close,.1*close,0],
+      chest:[-.05*breath,-.23*reach+.19*close,.06*close],
+      head:[.04+.19*close-.09*breath,-.3*reach,.13*close]});
+  },
   // thinking: fist to temple (or chin), head tilts, eyes look up; breathes while holding
   think: (c) => {
     const e = env3(c, 0.45, 0.35), chin = c.seg.chin;
