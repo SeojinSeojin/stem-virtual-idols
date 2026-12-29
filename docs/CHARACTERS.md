@@ -23,6 +23,11 @@ drops, Soft Romance for ballads or endings). In `songs/<id>/cast.json`, outfits 
 Changes must land on a shot cut; the renderer enforces it. Each key is listed under the member's `outfits` in
 `assets/cast.json`.
 
+**Basic practice outfit** (`basic`, all four members, owner 2026-12-28: "the most basic and normal ones, which show their dance well"):
+plain T-shirt (BOMI pink, SEOL aqua, HAEON blue, YUL yellow), long grey trousers, sneakers. Default for group motion capture, not promoted
+for songs. Built locally from restored assets with `.venv-mocap/bin/python tools/idolforge/fit_basic.py` (same result every time; not in a release).
+No trunk or leg skin is left under the clothes.
+
 **Get the files.** The models are not in Git (VRoid exports, Redistribution Prohibited). `scripts/restore_release.sh`
 restores them from the private release `wardrobe-v2-fix1-20261218` (`wardrobe-v2-collections-fix1-20261218.tar`, which replaces the
 first build in `wardrobe-v2-20261218`; sha256 in `scripts/release_manifest.tsv`). `scripts/checksums.sh verify` checks them.

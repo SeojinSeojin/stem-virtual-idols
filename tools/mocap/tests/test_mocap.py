@@ -4,7 +4,7 @@ from pathlib import Path
 import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from rig import Rig, ROOT
-from mathx import R, X, Y, Z, axis_rot, unit, smooth, seg_seg
+from mathx import R, X, Y, Z, axis_rot, unit, smooth, seg_seg, rotvec, tr
 import solve as S, repair as RP, validate as V, cli
 
 RIG = Rig(ROOT / 'assets/characters/yul/model.vrm')
@@ -360,6 +360,44 @@ class Group(unittest.TestCase):
         rs, nudge, first = G.solve_all(D, ['assets/characters/yul/model.vrm'] * 2, FPS, W, H, cam.f, pl, log=lambda *a: None)
         self.assertGreater(first, 0.05)
         self.assertLess(G.partner_depth(rs[0][1], rs[1][1])[0].max(), 0.03)
+
+    def test_hidden_arm_turns_with_the_body(self):
+        """one full turn; the left arm is invented (wild) while it is behind the body"""
+        n = 90
+        loc, hips = motion(n)
+        a = 2 * np.pi * np.clip((np.arange(n) - 30) / 30, 0, 1)
+        loc = dict(loc, hips=axis_rot(np.array([0.0, 1.0, 0.0]), a) @ loc['hips'])
+        d = landmarks(loc, hips)
+        good = {k: v.copy() for k, v in d.items() if isinstance(v, np.ndarray)}
+        rng = np.random.default_rng(3)
+        for q in ('world', 'img'):
+            d[q] = d[q].copy()
+        d['vis'] = d['vis'].copy()
+        h = slice(38, 54)
+        d['world'][h, 13] = d['world'][h, 11] + rng.normal(0, 0.25, (16, 3)); d['world'][h, 15] = d['world'][h, 13] + rng.normal(0, 0.25, (16, 3))
+        d['vis'][h][:, [13, 15]] = 0.05
+        d['vis'][38:54, 13] = d['vis'][38:54, 15] = 0.05
+        Q = np.stack([np.stack([good['world'][:, 27 + i, 0], -good['world'][:, 27 + i, 2]], 1) for i in (0, 1)], 1)
+        out = RP.repair(d, RIG, FPS, W, H, 1100.0, (Q, np.ones((n, 2))))[0]
+        w = np.degrees(np.linalg.norm(rotvec(tr(out['leftUpperArm'][:-1]) @ out['leftUpperArm'][1:]), axis=1)) * FPS
+        self.assertLess(w.max(), 1500, 'the hidden arm jerks')
+
+    def test_held_hands_stay_together(self):
+        import group as G
+        n = 60
+        G_, cam, D = self.scene([np.zeros((n, 2)) + [-0.42, 0], np.zeros((n, 2)) + [0.42, 0]])
+        pl = [G.foot_places(d, cam, 1.0, (0.0, 6.0)) for d in D]
+        mid = (D[0]['img'][:, 15] + D[1]['img'][:, 16]) / 2                    # dancer 0's left hand meets dancer 1's right hand
+        for d, j in ((D[0], 15), (D[1], 16)):
+            d['img'][:, j] = mid
+        hold = G.hand_contacts(D, pl, FPS)
+        self.assertEqual([(h[1], h[3]) for h in hold], [('right', 'left')])
+        hold = [(*h[:4], h[4]) for h in hold]
+        free, _, _ = G.solve_all(D, ['assets/characters/yul/model.vrm'] * 2, FPS, W, H, cam.f, pl, log=lambda *a: None)
+        rs, _, _ = G.solve_all(D, ['assets/characters/yul/model.vrm'] * 2, FPS, W, H, cam.f, pl, log=lambda *a: None, hold=hold)
+        gap = lambda r: float(np.median(np.linalg.norm(r[1][1]['rightHand'][0][0] - r[0][1]['leftHand'][0][0], axis=1)))
+        self.assertLess(gap(rs), 0.25)
+        self.assertLess(gap(rs), gap(free))
 
     def test_identities_survive_a_crossing(self):
         import cv2, people as Q

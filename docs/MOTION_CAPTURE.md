@@ -47,7 +47,7 @@ Check hands, shoulders, knees from the side, feet on the floor, and every time l
 - call `hideCoveredSkin(idol.vrm)` (`coveredSkin.js`) once per idol that plays clips;
 - blend or cut between authored moves and the clip (cut on a shot change is simplest), then run the Q1 coverage scan and the `QA:` line, which have never been run on clips.
 
-**When changing the code:** run `scripts/mocap.sh test` (33 tests), re-solve the known clips, compare the numbers with the table below, and inspect frames. After editing `src/web/studio/mocap.js` or `src/web/src/*.js`, rebuild with `cd src/web && node build_mocap.mjs` (`compare` renders with the built bundle).
+**When changing the code:** run `scripts/mocap.sh test` (35 tests), re-solve the known clips, compare the numbers with the table below, and inspect frames. After editing `src/web/studio/mocap.js` or `src/web/src/*.js`, rebuild with `cd src/web && node build_mocap.mjs` (`compare` renders with the built bundle).
 
 ## How it works
 | Step | File | Notes |
@@ -146,20 +146,25 @@ scripts/mocap.sh compare NAME x --h 540          # reference | same camera / rai
 | Identities | `people.py` | Outfit colours plus motion, run forwards and backwards; where the two disagree the frame stays undecided. Needs outfits that differ |
 | Pose | `people.py` | One crop per dancer; a body found in two crops counts once and goes to one dancer |
 | Floor | `group.py` | Camera height, pitch and focal length from everybody who stands straight; feet are placed by their floor position in the picture. One scale for the formation, assuming adults (1.27 m ankle to shoulder) |
-| Partners | `group.py` | Overlapping bodies are moved apart along the floor and solved again |
+| Hidden arms | `repair.py` `bridge_arms` | While elbow and wrist are both unseen the arm turns with the chest, from where it was last seen to where it is seen next. A plausible guess, not a measurement |
+| Partners | `group.py` | Overlapping bodies are moved apart mostly in depth (left and right were seen, depth was not; the hidden dancer goes behind) and solved again; the best round is kept |
+| Held hands | `group.py` `hand_contacts` | Two hands that stay together for 0.6 s in the picture and in space are joined instead of pushed apart. Tested on synthetic dancers only: nobody holds hands in `hylt4` |
+| Outfit | `--outfit basic` (default) | Plain T-shirt, trousers, sneakers, one shirt colour per member (owner 2026-12-28). Build once: `.venv-mocap/bin/python tools/idolforge/fit_basic.py` |
 | Gate | `limits.json` `group_gate` | New limits for the group, set on this one clip; every member must also pass the unchanged single-person gate |
 
 Result on `hylt4` (28 s, 4 dancers, "How You Like That" cover, 100.6 to 128.6 s):
 
 | Check | Value |
 |---|---|
-| Group checks | all pass: left-right order wrong 0 %, placement error 2.3 % of body height (95th percentile 6.9 %), partner overlap 17 cm -> 0.75 cm, 17 position swaps |
+| Group checks | all pass: left-right order wrong 0 %, placement error 2.1 % of body height (95th percentile 5.9 %), partner overlap 15 cm -> 0.5 cm, 17 position swaps |
 | Camera after stabilising | 0.8 % pan per second, 5.6 % zoom (removed: 14 % shift, 22 % zoom) |
-| Members | **all four fail**: arms hidden for 1.0 to 4.7 s, misread 5.6 to 11.9 %; BOMI also 6 pops around 3.1 s and one 3.6 cm self-overlap, SEOL 1 pop at 2.7 s |
+| Jerks and self-overlap | none left: 0 pops, deepest self-overlap 2.2 cm (limit 3) |
+| Q1 coverage scan | 0 of 839 frames in five views (`mocap_render.mjs --group ... --scan`); BOMI's old dress triggers it as a control |
+| Members | **all four still fail**: arms hidden for 1.0 to 4.7 s (limit 0.5), misread 3.2 to 13.1 % (limit 3) |
 
-So formation and timing are usable for review, but the clip may not be used in a video. Left: hidden arms (a guess at best from one camera), pops above, partner contact on purpose (holding hands) is pushed apart, Q1 scan not run, skirt review notes on BOMI and SEOL only spot-checked. Moving partners apart shifted somebody by up to 48 cm for a moment. Order and placement are measured against the same landmarks that drive the solve, not against independent truth.
+So the clip is for review and may not be used in a video. The two failures left come from the footage: one camera cannot show an arm behind a body. Misread frames are partly the price of the fixes: pushing hands out of the body moves visible arms (SEOL went from 5.6 to 9.5 %, HAEON improved from 6.3 to 3.2 %). Moving partners apart shifted somebody by up to 36 cm for a moment. Order and placement are measured against the same landmarks that drive the solve, not against independent truth.
 
-Clips, report, comparison and the reference video: private release `mocap-group-20261228` (`scripts/restore_release.sh --all`).
+Clips, report, comparison and the reference video: private release `mocap-group-20261228` (`scripts/restore_release.sh --all`; the `-v2` file is the current result).
 
 Videos looked at and not used: AIST Dance Video Database (needs an application form, and a commercial licence for products); `V7yCe_6BeZo` (zooms all the time); `UritfAeiraI` (many cuts). `sEZFvm7BZOk` (4K tripod, five dancers at 87 to 108 s) is the next test (not in the release).
 
@@ -195,6 +200,6 @@ Credit the author if a comparison video is ever published. A license on the vide
 On this machine the loaded NVIDIA kernel module (580.178.04) does not match the installed libraries (580.196). `scripts/gpu_env.sh` uses matching libraries from `.tools/nvidia/`; nothing on the system was changed. The permanent fix is a reboot by the machine's owner.
 
 ## Next
-- Phase 3, rest: arms hidden by partners, contacts that are meant (holding hands), a second and third group video.
+- Phase 3, rest: really recovering hidden arms (second camera or a learned motion prior), held hands on real footage, a second and third group video.
 - Phase 4: moving cameras. Clips with cuts, pans or zooms currently fail the gate; a background without texture (sea, sky) cannot be checked, see `checked_frames_pct`.
 - Artifacts 1 and 3 are limits of the landmark model and the reason to try GVHMR or GEM-X next, after checking their licenses.

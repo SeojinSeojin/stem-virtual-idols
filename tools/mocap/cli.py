@@ -160,6 +160,7 @@ def main():
     g.add_argument('--people', type=int, required=True)
     g.add_argument('--cast', required=True, help='members, left to right at the start')
     g.add_argument('--start', type=float, default=0.0)
+    g.add_argument('--outfit', default='basic', help='outfit of every member that has it; basic = T-shirt, trousers, sneakers')
     g.add_argument('--end', type=float, required=True)
     g.add_argument('--no-stabilise', action='store_true', help='the camera stands on a tripod')
     for k in ('license', 'url', 'author'):

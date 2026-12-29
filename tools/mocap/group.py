@@ -107,7 +107,54 @@ def flat(C):
     return [c for v in C.values() for c in v]
 
 
-def partner_depth(Ca, Cb):
+def hand_contacts(D, places, fps):
+    """hands of two dancers that stay together in the picture while both are clearly seen and stand at a similar depth:
+    [(a, side of a, b, side of b, mask)]. They are joined, not pushed apart."""
+    out = []
+    im = [np.nan_to_num(d['img'].astype(float))[..., :2] for d in D]
+    size = [np.maximum(20, np.linalg.norm((q[:, 11] + q[:, 12] - q[:, 23] - q[:, 24]) / 2, axis=1)) for q in im]
+    for a in range(len(D)):
+        for b in range(a):
+            za, zb = (places[k][0][..., 1].mean(1) for k in (a, b))
+            for i, sa in enumerate(RP.SIDES):
+                for j, sb in enumerate(RP.SIDES):
+                    seen = (np.nan_to_num(D[a]['vis'][:, 15 + i]) > 0.6) & (np.nan_to_num(D[b]['vis'][:, 15 + j]) > 0.6) & (np.abs(za - zb) < 0.6)
+                    gap = np.linalg.norm(im[a][:, 15 + i] - im[b][:, 15 + j], axis=1) / ((size[a] + size[b]) / 2)
+                    m = RP.hysteresis(seen & (gap < 0.28), seen & (gap < 0.4), fps, 0.6)      # shorter ones are hands that pass each other
+                    if m.any():
+                        out.append((a, sa, b, sb, m))
+    return out
+
+
+HOLD = 0.13             # metres between the wrists of two hands that hold each other
+
+
+def reach_goals(k, hold, caps, fps):
+    """where the wrists of dancer k go: half way to the partner's wrist, at most as far as a hand would reach"""
+    out = []
+    for a, sa, b, sb, m in hold:
+        if k not in (a, b):
+            continue
+        me, my, ot, os = (a, sa, b, sb) if k == a else (b, sb, a, sa)
+        P, Q = caps[me][my + 'Hand'][0][0], caps[ot][os + 'Hand'][0][0]
+        gap = np.linalg.norm(P - Q, axis=1)
+        w = RP.ramp(m, max(2, int(0.2 * fps))) * np.clip((0.7 - gap) / 0.2, 0, 1)
+        out.append((my, (P + Q) / 2 + unit(P - Q) * HOLD / 2, smooth(w, np.ones(len(w)), fps, 4).clip(0, 1)))
+    return out
+
+
+def partner_depth(Ca, Cb, hold=()):
+    """hold: [(side of a, side of b, mask)], arms that are allowed to touch in these frames"""
+    dp, dr = bodies_depth(Ca, Cb)
+    for sa, sb, m in hold:
+        m = RP.ramp(m, 4) > 0
+        cut = lambda C, s: {q: v for q, v in C.items() if q not in (s + 'Hand', s + 'LowerArm')}
+        x, y = bodies_depth(cut(Ca, sa), cut(Cb, sb))
+        dp, dr = np.where(m, x, dp), np.where(m[:, None], y, dr)
+    return dp, dr
+
+
+def bodies_depth(Ca, Cb):
     """deepest overlap of two bodies per frame, with the horizontal direction that separates them (pushes a)"""
     near = np.linalg.norm(Ca['torso'][0][0] - Cb['torso'][0][0], axis=1) < 2.0
     n = len(near)
@@ -120,48 +167,63 @@ def partner_depth(Ca, Cb):
 
 
 def _solve(job):
-    d, vrm, fps, W, H, f, Q, w, nudge = job
+    d, vrm, fps, W, H, f, Q, w, nudge, reach = job
     rig = Rig(ROOT / vrm)
-    r = RP.repair(d, rig, fps, W, H, f, (Q + nudge[:, None], w))
+    r = RP.repair(d, rig, fps, W, H, f, (Q + nudge[:, None], w), reach)
     Rw, P = rig.fk(r[0], r[1])
     return r, RP.capsules(rig, Rw, P)
 
 
-def solve_all(D, vrms, fps, W, H, f, places, log=print, rounds=8):
+def solve_all(D, vrms, fps, W, H, f, places, log=print, rounds=12, hold=None):
     """solve everybody, then move overlapping partners apart along the floor and solve again until nobody touches"""
     K, n = len(D), len(D[0]['time'])
     nudge = np.zeros((K, n, 2))
-    first = None
+    seen = [smooth(np.nan_to_num(d['vis'][:, 11:29]).mean(1), np.ones(n), fps, 1.5) for d in D]
+    zpos = [smooth(places[k][0][..., 1].mean(1), places[k][1].mean(1) + 0.02, fps, 1.5) for k in range(K)]
+    front = np.zeros((K, K, n))                      # +1 while a stands closer to the camera than b
+    for a in range(K):
+        for b in range(K):
+            front[a, b] = np.sign((seen[a] - seen[b]) / 0.15 + (zpos[a] - zpos[b]) / 0.15 + 1e-6 * (a - b))
+    first, best, hold = None, None, [] if hold is None else hold
+    goals = [[] for _ in range(K)]
     with ProcessPoolExecutor(min(K, PP.JOBS)) as ex:
         for it in range(rounds + 1):
-            rs = list(ex.map(_solve, [(D[k], vrms[k], fps, W, H, f, *places[k], nudge[k]) for k in range(K)]))
+            rs = list(ex.map(_solve, [(D[k], vrms[k], fps, W, H, f, *places[k], nudge[k], goals[k]) for k in range(K)]))
             worst, push = 0.0, np.zeros((K, n, 3))
             for a in range(K):
                 for b in range(a):
-                    dp, v = partner_depth(rs[a][1], rs[b][1])
+                    dp, v = partner_depth(rs[a][1], rs[b][1], [(h[1], h[3], h[4]) for h in hold if h[0] == a and h[2] == b])
                     worst = max(worst, dp.max())
-                    away = rs[a][0][1] - rs[b][0][1]
-                    v = np.where((np.linalg.norm(v[:, [0, 2]], axis=1) > 0.5)[:, None] & (np.sum(v * away, 1) > 0)[:, None], v, away) * [1, 0, 1]
+                    # apart mostly along the line of sight: left and right were seen, depth was not. Who is hidden stands behind.
+                    v = unit(np.where((np.linalg.norm(v[:, [0, 2]], axis=1) > 0.3)[:, None], v, rs[a][0][1] - rs[b][0][1]) * [1, 0, 1])
+                    side = rs[a][0][1][:, 0] - rs[b][0][1][:, 0]
+                    v = np.stack([np.abs(v[:, 0]) * np.sign(side) * 0.35, 0 * side, front[a, b] * np.maximum(np.abs(v[:, 2]), 0.6)], 1)
                     x = unit(v) * np.where(dp > 0.005, dp + 0.012, 0)[:, None]
                     push[a] += x / 2
                     push[b] -= x / 2
             first = worst if first is None else first
+            if best is None or worst < best[0] or (hold and it == 2):
+                best = (worst, rs, nudge.copy())
             log(f'partners: round {it}, deepest overlap {100 * worst:.1f} cm')
-            if worst < 0.01 or it == rounds:
+            if (worst < 0.01 and (it > 1 or not hold)) or it == rounds:
                 break
+            if it == 0:                          # close in the picture, but also in space?
+                near = lambda h: np.median(np.linalg.norm(rs[h[0]][1][h[1] + 'Hand'][0][0] - rs[h[2]][1][h[3] + 'Hand'][0][0], axis=1)[h[4]]) < 0.45
+                hold[:] = [h for h in hold if near(h)]
             for k in range(K):
+                goals[k] = reach_goals(k, hold, [r[1] for r in rs], fps)
                 nudge[k] += 1.5 * RP.envelope(push[k], fps, 0.3)[:, [0, 2]]
-    return rs, nudge, first
+    return best[1], best[2], first
 
 
 # ---------------------------------------------------------------- checks on the final clips
-def group_metrics(rs, D, cam, k_, mid, T, fps, idst):
+def group_metrics(rs, D, cam, k_, mid, T, fps, idst, hold=()):
     K, n = len(rs), len(D[0]['time'])
     m, worst = {}, np.zeros(n)
     pairs = {}
     for a in range(K):
         for b in range(a):
-            dp, _ = partner_depth(rs[a][1], rs[b][1])
+            dp, _ = partner_depth(rs[a][1], rs[b][1], [(h[1], h[3], h[4]) for h in hold if h[0] == a and h[2] == b])
             worst = np.maximum(worst, dp)
             if (dp > 0.015).any():
                 pairs[f'{b}-{a}'] = int((dp > 0.015).sum())
@@ -204,8 +266,11 @@ def run(a, code, to_clip):
         raise SystemExit(f'--cast needs {a.people} different members of {sorted(cast)}')
     vrms = []
     for c in ids:
-        o = cast[c].get('new_work_outfit')
+        o = a.outfit if a.outfit in cast[c]['outfits'] else cast[c].get('new_work_outfit')
         vrms.append(cast[c]['outfits'][o] if o else cast[c]['vrm'])
+    gone = [v for v in vrms if not (ROOT / v).exists()]
+    if gone:
+        raise SystemExit(f'missing {gone}: the basic outfits are built with .venv-mocap/bin/python tools/idolforge/fit_basic.py')
     d, f, boxes, stab, info = PP.prepare(a.video, ROOT / 'work' / 'mocap', a.start, a.end, not a.no_stabilise)
     W, H, fps = info['width'], info['height'], info['fps']
     T, idst, proto = PP.identify(f, boxes, a.people, fps, H)
@@ -225,8 +290,10 @@ def run(a, code, to_clip):
     pts = np.concatenate([q[w > 0.5] for q, w in raw])
     mid = (float(np.median(pts[:, 0])), float(-np.median(pts[:, 1])))
     places = [foot_places(q, cam, k_, mid) for q in D]
-    rs, nudge, first = solve_all(D, vrms, fps, W, H, cam.f, places)
-    gm = group_metrics(rs, D, cam, k_, mid, T, fps, idst)
+    hold = hand_contacts(D, places, fps)
+    rs, nudge, first = solve_all(D, vrms, fps, W, H, cam.f, places, hold=hold)
+    gm = group_metrics(rs, D, cam, k_, mid, T, fps, idst, hold)
+    gm['hand_contacts'] = [dict(hands=[f'{ids[a]}.{sa}', f'{ids[b]}.{sb}'], spans_s=[[round(x / fps, 2), round(y / fps, 2)] for x, y in RP.runs(m)]) for a, sa, b, sb, m in hold]
     gm['partner_overlap_before_cm'], gm['partner_push_max_cm'] = round(100 * float(first), 1), round(100 * float(np.linalg.norm(nudge, axis=2).max()), 1)
     fails = [f'{k}: {gm[k]} > {v}' for k, v in V.LIM['group_gate'].items() if gm[k] > v]
     camr = V.camera_report(D[0]['cam'], fps)

@@ -59,8 +59,9 @@ async function init(cfg) {
     if (p.members) { // several dancers on one floor (tools/mocap/group.py)
       const cast = [];
       for (const [i, m] of p.members.entries()) {
-        const idol = await loadIdol(m.vrm, { id: 'mocap' + i, seed: 11 + i, female: m.female });
+        const idol = await loadIdol(m.vrm, { id: 'mocap' + i, seed: 11 + i, female: m.female, debugShorts: !!cfg.debugShorts });
         hideCoveredSkin(idol.vrm);
+        if (cfg.debugShorts) idol.vrm.scene.traverse((o) => { if (o.isMesh && /Face|Eye|Hair/i.test(o.name + (Array.isArray(o.material) ? o.material[0] : o.material).name)) o.visible = false; }); // green eyes are not shorts
         sc.add(idol.root);
         cast.push({ idol, clip: await MotionClip.load(m.clip) });
       }
@@ -123,7 +124,15 @@ function frame(t, o = {}) {
   }
   return o.joints ? joints : null;
 }
+// Q1 coverage scan (init with debugShorts): pixels of the former underwear zone, painted pure green, per panel
+function greenCount() {
+  const { w, h } = S.cfg, gl = S.r.getContext(), W = w * S.panels.length, d = new Uint8Array(W * h * 4), n = S.panels.map(() => 0);
+  gl.readPixels(0, 0, W, h, gl.RGBA, gl.UNSIGNED_BYTE, d);
+  for (let i = 0; i < d.length; i += 4) if (d[i + 1] > 140 && d[i] < 90 && d[i + 2] < 90) n[Math.floor((i / 4 % W) / w)]++;
+  return n;
+}
 window.MOCAP = {
+  greenCount,
   init, frame, snapshot: () => S.r.domElement.toDataURL('image/jpeg', 0.92),
   qa: () => S.panels.flatMap((p) => p.cast || [p]).map((p) => ({ shoulderBehind: p.idol.qaShoulder || 0, maxElbowFlexDeg: Math.round((p.idol.qaFlexMax || 0) * 57.3), shorts: p.idol.shorts })),
 };

@@ -370,7 +370,35 @@ def rest_unseen(P, w, off, d, W, H, fps, stats):
     return P, w
 
 
-def build(d, rig, fps, W, H, f, stats):
+CALM_ARM = np.array([[0.22, -0.95, 0.12], [-0.12, -0.72, 0.68]])      # a relaxed left arm, chest frame: upper arm, forearm
+
+
+def bridge_arms(p, d, d1, s1, i, G, fps):
+    """An arm behind the own body or a partner is invented by the tracker, and bridging it in room coordinates drags it through a body that
+    spins meanwhile. While elbow and wrist are both unseen, the arm moves with the chest: from the pose it was last seen in to the pose it is
+    seen in next, through a relaxed arm when that takes long. Returns the directions and the number of bridged frames."""
+    v = np.nan_to_num(d['vis'][:, [L['el'][i], L['wr'][i]]])
+    ok = np.isfinite(d['world'][:, 0, 0])
+    hid = clean_mask((v.min(1) < 0.3) & (v.mean(1) < 0.45) | ~ok, max(2, int(0.1 * fps)), max(2, int(0.07 * fps)))
+    if not hid.any():
+        return d1, s1, 0
+    sg = np.array([1 if i == 0 else -1, 1, 1])
+    edge = np.zeros(p.n, bool)                        # the frames next to a gap are half invented already
+    for a, b in runs(hid):
+        edge[max(0, a - 2):b + 2] = True
+    w = np.clip((v.mean(1) - 0.3) / 0.4, 0, 1) * ok * ~edge
+    if w.max() < 0.3:
+        return d1, s1, 0
+    out = []
+    for k, x in enumerate((d1, s1)):
+        q = ap(tr(p.che), x)
+        q = np.where((w > 0)[:, None], q, CALM_ARM[k] * sg)
+        out.append(unit(smooth(q, w + 0.004, fps, 2.5)))
+    m = (ramp(edge, max(2, int(0.1 * fps))) * np.clip((0.8 - v.min(1)) / 0.3, 0, 1))[:, None]       # what was seen stays as it was seen
+    return unit(d1 + (ap(p.che, out[0]) - d1) * m), unit(s1 + (ap(p.che, out[1]) - s1) * m), int(edge.sum())
+
+
+def build(d, rig, fps, W, H, f, stats, bridge=False):
     n = len(d['time'])
     p = Pose(rig, n)
     P, w = landmarks(d, fps, stats)
@@ -419,6 +447,9 @@ def build(d, rig, fps, W, H, f, stats):
         a, b, c = P[:, L['sh'][i]], P[:, L['el'][i]], P[:, L['wr'][i]]
         d1, s1 = unit(b - a), unit(c - b)
         wa = np.minimum(w[:, L['el'][i]], w[:, L['wr'][i]])
+        if bridge:
+            d1, s1, m_ = bridge_arms(p, d, d1, s1, i, G, fps)
+            stats.setdefault('bridged_arm_frames', []).append(m_)
         p.psi[k], _ = S.limb_params(p.che, d1, s1, wa, rig.limb[s + 'Arm'], fps, 5, twist_range(k))
         set_limb_keep(p, k, d1, s1)
         k = s + 'Leg'
@@ -977,11 +1008,12 @@ def stand_at(p, fps, Q, w):
     p.hips[:, [0, 2]] = robust(x[:, None], some(w.max(1))[:, None], fps, 2.5, 0.06)[0][:, 0][:, [0, 2]]
 
 
-def repair(d, rig, fps, W, H, f, place=None):
-    """place: optional (floor position of each foot (T,2,2), weights (T,2)) in character metres; the body then stands there (group.py)"""
+def repair(d, rig, fps, W, H, f, place=None, reach=()):
+    """place: optional (floor position of each foot (T,2,2), weights (T,2)) in character metres; the body then stands there (group.py)
+    reach: [(side, target wrist path (T,3), weight (T,))], hands that hold a partner's hand"""
     stats = {}
     d, stats['swap_frames_fixed'] = fix_swaps(d)
-    p, conf = build(d, rig, fps, W, H, f, stats)
+    p, conf = build(d, rig, fps, W, H, f, stats, bridge=place is not None)
     resolve_legs(p, fps)
     if place is not None:
         stand_at(p, fps, *place)
@@ -1005,6 +1037,9 @@ def repair(d, rig, fps, W, H, f, place=None):
     polish(p, fps, c)
     if place is not None:
         stats['calmed_arm_frames'] = calm_arms(p, fps)
+    for s, goal, w in reach:
+        W_ = p.fk()[2][:, rig.idx[s + 'Hand']]
+        arm_ik(p, s, W_ + (goal - W_) * w[:, None])
     loc, Rw, P = p.fk()
     expr = expressions(d, fps, conf)
     return loc, p.hips, c, conf, expr, stats
