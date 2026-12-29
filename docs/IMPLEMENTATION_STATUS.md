@@ -460,3 +460,22 @@ a palm transfer, coordinated open-arm approach, a back embrace, a reach after
 separation, a look back and a solo phrase. The daylight orchard and moonlit
 corridor alternate. Full-frame inserts have independent portrait and
 landscape layouts. The last frame keeps the cache reference.
+
+Review evidence for render source 9ab8681, private tag let-me-go-v2-20261228
+
+- All three director cuts were sampled before rendering the full previews.
+  Reviewed full-duration contact sheets in both formats, dense opening,
+  transfer and hug sequences, and the mobile cycle replay at 360 × 640.
+  The clasp releases during a face cut. The approach cuts to the back hug.
+  BOMI draws the crystal back instead of completing a shelf placement.
+- Both previews contain 1,163 frames at 30 fps with 38.760 s audio.
+  All five files decoded and passed timing and waveform checks. Normal-speed
+  listening with picture was unavailable. Artistic acceptance remains open.
+- Graph tests passed, including the unresolved cache ending. Motion QA passed
+  with zero blockers, 88 warning ranges and 272 corrected ranges. Each full
+  render logged eight shoulder-behind counts during walking. Six occur in
+  BOMI's solo close-up with SEOL out of view. No obvious arm reversal was
+  visible in sampled footage. Recheck the release and wrist motion before
+  master production. The seven single-pixel coverage alerts across the two
+  scans showed no visible exposure on inspection.
+- No v2 master render or publication. V1 remains on its original release.
