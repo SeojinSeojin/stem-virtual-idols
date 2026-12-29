@@ -13,7 +13,7 @@ Never modify the original song audio. Never commit audio, model weights or rende
 Verification tools: `node scripts/render.mjs --frames ...` (stills), `--cam '{...}'` (inspection camera), `--motionDebug` (collision capsules), `--scan file --debugShorts` (coverage scan), the `QA:` line (shoulder/elbow counters) and `scripts/motion_qa.mjs` (frame-by-frame physical validity, no rendering).
 
 ## Motion capture from video
-To turn a dance video into avatar motion, use `scripts/mocap.sh` and read "Guide for agents" in `docs/MOTION_CAPTURE.md` first. Only clips that pass the gate (`solve` exits 0) may be used; never loosen `tools/mocap/limits.json` to make a clip pass. Clips are not connected to song storyboards yet.
+To turn a dance video into avatar motion, use `scripts/mocap.sh` and read "Guide for agents" in `docs/MOTION_CAPTURE.md` first. Only clips that pass the gate (`solve` exits 0) may be used; never loosen `tools/mocap/limits.json` to make a clip pass. A song uses a clip through a cue's `clip` field (docs/MOTION_CAPTURE.md, step 5); keep it in `songs/<song>/motion/`.
 SEOL's default costume (`model.vrm`) is retired for new work: set a v2 outfit in the song's `wardrobe` (owner 2026-12-27).
 
 ## External specialist skills

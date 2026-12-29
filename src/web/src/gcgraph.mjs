@@ -32,10 +32,14 @@ export class Heap {
 }
 export const links = [['Root','A'],['A','B'],['Root','X'],['X','Y'],['Y','X'],['Root','Cache'],['Cache','L']];
 // Collections the machine performs on screen: time and the slots it empties.
+// Object A grows out of the heap on '태어나는' and is allocated when it is complete.
+export const BIRTH = { from: 6.9, t: 7.86 };
 export const SWEEPS = [{ t: 4, ids: { 0: 'P', 1: 'Q' } }, { t: 23.56, ids: { 2: 'X', 3: 'Y' } }];
 // The cycle section first replays the moment Root lost X. Board and machine share this clock.
-export const isReplay = t => t >= 17.88 && t < 20.4;
-export const viewTime = t => isReplay(t) ? 11.22 + (t - 17.88) * .39 : t;
+// It is timed so the link breaks on '끊기면'.
+export const ROOT_CUT = 20.42;
+export const isReplay = t => t >= 17.88 && t < 21.3;
+export const viewTime = t => isReplay(t) ? 11.22 + (t - 17.88) * .4 / (ROOT_CUT - 17.88) + 1e-9 : t;
 export function stateAt(t) {
   const h = new Heap();
   if (t < 6) {
@@ -45,7 +49,7 @@ export function stateAt(t) {
     return h;
   }
   ['A','B','X','Y','Cache','L'].forEach((id,i) => {
-    if (t >= [8.36,8.52,8.58,8.64,8.7,10.1][i]) h.allocate(i,id);
+    if (t >= [BIRTH.t,8.52,8.58,8.64,8.7,10.1][i]) h.allocate(i,id);
   });
   links.forEach(([a,b],i) => { if (t >= 10.48 + i*.118) h.link(a,b); });
   if (t >= 11.62) h.drop('Root','X');

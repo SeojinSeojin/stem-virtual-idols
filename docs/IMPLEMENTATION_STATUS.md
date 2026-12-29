@@ -543,3 +543,20 @@ and format check. Stills of 00-nexttoken and 01-backpropagation match the
 previous code pixel for pixel. Reviewed by sampled frames, not by normal-speed
 playback with sound. Review files are in the
 private release `let-me-go-machine-20261229`.
+
+## LET ME GO 2.6 · the performers are the objects
+
+Owner directions 2026-12-29, previews approved for 4K and YouTube the same day. Story and cuts: `docs/LET_ME_GO_DIRECTION.md`.
+
+- `src/web/src/gcstage.js` (new): ROOT post, head markers, cords, pointers, draught, leak, the ropes around BOMI (a convex
+  hull of body and arms, so they sit on her like a taut rope), SEOL's broken cord. Shot flags `gc.tie`, `gc.wind`, `bind`, `fallen`, `hush`.
+- Storyboard options, all opt-in: `soleFit`, `insetFeet`, `insetLegs` (the painted safety shorts no longer poke through trousers),
+  `closeSkin` (no dark holes under lifted sleeves), `shadowTint`, cue `clip*`, cue `recline`.
+- `recline`: the pose is solved and checked standing, then the whole performer is laid on her back. Motion QA therefore does not
+  test floor contact in that pose; it was checked by eye.
+- Face channels `mthFrown` and `brwPlead` run the smile and the angry brow backwards. The models' own Sorrow shapes keep the
+  mouth corners up and read as a smile. Above about 0.6 `mthFrown` shows teeth.
+- Checks: motion QA 1,163 frames, 0 blockers, 97 warning ranges; graph tests pass; coverage scans in both formats leave only
+  SEOL's green irises, the visible shorts of `v2_street_b` and single pixels. 01-backpropagation stills are pixel-identical to the
+  previous code. One 00-nexttoken still differs by 57 pixels in some runs, also between two runs of the same code.
+- Reviewed by frames, not by normal-speed playback with sound.

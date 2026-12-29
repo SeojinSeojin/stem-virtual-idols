@@ -34,7 +34,8 @@ console.log('PASS 1163 frames, directed traversal, cycle, reuse, retention and l
 assert.deepEqual(stateAt(2.9).trace(),[['Root','P'],['P','Q']]);
 assert.deepEqual(stateAt(3.9).slots.slice(0,2),['P','Q']);
 assert.ok(stateAt(4).slots.every(x=>x===null));
-assert.equal(stateAt(8.36).slots[0],'A');
+assert.ok(stateAt(7.85).slots.every(x=>x===null));
+assert.equal(stateAt(7.86).slots[0],'A');
 assert.equal(stateAt(11.61).edges.length,7);
 assert.deepEqual(stateAt(11.62).edges.filter(([a])=>a==='X'||a==='Y'),[['X','Y'],['Y','X']]);
 assert.deepEqual(stateAt(12.6).pulse.slice(0,2),['Root','A']);

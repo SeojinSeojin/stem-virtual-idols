@@ -78,3 +78,24 @@ export function hideCoveredSkin(vrm) {
   }
   return hidden;
 }
+
+// Bare feet inside closed shoes poke through the leather in some outfits. Pull the foot skin in along its normals (rest
+// pose, once). Only for shoes that cover the foot; sandals must keep the skin where it is.
+export const FEET = ['leftFoot', 'rightFoot', 'leftToes', 'rightToes'], LEGS = ['hips', 'leftUpperLeg', 'rightUpperLeg'];
+export function insetSkin(vrm, bones = FEET, depth = 0.009) {
+  const feet = new Set(bones.map((b) => vrm.humanoid.getRawBoneNode(b)).filter(Boolean)), done = new Set();
+  let moved = 0;
+  vrm.scene.traverse((o) => {
+    if (!o.isSkinnedMesh || done.has(o.geometry.attributes.position)) return;
+    if (!/Body.*SKIN/i.test((Array.isArray(o.material) ? o.material[0] : o.material)?.name || '')) return;
+    const { position: p, normal: n, skinIndex: si, skinWeight: sw } = o.geometry.attributes; done.add(p);
+    for (const k of new Set(o.geometry.index.array)) {
+      let w = 0;
+      for (let c = 0; c < 4; c++) if (feet.has(o.skeleton.bones[si.getComponent(k, c)])) w += sw.getComponent(k, c);
+      if (w < 0.5) continue;
+      p.setXYZ(k, p.getX(k) - n.getX(k) * depth * w, p.getY(k) - n.getY(k) * depth * w, p.getZ(k) - n.getZ(k) * depth * w); moved++;
+    }
+    p.needsUpdate = true;
+  });
+  return moved;
+}

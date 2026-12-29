@@ -41,8 +41,10 @@ export class MotionSystem {
     this.record = false; this.frameNo = 0; this.state = {}; this.prev = null; this.lastT = null;
     this.timing = { frames: 0, ms: 0 };
   }
-  attach(idol) {
+  attach(idol, { soleFit = false } = {}) {
     calibrateProxies(idol); calibrateAnatomy(idol); calibrateSoles(idol);
+    // some outfits have shoe soles above the model's own floor (BOMI v2_academy_b: 4 cm): stand on the soles instead
+    const gap = Math.min(...Object.values(idol.soles).map((s) => s.minY)); if (soleFit && gap > 0.015 && gap < 0.1) idol.ankleH -= gap;
     updateProxies(idol); recordSelfBaseline(idol);
   }
   // partner spring colliders for every pair that interacts (hair/skirts slide over the partner, not through)
@@ -190,7 +192,8 @@ export class MotionSystem {
       idols[id].poseSkeleton(poses[id]); // final solve (QA counters count once)
       if (fix) { correctWrists(idols[id], LIMITS, !!this.ease); correctFingers(idols[id]); }
     }
-    for (const id of ids) idols[id].finish(poses[id], dt);
+    // captured clips (pose.clip, set by main.js) replace the authored pose; they are measured by the same checks below
+    for (const id of ids) { const c = poses[id].clip; if (c) { idols[id].applyMotion(c.sample, dt, c.place); poses[id].low = c.low; } else idols[id].finish(poses[id], dt); }
     for (const id of ids) updateProxies(idols[id]);
     const post = this.measureAll(t, idols, ids, contacts, { final: true, cut, poses, active });
     const k = (v) => [v.type, v.metric, (v.ids || []).join(), (v.regions || [v.joint]).join()].join('|');
