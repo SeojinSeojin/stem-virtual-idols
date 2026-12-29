@@ -497,3 +497,15 @@ Portrait scan was clear. Eight walking shoulder flags remain per full cut.
 Audio length 38.760 s, correlation 0.999818 in each preview. Normal-speed
 audiovisual review remains outstanding. The development mocap branch has
 no song playback integration, so both performers use authored motion.
+
+## LET ME GO 2.2 · relaxed arms
+
+The pier steps use a low outward arc with a timed return. BOMI offers the
+crystal and reaches after SEOL with her elbow below her shoulder. The
+flashback uses a quiet low gesture. The exchange and hug retain their
+contact poses after lowering those poses caused hand or forearm overlap.
+Frame measurements in v2-arms use the world Y of UpperArm minus LowerArm,
+in centimetres. At the closest point on the pier the distance rose from
+1.85 cm to 17.70 cm. Motion QA passed all 1,163 frames with 67 warnings,
+242 corrected ranges and no blockers. The original track and GC model
+are unchanged. The owner approval hold on 4K remains active.

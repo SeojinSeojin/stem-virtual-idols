@@ -41,6 +41,8 @@ def cue(who, t, move, x, yaw, face, z=0, **opts):
     track = ch[who]
     if track:
         track[-1]['t1'] = t
+    if move in ('plead','keepsake') or opts.get('arms') == 'welcome':
+        opts['relaxedElbows'] = True
     track.append(dict(t0=t, t1=end, move=move, at=[x,z], yaw=yaw,
                       ground='stage', face=face, **opts))
 
@@ -79,7 +81,7 @@ shot(6,1.05,3.85,-12,21,vertical=4.5,push=.73)
 shot(6.78,'bomi:face',1.1,-42,12)
 shot(7.12,1.28,1.73,6,-9)
 cue(A,6,'walk',-.92,1.28,'curious',stride=.215,look=B)
-cue(B,6,'walk',.92,-1.28,[[0,'playful'],[.63,'laugh']],stride=.215,arms='offer',look=A)
+cue(B,6,'walk',.92,-1.28,[[0,'playful'],[.63,'laugh']],stride=.215,arms='offer',relaxOffer=True,look=A)
 cue(A,7.12,'exchange',-.326,.58,'warm',receiver=True)
 cue(B,7.12,'exchange',.326,-.58,'smile')
 touch('eyeContact',7.12,7.95,.23,.2)
@@ -128,8 +130,8 @@ alone(31.34)
 diagram(32.49)
 graph_block(32.49)
 shot(34.76,1.45,1.49,-12,24,vertical=1.82)
-cue(A,34.76,'gather',-.35,1.02,[[0,'warm'],[.48,'laugh']])
-cue(B,34.76,'gather',.35,-1.02,[[0,'shy'],[.45,'smile']])
+cue(A,34.76,'gather',-.35,1.02,[[0,'warm'],[.48,'laugh']],relaxedElbows=True)
+cue(B,34.76,'gather',.35,-1.02,[[0,'shy'],[.45,'smile']],relaxedElbows=True)
 touch('eyeContact',34.76,35.87,.24,.16)
 shot(35.87,'bomi:1.29',1.95,18,-42,vertical=2.05,push=.78)
 shot(37.39,'bomi:1.35',1.56,-21,8,vertical=1.72,push=.82)

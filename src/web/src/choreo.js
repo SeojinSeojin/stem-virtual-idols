@@ -524,6 +524,13 @@ function evalMove(s, c, ch) {
   const base = R ? routinePose(R, s, c, ch) : (MOVES[s.move] || MOVES.idle)(c);
   if (s.expr) base.expr = { ...base.expr, ...s.expr };
   if (s.arms && ARMS[s.arms]) { const A = ARMS[s.arms](c); for (const k of Object.keys(A)) base[k] = A[k]; }
+  // Relaxed duet gestures. Guide the upper arm down while keeping the
+  // wrist free to offer the crystal or meet a partner's hand.
+  if (s.relaxedElbows) {
+    base.pl = [.29,-1,-.24];
+    base.pr = M(base.pl);
+  }
+  if (s.arms === 'offer' && s.relaxOffer) base.pr = [-.31,-.94,-.28];
   // named face (or face timeline [[t, name], ...]) -> face-rig channels + a small head tilt
   const f = faceAt(s.face || (!s.expr && DEFAULT_FACE[s.move]) || null, c.lt);
   if (f) {
@@ -537,8 +544,9 @@ function evalMove(s, c, ch) {
 // arm overlays (seg.arms) for story props: replace only the hand targets/shapes, keep the move's body
 const ARMS = {
   welcome: c => {
-    const u=smooth(c.lt/.65), f=.23+.48*u;
-    return {hl:[f,-.53+.56*u,.47],hr:[-f,-.53+.56*u,.47],hsL:HS.open,hsR:HS.open,
+    const u=Math.sin(Math.PI*smooth(c.lt/(c.seg.t1-c.seg.t0)));
+    const f=.21+.23*u;
+    return {hl:[f,-.72+.33*u,.31+.23*u],hr:[-f,-.72+.33*u,.31+.23*u],hsL:HS.open,hsR:HS.open,
       chest:[-.12*u,.26*Math.sin(c.lt*6),0],head:[-.08*u,0,.17*Math.sin(c.lt*5)]};
   },
   farewell: c => {
@@ -674,21 +682,22 @@ export const MOVES = {
   gather: (c) => {
     const k = Math.sin(Math.PI * Math.min(1,c.lt/(c.seg.t1-c.seg.t0)));
     const d = c.seg.at[0] < 0 ? 1 : -1;
-    const open=d>0?[.63,-.33,.38]:[.23-.22*k,-.19-.24*k,.68-.20*k];
+    const open=c.seg.relaxedElbows ? [.15,-.7+.19*k,.26+.13*k] :
+      d>0?[.63,-.33,.38]:[.23-.22*k,-.19-.24*k,.68-.20*k];
     return P({hl:open,hr:M(open),hsL:HS.soft,hsR:HS.soft,
       hipY:-.038*k,hipX:d*.018*k,chest:[.04*k,.13*d*k,0],
       spine:[.03*k,0,-d*.06*k],head:[.05*k,d>0?-.51:-.35*k,-d*.13*k]});
   },
   plead: (c) => {
     const k = Math.sin(Math.PI*smooth(c.lt/1.28));
-    return P({hl:[.07,-.28,.59],hr:[-.22,-.51+.52*k,.48+.41*k],hsR:HS.open,
+    return P({hl:[.07,-.28,.59],hr:[-.22,-.58+.34*k,.48+.34*k],hsR:HS.open,
       hipX:-.05*k,hipY:-.05*k,chest:[.115*k,-.18*k,0],head:[.1-.2*k,-.16,.1]});
   },
   keepsake: (c) => {
     // Reach for the shelf, stop, then bring the stone back to the heart.
     const reach = smooth(c.lt/.91) - smooth((c.lt-1.05)/.86);
     const close = smooth((c.lt-1.35)/.86), breath = Math.sin(c.lt*4);
-    return P({hr:[-.12+.28*close,-.28+.21*reach+.025*breath,.58+.33*reach-.16*close],
+    return P({hr:[-.12+.28*close,-.32+.12*reach+.025*breath,.58+.33*reach-.16*close],
       hl:[.36-.28*close,-.61+.24*close,.46+.09*close],hsR:HS.soft,hsL:HS.soft,
       hipX:-.07*reach+.045*close,hipY:-.04*close,spine:[.12*reach+.065*close,.1*close,0],
       chest:[-.05*breath,-.23*reach+.19*close,.06*close],

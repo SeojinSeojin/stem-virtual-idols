@@ -975,7 +975,8 @@
     "face": "laugh",
     "stride": 0.26,
     "arms": "welcome",
-    "look": "bomi"
+    "look": "bomi",
+    "relaxedElbows": true
    },
    {
     "t0": 16.48,
@@ -991,7 +992,8 @@
     "stride": 0.16,
     "endYaw": 1.2,
     "arms": "welcome",
-    "look": "bomi"
+    "look": "bomi",
+    "relaxedElbows": true
    },
    {
     "t0": 17.88,
@@ -1112,7 +1114,8 @@
       0.48,
       "laugh"
      ]
-    ]
+    ],
+    "relaxedElbows": true
    },
    {
     "t0": 35.87,
@@ -1176,6 +1179,7 @@
     ],
     "stride": 0.215,
     "arms": "offer",
+    "relaxOffer": true,
     "look": "seol"
    },
    {
@@ -1241,7 +1245,8 @@
     "face": "smile",
     "stride": 0.26,
     "arms": "welcome",
-    "look": "seol"
+    "look": "seol",
+    "relaxedElbows": true
    },
    {
     "t0": 16.48,
@@ -1257,7 +1262,8 @@
     "stride": 0.16,
     "endYaw": -1.2,
     "arms": "welcome",
-    "look": "seol"
+    "look": "seol",
+    "relaxedElbows": true
    },
    {
     "t0": 17.88,
@@ -1308,7 +1314,8 @@
     "yaw": -0.73,
     "ground": "stage",
     "face": "worried",
-    "look": "seol"
+    "look": "seol",
+    "relaxedElbows": true
    },
    {
     "t0": 28.36,
@@ -1333,7 +1340,8 @@
     "yaw": -0.85,
     "ground": "stage",
     "face": "thoughtful",
-    "look": "seol"
+    "look": "seol",
+    "relaxedElbows": true
    },
    {
     "t0": 31.34,
@@ -1362,7 +1370,8 @@
       2.69,
       "shy"
      ]
-    ]
+    ],
+    "relaxedElbows": true
    },
    {
     "t0": 32.49,
@@ -1395,7 +1404,8 @@
       0.45,
       "smile"
      ]
-    ]
+    ],
+    "relaxedElbows": true
    },
    {
     "t0": 35.87,
@@ -1424,7 +1434,8 @@
       2.69,
       "shy"
      ]
-    ]
+    ],
+    "relaxedElbows": true
    }
   ]
  },

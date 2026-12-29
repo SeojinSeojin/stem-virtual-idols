@@ -30,7 +30,7 @@ in LET_ME_GO_V1_DIRECTION.md. Approval of both new previews is required before 4
 | 6–8.86 | Approach, BOMI passes a crystal to SEOL, free slot takes A |
 | 8.86–12 | Walk together, build references, drop Root → X at 11.62 |
 | 12–15.52 | Trace from Root to A, Cache, B and L |
-| 15.52–17.88 | Mirrored approach and steps at sunset |
+| 15.52–17.88 | Mirrored approach with low, soft arm arcs at sunset |
 | 17.88–22.12 | Replay the earlier disconnect, return to the isolated cycle |
 | 22.12–25.26 | Sweep X and Y at 23.56 and hold both free slots |
 | 25.26–28.36 | Catch up, embrace and separate on the rooftop |
@@ -44,12 +44,12 @@ L is no longer needed but remains reachable.
 
 ## Restore and review
 
-Use the production/let-me-go-v2-scenery branch with the dependencies in REPRODUCIBILITY.md.
+Use the production/let-me-go-relaxed-arms branch with the dependencies in REPRODUCIBILITY.md.
 The original audio remains in the private let-me-go-20261228 release.
 For the review files alone, use an authenticated GitHub CLI in an empty directory.
 
 ```sh
-gh release download let-me-go-scenes-20261228 -R SeojinSeojin/stem-virtual-idols-artifacts
+gh release download let-me-go-arms-20261229 -R SeojinSeojin/stem-virtual-idols-artifacts
 sha256sum -c SHA256SUMS
 ```
 
@@ -60,7 +60,7 @@ all three director cuts before starting the two previews.
 scripts/restore_release.sh
 scripts/let_me_go_review.sh check
 scripts/let_me_go_review.sh clips
-# Inspect output/03-memoryleak/v2-scenes/{A-memory,B-trace,C-farewell}.mp4
+# Inspect output/03-memoryleak/v2-arms/{A-memory,B-trace,C-farewell}.mp4
 scripts/let_me_go_review.sh previews
 python3 scripts/check_let_me_go_v2.py
 ```
