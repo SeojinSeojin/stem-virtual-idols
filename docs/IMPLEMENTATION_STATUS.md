@@ -509,3 +509,9 @@ in centimetres. At the closest point on the pier the distance rose from
 1.85 cm to 17.70 cm. Motion QA passed all 1,163 frames with 67 warnings,
 242 corrected ranges and no blockers. The original track and GC model
 are unchanged. The owner approval hold on 4K remains active.
+
+Compared rendered sequences before and after the pier and reach edits,
+then sampled both complete previews. The two landscape single-pixel alerts
+showed no visible exposure. Portrait scan clear. Eight walking shoulder
+flags remain per full render. Audio verified by signal comparison, not
+normal-speed listening. Both full previews have 38.760 s of original audio.
