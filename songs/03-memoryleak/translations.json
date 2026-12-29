@@ -1,0 +1,76 @@
+{
+ "lines": [
+  {
+   "line_id": 0,
+   "korean": "Garbage collection, let me go",
+   "english": "Garbage collection, let me go",
+   "highlight_terms": []
+  },
+  {
+   "line_id": 1,
+   "korean": "쓰지 않는 메모리를 돌려줘",
+   "english": "Give back the memory we no longer use",
+   "highlight_terms": []
+  },
+  {
+   "line_id": 2,
+   "korean": "새 객체가 태어나는 곳은 heap",
+   "english": "New objects are born on the heap",
+   "highlight_terms": []
+  },
+  {
+   "line_id": 3,
+   "korean": "Reference로 이어지는 memory",
+   "english": "References link our memories",
+   "highlight_terms": []
+  },
+  {
+   "line_id": 4,
+   "korean": "Root에서 참조를 따라가 mark",
+   "english": "Follow references from the root and mark",
+   "highlight_terms": []
+  },
+  {
+   "line_id": 5,
+   "korean": "닿을 수 있는 객체는 살아남아",
+   "english": "Reachable objects stay alive",
+   "highlight_terms": []
+  },
+  {
+   "line_id": 6,
+   "korean": "서로를 가리켜도 root와 끊기면",
+   "english": "Even a cycle can lose its path from the root",
+   "highlight_terms": []
+  },
+  {
+   "line_id": 7,
+   "korean": "Unreachable, sweep으로 회수해",
+   "english": "Sweep the unreachable objects away",
+   "highlight_terms": []
+  },
+  {
+   "line_id": 8,
+   "korean": "Garbage collection, let me go",
+   "english": "Garbage collection, let me go",
+   "highlight_terms": []
+  },
+  {
+   "line_id": 9,
+   "korean": "직접 free 없이 공간을 돌려줘",
+   "english": "Give back space without an explicit free",
+   "highlight_terms": []
+  },
+  {
+   "line_id": 10,
+   "korean": "안 쓰는 객체도 참조가 남으면",
+   "english": "If a reference keeps an unused object alive",
+   "highlight_terms": []
+  },
+  {
+   "line_id": 11,
+   "korean": "Memory leak, 놓아주지 못한 너",
+   "english": "Memory leak, I still can’t let you go",
+   "highlight_terms": []
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "song": "03-memoryleak",
+ "mode": "female_duo",
+ "members": [
+  "seol",
+  "bomi"
+ ],
+ "center": "seol",
+ "parts": {
+  "default": "bomi"
+ },
+ "wardrobe": {
+  "default": {
+   "seol": "v2_soft_b",
+   "bomi": "v2_soft_a"
+  }
+ }
+}
