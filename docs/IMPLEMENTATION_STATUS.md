@@ -560,3 +560,17 @@ Owner directions 2026-12-29, previews approved for 4K and YouTube the same day. 
   SEOL's green irises, the visible shorts of `v2_street_b` and single pixels. 01-backpropagation stills are pixel-identical to the
   previous code. One 00-nexttoken still differs by 57 pixels in some runs, also between two runs of the same code.
 - Reviewed by frames, not by normal-speed playback with sound.
+
+### LET ME GO on YouTube (2026-12-29, branch `upload/let-me-go-20261229`)
+4K masters: private release `let-me-go-v2.6-20261229`, made by `scripts/let_me_go_release.sh`. All decode, and their sound matches the
+original song. Published with `publish-now`; the publisher confirmed public visibility, thumbnails and both caption tracks.
+Playback has not been reviewed.
+
+| Video ID | Song seconds | Link |
+|---|---|---|
+| `let-me-go-mv` | all, landscape | https://youtu.be/OjZNO_woPj8 |
+| `let-me-go-full` | all, vertical | https://youtu.be/GwrBUjE717s |
+| `let-me-go-reachable` | 6.00–17.90 | https://youtu.be/RvkNXqX-oPo |
+| `let-me-go-cycle` | 17.90–25.27 | https://youtu.be/_0u4m-2W72I |
+| `let-me-go-no-free` | 25.27–31.37 | https://youtu.be/6--c9rrrdSw |
+| `let-me-go-leak` | 31.37–38.77 | https://youtu.be/xjMEV9vzS2c |
