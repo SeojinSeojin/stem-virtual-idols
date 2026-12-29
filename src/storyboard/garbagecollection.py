@@ -46,7 +46,7 @@ cut(24.52,B,'face',.94,-22)
 cut(25.26,'group',1.18,2.28,19,-22)
 cut(26.65,'group',1.42,1.47,-6,12)
 archive(28.36)
-cut(30.18,A,'face',1.14,21,-11)
+cut(30.18,A,'face',1.14,-12,11)
 cut(31.34,B,1.32,1.61,-8)
 cut(32.48,B,1.27,2.36,0,0,True)
 cut(34.6,A,'face',.94,18)
@@ -55,34 +55,36 @@ cut(36.26,B,1.32,2.25,0,0,True)
 ch={A:[],B:[]}
 def act(t,a,b,x=.31,yaw=.4,walk=None,palm=None):
     for who,side,face in [(A,-1,a),(B,1,b)]:
+        shift={0:('soft','thoughtful'),6:('warm','playful'),15.3:('smile','relieved'),19.92:('worried','thoughtful'),25.26:('soft','worried'),31.34:('soft','worried'),36.26:('soft','thoughtful')}.get(t)
+        if shift: face=[[0,face],[1.05,shift[who==B]]]
         if ch[who]: ch[who][-1]['t1']=t
         s=dict(t0=t,t1=end,move='idle',ground='stage',face=face,at=[side*x,0],yaw=-side*yaw)
-        if walk:
-            s.pop('at')
-            s.update(move='goto',to=[side*walk,0],endYaw=-side*yaw,forceEnd=True)
-        if who==palm: s.update(move='freeze',pose='palm',side='L' if who==A else 'R')
+        if walk and (t<30 or who==A):
+            s.update(move='walk',stride=walk)
+        if who==palm: s.update(move='freeze',pose='cradle' if t in (15.3,34.6) else 'palm',side='L' if who==A else 'R')
         ch[who].append(s)
 act(0,'thoughtful','worried')
 act(2.8,'thoughtful','shy')
 act(6,'curious','smile',palm=B)
-act(8.66,'warm','smile',yaw=.08)
+act(8.66,'warm','smile',yaw=0,walk=.12)
 act(9.83,'smile','warm')
 act(12,'determined','soft',palm=A)
-act(15.3,'warm','shy',.215,.05)
+act(15.3,'warm','shy',.252,0,palm=B)
 act(17.88,'thoughtful','curious')
 act(19.92,'thoughtful','worried',.33,1.35)
 act(21.52,'thoughtful','worried')
-act(25.26,'worried','thoughtful',.216,0)
+act(25.26,'worried','thoughtful',.32,1.45)
 act(26.65,'soft','worried',.32,1.45)
 act(28.36,'thoughtful','worried')
-act(30.18,'relieved','worried',walk=1.13,yaw=.1)
+act(30.18,'relieved','worried',x=1.13,yaw=-.32,walk=.12)
 act(31.34,'soft','thoughtful',1.13,.1,palm=B)
-act(34.6,'smile','warm',.22,0)
+act(34.6,'smile','warm',.252,0,palm=B)
 act(36.26,'soft','worried',1.13,.1,palm=B)
 act(37.86,'soft','relieved',1.13,.1)
 inter=[]
 def contact(kind,start,stop,attack=.5,release=.5,reverse=False):
-    inter.append(dict(type=kind,a=B if reverse else A,b=A if reverse else B,t0=start,t1=stop,**{'in':attack,'out':release}))
+
+    inter.append(dict(type=kind,nearHands=False,a=B if reverse else A,b=A if reverse else B,t0=start,t1=stop,**{'in':attack,'out':release}))
 contact('holdHands',-.6,2.8,.5,1.6)
 contact('eyeContact',0,2.8)
 contact('reach',6.2,7.85)
@@ -91,11 +93,11 @@ contact('holdHands',8.66,11.6)
 contact('shoulderLean',15.3,17.88,.77,.55,True)
 contact('eyeContact',19.92,21.52)
 contact('holdHands',19.92,21.52)
-contact('sideHug',25.26,26.65,.58,.48)
+contact('holdHands',25.26,26.65,.58,.48)
 contact('eyeContact',26.65,28.36)
 contact('fingertipTouch',26.65,28.36)
 contact('shoulderLean',34.6,36.26,.55,.5,True)
-night=dict(moods()[1],t=0,fade=.01,skyTop='#241831',skyHorizon='#725371',fog='#493551',
+night=dict(moods()[1],t=0,fade=.01,glow='#9986c9',glowAmt=.21,skyTop='#241831',skyHorizon='#725371',fog='#493551',
            rimA='#a9b8ca',rimB='#e4b5af',bloom=.27,particles=.23)
 sb=dict(song=song,version=1,duration=end,world='memory',motion=dict(fix=True),
         start={k:dict(pos=v[0]['at'],yaw=v[0]['yaw']) for k,v in ch.items()},

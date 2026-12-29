@@ -29,8 +29,8 @@
    "name": "garden",
    "skyTop": "#241831",
    "skyHorizon": "#725371",
-   "glow": "#ffb070",
-   "glowAmt": 0.5,
+   "glow": "#9986c9",
+   "glowAmt": 0.21,
    "fog": "#493551",
    "fogDensity": 0.011,
    "key": 2.9,
@@ -668,13 +668,13 @@
    "graph": false,
    "cam": {
     "target": "seol:face",
-    "az": 21,
+    "az": -12,
     "el": 5,
     "dist": 1.14,
     "fov": 32,
     "shake": 0.08,
     "to": {
-     "az": 10,
+     "az": -1,
      "dist": 1.0715999999999999
     },
     "rel": false,
@@ -867,7 +867,16 @@
     "t1": 2.8,
     "move": "idle",
     "ground": "stage",
-    "face": "thoughtful",
+    "face": [
+     [
+      0,
+      "thoughtful"
+     ],
+     [
+      1.05,
+      "soft"
+     ]
+    ],
     "at": [
      -0.31,
      0
@@ -891,7 +900,16 @@
     "t1": 8.66,
     "move": "idle",
     "ground": "stage",
-    "face": "curious",
+    "face": [
+     [
+      0,
+      "curious"
+     ],
+     [
+      1.05,
+      "warm"
+     ]
+    ],
     "at": [
      -0.31,
      0
@@ -901,14 +919,15 @@
    {
     "t0": 8.66,
     "t1": 9.83,
-    "move": "idle",
+    "move": "walk",
     "ground": "stage",
     "face": "warm",
     "at": [
      -0.31,
      0
     ],
-    "yaw": 0.08
+    "yaw": 0,
+    "stride": 0.12
    },
    {
     "t0": 9.83,
@@ -941,12 +960,21 @@
     "t1": 17.88,
     "move": "idle",
     "ground": "stage",
-    "face": "warm",
+    "face": [
+     [
+      0,
+      "warm"
+     ],
+     [
+      1.05,
+      "smile"
+     ]
+    ],
     "at": [
-     -0.215,
+     -0.252,
      0
     ],
-    "yaw": 0.05
+    "yaw": 0
    },
    {
     "t0": 17.88,
@@ -965,7 +993,16 @@
     "t1": 21.52,
     "move": "idle",
     "ground": "stage",
-    "face": "thoughtful",
+    "face": [
+     [
+      0,
+      "thoughtful"
+     ],
+     [
+      1.05,
+      "worried"
+     ]
+    ],
     "at": [
      -0.33,
      0
@@ -989,12 +1026,21 @@
     "t1": 26.65,
     "move": "idle",
     "ground": "stage",
-    "face": "worried",
+    "face": [
+     [
+      0,
+      "worried"
+     ],
+     [
+      1.05,
+      "soft"
+     ]
+    ],
     "at": [
-     -0.216,
+     -0.32,
      0
     ],
-    "yaw": 0
+    "yaw": 1.45
    },
    {
     "t0": 26.65,
@@ -1023,23 +1069,31 @@
    {
     "t0": 30.18,
     "t1": 31.34,
-    "move": "goto",
+    "move": "walk",
     "ground": "stage",
     "face": "relieved",
-    "yaw": 0.1,
-    "to": [
+    "at": [
      -1.13,
      0
     ],
-    "endYaw": 0.1,
-    "forceEnd": true
+    "yaw": -0.32,
+    "stride": 0.12
    },
    {
     "t0": 31.34,
     "t1": 34.6,
     "move": "idle",
     "ground": "stage",
-    "face": "soft",
+    "face": [
+     [
+      0,
+      "soft"
+     ],
+     [
+      1.05,
+      "soft"
+     ]
+    ],
     "at": [
      -1.13,
      0
@@ -1053,7 +1107,7 @@
     "ground": "stage",
     "face": "smile",
     "at": [
-     -0.22,
+     -0.252,
      0
     ],
     "yaw": 0
@@ -1063,7 +1117,16 @@
     "t1": 37.86,
     "move": "idle",
     "ground": "stage",
-    "face": "soft",
+    "face": [
+     [
+      0,
+      "soft"
+     ],
+     [
+      1.05,
+      "soft"
+     ]
+    ],
     "at": [
      -1.13,
      0
@@ -1089,7 +1152,16 @@
     "t1": 2.8,
     "move": "idle",
     "ground": "stage",
-    "face": "worried",
+    "face": [
+     [
+      0,
+      "worried"
+     ],
+     [
+      1.05,
+      "thoughtful"
+     ]
+    ],
     "at": [
      0.31,
      0
@@ -1113,7 +1185,16 @@
     "t1": 8.66,
     "move": "freeze",
     "ground": "stage",
-    "face": "smile",
+    "face": [
+     [
+      0,
+      "smile"
+     ],
+     [
+      1.05,
+      "playful"
+     ]
+    ],
     "at": [
      0.31,
      0
@@ -1125,14 +1206,15 @@
    {
     "t0": 8.66,
     "t1": 9.83,
-    "move": "idle",
+    "move": "walk",
     "ground": "stage",
     "face": "smile",
     "at": [
      0.31,
      0
     ],
-    "yaw": -0.08
+    "yaw": 0,
+    "stride": 0.12
    },
    {
     "t0": 9.83,
@@ -1161,14 +1243,25 @@
    {
     "t0": 15.3,
     "t1": 17.88,
-    "move": "idle",
+    "move": "freeze",
     "ground": "stage",
-    "face": "shy",
+    "face": [
+     [
+      0,
+      "shy"
+     ],
+     [
+      1.05,
+      "relieved"
+     ]
+    ],
     "at": [
-     0.215,
+     0.252,
      0
     ],
-    "yaw": -0.05
+    "yaw": 0,
+    "pose": "cradle",
+    "side": "R"
    },
    {
     "t0": 17.88,
@@ -1187,7 +1280,16 @@
     "t1": 21.52,
     "move": "idle",
     "ground": "stage",
-    "face": "worried",
+    "face": [
+     [
+      0,
+      "worried"
+     ],
+     [
+      1.05,
+      "thoughtful"
+     ]
+    ],
     "at": [
      0.33,
      0
@@ -1211,12 +1313,21 @@
     "t1": 26.65,
     "move": "idle",
     "ground": "stage",
-    "face": "thoughtful",
+    "face": [
+     [
+      0,
+      "thoughtful"
+     ],
+     [
+      1.05,
+      "worried"
+     ]
+    ],
     "at": [
-     0.216,
+     0.32,
      0
     ],
-    "yaw": 0
+    "yaw": -1.45
    },
    {
     "t0": 26.65,
@@ -1245,23 +1356,30 @@
    {
     "t0": 30.18,
     "t1": 31.34,
-    "move": "goto",
+    "move": "idle",
     "ground": "stage",
     "face": "worried",
-    "yaw": -0.1,
-    "to": [
+    "at": [
      1.13,
      0
     ],
-    "endYaw": -0.1,
-    "forceEnd": true
+    "yaw": 0.32
    },
    {
     "t0": 31.34,
     "t1": 34.6,
     "move": "freeze",
     "ground": "stage",
-    "face": "thoughtful",
+    "face": [
+     [
+      0,
+      "thoughtful"
+     ],
+     [
+      1.05,
+      "worried"
+     ]
+    ],
     "at": [
      1.13,
      0
@@ -1273,21 +1391,32 @@
    {
     "t0": 34.6,
     "t1": 36.26,
-    "move": "idle",
+    "move": "freeze",
     "ground": "stage",
     "face": "warm",
     "at": [
-     0.22,
+     0.252,
      0
     ],
-    "yaw": 0
+    "yaw": 0,
+    "pose": "cradle",
+    "side": "R"
    },
    {
     "t0": 36.26,
     "t1": 37.86,
     "move": "freeze",
     "ground": "stage",
-    "face": "worried",
+    "face": [
+     [
+      0,
+      "worried"
+     ],
+     [
+      1.05,
+      "thoughtful"
+     ]
+    ],
     "at": [
      1.13,
      0
@@ -1313,6 +1442,7 @@
  "interactions": [
   {
    "type": "holdHands",
+   "nearHands": false,
    "a": "seol",
    "b": "bomi",
    "t0": -0.6,
@@ -1322,6 +1452,7 @@
   },
   {
    "type": "eyeContact",
+   "nearHands": false,
    "a": "seol",
    "b": "bomi",
    "t0": 0,
@@ -1331,6 +1462,7 @@
   },
   {
    "type": "reach",
+   "nearHands": false,
    "a": "seol",
    "b": "bomi",
    "t0": 6.2,
@@ -1340,6 +1472,7 @@
   },
   {
    "type": "eyeContact",
+   "nearHands": false,
    "a": "seol",
    "b": "bomi",
    "t0": 6,
@@ -1349,6 +1482,7 @@
   },
   {
    "type": "holdHands",
+   "nearHands": false,
    "a": "seol",
    "b": "bomi",
    "t0": 8.66,
@@ -1358,6 +1492,7 @@
   },
   {
    "type": "shoulderLean",
+   "nearHands": false,
    "a": "bomi",
    "b": "seol",
    "t0": 15.3,
@@ -1367,6 +1502,7 @@
   },
   {
    "type": "eyeContact",
+   "nearHands": false,
    "a": "seol",
    "b": "bomi",
    "t0": 19.92,
@@ -1376,6 +1512,7 @@
   },
   {
    "type": "holdHands",
+   "nearHands": false,
    "a": "seol",
    "b": "bomi",
    "t0": 19.92,
@@ -1384,7 +1521,8 @@
    "out": 0.5
   },
   {
-   "type": "sideHug",
+   "type": "holdHands",
+   "nearHands": false,
    "a": "seol",
    "b": "bomi",
    "t0": 25.26,
@@ -1394,6 +1532,7 @@
   },
   {
    "type": "eyeContact",
+   "nearHands": false,
    "a": "seol",
    "b": "bomi",
    "t0": 26.65,
@@ -1403,6 +1542,7 @@
   },
   {
    "type": "fingertipTouch",
+   "nearHands": false,
    "a": "seol",
    "b": "bomi",
    "t0": 26.65,
@@ -1412,6 +1552,7 @@
   },
   {
    "type": "shoulderLean",
+   "nearHands": false,
    "a": "bomi",
    "b": "seol",
    "t0": 34.6,

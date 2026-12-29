@@ -883,6 +883,7 @@ export const MOVES = {
       return P({ spine: [-0.08 + br, 0, 0], chest: [-0.1, 0, 0], head: [-0.12, 0, 0], hipY: -0.07,
         hl: [0.62, -0.7, 0.22], hr: M([0.62, -0.7, 0.22]), pl: POLE.down, pr: M(POLE.down), hsL: HS.fist, hsR: HS.fist, expr: c.seg.expr || { happy: 0.4 } });
     }
+    if (kind === 'cradle') return P({ spine:[br,0,0], hl:[.29,-.54,.68], hr:[-.06,-.55,.67], pl:POLE.down, pr:M(POLE.down), hsL:HS.soft, hsR:HS.soft });
     if (kind === 'palm') { // open palm offered toward the partner (side 'L' mirrors)
       const L = c.seg.side === 'L';
       const fwdHand = [0.12, -0.02, 0.92], chest = [-0.28, -0.42, 0.45];

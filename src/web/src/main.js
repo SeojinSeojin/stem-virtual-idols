@@ -1,3 +1,4 @@
+import { drawMemory } from './hud_gc.js';
 // STEM POP renderer: deterministic, frame-addressed. Driven by scripts/render.mjs via window.STEM.
 import * as THREE from 'three';
 import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
@@ -612,6 +613,7 @@ function composite(t, info) {
   }
   const cue = cueAt(t);
   const place = (ins && ia > 0.3) ? (teach && !port ? 'br' : 'bc') : (shot.sub || 'bl');
+  if (!S.cfg.noHud && S.sb.world === 'memory') drawMemory(ctx,W,H,t,shot,S.songWorld.memoryOrigin);
   if (!S.cfg.noHud) drawSubtitle(ctx, W, H, cue, t, place, S.layout);
   // transitions: flash / fade at shot boundaries
   for (const tr of S.sb.flashes || []) {

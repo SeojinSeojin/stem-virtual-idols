@@ -407,3 +407,10 @@ Guide: `docs/STUDIO.md`. Media: private release `content-studio-20261228`. Every
 
 ## LET ME GO · 03-memoryleak
 SEOL and BOMI. Graph model and reverse-seek tests in scripts/test_gc.mjs. Visual review pending.
+
+LET ME GO production pass adds the conservatory, archive, graph overlay, crystal transfer,
+face timelines and two camera tracks. First contact run blocked on lean, hug and walk.
+Changed to a cradled arm position, face-to-face clasp and short walking steps.
+Motion QA now passes 1,163 samples with 52 warning ranges, including arm speed,
+wrist angles and contact residuals. Review still required. First still sheets inspected
+at 24 times per layout before the final lighting and lean adjustments.
