@@ -1390,5 +1390,191 @@
       "capitals"
     ],
     "made_for_kids": false
+  },
+  "studio-chat-001-one-line-fix": {
+    "title": "딱 한 줄 고쳤는데 홈페이지가 사라짐 | STEM POP 단톡방 #Shorts",
+    "description": "공연 하루 전, 보미가 고친 한 줄. = 하나와 === 의 차이는 생각보다 큽니다.\n\nAnimation • STEM POP (Three.js / VRM; VRoid Project sample bases)",
+    "language": "ko",
+    "category": "24",
+    "members": [],
+    "hashtags": [
+      "#개발자유머",
+      "#git",
+      "#코드리뷰",
+      "#자바스크립트",
+      "#STEMPOP",
+      "#Shorts"
+    ],
+    "keywords": [
+      "개발자 유머",
+      "git",
+      "코드 리뷰",
+      "자바스크립트",
+      "STEM POP"
+    ],
+    "made_for_kids": false
+  },
+  "studio-comedy-002-why-does-it-work": {
+    "title": "코드가 되는데 왜 되는지 모를 때 | 개발자 MBTI 상황극 #Shorts",
+    "description": "sleep(1)로 고친 코드는 고쳐진 게 아닙니다. 경쟁 상태를 다룬 짧은 상황극.\n\nAnimation • STEM POP (Three.js / VRM; VRoid Project sample bases)",
+    "language": "ko",
+    "category": "24",
+    "members": [],
+    "hashtags": [
+      "#개발자공감",
+      "#코딩",
+      "#경쟁상태",
+      "#ENTP",
+      "#INTJ",
+      "#STEMPOP",
+      "#Shorts"
+    ],
+    "keywords": [
+      "개발자 공감",
+      "코딩",
+      "경쟁 상태",
+      "ENTP",
+      "INTJ",
+      "STEM POP"
+    ],
+    "made_for_kids": false
+  },
+  "studio-mystery-001-missing-pudding": {
+    "title": "거짓말쟁이는 딱 한 명. 푸딩은 누가 먹었을까? | 추리 퀴즈 #Shorts",
+    "description": "세 사람의 증언, 거짓말은 하나. 서로를 부정하는 두 사람부터 찾아보세요.\n\nAnimation • STEM POP (Three.js / VRM; VRoid Project sample bases)",
+    "language": "ko",
+    "category": "27",
+    "members": [],
+    "hashtags": [
+      "#추리퀴즈",
+      "#논리퀴즈",
+      "#거짓말퀴즈",
+      "#웹툰",
+      "#STEMPOP",
+      "#Shorts"
+    ],
+    "keywords": [
+      "추리 퀴즈",
+      "논리 퀴즈",
+      "거짓말 퀴즈",
+      "웹툰",
+      "STEM POP"
+    ],
+    "made_for_kids": false
+  },
+  "studio-code-001-same-list": {
+    "title": "b를 바꿨는데 a도 바뀐다? | 파이썬 퀴즈 #Shorts",
+    "description": "b = a 는 복사일까요? 리스트와 문자열이 다르게 움직이는 이유.\n\nAnimation • STEM POP (Three.js / VRM; VRoid Project sample bases)",
+    "language": "ko",
+    "category": "27",
+    "members": [],
+    "hashtags": [
+      "#파이썬",
+      "#코딩퀴즈",
+      "#리스트",
+      "#프로그래밍기초",
+      "#STEMPOP",
+      "#Shorts"
+    ],
+    "keywords": [
+      "파이썬",
+      "코딩 퀴즈",
+      "리스트",
+      "프로그래밍 기초",
+      "STEM POP"
+    ],
+    "made_for_kids": false
+  },
+  "studio-science-001-rope-around-earth": {
+    "title": "지구를 감은 밧줄을 1m 늘리면 생기는 일 | 직관을 배신하는 수학 #Shorts",
+    "description": "4만 km 밧줄에 고작 1m. 그런데 고양이가 지나갈 틈이 생깁니다.\n\nAnimation • STEM POP (Three.js / VRM; VRoid Project sample bases)",
+    "language": "ko",
+    "category": "27",
+    "members": [],
+    "hashtags": [
+      "#수학퀴즈",
+      "#원의둘레",
+      "#직관",
+      "#과학상식",
+      "#STEMPOP",
+      "#Shorts"
+    ],
+    "keywords": [
+      "수학 퀴즈",
+      "원의 둘레",
+      "직관",
+      "과학 상식",
+      "STEM POP"
+    ],
+    "made_for_kids": false
+  },
+  "studio-observe-001-three-changes": {
+    "title": "15초 안에 다른 곳 3개 찾기 | 관찰력 퀴즈 #Shorts",
+    "description": "위아래 그림에서 다른 곳은 딱 세 군데. 색, 방향, 물건을 비교해 보세요.\n\nAnimation • STEM POP (Three.js / VRM; VRoid Project sample bases)",
+    "language": "ko",
+    "category": "27",
+    "members": [],
+    "hashtags": [
+      "#틀린그림찾기",
+      "#관찰력",
+      "#집중력",
+      "#퀴즈",
+      "#STEMPOP",
+      "#Shorts"
+    ],
+    "keywords": [
+      "틀린 그림 찾기",
+      "관찰력",
+      "집중력",
+      "퀴즈",
+      "STEM POP"
+    ],
+    "made_for_kids": false
+  },
+  "studio-versus-001-mental-arithmetic": {
+    "title": "설 vs 율, 암산은 누가 빠를까? | 아이돌 대 아이돌 #Shorts",
+    "description": "25 × 16을 3초 안에. 보면서 같이 풀어 보세요.\n\nMusic • PRISM by STEM POP (AI-generated music, made with Suno)\nAnimation • STEM POP (Three.js / VRM; VRoid Project sample bases)",
+    "language": "ko",
+    "category": "27",
+    "members": [],
+    "hashtags": [
+      "#암산",
+      "#수학퀴즈",
+      "#퀴즈대결",
+      "#버추얼아이돌",
+      "#STEMPOP",
+      "#Shorts"
+    ],
+    "keywords": [
+      "암산",
+      "수학 퀴즈",
+      "퀴즈 대결",
+      "버추얼 아이돌",
+      "STEM POP"
+    ],
+    "made_for_kids": false
+  },
+  "studio-balance-001-summer-or-winter": {
+    "title": "평생 여름 vs 평생 겨울, 모기도 영원하다면? | 밸런스 게임 #Shorts",
+    "description": "보미가 7초 만에 마음을 바꾼 이유.\n\nAnimation • STEM POP (Three.js / VRM; VRoid Project sample bases)",
+    "language": "ko",
+    "category": "24",
+    "members": [],
+    "hashtags": [
+      "#밸런스게임",
+      "#여름겨울",
+      "#선택",
+      "#버추얼아이돌",
+      "#STEMPOP",
+      "#Shorts"
+    ],
+    "keywords": [
+      "밸런스 게임",
+      "여름 겨울",
+      "선택",
+      "버추얼 아이돌",
+      "STEM POP"
+    ],
+    "made_for_kids": false
   }
 }

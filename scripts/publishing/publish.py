@@ -8,7 +8,7 @@ import sys
 import time
 from zoneinfo import ZoneInfo
 
-from media import ROOT, captions, discover, download, thumbnail, verify_video
+from media import ROOT, approved_captions, captions, discover, download, thumbnail, verify_video
 from youtube import APIError, Journal, YouTube
 
 CONFIG = ROOT / "config/publishing"
@@ -18,25 +18,30 @@ TRACKS = {"original": ("ko", "Original lyrics (Korean / English)"),
           "english": ("en", "English translation")}
 
 
+STUDIO_TRACKS = {"korean": ("ko", "한국어")}
+# Formats with their own text in metadata.json. They never enter the scheduled calendar.
+SHORT_FORMATS = {"quiz", "studio"}
+
+
 def load(name):
     return json.loads((CONFIG / name).read_text(encoding="utf-8"))
 
 
 def quiz_body(entry, metadata, marker):
-    """Quiz Shorts: Education category, one language, all words on screen and no speech."""
+    """Quiz and studio Shorts: one language, all words on screen and no speech."""
     description = metadata["description"] + "\n\n" + " ".join(metadata["hashtags"])
     tags = metadata["keywords"] + [marker]
     if (not 0 < len(metadata["title"]) <= 100 or len(description.encode()) > 5000
             or any(c in metadata["title"] + description for c in "<>") or sum(len(t) + 3 for t in tags) > 500):
         raise ValueError(f"Metadata length or characters are invalid for {entry['id']}")
     return {"snippet": {"title": metadata["title"], "description": description, "tags": tags,
-                        "categoryId": "27", "defaultLanguage": metadata["language"]},
+                        "categoryId": metadata.get("category", "27"), "defaultLanguage": metadata["language"]},
             "status": {"privacyStatus": "private", "containsSyntheticMedia": True,
                        "selfDeclaredMadeForKids": metadata["made_for_kids"]}}
 
 
 def video_body(entry, metadata, marker):
-    if entry.get("format") == "quiz":
+    if entry.get("format") in SHORT_FORMATS:
         return quiz_body(entry, metadata, marker)
     title = metadata["title"]
     description = (f"{metadata['description']}\n\nPerformers • {', '.join(metadata['members'])}\n"
@@ -182,7 +187,10 @@ def prepare(entry, metadata, work, cache):
     out.mkdir(parents=True, exist_ok=True)
     path = download(entry, cache)
     duration = verify_video(path, entry)
-    counts = "on screen" if entry.get("format") == "quiz" else captions(entry, duration, out)
+    if entry.get("format") == "studio":
+        counts = approved_captions(entry, duration, out)
+    else:
+        counts = "on screen" if entry.get("format") == "quiz" else captions(entry, duration, out)
     selected = thumbnail(path, entry, metadata, duration, out)
     body = video_body(entry, metadata, "stempop-sha256-" + entry["sha256"])
     (out / "metadata.json").write_text(json.dumps(body, ensure_ascii=False, indent=2) + "\n",
@@ -192,16 +200,16 @@ def prepare(entry, metadata, work, cache):
     return path, out, body
 
 
-def register_captions(yt, journal, record, out):
+def register_captions(yt, journal, record, out, tracks=TRACKS):
     video_id = record["youtube_video_id"]
-    pending = [field for field in TRACKS if record["subtitle_status"].get(field, {}).get("status") != "serving"]
+    pending = [field for field in tracks if record["subtitle_status"].get(field, {}).get("status") != "serving"]
     repaired = set()
     for attempt in range(12):
         if not pending:
             return
         existing = yt.caption_tracks(video_id)
         for field in pending[:]:
-            language, name = TRACKS[field]
+            language, name = tracks[field]
             saved = record["subtitle_status"].get(field, {})
             matches = [item for item in existing if item["id"] == saved.get("id") or
                        (item["snippet"]["name"] == name and item["snippet"]["language"] == language)]
@@ -358,7 +366,10 @@ def publish(entry, metadata, args, yt, journal, slot, pilot=False):
             record["upload_status"] = "processed"
             journal.save()
         if entry.get("format") != "quiz":  # no speech or lyrics to caption
-            register_captions(yt, journal, record, out)
+            if entry.get("format") == "studio":
+                register_captions(yt, journal, record, out, STUDIO_TRACKS)
+            else:
+                register_captions(yt, journal, record, out)
         if record["thumbnail_status"] != "set":
             yt.thumbnail(video_id, out / "thumbnail.jpg")
             record["thumbnail_status"] = "set"
@@ -378,17 +389,29 @@ def publish(entry, metadata, args, yt, journal, slot, pilot=False):
     print(f"{entry['id']} {record['upload_status']}. Video URL is in the private manifest.")
 
 
+def upload_private(entry, metadata, args, yt, journal):
+    """Upload one video for the owner to watch. Never changes visibility: the upload itself is private."""
+    record = journal.data["videos"].get(entry["sha256"])
+    if record and (record["upload_status"] in {"runner_scheduled", "scheduled", "public"} or record.get("publication_time")):
+        raise ValueError(f"{entry['id']} already has a publication slot or is public")
+    publish(entry, metadata, args, yt, journal, slot=None)
+    status = yt.video(journal.data["videos"][entry["sha256"]]["youtube_video_id"])["status"]
+    if status["privacyStatus"] != "private" or status.get("publishAt"):
+        raise ValueError("Expected a private video without a publication time; check YouTube Studio")
+    print(f"{entry['id']} is on YouTube and private")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=("dry-run", "private-pilot", "publish-now", "scheduled", "check-auth", "resume-pilot"))
-    parser.add_argument("--only", help="Select one video ID for dry-run or publish-now")
+    parser.add_argument("mode", choices=("dry-run", "private-pilot", "publish-now", "upload-private", "scheduled", "check-auth", "resume-pilot"))
+    parser.add_argument("--only", help="Select one video ID for dry-run, publish-now or upload-private")
     parser.add_argument("--work", type=Path, default=ROOT / "work/youtube/prepared")
     parser.add_argument("--cache", type=Path, default=ROOT / "work/youtube/cache")
     args = parser.parse_args()
-    if args.only and args.mode not in {"dry-run", "publish-now"}:
-        parser.error("--only requires dry-run or publish-now")
-    if args.mode == "publish-now" and not args.only:
-        parser.error("publish-now requires --only")
+    if args.only and args.mode not in {"dry-run", "publish-now", "upload-private"}:
+        parser.error("--only requires dry-run, publish-now or upload-private")
+    if args.mode in {"publish-now", "upload-private"} and not args.only:
+        parser.error(f"{args.mode} requires --only")
     if args.mode == "scheduled" and (not load("releases.json")["publication_enabled"]
                                      or os.getenv("PUBLISH_ENABLED") != "true"):
         print("Automatic publishing is disabled")
@@ -409,10 +432,10 @@ def main():
     config = load("releases.json")
     metadata = load("metadata.json")
     approved = config["approved"]
-    if args.mode != "dry-run" and any(entry.get("needs_owner_ok") for entry in approved if entry["id"] == args.only):
+    if args.mode not in {"dry-run", "upload-private"} and any(entry.get("needs_owner_ok") for entry in approved if entry["id"] == args.only):
         raise ValueError(f"{args.only} still needs the owner's approval (docs/QUIZ_UPLOAD_GUIDE.md)")
     if args.mode == "scheduled":
-        approved = [entry for entry in approved if entry.get("format") != "quiz"]  # quizzes go out only by publish-now
+        approved = [entry for entry in approved if entry.get("format") not in SHORT_FORMATS]  # these go out only by publish-now
     if args.only:
         approved = [entry for entry in approved if entry["id"] == args.only]
     entries = discover(approved)
@@ -435,6 +458,9 @@ def main():
     journal.data["channel_id"] = yt.channel
     records = journal.data["videos"]
     pilot_sha = journal.data["pilot_sha256"]
+    if args.mode == "upload-private":
+        upload_private(entries[args.only], metadata[args.only], args, yt, journal)
+        return
     if args.mode == "publish-now":
         entry = entries[args.only]
         record = records.get(entry["sha256"])

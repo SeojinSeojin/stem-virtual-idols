@@ -7,7 +7,7 @@ import unittest
 from unittest.mock import Mock, patch
 
 from publish import (TRACKS, calendar_slot, configure_publication, load, publish,
-                     publish_due_reissue, register_captions, release_slot, reschedule_launch)
+                     publish_due_reissue, register_captions, release_slot, reschedule_launch, upload_private)
 from youtube import APIError, YouTube
 
 from publish import sync_existing_metadata, METADATA_REVISION, video_body
@@ -42,6 +42,31 @@ class PublishingTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "checkpoint"):
                 yt.upload(path, {"snippet": {}}, Mock(side_effect=ValueError("checkpoint")))
         self.assertEqual([call.args[0] for call in yt.request.call_args_list], ["POST"])
+
+    def test_private_upload_never_changes_visibility(self):
+        record = {"youtube_video_id": "v", "upload_status": "ready", "publication_time": None}
+        entry = {"id": "studio-x", "sha256": "s", "frames": [[1, "left", 4]]}
+        journal = Mock(data={"videos": {"s": record}})
+        yt = Mock()
+        yt.video.return_value = {"status": {"privacyStatus": "private"}}
+        upload_private(entry, {}, SimpleNamespace(work=Path("."), cache=Path(".")), yt, journal)
+        yt.call.assert_not_called()
+        self.assertIsNone(record["publication_time"])
+        yt.video.return_value = {"status": {"privacyStatus": "public"}}
+        with self.assertRaisesRegex(ValueError, "private"):
+            upload_private(entry, {}, SimpleNamespace(work=Path("."), cache=Path(".")), yt, journal)
+        record["upload_status"] = "public"
+        with self.assertRaisesRegex(ValueError, "already"):
+            upload_private(entry, {}, None, yt, journal)
+
+    def test_studio_entries_wait_for_the_owner(self):
+        entries = [e for e in load("releases.json")["approved"] if e.get("format") == "studio"]
+        self.assertEqual(len(entries), 8)
+        for entry in entries:
+            self.assertTrue(entry["needs_owner_ok"])
+            body = video_body(entry, load("metadata.json")[entry["id"]], "marker")
+            self.assertEqual(body["status"]["privacyStatus"], "private")
+            self.assertEqual(body["snippet"]["defaultLanguage"], "ko")
 
     def test_thumbnail_retry_reuses_uploaded_id(self):
         entry = load("releases.json")["approved"][0]

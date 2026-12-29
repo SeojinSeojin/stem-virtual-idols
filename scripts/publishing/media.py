@@ -266,6 +266,30 @@ def decorate(image, label, accent, side):
     return image.convert("RGB")
 
 
+def approved_captions(entry, duration, out):
+    """Download the Korean caption file from the entry's release and check its times."""
+    spec = entry["caption_asset"]
+    with tempfile.TemporaryDirectory() as staging:
+        gh("release", "download", entry["release"], "-R", ARTIFACT_REPO,
+           "--pattern", spec["name"], "--dir", staging)
+        candidate = Path(staging) / spec["name"]
+        if digest(candidate) != spec["sha256"]:
+            raise ValueError(f"SHA-256 mismatch for {spec['name']}")
+        text = candidate.read_text(encoding="utf-8")
+    previous = 0
+    blocks = text.strip().split("\n\n")
+    for block in blocks:
+        lines = block.split("\n")
+        if len(lines) < 3 or "-->" not in lines[1]:
+            raise ValueError(f"Malformed caption block in {entry['id']}")
+        first, last = (srt_seconds(t) for t in lines[1].split("-->"))
+        if not previous - 1e-6 <= first < last <= duration + 0.12:
+            raise ValueError(f"Invalid caption at {lines[1]}")
+        previous = last
+    (out / "korean.srt").write_text(text, encoding="utf-8")
+    return {"korean": len(blocks)}
+
+
 def approved_thumbnail(entry, out):
     """Download the owner-approved designed thumbnail from the entry's release."""
     spec = entry["thumbnail_asset"]

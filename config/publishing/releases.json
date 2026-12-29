@@ -1431,6 +1431,278 @@
         "name": "speed-003-geography-en-thumb.jpg",
         "sha256": "44368af04c70406f4cc281af7d4cedfec8cd6cb0d414e80dfbd395e0ea9a21dc"
       }
+    },
+    {
+      "id": "studio-chat-001-one-line-fix",
+      "song": "content-studio",
+      "format": "studio",
+      "kind": "short",
+      "version": 1,
+      "release": "content-studio-20261228",
+      "asset": "chat-001-one-line-fix-4k.mp4",
+      "sha256": "d51ddda84a91ff2ca029e4321ea2f35834c4230088378f9bdb5a147ba954e82d",
+      "resolution": [
+        2160,
+        3840
+      ],
+      "window": [
+        0.0,
+        27.5
+      ],
+      "frames": [
+        [
+          12,
+          "left",
+          4
+        ]
+      ],
+      "thumbnail_asset": {
+        "name": "chat-001-one-line-fix-thumb.jpg",
+        "sha256": "5dc70457ea679d834048a27b9bcd477588fe92b47a3d846c2050748f0c405893"
+      },
+      "caption_asset": {
+        "name": "chat-001-one-line-fix.ko.srt",
+        "sha256": "bb0cc30837ad7dcc83045e9878aa92b3540197b45a8bb4948ca31185d031de6c"
+      },
+      "needs_owner_ok": true
+    },
+    {
+      "id": "studio-comedy-002-why-does-it-work",
+      "song": "content-studio",
+      "format": "studio",
+      "kind": "short",
+      "version": 1,
+      "release": "content-studio-20261228",
+      "asset": "comedy-002-why-does-it-work-4k.mp4",
+      "sha256": "55a2d907bf6e97dd18775fbe1dae37b78612d52cc489dcec673ecbca532a3c53",
+      "resolution": [
+        2160,
+        3840
+      ],
+      "window": [
+        0.0,
+        21.1
+      ],
+      "frames": [
+        [
+          5,
+          "left",
+          4
+        ]
+      ],
+      "thumbnail_asset": {
+        "name": "comedy-002-why-does-it-work-thumb.jpg",
+        "sha256": "3624d20c57285842c8c94a90dda790c6173c73e63ece688d7a58115f3033e914"
+      },
+      "caption_asset": {
+        "name": "comedy-002-why-does-it-work.ko.srt",
+        "sha256": "207c7dac1fa2880f91aa976c37441da69a08e4b321fbae818bd318e933841b7f"
+      },
+      "needs_owner_ok": true
+    },
+    {
+      "id": "studio-mystery-001-missing-pudding",
+      "song": "content-studio",
+      "format": "studio",
+      "kind": "short",
+      "version": 1,
+      "release": "content-studio-20261228",
+      "asset": "mystery-001-missing-pudding-4k.mp4",
+      "sha256": "4a9ec4e0330cd41c867579549a6a121adf801ab9298487adc184535fcb0687ac",
+      "resolution": [
+        2160,
+        3840
+      ],
+      "window": [
+        0.0,
+        35.933
+      ],
+      "frames": [
+        [
+          2,
+          "left",
+          4
+        ]
+      ],
+      "thumbnail_asset": {
+        "name": "mystery-001-missing-pudding-thumb.jpg",
+        "sha256": "bace0fe62e5ad6f1d397f7fd9184d4d80c3e888aa2168da6a2034b9aaa8cbb23"
+      },
+      "caption_asset": {
+        "name": "mystery-001-missing-pudding.ko.srt",
+        "sha256": "66d077dfb41e47b0ae19227a9b8e78ffc2f6b476535bac4e38f91bab9cf77844"
+      },
+      "needs_owner_ok": true
+    },
+    {
+      "id": "studio-code-001-same-list",
+      "song": "content-studio",
+      "format": "studio",
+      "kind": "short",
+      "version": 1,
+      "release": "content-studio-20261228",
+      "asset": "code-001-same-list-4k.mp4",
+      "sha256": "86c9e61c3da6aff5e7f3d882576572d141276d3d6ed282a43497bff179a142b4",
+      "resolution": [
+        2160,
+        3840
+      ],
+      "window": [
+        0.0,
+        25.667
+      ],
+      "frames": [
+        [
+          2,
+          "left",
+          4
+        ]
+      ],
+      "thumbnail_asset": {
+        "name": "code-001-same-list-thumb.jpg",
+        "sha256": "dd65dbd3e50a94b76231c1cfc70139fb208b093ad49b926a3760361c16b77d90"
+      },
+      "caption_asset": {
+        "name": "code-001-same-list.ko.srt",
+        "sha256": "cc3e57229d30facc3285b8bbb0a696578adc211be1f613247bcb57e598cfbcc8"
+      },
+      "needs_owner_ok": true
+    },
+    {
+      "id": "studio-science-001-rope-around-earth",
+      "song": "content-studio",
+      "format": "studio",
+      "kind": "short",
+      "version": 1,
+      "release": "content-studio-20261228",
+      "asset": "science-001-rope-around-earth-4k.mp4",
+      "sha256": "e38e3fc9fdccd8717d649a44bb929f735ed500c9f2c978bbd5efb9d3cf38f945",
+      "resolution": [
+        2160,
+        3840
+      ],
+      "window": [
+        0.0,
+        17.6
+      ],
+      "frames": [
+        [
+          2,
+          "left",
+          4
+        ]
+      ],
+      "thumbnail_asset": {
+        "name": "science-001-rope-around-earth-thumb.jpg",
+        "sha256": "f90ad272b6aaa9ee8bedfe51ad4e705295860021da7d4d3ceff86a00039af7c5"
+      },
+      "caption_asset": {
+        "name": "science-001-rope-around-earth.ko.srt",
+        "sha256": "ed58055d1e7f5edbcb9e16cca0a8f7a4fb599b9a2d3570967021b2701b5dc743"
+      },
+      "needs_owner_ok": true
+    },
+    {
+      "id": "studio-observe-001-three-changes",
+      "song": "content-studio",
+      "format": "studio",
+      "kind": "short",
+      "version": 1,
+      "release": "content-studio-20261228",
+      "asset": "observe-001-three-changes-4k.mp4",
+      "sha256": "02b323eee1e817ae93fc89bc2a710615e7c8d5f8e476a04e4356e790727b431d",
+      "resolution": [
+        2160,
+        3840
+      ],
+      "window": [
+        0.0,
+        17.5
+      ],
+      "frames": [
+        [
+          3,
+          "left",
+          4
+        ]
+      ],
+      "thumbnail_asset": {
+        "name": "observe-001-three-changes-thumb.jpg",
+        "sha256": "2e9ae13143326af21be648618195b4a897603a2f33c753ccaef31b24f921f4ac"
+      },
+      "caption_asset": {
+        "name": "observe-001-three-changes.ko.srt",
+        "sha256": "704733d80113c313b6d0dee0b715494c162525b5e42f6069eccdba5a7438d7b0"
+      },
+      "needs_owner_ok": true
+    },
+    {
+      "id": "studio-versus-001-mental-arithmetic",
+      "song": "content-studio",
+      "format": "studio",
+      "kind": "short",
+      "version": 1,
+      "release": "content-studio-20261228",
+      "asset": "versus-001-mental-arithmetic-4k.mp4",
+      "sha256": "845cecd3f5212d06b9028470fede464d87f9f9eb940cf275ffb32c18c850a60c",
+      "resolution": [
+        2160,
+        3840
+      ],
+      "window": [
+        0.0,
+        37.0
+      ],
+      "frames": [
+        [
+          2.8,
+          "left",
+          4
+        ]
+      ],
+      "thumbnail_asset": {
+        "name": "versus-001-mental-arithmetic-thumb.jpg",
+        "sha256": "808b144535c2e2a467f2ab9b987eee272890936612709d594c98f834393b8406"
+      },
+      "caption_asset": {
+        "name": "versus-001-mental-arithmetic.ko.srt",
+        "sha256": "809502db1fe04c2ac19ca94d8756598239651bcd24b3b9cac834e70bafc817da"
+      },
+      "needs_owner_ok": true
+    },
+    {
+      "id": "studio-balance-001-summer-or-winter",
+      "song": "content-studio",
+      "format": "studio",
+      "kind": "short",
+      "version": 1,
+      "release": "content-studio-20261228",
+      "asset": "balance-001-summer-or-winter-4k.mp4",
+      "sha256": "cbf609b8dd2e69b1abf9720c2f6e95d2b4f70bff12e890ac9eb12344df966597",
+      "resolution": [
+        2160,
+        3840
+      ],
+      "window": [
+        0.0,
+        17.967
+      ],
+      "frames": [
+        [
+          1.8,
+          "left",
+          4
+        ]
+      ],
+      "thumbnail_asset": {
+        "name": "balance-001-summer-or-winter-thumb.jpg",
+        "sha256": "548644a28447a1b146e7c4e1d9c5d2ff6a744883f57ad7e763ab91a1aa8023c8"
+      },
+      "caption_asset": {
+        "name": "balance-001-summer-or-winter.ko.srt",
+        "sha256": "cd0dbc7bd4d88c5361958441096c935fd103bd561ab5ccf88a30fd3e14e990db"
+      },
+      "needs_owner_ok": true
     }
   ],
   "launch_slots": {

@@ -12,6 +12,7 @@ on:
           - check-auth
           - private-pilot
           - publish-now
+          - upload-private
           - resume-pilot
           - scheduled
       video_id:
@@ -37,9 +38,9 @@ jobs:
   publish:
     if: >-
       github.event_name == 'workflow_dispatch' &&
-      github.ref == 'refs/heads/upload/quiz-20261227' &&
+      github.ref == 'refs/heads/upload/studio-pilots-20261228' &&
       (inputs.mode == 'check-auth' ||
-       ((inputs.mode == 'publish-now' || inputs.mode == 'dry-run') && (startsWith(inputs.video_id, 'quiz-') || startsWith(inputs.video_id, 'speed-'))))
+       ((inputs.mode == 'upload-private' || inputs.mode == 'dry-run') && startsWith(inputs.video_id, 'studio-')))
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
