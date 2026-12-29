@@ -440,3 +440,8 @@ Both muxed previews passed scripts/check_let_me_go.py --preview (38.760 s
 audio, 1,163 frames each). Production evidence lives in production-evidence.tar.gz
 in the private let-me-go-20261228 release. The earlier let-me-go-qa.tar.gz
 and let-me-go-source.tar.gz are pre-revision checkpoints.
+
+Both native masters completed, decoded and matched remote copies by SHA-256.
+Verified timebase and BT.709 tags. Reviewed selected output frames and joins in
+both layouts. See docs/LET_ME_GO_DIRECTION.md for scope and limitations.
+The 30 s stream-copy review clip awaits audio playback review. No distribution.

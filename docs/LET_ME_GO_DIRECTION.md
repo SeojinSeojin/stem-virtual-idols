@@ -84,3 +84,35 @@ complete chunks. The release stores each video-only chunk with its directory
 name followed by a hyphen and its original filename. Restore only into a
 matching render key. Joining uses stream copy. No upload to a publishing
 platform is part of this workflow.
+
+## Review record
+
+Rendered on an L40S using production source `4fae933a29794ffea9515a5cb54f5cff54d503ac`.
+The isolated worktree used the supplied character asset directory by symlink.
+Production used the default HQ profile at 30 fps and native 3840×2160 and
+2160×3840, x264 slow animation CRF 14, BT.709. Both 1,163-frame masters
+decoded with continuous frame timestamps. Both audio streams are 38.760 s.
+The last video frame ends at 38.766667 s due to the 30 fps grid. Mono
+source correlation at 16 kHz was 0.999881 for both AAC tracks.
+
+Codex inspected both previews at sampled intervals and stepped contact sequences,
+native eye crops, all three thumbnail candidates and master frames 14, 73, 205,
+284, 423, 494, 576, 719, 779, 868, 1006 and 1150 in both layouts. Frame pairs
+299/300, 599/600 and 899/900 showed continuous framing and graph state across
+the joins. Camera and contact samples are in the private release.
+
+### Owner review still needed
+
+- No normal-speed playback with sound or exhaustive human frame review. Check
+  vocal ownership and word timing, especially the merged Korean/English words.
+- The gate reports 42 warning ranges. They include wrist and forearm angles,
+  velocity on gesture transitions, clasp depth and lean accuracy. Capsule tests
+  do not measure exact finger-to-gem contact, dress folds or every hair strand.
+- The farewell uses fingertip contact instead of a back hug. The lean is a
+  temple rest. The three-quarter portraits and pair scenes use one shared
+  conservatory with modular archive shelves and lighting changes. The directed
+  graph uses explicit overlaid slots. Hand-to-slot placement is a projected
+  transition. The root pulse is timed to SEOL's gesture, without a physical
+  root switch. Dawn leaves L allocated and unreachable pending a later trace.
+- The main review versions are the two full-length previews. No separate
+  20–35 second cut has been reviewed with sound. No publishing authorization.
