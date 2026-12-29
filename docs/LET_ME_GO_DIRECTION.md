@@ -5,6 +5,17 @@ The final shot leaves BOMI alone and the retaining path intact. No additional
 collection or reunion occurs. The v1 direction and render notes are archived
 in LET_ME_GO_V1_DIRECTION.md. Approval of both new previews is required before 4K.
 
+## 2.3 revision (owner, 2026-12-29)
+
+- The garbage collector is a real machine that shares the stage with SEOL and
+  BOMI. It takes P and Q (4.00), scans the row while the board marks (12.44),
+  and draws in X and Y (23.56). At 32.49 it reads BOMI's crystal, finds the path
+  Root → Cache → L, and must leave it with her. It rolls away in the last shots.
+- The graph is a board beside or above the performers, never a full-screen insert.
+- The couple walks at a steady pace. No bounce, sway or nod on the beat.
+- Elbows stay beside the body. Gestures use the forearms.
+- These points override the full-frame graph shots listed below.
+
 ## Changes from v1
 
 - Replaced idle and freeze cues with walking, a moving clasp, an exchange,
@@ -30,7 +41,7 @@ in LET_ME_GO_V1_DIRECTION.md. Approval of both new previews is required before 4
 | 6–8.86 | Approach, BOMI passes a crystal to SEOL, free slot takes A |
 | 8.86–12 | Walk together, build references, drop Root → X at 11.62 |
 | 12–15.52 | Trace from Root to A, Cache, B and L |
-| 15.52–17.88 | Mirrored approach with low, soft arm arcs at sunset |
+| 15.52–17.88 | They walk up to each other at sunset with quiet, open hands, and stop |
 | 17.88–22.12 | Replay the earlier disconnect, return to the isolated cycle |
 | 22.12–25.26 | Sweep X and Y at 23.56 and hold both free slots |
 | 25.26–28.36 | Catch up, embrace and separate on the rooftop |
@@ -60,7 +71,7 @@ all three director cuts before starting the two previews.
 scripts/restore_release.sh
 scripts/let_me_go_review.sh check
 scripts/let_me_go_review.sh clips
-# Inspect output/03-memoryleak/v2-arms/{A-memory,B-trace,C-farewell}.mp4
+# Inspect output/03-memoryleak/v2-machine/{A-memory,B-trace,C-farewell}.mp4
 scripts/let_me_go_review.sh previews
 python3 scripts/check_let_me_go_v2.py
 ```

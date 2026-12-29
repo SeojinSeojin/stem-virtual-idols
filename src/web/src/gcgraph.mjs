@@ -31,6 +31,11 @@ export class Heap {
   }
 }
 export const links = [['Root','A'],['A','B'],['Root','X'],['X','Y'],['Y','X'],['Root','Cache'],['Cache','L']];
+// Collections the machine performs on screen: time and the slots it empties.
+export const SWEEPS = [{ t: 4, ids: { 0: 'P', 1: 'Q' } }, { t: 23.56, ids: { 2: 'X', 3: 'Y' } }];
+// The cycle section first replays the moment Root lost X. Board and machine share this clock.
+export const isReplay = t => t >= 17.88 && t < 20.4;
+export const viewTime = t => isReplay(t) ? 11.22 + (t - 17.88) * .39 : t;
 export function stateAt(t) {
   const h = new Heap();
   if (t < 6) {

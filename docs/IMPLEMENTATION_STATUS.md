@@ -515,3 +515,31 @@ then sampled both complete previews. The two landscape single-pixel alerts
 showed no visible exposure. Portrait scan clear. Eight walking shoulder
 flags remain per full render. Audio verified by signal comparison, not
 normal-speed listening. Both full previews have 38.760 s of original audio.
+
+## LET ME GO 2.3 · the collector on stage, continuous walking, no bounce
+
+Owner directions 2026-12-29: show a real garbage collector machine with the
+characters, fix the unnatural walk and the raised elbows, remove the bounce on
+the beat. Not yet approved by the owner. The 4K hold remains.
+
+- `src/web/src/gcmachine.js`: sweeper robot with scanner, brushes and glass
+  hopper, plus floor crystals. Driven by `gcgraph.stateAt` and `viewTime`, the
+  same source as the board. Shots opt in with a `gc` block. The full-screen
+  graph is now a board beside the performers (portrait: above them), so no
+  concept shot is without a character (Q8).
+- `stroll` move: constant root speed, footholds derived from the path, starts
+  mid-stride at a cut. The old `walk` stopped between beats. It is unchanged
+  for other songs.
+- `calm` on a cue removes the groove layer and raises the hips to a standing
+  height. Handover, reach, keepsake, approach and hug keep the elbows low.
+- `exactCuts` in the storyboard fixes a one-frame camera miss after a cut. The
+  camera aimed at the performers' positions from the previous shot.
+
+Checks: motion QA 1,163 frames, 0 blockers, 37 warning ranges (67 in 2.2), no
+angular-speed warnings. Shoulder-behind 0 (8 in 2.2), maximum elbow flexion
+115 degrees. Every-frame coverage scans in both formats found no shorts pixels.
+Graph tests and motion unit tests pass. All five review encodes pass the audio
+and format check. Stills of 00-nexttoken and 01-backpropagation match the
+previous code pixel for pixel. Reviewed by sampled frames, not by normal-speed
+playback with sound. Output is in `output/03-memoryleak/v2-machine` on this
+machine only; it is not in a release yet.

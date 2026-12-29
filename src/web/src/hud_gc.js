@@ -1,4 +1,4 @@
-import {stateAt} from './gcgraph.mjs';
+import {stateAt,viewTime,isReplay} from './gcgraph.mjs';
 import {FONT} from './hud.js';
 
 const ink='#170f24', paper='#fff5ed',gold='#ffd178',rose='#ff97b2',mint='#8bf3d3',dim='#c8bedb';
@@ -45,36 +45,39 @@ export function drawMemory(c,W,H,t,shot){
   // Beat zero and tempo come from the measured song grid. Seek-safe, no timers.
   const beat=(t-.36)*152/60, phase=beat%1;
   const kick=(1-phase)**3;
-  const replay=t>=17.88&&t<20.4;
-  const time=replay?11.22+(t-17.88)*.39:t;
+  const replay=isReplay(t), time=viewTime(t);
   const h=stateAt(time), [label,title,detail]=caption(t,replay);
-  const bg=c.createLinearGradient(0,0,0,H/s);
-  bg.addColorStop(0,'#32203d');bg.addColorStop(1,ink);
-  c.fillStyle=bg;c.fillRect(0,0,w,H/s);
+  // The graph is a board beside the performers and the collector, never a full-screen insert.
+  const full=t>=10.47&&t<17.88, bw=port?1080:1884, bh=port?(full?1050:958):914;
+  if(port){c.translate(75,54);c.scale(.861,.861);}else{c.translate(829,28);c.scale(.56,.56);}
+  c.beginPath();c.roundRect(0,0,bw,bh,46);c.save();c.shadowColor='#0d071688';c.shadowBlur=34*s;
+  const bg=c.createLinearGradient(0,0,0,bh);
+  bg.addColorStop(0,'#32203df2');bg.addColorStop(1,ink+'f2');
+  c.fillStyle=bg;c.fill();c.restore();c.lineWidth=4;c.strokeStyle='#d9b073';c.stroke();c.clip();
   // A travelling pool of light behind the stage, with a beat meter beside the chapter.
   const px=w*(.5+.34*Math.sin(beat*.56));
   const halo=c.createRadialGradient(px,540,1,px,540,920);
   halo.addColorStop(0,'#84497c66');halo.addColorStop(1,'#84497c00');
-  c.fillStyle=halo;c.fillRect(0,0,w,H/s);
+  c.fillStyle=halo;c.fillRect(0,0,bw,bh);
   for(const sign of [-1,1]) for(let j=0;j<7;j++){
     const bar=6+31*Math.pow(Math.max(0,Math.cos(phase*6.283-j*.71)),3);
-    rect(w/2+sign*(296+16*j)-4,(port?139:65)-bar/2,8,bar,4,j<4?rose:gold);
+    rect(w/2+sign*(296+16*j)-4,(port?66:65)-bar/2,8,bar,4,j<4?rose:gold);
   }
-  text(label,w/2,port?139:65,port?39:33,rose);
-  text(t>=4&&t<6?detail:title,w/2,port?241:151,port?80:78);
+  text(label,w/2,port?66:65,port?39:33,rose);
+  text(t>=4&&t<6?detail:title,w/2,port?158:151,port?80:78);
   const row=t<6?0:t>=17.88&&t<31?1:t>=31?2:null;
   const single=t>=7.95&&t<9;
   const focused=row!==null||single;
   const cycle=row===1,cache=row===2;
-  const root=port?[540,437]:[211,536];
-  const sx=port?304:319,sy=port?163:133;
-  const pos=i=>port?[276+(i%2)*528,focused?898:708+Math.floor(i/2)*250]:
+  const root=port?[540,284]:[211,536];
+  const sx=port?304:319,sy=port?142:133;
+  const pos=i=>port?[276+(i%2)*528,focused?600:530+Math.floor(i/2)*190]:
     [790+(i%2)*746,focused?536:342+Math.floor(i/2)*193];
   const positions={Root:root};
   const visible=i=>single?i===0:row===null||Math.floor(i/2)===row;
   h.slots.forEach((id,i)=>{if(id&&visible(i))positions[id]=pos(i)});
-  const top=port?(focused?696:556):(focused?343:221);
-  const height=port?(focused?393:771):(focused?382:626);
+  const top=port?(focused?460:410):(focused?343:221);
+  const height=port?(focused?262:600):(focused?382:626);
   rect(port?36:462,top,port?1008:1386,height,43,'#21182e','#776285',4);
   const hx=port?211:586;
   rect(hx-83,top-27,166,54,23,'#59446a');
@@ -182,7 +185,7 @@ export function drawMemory(c,W,H,t,shot){
   for(const cut of [2.95,11.62,17.88+.4/.39]){
     const k=(t-cut)/.46;
     if(k<0||k>1)continue;
-    const [x,y]=port?[57,focused?660:866]:[485,536];
+    const [x,y]=port?[57,focused?430:625]:[485,536];
     c.save();c.translate(x,y);c.globalAlpha=1-k;c.strokeStyle=rose;c.lineWidth=11;
     for(let j=0;j<8;j++){
       c.rotate(Math.PI/4);c.beginPath();c.moveTo(16+k*82,0);c.lineTo(58+k*82,0);c.stroke();
@@ -190,10 +193,10 @@ export function drawMemory(c,W,H,t,shot){
     c.restore();
   }
   if(cycle&&!replay){
-    text('✓  A     ✓  B     ✓  Cache     ✓  L',w/2,port?1200:789,port?51:47,gold);
+    text('✓  A     ✓  B     ✓  Cache     ✓  L',w/2,port?790:789,port?51:47,gold);
   }
-  if(cache)text('L is no longer needed',w/2,port?1190:787,port?54:51,rose);
-  if(detail&&t>=17.88)text(detail,w/2,port?1307:858,port?45:41,dim);
+  if(cache)text('L is no longer needed',w/2,port?790:787,port?54:51,rose);
+  if(detail&&t>=17.88)text(detail,w/2,port?876:858,port?45:41,dim);
   for(const stop of [4,23.56]){
     const k=(t-stop+.5)/.92;
     if(k>=0&&k<1){

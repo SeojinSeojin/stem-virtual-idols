@@ -3,7 +3,7 @@
 source "$(dirname "$0")/_common.sh"
 cd "$ROOT"
 song=03-memoryleak
-out="output/$song/v2-arms"
+out="output/$song/v2-machine"
 mkdir -p "$out"
 render_review() {
   local tag=$1 w=$2 h=$3 start=$4 stop=$5

@@ -516,6 +516,12 @@ function update(t, dt) {
       h.holo.draw((ctx, cw, ch) => drawPanel(ctx, 0, 0, cw, ch, cw / 1280 * 1.15, tr.panel, p, tr));
     }
   }
+  // On the first frame of a shot the performers still stand where the previous shot left them, so a camera aimed at
+  // them would miss for one frame. Opt-in (sb.exactCuts): place the skeletons for this time before aiming.
+  if (S.sb.exactCuts && S.cutShot !== shot) {
+    S.cutShot = shot;
+    for (const idol of Object.values(S.idols)) idol.poseSkeleton(idol.choreo.pose(t, { E: energy(t), portrait: S.layout === 'portrait' }));
+  }
   // camera then pose (pose uses camera for lookAt; camera uses performers -> use previous pose positions)
   shotCamera(S.cfg.camOverride ? { ...shot, t0: shot.t0, t1: shot.t1, cam: { shake: 0, ...S.cfg.camOverride } } : shot, t);
   // v6 spectacle: tower activation wave, constellation awakening, valley flowers blooming, fireworks

@@ -6,7 +6,7 @@ import subprocess
 import numpy as np
 
 source = Path('songs/03-memoryleak/audio.mp3')
-out = Path('output/03-memoryleak/v2-arms')
+out = Path('output/03-memoryleak/v2-machine')
 digest = hashlib.sha256(source.read_bytes()).hexdigest()
 assert digest == 'cc7984d4993ef1842ff9d5ee14c202269d67ff5a8f9bb641f4fcbb0d06e6f221'
 print('Original', digest)

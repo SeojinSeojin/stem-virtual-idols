@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {collector} from './gcmachine.js';
 const V=(...v)=>new T.Vector3(...v);
 const ease=(t,a,b)=>T.MathUtils.smoothstep(t,a,b);
 export function garden(sw) {
@@ -125,14 +126,14 @@ export function garden(sw) {
   const band=add(new T.TorusGeometry(.055,.003,8,32),metal,0,0,0);
   const thread=add(rod,new T.MeshBasicMaterial({color:0xffca94,transparent:true}),0,0,0);
   props.add(gem,band,thread);
-  const up=V(0,1,0);
-  return {post(t,{idols,camera}){
+  const up=V(0,1,0), machine=collector(sw.scene);
+  return {post(t,{idols,camera,hide}){
     archive.visible=t>=31.34;
     const hand=(id,side)=>idols[id].b(side+'MiddleProximal').getWorldPosition(V());
     const a=hand('seol','left'), b=hand('bomi','right');
-    const solo=t>=31.34 && t<32.49 || t>=35.87;
+    const solo=t>=31.34 && t<34.76 || t>=35.87;
     const give=t>=6 && t<7.95;
-    const origin=b.clone().lerp(a,give?ease(t,7.31,7.59):0);
+    const origin=b.clone().lerp(a,give?ease(t,7.46,7.62):0);
     origin.y+=.064;
     const size=give?ease(t,6,6.23):solo?1:0;
     gem.visible=band.visible=size>0;
@@ -146,6 +147,8 @@ export function garden(sw) {
     thread.quaternion.setFromUnitVectors(up,end.clone().sub(start).normalize());
     thread.scale.set(.0035,start.distanceTo(end),.0035);
     thread.material.opacity=solo?.86:1-ease(t,2.25,2.75);
+    const shot=sw.sb.shots.find(s=>t>=s.t0&&t<s.t1)||sw.sb.shots.at(-1);
+    machine.update(t,shot,{portrait:camera.aspect<1,hide,carried:solo?origin:null});
 
   }};
 }

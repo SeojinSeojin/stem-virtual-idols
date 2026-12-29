@@ -42,6 +42,7 @@ const A = {
   OVER: [0.02, 0.92, 0.36], CROSS: [-0.5, -0.32, 0.58], TEMPLE: [-0.12, 0.22, 0.42], CHIN: [-0.28, -0.12, 0.5],
   BACKUP: [0.75, 0.45, -0.1], CLAP: [-0.3, -0.25, 0.62], HIGHFWD: [0.1, 0.6, 0.78],
 };
+const NEAR = [0.16, -0.82, -0.55]; // elbow hangs beside the ribs and points back
 const HIPF = [0.36, -0.5, 0.22];
 const POLE = { out: [0.92, -0.25, -0.22], down: [0.3, -0.9, -0.2], back: [0.4, -0.3, -0.9], up: [0.5, 0.5, -0.6], fwd: [0.4, -0.5, 0.6] };
 export const HS = { // finger curls [thumb, index, middle, ring, little]
@@ -225,6 +226,37 @@ export const ROUTINES = {
   },
 };
 
+// ---------------- stroll: continuous walking ----------------
+// `walk` plants a foot in half a beat and then waits, with the root at the mean of the feet, so the body stops and
+// starts. `stroll` moves the root at a steady speed and derives every foothold from that path. It is a pure function
+// of time (seek-safe) and is already mid-stride at a cut.
+//   stride: metres per step, pace: seconds per step, stop: seconds of slowing down at the end, endYaw: curved path,
+//   phase: 0..1 offset of the first footfall, lead: side of that footfall
+const SW = 0.76; // swing time in steps (38% of the two-step cycle)
+export function strollPlan(s, stance) {
+  const T = s.pace || 0.56, v = (s.stride || 0.34) / T, dt = 1 / 120, a = s.t0 - 1.5, n = Math.ceil((s.t1 - s.t0 + 3) / dt);
+  const y0 = s.yaw ?? 0, y1 = s.endYaw ?? y0, stop = s.stop || 0;
+  const yaw = (t) => lerp(y0, y1, smooth((t - s.t0) / (s.t1 - s.t0)));
+  const speed = (t) => v * (stop ? Math.min(1, Math.max(0, (s.t1 - t) / stop)) : 1);
+  const xs = [[0, 0]];
+  for (let i = 1; i <= n; i++) { const t = a + (i - 0.5) * dt, d = speed(t) * dt, q = xs[i - 1]; xs.push([q[0] + Math.sin(yaw(t)) * d, q[1] + Math.cos(yaw(t)) * d]); }
+  const raw = (t) => { const f = Math.min(n - 1e-6, Math.max(0, (t - a) / dt)), i = Math.floor(f); return [lerp(xs[i][0], xs[i + 1][0], f - i), lerp(xs[i][1], xs[i + 1][1], f - i)]; };
+  const o = raw(s.t0), at = s.at, pos = (t) => { const q = raw(t); return [at[0] + q[0] - o[0], at[1] + q[1] - o[1]]; };
+  const tk0 = s.t0 - (s.phase ?? 0.3) * T, leadL = (s.lead || 'L') === 'L', w = stance * 0.8;
+  const hold = (k, sg) => { const m = tk0 + (k + 1 - SW / 2) * T, q = pos(m), y = yaw(m); return { p: [q[0] + Math.cos(y) * w * sg, q[1] - Math.sin(y) * w * sg], y }; };
+  const foot = (t, side) => {
+    const sg = side === 'L' ? 1 : -1, off = (side === 'L') === leadL ? 0 : 1;
+    const k = Math.floor(((t - tk0) / T - off) / 2) * 2 + off, x = (t - tk0) / T - k, h = hold(k, sg);
+    if (x <= 2 - SW) return { pos: h.p, yaw: h.y, lift: 0, pitch: 0, swing: -1 };
+    const u = (x - 2 + SW) / SW, e = smooth(u), g = hold(k + 2, sg), d = Math.hypot(g.p[0] - h.p[0], g.p[1] - h.p[1]);
+    const amt = Math.min(1, d / 0.3);
+    return { pos: [lerp(h.p[0], g.p[0], e), lerp(h.p[1], g.p[1], e)], yaw: lerp(h.y, g.y, e), lift: 0.045 * amt * Math.sin(Math.PI * u) ** 2 + 0.024 * amt * Math.sin(Math.PI * u), pitch: 0.1 * amt * Math.sin(Math.PI * u), swing: u };
+  };
+  // gait: +1 left foot fully forward, -1 right; side: +1 weight over the left foot. Both fade out while stopping.
+  const cyc = (t) => { const p = Math.PI * ((t - tk0) / T - (leadL ? 0 : 1)), m = speed(t) / v; return { gait: Math.cos(p) * m, side: Math.sin(p) * m }; };
+  return { pos, yaw, foot, cyc };
+}
+
 // ---------------- engine ----------------
 export class Choreo {
   constructor(idol, segs, beats, start, grounds = {}) {
@@ -296,6 +328,11 @@ export class Choreo {
         }
         // where the routine ends: center between feet
         P.cur.pos = [(P.cur.L[0] + P.cur.R[0]) / 2, (P.cur.L[1] + P.cur.R[1]) / 2];
+      } else if (s.move === 'stroll') {
+        if (!s.at) s.at = P.cur.pos.slice();
+        const G = s._stroll = strollPlan({ ...s, yaw }, stc);
+        P.cur.L = G.foot(s.t1, 'L').pos; P.cur.R = G.foot(s.t1, 'R').pos;
+        P.cur.pos = G.pos(s.t1); P.setYaw(s.t1 - 0.002, G.yaw(s.t1), true);
       } else if (s.move === 'walk' || s.move === 'backwalk' || s.move === 'tiptoe') {
         const dir = s.move === 'backwalk' ? -1 : 1;
         const stride = (s.stride || (s.move === 'tiptoe' ? 0.09 : 0.34)) * dir;
@@ -430,6 +467,11 @@ export class Choreo {
       return { root: p, rootY: Math.min(gL, gR), yaw, hipX: 0, drop: 0.06, swingL: -1, swingR: -1, slide: true,
         feet: { L: [fL[0], gL, fL[1], 0, 0], R: [fR[0], gR, fR[1], 0, 0] } };
     }
+    if (seg && seg._stroll) {
+      const G = seg._stroll, l = G.foot(t, 'L'), r = G.foot(t, 'R'), root = G.pos(t), yaw = G.yaw(t), c = G.cyc(t);
+      const gL = this.ground(seg, ...l.pos), gR = this.ground(seg, ...r.pos), f = (q, g) => [q.pos[0], g + q.lift, q.pos[1], q.pitch, q.yaw - yaw];
+      return { root, rootY: (gL + gR) / 2, yaw, hipX: 0.016 * c.side, drop: 0.012, gait: c.gait, swingL: l.swing, swingR: r.swing, air: false, feet: { L: f(l, gL), R: f(r, gR) } };
+    }
     const fl = P.footAt('L', t), fr = P.footAt('R', t);
     let yaw = P.yawAt(t);
     if (seg && seg.move === 'spin') {
@@ -493,7 +535,7 @@ export class Choreo {
       up = blendPose(prev, up, smooth(c.lt / blendT));
     }
     const out = { ...up, low, root: low.root, rootY: low.rootY, yaw: low.yaw, feet: low.feet,
-      hipY: (up.hipY || 0) - 0.04 - low.drop, hipX: low.hipX + (up.hipX || 0) };
+      hipY: (up.hipY || 0) - (s.calm ? 0.012 : 0.04) - low.drop, hipX: low.hipX + (up.hipX || 0) };
     // seated segments (seg.sit = seat height above the ground): the plan root is the seat, the feet slide
     // forward and the hips drop onto the seat; eased in/out unless the neighbouring segment also sits
     if (s.sit !== undefined) {
@@ -526,11 +568,7 @@ function evalMove(s, c, ch) {
   if (s.arms && ARMS[s.arms]) { const A = ARMS[s.arms](c); for (const k of Object.keys(A)) base[k] = A[k]; }
   // Relaxed duet gestures. Guide the upper arm down while keeping the
   // wrist free to offer the crystal or meet a partner's hand.
-  if (s.relaxedElbows) {
-    base.pl = [.29,-1,-.24];
-    base.pr = M(base.pl);
-  }
-  if (s.arms === 'offer' && s.relaxOffer) base.pr = [-.31,-.94,-.28];
+  if (s.relaxedElbows && s.move !== 'stroll') { base.pl = NEAR; base.pr = M(NEAR); }
   // named face (or face timeline [[t, name], ...]) -> face-rig channels + a small head tilt
   const f = faceAt(s.face || (!s.expr && DEFAULT_FACE[s.move]) || null, c.lt);
   if (f) {
@@ -543,16 +581,16 @@ function evalMove(s, c, ch) {
 
 // arm overlays (seg.arms) for story props: replace only the hand targets/shapes, keep the move's body
 const ARMS = {
+  // Low open palms while walking up to the partner; the upper arms stay beside the body.
   welcome: c => {
-    const u=Math.sin(Math.PI*smooth(c.lt/(c.seg.t1-c.seg.t0)));
-    const f=.21+.23*u;
-    return {hl:[f,-.72+.33*u,.31+.23*u],hr:[-f,-.72+.33*u,.31+.23*u],hsL:HS.open,hsR:HS.open,
-      chest:[-.12*u,.26*Math.sin(c.lt*6),0],head:[-.08*u,0,.17*Math.sin(c.lt*5)]};
+    const u = smooth(c.lt / 0.7), g = c.low.gait || 0;
+    return { hl: [0.18 + 0.05 * u, -0.9 + 0.12 * u, 0.12 + 0.2 * u - 0.06 * g], hr: [-0.18 - 0.05 * u, -0.9 + 0.12 * u, 0.12 + 0.2 * u + 0.06 * g], hsL: HS.soft, hsR: HS.soft, pl: NEAR, pr: M(NEAR) };
   },
+  // Right forearm carries the crystal in front of the waist.
+  carry: c => ({ hr: [-0.05, -0.5 + 0.006 * Math.sin(c.lt * 2), 0.5], hsR: HS.soft, pr: M(NEAR) }),
   farewell: c => {
-    const u=smooth((c.lt-.18)/.77);
-    return {head:[.08,.55*u,-.09*u],neck:[0,.21*u,0],chest:[.04,.29*u,0],
-      spine:[.02,.15*u,0],hl:[.28,-.62,.38+.31*u],hsL:HS.soft};
+    const u = smooth((c.lt - .18) / .77);
+    return { head: [.08, .55 * u, -.05 * u], neck: [0, .21 * u, 0], chest: [.04, .22 * u, 0], spine: [.02, .12 * u, 0] };
   },
   push: () => ({ hl: [0.2, 0.12, 0.72], hr: [-0.2, 0.12, 0.72], hsL: HS.open, hsR: HS.open }),
   book: (c) => ({ hl: [0.13, -0.32, 0.5 + 0.01 * Math.sin(c.t * 1.3)], hr: [-0.13, -0.32, 0.5], hsL: HS.soft, hsR: HS.soft }),
@@ -599,6 +637,7 @@ const pulse = (ph) => Math.pow(0.5 + 0.5 * Math.cos(TAU * ph), 2);
 
 // groove layer added on top of every dance: knee bounce on the beat, hip sway, head nod
 function groove(c, amt = 1) {
+  if (c.seg && c.seg.calm) amt = 0; // storyboard opt-out: no bounce, sway or nod on the beat
   const d = pulse(c.ph) * amt * (0.6 + 0.6 * (c.E ?? 0.6));
   const side = Math.sin(Math.PI * c.b);
   return { hipY: -0.045 * d, hipRot: [0, 0.08 * side * amt, 0.06 * side * amt], spine: [0.03 * d, 0, -0.04 * side * amt], chest: [0.03 * d, -0.05 * side * amt, -0.03 * side * amt], neck: [0.06 * d, 0, 0], head: [0.05 * d, 0.04 * side * amt, 0.05 * side * amt] };
@@ -671,37 +710,47 @@ function env3(c, rise = 0.35, settle = 0.3) {
   return Math.min(sstep(0, rise, lt), 1 - sstep(d - settle, d, lt));
 }
 export const MOVES = {
-  // LET ME GO. The receiver follows the giver, then folds her arm back.
+  stroll: (c) => {
+    const g = c.low.gait || 0, a = c.seg.swing ?? 0.2;
+    const pole = [0.22, -0.92, -0.25]; // the arm swings a little further forward than back, elbow never far behind the ribs
+    return P({ hl: [0.17, -0.94, 0.17 - a * g], hr: [-0.17, -0.94, 0.17 + a * g], pl: pole, pr: M(pole), hsL: HS.soft, hsR: HS.soft,
+      hipY: 0.006 * (1 - 2 * g * g), hipRot: [0, -0.06 * g, 0], spine: [0.02, 0.03 * g, 0], chest: [0.01, 0.08 * g, 0], head: [0, -0.04 * g, 0] });
+  },
+  // Watching the collector and the board. turn > 0 looks to her left (screen right). The free hand may open low.
+  attend: (c) => {
+    const y = c.seg.turn ?? 0.5, u = smooth(c.lt / 0.5), br = Math.sin(c.lt * 1.7), g = c.seg.gesture ? smooth((c.lt - (c.seg.delay || 0)) / 0.6) : 0;
+    const left = y > 0, rest = [0.17, -0.93, 0.1], open = [0.3, -0.56, 0.5], fold = [-0.04, -0.52, 0.42];
+    const near = c.seg.gesture === 'hold' ? fold : open, hand = H3(rest, near, g);
+    const other = c.seg.gesture === 'hold' ? H3(rest, [0.02, -0.58, 0.4], g) : rest;
+    return P({ hl: left ? hand : other, hr: M(left ? other : hand), pl: NEAR, pr: M(NEAR), hsL: HS.soft, hsR: HS.soft,
+      hipX: -0.02 * Math.sign(y), spine: [0.012 * br, 0.1 * y * u, 0], chest: [0.01 * br, 0.16 * y * u, 0], neck: [0, 0.2 * y * u, 0], head: [0.05 + (c.seg.down || 0), 0.42 * y * u, 0.03 * Math.sign(y)] });
+  },
+  // LET ME GO. The receiver follows the giver, then folds her arm back. Forearms do the work.
   exchange: (c) => {
-    const r = c.seg.receiver, u = smooth((c.lt - (r ? .31 : .12)) / .45);
-    const f = r ? 1 - u : u;
-    const hand = [.12, -.34 + .21*f, .49 + .32*f], rest = [.24,-.61,.46];
-    return P({hl:r?hand:rest,hr:M(r?rest:hand),hsL:HS.soft,hsR:HS.soft,
-      hipX:(r?1:-1)*.035*f,head:[.13*f,0,.09*(1-u)],spine:[.095*f,0,0]});
+    const r = c.seg.receiver, u = smooth((c.lt - .04) / .36);
+    // After the handover both forearms draw straight back, so no hand drops through the other one.
+    const f = r ? u * (1 - .35 * smooth((c.lt - .58) / .25)) : 1 - 1.3 * smooth((c.lt - .52) / .3);
+    const hand = r ? [.03, -.7 + .03 * f, .42 + .145 * f] : [.01, -.48 + .03 * f, .4 + .19 * f], rest = [.17, -.93, .1];
+    const h = r ? H3(rest, hand, u) : hand;
+    return P({ hl: r ? h : rest, hr: M(r ? rest : h), pl: NEAR, pr: M(NEAR), hsL: HS.soft, hsR: HS.soft,
+      hipX: (r ? 1 : -1) * .02 * f, head: [.12, 0, 0], spine: [.05 * f, 0, 0] });
   },
   gather: (c) => {
-    const k = Math.sin(Math.PI * Math.min(1,c.lt/(c.seg.t1-c.seg.t0)));
-    const d = c.seg.at[0] < 0 ? 1 : -1;
-    const open=c.seg.relaxedElbows ? [.15,-.7+.19*k,.26+.13*k] :
-      d>0?[.63,-.33,.38]:[.23-.22*k,-.19-.24*k,.68-.20*k];
-    return P({hl:open,hr:M(open),hsL:HS.soft,hsR:HS.soft,
-      hipY:-.038*k,hipX:d*.018*k,chest:[.04*k,.13*d*k,0],
-      spine:[.03*k,0,-d*.06*k],head:[.05*k,d>0?-.51:-.35*k,-d*.13*k]});
+    const k = smooth(c.lt / .5), d = c.seg.at[0] < 0 ? 1 : -1;
+    const open = c.seg.relaxedElbows ? [.16, -.88 + .1 * k, .14 + .14 * k] : d > 0 ? [.36, -.66, .36] : [.13 - .1 * k, -.7 + .19 * k, .36 + .11 * k];
+    return P({ hl: open, hr: M(open), pl: c.seg.relaxedElbows ? NEAR : [.32, -.9, -.2], pr: M(c.seg.relaxedElbows ? NEAR : [.32, -.9, -.2]), hsL: HS.soft, hsR: HS.soft,
+      hipX: d * .014 * k, chest: [.03 * k, .06 * d * k, 0], spine: [.03 * k, 0, -d * .03 * k], head: [.05 * k, d > 0 ? -.3 : -.2 * k, -d * .08 * k] });
   },
   plead: (c) => {
-    const k = Math.sin(Math.PI*smooth(c.lt/1.28));
-    return P({hl:[.07,-.28,.59],hr:[-.22,-.58+.34*k,.48+.34*k],hsR:HS.open,
-      hipX:-.05*k,hipY:-.05*k,chest:[.115*k,-.18*k,0],head:[.1-.2*k,-.16,.1]});
+    const k = smooth(c.lt / .8);
+    return P({ hl: [.17, -.93, .12], hr: H3([-.17, -.93, .12], [-.1, -.55, .6], k), pl: NEAR, pr: M(NEAR), hsR: HS.soft, hsL: HS.soft,
+      hipX: -.02 * k, spine: [.04 * k, 0, 0], chest: [.03 * k, -.08 * k, 0], head: [.06, -.1, .05] });
   },
   keepsake: (c) => {
-    // Reach for the shelf, stop, then bring the stone back to the heart.
-    const reach = smooth(c.lt/.91) - smooth((c.lt-1.05)/.86);
-    const close = smooth((c.lt-1.35)/.86), breath = Math.sin(c.lt*4);
-    return P({hr:[-.12+.28*close,-.32+.12*reach+.025*breath,.58+.33*reach-.16*close],
-      hl:[.36-.28*close,-.61+.24*close,.46+.09*close],hsR:HS.soft,hsL:HS.soft,
-      hipX:-.07*reach+.045*close,hipY:-.04*close,spine:[.12*reach+.065*close,.1*close,0],
-      chest:[-.05*breath,-.23*reach+.19*close,.06*close],
-      head:[.04+.19*close-.09*breath,-.3*reach,.13*close]});
+    // Hold the stone at the waist, then bring it in and cover it with the other hand.
+    const close = smooth((c.lt - .5) / 1.1), breath = Math.sin(c.lt * 1.6);
+    return P({ hr: H3([-.06, -.54, .5], [.14, -.44, .44], close), hl: H3([.17, -.92, .12], [-.02, -.52, .43], close), pl: NEAR, pr: M(NEAR), hsR: HS.soft, hsL: HS.soft,
+      hipX: -.015, spine: [.03 + .03 * close, 0, 0], chest: [.012 * breath, 0, 0], head: [.08 + .16 * close, -.06, .05 * close] });
   },
   // thinking: fist to temple (or chin), head tilts, eyes look up; breathes while holding
   think: (c) => {
