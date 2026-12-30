@@ -1,0 +1,17 @@
+id: science-002-rolling-coin
+format: science
+title: 동전을 굴리면
+paper: ice
+cast: [yul]
+music: bounce
+rounds:
+  - q: "똑같은 동전 둘레를 **미끄러지지 않고** 한 바퀴 돌면, 동전은 몇 번 회전할까?"
+    given: "가운데 동전은 고정, 두 동전의 크기는 같다"
+    viz: coin
+    options: ["1바퀴", "2바퀴", "3바퀴"]
+    answer: 1
+    think: 5
+    compute: coin
+    why: "굴러간 거리로 1바퀴, 빙 돌아온 것만으로 **1바퀴 더**. 집에서 해 보세요!"
+sources: [{ claim: "Coin rotation paradox: two rotations", url: "https://en.wikipedia.org/wiki/Coin_rotation_paradox" }]
+meta: { title: "동전은 몇 바퀴 돌았을까? 대부분 틀립니다 | 직관 퀴즈 #Shorts", description: "똑같은 동전 둘레를 한 바퀴 구르는 동안의 회전 수.", tags: [수학 퀴즈, 동전 회전, 직관, 기하, STEM POP], hook: "동전은 몇 번 회전할까?", thumb: 2 }

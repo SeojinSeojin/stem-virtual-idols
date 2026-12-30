@@ -1,3 +1,4 @@
+import { garden } from './memorygarden.js';
 // Song worlds for the BOMI + SEOL releases (Next Token, Gradient Descent).
 // One object per song (storyboard "world": "nexttoken" | "gradient") that owns
 //   * the song's sets (props_nt.js / props_gd.js), shown by the shot's `set`
@@ -142,6 +143,7 @@ export class SongWorld {
     this.sets = {}; this.anim = []; this.root = new THREE.Group(); scene.add(this.root);
     this.envMap = {}; this.bloomMap = {}; this.fixtureKinds = {};
     this.active = null; this.ev = sb.swev || [];
+    if (this.world === 'memory') this.impl = garden(this);
     if (this.world === 'nexttoken') this.impl = buildNT(this);
     else if (this.world === 'gradient') this.impl = buildGD(this);
     else if (this.world === 'rl') this.impl = buildRL(this);
@@ -228,6 +230,7 @@ export class SongWorld {
 
   // words follow hands: call after the performers are posed for this frame
   post(t, o) {
+    this.impl?.post?.(t, o);
     const { setName, camera, bp = 0, idols } = o;
     if (this.impl && this.impl.post) this.impl.post(t, o);
     for (const w of this.words) {

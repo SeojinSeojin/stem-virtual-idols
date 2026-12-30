@@ -1,0 +1,22 @@
+id: mystery-005-last-one-out
+format: mystery
+title: 불을 안 끈 사람
+accent: green
+detective: seol
+music: sneaky
+think: 8
+verify: { name: order, puzzle: { people: [seol, bomi, haeon, yul], rules: [{ remain: [seol, 2] }, { before: [bomi, haeon] }, { before: [seol, yul] }, { notLast: haeon }], ask: last }, options: [seol, bomi, haeon, yul] }
+story:
+  - { layout: tall, panels: [ { set: practice, actors: [], lines: [{ kind: narr, text: "연습실 불이 밤새 켜져 있었다." }, { kind: narr, text: "넷은 한 명씩 차례로 나갔다." }] }, { set: tone, actors: [{ who: seol, pose: thinking, h: 1.3, dy: 0.3 }], lines: [{ who: seol, text: "마지막 사람이 불을 안 껐네." }] } ] }
+  - { layout: grid, panels: [ { set: flat, actors: [{ who: seol, pose: neutral, h: 1.0 }], lines: [{ who: seol, text: "내가 나갈 때 두 명 남아 있었어." }] }, { set: tone, actors: [{ who: bomi, pose: explain, h: 1.0 }], lines: [{ who: bomi, text: "난 해온이보다 먼저 나갔어!" }] }, { set: tone, actors: [{ who: haeon, pose: unsure, h: 1.0 }], lines: [{ who: haeon, text: "난 마지막은 아니야…" }] }, { set: flat, actors: [{ who: yul, pose: cool, h: 1.0 }], lines: [{ who: yul, text: "내가 나갈 때 설은 이미 없었어." }] } ], hold: 0.6 }
+clues: ["설: 내가 나갈 때 두 명 남아 있었어", "보미: 해온보다 먼저 나갔어", "해온: 마지막은 아니야", "율: 내가 나갈 때 설은 이미 없었어"]
+question: { text: "모두 사실이라면 **마지막에 나간 사람**은?", options: [설, 보미, 해온, 율], answer: 3 }
+solution:
+  - { layout: tall, panels: [ { set: flat, prop: { kind: table, rows: [["1번째", "2번째", "3번째", "4번째"], ["보미", "설", "해온", "율"]], hot: [[1, 3]], y: 0.62, dur: 4.5 }, actors: [], lines: [{ kind: narr, text: "두 명이 남았으니 설은 2번째." }] }, { set: tone, actors: [{ who: seol, pose: explain, h: 1.3, dy: 0.3 }], lines: [{ who: seol, text: "보미도 해온도 마지막일 수 없어." }] } ] }
+  - { set: hall, actors: [{ who: seol, pose: cool }, { who: yul, pose: teasing }], lines: [{ who: yul, text: "불이 켜져 있어야 안 무섭잖아." }, { who: seol, text: "나가면서 무서울 게 뭐가 있어.", react: { yul: shy } }], hold: 0.4 }
+meta:
+  title: "네 명의 말이 모두 진실이라면, 범인은? | 추리 퀴즈 #Shorts"
+  description: "거짓말은 없습니다. 순서만 맞추면 마지막에 나간 사람이 보입니다."
+  tags: [추리 퀴즈, 순서 퀴즈, 논리 퀴즈, 웹툰, STEM POP]
+  hook: "연습실 불이 밤새 켜져 있었다"
+  thumb: 8

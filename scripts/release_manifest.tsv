@@ -63,3 +63,73 @@ rl-beyond-the-maze-v2	full.mp4	3c3aacbeb5233d75ddd27013829a05959b6b660374d3227c0
 rl-beyond-the-maze-v2	full_portrait.mp4	52c41f9d576f44d5b17a6e25ad6c91f91ee9717f80be14ebf42d3374107eac0d	file	media	Beyond the Maze v2 (2026-12-28): 4K master
 rl-beyond-the-maze-v2	rl-beyond-the-maze-v2-chunks.tar	0c22822e856367429e1276bd18ed835f0d76d234c487ea70b7bf0ff1f8a41778	file	media	Beyond the Maze v2: verified 4K chunks
 rl-beyond-the-maze-v2	rl-beyond-the-maze-v2-evidence.tar.gz	bd65cb4774842f454f6c249d7afdf7174c5591fe0edfaf6fd1767c1165bc582e	file	media	Beyond the Maze v2: previews, QA sheets, thumbnails, SRT, song folder with audio
+content-studio-20261228	studio-sprites.tar	494cc45693890745a789ed7026bb49089caa394e968a7434d41c7f2929cc8815	tar	extra	Content studio character stills: 4 members, 17 poses, three outfits, 2880x3600 transparent WebP (rebuild: scripts/studio.sh sprites)
+content-studio-20261228	studio-episodes.tar	eca6d67e72fd89e09561bb06b54b2f6318a23b71c9ddc361d438333a8b7805b0	tar	media	48 content studio episodes in 8 formats, native 2160x3840, with Korean captions, thumbnails and metadata (rebuild: scripts/studio.sh render)
+content-studio-20261228	studio-edits.tar	bd1be130ceb580c114cbf32bb5ec5639ac6a1fe477bec94e0984f660a3e11197	tar	media	11 edits of existing music videos: 7 in 2160x3840, 4 member introductions in 1080x1920 (rebuild: scripts/studio.sh edits)
+let-me-go-20261228	03-memoryleak.audio.mp3	cc7984d4993ef1842ff9d5ee14c202269d67ff5a8f9bb641f4fcbb0d06e6f221	song	core	LET ME GO original input
+let-me-go-20261228	03-memoryleak.lyrics.txt	728014b6b515f3e58f0b4bc7c67bb9874a5e8729f3942b3ed9894f47ecc27148	song	core	LET ME GO original input
+let-me-go-20261228	subtitles-en.srt	03d4f793c59404fede31fec807501c2a5485cee1d51603f72151778106664af1	file	media	LET ME GO captions
+let-me-go-20261228	subtitles-ko.srt	3fe740258077951e59c8a2f32b8cde228775cb6f4bdf882b6c5312d13783b02b	file	media	LET ME GO captions
+let-me-go-20261228	let-me-go-qa.tar.gz	08e5490f13895c0ba1dc5426ce60bbdcac568fba486fdd8d316918d7539fe3cf	file	media	LET ME GO renderer source and motion evidence
+let-me-go-20261228	let-me-go-source.tar.gz	403b3550d7c3f7c95edc1bdcfe5cd7a305f76ed4066af037664a6a8f53d3fed0	file	media	LET ME GO renderer source and motion evidence
+let-me-go-20261228	preview432.mp4	f6fbace59928e07a913f31983552e769b5f4ba43c7e35d36b90caaf520f4780e	file	media	LET ME GO review materials
+let-me-go-20261228	preview768.mp4	c7ff8f1b0849e6950e5d8ffae86c7a7de5a34c4c88e5b836ae76dca993ea046e	file	media	LET ME GO review materials
+let-me-go-20261228	farewell_21.16.png	0be8c221bcc708c8d2af80f50b25940deef27a3167d3f7471e419c905d8c27ff	file	media	LET ME GO review materials
+let-me-go-20261228	garden_7.08.png	cfbc31e36ef567574d0feaa6fc944469fd00274de52357624d50a0d2bdf079ac	file	media	LET ME GO review materials
+let-me-go-20261228	leak_37.17.png	db9888f4584903deb2f8b06472bf09c77993b2e87cbb57a61ed9f77743614093	file	media	LET ME GO review materials
+let-me-go-20261228	production-evidence.tar.gz	ce010d87716e9147d7154b7d8b06d9cced3e6c602031ad0d5e487c83efcf15f3	file	media	LET ME GO review materials
+let-me-go-20261228	let-me-go-final-source.tar.gz	1a0ee6ac3097bd7f28ee2402a00299981201153905712019616655cef4869d1d	file	media	LET ME GO review materials
+let-me-go-20261228	chunks_full_3840x2160_ef92097129-chunk_000_0.000.mp4	70337acc610273948ec8b875cc6b9b3ae53094cc6eace3491965a7b5135a047d	file	media	LET ME GO validated render chunk
+let-me-go-20261228	chunks_full_3840x2160_ef92097129-chunk_003_30.000.mp4	80df1c90bf80ba32bfb7d497dbb00dc67b8b3adec80a2f37c1615e0977971f77	file	media	LET ME GO validated render chunk
+let-me-go-20261228	chunks_portrait_2160x3840_ef92097129-chunk_000_0.000.mp4	75efb94acb232fbf356fac33928f15cd5ca7bb3069ff432d0004f95ae3f0cc59	file	media	LET ME GO validated render chunk
+let-me-go-20261228	chunks_portrait_2160x3840_ef92097129-chunk_003_30.000.mp4	330345a9c1228e3d6d9bcf9ea4146ad88d27a5c58e1a72de11532a2bc46de6fb	file	media	LET ME GO validated render chunk
+let-me-go-20261228	chunks_full_3840x2160_ef92097129-chunk_002_20.000.mp4	97b0b6a56dc702d847a9fe4ef97435cc097f51c546e378669c642a380e251a8b	file	media	LET ME GO validated render chunk
+let-me-go-20261228	chunks_portrait_2160x3840_ef92097129-chunk_002_20.000.mp4	d94bc4b1940badbe9bb945560e51a356dae6a64eb7e86b63c353dcb3e001464c	file	media	LET ME GO validated render chunk
+let-me-go-20261228	chunks_full_3840x2160_ef92097129-chunk_001_10.000.mp4	1a5c2f5f1c82e8e2aec6c305409d506012226727b05bd85ff4a88ac6e0b30199	file	media	LET ME GO validated render chunk
+let-me-go-20261228	chunks_portrait_2160x3840_ef92097129-chunk_001_10.000.mp4	8eccd43cff4139f80ae3ff45239f323f477ed9e60659e288f2a63dacfd04d126	file	media	LET ME GO validated render chunk
+let-me-go-20261228	verification.json	3de2e50baf7591c229d080071912edc43cb674149c7fb748110f64ede09d129b	file	media	LET ME GO native 4K masters and validation
+let-me-go-20261228	full.mp4	6776dda84cc54da6aad83ceacd60dc7a026faf6861ec73da0ee1530ee9a90cbd	file	media	LET ME GO native 4K masters and validation
+let-me-go-20261228	portrait.mp4	41ddc57ca5f5c13623d45cd958f1efbcee30af302aba2e40fa1c56b9ef164a0b	file	media	LET ME GO native 4K masters and validation
+let-me-go-20261228	master-review.tar.gz	b8ab9ebfff525e264ce6f025698b64d1504f54642991cd64246e2eaee793546d	file	media	LET ME GO master inspection and 30s playback review
+let-me-go-20261228	director-review.mp4	8885f70c0ee995cc4fbb3ec5ae8b3a783d7429d10639c85adfd1a40274c9fadc	file	media	LET ME GO master inspection and 30s playback review
+let-me-go-20261228	Memory.Leak.mp3	cc7984d4993ef1842ff9d5ee14c202269d67ff5a8f9bb641f4fcbb0d06e6f221	file	media	LET ME GO original intake mirror
+let-me-go-20261228	SHA256SUMS	e211139ab2994da5ab8b23c92cddbdc2d01cc04b0993b3b14d9620112e05cd0a	file	media	LET ME GO checksum index
+let-me-go-v2-20261228	A-memory.mp4	d708e81109fed3aacfe726c6e1f2160679c2cdf0f74e3ec46a1d3f213c65d795	file	media	LET ME GO v2 director review
+let-me-go-v2-20261228	B-trace.mp4	57a956793e772f5c9841ec7860c0c1fac4fa621e4cedf1cf9198c676a0310c2f	file	media	LET ME GO v2 director review
+let-me-go-v2-20261228	C-farewell.mp4	24f62c1d9ea2aa400fcffaa43f7580c8ac528c2cb180097d0f2f4a2e78a66d9a	file	media	LET ME GO v2 director review
+let-me-go-v2-20261228	let-me-go-v2-source.tar.gz	03b25a8c4f579a5781ee55393f502b2a9d8c36fc6cf5ed0f0711fba97a83fde3	file	media	LET ME GO v2 source f029738
+let-me-go-v2-20261228	v2-landscape.mp4	497e8d2d343aa3419f61b094ec4df3a7f8535b0e048844a1948656a66ae256a8	file	media	LET ME GO v2 full review
+let-me-go-v2-20261228	v2-portrait.mp4	56e1d8467173a33336e3854e2b35f2d6f08c491ce4a984584d635d00df45198e	file	media	LET ME GO v2 full review
+let-me-go-v2-20261228	v2-QA.tar.gz	fc19f07fcf8990d58aa03837f62517f8b0bf547d43c3933e74b7c1afc22dc9ba	file	media	LET ME GO v2 QA and inspection frames
+let-me-go-v2-20261228	SHA256SUMS	75d70ded678176b34686e0273be92d23c0aa8424083148f1d2b54ae9ec47bf7a	file	media	LET ME GO v2 checksums
+let-me-go-scenes-20261228	let-me-go-scenes-source.tar.gz	ae5f493975d672014ec3bbb76c56a5398f4efe7f2993d1281958122e8669f755	file	media	LET ME GO scenery source
+let-me-go-scenes-20261228	A-memory.mp4	7cb3e5df6bdfb181e5864b9c677ea632a390145a0aa9f25566063c99472f75c9	file	media	LET ME GO 2.1 clips
+let-me-go-scenes-20261228	B-trace.mp4	6d4f8c391184b1b0d8364d32f1e38d851918f208c2905d5fc594219049735693	file	media	LET ME GO 2.1 clips
+let-me-go-scenes-20261228	C-farewell.mp4	838b92976f379330748d1326707c04360d561c417574dd2980d8100fab512ace	file	media	LET ME GO 2.1 clips
+let-me-go-scenes-20261228	v2-landscape.mp4	fd4d66dce898a2a010f1149809a3d60503810d040d6d3493a9d032ea59b2f873	file	media	LET ME GO 2.1 preview
+let-me-go-scenes-20261228	v2-portrait.mp4	5f8e8cf95a75c4a790bc44b7d912c505c38d9e79382e3d2875ace01cef1836a8	file	media	LET ME GO 2.1 preview
+let-me-go-scenes-20261228	v2-QA.tar.gz	2c22102dfc9b0b77ee678119552dfd7eed0dfed6fa562e053d987f836fed2445	file	media	LET ME GO v2 QA and inspection frames
+let-me-go-scenes-20261228	SHA256SUMS	0719558e4fccd14c0a60392cb5a4ce747e6c63b0e9d7ff3272bf9193617f5833	file	media	LET ME GO v2 checksums
+let-me-go-arms-20261229	let-me-go-arms-source.tar.gz	9449fa038f476231d11b0486d4b8b61d2cb844a76fb55e894d5495f1e2081531	file	media	LET ME GO 2.2 source
+let-me-go-arms-20261229	A-memory.mp4	19c69249d6baf93d0d3460b528c42bc3edf3fe4781429f9a22399755549f64aa	file	media	LET ME GO 2.2 clips
+let-me-go-arms-20261229	B-trace.mp4	b4c29dd35905cd3afcf00f96b2dd4f24bcda4ed16b93b7efba9f15b2582e35ce	file	media	LET ME GO 2.2 clips
+let-me-go-arms-20261229	C-farewell.mp4	d0fce6b1a7938579946f8829408167edd80351cb65387f5bb1299e78705e98ea	file	media	LET ME GO 2.2 clips
+let-me-go-arms-20261229	v2-landscape.mp4	3fa5c08aeb2b27980cb7d1a98dc3a3be0d757090565b5ea09a51931eb7245f64	file	media	LET ME GO 2.2 preview
+let-me-go-arms-20261229	v2-portrait.mp4	4b944d7f6311358798c96fb694853ce657ddcf1e1d976894b9840d02c6287573	file	media	LET ME GO 2.2 preview
+let-me-go-arms-20261229	v2-QA.tar.gz	a2c9c218ee0a5a82b2baeb2a110568b9e8bb191ade0447ecb861ddc06e329a4f	file	media	LET ME GO v2 QA and inspection frames
+let-me-go-arms-20261229	SHA256SUMS	f8c6cd1b6c247dc463bbf634bf2e085d5ce9e9b8fb293c907d1101c3d2bda6ba	file	media	LET ME GO v2 checksums
+let-me-go-machine-20261229	A-memory.mp4	13f35506d3c50b2cd6bdde82aa4674d9bf0c139f206c7cda4a1d3fc9b28444c9	file	media	LET ME GO 2.3 clips
+let-me-go-machine-20261229	B-trace.mp4	642cab1d594af741201a47000f52885bd6e455fb8d7e19a2a3eceac5ac10979e	file	media	LET ME GO 2.3 clips
+let-me-go-machine-20261229	C-farewell.mp4	bcf917f3bc8b94d5adde1c468deecd8d2aed4bc05abfc8fbb37c33292b98c000	file	media	LET ME GO 2.3 clips
+let-me-go-machine-20261229	SHA256SUMS	09eb7ed83f467a2739163a98aef08c7cd9d3a70b77f6eebf7c294bf769d4fea1	file	media	LET ME GO 2.3 checksums
+let-me-go-machine-20261229	let-me-go-machine-source.tar.gz	4a5fbcf20e47303e4180508a0fe3917255c31391afa0d5c922eb2abfbc382b09	file	media	LET ME GO 2.3 source
+let-me-go-machine-20261229	v2-QA.tar.gz	bde99cb314594acc08f9e21cd96db6f09067dc0961af29df6d86526956754d94	file	media	LET ME GO 2.3 QA and inspection frames
+let-me-go-machine-20261229	v2-landscape.mp4	ca127a6551e69d8b038d3e3dc134915dad635d4e554f1eae4b97e9b51c5f8691	file	media	LET ME GO 2.3 preview
+let-me-go-machine-20261229	v2-portrait.mp4	be575b28e1457b01beb9e40f8c615ba005f9b38317fce1324171768dbfde8af3	file	media	LET ME GO 2.3 preview
+let-me-go-v2.6-20261229	mv.mp4	1c90e4a34684d5ee9c5abc46f3aa803ecbc73be996603b7d9c2a673882174491	file	media	LET ME GO 2.6 4K masters and Shorts
+let-me-go-v2.6-20261229	full_portrait.mp4	66914de425c2b488e2baa26926b770ab4cae2b483a0e805e74e0f62364beba35	file	media	LET ME GO 2.6 4K masters and Shorts
+let-me-go-v2.6-20261229	reachable.mp4	b4ecc70aa7bf9af2bbfac1b4aa236f0cca0e9cb6828f52a33340cedaffcacd0a	file	media	LET ME GO 2.6 4K masters and Shorts
+let-me-go-v2.6-20261229	cycle.mp4	9f29a232a1dd5b729f2e8b1b6ce3dbf1fbd60b53a960e16efca9bdbe76ad851e	file	media	LET ME GO 2.6 4K masters and Shorts
+let-me-go-v2.6-20261229	no-free.mp4	46d7589d280273c9fbc8b10d8914e314634a6c76a7b8d940f7e534deb39cb6d8	file	media	LET ME GO 2.6 4K masters and Shorts
+let-me-go-v2.6-20261229	leak.mp4	8c93cd20a1cfeb1a7d90902fb5cc29166387ea659c19dd6d2478737b378b4d82	file	media	LET ME GO 2.6 4K masters and Shorts
+let-me-go-v2.6-20261229	SHA256SUMS	e47d2434d0d67f83c3b246b2746713337d99106455552dc61bbba464b66d65f2	file	media	LET ME GO 2.6 4K masters and Shorts

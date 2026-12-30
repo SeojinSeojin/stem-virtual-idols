@@ -1,0 +1,17 @@
+id: versus-004-python-reflex
+format: versus
+music: prism
+title: 파이썬 순발력
+category: 파이썬 순발력
+players: [seol, haeon]
+winner: seol
+rounds:
+  - { q: "len(\"STEM POP\") 의 값은?", options: ["7", "8", "9"], answer: 1, think: 4, py: "len('STEM POP')", buzz: haeon, at: 0.45, picks: { seol: 1, haeon: 0 }, why: "가운데 **빈칸**도 한 글자" }
+  - { q: "True + True 의 값은?", options: ["True", "2", "오류"], answer: 1, think: 4, py: "True + True", picks: { seol: 1, haeon: 1 }, why: "파이썬에서 True는 **1**처럼 계산된다" }
+  - { q: "7 // 2 의 값은?", options: ["3", "3.5", "4"], answer: 0, think: 3.5, py: "7 // 2", picks: { seol: 0, haeon: 0 }, why: "// 는 **몫**만 남기는 나눗셈" }
+ending:
+  - { who: haeon, text: "빈칸을… 못 셌어.", pose: down, react: smile }
+  - { who: seol, text: "나도 처음엔 틀렸어.", pose: smile, react: shocked }
+  - { who: haeon, text: "정말?", pose: curious }
+  - { who: seol, text: "아니.", pose: cool, react: shocked }
+meta: { title: "True + True = ? 설 vs 해온 | 아이돌 대 아이돌 #Shorts", description: "파이썬 순발력 세 문제. 모든 답은 실제로 실행해서 확인했습니다.", tags: [파이썬, 코딩 퀴즈, 퀴즈 대결, 프로그래밍, STEM POP], hook: "len(STEM POP)의 값은?", thumb: 2.8 }

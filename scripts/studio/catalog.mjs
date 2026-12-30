@@ -1,0 +1,27 @@
+#!/usr/bin/env node
+// Asset lookup and the browsable catalog (docs/STUDIO.md, "Asset catalog").
+//   assets thinking [--member bomi] [--outfit street] [--kind expression] [--cpu] [--n 12] [--json]
+//   catalog                -> output/studio/catalog/index.html (opens from disk, no server)
+import fs from 'node:fs'; import path from 'node:path'; import http from 'node:http'; import { spawnSync } from 'node:child_process';
+import { ROOT, OUT, require } from '../../studio/lib/load.mjs'; import { library, lookup } from '../../studio/lib/assets.mjs'; import { soundtrack } from '../../studio/lib/audio.mjs';
+const [cmd, ...r] = process.argv.slice(2), o = {}, w = []; for (let i = 0; i < r.length; i++) if (r[i].startsWith('--')) o[r[i].slice(2)] = r[i + 1] && !r[i + 1].startsWith('--') && !['cpu', 'json'].includes(r[i].slice(2)) ? r[++i] : true; else w.push(r[i]);
+if (cmd === 'assets') { const L = lookup(w.join(' '), o); if (o.json) console.log(JSON.stringify(L, null, 1)); else { for (const a of L.slice(0, +(o.n || 12))) console.log(`${a.id.padEnd(38)} ${(a.use === 'cpu' ? 'CPU' : '3D ').padEnd(4)} ${a.ready ? '' : '(not made yet) '}${a.for}\n${' '.repeat(39)}${a.file}`); console.log(`${L.length} found`); } process.exit(L.length ? 0 : 1); }
+const D = path.join(OUT, 'catalog'), M = path.join(D, 'media'); fs.mkdirSync(M, { recursive: true }); const A = library();
+// drawn previews: backgrounds, icons, diagrams
+const srv = http.createServer((q, s) => { const f = path.join(ROOT, decodeURIComponent(q.url.split('?')[0])); if (!f.startsWith(ROOT + path.sep) || !fs.existsSync(f)) { s.writeHead(404); return s.end(); } s.writeHead(200, { 'content-type': { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript' }[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(s); }); await new Promise((k) => srv.listen(0, '127.0.0.1', k));
+const b = await require('puppeteer').launch({ headless: 'new', args: ['--no-sandbox', '--disable-gpu'] }), p = await b.newPage(); await p.goto(`http://127.0.0.1:${srv.address().port}/studio/engine/page.html`); await p.waitForFunction('window.STUDIO');
+const pics = await p.evaluate(async () => {
+  const C = await import('/studio/engine/core.js'), S = await import('/studio/engine/sets.js'), I = await import('/studio/engine/icons.js'), V = await import('/studio/engine/viz.js'); await Promise.all(C.FACES.map(async ([f, w, file]) => document.fonts.add(await new FontFace(f, `url(/assets/fonts/${file})`, { weight: String(w) }).load())));
+  const o = {}, make = (id, w, h, k, f) => { const c = document.createElement('canvas'); c.width = w * k; c.height = h * k; const g = c.getContext('2d'), pen = new C.Pen(g, k, {}); pen.begin(1); f(pen); o[id] = c.toDataURL('image/webp', 0.86); };
+  for (const n of S.SET_NAMES) make(`background-${n}`, 1080, 1350, 0.3, (q) => { S.drawSet(q, n, 0, 0, 1080, 675, S.SKIN.pop); S.drawSet(q, n, 0, 675, 1080, 675, S.SKIN.ink); });
+  const col = ['red', 'blue', 'green', 'gold']; Object.keys(I.ICON).forEach((n, i) => make(`icon-${n}`, 120, 120, 2, (q) => I.icon(q, n, 60, 60, 96, col[i % 4]))); for (const n of Object.keys(V.VIZ)) make(`diagram-${n}`, 1000, 700, 0.36, (q) => { q.rect(0, 0, 1000, 700, '#F4E8CF'); V.VIZ[n](q, 9, 4, [20, 20, 960, 640]); }); return o;
+}); await b.close(); srv.close(); for (const [k, u] of Object.entries(pics)) fs.writeFileSync(path.join(M, k + '.webp'), Buffer.from(u.split(',')[1], 'base64'));
+// sounds and small pictures
+for (const a of A) {
+  const n = a.id.replaceAll('/', '-'); if (a.kind === 'music' || a.kind === 'sound effect') { a.sound = `media/${n}.m4a`; const f = path.join(D, a.sound); if (!fs.existsSync(f) && a.ready) { const s = a.kind === 'music', W = path.join(M, n + '.wav'); soundtrack({ duration: s ? 12 : 2.6, cues: s ? [] : [{ t: 0.02, name: a.name, midi: 79, g: 0.8, ...(a.name === 'riser' ? { dur: 2.2 } : {}) }], spec: { id: 'catalog', music: s ? a.name.toLowerCase() : 'none' } }, W); spawnSync('ffmpeg', ['-v', 'error', '-y', '-i', W, '-c:a', 'aac', '-b:a', '128k', f]); fs.rmSync(W); } continue; }
+  let src = pics[n] ? null : a.preview || (/\.(webp|mp4)$/.test(a.file || '') ? a.file : a.still ? `assets/generated/studio/${a.members[0]}/academy/${a.still}.bust.open.webp` : null); if (pics[n]) { a.pic = `media/${n}.webp`; continue; } if (!src || !fs.existsSync(path.join(ROOT, src))) continue; a.pic = `media/${n}.webp`; const f = path.join(D, a.pic), st = fs.statSync(path.join(ROOT, src)); if (fs.existsSync(f) && fs.statSync(f).mtimeMs > st.mtimeMs) continue;
+  const R = spawnSync('ffmpeg', ['-v', 'error', '-y', ...(src.endsWith('.mp4') ? ['-ss', String(Math.min(9, (a.duration || 10) * 0.4))] : []), '-i', path.join(ROOT, src), '-frames:v', '1', '-vf', "scale='if(gt(a,1),440,-2)':'if(gt(a,1),-2,400)':flags=area", '-c:v', 'libwebp', '-pix_fmt', src.endsWith('.webp') ? 'yuva420p' : 'yuv420p', '-quality', '82', f]); if (R.status) console.error(a.id, R.stderr.toString().slice(-200));
+}
+fs.writeFileSync(path.join(D, 'catalog.json'), JSON.stringify(A, null, 1));
+fs.writeFileSync(path.join(D, 'index.html'), fs.readFileSync(path.join(ROOT, 'studio/catalog.html'), 'utf8').replace('/*DATA*/', () => 'const A = ' + JSON.stringify(A).replaceAll('<', '\\u003c') + ';'));
+const n = {}; A.forEach((a) => (n[a.kind] = (n[a.kind] || 0) + 1)); console.log(Object.entries(n).map(([k, v]) => `${k} ${v}`).join(', ')); console.log(`${A.length} assets (${A.filter((a) => a.use === 'cpu').length} usable on the CPU) -> ${path.relative(ROOT, path.join(D, 'index.html'))}`);

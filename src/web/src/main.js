@@ -1,3 +1,6 @@
+import { MotionClip } from './motionclip.js';
+import { hideCoveredSkin, insetSkin, LEGS } from './coveredSkin.js';
+import { drawMemory } from './hud_gc.js';
 // STEM POP renderer: deterministic, frame-addressed. Driven by scripts/render.mjs via window.STEM.
 import * as THREE from 'three';
 import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
@@ -8,7 +11,7 @@ import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
 import { BokehPass } from 'three/examples/jsm/postprocessing/BokehPass.js';
 import { SMAAPass } from 'three/examples/jsm/postprocessing/SMAAPass.js';
 import { loadIdol } from './character.js';
-import { Choreo } from './choreo.js';
+import { Choreo, setPlantYaw } from './choreo.js';
 import { buildWorld, Holo } from './world.js';
 import { trainHistory, gdPath, surfGrad, surf } from './nn.js';
 import { drawSubtitle, drawTag, drawTitle, PANELS, FONT } from './hud.js';
@@ -24,10 +27,13 @@ import { Interact } from './interact.js';
 import { drawOverlays } from './hud_maze.js';
 import { recolorOutfit } from './recolor.js';
 import { aimHead } from './aim.js';
-import { MotionClip } from './motionclip.js';
-import { hideCoveredSkin } from './coveredSkin.js';
 import { measureMarks } from './handmarks.js';
 import { Morph } from './morph.js';
+import { runBench } from './motion/bench.js';
+import { MotionSystem } from './motion/system.js';
+import { MotionDebug } from './motion/debug.js';
+import { summarize } from './motion/qa.js';
+import { eyes, lookObj } from './motion/contact.js';
 Object.assign(PANELS, ATTN_PANELS, SONG_PANELS);
 
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
@@ -152,6 +158,10 @@ async function init(cfg) {
   S.songWorld = new SongWorld(S.scene, S.sb, S.renderer);
   S.interact = S.sb.props || S.sb.contacts ? new Interact(S.scene, S.sb, S.renderer) : null; // hand contacts and carried objects
   S.grounds.sw = (x, z) => S.songWorld.groundAt(x, z);
+  // idol-motion: support surfaces (ground "stage"), partner interactions, validators and (opt-in) corrections
+  S.motion = new MotionSystem(S.sb, { fix: cfg.motionFix, fps: cfg.fps || 30 }); setPlantYaw(S.motion.fix);
+  S.grounds.stage = S.motion.surfaces.ground; S.grounds.__surfaces = S.motion.surfaces;
+  if (S.motion.surfaces.boxes.length || S.motion.surfaces.slopes.length) S.scene.add(S.motion.surfaces.buildMeshes(S.sb.surfaceStyle || {}));
   // cast
   // cast + wardrobe: one Idol per (member, outfit) with identical choreography; dressAt(t) shows the active
   // one. Outfit changes (song cast.json "wardrobe") must land on a shot cut, so a costume never pops mid-shot.
@@ -176,6 +186,11 @@ async function init(cfg) {
       idol.outfit = o; idol.character = char;
       idol.settle = !!S.sb.strictCam;
       if ((S.cast.recolor || {})[`${char}/${o}`]) recolorOutfit(idol.vrm, S.cast.recolor[`${char}/${o}`]);
+      S.motion.attach(idol, { soleFit: !!S.sb.soleFit }); // calibrate proxies/anatomy/soles from this model's rest geometry
+      // skin under clothes is cut away; a lifted sleeve then shows the dark outline shell through the hole. Draw the far skin instead.
+      if (S.sb.closeSkin) idol.vrm.scene.traverse((o) => { for (const m of [].concat(o.material || [])) if (/Body.*SKIN/i.test(m.name) && !/Outline/i.test(m.name)) m.side = THREE.DoubleSide; });
+      if ((S.sb.insetFeet || {})[id]?.includes(o)) insetSkin(idol.vrm);
+      if ((S.sb.insetLegs || {})[id]?.includes(o)) insetSkin(idol.vrm, LEGS); // the safety shorts are painted on the skin: keep them under trousers
       idol.root.visible = false;
       S.scene.add(idol.root);
       idol.choreo = new Choreo(idol, S.sb.choreo[id], beats, S.sb.start[id], S.grounds);
@@ -183,9 +198,24 @@ async function init(cfg) {
     }
   }
   for (const [id, segs] of Object.entries(S.sb.choreo)) if (segs.some((q) => q.handsOn)) Object.values(S.wardrobe[id] || {}).forEach((i) => measureMarks(i));
-  await loadClips();
+  if (S.sb.clips) await loadClips();   // named clips per member (Beyond the Maze); otherwise a segment names its file
+  else {
+  // captured dances: choreo segment { clip: 'songs/.../x.json', clipStart, clipRate }. Only clips that passed the gate, only
+  // on the outfit they were solved for (tools/mocap, docs/MOTION_CAPTURE.md).
+  S.clips = {};
+  for (const [id, set] of Object.entries(S.wardrobe)) for (const seg of S.sb.choreo[id].filter((s) => s.clip)) {
+    const clip = S.clips[seg.clip] = S.clips[seg.clip] || await MotionClip.load('/' + seg.clip);
+    if (!clip.passed) throw new Error(`clip ${seg.clip} did not pass the motion capture gate`);
+    dressAt(seg.t0); const idol = S.idols[id];
+    if (clip.data.vrm !== S.castAll.members[idol.character].outfits?.[idol.outfit]) throw new Error(`clip ${seg.clip} was solved for ${clip.data.vrm}, not ${idol.character} ${idol.outfit}`);
+    if (seg.clipStart + (seg.t1 - seg.t0) * (seg.clipRate ?? 1) > clip.duration + 1e-3) throw new Error(`clip ${seg.clip} is shorter than its segment`);
+    if (!idol.skinHidden) { hideCoveredSkin(idol.vrm); idol.skinHidden = true; }
+  }
+  }
   if (S.sb.morph) S.morph = new Morph(S.scene, S.sb.morph, S.wardrobe[S.sb.morph.who], S.renderer);
   dressAt(0);
+  S.motionLinked = await S.motion.link(Object.values(S.wardrobe).flatMap((w) => Object.values(w)));
+  if (cfg.motionDebug) S.motionDebug = new MotionDebug(S.scene);
   S.holos = {};
   for (const h of S.sb.holos || []) {
     const holo = new Holo(1280, 800, h.width || 3.6);
@@ -383,12 +413,12 @@ function placeRoots(t) {
   }
 }
 // recorded motion (tools/mocap): segment {clip, clip0, rate}; the face, lip sync and eyes stay ours
-function playClip(id, idol, cs, pose, t, dt) {
+function namedClip(id, idol, cs, pose, t) {
   if (idol._clipSeg !== cs) { idol._clipSeg = cs; idol._forceReset = true; }
-  const c = S.clips[cs.clip][id], m = c.sample((cs.clip0 || 0) + (t - cs.t0) * (cs.rate || 1));
+  const m = S.clips[cs.clip][id].sample((cs.clip0 || 0) + (t - cs.t0) * (cs.rate || 1));
   m.expr = pose.expr; m.look = pose.look;
-  idol.applyMotion(m, dt, { x: pose.root[0], y: pose.rootY || 0, z: pose.root[1], yaw: pose.yaw });
   idol._lastRoot = [1e6, 1e6]; // the next authored segment starts on a cut: its springs settle again
+  return { sample: m, place: { x: pose.root[0], y: pose.rootY || 0, z: pose.root[1], yaw: pose.yaw }, low: { swingL: m.contact.left ? -1 : 0.5, swingR: m.contact.right ? -1 : 0.5 } };
 }
 async function loadClips() {
   S.clips = {};
@@ -414,30 +444,53 @@ function poseAll(t, dt) {
       const fo = S.cfg.faceOverride[id], f = typeof fo === 'string' ? faceAt(fo, 0) : fo;
       const { tilt, ...ch } = f || {}; pose.expr = ch;
     }
-    pose.expr = { ...(pose.expr || {}), ...mouth(idol, t, cue, sing.includes(id) && !S.cfg.faceOverride), blink: S.cfg.faceOverride ? 0 : blink };
+    pose.expr = { ...(pose.expr || {}), ...mouth(idol, t, cue, sing.includes(id) && !S.cfg.faceOverride && !(at(S.sb.shots, t) || {}).hush), blink: S.cfg.faceOverride ? 0 : blink };
     const cs = idol.choreo.segs[idol.choreo.segAt(t)];
     pose.look = cs.look && S.idols[cs.look] ? S.idols[cs.look].b('head') : S.camera;
     if (!cs.look && !cs.lookAt && !sing.includes(id) && sing.length === 1 && S.idols[sing[0]] && sing[0] !== id) pose.look = S.idols[sing[0]].b('head');
     if (cs.lookAt) { idol._lookObj = idol._lookObj || new THREE.Object3D(); idol._lookObj.position.set(...cs.lookAt); idol._lookObj.updateMatrixWorld(); pose.look = idol._lookObj; }
     const shot = at(S.sb.shots, t);
     if (shot && shot.lookAway && shot.lookAway.includes(id)) pose.look = null;
-    if (cs.clip) return playClip(id, idol, cs, pose, t, dt);
-    idol._clipSeg = null;
-    if (cs.handsOn) pose.handsOn = cs.handsOn;
-    if (S.sb.aim) aimHead(S, idol, id, pose, t);
-    if (S.interact) S.interact.pose(id, pose, t, cast);
-    const prevSh = idol.qaShoulder || 0;
-    idol.apply(pose, dt);
-    if ((idol.qaShoulder || 0) > prevSh) (S.qa.shoulderTimes = S.qa.shoulderTimes || []).push([+t.toFixed(2), id, idol.choreo.segs[idol.choreo.segAt(t)].move]);
+    if (!cs.clip) {
+      if (cs.handsOn) pose.handsOn = cs.handsOn;
+      if (S.sb.aim) aimHead(S, idol, id, pose, t);
+      if (S.interact) S.interact.pose(id, pose, t, cast); // grips and object contacts, before the motion guard
+    }
+    if (S.motion.fix && cs.look && S.idols[cs.look]) pose._lookEyes = cs.look; // eye contact targets the eyes, not the head bone
+    if (cs.clip && S.sb.clips) pose.clip = namedClip(id, idol, cs, pose, t);
+    else if (cs.clip) {
+      const sample = S.clips[cs.clip].sample((cs.clipStart || 0) + (t - cs.t0) * (cs.clipRate ?? 1)), ref = S.clips[cs.clip].sample(cs.clipStart || 0).hips;
+      sample.hips = [sample.hips[0] - ref[0], sample.hips[1], sample.hips[2] - ref[2]];
+      sample.expr = pose.expr; sample.look = pose.look;
+      // clipOpen [t0, t1, degrees]: lift both arms a little away from the body where the hands brush the thighs
+      for (const [a, b, deg] of cs.clipOpen || []) {
+        const w = smooth((t - a) / 0.15) * (1 - smooth((t - b + 0.15) / 0.15));
+        if (w > 0) for (const [S2, k] of [['left', 1], ['right', -1]]) sample.rot[S2 + 'UpperArm'].premultiply(new THREE.Quaternion().setFromAxisAngle(V(0, 0, 1), k * deg * DEG * w));
+      }
+      pose.clip = { sample, place: { x: cs.at[0], z: cs.at[1], yaw: cs.yaw || 0 }, low: { swingL: sample.contact.left ? -1 : 0.5, swingR: sample.contact.right ? -1 : 0.5 } };
+    }
+    return pose;
   };
-  for (const [id, idol] of Object.entries(S.idols)) poseOne(id, idol, S.idols);
+  const poses = {};
+  for (const [id, idol] of Object.entries(S.idols)) {
+    poses[id] = poseOne(id, idol, S.idols);
+  }
+  const prevSh = Object.fromEntries(Object.entries(S.idols).map(([id, idol]) => [id, idol.qaShoulder || 0]));
+  S.motion.frame(t, dt, poses, S.idols, { contacts: S.interact ? S.interact.declared(t) : [], beforeGaze: (id, pose) => {
+    if (!pose._lookEyes) return; const o = lookObj(S.idols[id]); o.position.copy(eyes(S.idols[pose._lookEyes])); o.updateMatrixWorld(); pose.look = o;
+  } });
+  for (const [id, idol] of Object.entries(S.idols)) if ((idol.qaShoulder || 0) > prevSh[id]) (S.qa.shoulderTimes = S.qa.shoulderTimes || []).push([+t.toFixed(2), id, idol.choreo.segs[idol.choreo.segAt(t)].move]);
+  // recline: solved and checked standing up, then the whole performer is laid on her back (hair and skirt keep their standing drape)
+  for (const idol of Object.values(S.idols)) { const cs = idol.choreo.segs[idol.choreo.segAt(t)]; if (!cs.recline) continue;
+    idol.root.quaternion.multiply(new THREE.Quaternion().setFromAxisAngle(V(1, 0, 0), -Math.PI / 2)); idol.root.position.y += cs.recline; idol.root.updateMatrixWorld(true); }
   if (S.morph) { // outfit transformation: the next outfit plays the same pose while the ring passes
     const d = S.morph.d, on = S.morph.active(t), G = S.morph.B, A = S.idols[d.who];
     if (on !== S.morph.on) { S.morph.on = on; S.idolMeshes = null; if (on) G._forceReset = true; }
-    if (on) { G.root.visible = true; G.root.position.copy(A.root.position); G.root.rotation.copy(A.root.rotation); G.root.updateMatrixWorld(true); poseOne(d.who, G, { ...S.idols, [d.who]: G }); }
+    if (on) { G.root.visible = true; G.root.position.copy(A.root.position); G.root.rotation.copy(A.root.rotation); G.root.updateMatrixWorld(true); G.apply(poseOne(d.who, G, { ...S.idols, [d.who]: G }), dt); }
     else if (A !== G) G.root.visible = false;
     S.morph.update(t, { x: A.root.position.x, y: A.root.position.y, z: A.root.position.z, yaw: A.root.rotation.y });
   }
+  if (S.motionDebug) S.motionDebug.update(S.idols, S.motion.last);
   const ob = at(S.sb.orbs || [], t);
   S.orb.visible = !!ob;
   if (ob) {
@@ -484,7 +537,7 @@ function update(t, dt) {
   S.setP.walls.forEach((h, i) => { h.mesh.visible = setName === 'holo'; if (h.mesh.visible) h.draw((ctx, cw, ch) => PANELS[['trainval', 'lr', 'overfit'][i]](ctx, 0, 0, cw, ch, cw / 1280, ((t * 0.12 + i * 0.33) % 1.2) / 1.1, i === 1 ? -1 : null)); });
   for (const [id, idol] of Object.entries(S.idols)) {
     let sh = S.setP.shadows[id];
-    if (!sh) { sh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: S.setP.pool.material.map, color: '#2a1f3a', transparent: true, opacity: 0.55, depthWrite: false })); sh.rotation.x = -Math.PI / 2; S.scene.add(sh); S.setP.shadows[id] = sh; }
+    if (!sh) { sh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: S.setP.pool.material.map, color: S.sb.shadowTint || '#2a1f3a', transparent: true, opacity: 0.55, depthWrite: false })); sh.rotation.x = -Math.PI / 2; S.scene.add(sh); S.setP.shadows[id] = sh; }
     sh.visible = lightFloor || ownFloor; sh.position.set(idol.root.position.x, (S.sb.world === 'maze' ? idol.root.position.y : 0) + 0.006, idol.root.position.z); sh.scale.set(0.9, 0.9, 0.9);
   }
   S.bloom.threshold = setName === 'library' ? 1.2 : setName === 'dawn' ? 1.1 : setName === 'white' ? 1.4 : setName === 'classroom' ? 1.3 : setName === 'garden' ? 1.15 : setName === 'pink' ? 1.05 : 0.92;
@@ -555,6 +608,12 @@ function update(t, dt) {
     }
   }
   if (S.sb.strictCam) placeRoots(t); // exact on cuts: the camera sees this frame's positions, not the previous frame's
+  // On the first frame of a shot the performers still stand where the previous shot left them, so a camera aimed at
+  // them would miss for one frame. Opt-in (sb.exactCuts): place the skeletons for this time before aiming.
+  if (S.sb.exactCuts && S.cutShot !== shot) {
+    S.cutShot = shot;
+    for (const idol of Object.values(S.idols)) idol.poseSkeleton(idol.choreo.pose(t, { E: energy(t), portrait: S.layout === 'portrait' }));
+  }
   // camera then pose (pose uses camera for lookAt; camera uses performers -> use previous pose positions)
   shotCamera(S.cfg.camOverride ? { ...shot, t0: shot.t0, t1: shot.t1, cam: { shake: 0, ...S.cfg.camOverride } } : shot, t);
   // v6 spectacle: tower activation wave, constellation awakening, valley flowers blooming, fireworks
@@ -653,6 +712,7 @@ function composite(t, info) {
   if (S.sb.overlays && !S.cfg.noHud) drawOverlays(ctx, W, H, t, S.sb.overlays, S.songWorld.maze, S.layout);
   const cue = cueAt(t);
   const place = (ins && ia > 0.3) ? (teach && !port ? 'br' : 'bc') : (shot.sub || 'bl');
+  if (!S.cfg.noHud && S.sb.world === 'memory') drawMemory(ctx,W,H,t,shot,S.songWorld.memoryOrigin);
   if (!S.cfg.noHud) drawSubtitle(ctx, W, H, cue, t, place, S.layout);
   // transitions: flash / fade at shot boundaries
   for (const tr of S.sb.flashes || []) {
@@ -752,7 +812,7 @@ async function frame(t, opts = {}) {
     const put = (l, da, y) => l.position.set(Math.sin(a + da) * 8, y, Math.cos(a + da) * 8); put(L.key, k, 5.5); put(L.rim, k + 2.6, 5); put(L.rim2, k - 2.9, 4);
   }
   S.songWorld.post(t, { shot: info.shot, setName: S.setName, camera: S.camera, bp: info.bp, idols: S.idols, hide: !!S.cfg.debugShorts });
-  S.fx.update(t, S.sb.motionFx === false ? {} : S.idols, { orbs: S.sb.orbs, camera: S.camera });
+  if (S.sb.world !== 'memory') S.fx.update(t, S.sb.motionFx === false ? {} : S.idols, { orbs: S.sb.orbs, camera: S.camera });
   S.qa.frames++;
   if (opts.warm) return;
   renderSelective(info);
@@ -769,4 +829,13 @@ function snapshot(type = 'image/jpeg') { return S.out.toDataURL(type, 0.92); }
 function qa() { const st = S.qa.shoulderTimes || []; const byMove = {}; st.forEach(([t, id, m]) => { byMove[m] = (byMove[m] || 0) + 1; });
   const q = { ...S.qa, shoulderTimes: undefined, shoulderByMove: byMove, shoulderSample: st.filter((_, i) => i % 15 === 0).slice(0, 40), shoulderBehind: 0, maxElbowFlexDeg: 0 }; for (const idol of Object.values(S.wardrobe || {}).flatMap((w) => Object.values(w))) { q.armLimited += idol.qaArm || 0; q.shoulderBehind += idol.qaShoulder || 0; q.maxElbowFlexDeg = Math.max(q.maxElbowFlexDeg, Math.round((idol.qaFlexMax || 0) * 57.3)); q['shorts_' + idol.character + '_' + idol.outfit] = idol.shorts; if (idol.qaWristMax) q['wrist_' + idol.character] = { bendDeg: Math.round(idol.qaWristMax * 57.3), rollDeg: Math.round(idol.qaRollMax * 57.3), clamped: idol.qaWristClamp || 0 }; } if (S.interact) q.interact = S.interact.qa; if (S.songWorld.impl && S.songWorld.impl.qa) q.maze = S.songWorld.impl.qa; return q; }
 function greenCount() { const d = S.ctx.getImageData(0, 0, S.W, S.H).data; let n = 0; for (let i = 0; i < d.length; i += 4) if (d[i + 1] > 140 && d[i] < 90 && d[i + 2] < 90) n++; return n; }
-window.STEM = { init, frame, snapshot, qa, greenCount, S, FACES };
+// idol-motion validator API (scripts/motion_qa.mjs)
+function motionStart() { S.motion.record = true; S.motion.frameNo = 0; S.motion.report = new S.motion.report.constructor(S.cfg.fps || 30); S.motion.timing = { frames: 0, ms: 0 }; }
+function motionReport(meta = {}) {
+  const rep = S.motion.report.finish({ fix: S.motion.fix, ...meta, msPerFrame: +(S.motion.timing.ms / Math.max(1, S.motion.timing.frames)).toFixed(2),
+    linkedSpringJoints: S.motionLinked, proxies: Object.fromEntries(Object.entries(S.wardrobe).flatMap(([id, w]) => Object.values(w).map((i) => [id + ':' + i.outfit, i.proxyMeta]))) });
+  return { report: rep, log: S.motion.report.log, summary: summarize(rep) };
+}
+function setCam(cam) { S.cfg.camOverride = cam; }
+function motionInfo(t) { return { last: S.motion.last && { t: S.motion.last.t, violations: S.motion.last.violations.map(({ n, pA, pB, ...v }) => ({ ...v, at: pA ? pA.clone().lerp(pB, 0.5).toArray() : null })), active: S.motion.last.active } }; }
+window.STEM = { init, frame, snapshot, qa, greenCount, S, FACES, motionStart, motionReport, setCam, motionInfo, motionBench: (o) => runBench(S, o) };

@@ -1,0 +1,33 @@
+id: chat-004-thinking-of-you
+format: chat
+title: 어제부터 계속 생각났어
+theme: cherry
+pov: bomi
+mood: neutral
+clock: "21:03"
+room: { name: "STEM POP" }
+music: walk
+script:
+  - { who: haeon, say: "설아, 어제부터 계속 생각났어" , react: curious }
+  - { who: seol, say: "나도.", react: shocked }
+  - { think: "뭐가? 뭐가??" }
+  - { who: haeon, say: "처음엔 별로였는데 볼수록 예쁘더라" }
+  - { who: seol, say: "옆에 두면 마음이 편해져." , react: shy }
+  - { draft: "둘이 언제부터야?" }
+  - { who: yul, say: "저기 우리도 여기 있는데" }
+  - { who: haeon, say: "그래서 이름도 지어 줬어" }
+  - { who: seol, say: "뭐라고." }
+  - { who: haeon, say: "초록이", react: confused }
+  - { who: bomi, say: "초록이???" }
+  - { who: haeon, photo: { title: "연습실 창가 화분", bar: "#1F5B47", lines: ["이름  초록이", "물    3일에 한 번", "자리  햇빛 잘 드는 곳"] } }
+  - { who: bomi, say: "화분 얘기였어????", react: down }
+  - { who: seol, say: "그럼 뭔 줄 알았는데." }
+  - { who: yul, say: "ㅋㅋ 난 처음부터 알고 있었지", react: teasing }
+  - { who: haeon, say: "율아 너 방금 나한테 축가 불러 준다며…" }
+  - { who: yul, sticker: shy, react: celebrate }
+meta:
+  title: "단톡방에서 갑자기 고백하는 두 사람 | STEM POP 단톡방 #Shorts"
+  description: "“처음엔 별로였는데 볼수록 예쁘더라.” 끝까지 읽어 보세요."
+  tags: [단톡방, 썸, 반전, 로맨스 코미디, STEM POP]
+  hook: "어제부터 계속 생각났어"
+  thumb: 7

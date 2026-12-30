@@ -1,0 +1,38 @@
+[
+ {
+  "id": "true-berry",
+  "difficulty": 5,
+  "q": "To a botanist, which one is a **berry**?",
+  "answer": "Banana",
+  "wrong": [
+   "Strawberry",
+   "Raspberry",
+   "Blackberry"
+  ],
+  "note": "The other three only sound like berries",
+  "proof": {
+   "rule": "only",
+   "values": {
+    "Banana": true,
+    "Strawberry": false,
+    "Raspberry": false,
+    "Blackberry": false
+   }
+  },
+  "sources": [
+   "https://www.livescience.com/57477-why-are-bananas-considered-berries.html",
+   "https://www.mcgill.ca/oss/node/6843"
+  ],
+  "checked": "2026-12-27",
+  "ko": {
+   "q": "식물학에서 진짜 **장과(베리)**는?",
+   "answer": "바나나",
+   "wrong": [
+    "딸기",
+    "라즈베리",
+    "블랙베리"
+   ],
+   "note": "나머지는 이름만 베리예요"
+  }
+ }
+]

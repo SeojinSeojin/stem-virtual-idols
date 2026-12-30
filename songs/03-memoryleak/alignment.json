@@ -1,0 +1,401 @@
+{
+ "lines": [
+  {
+   "line_id": 0,
+   "section": "hook",
+   "original": "Garbage collection, let me go",
+   "start": 0.05,
+   "end": 2.78,
+   "display_end": 2.86,
+   "needs_review": true,
+   "words": [
+    {
+     "word": "Garbage",
+     "start": 0.05,
+     "end": 0.8
+    },
+    {
+     "word": "collection,",
+     "start": 0.8,
+     "end": 1.68
+    },
+    {
+     "word": "let",
+     "start": 1.68,
+     "end": 2.02
+    },
+    {
+     "word": "me",
+     "start": 2.02,
+     "end": 2.36
+    },
+    {
+     "word": "go",
+     "start": 2.36,
+     "end": 2.78
+    }
+   ]
+  },
+  {
+   "line_id": 1,
+   "section": "hook",
+   "original": "쓰지 않는 메모리를 돌려줘",
+   "start": 2.8,
+   "end": 5.83,
+   "display_end": 5.91,
+   "needs_review": true,
+   "words": [
+    {
+     "word": "쓰지",
+     "start": 2.8,
+     "end": 3.32
+    },
+    {
+     "word": "않는",
+     "start": 3.32,
+     "end": 3.6
+    },
+    {
+     "word": "메모리를",
+     "start": 3.6,
+     "end": 4.8
+    },
+    {
+     "word": "돌려줘",
+     "start": 4.8,
+     "end": 5.83
+    }
+   ]
+  },
+  {
+   "line_id": 2,
+   "section": "hook",
+   "original": "새 객체가 태어나는 곳은 heap",
+   "start": 6,
+   "end": 8.86,
+   "display_end": 8.94,
+   "needs_review": true,
+   "words": [
+    {
+     "word": "새",
+     "start": 6,
+     "end": 6.24
+    },
+    {
+     "word": "객체가",
+     "start": 6.24,
+     "end": 6.84
+    },
+    {
+     "word": "태어나는",
+     "start": 6.84,
+     "end": 7.86
+    },
+    {
+     "word": "곳은",
+     "start": 7.86,
+     "end": 8.28
+    },
+    {
+     "word": "heap",
+     "start": 8.28,
+     "end": 8.86
+    }
+   ]
+  },
+  {
+   "line_id": 3,
+   "section": "hook",
+   "original": "Reference로 이어지는 memory",
+   "start": 9,
+   "end": 11.88,
+   "display_end": 11.96,
+   "needs_review": true,
+   "words": [
+    {
+     "word": "Reference로",
+     "start": 9,
+     "end": 9.92
+    },
+    {
+     "word": "이어지는",
+     "start": 9.92,
+     "end": 10.64
+    },
+    {
+     "word": "memory",
+     "start": 10.64,
+     "end": 11.88
+    }
+   ]
+  },
+  {
+   "line_id": 4,
+   "section": "rap",
+   "original": "Root에서 참조를 따라가 mark",
+   "start": 12,
+   "end": 15.1,
+   "display_end": 15.18,
+   "needs_review": true,
+   "words": [
+    {
+     "word": "Root에서",
+     "start": 12,
+     "end": 12.96
+    },
+    {
+     "word": "참조를",
+     "start": 12.96,
+     "end": 13.78
+    },
+    {
+     "word": "따라가",
+     "start": 13.78,
+     "end": 14.36
+    },
+    {
+     "word": "mark",
+     "start": 14.36,
+     "end": 15.1
+    }
+   ]
+  },
+  {
+   "line_id": 5,
+   "section": "rap",
+   "original": "닿을 수 있는 객체는 살아남아",
+   "start": 15.22,
+   "end": 17.85,
+   "display_end": 17.93,
+   "needs_review": true,
+   "words": [
+    {
+     "word": "닿을",
+     "start": 15.22,
+     "end": 15.68
+    },
+    {
+     "word": "수",
+     "start": 15.68,
+     "end": 15.86
+    },
+    {
+     "word": "있는",
+     "start": 15.86,
+     "end": 16.12
+    },
+    {
+     "word": "객체는",
+     "start": 16.12,
+     "end": 16.98
+    },
+    {
+     "word": "살아남아",
+     "start": 16.98,
+     "end": 17.85
+    }
+   ]
+  },
+  {
+   "line_id": 6,
+   "section": "rap",
+   "original": "서로를 가리켜도 root와 끊기면",
+   "start": 17.88,
+   "end": 22,
+   "display_end": 22.08,
+   "needs_review": true,
+   "words": [
+    {
+     "word": "서로를",
+     "start": 17.88,
+     "end": 18.62
+    },
+    {
+     "word": "가리켜도",
+     "start": 18.62,
+     "end": 19.38
+    },
+    {
+     "word": "root와",
+     "start": 19.38,
+     "end": 20.36
+    },
+    {
+     "word": "끊기면",
+     "start": 20.36,
+     "end": 22
+    }
+   ]
+  },
+  {
+   "line_id": 7,
+   "section": "rap",
+   "original": "Unreachable, sweep으로 회수해",
+   "start": 22.12,
+   "end": 25.15,
+   "display_end": 25.229999999999997,
+   "needs_review": true,
+   "words": [
+    {
+     "word": "Unreachable,",
+     "start": 22.12,
+     "end": 23.2
+    },
+    {
+     "word": "sweep으로",
+     "start": 23.2,
+     "end": 24.14
+    },
+    {
+     "word": "회수해",
+     "start": 24.14,
+     "end": 25.15
+    }
+   ]
+  },
+  {
+   "line_id": 8,
+   "section": "final",
+   "original": "Garbage collection, let me go",
+   "start": 25.26,
+   "end": 28.31,
+   "display_end": 28.389999999999997,
+   "needs_review": true,
+   "words": [
+    {
+     "word": "Garbage",
+     "start": 25.26,
+     "end": 26.08
+    },
+    {
+     "word": "collection,",
+     "start": 26.08,
+     "end": 27.02
+    },
+    {
+     "word": "let",
+     "start": 27.02,
+     "end": 27.44
+    },
+    {
+     "word": "me",
+     "start": 27.44,
+     "end": 27.74
+    },
+    {
+     "word": "go",
+     "start": 27.74,
+     "end": 28.31
+    }
+   ]
+  },
+  {
+   "line_id": 9,
+   "section": "final",
+   "original": "직접 free 없이 공간을 돌려줘",
+   "start": 28.36,
+   "end": 31.23,
+   "display_end": 31.31,
+   "needs_review": true,
+   "words": [
+    {
+     "word": "직접",
+     "start": 28.36,
+     "end": 28.7
+    },
+    {
+     "word": "free",
+     "start": 28.7,
+     "end": 29
+    },
+    {
+     "word": "없이",
+     "start": 29,
+     "end": 29.32
+    },
+    {
+     "word": "공간을",
+     "start": 29.32,
+     "end": 30.26
+    },
+    {
+     "word": "돌려줘",
+     "start": 30.26,
+     "end": 31.23
+    }
+   ]
+  },
+  {
+   "line_id": 10,
+   "section": "final",
+   "original": "안 쓰는 객체도 참조가 남으면",
+   "start": 31.34,
+   "end": 34.4,
+   "display_end": 34.48,
+   "needs_review": true,
+   "words": [
+    {
+     "word": "안",
+     "start": 31.34,
+     "end": 31.52
+    },
+    {
+     "word": "쓰는",
+     "start": 31.52,
+     "end": 32
+    },
+    {
+     "word": "객체도",
+     "start": 32,
+     "end": 32.8
+    },
+    {
+     "word": "참조가",
+     "start": 32.8,
+     "end": 33.58
+    },
+    {
+     "word": "남으면",
+     "start": 33.58,
+     "end": 34.4
+    }
+   ]
+  },
+  {
+   "line_id": 11,
+   "section": "final",
+   "original": "Memory leak, 놓아주지 못한 너",
+   "start": 34.48,
+   "end": 38.4,
+   "display_end": 38.48,
+   "needs_review": true,
+   "words": [
+    {
+     "word": "Memory",
+     "start": 34.48,
+     "end": 35
+    },
+    {
+     "word": "leak,",
+     "start": 35,
+     "end": 35.64
+    },
+    {
+     "word": "놓아주지",
+     "start": 35.64,
+     "end": 36.76
+    },
+    {
+     "word": "못한",
+     "start": 36.76,
+     "end": 37.58
+    },
+    {
+     "word": "너",
+     "start": 37.58,
+     "end": 38.4
+    }
+   ]
+  }
+ ]
+}

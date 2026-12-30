@@ -2,6 +2,7 @@
 
 Offline: one person, one fixed camera, local video file -> reusable VRM motion clip, repaired and checked before it may be rendered.
 Status 2026-12-27: working baseline. First used in a song in Beyond the Maze (branch `production/rl-beyond-the-maze`).
+Status 2026-12-27: working baseline. Since 2026-12-29 a song storyboard can play a clip (step 5; first used in LET ME GO). Authored choreography is unchanged.
 
 ```bash
 scripts/mocap.sh setup                                    # .venv-mocap + pinned models (sha256 checked)
@@ -45,6 +46,14 @@ Check hands, shoulders, knees from the side, feet on the floor, and every time l
 - for that member and time span, call `idol.applyMotion(clip.sample(t - start), dt, { x, z, yaw })` instead of `idol.apply`;
 - call `hideCoveredSkin(idol.vrm)` (`coveredSkin.js`) once per idol that plays clips;
 - blend or cut between authored moves and the clip (cut on a shot change is simplest), then run the Q1 coverage scan and the `QA:` line, which have never been run on clips.
+**5. Using a clip in a music video.** Put the solved clip in `songs/<song>/motion/<name>.json` and name it on the cue:
+
+- `clip`: file name without `.json`; `clipStart`: seconds into the clip; `clipRate`: playback speed (fit the dance's pulse to the song's beat); `clipOpen`: optional `[[t0, t1, degrees]]` in song time, lifts both arms away from the body where hands brush the thighs.
+- The clip's first hip position is placed on the cue's `at`, turned by its `yaw`. Face, gaze and singing mouth still come from the cue.
+- `main.js` refuses to start if the clip did not pass the gate, was solved for another VRM or outfit, or is shorter than the cue. Solve one clip per performer and outfit.
+- `scripts/motion_qa.mjs` checks the played frames together with the partner; the cue still has to pass it.
+
+Example: `dance_seol` and `dance_bomi` in `songs/03-memoryleak/motion/`, from https://mixkit.co/free-stock-video/dynamic-choreography-by-a-girl-on-the-street-at-night-51304/ (Mixkit free video licence: music videos and commercial projects allowed; the licence does not settle rights in the choreography). Source seconds 9.5–12.4, rate 0.86. The whole video did not pass the gate; this window did, with unchanged limits. The source video is not in the repository.
 
 **When changing the code:** run `scripts/mocap.sh test` (29 tests), re-solve the known clips, compare the numbers with the table below, and inspect frames. After editing `src/web/studio/mocap.js` or `src/web/src/*.js`, rebuild with `cd src/web && node build_mocap.mjs` (`compare` renders with the built bundle).
 

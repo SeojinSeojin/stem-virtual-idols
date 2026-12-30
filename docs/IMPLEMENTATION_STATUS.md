@@ -365,3 +365,231 @@ Direction: `docs/BEYOND_THE_MAZE_DIRECTION.md`. Report: `docs/BEYOND_THE_MAZE_RE
 | Pondering pose with hands on chin and waist (v2) | V (stills, both layouts) | `handmarks.js`, face `ponder` | ported from Quiz Lab |
 | Engine changes for v2 | V (6 stills) | `character.js`, `main.js`, `face.js` | Backpropagation and Attention at 20, 45.5, 80 s identical to commit 415f74c |
 
+## idol-motion: physical validity (2026-12-17, branch feature/idol-motion-skills; docs/IDOL_MOTION.md)
+| Area | Status | Where | Evidence / notes |
+|---|---|---|---|
+| Collision capsules (51/member, skin-fit limbs, slab torso, fingers, hair) | V (debug stills) | `motion/proxies.js` | `--motionDebug` stills of SEOL/BOMI (`output/90-idol-motion/evidence/*_debug`); HAEON/YUL only through the benchmark (no stills inspected) |
+| Inter/self penetration checks + correction (push-out, lean, pole steering, temporal smoothing) | V (stills) / I (male rigs) | `motion/collision.js`, `system.js` | broken-vs-fixed sheets `evidence/compare_*.jpg`; no snaps in QA after smoothing |
+| Joint limits in rest frames + soft-limit correctors | I | `motion/anatomy.js` | benchmark: every anatomy case detected on 4 members; correctors measured (wrist/finger), not inspected frame by frame |
+| Partner contact library (hold hands, fingertips, lean, side hug, eye contact; others unexercised in renders) | V for holdHands/fingertips/lean/sideHug/eyeContact on SEOL+BOMI; I for reach/armAround/backHug/highFive/faceToFace | `motion/contact.js` | compare sheets at 9.6/13.4/16.4/19.3/34.2 s |
+| Stairs (tread-safe placement, stepped pivots, planted-foot yaw, stair gaze) | V (stills) | `choreo.js stairs`, `motion/ground.js`, `character.js FootPlan` | turn-on-tread fix checked in QA and stills; stair gaze framed at eye level (Q1) at 26.6 s |
+| Motion QA CLI + render gate + waiver | V (CLI runs) | `scripts/motion_qa.mjs`, `scripts/_common.sh motion_gate` | gate blocks 90-idol-motion as expected; old songs report-only |
+| Regression benchmark + unit tests | V (runs) | `scripts/motion_bench.mjs`, `tests/motion` | `output/motion_bench/summary.md`; 9/9 unit tests |
+| Old songs unchanged | V | main vs branch | 01-backpropagation frames 20/52.3/95.1 s: 0 differing pixels |
+| Mesh-level (three-mesh-bvh) check on suspicious frames | N | - | evaluated, not built |
+| Demo scene passes the gate | B | `songs/90-idol-motion` | residual ranges listed in its report (arm swing vs skirt, turn-start slide, hug shoulder depth) |
+
+## Quiz Lab (2026-12-26, branch `feature/quiz-lab`)
+Details: `docs/QUIZ_LAB.md`. Evidence: `output/quiz/` (not in git).
+
+| Area | Status | Where | Evidence / notes |
+|---|---|---|---|
+| Reaction library: 18 presets, per-member variants | V (stills), look approved by owner 2026-12-26 | `src/web/src/quiz/presets.js`, `persona.js`, `perform.js` | `scripts/quiz.sh lab`: 150/150 pass, 66 with warnings; sheets for all four members inspected |
+| Paired scenes: 8 scenes, 6 duos, both ways round | V (bomi-yul, seol-haeon sheets), I (other duos) | `pairs.js` | `scripts/quiz.sh pairs`: 96/96 pass, 85 with warnings |
+| Three pilots (invariant, insufficient evidence, greedy scheduling) | V (stills and motion strips), look approved by owner 2026-12-26 | `quiz/episodes`, `quiz/verify` | answers proved by `scripts/quiz.sh check`; motion QA 0 blocking |
+| Changed-chunk rendering | V | `scripts/quiz.mjs`, `digest.js` | a one-gesture edit redrew 4 of 44 chunks; joins checked with `scripts/quiz.sh seams` |
+| Sound effects from the timeline, PRISM song fitted to each reveal | I (levels, timing and spectrogram measured; not yet heard by anyone) | `quiz/audio/sound.mjs`, `quiz/audio/music.json` | reveal on its frame, -18 LUFS overall, peaks -2 dBFS, video streams identical after adding audio |
+| Korean versions of the three mystery quizzes | V (contact sheets of the 4K masters inspected 2026-12-27; wording awaits the owner) | `quiz/i18n/` | same timing, acting and answer check as the English originals |
+| Speed quiz format, question bank, three pilots | V (stills and 1:1 crops inspected; motion gate 0 blocking; owner review pending) | `src/web/src/quiz/speed.js`, `quiz/speed/` | 15 facts proven and sourced; 3.000 s thinking time; dark armpit slits on HAEON's blazer fixed for this format |
+| YouTube publication of the mystery quizzes, English and Korean | Public 2026-12-27 (publisher confirmed visibility; playback not reviewed) | `config/publishing/`, `docs/QUIZ_UPLOAD_GUIDE.md` | EN: elevator https://youtu.be/c8JG4eEmuVE, cameras https://youtu.be/JR3QzdUKMR8, robots https://youtu.be/Rmny8Q5TFvM. KO: elevator https://youtu.be/uLGGDVBynRU, cameras https://youtu.be/Y3-QFPm2mUE, robots https://youtu.be/koj7DH1lu30. The three speed quizzes are approved and not yet uploaded (daily quota) |
+| Music videos unchanged by the opt-in hooks (`shrug`, `handLocal`, guard `ease`) | V | `character.js`, `motion/system.js`, `motion/anatomy.js` | 8 Backpropagation frames pixel-identical, 3 with the guard on |
+
+## BEYOND THE MAZE v2 on YouTube (2026-12-28, branch `upload/beyond-the-maze-20261227`)
+Masters: release `rl-beyond-the-maze-v2`, uploaded unchanged (SHA-256 checked by the publisher). Rebuilt from `upload/quiz-20261227`; the earlier local upload branch was never pushed.
+
+| Video ID | Link | Published (New York time) |
+|---|---|---|
+| `beyond-the-maze-mv` | https://youtu.be/P7ulgmBrJkY | public, 2026-12-28 10:28 |
+| `beyond-the-maze-full` | https://youtu.be/a-_GVDaCGKU | public, 2026-12-28 10:28 |
+
+- `publish-calendar` uploads one approved video privately and takes the next free slot of `releases.json`; `publish_after` keeps a Short behind its MV. `status` is a read-only check. `release-now` makes a scheduled upload public at once; the owner asked for that here.
+- `publish-now`, `publish-calendar`, `release-now` and `status` exist only on the `upload/*` branches. `main` keeps its scheduled publisher unchanged (owner 2026-12-28); bring them over separately if wanted. Merging those branches does not do it, because their commits are already in the history of `feature/content-studio`.
+- Korean and English captions are serving. The MV uses the release thumbnail; the Short uses its own 41.0 s frame, because the release thumbnail is 16:9.
+- Both public pages offer 2160p. Playback has not been reviewed.
+
+## Content studio (2026-12-28, branch `feature/content-studio`)
+Guide: `docs/STUDIO.md`. Media: private release `content-studio-20261228`. Everything ran on the CPU. V here means contact sheets (12 or more stills per video) were looked at by an agent; **nobody has played the videos or listened to them yet**.
+
+| Area | Status | Where | Evidence / notes |
+|---|---|---|---|
+| Episode engine and eight formats, 48 episodes in 2160x3840 | V (sheets of all 48), I (motion at normal speed) | `studio/`, `scripts/studio/studio.mjs` | answers computed, executed or sourced by `validate`; `audit` 48/48; `qa` 48/48; about 21 minutes of video, about 2 hours of rendering in total on a shared 16-core machine |
+| Edits of existing music videos, 11 | V (sheets) | `studio/edits/`, `scripts/studio/edits.py` | 7 in 4K, 4 member introductions in 1080p because they are close crops; `qa` 11/11. In the HAEON and YUL introductions some half-second shots from other songs show a moving mouth |
+| Member stills, 179 | V (sheets) | `studio/sprites.mjs` | 2880x3600 with transparency, approved Quiz Lab poses and v2 outfits |
+| Sound | I | `studio/lib/audio.mjs`, `beds.mjs` | measured only: -19.3 to -15.3 LUFS, peaks at or below -1.5 dBFS |
+| Captions | I | `studio.mjs srt()` | present and in time for all 48; observation games caption the question only |
+| Video QA | V | `scripts/studio/qa.py`, `studio/reviews.yaml` | `tests/studio/test_qa.py` plants 10 faults and finds them; does not judge anatomy, clothing or humour |
+| Asset catalog, 497 entries | V | `studio/catalog.html`, `studio/lib/assets.mjs` | lookup by meaning, Korean and English |
+| Website and browser quizzes, 45 questions | V (phone and desktop) | `site/` | 16 browser tests; not deployed, Pages is off |
+| Views report and experiment log | I | `scripts/studio/analytics.py`, `studio/experiments.yaml` | public feed read only; watch time and retention need another sign-in scope |
+| Character writing guide | P (new facts await the owner) | `docs/CHARACTER_WRITING.md` | new facts are marked in the text |
+| Korean wording and jokes | P | episodes | written by an agent, not yet read by the owner |
+
+## LET ME GO · 03-memoryleak
+SEOL and BOMI. Graph model and reverse-seek tests in scripts/test_gc.mjs. Visual review pending.
+
+LET ME GO production pass adds the conservatory, archive, graph overlay, crystal transfer,
+face timelines and two camera tracks. First contact run blocked on lean, hug and walk.
+Changed to a cradled arm position, face-to-face clasp and short walking steps.
+Motion QA now passes 1,163 samples with 52 warning ranges, including arm speed,
+wrist angles and contact residuals. Review still required. First still sheets inspected
+at 24 times per layout before the final lighting and lean adjustments.
+
+The final walking pass has zero blocking ranges and 52 warnings. Scans at
+480×270 and 270×480 sampled every frame and returned zero shorts pixels,
+zero shoulder-behind counts and maximum elbow flexion of 108 degrees.
+This does not establish full-resolution clearance. Motion evidence and source
+are stored under let-me-go-20261228. scripts/let_me_go_stills.sh reproduces
+beauty checks and thumbnail camera overrides after motion gating.
+
+Preview review at 1 s intervals in each layout and 5-frame intervals across
+contact shots found unrelated cyan foot rings and a cut that hid the release.
+Disable the default FX layer in this world and return to hands at 2.34 s.
+Portrait push-ins now end at their own distance. Review via extracted frames,
+without normal-speed listening. Final masters pending.
+
+Native samples showed a forearm-angle issue with the opposed clasp at 20.78 s
+and skirt occlusion in the release at 2.52 s. The release now finishes later,
+and face-to-face finger contact replaces the folded wrist pose. Inspected
+2.36, 2.50, 2.70, 20.60, 21.16, 25.94 and 27.50 s in landscape.
+
+Final production source 4fae933a29794ffea9515a5cb54f5cff54d503ac.
+Full-range gate a0a3796f9b2703e5 passed with 42 warning ranges and zero
+blocking ranges. The rescan at each aspect ratio counted zero shorts pixels.
+Both muxed previews passed scripts/check_let_me_go.py --preview (38.760 s
+audio, 1,163 frames each). Production evidence lives in production-evidence.tar.gz
+in the private let-me-go-20261228 release. The earlier let-me-go-qa.tar.gz
+and let-me-go-source.tar.gz are pre-revision checkpoints.
+
+Both native masters completed, decoded and matched remote copies by SHA-256.
+Verified timebase and BT.709 tags. Reviewed selected output frames and joins in
+both layouts. See docs/LET_ME_GO_DIRECTION.md for scope and limitations.
+The 30 s stream-copy review clip awaits audio playback review. No distribution.
+
+## LET ME GO v2 · director review only
+
+The owner rejected the first cut. Its archived source is at 98ea98d on
+production/garbage-collection-let-me-go. Work on production/let-me-go-v2
+is isolated. Do not produce 4K masters before explicit owner approval.
+The v2 timing and review procedure supersede the v1 ending and render
+instructions. Run scripts/let_me_go_review.sh check, then clips. Inspect
+A-memory, B-trace and C-farewell before running the previews target.
+
+V2 replaces the default idle/freeze blocking with walking, hand leading,
+a palm transfer, coordinated open-arm approach, a back embrace, a reach after
+separation, a look back and a solo phrase. The daylight orchard and moonlit
+corridor alternate. Full-frame inserts have independent portrait and
+landscape layouts. The last frame keeps the cache reference.
+
+Review evidence for render source 9ab8681, private tag let-me-go-v2-20261228
+
+- All three director cuts were sampled before rendering the full previews.
+  Reviewed full-duration contact sheets in both formats, dense opening,
+  transfer and hug sequences, and the mobile cycle replay at 360 × 640.
+  The clasp releases during a face cut. The approach cuts to the back hug.
+  BOMI draws the crystal back instead of completing a shelf placement.
+- Both previews contain 1,163 frames at 30 fps with 38.760 s audio.
+  All five files decoded and passed timing and waveform checks. Normal-speed
+  listening with picture was unavailable. Artistic acceptance remains open.
+- Graph tests passed, including the unresolved cache ending. Motion QA passed
+  with zero blockers, 88 warning ranges and 272 corrected ranges. Each full
+  render logged eight shoulder-behind counts during walking. Six occur in
+  BOMI's solo close-up with SEOL out of view. No obvious arm reversal was
+  visible in sampled footage. Recheck the release and wrist motion before
+  master production. The seven single-pixel coverage alerts across the two
+  scans showed no visible exposure on inspection.
+- No v2 master render or publication. V1 remains on its original release.
+
+## LET ME GO · scenery and rhythm revision
+
+The branch production/let-me-go-v2-scenery replaces the blossom path with a
+coast, promenade, sunset pier, rooftop and vaulted archive. One rooftop hug
+remains. A full spin failed foot contact tests. The revised mirrored steps
+and eye-contact flashback passed with zero blockers, 72 warning ranges
+and 251 auto-fixed ranges. Silver direction dashes and alternating cycle
+accents follow the 152 BPM grid. Gold traversal and slot impacts are driven
+by the graph. All outputs go to v2-scenes. The 4K approval hold remains.
+
+Reviewed three director sequences and full-length contact sheets in both
+orientations, including the animated X/Y arrows at mobile size. The two
+single-pixel landscape alerts at 7.467 and 9.633 showed no visible exposure.
+Portrait scan was clear. Eight walking shoulder flags remain per full cut.
+Audio length 38.760 s, correlation 0.999818 in each preview. Normal-speed
+audiovisual review remains outstanding. The development mocap branch has
+no song playback integration, so both performers use authored motion.
+
+## LET ME GO 2.2 · relaxed arms
+
+The pier steps use a low outward arc with a timed return. BOMI offers the
+crystal and reaches after SEOL with her elbow below her shoulder. The
+flashback uses a quiet low gesture. The exchange and hug retain their
+contact poses after lowering those poses caused hand or forearm overlap.
+Frame measurements in v2-arms use the world Y of UpperArm minus LowerArm,
+in centimetres. At the closest point on the pier the distance rose from
+1.85 cm to 17.70 cm. Motion QA passed all 1,163 frames with 67 warnings,
+242 corrected ranges and no blockers. The original track and GC model
+are unchanged. The owner approval hold on 4K remains active.
+
+Compared rendered sequences before and after the pier and reach edits,
+then sampled both complete previews. The two landscape single-pixel alerts
+showed no visible exposure. Portrait scan clear. Eight walking shoulder
+flags remain per full render. Audio verified by signal comparison, not
+normal-speed listening. Both full previews have 38.760 s of original audio.
+
+## LET ME GO 2.3 · the collector on stage, continuous walking, no bounce
+
+Owner directions 2026-12-29: show a real garbage collector machine with the
+characters, fix the unnatural walk and the raised elbows, remove the bounce on
+the beat. Not yet approved by the owner. The 4K hold remains.
+
+- `src/web/src/gcmachine.js`: sweeper robot with scanner, brushes and glass
+  hopper, plus floor crystals. Driven by `gcgraph.stateAt` and `viewTime`, the
+  same source as the board. Shots opt in with a `gc` block. The full-screen
+  graph is now a board beside the performers (portrait: above them), so no
+  concept shot is without a character (Q8).
+- `stroll` move: constant root speed, footholds derived from the path, starts
+  mid-stride at a cut. The old `walk` stopped between beats. It is unchanged
+  for other songs.
+- `calm` on a cue removes the groove layer and raises the hips to a standing
+  height. Handover, reach, keepsake, approach and hug keep the elbows low.
+- `exactCuts` in the storyboard fixes a one-frame camera miss after a cut. The
+  camera aimed at the performers' positions from the previous shot.
+
+Checks: motion QA 1,163 frames, 0 blockers, 37 warning ranges (67 in 2.2), no
+angular-speed warnings. Shoulder-behind 0 (8 in 2.2), maximum elbow flexion
+115 degrees. Every-frame coverage scans in both formats found no shorts pixels.
+Graph tests and motion unit tests pass. All five review encodes pass the audio
+and format check. Stills of 00-nexttoken and 01-backpropagation match the
+previous code pixel for pixel. Reviewed by sampled frames, not by normal-speed
+playback with sound. Review files are in the
+private release `let-me-go-machine-20261229`.
+
+## LET ME GO 2.6 · the performers are the objects
+
+Owner directions 2026-12-29, previews approved for 4K and YouTube the same day. Story and cuts: `docs/LET_ME_GO_DIRECTION.md`.
+
+- `src/web/src/gcstage.js` (new): ROOT post, head markers, cords, pointers, draught, leak, the ropes around BOMI (a convex
+  hull of body and arms, so they sit on her like a taut rope), SEOL's broken cord. Shot flags `gc.tie`, `gc.wind`, `bind`, `fallen`, `hush`.
+- Storyboard options, all opt-in: `soleFit`, `insetFeet`, `insetLegs` (the painted safety shorts no longer poke through trousers),
+  `closeSkin` (no dark holes under lifted sleeves), `shadowTint`, cue `clip*`, cue `recline`.
+- `recline`: the pose is solved and checked standing, then the whole performer is laid on her back. Motion QA therefore does not
+  test floor contact in that pose; it was checked by eye.
+- Face channels `mthFrown` and `brwPlead` run the smile and the angry brow backwards. The models' own Sorrow shapes keep the
+  mouth corners up and read as a smile. Above about 0.6 `mthFrown` shows teeth.
+- Checks: motion QA 1,163 frames, 0 blockers, 97 warning ranges; graph tests pass; coverage scans in both formats leave only
+  SEOL's green irises, the visible shorts of `v2_street_b` and single pixels. 01-backpropagation stills are pixel-identical to the
+  previous code. One 00-nexttoken still differs by 57 pixels in some runs, also between two runs of the same code.
+- Reviewed by frames, not by normal-speed playback with sound.
+
+### LET ME GO on YouTube (2026-12-29, branch `upload/let-me-go-20261229`)
+4K masters: private release `let-me-go-v2.6-20261229`, made by `scripts/let_me_go_release.sh`. All decode, and their sound matches the
+original song. Published with `publish-now`; the publisher confirmed public visibility, thumbnails and both caption tracks.
+Playback has not been reviewed.
+
+| Video ID | Song seconds | Link |
+|---|---|---|
+| `let-me-go-mv` | all, landscape | https://youtu.be/OjZNO_woPj8 |
+| `let-me-go-full` | all, vertical | https://youtu.be/GwrBUjE717s |
+| `let-me-go-reachable` | 6.00–17.90 | https://youtu.be/RvkNXqX-oPo |
+| `let-me-go-cycle` | 17.90–25.27 | https://youtu.be/_0u4m-2W72I |
+| `let-me-go-no-free` | 25.27–31.37 | https://youtu.be/6--c9rrrdSw |
+| `let-me-go-leak` | 31.37–38.77 | https://youtu.be/xjMEV9vzS2c |

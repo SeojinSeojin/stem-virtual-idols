@@ -1,0 +1,11 @@
+id: observe-005-whose-shadow
+format: observe
+title: 누구의 그림자
+theme: mint
+host: seol
+music: walk
+rounds:
+  - { type: silhouette, q: "**누구**의 그림자일까?", think: 4, target: { who: haeon, pose: smile }, options: [{ who: yul, pose: smile }, { who: haeon, pose: smile }, { who: bomi, pose: smile }] }
+  - { type: silhouette, q: "이번엔 **포즈**를 맞혀 봐", think: 4.5, target: { who: bomi, pose: explain }, options: [{ who: bomi, pose: explain }, { who: bomi, pose: thinking }, { who: bomi, pose: eureka }] }
+  - { type: silhouette, q: "마지막, 자세히 봐야 해", think: 5.5, target: { who: seol, pose: deep }, options: [{ who: seol, pose: thinking }, { who: seol, pose: curious }, { who: seol, pose: deep }] }
+meta: { title: "그림자만 보고 맞힐 수 있을까? | 실루엣 퀴즈 #Shorts", description: "STEM POP 멤버의 실루엣 퀴즈 세 문제. 마지막이 어렵습니다.", tags: [실루엣 퀴즈, 관찰력, 그림자 퀴즈, 버추얼 아이돌, STEM POP], hook: "누구의 그림자일까?", thumb: 1.5 }

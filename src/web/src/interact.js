@@ -128,6 +128,12 @@ export class Interact {
     if (c.kind === 'highfive') return [[c.a, 'a'], [c.b, 'b']];
     return [[c.giver || c.who, c.kind]];
   }
+  // partner hand contacts this module creates on purpose, for the collision guard
+  declared(t) {
+    const H = ['hand', 'finger', 'forearm'];
+    return this.contacts.filter((c) => (c.kind === 'handoff' || c.kind === 'highfive') && t > c.t0 && t < c.t1)
+      .map((c) => ({ a: (c.giver || c.a).split(':')[0], b: (c.taker || c.b).split(':')[0], ra: H, rb: H }));
+  }
   dir(c, idols) { // horizontal direction giver -> taker (roots are placed before posing)
     if (c.dir) return V(c.dir[0], 0, c.dir[1]).normalize();
     const A = idols[(c.giver || c.a).split(':')[0]].root.position, B = idols[(c.taker || c.b).split(':')[0]].root.position;

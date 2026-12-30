@@ -1,0 +1,38 @@
+[
+ {
+  "id": "first-iphone",
+  "difficulty": 4,
+  "q": "When did the **first iPhone** go on sale?",
+  "answer": "2007",
+  "wrong": [
+   "2004",
+   "2010",
+   "2012"
+  ],
+  "note": "June 29, 2007",
+  "proof": {
+   "rule": "only",
+   "values": {
+    "2007": true,
+    "2004": false,
+    "2010": false,
+    "2012": false
+   }
+  },
+  "sources": [
+   "https://www.apple.com/newsroom/2007/06/28iPhone-Premieres-This-Friday-Night-at-Apple-Retail-Stores/"
+  ],
+  "checked": "2026-12-27",
+  "sort": true,
+  "ko": {
+   "q": "**첫 아이폰**은 언제 출시됐을까요?",
+   "answer": "2007년",
+   "wrong": [
+    "2004년",
+    "2010년",
+    "2012년"
+   ],
+   "note": "2007년 6월 29일"
+  }
+ }
+]

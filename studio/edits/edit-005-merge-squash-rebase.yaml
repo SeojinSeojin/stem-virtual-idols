@@ -1,0 +1,13 @@
+id: edit-005-merge-squash-rebase
+kind: concept
+size: 4k
+cast: [seol, bomi, haeon, yul]
+sound: clips
+clips:
+  - { src: commit-port, in: 20.63, out: 26.63 }
+text:
+  - { t0: 0.1, t1: 1.3, style: strip, text: "merge", sub: "두 이력이 모두 남는다", bg: "#BFE6F2" }
+  - { t0: 1.3, t1: 2.87, style: strip, text: "squash", sub: "여러 커밋이 하나로", bg: "#F7D428" }
+  - { t0: 2.87, t1: 4.5, style: strip, text: "rebase", sub: "main 위에 다시 쌓는다", bg: "#F4C7B5" }
+  - { t0: 4.5, t1: 6.0, style: strip, text: "그래서 해시가 바뀐다", sub: "부모가 달라지니까", bg: "#F4C7B5" }
+meta: { title: "merge, squash, rebase를 6초에 | Commit to You #Shorts", description: "이력을 남길지, 합칠지, 다시 쌓을지. 깃 노래 ‘Commit to You’ 중 한 대목.", tags: [git, 깃, rebase, 개발자, STEM POP], hook: "Merge commit, 두 이력을 이어" }

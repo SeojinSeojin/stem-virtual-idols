@@ -1,0 +1,9 @@
+id: observe-001-three-changes
+format: observe
+title: 달라진 세 곳
+theme: lemon
+host: bomi
+music: bounce
+rounds:
+  - { type: diff, seed: 21, cols: 5, rows: 3, changes: 3, q: "**다른 곳 3개**를 찾아봐", think: 14 }
+meta: { title: "15초 안에 다른 곳 3개 찾기 | 관찰력 퀴즈 #Shorts", description: "위아래 그림에서 다른 곳은 딱 세 군데. 색, 방향, 물건을 비교해 보세요.", tags: [틀린 그림 찾기, 관찰력, 집중력, 퀴즈, STEM POP], hook: "다른 곳 3개를 찾아봐", thumb: 3 }

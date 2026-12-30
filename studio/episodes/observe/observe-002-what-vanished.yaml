@@ -1,0 +1,10 @@
+id: observe-002-what-vanished
+format: observe
+title: 뭐가 사라졌지
+theme: cobalt
+host: yul
+music: quiz
+rounds:
+  - { type: missing, seed: 5, n: 6, q: "잘 봐 둬. **하나가 사라진다**", think: 4 }
+  - { type: missing, seed: 14, n: 9, q: "이번엔 **아홉 개**", think: 5 }
+meta: { title: "방금 뭐가 사라졌을까? | 기억력 테스트 #Shorts", description: "물건 하나가 사라지고 자리도 섞입니다. 6개, 그다음은 9개.", tags: [기억력 테스트, 두뇌 게임, 관찰력, 퀴즈, STEM POP], hook: "잘 봐 둬. 하나가 사라진다", thumb: 3 }

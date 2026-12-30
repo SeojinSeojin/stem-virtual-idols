@@ -1,0 +1,8 @@
+{
+ "highlights": [
+  {"id": "reachable", "start": 6.0, "end": 17.9, "label": "heap  reference  mark"},
+  {"id": "cycle", "start": 17.9, "end": 25.266667, "label": "cycle  sweep"},
+  {"id": "no-free", "start": 25.266667, "end": 31.366667, "label": "let me go  no free()"},
+  {"id": "leak", "start": 31.366667, "end": 38.766667, "label": "memory leak"}
+ ]
+}

@@ -1,0 +1,83 @@
+{
+ "song": "03-memoryleak",
+ "mode": "female_duo",
+ "members": [
+  "seol",
+  "bomi"
+ ],
+ "center": "seol",
+ "parts": {
+  "default": "bomi"
+ },
+ "wardrobe": {
+  "default": {
+   "seol": "v2_soft_b",
+   "bomi": "v2_soft_a"
+  },
+  "changes": [
+   {
+    "t": 6,
+    "outfit": {
+     "seol": "v2_soft_a",
+     "bomi": "v2_soft_a"
+    }
+   },
+   {
+    "t": 10.47,
+    "outfit": {
+     "seol": "v2_street_b",
+     "bomi": "v2_street_b"
+    }
+   },
+   {
+    "t": 15.52,
+    "outfit": {
+     "seol": "v2_academy_b",
+     "bomi": "v2_academy_b"
+    }
+   },
+   {
+    "t": 17.88,
+    "outfit": {
+     "seol": "v2_street_b",
+     "bomi": "v2_street_b"
+    }
+   },
+   {
+    "t": 25.26,
+    "outfit": {
+     "seol": "v2_soft_b",
+     "bomi": "v2_soft_a"
+    }
+   },
+   {
+    "t": 28.36,
+    "outfit": {
+     "seol": "v2_street_a",
+     "bomi": "v2_street_b"
+    }
+   },
+   {
+    "t": 31.34,
+    "outfit": {
+     "seol": "v2_soft_b",
+     "bomi": "v2_soft_a"
+    }
+   },
+   {
+    "t": 34.76,
+    "outfit": {
+     "seol": "v2_academy_b",
+     "bomi": "v2_academy_b"
+    }
+   },
+   {
+    "t": 35.87,
+    "outfit": {
+     "seol": "v2_soft_b",
+     "bomi": "v2_soft_a"
+    }
+   }
+  ]
+ }
+}

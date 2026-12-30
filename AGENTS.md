@@ -1,17 +1,19 @@
 # Agent instructions (STEM POP)
 
 Before making ANY visual, animation, camera, choreography, subtitle or typography change, read and follow:
-1. `docs/PRODUCTION_BIBLE.md`: creative direction (latest user directions override earlier ones; see its supersession log)
-2. `docs/QUALITY_STANDARDS.md`: mandatory acceptance criteria (Q1 underwear/camera and Q2 anatomy are P0)
-3. `docs/BACKPROPAGATION_DIRECTION.md` (song-specific) and `docs/CREATIVE_LIBRARY.md`
+1. Always: `docs/QUALITY_STANDARDS.md` (mandatory acceptance criteria; Q1 underwear/camera and Q2 anatomy are P0)
+2. Creative changes (look, camera, choreography style, edit, typography): `docs/PRODUCTION_BIBLE.md` (latest user directions override earlier ones; see its supersession log), plus the song's direction doc (e.g. `docs/BACKPROPAGATION_DIRECTION.md`) and `docs/CREATIVE_LIBRARY.md`
+3. Any body motion, partner contact, stairs/ground or pre-render check: the `idol-motion` skill (`.claude/skills/idol-motion/SKILL.md`, also `.agents/skills/idol-motion`); `node scripts/motion_qa.mjs --song <song>` must pass (or carry an owner waiver) before a 4K render
 4. `docs/IMPLEMENTATION_STATUS.md`: update it when you change something; never mark items verified without inspecting rendered frames
-5. `docs/REPRODUCIBILITY.md`: setup, determinism and backup rules; keep scripts/manifests updated when adding dependencies or assets
+5. Setup, dependencies or assets: `docs/REPRODUCIBILITY.md` (determinism and backup rules; keep scripts/manifests updated)
+
+Quiz Shorts (not songs): read `docs/QUIZ_LAB.md`; use `scripts/quiz.sh` and the named reactions in episode JSON instead of writing new animation code.
 
 Never modify the original song audio. Never commit audio, model weights or rendered videos.
-Verification tools: `node scripts/render.mjs --frames ...` (stills), `--cam '{...}'` (inspection camera), `--scan file --debugShorts` (coverage scan), and the `QA:` line (shoulder/elbow counters).
+Verification tools: `node scripts/render.mjs --frames ...` (stills), `--cam '{...}'` (inspection camera), `--motionDebug` (collision capsules), `--scan file --debugShorts` (coverage scan), the `QA:` line (shoulder/elbow counters) and `scripts/motion_qa.mjs` (frame-by-frame physical validity, no rendering).
 
 ## Motion capture from video
-To turn a dance video into avatar motion, use `scripts/mocap.sh` and read "Guide for agents" in `docs/MOTION_CAPTURE.md` first. Only clips that pass the gate (`solve` exits 0) may be used; never loosen `tools/mocap/limits.json` to make a clip pass. Clips are not connected to song storyboards yet.
+To turn a dance video into avatar motion, use `scripts/mocap.sh` and read "Guide for agents" in `docs/MOTION_CAPTURE.md` first. Only clips that pass the gate (`solve` exits 0) may be used; never loosen `tools/mocap/limits.json` to make a clip pass. A song uses a clip through a cue's `clip` field (docs/MOTION_CAPTURE.md, step 5); keep it in `songs/<song>/motion/`.
 SEOL's default costume (`model.vrm`) is retired for new work: set a v2 outfit in the song's `wardrobe` (owner 2026-12-27).
 
 ## External specialist skills

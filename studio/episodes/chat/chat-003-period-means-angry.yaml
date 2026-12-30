@@ -1,0 +1,32 @@
+id: chat-003-period-means-angry
+format: chat
+title: 마침표의 무게
+theme: coral
+pov: yul
+mood: smile
+clock: "18:50"
+room: { name: "7시 연습" }
+music: walk
+script:
+  - { who: yul, say: "나 오늘 10분만 늦을게 미안!" }
+  - { who: seol, say: "그래.", react: shocked }
+  - { think: "마침표를 찍었어" }
+  - { who: bomi, say: "율아 설이 화난 것 같은데 뭐라도 사 와" }
+  - { who: haeon, say: "보미야 여기 단톡방이야…", react: down }
+  - { sys: "보미님이 메시지를 삭제했습니다" }
+  - { who: seol, say: "봤어." }
+  - { who: seol, say: "화 안 났어. 원래 이렇게 써." , react: unsure }
+  - { who: yul, say: "그럼 느낌표 한 번만 찍어 주면 안 돼?" }
+  - { wait: 0.9, who: seol, say: "그래!", big: true, react: shocked }
+  - { cut: { who: yul, pose: shocked, text: "더 무서워졌다", set: speed } }
+  - { who: haeon, say: "설아 미안한데 좀 무서워…" }
+  - { who: seol, say: "그래서 뭐 사 오는데.", react: curious }
+  - { who: yul, say: "푸딩?" }
+  - { who: seol, say: "두 개." , react: teasing }
+  - { think: "진짜 화 안 났네" }
+meta:
+  title: "마침표 찍는 친구, 화난 걸까? | STEM POP 단톡방 #Shorts"
+  description: "“그래.” 두 글자와 점 하나가 부른 대참사. 설은 원래 이렇게 씁니다."
+  tags: [카톡 말투, 단톡방, 공감, INTJ, STEM POP]
+  hook: "그래."
+  thumb: 14

@@ -16,6 +16,8 @@ export const CH = {
   eyeJoy: 'EYE_Joy', eyeJoyL: 'EYE_Joy_L', eyeJoyR: 'EYE_Joy_R', eyeWide: 'EYE_Surprised', eyeSad: 'EYE_Sorrow', eyeAngry: 'EYE_Angry',
   eyeClose: 'EYE_Close', mthFun: 'MTH_Fun', mthJoy: 'MTH_Joy', mthUp: 'MTH_Up', mthDown: 'MTH_Down', mthSad: 'MTH_Sorrow',
   mthO: 'MTH_Surprised', mthA: 'MTH_A', mthI: 'MTH_I', mthU: 'MTH_U', mthE: 'MTH_E', mthOh: 'MTH_O',
+  // inverse shapes (the models have no real frown): smile run backwards = mouth corners down, angry brow backwards = inner ends up
+  mthFrown: '-MTH_Fun', brwPlead: '-BRW_Angry',
 };
 
 // Named expressions. tilt = extra head rotation [x(nod down +), y, z(tilt)], applied by choreo.
@@ -38,6 +40,8 @@ export const FACES = {
   amazed: { brwUp: 0.7, eyeWide: 0.5, mthJoy: 0.25, mthO: 0.15, sparkle: 0.8, tilt: [-0.06, 0, 0] },
   aha: { brwUp: 0.6, eyeWide: 0.42, mthJoy: 0.45, sparkle: 0.7 },
   ponder: { brwSad: 0.374, brwAngry: 0.1, mthDown: 0.14, eyeJoy: 0.05, mthU: 0.14 },   // HAEON's pondering face from the Quiz Lab speed quiz
+  heartbroken: { brwPlead: 0.6, brwSad: 0.45, eyeSad: 0.85, eyeJoy: 0.14, mthFrown: 0.5, mthDown: 0.15, tilt: [0.03, 0, 0.08] },  // lips closed, corners down, heavy lids
+  anguished: { brwSad: 1, eyeSad: 0.6, mthSad: 0.55, mthDown: 0.2, tilt: [0.03, 0, 0.06] },
   worried: { brwSad: 0.6, eyeSad: 0.25, mthSad: 0.25 },
   pout: { brwSad: 0.38, brwAngry: 0.1, mthU: 0.35, tilt: [0.02, 0, -0.08] },   // cute "hmph" after a stumble
   bright: { brwJoy: 0.35, eyeWide: 0.12, mthFun: 0.55, sparkle: 1.0, tilt: [0, 0, 0.14] }, // ending fairy: bright eyes, no wink
@@ -142,6 +146,8 @@ export class FaceRig {
     // brows: keep the combined displacement moderate (stacked brow shapes distort the forehead)
     const bs = out.BRW_Joy + out.BRW_Fun + out.BRW_Surprised + out.BRW_Sorrow + out.BRW_Angry;
     if (bs > 1) for (const k of ['BRW_Joy', 'BRW_Fun', 'BRW_Surprised', 'BRW_Sorrow', 'BRW_Angry']) out[k] /= bs;
+    if (w.mthFrown) out.MTH_Fun -= w.mthFrown;
+    if (w.brwPlead) out.BRW_Angry -= w.brwPlead;
     for (const { mesh, idx } of this.binds) {
       const inf = mesh.morphTargetInfluences;
       for (const [suf, i] of Object.entries(idx)) inf[i] = 0;

@@ -1,0 +1,16 @@
+id: edit-011-one-line-one-concept
+kind: compilation
+size: 4k
+cast: [seol, bomi, haeon, yul]
+sound: clips
+clips:
+  - { src: sincos-port, in: 3.30, out: 6.30 }
+  - { src: commit-port, in: 9.63, out: 13.20 }
+  - { src: pressure-port, in: 15.10, out: 19.50 }
+  - { src: diff-port, in: 24.0, out: 26.70 }
+text:
+  - { t0: 0.1, t1: 2.9, style: strip, text: "수학 1절", sub: "sin은 빗변 분의 높이", bg: "#F7D428" }
+  - { t0: 3.1, t1: 6.5, style: strip, text: "코딩 1절", sub: "add로 고르고 commit으로 남긴다", bg: "#BFE6F2" }
+  - { t0: 6.7, t1: 10.9, style: strip, text: "물리 1절", sub: "뜨거워지면 분자가 빨라지고 부피가 커진다", bg: "#F4C7B5" }
+  - { t0: 11.1, t1: 13.6, style: strip, text: "다시 수학", sub: "지수는 앞으로, 차수는 하나 아래로", bg: "#F7D428" }
+meta: { title: "가사 한 줄에 개념 하나, 네 과목 메들리 | STEM POP #Shorts", description: "삼각함수, 깃, 기체 법칙, 미분. 노래 네 곡에서 한 줄씩.", tags: [수학 노래, 과학 노래, 코딩 노래, 메들리, STEM POP], hook: "sin은 빗변 분의 높이" }

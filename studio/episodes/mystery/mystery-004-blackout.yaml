@@ -1,0 +1,22 @@
+id: mystery-004-blackout
+format: mystery
+title: 정전된 밤 8시 30분
+accent: red
+detective: seol
+music: sneaky
+think: 7
+verify: { name: blackout, puzzle: { needsMains: { candle: false, elevator: true, gas: false } }, options: [candle, elevator, gas] }
+story:
+  - { layout: tall, panels: [ { set: street, skin: { win: '#3B3B3E', c: '#6E6C66' }, actors: [{ who: seol, pose: curious, h: 0.95 }], lines: [{ kind: narr, text: "어젯밤 8시부터 9시까지 건물 전체가 정전됐다." }, { kind: narr, text: "비상 전원도 없었다." }] }, { set: gloom, actors: [{ who: seol, pose: thinking, h: 1.3, dy: 0.3 }], lines: [{ who: seol, text: "8시 반에 다들 뭐 했어?" }] } ] }
+  - { layout: stack, panels: [ { set: tone, actors: [{ who: bomi, pose: smile, at: 0.24, h: 1.5, dy: 0.5 }], lines: [{ who: bomi, text: "촛불 켜고 만화책 봤지!" }] }, { set: flat, actors: [{ who: haeon, pose: unsure, at: 0.76, h: 1.5, dy: 0.5 }], lines: [{ who: haeon, text: "엘리베이터 타고 방에 올라갔어…" }] }, { set: tone, actors: [{ who: yul, pose: teasing, at: 0.24, h: 1.5, dy: 0.5 }], lines: [{ who: yul, text: "가스버너로 라면 끓였는데?" }] } ], hold: 0.5 }
+clues: ["8시~9시 건물 전체 정전, 비상 전원 없음", "보미: 촛불 켜고 만화책", "해온: 엘리베이터를 탔다", "율: 휴대용 가스버너로 라면"]
+question: { text: "8시 반에 **불가능한 일**을 말한 사람은?", options: [보미, 해온, 율], answer: 1 }
+solution:
+  - { layout: tall, panels: [ { set: hall, actors: [{ who: haeon, pose: shocked }], lines: [{ kind: narr, text: "엘리베이터는 전기 없이 움직이지 못한다." }] }, { set: tone, actors: [{ who: seol, pose: cool, h: 1.3, dy: 0.3 }], lines: [{ kind: narr, text: "촛불과 가스버너는 정전이어도 쓸 수 있다." }] } ] }
+  - { set: room, actors: [{ who: haeon, pose: shy }, { who: seol, pose: shocked }], lines: [{ who: haeon, text: "사실 옥상에서 이걸 준비했어." }, { who: haeon, text: "생일 축하해, 설아." }, { who: seol, text: "…고마워.", pose: smile }], hold: 0.6 }
+meta:
+  title: "정전된 밤, 불가능한 말을 한 사람은? | 추리 퀴즈 #Shorts"
+  description: "8시 30분, 건물 전체가 정전. 세 사람 중 한 명의 말은 일어날 수 없습니다."
+  tags: [추리 퀴즈, 정전 퀴즈, 알리바이, 웹툰, STEM POP]
+  hook: "어젯밤 건물 전체가 정전됐다"
+  thumb: 2

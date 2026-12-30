@@ -1,0 +1,11 @@
+id: edit-001-haeon-late-reward
+kind: face
+size: 4k
+cast: [haeon]
+sound: clips
+clips: # HAEON only: gets it wrong, waits, goes on
+  - { src: maze-port, in: 6.87, out: 10.10 }
+  - { src: maze-port, in: 33.10, out: 39.23 }
+text:
+  - { t0: 3.3, t1: 6.2, style: strip, text: "늦게 오는 보상", sub: "강화학습에서는 당장 손해여도 나중 보상까지 더해서 판단한다", bg: "#F7F2E6" }
+meta: { title: "틀려도 다시, 해온의 미로 | Beyond the Maze #Shorts", description: "강화학습을 노래한 ‘Beyond the Maze’ 중 해온 파트. 늦게 오는 보상까지 더해서 고르는 것이 리턴입니다.", tags: [해온, 강화학습, 버추얼 아이돌, STEM POP], hook: "막다른 길 앞의 해온" }

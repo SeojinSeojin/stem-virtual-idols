@@ -1,0 +1,21 @@
+# Finished music videos the studio cuts from. scripts/studio.sh masters downloads them to work/masters (private release, 2.1 GB).
+# release	asset	file	sha256
+rl-beyond-the-maze-v2	full.mp4	maze-land.mp4	3c3aacbeb5233d75ddd27013829a05959b6b660374d3227c0c819f7bb0fb88aa
+rl-beyond-the-maze-v2	full_portrait.mp4	maze-port.mp4	52c41f9d576f44d5b17a6e25ad6c91f91ee9717f80be14ebf42d3374107eac0d
+commit-to-you-classic-20261218	commit-to-you-classic-landscape-4k.mp4	commit-land.mp4	cc0a031a599d2293715f3dd5fb94c85631a83b2f2b0dbd255f599779c5c71452
+commit-to-you-classic-20261218	commit-to-you-classic-portrait-4k.mp4	commit-port.mp4	8b9a5ff7ae303e5de173d895a2588887658a0d0b751e17a8b4b61a288a3b2fc9
+differentiate-20261217	04-differenciate-full-3840x2160.mp4	diff-land.mp4	220bf574546a642aee9cd78af3696822b518d9059ca32a5ca9935e7db617cb60
+differentiate-20261217	04-differenciate-vertical-2160x3840.mp4	diff-port.mp4	bd4672fa1cba14e85ad06b73c95626ca46b900ef829c3cb20a2cb4c2aacf0fb9
+sincos-v2-0e27f7b	04-sincos-v2-full-3840x2160.mp4	sincos-land.mp4	583a568a603c99094f61883af6c6cae4669fbe820f9c2609f8ad3e3db0ccb927
+sincos-v2-0e27f7b	04-sincos-v2-sincos-full-2160x3840.mp4	sincos-port.mp4	35662c78c342fd4146a799ebc9eb8258a52bda29651da3fa411f1abc2e3a14c0
+under-pressure-pvnrt-final-004d868	under-pressure.landscape.mp4	pressure-land.mp4	385ff1ca485959f50c63295ae9de044c6fd01061eaf7f9bc4cf3dba876262153
+under-pressure-pvnrt-portrait-004d868	under-pressure.portrait.mp4	pressure-port.mp4	de4838c6e709b9839f18d12ca7dac496090127fef1736b8763e07e77dd4a0a79
+prism-group-teaser-20261209	prism_horizontal_final.mp4	prism-land.mp4	06996b6be6afc44e0b4c0e41558fd4f5809ad8f1379e39cd1f55ff7f45957a32
+prism-group-teaser-20261209	prism_vertical_final.mp4	prism-port.mp4	6adaaadf5b6a96035a543565402c6e196dc1af0b4b35b3075e6032d8f9107d35
+superposition-20261208	03-superposition.landscape.mp4	superpos-land.mp4	ab6336aacc2116f436dffcd28a46e4bba05732286440b857570ad61df87c83c3
+superposition-20261208	03-superposition.portrait.mp4	superpos-port.mp4	0e45c96e3d392df70e115fde5bf8c28634333131a58cadcbcb4a652850afe859
+render-inputs-6564d56	attention-full-v2.mp4	attention-land.mp4	02cf0cf9c9b7058d9b7699165e9711a78a8287671862e72617c30e260926bd75
+renders-20261202	00-nexttoken.full_v1.mp4	00-nexttoken.full_v1.mp4	19f53fd2eabd433492740c66915fd4b53e4deeee05d228bda06cb8f90396b92d
+renders-20261202	00-GradientDescent.full_v3.mp4	00-GradientDescent.full_v3.mp4	7cba81ad10dda777feb570adca11443e9d4ae9ec7592edac12dd77e8707d929e
+renders-20261202	00-reinforcementlearning.full_v2.mp4	00-reinforcementlearning.full_v2.mp4	4c1a2c6f6339e343fef56031e8e548e77bccc22ecf343dbbfd383d3d9f6effda
+renders-20261202	00-reinforcementlearning-boys.full_v1.mp4	00-reinforcementlearning-boys.full_v1.mp4	f0690c83a5643ef770f111371d301676d7e8b4a3711ceeda27a57eabdbd1ace0

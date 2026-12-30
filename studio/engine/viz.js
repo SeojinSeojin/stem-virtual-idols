@@ -1,0 +1,42 @@
+// Moving diagrams for the science format. Each gets local time u, time since the reveal v (negative before it) and a box to draw in.
+// Numbers shown here are computed, not typed.
+import { clamp, out, ramp, smooth, lerp, rng } from './core.js';
+const TAU = Math.PI * 2, G = '#1D4D3B', CO = '#E85D45', SKY = '#A9D3D6', CR = '#FFFBF0', INK = '#17231D';
+const lab = (p, s, x, y, o = {}) => p.text(s, x, y, { f: 'pre', s: 42, w: 800, c: INK, a: 'center', va: 'mid', max: 420, lines: 2, ...o });
+export const VIZ = {
+  rope(p, u, v, [X, Y, W, H]) {
+    const cx = X + W / 2, R = 1150, cy = Y + H * 0.62 + R, gap = v > 0 ? 150 * out(v / 0.8) : 60 + 26 * Math.sin(u * 2.2); p.circle(cx, cy, R, '#3E8E7E', { st: G, lw: 10 }); p.g.save(); p.g.beginPath(); p.g.arc(cx, cy, R - 6, 0, TAU); p.g.clip(); for (const [dx, dy, rx, ry] of [[-330, 210, 210, 90], [250, 170, 260, 80], [-40, 330, 170, 60]]) p.circle(cx + dx, Y + H * 0.62 + dy, rx, '#8FC49B', { ry, rot: 0.1 }); p.g.restore();
+    p.circle(cx, cy, R + gap, null, { st: CO, lw: 14, a0: -Math.PI * 0.75, a1: -Math.PI * 0.25 }); lab(p, '지구', cx, Y + H * 0.62 + 90, { c: CR, s: 54 }); lab(p, '밧줄 = 지구 둘레 + 1m', cx, Y + 34, { c: CO, s: 48, max: 800 });
+    const y0 = cy - R, y1 = y0 - gap; p.arrow(cx - 160, (y0 + y1) / 2 + 1, cx - 160, y1 + 2 + 8, INK, 6, 20); p.arrow(cx - 160, (y0 + y1) / 2 - 1, cx - 160, y0 + 4, INK, 6, 20); lab(p, v > 0 ? `${(100 / TAU).toFixed(1)}cm` : '?', cx + 10, (y0 + y1) / 2, { s: v > 0 ? 80 : 72, f: 'han', c: v > 0 ? CO : INK });
+  },
+  coin(p, u, v, [X, Y, W, H]) {
+    const r = Math.min(H / 6.4, 140), cx = X + W / 2, cy = Y + H / 2, a = v > 0 ? TAU * smooth(v / 3.2) : 0.35 * Math.sin(u * 1.1) + 0.0, th = a - Math.PI / 2; const coin = (x, y, rot, f) => p.group({ x, y, r: rot }, () => { p.circle(0, 0, r, f, { st: INK, lw: 8 }); p.circle(0, 0, r * 0.8, null, { st: INK, lw: 4 }); p.arrow(0, r * 0.45, 0, -r * 0.62, INK, 13, 40); });
+    p.circle(cx, cy, 2 * r, null, { st: G, lw: 5 }); coin(cx, cy, 0, '#D9C08A'); coin(cx + 2 * r * Math.cos(th), cy + 2 * r * Math.sin(th), 2 * a, '#F6B23C'); if (v > 0) lab(p, `${Math.floor((2 * a) / TAU + 0.02)}바퀴`, X + W - 130, Y + 60, { f: 'han', s: 88, c: CO }); else { lab(p, '고정', cx, cy + r * 0.62, { s: 40 }); }
+  },
+  birthday(p, u, v, [X, Y, W, H]) {
+    const n = 23, R = rng(4), cols = 8, s = W / cols, day = Array.from({ length: n }, () => 1 + Math.floor(R() * 365)); day[17] = day[5]; const md = (d) => { const L = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]; let m = 0; while (d > L[m]) d -= L[m++]; return `${m + 1}/${d}`; };
+    for (let i = 0; i < n; i++) { const x = X + (i % cols + 0.5 + (i >= 16 ? 0.5 : 0)) * s, y = Y + 90 + Math.floor(i / cols) * (H / 3.6), hit = v > 0.4 && (i === 5 || i === 17), a = out((u - 0.1 - i * 0.035) / 0.2), c = hit ? CO : ['#3E8E7E', '#D9A441', '#7FB3B8'][i % 3]; p.group({ x, y, s: a * (hit ? 1.12 : 1) }, () => { p.circle(0, -30, 30, c, { st: INK, lw: 5 }); p.poly([[-46, 58], [-34, 12], [34, 12], [46, 58]], c, { st: INK, lw: 5 }); if (v > 0) p.text(md(day[i]), 0, 86, { s: 34, w: 800, c: hit ? CO : INK, a: 'center', va: 'mid', role: 'deco' }); }); }
+    if (v > 0) { let q = 1; for (let i = 0; i < n; i++) q *= (365 - i) / 365; lab(p, `${((1 - q) * 100).toFixed(1)}%`, X + W / 2, Y + H - 10, { f: 'han', s: 92, c: CO }); }
+  },
+  balloon(p, u, v, [X, Y, W, H]) {
+    const go = smooth((u - 0.6) / 0.6), x0 = X + W / 2, y0 = Y + H * 0.8, k = Math.min(W / 960, H / 640); for (let i = 0; i < 9; i++) { const q = ((i * 170 - u * u * 60 * go) % 1300 + 1300) % 1300; p.line(X + q - 100, y0 + 92 * k, X + q - 10, y0 + 92 * k, G, 8); } for (let i = 0; i < 4; i++) p.line(X + 20, y0 - 60 - i * 80, X + 20 + 90 * go, y0 - 60 - i * 80, G, 7);
+    p.group({ x: x0, y: y0, s: k }, () => { p.path('M-400 40 L-400 -60 Q-390 -110 -330 -115 L-250 -330 Q-235 -370 -190 -370 L130 -370 Q170 -370 195 -335 L300 -130 L370 -105 Q410 -95 410 -50 L410 40 Z', '#F6B23C', { st: INK, lw: 11 }); p.path('M-285 -120 L-215 -322 Q-208 -338 -190 -338 L120 -338 Q145 -338 158 -315 L255 -120 Z', CR, { st: INK, lw: 9 }); for (const x of [-235, 245]) { p.circle(x, 45, 72, INK); p.group({ x, y: 45, r: u * 5 * go }, () => { p.circle(0, 0, 34, CR); p.line(-30, 0, 30, 0, INK, 8); p.line(0, -30, 0, 30, INK, 8); }); }
+      const tilt = v > 0 ? 0.5 * out(v / 0.5) * (1 + 0.12 * Math.sin(v * 6) * Math.exp(-v)) : 0.03 * Math.sin(u * 2.4); p.group({ x: -20, y: -122, r: tilt }, () => { p.line(0, 0, 0, -100, INK, 5); p.circle(0, -142, 42, CO, { ry: 50, st: INK, lw: 7 }); p.poly([[-10, -92], [10, -92], [0, -104]], CO, { st: INK, lw: 4 }); }); if (v > 0.5) p.arrow(60, -270, 175, -270, CO, 14, 40); });
+    lab(p, '앞', X + W - 40, y0 - 150 * k, { f: 'han', s: 64, c: G }); p.arrow(X + W - 130, y0 - 90 * k, X + W - 10, y0 - 90 * k, G, 12, 36);
+  },
+  test(p, u, v, [X, Y, W, H]) { // 1000 people: 1 ill and found, 1% of the 999 healthy are flagged by mistake
+    const cols = 40, s = Math.min(W / cols, H * 0.8 / 25), x0 = X + (W - s * cols) / 2, R = rng(12), ill = 487, F = new Set(); while (F.size < 10) { const q = Math.floor(R() * 1000); if (q !== ill) F.add(q); } const pop = v > 0 ? out(v / 0.5) : 0;
+    for (let i = 0; i < 1000; i++) { const x = x0 + (i % cols + 0.5) * s, y = Y + (Math.floor(i / cols) + 0.5) * s, a = i === ill, b = F.has(i); if ((a || b) && pop) continue; p.circle(x, y, s * 0.33, '#9DB9A9'); } if (pop) for (const i of [...F, ill]) { const x = x0 + (i % cols + 0.5) * s, y = Y + (Math.floor(i / cols) + 0.5) * s; p.circle(x, y, s * (0.33 + 0.75 * pop), i === ill ? CO : '#F6B23C', { st: INK, lw: 5 }); }
+    if (v <= 0) lab(p, '점 하나 = 한 사람, 모두 1,000명', X + W / 2, Y + 25 * s + 44, { s: 44, max: 900 }); else { const y = Y + 25 * s + 46; p.circle(X + 70, y, 22, CO, { st: INK, lw: 5 }); lab(p, '진짜 환자 1명', X + 108, y, { a: 'left', s: 44 }); p.circle(X + 500, y, 22, '#F6B23C', { st: INK, lw: 5 }); lab(p, '잘못 나온 양성 약 10명', X + 538, y, { a: 'left', s: 44, max: 440 }); }
+  },
+  pizza(p, u, v, [X, Y, W, H]) {
+    const k = Math.min(H / 640, W / 960), R = 198 * k, r = 132 * k, y = Y + H * 0.44, pie = (x, y, q, sp) => p.group({ x, y, r: sp }, () => { p.circle(0, 0, q, '#D98A3A', { st: INK, lw: 7 }); p.circle(0, 0, q * 0.86, '#F7CC5B'); const S = rng(2); for (let i = 0; i < 9; i++) { const a = i * 2.4, d = q * 0.66 * Math.sqrt((i + 0.6) / 9); p.circle(d * Math.cos(a), d * Math.sin(a), 24 * k, CO, { st: '#A83A28', lw: 3 }); } for (let i = 0; i < 4; i++) { const a = i * Math.PI / 4; p.line(-q * 0.98 * Math.cos(a), -q * 0.98 * Math.sin(a), q * 0.98 * Math.cos(a), q * 0.98 * Math.sin(a), INK, 3); } });
+    const e = out(u / 0.4), xa = X + W * 0.25, xb = X + W * 0.75; pie(xa, y, R * e, 0); pie(xb - r * 0.8, y - r * 0.74, r * e, 0.3); pie(xb + r * 0.8, y + r * 0.74, r * e, 0.3); const A = Math.PI * 22.5 ** 2, B = 2 * Math.PI * 15 ** 2, f = (x) => Math.round(x).toLocaleString('en-US'); lab(p, '지름 45cm 한 판', xa, Y + H * 0.88, { s: 46 }); lab(p, '지름 30cm 두 판', xb, Y + H * 0.88, { s: 46 });
+    if (v > 0) { const q = out(v / 0.6); lab(p, `${f(A * q)}cm²`, xa, Y + H * 0.98, { role: q < 1 ? 'count' : 'text', f: 'han', s: 64, c: CO }); lab(p, `${f(B * q)}cm²`, xb, Y + H * 0.98, { role: q < 1 ? 'count' : 'text', f: 'han', s: 64, c: G }); }
+  },
+  fold(p, u, v, [X, Y, W, H]) {
+    const n = v > 0 ? Math.min(42, Math.floor(42 * Math.min(1, v / 2.6) ** 0.8)) : Math.min(5, Math.floor(u * 1.4)), mm = 0.1 * 2 ** n, txt = mm < 1000 ? `${mm < 10 ? mm.toFixed(1) : Math.round(mm)}mm` : mm < 1e6 ? `${(mm / 1000).toFixed(0)}m` : `${Math.round(mm / 1e6).toLocaleString('en-US')}km`, moon = 384400, km = mm / 1e6;
+    const y0 = Y + H * 0.86, y1 = Y + H * 0.14, f = clamp(Math.log10(Math.max(1e-7, km) / 1e-7) / Math.log10(moon / 1e-7)); p.circle(X + W * 0.78, y1, 74, '#F1E3B4', { st: INK, lw: 8 }); p.circle(X + W * 0.76, y1 - 20, 14, '#D8C68E'); p.circle(X + W * 0.8, y1 + 22, 19, '#D8C68E'); lab(p, '달', X + W * 0.92, y1, { s: 50, f: 'do' }); p.line(X + W * 0.6, y0 + 20, X + W * 0.98, y0 + 20, INK, 8);
+    const h = Math.max(14, (y0 - y1 - 74) * Math.min(1, f)); p.rect(X + W * 0.72, y0 + 16 - h, W * 0.12, h, CO, { st: INK, lw: 7 }); lab(p, `${n}번`, X + W * 0.26, Y + H * 0.36, { role: n < 42 ? 'count' : 'text', f: 'han', s: 150, c: G }); lab(p, txt, X + W * 0.26, Y + H * 0.6, { role: n < 42 ? 'count' : 'text', f: 'han', s: 84, c: CO, max: 480, lines: 1 }); lab(p, '막대 높이는 로그 눈금', X + W * 0.26, Y + H * 0.8, { s: 36, w: 600 });
+  },
+};
