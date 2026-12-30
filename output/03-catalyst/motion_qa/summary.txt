@@ -1,4 +1,4 @@
-MOTION QA PASS: 0 blocking, 64 warning, 51 auto-fixed ranges; 1212 frames
+MOTION QA PASS: 0 blocking, 59 warning, 51 auto-fixed ranges; 1212 frames
 warn  0:03.97-0:04.03 haeon angVel leftUpperArm 24.6deg/f>24 [haeon:word] -> bone snaps between frames: lengthen the blend / add an anticipation key (cuts are exempt)
 warn  0:03.97-0:04.03 haeon angVel rightUpperArm 25.2deg/f>24 [haeon:word] -> bone snaps between frames: lengthen the blend / add an anticipation key (cuts are exempt)
 warn  0:03.97-0:04.03 haeon angVel leftLowerArm 25.3deg/f>24 [haeon:word] -> bone snaps between frames: lengthen the blend / add an anticipation key (cuts are exempt)
@@ -11,4 +11,4 @@ warn  0:07.33-0:07.37 haeon angVel leftLowerArm 25.2deg/f>24 [haeon:word] -> bon
 warn  0:07.33-0:07.37 haeon angVel rightLowerArm 25.7deg/f>24 [haeon:word] -> bone snaps between frames: lengthen the blend / add an anticipation key (cuts are exempt)
 warn  0:07.33-0:07.37 haeon angVel leftHand 25.2deg/f>24 [haeon:word] -> bone snaps between frames: lengthen the blend / add an anticipation key (cuts are exempt)
 warn  0:07.33-0:07.37 haeon angVel rightHand 25.7deg/f>24 [haeon:word] -> bone snaps between frames: lengthen the blend / add an anticipation key (cuts are exempt)
-... 52 more ranges in the report
+... 47 more ranges in the report
