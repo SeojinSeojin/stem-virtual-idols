@@ -464,5 +464,22 @@ class BrowserParity(unittest.TestCase):
             self.assertEqual(r.returncode, 3)
 
 
+class StillCamera(unittest.TestCase):
+    """--calibrate may only borrow the floor from the same framing"""
+
+    def test_same_framing_passes_and_a_reframed_shot_does_not(self):
+        import cv2
+        import group
+        im = cv2.GaussianBlur(np.random.default_rng(3).integers(0, 255, (640, 360, 3), np.uint8), (0, 0), 3)
+        im = cv2.normalize(im, None, 0, 255, cv2.NORM_MINMAX)
+        other = im.copy()
+        other[250:500, 100:220] = 40                                            # somebody stands somewhere else
+        move, n = group.still_camera(im, other, 360, 640)
+        self.assertLess(move, 0.4)
+        self.assertGreater(n, 80)
+        zoom = cv2.warpAffine(im, np.float32([[1.06, 0, -10], [0, 1.06, -20]]), (360, 640))
+        self.assertGreater(group.still_camera(im, zoom, 360, 640)[0], 2)
+
+
 if __name__ == '__main__':
     unittest.main()

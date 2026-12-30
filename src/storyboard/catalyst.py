@@ -22,12 +22,11 @@ def B(t):  # nearest beat on the 30 fps grid
     return round(round(min(BEATS, key=lambda b: abs(b - t)) * 30) / 30 - 0.01, 3)
 
 
-land, port, moods, swev, props, contacts, inter, panels, tags = ([] for _ in range(9))
+land, port, moods, swev, props, contacts, inter, panels, tags, roles, race = ([] for _ in range(11))
 CHO = {"bomi": [], "haeon": []}
-base = dict(MOODS["classroom"], skyTop="#f6e7cf", skyHorizon="#fff3df", glow="#fff0d2", glowAmt=0.1, fog="#f7ead4", fogDensity=0.006, key=2.0, hemi=1.75, rim=1.25,
-            rimA="#ffd9b8", rimB="#bfeee4", keyCol="#fff4e6", particles=0.0, bloom=0.3, beatAmt=0.2)
-MD = {"lab": base, "race": dict(base, rimA="#ffcdb4", rimB="#c9fff2"), "rap": dict(base, key=2.1, rimA="#ffd29a", rimB="#a9efe2"),
-      "pop": dict(base, key=1.95, hemi=1.5, rim=1.9, rimA="#ffb795", rimB="#9ff0df", fog="#f9d8b4", bloom=0.42, beatAmt=0.8, particles=0.25)}
+base = dict(MOODS["classroom"], skyTop="#dcebfb", skyHorizon="#e8e4fb", glow="#ffffff", glowAmt=0.1, fog="#e2e2fa", fogDensity=0.004, key=2.0, hemi=1.75, rim=1.35,
+            rimA="#ffd9e8", rimB="#cfe2ff", keyCol="#ffffff", particles=0.0, bloom=0.3, beatAmt=0.2)
+MD = {"sol": base, "five": dict(base, key=2.05), "top": dict(base, key=1.95, hemi=1.6, rim=1.8, rimA="#ffc9de", rimB="#c5d2ff", fog="#fbeaf2", bloom=0.4, beatAmt=0.6)}
 
 
 def mood(t, name): moods.append({"t": r(t), "fade": 0.01, "name": name, **MD[name]})
@@ -42,7 +41,6 @@ def mv(who, t0, t1, move, **kw): CHO[who].append({"t0": r(t0), "t1": r(t1), "mov
 def put(who, t0, t1, move, x, z, yaw=0.0, **kw): mv(who, t0, t1, move, at=[r(x), r(z)], yaw=r(yaw), cut=True, calm=kw.pop("calm", move in ("react", "attend")), **kw)
 def away(who, t0, t1): put(who, t0, t1, "react", 70 if who == "bomi" else 74, 70)
 def con(kind, t0, tm, tr, t1, **kw): contacts.append({"kind": kind, "t0": r(t0), "tm": r(tm), "tr": r(tr), "t1": r(t1), **kw})
-def cap(id_, t0, t1, owner, **kw): props.append({"id": id_, "kind": "capsule", "t0": r(t0), "t1": r(t1), "owner": owner, "scale": 1.0, **kw})
 def hold(t0, t1, **kw): inter.append({"type": "holdHands", "a": "bomi", "b": "haeon", "t0": r(t0), "t1": r(t1), "in": 0.001, "out": 0.001, **kw})
 def eyes(t0, t1): inter.append({"type": "eyeContact", "a": "bomi", "b": "haeon", "t0": r(t0), "t1": r(t1), "in": 0.2, "out": 0.2})
 
@@ -57,159 +55,200 @@ def split(t0, t1, set_, kind, cx, z, n=2, color=None, az=0, **kw):
     panels.append({"t0": r(t0), "t1": r(t1), "kind": kind, **({"color": color} if color else {}), **kw})
 
 
-TANG, TEAL, HON, PET = "#E76F51", "#2A9D8F", "#E9C46A", "#294B5B"
-PORT, PORT5 = [0.0, 1.13, 0.46], [12.8, 1.13, 0.46]
-HY, G = 1.17, 0.45                        # handoff height, half the distance between the two members
+G = 0.45                                   # half the distance between the two members at a high five
+ROSE, BLUE, LILAC, NAVY = "#D95C7E", "#3F6FD8", "#8E78D6", "#2A3556"
 
-# ================= CAT-01 · lower the activation energy =================
+
+def word(who, t0, t1, step, frm="ready", **kw): mv(who, t0, t1, "word", step=step, **{"from": frm}, **{**({"depth": 0.08, "skirt": True} if who == "bomi" else {}), **kw})  # she wears a skirt: a small dip, knees together
+def words(t0, t1, step, frm, at, **kw):
+    """both members in one held lyric position from a cut; at = {who: (x, z, yaw)}"""
+    for w, (x, z, y) in at.items(): word(w, t0, t1, step, frm, at=[r(x), r(z)], yaw=r(y), cut=True, calm=True, mirror=(w == "haeon"), **kw)
+
+
+def flow(t, rate, ramp=0.35): ev("flow", t, rate=rate, ramp=ramp)
+def act(t0, t1): ev("act", t0, t1)
+
+
+def screens(t0, t1, L, P, **kw):
+    """split screen. L, P = [(set, camera, box, who, flow)] for landscape and portrait"""
+    for lst, V, sub in ((land, L, "bl"), (port, P, "bc")):
+        lst.append({"t0": r(t0), "t1": r(t1), "zone": "city", "set": V[0][0], "cam": V[0][1], "sub": sub, **kw,
+                    "split": [{"set": q[0], "cam": {"shake": 0.06, **q[1], "p": {"fov": q[1]["fov"]}}, "box": q[2], "who": q[3], **({"flow": q[4]} if q[4] else {})} for q in V]})
+
+
+PAIR = {"bomi": -0.4, "haeon": 0.4}
+DIAG = ([[0, 0], [0.56, 0], [0.44, 1], [0, 1]], [[0.56, 0], [1, 0], [1, 1], [0.44, 1]])
+DIAGP = ([[0, 0], [1, 0], [1, 0.46], [0, 0.52]], [[0, 0.52], [1, 0.46], [1, 1], [0, 1]])
+HALF = ([[0, 0], [0.5, 0], [0.5, 1], [0, 1]], [[0.5, 0], [1, 0], [1, 1], [0.5, 1]])
+HALFP = ([[0, 0], [1, 0], [1, 0.405], [0, 0.405]], [[0, 0.405], [1, 0.405], [1, 1], [0, 1]])
+GAIN = 4                                   # visual flow speed; equals MODEL.gain (checked by the storyboard test)
+
+# ================= CAT-01 · who is who, then down =================
 a1, a2, a3 = B(1.277), B(1.904), B(3.111)
-mood(0, "lab")
-ev("lab", 0, a3, k=0.16, cat=1.66)
-cap("c1a", 0, a1, "haeon:R", grip="palm")
-put("bomi", 0, a1, "react", -G, 0.0, E_ - 0.45, face=[[0, "curious"], [0.45, "excited"]], headTo=[[0, "prop:c1a"], [0.72, "haeon"]])
-put("haeon", 0, a1, "react", G - 0.06, 0.0, W_ + 0.35, face=[[0, "playful"], [0.6, "warm"]], headTo="bomi")
-con("handoff", -0.6, 0.34, 0.56, 1.1, prop="c1a", giver="haeon:R", taker="bomi:R", at=[-0.07, HY, 0.0])
-shot(0, a1, "catlab", cam([-0.3, 1.34, 0], 46, 4, 1.45, 34, to={"target": [0.0, 1.3, 0], "dist": 2.3, "az": 22}), cam([-0.14, 1.36, 0], 40, 4, 2.2, 44, to={"target": [0.0, 1.32, 0], "dist": 2.75, "az": 22}))
-cap("c1b", a1, a2, "bomi:R", grip="side")
-put("bomi", a1, a2, "react", 0.17, 0.02, 0.0, face=[[0, "excited"]], headTo=PORT)
-put("haeon", a1, a2, "attend", 0.95, 0.0, -0.45, turn=-0.5, gesture=True, face="warm", headTo=PORT)
-con("place", 0.7, 1.5, 1.66, 2.2, prop="c1b", giver="bomi:R", at=PORT, dir2=[0, 0, 1], grip="side")
-shot(a1, a2, "catlab", cam([0.22, 1.3, 0.1], -14, 6, 1.75, 34, to={"dist": 1.55}), cam([0.42, 1.33, 0.1], -10, 6, 2.75, 46, to={"dist": 2.5}))
-for w, x in (("bomi", -0.42), ("haeon", 0.42)):
-    put(w, a2, a3, "shortcut8", x * 0.9, 2.3, face="bright")
-split(a2, a3, "catlab", "energy", 0, 2.3, at=0.2)
+mood(0, "sol"); ev("lab", 0, k=0.1); act(0.72, 1.9)
+put("bomi", 0, 0.72, "react", -1.1, 0.4, 0.12, face=[[0, "curious"], [0.3, "bright"]], headTo="cam")
+put("haeon", 0, 0.72, "react", 1.1, 0.4, -0.12, face=[[0, "cool"], [0.3, "playful"]], headTo="cam")
+for w in PAIR: word(w, 0.72, a1, "down", over=0.42, depth=0.08 if w == "bomi" else 0.15, mirror=(w == "haeon"), face="bright" if w == "bomi" else "cool", headTo="cam")
+screens(0, a1, [("catsol", cam([-1.1, 1.22, 0.4], 8, 4, 2.9, 32, to={"dist": 2.7}), DIAG[0], ["bomi"], None), ("catsol", cam([1.1, 1.42, 0.4], -8, 4, 3.1, 32, to={"dist": 2.9}), DIAG[1], ["haeon"], None)],
+        [("catsol", cam([-1.1, 1.2, 0.4], 6, 4, 3.2, 44, to={"dist": 3.0}), DIAGP[0], ["bomi"], None), ("catsol", cam([1.1, 1.34, 0.4], -6, 4, 4.0, 44, to={"dist": 3.9}), DIAGP[1], ["haeon"], None)])
+roles.append({"t0": 0, "t1": r(a1), "big": True, "at": {"bomi": [0.03, 0.15, "left"], "haeon": [0.97, 0.15, "right"]}, "atP": {"bomi": [0.05, 0.075, "left"], "haeon": [0.95, 0.56, "right"]}})
+words(a1, a2, "down", "down", {"bomi": (-0.5, 0.4, 0.15), "haeon": (0.5, 0.4, -0.15)}, face="bright", headTo="cam")
+shot(a1, a2, "catsol", cam([0, 1.02, 0.4], -10, 7, 3.9, 35, to={"dist": 3.6, "az": -4}), cam([0, 1.1, 0.4], -8, 7, 4.8, 48, to={"dist": 4.5, "az": -4}))
+roles.append({"t0": r(a1), "t1": r(a2)})
+words(a2, a3, "down", "down", {"bomi": (-0.4, 2.3, 0.1), "haeon": (0.4, 2.3, -0.1)}, face="bright", headTo="cam")
+split(a2, a3, "catsol", "energy", 0, 2.3, at=0.2)
 
-# ================= CAT-02 · raise the reaction rate =================
-b1, b2, b3 = B(4.226), B(5.433), B(6.06)
-mood(a3, "race"); ev("race", 3.62, None, k=0.17)
-put("bomi", a3, b1, "react", -0.47, 0.09, 0.0, face=[[0, "determined"], [0.5, "excited"]], headTo=[[0, [-0.62, 0.99, 0.46]], [0.62, [1.5, 1.7, 3.0]]])
-put("haeon", a3, b1, "react", 0.45, 0.17, 0.0, face=[[0, "cool"], [0.5, "playful"]], headTo=[[0, [0.62, 0.99, 0.46]], [0.62, "bomi"]])
-for who, x in (("bomi:R", -0.62), ("haeon:L", 0.62)):
-    con("press", 2.95, 3.5, 3.72, 4.15, who=who, at=[x, 0.99, 0.46], depth=0.022, fingers=[0, 1], set="catrace")
-shot(a3, b1, "catrace", cam([0, 1.72, -0.6], 7, 5, 5.3, 38, to={"az": -3, "dist": 5.0}), cam([0, 1.75, -0.6], 5, 5, 6.4, 50, to={"az": -3, "dist": 6.0}))
-for w, x in (("bomi", -0.42), ("haeon", 0.42)):
-    put(w, b1, b2, "shortcut8", x * 1.05, 2.3, phase=-2, face="excited" if w == "bomi" else "cool")
-split(b1, b2, "catrace", "race", 0, 2.3, at=0.0, k=0.2)
-put("bomi", b2, b3, "boardCheer", -0.4, 1.9, 0.35, face="excited", headTo="haeon")
-put("haeon", b2, b3, "attend", 0.42, 1.9, -0.35, turn=-0.5, gesture=True, face="warm", headTo="bomi")
-shot(b2, b3, "catrace", cam([0, 1.32, 1.9], -8, 4, 2.6, 33, to={"dist": 2.4}), cam([0, 1.3, 1.9], -8, 4, 3.0, 46, to={"dist": 2.8}))
+# ================= CAT-02 · up: the reaction really runs faster =================
+UP, b1, b2 = 4.02, B(4.226), B(6.06)
+flow(UP, GAIN, 0.2); ev("lab", b1, k=0.2); act(UP - 0.05, b2)
+put("bomi", a3, UP - 0.22, "curious", -0.62, 0.35, 0.3, headTo="haeon")
+word("bomi", UP - 0.22, b1, "up", over=0.4, face="amazed")
+put("haeon", a3, UP - 0.22, "react", 0.42, 0.5, -0.1, face=[[0, "cool"], [0.5, "playful"]], headTo="cam")
+word("haeon", UP - 0.22, b1, "up", over=0.4, face="playful", mirror=True)
+shot(a3, b1, "catsol", cam([0, 1.42, 0.4], 8, 5, 4.4, 37, to={"dist": 4.0, "az": 2}), cam([0, 1.5, 0.4], 6, 5, 5.6, 50, to={"dist": 5.2, "az": 2}))
+put("bomi", b1, b2, "attend", -1.1, 0.4, 0.2, turn=-0.5, gesture=True, face=[[0, "curious"], [0.8, "amazed"]], headTo=[[0, "cam"], [0.7, [3.0, 1.6, 1.6]]])
+word("haeon", b1, b2, "up", "up", at=[1.1, 0.4], yaw=0.0, cut=True, calm=True, mirror=True, face=[[0, "playful"], [0.9, "laugh"]], headTo="cam")
+FL = [{"at": r(b1 + 0.1), "gain": 1}, {"at": r(b1 + 0.1), "gain": GAIN}]
+screens(b1, b2, [("catsol", cam([-1.1, 1.3, 0.4], 0, 4, 4.4, 36, to={"dist": 4.2}), HALF[0], ["bomi"], FL[0]), ("catsol", cam([1.1, 1.3, 0.4], 0, 4, 4.4, 36, to={"dist": 4.2}), HALF[1], ["haeon"], FL[1])],
+        [("catsol", cam([-1.1, 1.42, 0.4], 0, 4, 4.6, 46, to={"dist": 4.4}), HALFP[0], ["bomi"], FL[0]), ("catsol", cam([1.1, 1.42, 0.4], 0, 4, 5.6, 46, to={"dist": 5.4}), HALFP[1], ["haeon"], FL[1])])
+race.append({"t0": r(b1), "t1": r(b2), "at": r(b1 + 0.1), "k": 0.2})
 
-# ================= CAT-03 · open a new pathway =================
+# ================= CAT-03 · he opens a new pathway and leads her through =================
 c1, c2, c3 = B(6.641), B(7.779), B(9.52)
-ev("gate", 6.5, 7.3)
-con("lever", 5.6, 6.12, 6.56, 7.05, who="haeon:R", pivot=[1.42, 0.8, 0.98], len=0.36, a0=0.42, a1=-0.3, fingers=[0, 1])
-put("haeon", b3, c1, "react", 1.59, 0.66, 0.0, face="determined", headTo=[1.42, 1.1, 1.0])
-mv("haeon", c1, c2, "attend", turn=-0.5, gesture=True, face=[[0, "proud"], [0.4, "warm"]], headTo=[[0, "cam"], [0.45, "bomi"]])
-put("bomi", b3, c1, "curious", -0.35, 1.05, 0.7, headTo="haeon")
-put("bomi", c1, c2, "shortcut8", -0.35, 1.05, 0.0, phase=-4, face="amazed")
-shot(b3, c1, "catgate", cam([1.45, 1.3, 0.75], 24, 5, 1.7, 34, to={"dist": 1.55}), cam([1.45, 1.27, 0.75], 20, 5, 1.95, 46, to={"dist": 1.8}))
-shot(c1, c2, "catgate", cam([-0.3, 1.65, 0.4], -3, 5, 6.1, 37, to={"dist": 5.6}), cam([-0.12, 1.75, 0.4], -3, 5, 8.1, 52, to={"dist": 7.6}))
-for w, x, z in (("bomi", -0.33, 0.35), ("haeon", 0.33, 0.47)):       # she is a step ahead and leads
-    mv(w, c2, c3, "travel", at=[x, z], yaw=r(N), rollIn=True, rollOut=True, path=[[x, z], [x, z - 1.3]], cadence=0.4, roll=0.3, **({"arms": "leadL"} if w == "bomi" else {}),
-       face="laugh" if w == "bomi" else "warm", headTo=[[0, "haeon"], [0.75, "cam"]] if w == "bomi" else [[0, "bomi"]])
+flow(b2, 1, 0.01); ev("gate", 7.2, 7.72); act(7.15, 8.0); flow(7.3, GAIN); ev("lab", b2, k=0.1)
+put("haeon", b2, 7.14, "react", 0.12, 0.95, 0.0, face="determined", headTo="cam")
+word("haeon", 7.14, c2, "open", over=0.42, face=[[0, "determined"], [0.35, "proud"]], headTo="cam")
+put("bomi", b2, c1, "curious", -1.25, 1.0, 0.7, headTo="haeon")
+put("bomi", c1, c2, "react", -1.25, 1.0, 0.75, face=[[0, "curious"], [0.65, "amazed"]], headTo=[[0, "haeon"], [0.75, [0, 1.8, -1]]])
+shot(b2, c1, "catgate", cam([0.1, 1.38, 0.95], 14, 3, 1.75, 33, to={"dist": 1.55}), cam([0.1, 1.33, 0.95], 10, 3, 2.05, 45, to={"dist": 1.85}))
+shot(c1, c2, "catgate", cam([-0.25, 1.6, 0.6], -3, 5, 5.7, 37, to={"dist": 5.1}), cam([-0.35, 1.7, 0.6], -3, 5, 6.9, 52, to={"dist": 6.3}))
+roles.append({"t0": r(c1), "t1": 7.2})
+for w, x, z in (("bomi", -0.33, 0.47), ("haeon", 0.33, 0.35)):       # the catalyst is a step ahead and leads
+    mv(w, c2, c3, "travel", at=[x, z], yaw=r(N), rollIn=True, rollOut=True, path=[[x, z], [x, z - 1.3]], cadence=0.4, roll=0.3, **({"arms": "leadR"} if w == "haeon" else {}),
+       face="laugh" if w == "bomi" else "warm", headTo=[[0, "haeon"], [0.75, "cam"]] if w == "bomi" else [[0, "bomi"], [0.9, "cam"]])
 hold(c2, c3)
-shot(c2, c3, "catgate", cam([-0.25, 1.45, 0.2], 180, 5, 4.2, 38, to={"target": [-0.2, 1.4, -1.35], "az": 172, "dist": 4.0}), cam([-0.2, 1.55, 0.2], 180, 5, 5.0, 50, to={"target": [-0.15, 1.5, -1.35], "az": 174, "dist": 4.6}))
+shot(c2, c3, "catgate", cam([0.1, 1.45, 0.2], 180, 5, 4.2, 38, to={"target": [0.05, 1.4, -1.35], "az": 172, "dist": 4.0}), cam([0.05, 1.55, 0.2], 180, 5, 5.0, 50, to={"target": [0.0, 1.5, -1.35], "az": 174, "dist": 4.6}))
 
 # ================= CAT-04 · the equilibrium stays =================
 d1, d2 = B(10.728), B(12.516)
-mood(c3, "lab"); ev("lab", c3, B(14.211), k=0.12, th0=0.9, cat=0)
+flow(c3, 1, 0.01); ev("lab", c3, k=0.12, th0=0.9)
 for w, x in (("bomi", -0.46), ("haeon", 0.46)):
-    put(w, c3, d1, "shortcut8", x, 1.5, phase=-6, face="playful" if w == "bomi" else "cool")
+    word(w, c3, d1, "same", at=[x, 1.2], yaw=0.0, cut=True, calm=True, delay=0.1, mirror=(w == "haeon"), face="playful" if w == "bomi" else "cool", headTo="cam")
     put(w, d1, d2, "sway8", x * 0.92, 2.3, mirror=(w == "haeon"), face="bright" if w == "bomi" else "warm", headTo=[[0, [-3.0, 1.7, 4.0]], [1.0, "haeon" if w == "bomi" else "bomi"]])
-shot(c3, d1, "catlab", cam([0, 1.45, 0.4], 0, 5, 5.0, 37, to={"dist": 4.6}), cam([0, 1.5, 0.4], 0, 5, 7.2, 50, to={"dist": 6.8}))
-split(d1, d2, "catlab", "equil", 0, 2.3, dur=1.0)
+shot(c3, d1, "catsol", cam([0, 1.35, 0.9], -6, 5, 4.0, 36, to={"dist": 3.6, "az": 4}), cam([0, 1.4, 0.9], -6, 5, 5.2, 49, to={"dist": 4.8, "az": 4}))
+split(d1, d2, "catsol", "equil", 0, 2.3, dur=1.0)
 
 # ================= CAT-05 · both directions, the same factor =================
 e1, e2 = B(14.211), B(16.672)
 away("haeon", d2, e2)
 put("bomi", d2, e1, "bothways", 0, 2.3, 0.0, swap=[0.3, 1.3], face=[[0, "bright"], [1.2, "playful"]], headTo="cam")
-shot(d2, e1, "catlab", cam("bomi:head", 10, 3, 1.7, 32, offset=[0, -0.13, 0], to={"dist": 1.45, "az": -8}), cam("bomi:head", 10, 3, 2.0, 42, offset=[0, -0.16, 0], to={"dist": 1.75, "az": -8}))
-mood(e1, "race")
+shot(d2, e1, "catsol", cam("bomi:head", 10, 3, 1.7, 32, offset=[0, -0.13, 0], to={"dist": 1.45, "az": -8}), cam("bomi:head", 10, 3, 2.0, 42, offset=[0, -0.16, 0], to={"dist": 1.75, "az": -8}))
 put("bomi", e1, e2, "bothways", 0, 2.3, 0.0, swap=[0.1, 0.62, 1.2, 1.8], face=[[0, "smile"], [0.8, "excited"]], headTo=[[0, "cam"], [0.5, [-3.0, 1.6, 4.0]], [1.3, "cam"]])
-split(e1, e2, "catrace", "rev", 0, 2.3, n=1, at=0.75)
+flow(e1 + 0.75, GAIN)
+split(e1, e2, "catsol", "rev", 0, 2.3, n=1, at=0.75)
 
 # ================= CAT-06 · only the speed =================
 f1, f2 = B(17.879), B(19.087)
-mood(e2, "lab"); ev("lab", e2, f2, k=0.12, th0=0.9, cat=0)
 put("bomi", e2, f1, "attend", -0.36, 2.3, 0.0, turn=-0.6, gesture=True, face="proud", headTo=[[0, [-3.0, 1.6, 4.2]], [0.7, "haeon"]])
 put("haeon", e2, f1, "attend", 0.36, 2.3, 0.0, turn=-0.4, face=[[0, "amazed"], [0.6, "warm"]], headTo=[[0, [-3.0, 1.6, 4.2]], [0.5, "bomi"]])
 hold(e2, f1)
-split(e2, f1, "catlab", "speed", 0, 2.3)
+split(e2, f1, "catsol", "speed", 0, 2.3)
 put("bomi", f1, f2, "react", -G, 1.5, E_, face=[[0, "excited"], [0.55, "laugh"]], headTo="haeon")
 put("haeon", f1, f2, "react", G, 1.5, W_, face=[[0, "bright"], [0.55, "laugh"]], headTo="bomi")
 con("highfive", f1 - 0.1, B(18.483), B(18.483) + 0.14, f2 - 0.1, a="bomi:R", b="haeon:R", at=[0.0, 1.42, 1.5])
-shot(f1, f2, "catlab", cam([0, 1.3, 1.5], 14, 4, 2.7, 34, to={"dist": 2.35, "az": 4}), cam([0, 1.3, 1.5], 14, 4, 3.1, 46, to={"dist": 2.8, "az": 4}))
+shot(f1, f2, "catsol", cam([0, 1.3, 1.5], 14, 4, 2.7, 34, to={"dist": 2.35, "az": 4}), cam([0, 1.3, 1.5], 14, 4, 3.1, 46, to={"dist": 2.8, "az": 4}))
 
 # ================= CAT-07 .. CAT-11 · five things that stay the same =================
-mood(f2, "rap")
-RAP = [(f2, B(19.691), B(20.782), "cool", TANG), (B(20.782), B(21.339), 22.33, "determined", TEAL), (22.33, 22.96, 23.99, "bright", HON), (23.99, B(24.404), B(25.612), "cool", PET)]
+mood(f2, "five"); flow(f2, 1, 0.01)
+RAP = [(f2, B(19.691), B(20.782), "cool", ROSE), (B(20.782), B(21.339), 22.33, "determined", BLUE), (22.33, 22.96, 23.99, "bright", LILAC), (23.99, B(24.404), B(25.612), "cool", NAVY)]
 for i, (t0, tm, t1, face, col) in enumerate(RAP):
     x = 3.2 * i
     put("haeon", t0, t1, "count4", x, 0.1, 0.0, count=i + 1, face=[[0, face], [r(tm - t0), "playful" if i % 2 else "bright"]], headTo="cam", mirror=False)
     if i in (1, 3):                                                       # she joins him on two and four
-        put("bomi", t0, t1, "count4", x + 0.86, -0.12, -0.15, count=i + 1, mirror=False, face="playful", headTo=[[0, "haeon"], [r(tm - t0 + 0.3), "cam"]])
+        if i in (1, 3):                                                   # wide steps lift her skirt here: she answers with the arm, feet together
+            put("bomi", t0, t1, "attend", x + 0.86, -0.12, -0.15, turn=0.4, gesture=True, face="playful", headTo=[[0, "haeon"], [r(tm - t0 + 0.3), "cam"]])
+        else:
+            put("bomi", t0, t1, "count4", x + 0.86, -0.12, -0.15, count=i + 1, mirror=False, face="playful", headTo=[[0, "haeon"], [r(tm - t0 + 0.3), "cam"]])
     else:
         away("bomi", t0, t1)
-    shot(t0, tm, "catcorr", cam("haeon:head", 8 if i % 2 else -8, 2, 1.45, 32, offset=[-0.06, -0.1, 0], to={"dist": 1.2}), cam("haeon:head", -8, 2, 1.7, 42, offset=[-0.04, -0.1, 0], to={"dist": 1.45}))
-    split(tm, t1, "catcorr", f"inv{i + 1}", x + (0.43 if i in (1, 3) else 0), 0.1, n=2 if i in (1, 3) else 1, color=col, cut=True)
-g0, g1, g2, g3 = B(25.612), B(27.469), B(28.677), B(29.907)
-X5 = PORT5[0]
-cap("c5a", g0, g2, PORT5, grip="side")
-put("haeon", g0, g1, "count4", X5 + 0.5, 1.6, 0.0, count=5, face=[[0, "bright"], [0.9, "warm"]], headTo=[[0, "cam"], [1.0, "bomi"]])
-put("bomi", g0, g1, "sway8", X5 - 0.42, 1.6, 0.0, face=[[0, "curious"], [0.9, "excited"]], headTo=[[0, "haeon"], [0.95, "cam"]])
-split(g0, g1, "catcorr", "inv5", X5 + 0.04, 1.6, color=TANG, dur=1.55)
-put("haeon", g1, g2, "react", X5 + 0.17, 0.02, 0.0, face=[[0, "determined"], [0.5, "proud"]], headTo=[[0, PORT5], [0.6, "prop:c5a"]])
-put("bomi", g1, g2, "react", X5 - 0.62, -0.02, 0.55, face=[[0, "curious"], [0.45, "amazed"]], headTo="prop:c5a")
-con("take", 27.0, 27.7, 27.88, 28.75, prop="c5a", taker="haeon:R", at=PORT5, dir2=[0, 0, 1], grip="side")
-shot(g1, g2, "catcorr", cam([X5 - 0.18, 1.36, 0.1], 10, 6, 2.15, 35, to={"dist": 1.75}), cam([X5 - 0.18, 1.27, 0.1], 8, 6, 2.35, 48, to={"dist": 2.15}))
-tags.append({"t0": r(g1), "t1": r(g2), "en": "5. Catalyst — Regenerated", "color": TANG, "only": "portrait"})
-cap("c5b", g2, g3, "haeon:R", grip="palm")
-put("haeon", g2, g3, "react", X5 + G - 0.06, 1.6, W_ + 0.3, face="warm", headTo=[[0, "bomi"]])
-put("bomi", g2, g3, "react", X5 - G, 1.6, E_ - 0.5, face=[[0, "bright"], [0.5, "laugh"]], headTo=[[0, "prop:c5b"], [0.4, "haeon"], [0.8, "cam"]])
-con("handoff", g2 - 0.5, 29.0, 29.22, 29.8, prop="c5b", giver="haeon:R", taker="bomi:R", at=[X5 + -0.07, HY, 1.6])
-shot(g2, g3, "catcorr", cam([X5, 1.32, 1.6], 24, 4, 2.2, 33, to={"dist": 1.8, "az": 14, "target": [X5 - 0.1, 1.36, 1.6]}), cam([X5, 1.32, 1.6], 24, 4, 2.7, 46, to={"dist": 2.4, "az": 14, "target": [X5 - 0.04, 1.36, 1.6]}))
+    shot(t0, tm, "catfive", cam("haeon:head", 8 if i % 2 else -8, 2, 2.0, 32, offset=[0.22, -0.02, 0], to={"dist": 1.75}), cam("haeon:head", -8, 2, 2.4, 42, offset=[0.4 if i % 2 else 0.14, 0.0, 0], to={"dist": 2.1}))
+    split(tm, t1, "catfive", f"inv{i + 1}", x + (0.43 if i in (1, 3) else 0), 0.1, n=2 if i in (1, 3) else 1, color=col, cut=True)
+# five: the catalyst itself
+g0, g1, g2, g3 = B(25.612), 26.69, 28.29, B(29.907)
+X5 = 12.8
+put("haeon", g0, g1, "count4", X5 + 0.44, 1.6, 0.0, count=5, face="bright", headTo="cam")
+put("bomi", g0, g1, "sway8", X5 - 0.42, 1.6, 0.0, face="excited", headTo="haeon")
+split(g0, g1, "catfive", "inv5", X5, 1.6, color="#6F56C8", cut=True, dur=1.0)
+act(g1, g2)
+put("haeon", g1, g2, "heart", X5, 1.0, 0.0, delay=0.02, calm=True, face=[[0, "soft"], [0.7, "warm"]], headTo="cam")
+away("bomi", g1, g2)
+inter.append({"type": "ownHeart", "a": "haeon", "b": "haeon", "t0": r(g1), "t1": r(g2), "in": 0.001, "out": 0.001})
+HB = {"offset": [0, -0.14, 0]}
+shot(g1, g2, "catfive", cam("haeon:head", 7, 2, 1.42, 30, to={"dist": 1.24, "az": 2}, **HB), cam("haeon:head", 6, 2, 1.4, 36, to={"dist": 1.24, "az": 2}, **HB), owner=True)
+tags.append({"t0": r(g1 + 0.1), "t1": r(g2), "en": "The catalyst itself", "color": "#6F56C8"})
+for w, x in PAIR.items():
+    word(w, g2, g3, "same", at=[r(X5 + x * 1.05), 1.6], yaw=0.0, cut=True, calm=True, mirror=(w == "haeon"), face="bright" if w == "bomi" else "warm", headTo=[[0, "cam"], [0.8, "haeon" if w == "bomi" else "bomi"]])
+split(g2, g3, "catfive", "cycle", X5, 1.6, color="#6F56C8", cut=True, dur=1.45)
 
-# ================= CAT-12 · final chorus: down, up, open =================
+# ================= CAT-12 · up on the surface: down, up, open =================
 h1, h2 = B(31.138), B(32.345)
-mood(g3, "pop"); ev("popDown", g3, h2); ev("popUp", B(30.511), DUR); ev("popOpen", h1 - 0.05, h2)
+U2, O2, C2 = 30.6, 31.0, 31.62
+mood(g3, "top"); flow(g3, 1, 0.01); flow(U2, GAIN, 0.2); ev("burst", U2 + 0.15); act(O2, h2)
 for w, x in (("bomi", -0.55), ("haeon", 0.55)):
-    put(w, g3, h2, "shortcut4", x, 0.2, 0.0, face=[[0, "bright"], [1.2, "excited"]] if w == "bomi" else [[0, "cool"], [1.2, "bright"]])
-shot(g3, h1, "catpop", cam([0, 1.55, -0.4], -8, 6, 5.2, 37, to={"dist": 4.6, "az": 2}), cam([0, 1.6, -0.4], -6, 6, 6.0, 50, to={"dist": 5.4, "az": 2}))
-shot(h1, h2, "catpop", cam([0, 1.18, 0.2], 10, 6, 3.7, 35, to={"dist": 3.4, "az": 2}), cam([0, 1.2, 0.2], 8, 6, 4.6, 47, to={"dist": 4.3, "az": 2}))
+    m = {"mirror": w == "haeon", "headTo": "cam", "calm": True}
+    word(w, g3, U2, "down", at=[x, 0.2], yaw=0.0, cut=True, over=0.3, face="bright", **m)
+    word(w, U2, O2, "up", "down", over=0.32, face="excited", **m)
+    word(w, O2, C2, "open", "up", over=0.36, face="laugh" if w == "bomi" else "bright", **m)
+mv("bomi", C2, h2, "attend", turn=0.5, gesture=True, face="bright", headTo="haeon")
+mv("haeon", C2, h2, "heart", **{"from": "open"}, face="proud", headTo="cam", calm=True)
+shot(g3, h1, "cattop", cam([0, 1.4, 0.2], -8, 7, 4.9, 37, to={"dist": 4.4, "az": 2}), cam([0, 1.55, 0.2], -6, 7, 6.0, 50, to={"dist": 5.4, "az": 2}))
+shot(h1, h2, "cattop", cam([0, 1.22, 0.2], 10, 6, 3.8, 35, to={"dist": 3.4, "az": 2}), cam([0, 1.25, 0.2], 8, 6, 4.6, 47, to={"dist": 4.3, "az": 2}))
+roles.append({"t0": r(C2), "t1": r(h2)})
 
-# ================= CAT-13 · everything else stays; they meet =================
+# ================= CAT-13 · pair dance =================
 i1, i2 = B(34.18), B(35.41)
-for w, s in (("bomi", -1), ("haeon", 1)):
-    mv(w, h2, i1, "travel", at=[r(s * 2.05), 0.3], yaw=r(-s * PI / 2), rollIn=True, path=[[r(s * 2.05), 0.3], [r(s * 0.75), 0.3]], cadence=0.38, roll=0.2, face="bright" if s < 0 else "warm", headTo="haeon" if s < 0 else "bomi")
-    put(w, i1, i2, "react", s * 0.36, 0.3, -s * 0.7, face=[[0, "warm"], [0.6, "laugh" if s < 0 else "smile"]], headTo=[[0, "haeon"], [0.72, "cam"]] if s < 0 else [[0, "bomi"]])
-hold(i1, i2); eyes(i1, i2)
-shot(h2, i1, "catpop", cam([0, 1.45, 0], 0, 6, 5.2, 37, to={"dist": 4.4}), cam([0, 1.7, 0], 0, 6, 9.0, 50, to={"dist": 5.4}))
-shot(i1, i2, "catpop", cam([0, 1.52, 0.3], 24, 4, 2.75, 33, to={"dist": 2.55, "az": 14}), cam([0, 1.42, 0.3], 24, 4, 3.0, 46, to={"dist": 2.7, "az": 14}))
+flow(h2 + 0.2, GAIN); flow(34.0, 1)
+CLIP = SONG / "motion" / "pair.json"       # captured pair dance: { start, x, z, yaw, bomi/haeon: { clip, at, yaw } }
+if CLIP.exists():
+    pc = json.loads(CLIP.read_text())
+    for w in PAIR:
+        q = pc[w]; mv(w, h2, i2, "react", at=q["at"], yaw=q["yaw"], cut=True, clip=q["clip"], clipStart=pc["start"], clipRate=pc.get("rate", 1), clipWrist=0.9, face=q.get("face", "bright"), **({"clipOpen": q["open"]} if q.get("open") else {}))
+else:
+    for w, s in (("bomi", -1), ("haeon", 1)):
+        mv(w, h2, i1, "travel", at=[r(s * 2.05), 0.3], yaw=r(-s * PI / 2), rollIn=True, path=[[r(s * 2.05), 0.3], [r(s * 0.75), 0.3]], cadence=0.38, roll=0.2, face="bright" if s < 0 else "warm", headTo="haeon" if s < 0 else "bomi")
+        put(w, i1, i2, "react", s * 0.36, 0.3, -s * 0.7, face="warm", headTo="haeon" if s < 0 else "bomi")
+    hold(i1, i2); eyes(i1, i2)
+shot(h2, i1, "cattop", cam([0, 1.3, 0.2], -6, 6, 4.8, 37, to={"dist": 4.4, "az": 2}), cam([0, 1.6, 0.2], -6, 6, 6.2, 50, to={"dist": 5.4, "az": 2}))
+shot(i1, i2, "cattop", cam([0, 1.3, 0.2], 16, 5, 3.9, 35, to={"dist": 3.5, "az": 8}), cam([0, 1.35, 0.2], 14, 5, 4.9, 48, to={"dist": 4.5, "az": 8}))
 INV = {"t0": r(h2 + 0.1), "t1": i2, "at": [r(h2 + 0.35 + 0.4 * k) for k in range(5)]}
 
-# ================= CAT-14, 15 · hero =================
-j1, j2, j3 = B(36.571), B(37.663), 39.42
-away("haeon", i2, j1); away("bomi", j1, j2)
-put("bomi", i2, j1, "sway8", 0, 0.2, 0.12, amp=0.6, face=[[0, "soft"], [0.6, "bright"]], headTo="cam")
-put("haeon", j1, j2, "sway8", 0, 0.2, -0.12, amp=0.6, mirror=True, noBlink=True, face=[[0, "soft"], [0.6, "bright"]], headTo="cam")
-shot(i2, j1, "catpop", cam("bomi:face", 12, 2, 1.0, 29, offset=[0, -0.05, 0], to={"dist": 0.84, "az": 4}, sx=0.1), cam("bomi:face", 10, 2, 1.12, 36, offset=[0, -0.09, 0], to={"dist": 0.98, "az": 3}))
-shot(j1, j2, "catpop", cam("haeon:face", -12, 2, 1.0, 29, offset=[0, -0.05, 0], to={"dist": 0.84, "az": -4}, sx=-0.1), cam("haeon:face", -10, 2, 1.12, 36, offset=[0, -0.09, 0], to={"dist": 0.98, "az": -3}))
-for w, x in (("bomi", -0.4), ("haeon", 0.4)):
-    put(w, j2, j3, "shortcut8", x, 0.2, 0.0, face="bright")
-    mv(w, j3, DUR + 0.05, "hero", inner="L" if w == "bomi" else "R", face="laugh" if w == "bomi" else "warm", headTo="cam")
-hold(j3 - 0.05, DUR + 0.4, **{"in": 0.5})
-shot(j2, DUR + 0.05, "catpop", cam([0, 1.3, 0.2], 6, 5, 3.0, 35, to={"dist": 5.4, "el": 11, "az": 0, "target": [0, 1.62, 0]}), cam([0, 1.4, 0.2], 6, 5, 4.2, 48, to={"dist": 6.6, "el": 11, "az": 0, "target": [0, 1.75, 0]}))
+# ================= CAT-14 · close: neither looks away; then back to back, down =================
+j1, j2, j3 = B(36.571), B(37.663), 39.0
+put("bomi", i2, j1, "react", -0.2, 0.2, E_, face=[[0, "soft"], [0.7, "playful"]], headTo="haeon")
+put("haeon", i2, j1, "leanIn", 0.18, 0.2, W_, calm=True, face=[[0, "cool"], [0.7, "soft"]], headTo="bomi")
+eyes(i2, j1); inter.append({"type": "faceToFace", "a": "bomi", "b": "haeon", "t0": r(i2), "t1": r(j1), "in": 0.5, "out": 0.001}); inter.append({"type": "palmOnChest", "a": "bomi", "b": "haeon", "sideA": "R", "press": 0.075, "t0": r(i2 - 0.1), "t1": r(j1), "in": 0.6, "out": 0.001})  # her palm on his chest
+shot(i2, j1, "cattop", cam([0, 1.45, 0.2], 14, 2, 1.95, 32, to={"dist": 1.6, "az": 3}), cam([0, 1.42, 0.2], 12, 2, 2.0, 42, to={"dist": 1.7, "az": 3}))
+words(j1, j2, "down", "ready", {"bomi": (-0.2, 0.2, W_ + 0.35), "haeon": (0.2, 0.2, E_ - 0.35)}, over=0.75, face="playful", headTo="cam")
+shot(j1, j2, "cattop", cam([0, 1.16, 0.2], -8, 5, 3.0, 34, to={"dist": 2.7, "az": 4}), cam([0, 1.2, 0.2], -6, 5, 3.7, 46, to={"dist": 3.4, "az": 4}))
+
+# ================= CAT-15 · only the speed goes up =================
+for w, x in PAIR.items():
+    put(w, j2, j3, "sway8", x, 0.2, 0.0, mirror=(w == "haeon"), face="bright", headTo="cam")
+    word(w, j3, DUR + 0.05, "up", over=0.4, mirror=(w == "haeon"), face="laugh" if w == "bomi" else "warm", headTo="cam")
+flow(j3, GAIN, 0.2); ev("burst", j3 + 0.15); act(j3, DUR)
+shot(j2, DUR + 0.05, "cattop", cam([0, 1.3, 0.2], 6, 5, 3.0, 35, to={"dist": 5.0, "el": 8, "az": 0, "target": [0, 1.78, 0]}), cam([0, 1.4, 0.2], 6, 5, 4.2, 48, to={"dist": 6.8, "el": 9, "az": 0, "target": [0, 1.95, 0]}))
 
 for c in contacts:                        # a contact lives inside the shot it belongs to
     own = next(s for s in land if s["t0"] <= c["tm"] < s["t1"])
-    c["from"], c["until"] = own["t0"], c2 if c["kind"] == "lever" else own["t1"]
+    c["from"], c["until"] = own["t0"], own["t1"]
 for lst in CHO.values(): lst.sort(key=lambda s: s["t0"])
+swev.sort(key=lambda e: e["t0"])
 BO, HA = ["bomi"], ["haeon"]
 sb = {"song": "03-catalyst", "world": "catalyst", "duration": DUR, "moods": moods, "shots": land, "shotsPortrait": port, "choreo": CHO,
       "start": {w: {"pos": CHO[w][0]["at"], "yaw": CHO[w][0]["yaw"]} for w in CHO}, "props": props, "contacts": contacts, "interactions": inter, "swev": swev,
-      "catalyst": {"port": PORT, "port5": PORT5}, "panels": panels, "catTags": tags, "invRow": INV, "endTitle": {"t0": 38.95},
+      "panels": panels, "catTags": tags, "roles": roles, "race": race, "invRow": INV, "endTitle": {"t0": 38.95}, "goggles": {"outfits": ["v2_academy_b"]},
       "singers": {**{str(i): BO for i in range(6)}, **{str(i): HA for i in range(6, 11)}, **{str(i): ["bomi", "haeon"] for i in (11, 12, 13)}},
       "singerSpans": [{"t0": 7.2, "t1": 7.82, "who": ["bomi", "haeon"]}, {"t0": 10.0, "t1": 10.92, "who": ["bomi", "haeon"]}, {"t0": 26.6, "t1": 29.5, "who": BO}],
-      "aim": True, "strictCam": True, "exactCuts": True, "motionFx": False, "vignette": 0.1, "motion": {"fix": True}, "soleFit": True, "subInk": 0.92, "closeSkin": True, "insetLegs": {"bomi": ["v2_street_b"]}, "insetFeet": {"bomi": ["v2_street_b"]}, "title": None}
+      "aim": True, "strictCam": True, "exactCuts": True, "motionFx": False, "vignette": 0.06, "motion": {"fix": True}, "soleFit": True, "subInk": 0.92, "closeSkin": True, "shadowTint": "#4a4f86", "title": None}
 (SONG / "storyboard.json").write_text(json.dumps(sb, ensure_ascii=False, indent=1))
 print(f"{len(land)} shots, {sum(len(v) for v in CHO.values())} cues, {len(panels)} panels, {len(contacts)} contacts")

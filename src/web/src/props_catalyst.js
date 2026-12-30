@@ -1,148 +1,114 @@
-// SHORTCUT (Catalyst): bright retro-futuristic sets. Four worlds plus the passage, each centred on the origin:
-//   catlab  two transparent chambers, control desk with buttons, catalyst port     catrace  high (old) and low (new) track
-//   catgate the wall with the sliding round door, lever pedestal                    catcorr  five stations, 3.2 m apart
-//   catpop  arches and the pathway installation for the final chorus
-// Everything is a function of time. Motion that explains chemistry reads catalystmath.js; machines read the same contact
-// records as the hands (ownership.js deviceState / leverKnob), so a button moves exactly when it is pressed.
+// SHORTCUT (Catalyst): BOMI (the scientist) and HAEON (the catalyst) are inside a flask of clear solution.
+//   catsol   the solution: pearl floor, water light, rising bubbles, glass beads that turn from A (rose) to B (blue)
+//   catgate  a ridge of crystals that parts when the catalyst opens a new pathway
+//   catfive  five large bubbles, one for each thing that stays the same
+//   cattop   the surface: they have come up onto still, mirror-like water under a morning sky
+// `flow` events in the storyboard set the reaction speed. The same number drives the bead reaction, the current and the bubbles,
+// so "faster" is always visible as faster. The bead reaction itself reads catalystmath.js.
 import * as THREE from 'three';
-import { canvasTex } from './props.js';
+import { Reflector } from 'three/examples/jsm/objects/Reflector.js';
 import { studioEnv } from './interact.js';
-import { textTex, glowTex } from './songworld.js';
-import { deviceState, leverKnob } from './ownership.js';
-import { energyAt, composition, equilibrium, particleEvents, particlesAt, MODEL } from './catalystmath.js';
+import { sceneryKit, rng } from './scenery.js';
+import { particleEvents, particlesAt } from './catalystmath.js';
 
-export const CC = { tang: '#E76F51', teal: '#2A9D8F', cream: '#F4E9D8', honey: '#E9C46A', petrol: '#294B5B', white: '#FFFAF0' };
-const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), PI = Math.PI;
-const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), smooth = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
+export const CC = { a: '#F28FA8', b: '#5B8DEF', cat: '#2FA79B', ink: '#2A3556', pearl: '#F6F4FB', lilac: '#C9BCEB' };
+const PI = Math.PI, clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), smooth = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
 const FONT = "Pretendard, 'Noto Sans CJK KR', 'DejaVu Sans', sans-serif";
-const NP = 26; // particles per chamber
 
 export function buildCatalyst(W) {
-  const E = studioEnv(W.renderer), sb = W.sb, cons = sb.contacts || [], ups = {}, signs = [];
-  const std = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.42, metalness: 0.04, envMap: E, envMapIntensity: 0.42, ...o });
-  const M = { cream: std(CC.cream), white: std(CC.white), tang: std(CC.tang), teal: std(CC.teal), honey: std(CC.honey), petrol: std(CC.petrol), brass: std('#d9a94e', { metalness: 0.85, roughness: 0.25, envMapIntensity: 0.9 }),
-    floor: std('#ffffff', { roughness: 0.24, envMapIntensity: 0.5 }), chrome: std('#e8ecec', { metalness: 0.9, roughness: 0.18, envMapIntensity: 1 }) };
-  const lit = (c, k = 1.15) => new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(k), toneMapped: false });
-  const glass = (c = '#e4fbf6', o = 0.16) => new THREE.MeshPhysicalMaterial({ color: c, transparent: true, opacity: o, roughness: 0.03, envMap: E, envMapIntensity: 1.2, depthWrite: false, side: THREE.DoubleSide });
-  const add = (g, geo, m, x = 0, y = 0, z = 0, ry = 0) => { const q = new THREE.Mesh(geo, m); q.position.set(x, y, z); q.rotation.y = ry; g.add(q); return q; };
-  const box = (g, w, h, d, m, x, y, z, ry) => add(g, new THREE.BoxGeometry(w, h, d), m, x, y, z, ry);
-  const cyl = (g, r, h, m, x, y, z, r2 = r, n = 40) => add(g, new THREE.CylinderGeometry(r2, r, h, n), m, x, y, z);
-  const arch = (g, R, tube, m, x, y, z, leg = 0) => { const a = add(g, new THREE.TorusGeometry(R, tube, 16, 72, PI), m, x, y + leg, z); if (leg) for (const s of [-1, 1]) cyl(g, tube, leg, m, x + s * R, y + leg / 2, z, tube, 16); return a; };
-  const sign = (g, text, h, x, y, z, { fg = CC.petrol, bg = null, ry = 0, px = 150 } = {}) => {
-    const c = document.createElement('canvas').getContext('2d'); c.font = `800 ${px}px ${FONT}`; const w = Math.ceil(c.measureText(text).width + px * 0.8), H = Math.ceil(px * 1.5);
-    const tex = textTex(`cat|${text}|${fg}|${bg}|${px}`, w, H, (q) => { if (bg) { q.fillStyle = bg; q.beginPath(); q.roundRect(4, 4, w - 8, H - 8, H * 0.32); q.fill(); } q.fillStyle = fg; q.font = `800 ${px}px ${FONT}`; q.textAlign = 'center'; q.textBaseline = 'middle'; q.fillText(text, w / 2, H / 2 + px * 0.04); });
-    tex.anisotropy = 8; const q = add(g, new THREE.PlaneGeometry(h * w / H, h), new THREE.MeshBasicMaterial({ map: tex, transparent: true, toneMapped: false, side: THREE.FrontSide }), x, y, z, ry); signs.push(q); return q;
+  const K = sceneryKit(W, studioEnv(W.renderer)), sb = W.sb, ups = {}, suns = {}, o = new THREE.Object3D(), col = new THREE.Color();
+  // ---------- reaction speed ----------
+  // flow: [{ t0, rate, ramp }]; rate 1 = without catalyst, MODEL.gain = with it. phase(t) = integral of the rate.
+  const flows = (sb.swev || []).filter((e) => e.type === 'flow');
+  const rateAt = (t) => { let r = 1; for (const f of flows) if (t >= f.t0) r += (f.rate - r) * smooth((t - f.t0) / (f.ramp || 0.35)); return r; };
+  const PH = [0]; for (let i = 1; i <= 4300; i++) PH.push(PH[i - 1] + rateAt(i / 100) / 100); const phase = (t) => { const x = clamp(t * 100, 0, 4299), i = Math.floor(x); return PH[i] + (PH[i + 1] - PH[i]) * (x - i); };
+  const set = (name, sun, bloom = 1.3) => { const g = (W.sets[name] = new THREE.Group()); W.bloomMap[name] = bloom; W.envMap[name] = 'bare'; suns[name] = sun; return g; };
+  const WATER = [[0, '#ffffff'], [0.16, '#f2fbff'], [0.3, '#c9e5fc'], [0.42, '#a9cdf6'], [0.5, '#b4c4f3'], [0.56, '#c3c3f1'], [1, '#d3c9f0']], HAZE = '#b4c4f3';
+  const wsun = (x = 0, half = 7.5) => ({ dir: [-0.35, 1, 0.5], at: [x, 0, 0], half, lit: [0.86, 0.9, 1.0], shade: [0.6, 0.66, 0.88], water: 0.34, haze: HAZE });
+  const pearl = (far) => K.std(CC.pearl, { roughness: 0.5, envMapIntensity: 0.35 }, { far });
+
+  // current: thin lines of light that stretch with the speed; always behind the performers, whichever way the camera looks
+  const current = (g, x, wide, R, op = 0.9, zf = -1) => {
+    const NL = 54, span = wide * 2 + 3, wrap = (v) => ((v % span) + span) % span - span / 2, L = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: K.disc, color: '#ffffff', transparent: true, depthWrite: false, toneMapped: false, side: THREE.DoubleSide }), NL); L.frustumCulled = false; L.renderOrder = 2; g.add(L); const LD = Array.from({ length: NL }, () => [R(), 0.25 + R() * 4.4, zf - R() * 5.5, 0.7 + R() * 0.7, 0.014 + 0.02 * R()]);
+    return (ph, fast, q) => { L.visible = fast > 0.02; if (!L.visible) return; const back = q.camera && q.camera.position.z < -1.5; LD.forEach(([u, y, z, v, h], i) => { o.position.set(x + wrap(u * span + ph * 2.4 * v), y, back ? 1.5 - z : z); o.rotation.set(0, 0, 0); o.scale.set(2.6 * v * fast, h * 2.6, 1); o.updateMatrix(); L.setMatrixAt(i, o.matrix); }); L.instanceMatrix.needsUpdate = true; L.material.opacity = op * fast; };
   };
-  const tiles = (a, b, line) => { const t = canvasTex(512, 512, (g) => { for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) { g.fillStyle = (i + j) % 2 ? a : b; g.fillRect(i * 256, j * 256, 256, 256); } g.strokeStyle = line; g.lineWidth = 3; for (const q of [0, 256, 512]) { g.beginPath(); g.moveTo(q, 0); g.lineTo(q, 512); g.moveTo(0, q); g.lineTo(512, q); g.stroke(); } }); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; return t; };
-  const stage = (name, { floorA = '#f3e6d2', floorB = '#ecdcc3', wall = '#f1dfc4', dado = CC.petrol, R = 9, back = -3.7 } = {}) => {
-    const g = (W.sets[name] = new THREE.Group()); W.bloomMap[name] = 1.35; W.envMap[name] = 'bare';
-    const tx = tiles(floorA, floorB, '#d9c6a6').clone(); tx.repeat.set(26, 26); tx.needsUpdate = true;
-    const f = add(g, new THREE.PlaneGeometry(52, 52), std('#ffffff', { map: tx, roughness: 0.75, envMapIntensity: 0.3 })); f.rotation.x = -PI / 2; f.position.y = -0.002;
-    // a horseshoe wall behind and beside the performers; open toward +z, where the camera is
-    const c = back + R, wm = std(wall, { side: THREE.DoubleSide, roughness: 0.8, envMapIntensity: 0.25 }), dm = std(dado, { side: THREE.DoubleSide, roughness: 0.55 }), hm = std(CC.honey, { side: THREE.DoubleSide });
-    add(g, new THREE.CylinderGeometry(R, R, 7, 96, 1, true), wm, 0, 3.5, c); add(g, new THREE.CylinderGeometry(R - 0.04, R - 0.04, 0.85, 96, 1, true), dm, 0, 0.425, c); add(g, new THREE.CylinderGeometry(R - 0.06, R - 0.06, 0.07, 96, 1, true), hm, 0, 0.89, c);
-    const top = add(g, new THREE.CircleGeometry(R, 64), std('#fff6e6', { side: THREE.DoubleSide, roughness: 0.9 }), 0, 7, c); top.rotation.x = PI / 2; g.userData = { R, c };
-    return g;
+  // one body of water: dome, floor, far glass wall with its scale, light shafts, bubbles, beads and current lines
+  const water = (g, { x = 0, wide = 7, seed = 1, beads = 74, clear = 1.7 }) => {
+    K.dome(g, WATER, x); const f = K.flat(g, 120, 120, pearl([26, x]), x, -0.002, 0); void f; const R = rng(seed);
+    // the wall of the flask, far away: a soft white scale, so the place reads as "inside a flask"
+    const scale = K.paint(2048, 1024, (c, w, h) => { c.strokeStyle = c.fillStyle = '#ffffff'; c.lineCap = 'round'; c.font = `700 58px ${FONT}`; c.textBaseline = 'middle'; for (let k = 0; k < 2; k++) for (let i = 0; i < 26; i++) { const y = h - 90 - i * 34, big = i % 5 === 0, x0 = 300 + k * 1024; c.lineWidth = big ? 11 : 6; c.beginPath(); c.moveTo(x0, y); c.lineTo(x0 + (big ? 190 : 100), y); c.stroke(); if (big && i) c.fillText(`${i * 10} mL`, x0 + 225, y); } });
+    const wall = new THREE.Mesh(new THREE.CylinderGeometry(24, 24, 20, 96, 1, true, PI * 0.62, PI * 0.76), new THREE.MeshBasicMaterial({ map: scale, transparent: true, opacity: 0.6, side: THREE.DoubleSide, depthWrite: false, fog: false, toneMapped: false })); wall.position.set(x, 9.2, 0); wall.renderOrder = -10; scale.wrapS = THREE.RepeatWrapping; scale.repeat.x = -1; g.add(wall);
+    const rays = Array.from({ length: 7 }, (_, i) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(1.6 + R() * 2.6, 15), new THREE.MeshBasicMaterial({ map: K.shaft, color: '#ffffff', transparent: true, opacity: 0.3, depthWrite: false, fog: false, side: THREE.DoubleSide, toneMapped: false })); m.position.set(x + (i - 3) * wide * 0.42 + R(), 6.2, -5 - R() * 5); m.rotation.z = 0.24 + 0.1 * R(); m.renderOrder = -8; g.add(m); return m; });
+    // bubbles
+    const NB = 120, B = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 28, 20), K.film(), NB); B.frustumCulled = false; B.renderOrder = 3; g.add(B);
+    const spot = () => { let a, z; do { a = (R() - 0.5) * 2 * wide; z = 1.6 - R() * 9.5; } while (Math.abs(a) < clear && z > -1.5); return [x + a, z]; };
+    const BD = Array.from({ length: NB }, () => { const [a, z] = spot(); return [a, z, 0.018 + 0.13 * R() ** 4 + (R() < 0.06 ? 0.14 : 0), R() * 7, 0.22 + 0.25 * R(), R() * 6.28]; });
+    // beads: the reacting molecules
+    const M = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 32, 22), K.std('#ffffff', { roughness: 0.12, envMapIntensity: 0.85 }, { rim: 0.75, wrap: 0.6 }), beads); M.frustumCulled = false; M.castShadow = false; M.receiveShadow = true; g.add(M); const ev = particleEvents(beads, false, 14, seed + 10), A = new THREE.Color(CC.a), C = new THREE.Color(CC.b);
+    const MD = Array.from({ length: beads }, () => { let [a, z] = spot(); z = Math.min(z, 0.2); return [a, 0.35 + R() * 4.3, z - 0.6, 0.075 + 0.1 * R(), R() * 6.28, 0.6 + R() * 0.8]; });
+    const streaks = current(g, x, wide, R);
+    const span = wide * 2 + 3, wrap = (v) => ((v % span) + span) % span - span / 2;
+    return (t, q) => { const rate = q.rate ?? rateAt(t), ph = q.phase ?? phase(t), e = q.lab, fast = clamp((rate - 1) / 3), P = e === undefined ? null : particlesAt(ev, beads, e);
+      rays.forEach((r, i) => { r.material.opacity = 0.2 + 0.1 * Math.sin(t * 0.8 + i * 1.9); });
+      BD.forEach(([a, z, s, y0, v, w], i) => { const y = (y0 + ph * v) % 7; o.position.set(a + 0.09 * Math.sin(ph * 0.9 + w), y, z); o.rotation.set(0, 0, 0); const k = s * smooth(y / 0.25) * smooth((7 - y) / 0.6); o.scale.set(k * (1 - 0.12 * fast), k * (1 + 0.35 * fast), k); o.updateMatrix(); B.setMatrixAt(i, o.matrix); }); B.instanceMatrix.needsUpdate = true;
+      MD.forEach(([a, y, z, s, w, v], i) => { const X = wrap(a - x + (ph - t) * 0.5 * v * 1.4), pop = P && P[i].since < 5 ? Math.max(0, 1 - P[i].since / 0.05) : 0, isB = P ? P[i].species === 'B' : i % 2 === 1, u = P ? smooth(P[i].since / 0.02) : 1, near = Math.abs(X) < clear && z > -1.8 ? 1.3 : 0;
+        o.position.set(x + X, y + 0.13 * Math.sin(ph * 0.55 * v + w) + near, z - near); o.rotation.set(0, 0, 0); const k = s * (1 + 0.7 * pop) * smooth((span / 2 - Math.abs(X)) / 0.8); o.scale.set(k * (1 + 0.3 * fast), k * (1 - 0.06 * fast), k); o.updateMatrix(); M.setMatrixAt(i, o.matrix); M.setColorAt(i, col.copy(isB ? A : C).lerp(isB ? C : A, P ? u : 1)); }); M.instanceMatrix.needsUpdate = true; if (M.instanceColor) M.instanceColor.needsUpdate = true;
+streaks(ph, fast, q); };
   };
-  // machine parts
-  const presses = []; // { g, mesh, contact ids are matched by position }
-  const button = (g, x, y, z, color, set) => { cyl(g, 0.115, 0.03, M.brass, x, y - 0.05, z, 0.105); const m = cyl(g, 0.085, 0.07, std(color, { roughness: 0.3 }), x, y - 0.035, z, 0.08); m.userData.lamp = add(g, new THREE.TorusGeometry(0.1, 0.008, 8, 40), lit(color, 1.3), x, y - 0.034, z); m.userData.lamp.rotation.x = PI / 2; presses.push({ set, m, x, y, z }); };
-  const chamber = (g, x, z, r, h, color, ev, name, y0 = 0.32) => {
-    cyl(g, r + 0.12, y0, M.petrol, x, y0 / 2, z, r + 0.06); cyl(g, r + 0.07, 0.07, M.brass, x, y0, z); cyl(g, r + 0.1, 0.16, M.petrol, x, y0 + h + 0.08, z); cyl(g, r + 0.07, 0.05, std(color), x, y0 + h - 0.02, z);
-    add(g, new THREE.CylinderGeometry(r, r, h, 56, 1, true), glass(), x, y0 + h / 2, z);
-    const I = new THREE.InstancedMesh(new THREE.SphereGeometry(r * 0.105, 20, 14), std('#ffffff', { roughness: 0.25 }), NP); g.add(I);
-    const events = particleEvents(NP, false, 14, ev), q = new THREE.Object3D(), c = new THREE.Color(), A = new THREE.Color(CC.tang), B = new THREE.Color(CC.teal);
-    return (t, theta) => { // theta = uncatalysed-equivalent model time; every particle moves at the same speed in both chambers (same temperature)
-      const P = particlesAt(events, NP, theta);
-      for (let i = 0; i < NP; i++) { const a = i * 2.399, k = 0.55 + (i % 5) * 0.09, rr = r * 0.8 * Math.sqrt(((i * 0.618) % 1) * 0.8 + 0.1);
-        q.position.set(x + Math.cos(a + t * k * (i % 2 ? 1 : -1)) * rr, y0 + 0.14 + (h - 0.28) * (0.5 + 0.5 * Math.sin(t * k * 0.9 + i * 1.7)), z + Math.sin(a + t * k * (i % 2 ? 1 : -1)) * rr);
-        const u = smooth(P[i].since / 0.02), to = P[i].species === 'B'; q.scale.setScalar(1 + 0.5 * Math.max(0, 1 - P[i].since / 0.04) * (P[i].since < 9 ? 1 : 0)); q.updateMatrix(); I.setMatrixAt(i, q.matrix); I.setColorAt(i, c.copy(to ? A : B).lerp(to ? B : A, u)); }
-      I.instanceMatrix.needsUpdate = true; if (I.instanceColor) I.instanceColor.needsUpdate = true;
-    };
-  };
-  const flasks = (g, x, y, z, n, seed = 0) => { box(g, n * 0.34 + 0.1, 0.05, 0.3, M.petrol, x, y, z); for (let i = 0; i < n; i++) { const u = x + (i - (n - 1) / 2) * 0.34, m = [M.tang, M.teal, M.honey][(i + seed) % 3]; const p = (i + seed) % 2; if (p) { cyl(g, 0.09, 0.2, m, u, y + 0.125, z, 0.02); cyl(g, 0.022, 0.1, glass('#fff', 0.5), u, y + 0.27, z); } else { add(g, new THREE.SphereGeometry(0.085, 24, 16), m, u, y + 0.11, z); cyl(g, 0.022, 0.12, glass('#fff', 0.5), u, y + 0.23, z); } } };
-  const desk = (g, w, z, y = 0.92) => { const s = new THREE.Shape(), r = 0.16, a = w / 2, b = 0.23; s.moveTo(-a + r, -b); s.lineTo(a - r, -b); s.quadraticCurveTo(a, -b, a, 0); s.quadraticCurveTo(a, b, a - r, b); s.lineTo(-a + r, b); s.quadraticCurveTo(-a, b, -a, 0); s.quadraticCurveTo(-a, -b, -a + r, -b);
-    const ex = (h, m, y0, k = 1) => { const q = add(g, new THREE.ExtrudeGeometry(s, { depth: h, bevelEnabled: false, curveSegments: 16 }), m, 0, y0, z); q.rotation.x = -PI / 2; q.scale.set(k, k, 1); return q; }; ex(y - 0.12, M.cream, 0.04, 0.95); ex(0.05, M.tang, y - 0.18, 0.97); ex(0.06, M.petrol, y - 0.06); };
-  // the port: a brass cradle that is open toward the performers, so a hand can bring the capsule in and take it out
-  const port = (g, at) => { const [x, y, z] = at, yb = y - 0.075; cyl(g, 0.075, yb - 0.92 > 0.05 ? yb - 0.92 : 0.05, M.petrol, x, (yb + 0.92) / 2, z, 0.05); cyl(g, 0.052, 0.03, M.brass, x, yb, z);
-    const ring = add(g, new THREE.TorusGeometry(0.09, 0.012, 10, 48), lit(CC.teal, 1.2), x, yb - 0.012, z); ring.rotation.x = PI / 2; return ring; };
+  const QZ = [K.std('#e4e2fb', { roughness: 0.2, envMapIntensity: 0.5, flatShading: true }, { rim: 0.35, wrap: 0.7 }), K.std('#bcc6f5', { roughness: 0.2, envMapIntensity: 0.5, flatShading: true }, { rim: 0.35, wrap: 0.7 }), K.std('#f1cfe4', { roughness: 0.2, envMapIntensity: 0.5, flatShading: true }, { rim: 0.35, wrap: 0.7 })];
+  const crystal = (g, x, z, h, r, tx, tz, k) => { const q = K.add(g, K.crystalGeo, QZ[k % 3], x, -0.05, z, k * 0.7); q.scale.set(r, h, r); q.rotation.set(tx, k * 0.7, tz); return q; };
+  const cluster = (g, x, z, s, seed) => { const r = rng(seed); for (let i = 0; i < 6; i++) { const a = i / 6 * PI * 2 + r(), q = i ? 0.16 * s : 0; crystal(g, x + Math.cos(a) * q, z + Math.sin(a) * q, s * (i ? 0.35 + 0.4 * r() : 0.95), s * (0.07 + 0.05 * r()), i ? Math.sin(a) * 0.4 : 0, i ? -Math.cos(a) * 0.4 : 0.05, i + seed); } };
 
-  // ================= A. catalyst lab =================
-  const lab = stage('catlab');
-  desk(lab, 3.0, 0.62); const labPort = (sb.catalyst || {}).port || [0, 1.13, 0.46]; const ringA = port(lab, labPort);
-  button(lab, -1.05, 0.99, 0.56, CC.tang, 'catlab'); button(lab, 1.05, 0.99, 0.56, CC.teal, 'catlab');
-  const chU = chamber(lab, -2.15, -2.0, 0.62, 2.3, CC.tang, 11), chC = chamber(lab, 2.15, -2.0, 0.62, 2.3, CC.teal, 23);
-  sign(lab, 'Without', 0.3, -1.6, 3.02, -1.5, { bg: CC.tang, fg: '#fff' }); sign(lab, 'With catalyst', 0.3, 1.5, 3.02, -1.5, { bg: CC.teal, fg: '#fff' });
-  arch(lab, 1.15, 0.09, M.tang, 0, 0, -3.3, 1.5); arch(lab, 0.95, 0.06, M.honey, 0, 0, -3.25, 1.5); { const w = add(lab, new THREE.CircleGeometry(0.62, 48), lit('#fff1cf', 1.05), 0, 1.75, -3.35); void w; add(lab, new THREE.TorusGeometry(0.66, 0.06, 12, 56), M.petrol, 0, 1.75, -3.33); for (const a of [0, PI / 2]) { const b = box(lab, 1.24, 0.035, 0.03, M.petrol, 0, 1.75, -3.32); b.rotation.z = a; } }
-  flasks(lab, -4.3, 1.5, -1.6, 4); flasks(lab, -4.3, 2.1, -1.6, 4, 1); flasks(lab, 4.3, 1.5, -1.6, 4, 2); flasks(lab, 4.3, 2.1, -1.6, 4, 1);
-  for (const s of [-1, 1]) { const c = new THREE.CatmullRomCurve3([V(s * 2.15, 2.75, -2.0), V(s * 2.15, 3.5, -2.2), V(s * 1.4, 3.75, -2.9), V(s * 0.6, 3.75, -3.2), V(0, 3.4, -3.3)]); add(lab, new THREE.TubeGeometry(c, 60, 0.07, 14), s < 0 ? M.tang : M.teal); }
-  ups.catlab = (t, o) => { const e = (sb.swev || []).find((q) => q.type === 'lab' && t >= q.t0 && t < q.t1) || { t0: 0, k: 0.12 }, base = (e.th0 || 0) + (t - e.t0) * e.k, c0 = e.cat ?? 1e9;
-    chU(t, base); chC(t, base + Math.max(0, t - c0) * e.k * (MODEL.gain - 1)); ringA.material.color.set(CC.teal).multiplyScalar(t > c0 ? 1.5 + 0.7 * o.bp : 0.7); };
+  // ================= the solution =================
+  { const g = set('catsol', wsun()), d = new THREE.Group(), up = water(g, { seed: 3 }); for (const [x, z, s, k] of [[-3.6, -2.7, 1.15, 1], [-4.6, -1.9, 0.75, 2], [3.7, -2.9, 1.3, 3], [4.7, -2.0, 0.8, 4], [-6.4, -4.6, 1.9, 5], [6.6, -4.8, 2.1, 6], [-1.9, -5.4, 0.9, 7], [2.3, -5.8, 1.0, 8]]) cluster(d, x, z, s, k); K.bake(d, g);
+    ups.catsol = (t, q) => { const e = (sb.swev || []).filter((s) => s.type === 'lab' && t >= s.t0).pop(), th = e ? (e.th0 || 0) + ((q.phase ?? phase(t)) - (q.phase0 ?? phase(e.t0))) * e.k : 0; up(t, { ...q, lab: th }); }; }
 
-  // ================= B. reaction race =================
-  const race = stage('catrace', { floorA: '#f0e2ca', floorB: '#f6ecdb', wall: '#bfe0d8', dado: CC.tang, R: 11, back: -5.2 });
-  const TX = 3.7, ty = (x, cat) => 1.1 + (energyAt(x, cat) + 20) * 0.0245, tk = (cat, z) => { const p = []; for (let i = 0; i <= 90; i++) p.push(V(-TX + 2 * TX * i / 90, ty(i / 90, cat), z)); return new THREE.CatmullRomCurve3(p); };
-  const tracks = [[false, -3.1, M.tang], [true, -2.55, M.teal]].map(([cat, z, m]) => { const c = tk(cat, z), g = race; for (const d of [-0.13, 0.13]) { const c2 = tk(cat, z + d); add(g, new THREE.TubeGeometry(c2, 160, 0.032, 10), m); } for (let i = 1; i < 30; i++) { const p = c.getPointAt(i / 30); box(g, 0.05, 0.03, 0.34, M.cream, p.x, p.y - 0.02, z); } for (let i = 0; i <= 8; i++) { const p = c.getPointAt(i / 8); cyl(g, 0.035, p.y, M.petrol, p.x, p.y / 2, z, 0.035, 14); }
-    const pod = new THREE.Group(); race.add(pod); add(pod, new THREE.SphereGeometry(0.21, 32, 20), glass(cat ? '#c9fff3' : '#ffe0d5', 0.42)); const core = add(pod, new THREE.SphereGeometry(0.12, 24, 16), lit(cat ? CC.teal : CC.tang, 1.25)); box(pod, 0.36, 0.06, 0.26, M.brass, 0, -0.19, 0); return { cat, c, pod, core }; });
-  for (const [s, l, c] of [[-1, 'A', CC.honey], [1, 'B', CC.honey]]) { cyl(race, 0.62, 0.14, M.petrol, s * TX, s < 0 ? 1.44 : 0.95, -2.82); cyl(race, 0.5, s < 0 ? 1.4 : 0.9, M.cream, s * TX, s < 0 ? 0.7 : 0.45, -2.82, 0.46); sign(race, l, 0.8, s * (TX + 0.1), s < 0 ? 2.35 : 1.95, -3.35, { bg: c }); }
-  sign(race, 'Old route', 0.34, 1.25, 3.5, -3.0, { bg: CC.tang, fg: '#fff' }); sign(race, 'New route', 0.34, 0, 2.92 - 0.35, -2.2, { bg: CC.teal, fg: '#fff' });
-  for (const x of [-0.62, 0.62]) { cyl(race, 0.2, 0.86, x < 0 ? M.tang : M.teal, x, 0.45, 0.46, 0.15); cyl(race, 0.17, 0.06, M.petrol, x, 0.9, 0.46); button(race, x, 0.99, 0.46, x < 0 ? CC.tang : CC.teal, 'catrace'); }
-  ups.catrace = (t) => { const e = (sb.swev || []).filter((q) => q.type === 'race' && t >= q.t0).pop();
-    for (const k of tracks) { const p = e ? composition((t - e.t0) * e.k, k.cat).B / equilibrium(k.cat).B : 0, u = clamp(p * 1.0, 0, 1), q = k.c.getPointAt(u); k.pod.position.set(q.x, q.y + 0.24, q.z); const f = k.c.getTangentAt(u); k.pod.rotation.z = Math.atan2(f.y, f.x); } };
+  // ================= the crystal ridge =================
+  { const g = set('catgate', wsun(0, 9)), up = water(g, { seed: 8, clear: 2.0 }), halves = [-1, 1].map((s) => { const L = new THREE.Group(), d = new THREE.Group(), r = rng(40 + s); g.add(L); for (let i = 0; i < 46; i++) { const u = (i % 23) / 22, row = Math.floor(i / 23), x = s * (0.16 + u * 7.4), h = (1.7 + 1.5 * Math.sin(u * PI * 0.9 + 0.5) + 0.75 * r()) * (row ? 0.62 : 1); crystal(d, x, (row ? 0.42 : -0.1) + (r() - 0.5) * 0.3, h, 0.19 + 0.13 * r(), (r() - 0.5) * 0.14 + (row ? 0.12 : 0), -s * (0.03 + 0.16 * r()), i + (s > 0 ? 1 : 0)); } K.bake(d, L); return [L, s]; });
+    const glow = new THREE.Mesh(new THREE.PlaneGeometry(5.2, 6.4), new THREE.MeshBasicMaterial({ map: K.disc, color: '#ffffff', transparent: true, depthWrite: false, toneMapped: false })); glow.position.set(0, 1.9, -1.1); glow.renderOrder = 1; g.add(glow);
+    const path = K.flat(g, 1.9, 11, new THREE.MeshBasicMaterial({ map: K.disc, color: '#ffffff', transparent: true, opacity: 0, depthWrite: false, toneMapped: false }), 0, 0.008, -1.4); path.renderOrder = 1;
+    ups.catgate = (t, q) => { up(t, q); const e = (sb.swev || []).find((s) => s.type === 'gate'), k = e ? smooth((t - e.t0) / (e.t1 - e.t0)) : 0; for (const [L, s] of halves) { L.position.x = s * 1.12 * k; L.rotation.z = -s * 0.05 * k; } glow.material.opacity = 0.75 * k * (1 - smooth((t - (e ? e.t1 : 0) - 0.2) / 0.5) * 0.75); path.material.opacity = 0.8 * k; }; }
 
-  // ================= the passage =================
-  const gate = (W.sets.catgate = new THREE.Group()); W.bloomMap.catgate = 1.35; W.envMap.catgate = 'bare';
-  { const tx = tiles('#f3e6d2', '#ecdcc3', '#d9c6a6').clone(); tx.repeat.set(26, 26); tx.needsUpdate = true; const f = add(gate, new THREE.PlaneGeometry(52, 52), std('#ffffff', { map: tx, roughness: 0.75, envMapIntensity: 0.3 })); f.rotation.x = -PI / 2; f.position.y = -0.002;
-    const R = 11; add(gate, new THREE.CylinderGeometry(R, R, 8, 96, 1, true), std('#f3dcb4', { side: THREE.DoubleSide, roughness: 0.8, envMapIntensity: 0.25 }), 0, 4, 0); add(gate, new THREE.CylinderGeometry(R - 0.05, R - 0.05, 0.9, 96, 1, true), std(CC.teal, { side: THREE.DoubleSide }), 0, 0.45, 0); }
-  const DW = 1.12, DH = 1.45, wallShape = new THREE.Shape([[-10, 0], [-DW, 0]].map((p) => new THREE.Vector2(...p))); wallShape.lineTo(-DW, DH); wallShape.absarc(0, DH, DW, PI, 0, true); wallShape.lineTo(DW, 0); wallShape.lineTo(10, 0); wallShape.lineTo(10, 2.95); wallShape.lineTo(-10, 2.95); wallShape.closePath();
-  add(gate, new THREE.ExtrudeGeometry(wallShape, { depth: 0.3, bevelEnabled: false, curveSegments: 48 }), std('#f1dfc4', { roughness: 0.75, envMapIntensity: 0.25 }), 0, 0, -0.15); box(gate, 20, 0.1, 0.4, M.honey, 0, 2.98, 0);
-  for (const z of [0.18, -0.18]) { arch(gate, DW + 0.07, 0.075, M.tang, 0, 0, z, DH); arch(gate, DW + 0.24, 0.05, M.honey, 0, 0, z, DH); }
-  const leafS = new THREE.Shape(); leafS.moveTo(0, 0); leafS.lineTo(DW, 0); leafS.lineTo(DW, DH); leafS.absarc(0, DH, DW, 0, PI / 2, false); leafS.closePath();
-  const leaves = [-1, 1].map((s) => { const L = new THREE.Group(); gate.add(L); const q = add(L, new THREE.ExtrudeGeometry(leafS, { depth: 0.07, bevelEnabled: false, curveSegments: 32 }), M.petrol, 0, 0, -0.035); q.scale.x = s; if (s < 0) q.material = std(CC.petrol, { side: THREE.DoubleSide }); for (const z of [0.045, -0.045]) { const w = add(L, new THREE.TorusGeometry(0.26, 0.03, 10, 40), M.brass, s * 0.52, 1.5, z); void w; box(L, 0.05, 0.5, 0.05, M.brass, s * 0.12, 1.05, z); } add(L, new THREE.CircleGeometry(0.25, 40), lit('#ffe6b0', 1.0), s * 0.52, 1.5, 0.043); return [L, s]; });
-  // beyond the door (−z): the low new route runs straight on; the old route climbs over the wall
-  const strip = box(gate, 1.5, 0.012, 7.6, std(CC.teal, { roughness: 0.35 }), 0, 0.0, -4.2), dash = []; void strip; for (let i = 0; i < 9; i++) dash.push(box(gate, 0.16, 0.014, 0.46, lit(CC.white, 1.05), 0, 0.002, -0.8 - i * 0.85));
-  { const p = []; for (let i = 0; i <= 80; i++) p.push(V(-2.35, 0.55 + energyAt(i / 80, false) * 0.04, 5 - 10 * i / 80)); for (const d of [-0.35, 0.35]) add(gate, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p.map((q) => V(q.x + d, Math.max(0.05, q.y), q.z))), 120, 0.05, 10), M.tang); for (let i = 4; i < 77; i += 3) box(gate, 0.7, 0.04, 0.08, M.cream, -2.35, Math.max(0.05, p[i].y), p[i].z); }
-  sign(gate, 'Old route', 0.32, -1.5, 2.7, 0.55, { bg: CC.tang, fg: '#fff' }); sign(gate, 'New route', 0.3, 0, 2.2, 0.24, { bg: CC.teal, fg: '#fff' }); sign(gate, 'New route', 0.3, 0, 2.2, -0.24, { bg: CC.teal, fg: '#fff', ry: PI });
-  const LV = cons.find((c) => c.kind === 'lever'), lever = new THREE.Group(); gate.add(lever);
-  if (LV) { const [x, y, z] = LV.pivot; cyl(gate, 0.2, y, M.teal, x, y / 2, z, 0.14); cyl(gate, 0.17, 0.07, M.petrol, x, y, z); lever.position.set(x, y, z); cyl(lever, 0.017, LV.len - 0.02, M.chrome, 0, LV.len / 2, 0, 0.014, 16); add(lever, new THREE.SphereGeometry(0.034, 24, 16), M.tang, 0, LV.len, 0); }
-  ups.catgate = (t) => { if (LV) lever.rotation.x = leverKnob(LV, t)[3]; const e = (sb.swev || []).find((q) => q.type === 'gate'), k = e ? smooth((t - e.t0) / (e.t1 - e.t0)) : 0; for (const [L, s] of leaves) L.position.x = s * k * (DW - 0.04); dash.forEach((d, i) => { d.material.color.set(CC.white).multiplyScalar(k > 0.5 ? 0.85 + 0.5 * Math.max(0, Math.sin(t * 9 - i * 0.9)) : 0.6); }); };
+  // ================= five things that stay the same =================
+  const SP = 3.2;
+  { const g = set('catfive', wsun(SP * 2, 11)), up = water(g, { x: SP * 2, wide: 13, seed: 5, beads: 90, clear: 0 }), d = new THREE.Group(), film = K.film({ a: 0.95 }), balls = [];
+    for (let i = -1; i < 6; i++) { cluster(d, SP * i + 1.62, -2.6, 1.1 + 0.25 * (i & 1), i + 30); cluster(d, SP * i + 1.35, -3.6, 1.7, i + 50); } K.bake(d, g);
+    const SHIFT = [0.56, 0.56, 0.6, 0.56, -0.6]; for (let i = 0; i < 5; i++) { const q = new THREE.Group(), tint = ['#ffd9e4', '#d9e5ff', '#e4dcff', '#d8f1f0', '#ffe3ee'][i]; q.position.set(SP * i + SHIFT[i] * 1.25, 1.95, -1.75); g.add(q); const core = new THREE.Mesh(new THREE.CircleGeometry(0.98, 64), new THREE.MeshBasicMaterial({ map: K.paint(512, 512, (c, w) => { const r = c.createRadialGradient(w * 0.4, w * 0.36, 20, w / 2, w / 2, w / 2); r.addColorStop(0, '#ffffff'); r.addColorStop(0.6, tint); r.addColorStop(1, tint + '00'); c.fillStyle = r; c.fillRect(0, 0, w, w); c.fillStyle = CC.ink; c.font = `800 250px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(String(i + 1), w / 2, w / 2 + 12); }), transparent: true, depthWrite: false, toneMapped: false })); core.renderOrder = 2; q.add(core); const s = new THREE.Mesh(new THREE.SphereGeometry(1.02, 64, 44), film); s.renderOrder = 4; q.add(s); balls.push([q, core, i]); }
+    ups.catfive = (t, q) => { up(t, q); for (const [b, core, i] of balls) { b.position.y = 1.95 + 0.05 * Math.sin(t * 1.3 + i * 1.7); core.quaternion.copy(q.camera.quaternion); core.visible = !(sb.catTags || []).some((p) => t >= p.t0 - 0.2 && t < p.t1) && !(sb.panels || []).some((p) => t >= p.t0 && t < p.t1); } }; }
 
-  // ================= C. five things corridor =================
-  const cor = (W.sets.catcorr = new THREE.Group()), SP = 3.2; W.bloomMap.catcorr = 1.35; W.envMap.catcorr = 'bare'; const stationUp = [];
-  { const tx = tiles('#f6ecdb', '#efdfc5', '#dcc9a8').clone(); tx.repeat.set(30, 26); tx.needsUpdate = true; const f = add(cor, new THREE.PlaneGeometry(60, 52), std('#ffffff', { map: tx, roughness: 0.26, envMapIntensity: 0.35 }), SP * 2, 0, 0); f.rotation.x = -PI / 2; f.position.y = -0.002; box(cor, 40, 6, 0.2, std('#f7ecd9', { roughness: 0.8, envMapIntensity: 0.25 }), SP * 2, 3, -2.5); box(cor, 40, 6, 0.2, std('#f7ecd9', { roughness: 0.8, envMapIntensity: 0.2 }), SP * 2, 3, 6.5); }
-  ['#E76F51', '#2A9D8F', '#E9C46A', '#294B5B', '#E76F51'].forEach((c, i) => { const x = SP * i, m = std(c), alt = [M.honey, M.cream, M.teal, M.honey, M.teal][i];
-    arch(cor, 1.32, 0.13, m, x, 0, -1.7, 1.5); arch(cor, 1.06, 0.07, alt, x, 0, -1.75, 1.5); const s = new THREE.Shape(); s.moveTo(-1.25, 0); s.lineTo(1.25, 0); s.lineTo(1.25, 1.5); s.absarc(0, 1.5, 1.25, 0, PI, false); s.closePath(); add(cor, new THREE.ShapeGeometry(s, 48), std(c, { roughness: 0.7, envMapIntensity: 0.2 }), x, 0, -2.36); box(cor, SP, 0.5, 0.06, M.petrol, x, 0.25, -2.38);
-    sign(cor, String(i + 1), 0.62, x + (i === 4 ? -0.62 : i === 2 ? 0.6 : 0.56), i === 4 ? 1.98 : 1.78, -1.52, { fg: c, bg: CC.white, px: 220 }); }); // the numeral sits beside the head, never behind it
-  { // station machines, right of the performer's mark (screen left): what stays the same
-    const step = (x, m1, m2) => { cyl(cor, 0.24, 1.0, m1, x - 0.95, 0.5, -1.1, 0.24); cyl(cor, 0.24, 0.72, m2, x - 0.42, 0.36, -1.1, 0.24); }; step(0, M.honey, M.teal);
-    const X = SP; cyl(cor, 0.05, 1.5, M.brass, X - 0.82, 0.75, -1.15); box(cor, 0.95, 0.04, 0.05, M.brass, X - 0.82, 1.5, -1.15); for (const d of [-0.42, 0.42]) { cyl(cor, 0.17, 0.04, M.honey, X - 0.82 + d, 1.14, -1.15); cyl(cor, 0.006, 0.36, M.brass, X - 0.82 + d, 1.32, -1.15); add(cor, new THREE.SphereGeometry(0.1, 24, 16), d < 0 ? M.tang : M.honey, X - 0.82 + d, 1.26, -1.15); }
-    for (const d of [-1.05, -0.5]) { const q = SP * 2 + d; add(cor, new THREE.CylinderGeometry(0.21, 0.21, 1.3, 40, 1, true), glass('#ffffff', 0.35), q, 0.85, -1.15); cyl(cor, 0.24, 0.2, M.petrol, q, 0.1, -1.15); cyl(cor, 0.19, 1.3 * MODEL.kf / (MODEL.kf + MODEL.kr), M.teal, q, 0.2 + 0.65 * MODEL.kf / (MODEL.kf + MODEL.kr), -1.15); }
-    const Y = SP * 3 - 0.78; cyl(cor, 0.42, 0.1, M.cream, Y, 1.25, -1.2).rotation.x = PI / 2; add(cor, new THREE.TorusGeometry(0.43, 0.045, 12, 56), M.brass, Y, 1.25, -1.14); const nd = box(cor, 0.035, 0.34, 0.03, M.tang, Y, 1.25, -1.1); nd.geometry.translate(0, 0.15, 0); nd.rotation.z = 0.5; cyl(cor, 0.06, 0.85, M.brass, Y, 0.42, -1.2);
-  }
-  const P5 = (sb.catalyst || {}).port5 || [SP * 4, 1.13, 0.46]; { const g5 = new THREE.Group(); g5.position.set(P5[0], 0, 0); cor.add(g5); cyl(g5, 0.26, 0.86, M.cream, 0, 0.43, P5[2], 0.2); cyl(g5, 0.24, 0.06, M.petrol, 0, 0.9, P5[2]); const r5 = port(cor, P5); stationUp.push((t, bp) => r5.material.color.set(CC.teal).multiplyScalar(1.0 + 0.7 * bp)); }
-  ups.catcorr = (t, o) => stationUp.forEach((f) => f(t, o.bp));
+  // ================= the surface =================
+  { const g = set('cattop', { dir: [-0.5, 0.85, 0.6], at: [0, 0, 0], half: 7, lit: [1, 1, 1], shade: [0.8, 0.78, 0.92], haze: '#fbeaf2' }, 1.4);
+    K.dome(g, [[0, '#a9c0f2'], [0.2, '#c3cdf6'], [0.34, '#dccff3'], [0.43, '#f7d9ea'], [0.485, '#ffeef0'], [0.5, '#fff8f4'], [1, '#fff8f4']]); K.clouds(g, { hi: '#ffffff', lo: '#d9c4ea', seed: 9, n: 18, y0: 5, y1: 38, op: 0.95, size: 38 });
+    const uT = { value: 0 }, burst = { value: -1 }, sea = new Reflector(new THREE.PlaneGeometry(420, 420), { textureWidth: Math.min(2048, Math.round(W.renderer.domElement.width)), textureHeight: Math.min(2048, Math.round(W.renderer.domElement.height)), clipBias: 0.002, multisample: 4, shader: { name: 'StillWater', uniforms: { color: { value: null }, tDiffuse: { value: null }, textureMatrix: { value: null }, uT, burst },
+      vertexShader: 'uniform mat4 textureMatrix; varying vec4 vU; varying vec3 vP; void main(){ vU = textureMatrix * vec4(position, 1.0); vP = (modelMatrix * vec4(position, 1.0)).xyz; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+      fragmentShader: `uniform sampler2D tDiffuse; uniform float uT; uniform float burst; varying vec4 vU; varying vec3 vP; void main(){ vec2 p = vP.xz; float d = length(p), near = exp(-d * 0.16); float w = 0.0; vec2 g = vec2(0.0);
+        for (int i = 0; i < 4; i++) { float a = float(i) * 1.9 + 0.4, f = 1.6 + float(i) * 1.1; vec2 k = vec2(cos(a), sin(a)); g += k * cos(dot(p, k) * f + uT * (0.9 + 0.3 * float(i))) / f; }
+        float ring = 0.0; for (int j = 0; j < 3; j++) { float R0 = fract(uT * 0.22 + float(j) / 3.0) * 5.5; ring += exp(-pow((d - R0) * 7.0, 2.0)) * (1.0 - R0 / 5.5) * 0.6; } if (burst >= 0.0) ring += 1.8 * exp(-pow((d - burst * 6.0) * 3.0, 2.0)) * exp(-burst * 1.4);
+        vec4 u = vU; u.xy += (g * 0.010 + normalize(p + 1e-4) * ring * 0.02) * u.w * exp(-d * 0.045); /* calm far away: never samples past the horizon */ vec3 c = texture2DProj(tDiffuse, u).rgb; vec3 deep = vec3(0.66, 0.74, 0.93); float fr = clamp(0.55 + 0.45 * smoothstep(2.0, 26.0, length(vP - cameraPosition)), 0.0, 1.0);
+        c = mix(deep, c, fr) + ring * 0.22; c = mix(c, vec3(1.0, 0.905, 0.87), smoothstep(34.0, 80.0, d)); gl_FragColor = vec4(c, 1.0); #include <colorspace_fragment>
+      }` .replace(' #include', '\n#include') } }); sea.rotation.x = -PI / 2; sea.position.y = -0.012; g.add(sea);
+    const d = new THREE.Group(); for (const [x, z, s, k] of [[-15, -30, 7, 1], [-20, -34, 10, 2], [17, -32, 8.5, 3], [23, -38, 11, 4], [-32, -44, 9, 5], [36, -46, 10, 6]]) cluster(d, x, z, s, k); K.bake(d, g);
+    const R = rng(71), NB = 110, B = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 28, 20), K.film({ a: 0.9 }), NB); B.frustumCulled = false; B.renderOrder = 3; g.add(B); const BD = Array.from({ length: NB }, () => { const a = (R() - 0.5) * 13, z = 0.8 - R() * 9; return [a, Math.abs(a) < 1.8 ? Math.min(z, -1.8) : z, 0.02 + 0.15 * R() ** 3, R() * 6, 0.25 + 0.3 * R(), R() * 6.28]; });
+    const rise = current(g, 0, 7, rng(77), 1, -1.4); ups.cattop = (t, q) => { rise(phase(t), clamp((rateAt(t) - 1) / 3), q); uT.value = t; const e = (sb.swev || []).filter((s) => s.type === 'burst' && t >= s.t0).pop(); burst.value = e && t - e.t0 < 2.5 ? t - e.t0 : -1; const ph = phase(t); BD.forEach(([a, z, s, y0, v, w], i) => { const y = (y0 + ph * v) % 6; o.position.set(a + 0.12 * Math.sin(ph * 0.7 + w), y, z); o.rotation.set(0, 0, 0); o.scale.setScalar(s * smooth(y / 0.2) * smooth((6 - y) / 0.6)); o.updateMatrix(); B.setMatrixAt(i, o.matrix); }); B.instanceMatrix.needsUpdate = true; }; }
 
-  // ================= D. catalyst pop stage =================
-  const pop = stage('catpop', { floorA: '#f7e3c8', floorB: '#f3d9b8', wall: '#f6cfa6', dado: CC.teal, R: 10, back: -6.2 });
-  const arches = [[4.3, 0.3, M.tang, -4.9], [3.6, 0.24, M.honey, -4.5], [2.95, 0.2, M.teal, -4.1], [2.4, 0.13, M.white, -3.8]].map(([R, r, m, z]) => { const g = new THREE.Group(); pop.add(g); arch(g, R, r, m, 0, 0, z, 0.9); return g; });
-  const bulbs = []; for (let i = 0; i <= 22; i++) { const a = PI * i / 22; bulbs.push(add(pop, new THREE.SphereGeometry(0.07, 16, 12), lit('#fff0c4', 1.2), Math.cos(a) * 3.6, 0.9 + Math.sin(a) * 3.6, -4.22)); }
-  const disc = cyl(pop, 2.75, 0.012, std(CC.cream, { roughness: 0.2 }), 0, -0.004, 0, 2.75, 96), rings = [2.78, 2.05, 1.3].map((R, i) => { const q = add(pop, new THREE.RingGeometry(R - 0.05, R + 0.05, 96), lit([CC.tang, CC.teal, CC.honey][i], 1), 0, 0.006 + i * 0.001, 0); q.rotation.x = -PI / 2; return q; }); void disc;
-  const curve = (cat) => { const p = []; for (let i = 0; i <= 100; i++) p.push(V(-2.3 + 4.6 * i / 100, 2.0 + energyAt(i / 100, cat) * 0.0215, -3.45 + (cat ? 0.12 : 0))); return new THREE.CatmullRomCurve3(p); };
-  const cU = curve(false), cC = curve(true), gU = new THREE.TubeGeometry(cU, 200, 0.055, 12), gC = new THREE.TubeGeometry(cC, 200, 0.075, 12); add(pop, gU, M.tang); const newRoute = add(pop, gC, lit(CC.teal, 1.25));
-  const runners = [cU, cC].flatMap((c, j) => Array.from({ length: j ? 4 : 1 }, (_, i) => ({ c, cat: !!j, off: i / 4, m: add(pop, new THREE.SphereGeometry(0.12, 24, 16), lit(j ? '#fff6d8' : CC.honey, 1.35)) })));
-  const beams = [-2.1, -1.4, 1.4, 2.1].map((x, i) => { const q = cyl(pop, 0.55, 5, new THREE.MeshBasicMaterial({ color: i % 2 ? CC.teal : CC.tang, transparent: true, opacity: 0.1, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending }), x, 3.4, -2.9, 0.04, 32); return q; });
-  const evAt = (type, t) => (sb.swev || []).find((q) => q.type === type && t >= q.t0 && t < q.t1);
-  ups.catpop = (t, o) => { const d = evAt('popDown', t), u = evAt('popUp', t), op = evAt('popOpen', t), k = d ? smooth((t - d.t0) / 0.55) : 1, op1 = op ? smooth((t - op.t0) / 0.5) : 0;
-    gC.setDrawRange(0, Math.floor(200 * k) * 12 * 6); newRoute.visible = k > 0.01; for (const r of runners) { r.m.visible = k > 0.98 || !r.cat; const T0 = u ? u.t0 : 0, s = r.cat ? 0.16 * MODEL.gain : 0.16; r.m.position.copy(r.c.getPointAt(((t - T0) * s + r.off) % 1)); }
-    arches.forEach((a, i) => { const e = 1 + op1 * 0.07 * (4 - i) + 0.012 * o.bp; a.scale.set(e, 1 + op1 * 0.03 * (4 - i), 1); }); bulbs.forEach((b, i) => { const n = 0.75 + 0.8 * Math.max(0, Math.sin(t * 5.2 - i * 0.55)) ** 3; b.material.color.set('#fff0c4').multiplyScalar(n); });
-    rings.forEach((r, i) => r.material.color.set([CC.tang, CC.teal, CC.honey][i]).multiplyScalar(0.85 + 0.5 * o.bp)); beams.forEach((b, i) => { b.rotation.z = (i < 2 ? 1 : -1) * (0.16 + 0.13 * Math.sin(t * 1.3 + i)); b.material.opacity = 0.05 + 0.08 * o.bp; }); };
+  // ---------- who is who: the catalyst glitters, the scientist wears goggles ----------
+  const NM = 26, motes = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: K.paint(128, 128, (c, w) => { const s = w / 2, r = c.createRadialGradient(s, s, 0, s, s, s); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(0.25, 'rgba(160,240,228,.8)'); r.addColorStop(1, 'rgba(90,210,196,0)'); c.fillStyle = r; c.fillRect(0, 0, w, w); c.fillStyle = '#ffffff'; for (const a of [0, PI / 2]) { c.save(); c.translate(s, s); c.rotate(a); c.beginPath(); c.ellipse(0, 0, s * 0.95, 4, 0, 0, 7); c.fill(); c.restore(); } }), transparent: true, depthWrite: false, toneMapped: false }), NM); motes.frustumCulled = false; motes.renderOrder = 5; W.scene.add(motes);
+  const goggles = (idol) => { const q = new THREE.Group(), rim = new THREE.MeshStandardMaterial({ color: '#4a5f9c', roughness: 0.3, envMap: studioEnv(W.renderer), envMapIntensity: 0.6 }), lens = new THREE.MeshPhysicalMaterial({ color: '#9fd4ff', transparent: true, opacity: 0.8, roughness: 0.05, envMap: studioEnv(W.renderer), envMapIntensity: 1.3 }), band = new THREE.MeshStandardMaterial({ color: '#5b6b9a', roughness: 0.6 });
+    for (const s of [-1, 1]) { const r = new THREE.Mesh(new THREE.TorusGeometry(0.036, 0.0085, 12, 40), rim), l = new THREE.Mesh(new THREE.SphereGeometry(0.036, 28, 14, 0, PI * 2, 0, PI / 2), lens); r.position.set(s * 0.043, 0, 0); r.rotation.y = s * 0.28; l.scale.z = 1; l.rotation.set(PI / 2, 0, 0); const lg = new THREE.Group(); lg.position.copy(r.position); lg.rotation.y = s * 0.28; l.scale.y = 0.4; lg.add(l); q.add(r, lg); }
+    const br = new THREE.Mesh(new THREE.CapsuleGeometry(0.006, 0.012, 4, 10), rim); br.rotation.z = PI / 2; q.add(br); for (const s of [-1, 1]) { const b = new THREE.Mesh(new THREE.CapsuleGeometry(0.008, 0.075, 4, 10), band); b.position.set(s * 0.108, 0, -0.05); b.rotation.set(PI / 2, 0, s * 0.55); q.add(b); } const cfg = (sb.goggles || {}), h = idol.b('head'); const n = new THREE.Group(); n.position.set(...(cfg.at || [0, 0.17, -0.112])); n.rotation.set(cfg.tilt ?? 0.55, PI, 0); n.scale.setScalar(cfg.scale || 1); n.add(q); h.add(n); return n; };
+  const worn = new Map();
 
-  return {
-    update(active, t, o) {
-      for (const p of presses) { if (p.set !== active) continue; const c = cons.find((k) => k.kind === 'press' && k.set === active && Math.hypot(k.at[0] - p.x, k.at[2] - p.z) < 0.02 && t >= k.t0 && t < k.t1 + 0.4), s = c ? deviceState(c, t) : 0; p.m.position.y = p.y - 0.035 - (c ? c.depth : 0) * s; p.m.userData.lamp.material.color.setScalar(1).multiply(p.m.material.color).multiplyScalar(1 + 1.6 * (c && t > c.tm ? 1 : 0)); }
-      const busy = (sb.panels || []).some((q) => t >= q.t0 && t < q.t1); for (const s of signs) s.visible = !busy; // a teaching panel is the only text on screen
-      if (ups[active]) ups[active](t, o);
+  const api = {
+    update(active, t, q) { api.view(active, t, q); },
+    // draw state for one picture; a split screen calls it once per panel with its own flow { rate, phase, phase0 }
+    view(active, t, q) {
+      if (suns[active]) K.sun(suns[active]); K.update(t, q.idols); if (ups[active]) ups[active](t, q);
+      const b = q.idols && q.idols.bomi; if (b && !worn.has(b)) worn.set(b, (sb.goggles && sb.goggles.outfits.includes(b.outfit)) ? goggles(b) : null);
     },
+    post(t, q) { // glints around the catalyst; brighter while he acts (swev "act")
+      const h = q.idols && q.idols.haeon; motes.visible = !!h && !q.hide && (!q.who || q.who.includes('haeon')) && !!q.setName && !!W.sets[q.setName]; if (!motes.visible) return; const p = h.b('chest').getWorldPosition(new THREE.Vector3()), a = (sb.swev || []).find((s) => s.type === 'act' && t >= s.t0 && t < s.t1), k = 0.75 + (a ? 0.8 * smooth((t - a.t0) / 0.2) * smooth((a.t1 - t) / 0.3) : 0);
+      for (let i = 0; i < NM; i++) { const u = i * 2.399 + t * (0.35 + 0.1 * (i % 3)) * (a ? 1.6 : 1), r = 0.42 + 0.16 * ((i * 0.618) % 1) + (a ? 0.12 : 0), y = ((i * 0.377 + t * 0.09) % 1) * 1.5 - 0.95, z = Math.sin(u) * r; o.position.set(p.x + Math.cos(u) * r, p.y + y, p.z + (z > 0.12 ? -z : z)); o.quaternion.copy(q.camera.quaternion); o.scale.setScalar((0.03 + 0.05 * Math.max(0, Math.sin(t * 3.1 + i * 1.7)) ** 3) * k); o.updateMatrix(); motes.setMatrixAt(i, o.matrix); } motes.instanceMatrix.needsUpdate = true; o.quaternion.identity(); },
+    motes, rateAt, phase,
   };
+  return api;
 }
-void glowTex;

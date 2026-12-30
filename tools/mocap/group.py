@@ -4,9 +4,10 @@
 Cast order = left to right at the start of the span. Outputs output/mocap/NAME/: NAME.json (group), NAME.<member>.json (clips), report.json.
 Exit code 3 = quality gate failed.
 """
-import json, time
+import itertools, json, time
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
+import cv2
 import numpy as np
 from scipy.optimize import least_squares
 from mathx import *
@@ -67,6 +68,46 @@ def fit_floor(D, W, H, stature=1.27):
     e = res(p)[:len(I)] * 0.03 * n
     return Floor(np.exp(p[0]) * W, p[1], p[2], W, H), p[3:], dict(focal_factor=round(float(np.exp(p[0])), 2), pitch_deg=round(float(np.degrees(p[1])), 1), camera_height_m=round(float(p[2]), 2),
                                                              shoulder_height_m=np.round(p[3:] + ANKLE, 2).tolist(), standing_frames=len(I), height_error_pct=round(100 * float(np.median(np.abs(e))), 1))
+
+
+def still_camera(a, b, W, H):
+    """how far the background moved between two moments of one video: largest corner shift in % of the width, and the number of
+    matching background points that agree on it. Points come from the whole picture; the dancers' own points do not agree and drop out."""
+    o = cv2.ORB_create(3000)
+    (p, x), (q, y) = [o.detectAndCompute(cv2.cvtColor(v, cv2.COLOR_BGR2GRAY), None) for v in (a, b)]
+    m = cv2.BFMatcher(cv2.NORM_HAMMING, crossCheck=True).match(x, y)
+    M, ok = cv2.estimateAffinePartial2D(np.float32([p[k.queryIdx].pt for k in m]), np.float32([q[k.trainIdx].pt for k in m]), ransacReprojThreshold=2.0, maxIters=5000)
+    c = np.float32([[0, 0], [W, 0], [0, H], [W, H]])
+    return 100 * float(np.linalg.norm(c @ M[:, :2].T + M[:, 2] - c, axis=1).max()) / W, int(ok.sum())
+
+
+def standing(a, D, proto, info):
+    """--calibrate S:E[,S:E]: more moments of the same locked-off video in which the same people stand straight. They only help to
+    find the floor; people are matched by outfit. Refused when the camera is not in the same place."""
+    def first(t):
+        c = cv2.VideoCapture(str(a.video)); c.set(cv2.CAP_PROP_POS_MSEC, 1000 * t); ok, im = c.read(); c.release()
+        return im
+    more = [dict(q) for q in D]
+    for span in a.calibrate.split(','):
+        t0, t1 = map(float, span.split(':'))
+        move, r = still_camera(first(a.start), first(t0), info['width'], info['height'])
+        if move > 0.4 or r < 80:
+            raise SystemExit(f'--calibrate {span}: the camera is not in the same place (shift {move:.2f} %, {r} matching points)')
+        d, f, boxes, _, i2 = PP.prepare(a.video, ROOT / 'work' / 'mocap', t0, t1, not a.no_stabilise)
+        try:
+            T, _, pr = PP.identify(f, boxes, a.people, i2['fps'], i2['height'])
+        except SystemExit as e:                                                # no use for the floor; the others may be enough
+            print(f'calibrate {span}: skipped, {e}')
+            continue
+        C = PP.landmarks(f, d, T, pr, i2['fps'])
+        sim = pr.reshape(len(pr), -1) @ proto.reshape(len(proto), -1).T
+        who = max(itertools.permutations(range(len(D))), key=lambda p: sum(sim[k, p[k]] for k in range(len(D))))
+        for k, w in enumerate(who):
+            m = upright(C[k])
+            for q in ('world', 'vis', 'img'):
+                more[w][q] = np.concatenate([more[w][q], C[k][q][m]])
+        print(f'calibrate {span}: camera shift {move:.2f} %, standing frames {[int(upright(q).sum()) for q in C]}')
+    return more
 
 
 def face_the_camera_ray(d, f, W):
@@ -265,8 +306,9 @@ def run(a, code, to_clip):
     if len(ids) != a.people or len(set(ids)) != len(ids) or any(c not in cast for c in ids):
         raise SystemExit(f'--cast needs {a.people} different members of {sorted(cast)}')
     vrms = []
+    wear = dict(q.split('=') for q in a.outfit.split(',')) if '=' in a.outfit else {c: a.outfit for c in ids}   # one key, or member=key,member=key
     for c in ids:
-        o = a.outfit if a.outfit in cast[c]['outfits'] else cast[c].get('new_work_outfit')
+        o = wear.get(c) if wear.get(c) in cast[c]['outfits'] else cast[c].get('new_work_outfit')
         vrms.append(cast[c]['outfits'][o] if o else cast[c]['vrm'])
     gone = [v for v in vrms if not (ROOT / v).exists()]
     if gone:
@@ -280,7 +322,9 @@ def run(a, code, to_clip):
     D, T = [D[k] for k in order], T[order]
     idst['undecided_pct'] = [idst['undecided_pct'][k] for k in order]
     t1 = time.time()
-    cam, st, fs = fit_floor(D, W, H)
+    cam, st, fs = fit_floor(standing(a, D, np.stack([proto[k] for k in order]), info) if getattr(a, 'calibrate', None) else D, W, H)
+    if getattr(a, 'calibrate', None):
+        fs['calibrated_on'] = a.calibrate
     print('floor:', fs)
     D = [face_the_camera_ray(q, cam.f, W) for q in D]
     rigs = [Rig(ROOT / v) for v in vrms]

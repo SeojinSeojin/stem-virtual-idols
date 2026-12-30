@@ -465,6 +465,7 @@ function poseAll(t, dt) {
       const sample = S.clips[cs.clip].sample((cs.clipStart || 0) + (t - cs.t0) * (cs.clipRate ?? 1)), ref = S.clips[cs.clip].sample(cs.clipStart || 0).hips;
       sample.hips = [sample.hips[0] - ref[0], sample.hips[1], sample.hips[2] - ref[2]];
       sample.expr = pose.expr; sample.look = pose.look;
+      if (cs.clipWrist) for (const S2 of ['left', 'right']) if (sample.rot[S2 + 'Hand']) sample.rot[S2 + 'Hand'].slerp(new THREE.Quaternion(), 1 - cs.clipWrist); // straighter wrists where the capture bends them to the limit
       // clipOpen [t0, t1, degrees]: lift both arms a little away from the body where the hands brush the thighs
       for (const [a, b, deg] of cs.clipOpen || []) {
         const w = smooth((t - a) / 0.15) * (1 - smooth((t - b + 0.15) / 0.15));
@@ -547,6 +548,7 @@ function update(t, dt) {
   if (swSet && S.songWorld.bloomThreshold(setName) !== undefined) S.bloom.threshold = S.songWorld.bloomThreshold(setName);
   w.valley.group.visible = valley; w.plat.visible = valley; w.platRing.visible = valley;
   for (const h of Object.values(S.holos || {})) h.holo.mesh.visible = !valley;
+  if (S.sb.world === 'catalyst') w.sky.visible = !swSet; // its sets bring their own water and sky
   w.sky.material.uniforms.top.value.copy(mood.skyTop); w.sky.material.uniforms.horizon.value.copy(mood.skyHorizon);
   w.sky.material.uniforms.glow.value.copy(mood.glow); w.sky.material.uniforms.glowAmt.value = mood.glowAmt;
   w.sky.material.uniforms.time.value = t;
@@ -673,6 +675,7 @@ function composite(t, info) {
     ctx.filter = `blur(${Math.round(6 * a * (W / 1280))}px)`;
     ctx.globalAlpha = 1; ctx.drawImage(S.renderer.domElement, 0, 0);
     for (let i = 1; i <= 6; i++) { ctx.globalAlpha = 0.22; ctx.drawImage(S.renderer.domElement, (t < wh ? -1 : 1) * i * W * 0.018 * a, 0); }
+  } else if (S.split && shot.split) { ctx.drawImage(S.split, 0, 0);
   } else {
     ctx.filter = ia > 0 && !teach ? `blur(${Math.round(10 * ia)}px) brightness(${1 - 0.3 * ia})` : 'none';
     ctx.drawImage(S.renderer.domElement, 0, 0);
@@ -713,7 +716,7 @@ function composite(t, info) {
     ctx.restore();
   }
   if (S.sb.overlays && !S.cfg.noHud) drawOverlays(ctx, W, H, t, S.sb.overlays, S.songWorld.maze, S.layout);
-  if (S.sb.world === 'catalyst' && !S.cfg.noHud) drawCatalyst(ctx, W, H, t, S.sb, S.layout);
+  if (S.sb.world === 'catalyst' && !S.cfg.noHud) drawCatalyst(ctx, W, H, t, S.sb, S.layout, shot.split ? S.panelTags : Object.keys(S.idols).map((id) => [id, headPoint(id)]));
   const cue = cueAt(t);
   const place = (ins && ia > 0.3) ? (teach && !port ? 'br' : 'bc') : (shot.sub || 'bl');
   if (!S.cfg.noHud && S.sb.world === 'memory') drawMemory(ctx,W,H,t,shot,S.songWorld.memoryOrigin);
@@ -734,6 +737,28 @@ function composite(t, info) {
     }
   }
 }
+
+// Split screen: shot.split = [{ set, cam, camP, box, boxP, who, flow }]. Every panel is the same moment and the same poses, with
+// its own set, camera and cast. box = polygon in picture fractions (clockwise). The camera is centred on its panel.
+function renderSplit(t, info) {
+  const cv = S.split = S.split || Object.assign(document.createElement('canvas'), { width: S.W, height: S.H }), g = cv.getContext('2d'), port = S.layout === 'portrait', sw = S.songWorld;
+  const tags = S.panelTags = []; g.fillStyle = '#ffffff'; g.fillRect(0, 0, S.W, S.H);
+  for (const p of info.shot.split) {
+    const box = (port && p.boxP) || p.box, xs = box.map((q) => q[0]), ys = box.map((q) => q[1]), cx = (Math.min(...xs) + Math.max(...xs)) / 2, cy = (Math.min(...ys) + Math.max(...ys)) / 2;
+    for (const [k, q] of Object.entries(sw.sets)) q.visible = k === p.set && !S.cfg.debugShorts;
+    for (const [id, idol] of Object.entries(S.idols)) { idol.root.visible = p.who.includes(id); if (S.setP.shadows[id]) S.setP.shadows[id].visible = false; }
+    sw.active = p.set; shotCamera({ ...info.shot, cam: (port && p.camP) || p.cam }, t);
+    S.camera.setViewOffset(S.W, S.H, (0.5 - cx) * S.W, (0.5 - cy) * S.H, S.W, S.H); S.camera.updateMatrixWorld(true);
+    const o = { setName: p.set, camera: S.camera, bp: info.bp, idols: S.idols, hide: !!S.cfg.debugShorts, who: p.who, ...(p.flow || {}) }; if (p.flow) { o.rate = t < p.flow.at ? 1 : 1 + (p.flow.gain - 1) * smooth((t - p.flow.at) / 0.35); o.phase0 = info.shot.t0; o.phase = info.shot.t0 + (t - info.shot.t0) + (t > p.flow.at ? (p.flow.gain - 1) * (t - p.flow.at) : 0); }
+    sw.impl.view(p.set, t, o); sw.post(t, o); renderSelective({ ...info, shot: { ...info.shot, cam: (port && p.camP) || p.cam } });
+    for (const id of p.who) tags.push([id, headPoint(id)]);
+    g.save(); g.beginPath(); box.forEach(([x, y], i) => (i ? g.lineTo(x * S.W, y * S.H) : g.moveTo(x * S.W, y * S.H))); g.closePath(); g.clip(); g.drawImage(S.renderer.domElement, 0, 0); g.restore();
+    g.save(); g.beginPath(); box.forEach(([x, y], i) => (i ? g.lineTo(x * S.W, y * S.H) : g.moveTo(x * S.W, y * S.H))); g.closePath(); g.strokeStyle = '#ffffff'; g.lineWidth = Math.min(S.W, S.H) * 0.014; g.lineJoin = 'miter'; g.stroke(); g.restore();
+  }
+  S.camera.clearViewOffset(); for (const idol of Object.values(S.idols)) idol.root.visible = true;
+}
+// top of a performer's head in picture fractions, for name tags
+function headPoint(id) { const p = S.idols[id].b('head').getWorldPosition(V()); p.y += 0.3; p.project(S.camera); return [p.x * 0.5 + 0.5, 0.5 - p.y * 0.5, p.z < 1]; }
 
 function renderSelective(info) {
   // 1) bloom-only pass with performers painted black
@@ -819,7 +844,7 @@ async function frame(t, opts = {}) {
   if (S.sb.world !== 'memory') S.fx.update(t, S.sb.motionFx === false ? {} : S.idols, { orbs: S.sb.orbs, camera: S.camera });
   S.qa.frames++;
   if (opts.warm) return;
-  renderSelective(info);
+  if (info.shot.split) renderSplit(t, info); else renderSelective(info);
   composite(t, info);
   if (S.ws && !opts.prime) {
     const img = S.ctx.getImageData(0, 0, S.W, S.H);

@@ -1,0 +1,21 @@
+{
+ "start": 0.0,
+ "rate": 0.82,
+ "source": "pair_t768_95_771_5",
+ "bomi": {
+  "clip": "songs/03-catalyst/motion/pair.bomi.json",
+  "at": [
+   0.486,
+   0.13
+  ],
+  "yaw": 0
+ },
+ "haeon": {
+  "clip": "songs/03-catalyst/motion/pair.haeon.json",
+  "at": [
+   -0.387,
+   0.084
+  ],
+  "yaw": 0
+ }
+}

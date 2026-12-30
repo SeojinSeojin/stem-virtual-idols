@@ -43,6 +43,7 @@ const A = {
   OVER: [0.02, 0.92, 0.36], CROSS: [-0.5, -0.32, 0.58], TEMPLE: [-0.12, 0.22, 0.42], CHIN: [-0.28, -0.12, 0.5],
   BACKUP: [0.75, 0.45, -0.1], CLAP: [-0.3, -0.25, 0.62], HIGHFWD: [0.1, 0.6, 0.78],
 };
+const clampU = (x) => Math.max(0, Math.min(1, x));
 const NEAR = [0.16, -0.82, -0.55]; // elbow hangs beside the ribs and points back
 const HIPF = [0.36, -0.5, 0.22];
 const POLE = { out: [0.92, -0.25, -0.22], down: [0.3, -0.9, -0.2], back: [0.4, -0.3, -0.9], up: [0.5, 0.5, -0.6], fwd: [0.4, -0.5, 0.6] };
@@ -652,6 +653,7 @@ const ARMS = {
     const u = smooth(c.lt / 0.7), g = c.low.gait || 0;
     return { hl: [0.18 + 0.05 * u, -0.9 + 0.12 * u, 0.12 + 0.2 * u - 0.06 * g], hr: [-0.18 - 0.05 * u, -0.9 + 0.12 * u, 0.12 + 0.2 * u + 0.06 * g], hsL: HS.soft, hsR: HS.soft, pl: NEAR, pr: M(NEAR) };
   },
+  leadR: c => { const g = c.low.gait || 0; return { hr: [-0.36, -0.42 - 0.03 * g, 0.66], hsR: HS.open, pr: M(POLE.down) }; },
   leadL: c => { const g = c.low.gait || 0; return { hl: [0.36, -0.42 + 0.03 * g, 0.66], hsL: HS.open, pl: POLE.down }; }, // leading someone on: the free hand shows the way
   farewell: c => {
     const u = smooth((c.lt - .18) / .77);
@@ -791,6 +793,32 @@ export const MOVES = {
     const other = c.seg.gesture === 'hold' ? H3(rest, [0.02, -0.58, 0.4], g) : rest;
     return P({ hl: left ? hand : other, hr: M(left ? other : hand), pl: NEAR, pr: M(NEAR), hsL: HS.soft, hsR: HS.soft,
       hipX: -0.02 * Math.sign(y), spine: [0.012 * br, 0.1 * y * u, 0], chest: [0.01 * br, 0.16 * y * u, 0], neck: [0, 0.2 * y * u, 0], head: [0.05 + (c.seg.down || 0), 0.42 * y * u, 0.03 * Math.sign(y)] });
+  },
+  // bending down to a shorter partner, close; weight on one leg, never still. seg.down: how far (0..1)
+  leanIn: (c) => {
+    const k = smooth(c.lt / 0.8) * (c.seg.down ?? 1), sw = Math.sin(c.lt * 1.9) * 0.5;
+    return P({ hl: [0.2, -0.9, 0.16], hr: [-0.2, -0.9, 0.14], hsL: HS.soft, hsR: HS.soft, hipY: -0.03 * k, hipX: 0.03 * sw, spine: [0.13 * k, 0.03 * sw, 0], chest: [0.1 * k, 0.03 * sw, 0], neck: [0.06 * k, 0, 0], head: [0.04 * k, 0.02 * sw, 0.05] });
+  },
+  // SHORTCUT. One word, one held position (seg.step). 'down' stays down: the palms press once and never come back up.
+  // seg.from: the position the word starts from, so a cut does not snap.
+  word: (c) => {
+    const W = {
+      ready: { l: [0.2, -0.86, 0.26], r: [-0.2, -0.86, 0.26], y: -0.02, sp: 0.02, ch: 0, hd: 0 },
+      down: { l: [0.3, -0.76, 0.42], r: [-0.3, -0.76, 0.42], y: -0.3, sp: 0.16, ch: 0.1, hd: -0.16 },
+      up: { l: [0.4, 0.72, 0.42], r: [-0.4, 0.72, 0.42], y: 0.0, sp: -0.05, ch: -0.14, hd: -0.14 },
+      open: { l: [0.86, 0.14, 0.36], r: [-0.86, 0.14, 0.36], y: -0.05, sp: -0.05, ch: -0.12, hd: -0.08 },
+      same: { l: [0.3, -0.2, 0.76], r: [-0.3, -0.2, 0.76], y: -0.06, sp: 0.04, ch: 0.03, hd: 0 },
+    }, a = { ...W[c.seg.from || 'ready'] }, b = { ...W[c.seg.step] }, T = c.seg.over || 0.36, x = clampU((c.lt - (c.seg.delay || 0)) / T), u = smooth(x), m = c.seg.mirror ? -1 : 1, after = Math.max(0, c.lt - (c.seg.delay || 0) - T), sw = Math.sin(after * 3.0) * smooth(after / 0.5) * m, low = c.seg.step === 'down' ? 1 : 0;
+    for (const k of [a, b]) if (k.y === -0.3 && c.seg.depth) { k.y = -c.seg.depth; if (c.seg.skirt) { k.l = [0.12, -0.8, 0.36]; k.r = [-0.12, -0.8, 0.36]; } }
+    const dip = Math.sin(Math.PI * x) * (c.seg.step === 'up' ? -0.05 : 0.02), L = (k) => lerp(a[k], b[k], u);
+    return P({ hl: H3(a.l, b.l, u), hr: H3(a.r, b.r, u), pl: POLE.down, pr: M(POLE.down), hsL: HS.open, hsR: HS.open, hipY: L('y') + dip - (low ? 0.02 * Math.abs(sw) : 0.012 * Math.abs(sw)), hipX: 0.035 * sw, hipRot: [0, 0.07 * sw, 0.03 * sw],
+      spine: [L('sp'), -0.05 * sw, 0], chest: [L('ch'), 0.09 * sw, -0.04 * sw], head: [L('hd'), 0.08 * sw, 0.07 * sw] });
+  },
+  // "the catalyst itself": the right palm comes to rest on the heart
+  heart: (c) => {
+    const k = smooth((c.lt - (c.seg.delay || 0)) / 0.5), br = Math.sin(c.lt * 2.0) * 0.012;
+    const o = c.seg.from === 'open'; return P({ hr: H3(o ? [-0.86, 0.14, 0.36] : [-0.2, -0.86, 0.26], [0.24, -0.27 + br * 0.3, 0.36], k), hl: H3(o ? [0.86, 0.14, 0.36] : [0.18, -0.93, 0.1], [0.18, -0.93, 0.1], k), pr: [-0.55, -0.8, 0.12], pl: NEAR, hsR: HS.soft, hsL: HS.soft, wrist: 0.05,
+      spine: [0.01 + br, 0, 0], chest: [-0.04 * k + br, 0.05 * k, 0], head: [0.07 * k, -0.05 * k, 0.07 * k], hipX: 0.015 * k });
   },
   // SHORTCUT. One arm shows a direction, then the other one the way back (seg.swap: seconds of each change of side).
   bothways: (c) => {

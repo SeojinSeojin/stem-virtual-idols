@@ -1,14 +1,19 @@
 # SHORTCUT (Catalyst): direction
 
-Song `03-catalyst`, BOMI (The Experimenter) and HAEON (The Catalyst Engineer) only. Source: owner brief, December 2026.
-Status: **full previews ready, waiting for owner approval. No 4K render before that.**
+Song `03-catalyst`, BOMI and HAEON only. Source: owner brief, December 2026, and the owner's revision notes of 2026-12-29 (they win).
+Status: **second previews ready, waiting for owner approval. No 4K render before that.**
 
-## Rules for this song
-- The performers always do something: no `idle` cue, and no camera move in place of a body move.
-- Teaching graphics are large panels, one at a time, on a locked camera, clear of the subtitles.
+## Rules for this song (owner, 2026-12-29)
+- **HAEON is the catalyst, BOMI is the scientist.** Role titles in the opening split screen, name tags later. She wears a white blazer and
+  goggles; he glitters, more when he acts (`act` events). No capsule or other prop stands in for him.
+- **They are inside a flask of clear solution** and come up onto its surface for the final chorus. Clean and pretty, never creepy.
+- Sets are pearl, pale sky blue, lavender and faint pink. No orange, yellow or teal sets; no tubes, arches, rails, tunnels or machines.
+- On "낮춰" they go down and stay down; the hands do not come up again (`word` move, `step: "down"`).
+- "올려" must look faster: `flow` events drive beads, bubbles and streaks at the model's factor, and a split screen compares both.
+- "자신도": HAEON from face to chest, hand on his own heart. End title: SHORTCUT small, CATALYST large.
+- "바뀌는 건 속도뿐": a captured couple dance. Then a close, tense scene between the two (never sexual).
+- No `idle` cue, and no camera move in place of a body move. Teaching panels are large, one at a time, clear of the subtitles.
 - Every number on screen comes from `src/web/src/catalystmath.js`, which has its own tests.
-- Bright cream sets with tangerine, teal, honey and petrol. No dark neon stage.
-- BOMI's trousers are petrol, not the preset's white: in pale colours the join between hip and leg panels looks like underwear (Q1).
 
 ## Science
 | Shown | Model |
@@ -23,14 +28,21 @@ The singer says "delta G"; the panel says ΔG°, because ΔG itself changes whil
 ## Story
 | Seconds | Scene |
 |---|---|
-| 0-3.1 | Lab. HAEON hands BOMI the catalyst, she inserts it, the barrier drops |
-| 3.1-6.1 | Reaction race. Both press a button; the new route wins |
-| 6.1-9.5 | HAEON pulls the lever, the door opens, BOMI leads him through by the hand |
+| 0-3.1 | Diagonal split: SCIENTIST / CATALYST. Both go down; the barrier drops |
+| 3.1-6.1 | "올려": the solution runs 4× faster; split screen without / with the catalyst, live percentages |
+| 6.1-9.5 | HAEON's arms open a ridge of crystals; he leads her through by the hand |
 | 9.5-19.1 | Same equilibrium, both directions ×4, only the speed changes, high-five |
-| 19.1-29.9 | Five Things Corridor: HAEON counts, one station and one panel each; he recovers the catalyst and hands it back |
-| 29.9-40.4 | Pop stage, new costumes: signature routine, five badges, they meet, close-ups, paired hero pose with the title |
+| 19.1-29.9 | Five bubbles, five things that stay; the fifth is HAEON himself |
+| 29.9-32.3 | On the surface, new costumes: down, up, open |
+| 32.3-35.4 | Captured pair dance, five badges |
+| 35.4-37.7 | Face to face, her palm on his chest; back to back, down |
+| 37.7-40.4 | "속도만 올려" and the title |
 
-Signature routine: `shortcut8` / `shortcut4` in `choreo.js`, DOWN, UP, OPEN, SAME.
+## Pair dance source
+`songs/03-catalyst/motion/pair.{bomi,haeon}.json`: 768.95-771.5 s of "Bole Chudiyan Couple Dance Tutorial" by Dhruv Tiwari
+(https://www.youtube.com/watch?v=KPbihm8JyWY), marked Creative Commons Attribution on YouTube; **credit is required in the video description**.
+The licence covers the video; whether the steps themselves carry other rights was not checked. Played at 0.82x. Both clips passed the
+unchanged capture gate. The floor was calibrated on other moments of the same take (`--calibrate`, docs/MOTION_CAPTURE.md).
 
 ## Work on it
 ```bash

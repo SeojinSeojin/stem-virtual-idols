@@ -386,6 +386,32 @@ export const PRIMITIVES = {
     },
   },
 
+  // A lays the open right palm on their own heart. Alone: b is the same member. The palm rests on the front of the chest proxy.
+  ownHeart: {
+    contacts: (s) => [{ a: s.a, b: s.a, ra: ['hand', 'finger', 'forearm'], rb: ['torso'] }],
+    spot(A) {
+      const fw = axes(A).fwd, C = wp(A, 'chest').addScaledVector(axes(A).left, 0.055).addScaledVector(UP, 0.075), caps = (A.proxies || []).filter((p) => p.region === 'torso' || p.region === 'chest' || p.region === 'spine');
+      const front = caps.length ? Math.max(...caps.map((c) => c.a.clone().lerp(c.b, 0.5).sub(C).dot(fw) + c.r)) : 0.12; return C.addScaledVector(fw, Math.min(0.2, front));
+    },
+    apply(s, { idols, poses }, t) {
+      const { w } = phase(s, t); if (w <= 0) return; const A = idols[s.a], fw = axes(A).fwd, f = axes(A).left.multiplyScalar(0.9).addScaledVector(UP, 0.38).normalize();
+      placeHand(poses[s.a], A, 'R', this.spot(A).addScaledVector(fw, 0.014).addScaledVector(f, -handLens(A, 'R').palm), f, fw.clone().negate(), w, HS_.flat);
+      setPole(poses[s.a], A, 'R', DOWN.clone().addScaledVector(axes(A).left, -0.7), w);
+    },
+    metrics(s, { idols }, t) { return phase(s, t).ph !== 'hold' ? [] : [{ type: 'contactError', what: 'palm-on-heart', value: Math.max(0, handInfo(idols[s.a], 'R').center.distanceTo(this.spot(idols[s.a])) - 0.02), tol: 0.04 }]; },
+  },
+
+  // A's open palm rests on B's chest, fingers up; the two face each other at arm's length or closer.
+  palmOnChest: {
+    contacts: (s) => [{ a: s.a, b: s.b, ra: ['hand', 'finger', 'forearm'], rb: ['torso'] }],
+    apply(s, { idols, poses }, t) {
+      const { w } = phase(s, t); if (w <= 0) return; const A = idols[s.a], B = idols[s.b], sa = s.sideA || 'R', n = axes(B).fwd, f = UP.clone().addScaledVector(axes(B).left, sa === 'R' ? -0.25 : 0.25).normalize();
+      placeHand(poses[s.a], A, sa, PRIMITIVES.ownHeart.spot(B).addScaledVector(UP, s.dy ?? -0.02).addScaledVector(n, 0.016 - (s.press || 0)).addScaledVector(f, -handLens(A, sa).palm), f, n.clone().negate(), w, HS_.rest);
+      setPole(poses[s.a], A, sa, DOWN.clone().addScaledVector(axes(A).left, sa === 'R' ? -0.4 : 0.4), w);
+    },
+    metrics(s, { idols }, t) { return phase(s, t).ph !== 'hold' ? [] : [{ type: 'contactError', what: 'palm-on-chest', value: Math.max(0, handInfo(idols[s.a], s.sideA || 'R').center.distanceTo(PRIMITIVES.ownHeart.spot(idols[s.b]).addScaledVector(axes(idols[s.b]).fwd, -(s.press || 0))) - 0.04), tol: 0.04 }]; },
+  },
+
   // Close face-to-face: heads tilt to their own right (opposite in world) so the noses pass, a slight forward lean;
   // pair with eyeContact. The collision guard enforces facial clearance (nose/head proxies).
   faceToFace: {

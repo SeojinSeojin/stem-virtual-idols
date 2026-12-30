@@ -8,7 +8,8 @@
 source "$(dirname "$0")/_common.sh"
 cd "$ROOT"
 if [ "${1:-}" = "--if-missing" ]; then
-  miss=$("$PY" -c "import json,os;c=json.load(open('assets/cast.json'));print(sum(not os.path.exists(p) for m in c['members'].values() for p in m.get('outfits',{}).values()))")
+  # "basic" (motion capture T-shirt) comes from tools/idolforge/fit_basic.py: its absence must not rebuild every approved outfit
+  miss=$("$PY" -c "import json,os;c=json.load(open('assets/cast.json'));print(sum(not os.path.exists(p) for m in c['members'].values() for k,p in m.get('outfits',{}).items() if k!='basic'))")
   [ "$miss" = 0 ] && exit 0
   log "building $miss missing wardrobe outfit(s)"
 fi

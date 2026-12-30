@@ -212,3 +212,10 @@ On this machine the loaded NVIDIA kernel module (580.178.04) does not match the 
 - Phase 3, rest: really recovering hidden arms (second camera or a learned motion prior), held hands on real footage, a second and third group video.
 - Phase 4: moving cameras. Clips with cuts, pans or zooms currently fail the gate; a background without texture (sea, sky) cannot be checked, see `checked_frames_pct`.
 - Artifacts 1 and 3 are limits of the landmark model and the reason to try GVHMR or GEM-X next, after checking their licenses.
+
+## Group capture: two options added for SHORTCUT (2026-12-30)
+- `--outfit bomi=KEY,haeon=KEY`: solve each member on their own costume.
+- `--calibrate S:E[,S:E]`: a window in which nobody stands straight has no floor ("only N frames show somebody standing straight"). Name other
+  moments of the **same take** where they do; their frames are used for the floor only. The tool compares the background and refuses when
+  the camera moved (tutorials are often re-framed between sections). No gate limit is changed by either option.
+- Finding a window: hidden arms fail the gate. Read the `lowconf` spans, then cut the window between them.

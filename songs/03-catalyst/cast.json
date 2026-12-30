@@ -15,7 +15,7 @@
  },
  "wardrobe": {
   "default": {
-   "bomi": "v2_street_b",
+   "bomi": "v2_academy_b",
    "haeon": "v2_academy_b"
   },
   "changes": [
@@ -29,7 +29,7 @@
   ]
  },
  "recolor": {
-  "note": "Load-time colourway only; approved VRMs unchanged. BOMI cream + tangerine, HAEON cream + teal.",
+  "note": "Load-time colourway only; approved VRMs unchanged. BOMI is the scientist (white coat-like blazer, navy skirt); HAEON is the catalyst.",
   "haeon/v2_academy_b": [
    {
     "match": "^Look_N00_007_01_Accessory_Tie",
@@ -82,21 +82,25 @@
     "shade": 0.8
    }
   ],
-  "bomi/v2_street_b": [
+  "bomi/v2_academy_b": [
    {
-    "match": "^Look_N00_010_01_Onepiece_00_CLOTH_01",
-    "to": "#2f5668",
-    "shade": 0.8,
-    "flat": 0.45,
-    "outline": "#16303c",
-    "solid": true
+    "match": "^Look_N00_007_0[12]_Tops",
+    "to": "#fbfaff",
+    "shade": 0.86,
+    "gain": 1.15,
+    "flat": 0.35,
+    "front": 1
    },
    {
-    "match": "^Look_N00_010_01_Onepiece_00_CLOTH_0[23]",
-    "to": "#2f5668",
-    "shade": 0.8,
-    "flat": 0.45,
-    "outline": "#16303c"
+    "match": "^Look_N00_007_02_Accessory_Tie",
+    "to": "#e5738a",
+    "shade": 0.78,
+    "front": 4
+   },
+   {
+    "match": "^Look_N00_001_03_Bottoms",
+    "to": "#4a5f9c",
+    "shade": 0.75
    }
   ]
  }

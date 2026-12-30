@@ -611,3 +611,16 @@ Branch `production/catalyst-shortcut`; direction and commands: `docs/SHORTCUT_DI
 - Reviewed as frames and motion strips at preview size, not by normal-speed playback with sound. No 4K close-up check yet.
 - Open: walking feet of 00-reinforcementlearning-beyond-the-maze fail motion QA on this branch's merged engine (17 blockers in 300
   frames with the fixer off). Not caused by this song and not fixed here.
+
+## SHORTCUT (Catalyst) · second previews after the owner's notes (2026-12-30)
+
+Replaces the look described above. Direction: `docs/SHORTCUT_DIRECTION.md`. **Still no 4K render and no upload before approval.**
+
+- Sets rewritten (`props_catalyst.js`, new `scenery.js`): inside a flask of clear solution, a crystal ridge, five bubbles, the water surface.
+  Set materials have their own sun, shadows and water light; the performers' lighting is unchanged.
+- Roles: HAEON is the catalyst, BOMI the scientist (`v2_academy_b` recoloured white, goggles). Capsule, lever and buttons are gone from this song.
+- Engine, all opt-in: split screens (`shot.split`), moves `word`, `heart`, `leanIn`, arms `leadR`; contacts `ownHeart`, `palmOnChest`; clip key
+  `clipWrist`; recolour option `front`; `swev` types `flow`, `act`, `burst`.
+- Captured pair dance at 32.3-35.4 s (two clips, gate passed, limits unchanged). Credit is required; see the direction doc.
+- `build_wardrobe.sh --if-missing` ignores `basic` outfits: their absence used to rebuild every approved legacy outfit in place.
+- Reviewed as still frames at preview size only, not by normal-speed playback with sound. No 4K close-up check yet.
