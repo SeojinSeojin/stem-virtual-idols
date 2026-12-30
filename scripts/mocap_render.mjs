@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 // Render motion clips with the production character class (review quality, not a music-video render).
 //   node scripts/mocap_render.mjs --clips a.raw.json,a.json --out cmp.mp4 [--w 720 --h 1080] [--az 90] [--start 0 --end 5]
+//   node scripts/mocap_render.mjs --group g.json --views video,top --out g.mp4     several dancers on one floor
 //   ... --frames 1.0,1.5 --outdir dir      stills instead of video
+//   ... --group g.json --scan out.json      Q1 coverage scan: frames where the former underwear zone is visible, per view
 //   ... --joints out.json                  also export world joint positions per frame (parity test, ground truth)
 //   ... --choreo segs.json --character haeon   film authored choreography instead of a clip
 // Clips that did not pass validation are refused unless --review is given (diagnostic side-by-side renders).
@@ -25,6 +27,15 @@ const panels = [];
 if (args.choreo) {
   const m = cast[args.character || 'haeon'];
   panels.push({ vrm: '/' + m.vrm, female: m.gender === 'female', ...JSON.parse(fs.readFileSync(args.choreo)) });
+} else if (args.group) {
+  const g = JSON.parse(fs.readFileSync(args.group)), dir = path.dirname(args.group);
+  if (!g.qa?.passed && !args.review) { console.error(`${args.group}: validation failed (${(g.qa?.failed || []).join('; ')}). Not rendering; use --review for a diagnostic render.`); process.exit(3); }
+  const members = g.members.map((m) => ({ vrm: '/' + m.vrm, female: cast[m.character]?.gender === 'female', clip: rel(path.join(dir, m.clip)) }));
+  if (!args.fps) fps = g.fps;
+  end = end ?? g.duration;
+  // --views video,top,front,side: one panel per view
+  const V = { video: { view: g.view }, top: { el: 89.9 }, front: { el: 12 }, side: { el: 12, az: 90 }, back: { el: 5, az: 180 }, left: { el: 5, az: 270 }, high: { el: 35 } };
+  for (const v of String(args.views || 'video').split(',')) panels.push({ members, ...V[v] });
 } else for (const f of String(args.clips).split(',')) {
   const c = JSON.parse(fs.readFileSync(f));
   if (!c.qa?.passed && !args.review) { console.error(`${f}: validation failed (${(c.qa?.failed || []).join('; ')}). Not rendering; use --review for a diagnostic render.`); process.exit(3); }
@@ -51,12 +62,21 @@ try {
   page.on('console', (m) => { if (!/GPU stall|WebGL: INVALID/.test(m.text())) console.log('[page]', m.text()); });
   page.on('pageerror', (e) => { console.error('[pageerror]', e.message); code = 1; });
   await page.goto(`http://127.0.0.1:${server.address().port}/src/web/mocap.html`, { waitUntil: 'load' });
-  const info = await page.evaluate((c) => window.MOCAP.init(c), { w, h, panels, az: +(args.az || 0), dist: args.dist ? +args.dist : null, ws: args.out ? `ws://127.0.0.1:${wss.address().port}` : null });
+  const info = await page.evaluate((c) => window.MOCAP.init(c), { w, h, panels, debugShorts: !!args.scan, az: +(args.az || 0), dist: args.dist ? +args.dist : null, ws: args.out ? `ws://127.0.0.1:${wss.address().port}` : null });
   console.log('renderer:', JSON.stringify(info));
   if (/SwiftShader|llvmpipe|software/i.test(info.gpu)) console.warn('WARNING: software rendering in use!');
   const n0 = Math.round(start * fps), n1 = Math.round(end * fps), joints = [];
   const warm = async (n) => { for (let k = Math.max(0, n - Math.round(fps)); k < n; k++) await page.evaluate((t) => { window.MOCAP.frame(t, { warm: true }); }, k / fps); };
-  if (args.frames) {
+  if (args.scan) {
+    const rows = [];
+    await warm(n0);
+    for (let n = n0; n < n1; n++) {
+      const c = await page.evaluate((t) => { window.MOCAP.frame(t, { noSend: true }); return window.MOCAP.greenCount(); }, n / fps);
+      if (c.some((x) => x > 0)) rows.push([+(n / fps).toFixed(3), ...c]);
+    }
+    fs.writeFileSync(args.scan, JSON.stringify({ range: [start, end], size: [w, h], views: String(args.views || 'video').split(','), frames: n1 - n0, frames_with_shorts_visible: rows }));
+    console.log(`scan: ${n1 - n0} frames, ${rows.length} with visible pixels -> ${args.scan}`);
+  } else if (args.frames) {
     fs.mkdirSync(args.outdir, { recursive: true });
     for (const t of String(args.frames).split(',').map(Number)) {
       await warm(Math.round(t * fps));

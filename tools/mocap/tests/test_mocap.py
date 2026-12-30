@@ -4,7 +4,7 @@ from pathlib import Path
 import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from rig import Rig, ROOT
-from mathx import R, X, Y, Z, axis_rot, unit, smooth, seg_seg
+from mathx import R, X, Y, Z, axis_rot, unit, smooth, seg_seg, rotvec, tr
 import solve as S, repair as RP, validate as V, cli
 
 RIG = Rig(ROOT / 'assets/characters/yul/model.vrm')
@@ -317,6 +317,123 @@ class Maths(unittest.TestCase):
             t = np.arange(4 * fps) / fps
             y = np.sin(2 * np.pi * 1.0 * t)
             self.assertLess(np.abs(smooth(y, np.ones(len(t)), fps, 6) - y)[fps // 2:-fps // 2].max(), 0.02)
+
+
+class Group(unittest.TestCase):
+    """several people: known camera, known floor positions"""
+
+    def scene(self, paths, pitch=0.12, h=1.6, f=1100.0):
+        import group as G
+        cam = G.Floor(f, pitch, h, W, H)
+        loc, hips = motion(len(paths[0]))
+        out = []
+        for xz in paths:
+            hp = hips.copy()
+            hp[:, [0, 2]] = xz
+            d = landmarks(loc, hp)
+            P = (d['world'] * S.FLIP) + ((RIG.fk(loc, hp)[1][:, RIG.idx['leftUpperLeg']] + RIG.fk(loc, hp)[1][:, RIG.idx['rightUpperLeg']]) / 2)[:, None]
+            u, v = cam.project(P[..., 0], P[..., 1], 6.0 - P[..., 2])
+            d['img'] = np.stack([u, v, u * 0], -1)
+            out.append(d)
+        return G, cam, out
+
+    def paths(self, n=90):
+        s = np.linspace(0, 1, n)
+        s = s * s * (3 - 2 * s)
+        return [np.stack([-1.2 + 2.4 * s, 0.8 * np.sin(np.pi * s)], 1), np.stack([1.2 - 2.4 * s, -0.8 * np.sin(np.pi * s)], 1), np.stack([0 * s, -2.0 + 0 * s], 1)]
+
+    def test_floor_and_swapping_positions_are_recovered(self):
+        G, cam, D = self.scene(self.paths())
+        c, st, info = G.fit_floor(D, W, H, stature=float(RIG.rest[RIG.idx['leftUpperArm'], 1] - RIG.rest[RIG.idx['leftFoot'], 1]))
+        self.assertLess(abs(np.degrees(c.pitch - cam.pitch)), 3)
+        self.assertLess(abs(c.h - cam.h), 0.25)
+        for d, xz in zip(D, self.paths()):
+            Q, w = G.foot_places(d, cam, 1.0, (0.0, 6.0))
+            hips = RP.repair(d, RIG, FPS, W, H, cam.f, (Q, w))[1]
+            self.assertLess(np.median(np.linalg.norm(hips[:, [0, 2]] - xz, axis=1)), 0.12)
+
+    def test_overlapping_partners_are_separated(self):
+        import group as G
+        n = 60
+        G_, cam, D = self.scene([np.zeros((n, 2)) + [-0.09, 0], np.zeros((n, 2)) + [0.09, 0]])
+        pl = [G.foot_places(d, cam, 1.0, (0.0, 6.0)) for d in D]
+        rs, nudge, first = G.solve_all(D, ['assets/characters/yul/model.vrm'] * 2, FPS, W, H, cam.f, pl, log=lambda *a: None)
+        self.assertGreater(first, 0.05)
+        self.assertLess(G.partner_depth(rs[0][1], rs[1][1])[0].max(), 0.03)
+
+    def test_hidden_arm_turns_with_the_body(self):
+        """one full turn; the left arm is invented (wild) while it is behind the body"""
+        n = 90
+        loc, hips = motion(n)
+        a = 2 * np.pi * np.clip((np.arange(n) - 30) / 30, 0, 1)
+        loc = dict(loc, hips=axis_rot(np.array([0.0, 1.0, 0.0]), a) @ loc['hips'])
+        d = landmarks(loc, hips)
+        good = {k: v.copy() for k, v in d.items() if isinstance(v, np.ndarray)}
+        rng = np.random.default_rng(3)
+        for q in ('world', 'img'):
+            d[q] = d[q].copy()
+        d['vis'] = d['vis'].copy()
+        h = slice(38, 54)
+        d['world'][h, 13] = d['world'][h, 11] + rng.normal(0, 0.25, (16, 3)); d['world'][h, 15] = d['world'][h, 13] + rng.normal(0, 0.25, (16, 3))
+        d['vis'][h][:, [13, 15]] = 0.05
+        d['vis'][38:54, 13] = d['vis'][38:54, 15] = 0.05
+        Q = np.stack([np.stack([good['world'][:, 27 + i, 0], -good['world'][:, 27 + i, 2]], 1) for i in (0, 1)], 1)
+        out = RP.repair(d, RIG, FPS, W, H, 1100.0, (Q, np.ones((n, 2))))[0]
+        w = np.degrees(np.linalg.norm(rotvec(tr(out['leftUpperArm'][:-1]) @ out['leftUpperArm'][1:]), axis=1)) * FPS
+        self.assertLess(w.max(), 1500, 'the hidden arm jerks')
+
+    def test_held_hands_stay_together(self):
+        import group as G
+        n = 60
+        G_, cam, D = self.scene([np.zeros((n, 2)) + [-0.42, 0], np.zeros((n, 2)) + [0.42, 0]])
+        pl = [G.foot_places(d, cam, 1.0, (0.0, 6.0)) for d in D]
+        mid = (D[0]['img'][:, 15] + D[1]['img'][:, 16]) / 2                    # dancer 0's left hand meets dancer 1's right hand
+        for d, j in ((D[0], 15), (D[1], 16)):
+            d['img'][:, j] = mid
+        hold = G.hand_contacts(D, pl, FPS)
+        self.assertEqual([(h[1], h[3]) for h in hold], [('right', 'left')])
+        hold = [(*h[:4], h[4]) for h in hold]
+        free, _, _ = G.solve_all(D, ['assets/characters/yul/model.vrm'] * 2, FPS, W, H, cam.f, pl, log=lambda *a: None)
+        rs, _, _ = G.solve_all(D, ['assets/characters/yul/model.vrm'] * 2, FPS, W, H, cam.f, pl, log=lambda *a: None, hold=hold)
+        gap = lambda r: float(np.median(np.linalg.norm(r[1][1]['rightHand'][0][0] - r[0][1]['leftHand'][0][0], axis=1)))
+        self.assertLess(gap(rs), 0.25)
+        self.assertLess(gap(rs), gap(free))
+
+    def test_identities_survive_a_crossing(self):
+        import cv2, people as Q
+        n, cols = 60, [((40, 40, 220), (90, 60, 20)), ((60, 200, 60), (230, 230, 230)), ((230, 230, 230), (120, 40, 40))]
+        s = np.linspace(0, 1, n)
+        xs = [100 + 440 * s, 540 - 440 * s, 320 + 0 * s]
+        with tempfile.TemporaryDirectory() as t:
+            v = cv2.VideoWriter(t + '/a.mp4', cv2.VideoWriter_fourcc(*'mp4v'), 30, (640, 360))
+            boxes = []
+            for i in range(n):
+                im, b = np.full((360, 640, 3), 128, np.uint8), []
+                for k in (2, 1, 0):                  # dancer 0 is in front
+                    x, y0, h = int(xs[k][i]), (90, 70, 40)[k], (220, 200, 180)[k]
+                    cv2.rectangle(im, (x - 28, y0), (x + 28, y0 + h // 2), cols[k][0], -1)
+                    cv2.rectangle(im, (x - 28, y0 + h // 2), (x + 28, y0 + h), cols[k][1], -1)
+                    if not any(abs(xs[k][i] - xs[j][i]) < 25 for j in range(k)):      # hidden dancers are not detected
+                        b.append([x - 30, y0, x + 30, y0 + h, 0.9])
+                v.write(im)
+                boxes.append([b[j] for j in np.random.default_rng(i).permutation(len(b))])
+            v.release()
+            T, st, _ = Q.identify(t + '/a.mp4', boxes, 3, 30.0, 360, log=lambda *a: None)
+        cx = (T[:, :, 0] + T[:, :, 2]) / 2
+        for k in range(3):
+            ok = np.isfinite(cx[k])
+            e = [np.abs(cx[k][ok] - x[ok]).max() for x in xs]
+            self.assertLess(min(e), 5, 'one track jumped between dancers')
+            self.assertGreater(ok.mean(), 0.75)
+
+    def test_viewing_ray_turns_a_dancer_at_the_edge(self):
+        import group as G
+        loc, hips = motion(30)
+        d = landmarks(loc, hips)
+        d['img'][..., 0] += 1000 * np.tan(np.radians(20)) - (d['img'][:, 23:25, 0].mean() - W / 2)
+        P = G.face_the_camera_ray(d, 1000.0, W)['world'] * S.FLIP
+        x = unit(P[:, 23] - P[:, 24])
+        self.assertAlmostEqual(float(np.degrees(np.arctan2(x[15, 2], x[15, 0]))), 20, delta=1.5)      # turned towards the camera, i.e. to its own right
 
 
 @unittest.skipUnless((ROOT / 'src/web/node_modules/puppeteer').exists() and shutil.which('node'), 'needs src/web dependencies')

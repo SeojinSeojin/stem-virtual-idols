@@ -90,7 +90,8 @@ class Rig:
                 f = np.cross(hl, dl)
                 self.limb[s + k] = dict(d=dl, h=hl, d2=d2, a0=float(np.arctan2(d2 @ f, d2 @ dl)), la=self.len(s + lo), lb=self.len(s + en))
         # skirt or dress: the model has skirt chains on the hips or thighs (same test as src/web/src/skirtSeat.js)
-        self.skirt = any('skirt' in g.j['nodes'][c].get('name', '').lower() for b in ('hips', 'leftUpperLeg', 'rightUpperLeg') for c in g.j['nodes'][hb[b]].get('children', []))
+        worn = not any(m.get('name', '').startswith('Basic_') for m in g.j.get('materials', []))      # fit_basic.py: trousers, only the unused chains are left
+        self.skirt = worn and any('skirt' in g.j['nodes'][c].get('name', '').lower() for b in ('hips', 'leftUpperLeg', 'rightUpperLeg') for c in g.j['nodes'][hb[b]].get('children', []))
         self._capsules(g, hb, W, flip)
 
     def __contains__(self, b):
