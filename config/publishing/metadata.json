@@ -1711,5 +1711,82 @@
       "cache"
     ],
     "made_for_kids": false
+  },
+  "catalyst-mv": {
+    "title": "Catalyst Song: Activation Energy, Reaction Rate & Equilibrium | SHORTCUT (4K)",
+    "description": "BOMI is the scientist, HAEON is the catalyst. Learn what a catalyst changes, and the five things it never does:\n\n• Lowers the activation energy by opening a new reaction pathway\n• Speeds up the forward and reverse reactions by the same factor\n• Does not change ΔH, the equilibrium constant K, the equilibrium yield or ΔG\n• Is not consumed: the catalyst itself comes back unchanged\n\nDance motion credits\n• Couple dance: motion captured and adapted from \"Bole Chudiyan Couple Dance Tutorial\" by Dhruv Tiwari, https://www.youtube.com/watch?v=KPbihm8JyWY (12:49-12:51), licensed under Creative Commons Attribution (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). Timing, accents and expressions were changed.\n• Speed comparison dance: motion captured from a Mixkit stock video.",
+    "ko": {
+      "title": "촉매 노래: 활성화 에너지, 반응 속도, 화학 평형 한 곡 정리 | SHORTCUT (4K)",
+      "description": "보미는 과학자, 하온이는 촉매! 촉매가 바꾸는 것과 절대 바꾸지 않는 다섯 가지를 노래로 외워요.\n\n✔ 새로운 반응 경로를 열어 활성화 에너지를 낮춰요\n✔ 정반응과 역반응을 똑같은 비율로 빠르게 해요\n✔ ΔH, 평형 상수 K, 평형 수율, ΔG는 그대로예요\n✔ 촉매 자신도 소모되지 않고 그대로 남아요\n\n춤 동작 출처\n• 커플 댄스: Dhruv Tiwari, \"Bole Chudiyan Couple Dance Tutorial\" https://www.youtube.com/watch?v=KPbihm8JyWY (12:49-12:51), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). 모션 캡처 후 타이밍, 강세, 표정을 수정했습니다.\n• 속도 비교 댄스: Mixkit 스톡 영상을 모션 캡처\n\n출연: 보미(BOMI), 하온(HAEON)\n음악: STEM POP (Suno AI) | 3D 애니메이션: Three.js / VRM\n프로젝트: https://github.com/SeojinSeojin/stem-virtual-idols\n\n#촉매 #화학 #STEMPOP"
+    },
+    "hashtags": [
+      "#Catalyst",
+      "#Chemistry",
+      "#STEMPOP"
+    ],
+    "members": [
+      "BOMI",
+      "HAEON"
+    ],
+    "thumbnail": "촉매, 바뀌는 건\n속도뿐",
+    "accent": "#ffb3c7",
+    "keywords": [
+      "catalyst",
+      "activation energy",
+      "reaction rate",
+      "chemical equilibrium",
+      "equilibrium constant",
+      "chemistry song",
+      "chemistry",
+      "STEM POP",
+      "SHORTCUT",
+      "K-pop study song",
+      "촉매",
+      "활성화 에너지",
+      "반응 속도",
+      "화학 평형",
+      "화학",
+      "수능 화학"
+    ],
+    "made_for_kids": false
+  },
+  "catalyst-full": {
+    "title": "What Does a Catalyst Change? Only the Speed | Chemistry K-pop #Shorts",
+    "description": "The full vertical music video of SHORTCUT.\n\n• Lowers the activation energy by opening a new reaction pathway\n• Speeds up the forward and reverse reactions by the same factor\n• Does not change ΔH, the equilibrium constant K, the equilibrium yield or ΔG\n• Is not consumed: the catalyst itself comes back unchanged\n\nDance motion credits\n• Couple dance: motion captured and adapted from \"Bole Chudiyan Couple Dance Tutorial\" by Dhruv Tiwari, https://www.youtube.com/watch?v=KPbihm8JyWY (12:49-12:51), licensed under Creative Commons Attribution (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). Timing, accents and expressions were changed.\n• Speed comparison dance: motion captured from a Mixkit stock video.",
+    "ko": {
+      "title": "촉매가 바꾸는 건 속도뿐! 40초 화학 정리 | K-pop #Shorts",
+      "description": "SHORTCUT 세로 풀버전!\n\n✔ 새로운 반응 경로를 열어 활성화 에너지를 낮춰요\n✔ 정반응과 역반응을 똑같은 비율로 빠르게 해요\n✔ ΔH, 평형 상수 K, 평형 수율, ΔG는 그대로예요\n✔ 촉매 자신도 소모되지 않고 그대로 남아요\n\n춤 동작 출처\n• 커플 댄스: Dhruv Tiwari, \"Bole Chudiyan Couple Dance Tutorial\" https://www.youtube.com/watch?v=KPbihm8JyWY (12:49-12:51), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). 모션 캡처 후 타이밍, 강세, 표정을 수정했습니다.\n• 속도 비교 댄스: Mixkit 스톡 영상을 모션 캡처\n\n출연: 보미(BOMI), 하온(HAEON)\n음악: STEM POP (Suno AI) | 3D 애니메이션: Three.js / VRM\n프로젝트: https://github.com/SeojinSeojin/stem-virtual-idols\n\n#촉매 #화학 #STEMPOP #Shorts"
+    },
+    "hashtags": [
+      "#Catalyst",
+      "#Chemistry",
+      "#STEMPOP",
+      "#Shorts"
+    ],
+    "members": [
+      "BOMI",
+      "HAEON"
+    ],
+    "thumbnail": "촉매, 바뀌는 건\n속도뿐",
+    "accent": "#ffb3c7",
+    "keywords": [
+      "catalyst",
+      "activation energy",
+      "reaction rate",
+      "chemical equilibrium",
+      "equilibrium constant",
+      "chemistry song",
+      "chemistry",
+      "STEM POP",
+      "SHORTCUT",
+      "K-pop study song",
+      "촉매",
+      "활성화 에너지",
+      "반응 속도",
+      "화학 평형",
+      "화학",
+      "수능 화학"
+    ],
+    "made_for_kids": false
   }
 }

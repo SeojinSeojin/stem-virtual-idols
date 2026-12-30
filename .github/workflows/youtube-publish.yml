@@ -40,9 +40,9 @@ jobs:
   publish:
     if: >-
       github.event_name == 'workflow_dispatch' &&
-      github.ref == 'refs/heads/upload/let-me-go-20261229' &&
+      github.ref == 'refs/heads/upload/catalyst-20261230' &&
       (inputs.mode == 'check-auth' ||
-       ((inputs.mode == 'dry-run' || inputs.mode == 'publish-now' || inputs.mode == 'status') && startsWith(inputs.video_id, 'let-me-go-')))
+       ((inputs.mode == 'dry-run' || inputs.mode == 'publish-now' || inputs.mode == 'status') && startsWith(inputs.video_id, 'catalyst-')))
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:

@@ -1,0 +1,20 @@
+{
+ "note": "Word times corrected from the vocal stem (onsets and gaps). Line 1: the aligner started the line in a breath gap at 3.00-3.34 s. Lines 3 and 12: the last word is held longer than the aligner marked.",
+ "words": [
+  {
+   "line_id": 1,
+   "index": 0,
+   "start": 3.34
+  },
+  {
+   "line_id": 3,
+   "index": 4,
+   "end": 12.62
+  },
+  {
+   "line_id": 12,
+   "index": 4,
+   "end": 35.4
+  }
+ ]
+}

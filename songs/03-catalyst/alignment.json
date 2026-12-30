@@ -1,0 +1,625 @@
+{
+  "audio_used": "work/03-catalyst/demucs/htdemucs/audio/vocals.wav",
+  "model": "large-v3",
+  "method": "Transcript-guided lyric alignment with stable-ts (Whisper forced alignment).\n\nMethod (documented for the confidence values):\n  * The known lyrics are force-aligned to the Demucs-separated vocal stem with\n    stable_whisper `model.align(..., original_split=True)` so each lyric line\n    becomes one segment.\n  * Word confidence = Whisper's token probability for that word under forced\n    decoding (stable-ts `word.probability`).\n  * Line confidence = mean word probability of the line.\n  * A line is flagged `needs_review` if: confidence < 0.35, duration < 0.35 s\n    or > 9 s, words implausibly dense (> 9 syllable-ish chars/s for Korean-heavy\n    lines is not used; we use > 7 words/s), it overlaps the previous line, or it\n    starts before the previous line.\n  * A free transcription of the same stem is stored for side-by-side review.",
+  "lines": [
+    {
+      "line_id": 0,
+      "section": "hook",
+      "section_label": "Hook - starts immediately at 0 seconds, chant, duet, female crisp lead, male warm call and response, same rhythm every line",
+      "stanza": 1,
+      "original": "촉매는 낮춰, 활성화 에너지",
+      "start": 0.34,
+      "end": 2.88,
+      "confidence": 0.914,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "촉매는",
+          "start": 0.34,
+          "end": 0.78,
+          "probability": 0.728
+        },
+        {
+          "word": "낮춰,",
+          "start": 0.78,
+          "end": 1.42,
+          "probability": 0.959
+        },
+        {
+          "word": "활성화",
+          "start": 1.46,
+          "end": 1.98,
+          "probability": 0.989
+        },
+        {
+          "word": "에너지",
+          "start": 1.98,
+          "end": 2.88,
+          "probability": 0.982
+        }
+      ],
+      "aligned_start": 0.34,
+      "aligned_end": 2.88,
+      "display_end": 2.87
+    },
+    {
+      "line_id": 1,
+      "section": "hook",
+      "section_label": "Hook - starts immediately at 0 seconds, chant, duet, female crisp lead, male warm call and response, same rhythm every line",
+      "stanza": 1,
+      "original": "촉매는 올려, 반응 속도를",
+      "start": 2.92,
+      "end": 5.68,
+      "confidence": 0.956,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "촉매는",
+          "start": 2.92,
+          "end": 4.04,
+          "probability": 0.921
+        },
+        {
+          "word": "올려,",
+          "start": 4.04,
+          "end": 4.7,
+          "probability": 0.965
+        },
+        {
+          "word": "반응",
+          "start": 4.7,
+          "end": 5.06,
+          "probability": 0.997
+        },
+        {
+          "word": "속도를",
+          "start": 5.06,
+          "end": 5.68,
+          "probability": 0.942
+        }
+      ],
+      "aligned_start": 2.92,
+      "aligned_end": 5.68,
+      "display_end": 5.99
+    },
+    {
+      "line_id": 2,
+      "section": "hook",
+      "section_label": "Hook - starts immediately at 0 seconds, chant, duet, female crisp lead, male warm call and response, same rhythm every line",
+      "stanza": 1,
+      "original": "촉매는 열어, 새로운 경로",
+      "start": 6.04,
+      "end": 9.0,
+      "confidence": 0.913,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "촉매는",
+          "start": 6.04,
+          "end": 7.24,
+          "probability": 0.926
+        },
+        {
+          "word": "열어,",
+          "start": 7.24,
+          "end": 7.8,
+          "probability": 0.99
+        },
+        {
+          "word": "새로운",
+          "start": 7.86,
+          "end": 8.24,
+          "probability": 0.989
+        },
+        {
+          "word": "경로",
+          "start": 8.24,
+          "end": 9.0,
+          "probability": 0.749
+        }
+      ],
+      "aligned_start": 6.04,
+      "aligned_end": 9.0,
+      "display_end": 9.07
+    },
+    {
+      "line_id": 3,
+      "section": "hook",
+      "section_label": "Hook - starts immediately at 0 seconds, chant, duet, female crisp lead, male warm call and response, same rhythm every line",
+      "stanza": 1,
+      "original": "촉매는 안 바꿔, 평형은 그대로",
+      "start": 9.12,
+      "end": 12.16,
+      "confidence": 0.976,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "촉매는",
+          "start": 9.12,
+          "end": 9.74,
+          "probability": 0.982
+        },
+        {
+          "word": "안",
+          "start": 9.74,
+          "end": 10.04,
+          "probability": 0.972
+        },
+        {
+          "word": "바꿔,",
+          "start": 10.04,
+          "end": 10.94,
+          "probability": 0.981
+        },
+        {
+          "word": "평형은",
+          "start": 10.94,
+          "end": 11.78,
+          "probability": 0.947
+        },
+        {
+          "word": "그대로",
+          "start": 11.78,
+          "end": 12.16,
+          "probability": 0.996
+        }
+      ],
+      "aligned_start": 9.12,
+      "aligned_end": 12.16,
+      "display_end": 12.75
+    },
+    {
+      "line_id": 4,
+      "section": "verse_1",
+      "section_label": "Verse 1 - female, fresh and airy, fast, clear articulation",
+      "stanza": 3,
+      "original": "정반응 역반응 똑같이 빨라져",
+      "start": 12.8,
+      "end": 16.46,
+      "confidence": 0.724,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "정반응",
+          "start": 12.8,
+          "end": 14.4,
+          "probability": 0.355
+        },
+        {
+          "word": "역반응",
+          "start": 14.4,
+          "end": 15.04,
+          "probability": 0.669
+        },
+        {
+          "word": "똑같이",
+          "start": 15.04,
+          "end": 15.52,
+          "probability": 0.942
+        },
+        {
+          "word": "빨라져",
+          "start": 15.52,
+          "end": 16.46,
+          "probability": 0.93
+        }
+      ],
+      "aligned_start": 12.8,
+      "aligned_end": 16.46,
+      "display_end": 16.57
+    },
+    {
+      "line_id": 5,
+      "section": "verse_1",
+      "section_label": "Verse 1 - female, fresh and airy, fast, clear articulation",
+      "stanza": 3,
+      "original": "바뀌는 건 오직 속도뿐",
+      "start": 16.62,
+      "end": 19.1,
+      "confidence": 0.937,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "바뀌는",
+          "start": 16.62,
+          "end": 17.66,
+          "probability": 0.957
+        },
+        {
+          "word": "건",
+          "start": 17.66,
+          "end": 17.94,
+          "probability": 0.931
+        },
+        {
+          "word": "오직",
+          "start": 17.94,
+          "end": 18.34,
+          "probability": 0.994
+        },
+        {
+          "word": "속도뿐",
+          "start": 18.34,
+          "end": 19.1,
+          "probability": 0.865
+        }
+      ],
+      "aligned_start": 16.62,
+      "aligned_end": 19.1,
+      "display_end": 19.07
+    },
+    {
+      "line_id": 6,
+      "section": "verse_2",
+      "section_label": "Verse 2 - male, warm and earthy, fast counting, clear articulation",
+      "stanza": 5,
+      "original": "하나, 델타 H 그대로",
+      "start": 19.12,
+      "end": 20.46,
+      "confidence": 0.483,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "하나,",
+          "start": 19.12,
+          "end": 19.3,
+          "probability": 0.756
+        },
+        {
+          "word": "델타",
+          "start": 19.42,
+          "end": 19.88,
+          "probability": 0.529
+        },
+        {
+          "word": "H",
+          "start": 19.88,
+          "end": 20.12,
+          "probability": 0.108
+        },
+        {
+          "word": "그대로",
+          "start": 20.12,
+          "end": 20.46,
+          "probability": 0.54
+        }
+      ],
+      "aligned_start": 19.12,
+      "aligned_end": 20.46,
+      "display_end": 20.73
+    },
+    {
+      "line_id": 7,
+      "section": "verse_2",
+      "section_label": "Verse 2 - male, warm and earthy, fast counting, clear articulation",
+      "stanza": 5,
+      "original": "둘, 평형 상수 K 그대로",
+      "start": 20.78,
+      "end": 22.22,
+      "confidence": 0.196,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": true,
+      "review_reasons": [
+        "low_confidence"
+      ],
+      "words": [
+        {
+          "word": "둘,",
+          "start": 20.78,
+          "end": 21.06,
+          "probability": 0.762
+        },
+        {
+          "word": "평형",
+          "start": 21.14,
+          "end": 21.46,
+          "probability": 0.104
+        },
+        {
+          "word": "상수",
+          "start": 21.46,
+          "end": 21.66,
+          "probability": 0.075
+        },
+        {
+          "word": "K",
+          "start": 21.66,
+          "end": 21.88,
+          "probability": 0.0
+        },
+        {
+          "word": "그대로",
+          "start": 21.88,
+          "end": 22.22,
+          "probability": 0.039
+        }
+      ],
+      "aligned_start": 20.78,
+      "aligned_end": 22.22,
+      "display_end": 22.35
+    },
+    {
+      "line_id": 8,
+      "section": "verse_2",
+      "section_label": "Verse 2 - male, warm and earthy, fast counting, clear articulation",
+      "stanza": 5,
+      "original": "셋, 평형 수율 그대로",
+      "start": 22.4,
+      "end": 23.96,
+      "confidence": 0.48,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "셋,",
+          "start": 22.4,
+          "end": 22.76,
+          "probability": 0.002
+        },
+        {
+          "word": "평형",
+          "start": 22.98,
+          "end": 23.28,
+          "probability": 0.647
+        },
+        {
+          "word": "수율",
+          "start": 23.28,
+          "end": 23.6,
+          "probability": 0.836
+        },
+        {
+          "word": "그대로",
+          "start": 23.6,
+          "end": 23.96,
+          "probability": 0.435
+        }
+      ],
+      "aligned_start": 22.4,
+      "aligned_end": 23.96,
+      "display_end": 23.99
+    },
+    {
+      "line_id": 9,
+      "section": "verse_2",
+      "section_label": "Verse 2 - male, warm and earthy, fast counting, clear articulation",
+      "stanza": 5,
+      "original": "넷, 델타 G 그대로",
+      "start": 24.04,
+      "end": 25.56,
+      "confidence": 0.147,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": true,
+      "review_reasons": [
+        "low_confidence"
+      ],
+      "words": [
+        {
+          "word": "넷,",
+          "start": 24.04,
+          "end": 24.4,
+          "probability": 0.041
+        },
+        {
+          "word": "델타",
+          "start": 24.4,
+          "end": 24.8,
+          "probability": 0.023
+        },
+        {
+          "word": "G",
+          "start": 24.86,
+          "end": 24.96,
+          "probability": 0.0
+        },
+        {
+          "word": "그대로",
+          "start": 24.96,
+          "end": 25.56,
+          "probability": 0.524
+        }
+      ],
+      "aligned_start": 24.04,
+      "aligned_end": 25.56,
+      "display_end": 25.63
+    },
+    {
+      "line_id": 10,
+      "section": "verse_2",
+      "section_label": "Verse 2 - male, warm and earthy, fast counting, clear articulation",
+      "stanza": 5,
+      "original": "다섯, 촉매 자신도 그대로",
+      "start": 25.68,
+      "end": 29.32,
+      "confidence": 0.477,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "다섯,",
+          "start": 25.68,
+          "end": 26.06,
+          "probability": 0.026
+        },
+        {
+          "word": "촉매",
+          "start": 26.2,
+          "end": 26.7,
+          "probability": 0.478
+        },
+        {
+          "word": "자신도",
+          "start": 26.7,
+          "end": 28.26,
+          "probability": 0.485
+        },
+        {
+          "word": "그대로",
+          "start": 28.26,
+          "end": 29.32,
+          "probability": 0.919
+        }
+      ],
+      "aligned_start": 25.68,
+      "aligned_end": 29.32,
+      "display_end": 29.75
+    },
+    {
+      "line_id": 11,
+      "section": "final_hook",
+      "section_label": "Final Hook - key change up, wide harmonies, duet, full energy",
+      "stanza": 7,
+      "original": "낮추고, 올리고, 열어 주는 촉매",
+      "start": 29.8,
+      "end": 32.42,
+      "confidence": 0.89,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "낮추고,",
+          "start": 29.8,
+          "end": 30.6,
+          "probability": 0.936
+        },
+        {
+          "word": "올리고,",
+          "start": 30.66,
+          "end": 30.96,
+          "probability": 0.989
+        },
+        {
+          "word": "열어",
+          "start": 31.0,
+          "end": 31.34,
+          "probability": 0.549
+        },
+        {
+          "word": "주는",
+          "start": 31.34,
+          "end": 31.64,
+          "probability": 0.986
+        },
+        {
+          "word": "촉매",
+          "start": 31.64,
+          "end": 32.42,
+          "probability": 0.992
+        }
+      ],
+      "aligned_start": 29.8,
+      "aligned_end": 32.42,
+      "display_end": 32.53
+    },
+    {
+      "line_id": 12,
+      "section": "final_hook",
+      "section_label": "Final Hook - key change up, wide harmonies, duet, full energy",
+      "stanza": 7,
+      "original": "바뀌는 건 속도뿐, 나머진 그대로",
+      "start": 32.58,
+      "end": 34.98,
+      "confidence": 0.872,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "바뀌는",
+          "start": 32.58,
+          "end": 33.24,
+          "probability": 0.894
+        },
+        {
+          "word": "건",
+          "start": 33.24,
+          "end": 33.38,
+          "probability": 0.935
+        },
+        {
+          "word": "속도뿐,",
+          "start": 33.38,
+          "end": 34.02,
+          "probability": 0.709
+        },
+        {
+          "word": "나머진",
+          "start": 34.02,
+          "end": 34.6,
+          "probability": 0.829
+        },
+        {
+          "word": "그대로",
+          "start": 34.6,
+          "end": 34.98,
+          "probability": 0.992
+        }
+      ],
+      "aligned_start": 32.58,
+      "aligned_end": 34.98,
+      "display_end": 35.58
+    },
+    {
+      "line_id": 13,
+      "section": "final_hook",
+      "section_label": "Final Hook - key change up, wide harmonies, duet, full energy",
+      "stanza": 7,
+      "original": "촉매는 낮춰, 속도만 올려",
+      "start": 35.68,
+      "end": 39.7,
+      "confidence": 0.992,
+      "confidence_method": "mean whisper forced-alignment word probability (stable-ts)",
+      "needs_review": false,
+      "review_reasons": [],
+      "words": [
+        {
+          "word": "촉매는",
+          "start": 35.68,
+          "end": 36.56,
+          "probability": 0.983
+        },
+        {
+          "word": "낮춰,",
+          "start": 36.56,
+          "end": 37.3,
+          "probability": 0.993
+        },
+        {
+          "word": "속도만",
+          "start": 37.36,
+          "end": 39.02,
+          "probability": 0.994
+        },
+        {
+          "word": "올려",
+          "start": 39.02,
+          "end": 39.7,
+          "probability": 0.998
+        }
+      ],
+      "aligned_start": 35.68,
+      "aligned_end": 39.7,
+      "display_end": 40.3
+    }
+  ],
+  "unlisted_vocals": [],
+  "qc": "Cross-check alignment.json against measured vocal activity (beats.json).\n\n* If a line starts inside a no-vocal region, snap its start to the first vocal frame\n  within the line and flag `start_snapped_to_vocal_onset`.\n* Report vocal regions (>= 1.5 s) not covered by any lyric line as `unlisted_vocals`\n  (ad-libs / repetitions Suno sang that are not in lyrics.txt).\n* Lines with end-of-line gaps are extended up to 0.6 s (bounded by the next line) for\n  subtitle display; raw alignment values are kept as `aligned_start/aligned_end`."
+}

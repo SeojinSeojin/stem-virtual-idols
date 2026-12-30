@@ -1756,6 +1756,72 @@
           "sha256": "84d3a9ad77ecc32c6dd36c2397ff9273598c707b37eaa5c82187cecfdaab63f9"
         }
       }
+    },
+    {
+      "id": "catalyst-mv",
+      "song": "03-catalyst",
+      "kind": "mv",
+      "version": 1,
+      "release": "catalyst-v1-20261230",
+      "asset": "mv.mp4",
+      "sha256": "d0b2983984895f32d908c576c00e67b3f2b2be20c89dd1cf157a8e1d72de7206",
+      "resolution": [
+        3840,
+        2160
+      ],
+      "caption_sha256": "18ef02e1767460089ee70655b8e8d7ceccc4b2e5d59ba67b276594cef413d26e",
+      "frames": [
+        [
+          35.6,
+          "left",
+          4
+        ],
+        [
+          34.2,
+          "left",
+          2
+        ],
+        [
+          27.3,
+          "left",
+          2
+        ]
+      ]
+    },
+    {
+      "id": "catalyst-full",
+      "song": "03-catalyst",
+      "kind": "short",
+      "version": 1,
+      "release": "catalyst-v1-20261230",
+      "asset": "full_portrait.mp4",
+      "sha256": "1c64e078d679c7e9d38f650f1db96295d032432976ad8fa84f6eb25c4de27423",
+      "resolution": [
+        2160,
+        3840
+      ],
+      "caption_sha256": "18ef02e1767460089ee70655b8e8d7ceccc4b2e5d59ba67b276594cef413d26e",
+      "frames": [
+        [
+          35.6,
+          "left",
+          4
+        ],
+        [
+          34.2,
+          "left",
+          2
+        ],
+        [
+          27.3,
+          "left",
+          2
+        ]
+      ],
+      "window": [
+        0,
+        40.366667
+      ]
     }
   ],
   "launch_slots": {
