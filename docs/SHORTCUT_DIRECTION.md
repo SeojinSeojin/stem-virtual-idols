@@ -1,7 +1,7 @@
 # SHORTCUT (Catalyst): direction
 
 Song `03-catalyst`, BOMI and HAEON only. Source: owner brief, December 2026, and the owner's revision notes of 2026-12-29 (they win).
-Status: **second previews ready, waiting for owner approval. No 4K render before that.**
+Status: **approved for 4K and YouTube by the owner on 2026-12-30.**
 
 ## Rules for this song (owner, 2026-12-29)
 - **HAEON is the catalyst, BOMI is the scientist.** Role titles in the opening split screen, name tags later. She wears a white blazer, no

@@ -614,7 +614,7 @@ Branch `production/catalyst-shortcut`; direction and commands: `docs/SHORTCUT_DI
 
 ## SHORTCUT (Catalyst) · second previews after the owner's notes (2026-12-30)
 
-Replaces the look described above. Direction: `docs/SHORTCUT_DIRECTION.md`. **Still no 4K render and no upload before approval.**
+Replaces the look described above. Direction: `docs/SHORTCUT_DIRECTION.md`. The owner approved 4K and YouTube on 2026-12-30 (see the end of this section).
 
 - Sets rewritten (`props_catalyst.js`, new `scenery.js`): inside a flask of clear solution, a crystal ridge, five bubbles, the water surface.
   Set materials have their own sun, shadows and water light; the performers' lighting is unchanged.
@@ -628,3 +628,8 @@ Replaces the look described above. Direction: `docs/SHORTCUT_DIRECTION.md`. **St
   attitude for the pair dance (`clipHits`, `clipStyle`, `clipSplay`), palm on the chest. Motion QA PASS (0 blocking), coverage 0 frames.
 - Open: `check_determinism.sh` reaches 61.5 dB (limit 65) when a chunk starts inside the pair dance (33.4 s): about 5 to 66 edge pixels at 640x360.
   Keep chunk seams out of 32.3-35.4 s (`CHUNK` 14 and 20 both do).
+- 4K masters (2026-12-30): private release `catalyst-v1-20261230`, `mv.mp4` and `full_portrait.mp4`, 1,211 frames each.
+  The first landscape master had a black rectangle in one frame (21.13 s): the rim light in `scenery.js` took `pow` of a value just below 0,
+  and bloom spread the NaN pixel. Fixed; only 14-28 s was rendered again, the rest and the vertical master come from build 38c277d.
+  Contact sheets missed it. `scripts/check_master.sh MASTER PREVIEW` compares every frame and finds it; run it on every master.
+- Known: at 4K, small bits of the tie band show at HAEON's shirt collar. `front` on the shirt hides them but also covers the tie, so it was not used.

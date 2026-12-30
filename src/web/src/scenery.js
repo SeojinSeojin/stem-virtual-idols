@@ -31,7 +31,7 @@ export function sceneryKit(W, E) {
         .replace('#include <shadowmap_pars_fragment>', '#include <shadowmap_pars_fragment>\n#include <shadowmask_pars_fragment>')
         .replace('#include <opaque_fragment>', `{ vec3 n = normalize(vWN) * (gl_FrontFacing ? 1.0 : -1.0); float k = smoothstep(${(-wrap).toFixed(2)}, 0.8, dot(n, sunD)) * getShadowMask();
           outgoingLight *= mix(shC, sunC, k); if (cA > 0.0) { vec2 p = vWP.xz - sunD.xz / sunD.y * vWP.y; float c = cst(p * 0.55, cT) + 0.6 * cst(p * 0.31 + 7.0, cT * 0.8); outgoingLight += vec3(0.95, 1.0, 1.0) * c * cA * k; }
-          ${rim ? `float fr = pow(1.0 - abs(dot(n, normalize(cameraPosition - vWP))), 2.5); outgoingLight = mix(outgoingLight, vec3(1.0, 0.98, 1.0), fr * ${rim.toFixed(2)});` : ''}
+          ${rim ? `float fr = pow(max(0.0, 1.0 - abs(dot(n, normalize(cameraPosition - vWP)))), 2.5); outgoingLight = mix(outgoingLight, vec3(1.0, 0.98, 1.0), fr * ${rim.toFixed(2)});` : ''}
           ${far ? `float dd = length(vWP.xz - vec2(${(typeof far === 'object' ? far[1] : 0).toFixed(2)}, 0.0)); outgoingLight = mix(outgoingLight, hz, smoothstep(${((far[0] || far) * 0.25).toFixed(2)}, ${(far[0] || far).toFixed(2)}, dd));` : ''} }\n#include <opaque_fragment>`);
     };
     m.customProgramCacheKey = () => `scn|${wrap}|${far}|${rim}`; return m;
