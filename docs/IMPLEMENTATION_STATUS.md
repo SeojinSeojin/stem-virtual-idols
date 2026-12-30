@@ -633,3 +633,13 @@ Replaces the look described above. Direction: `docs/SHORTCUT_DIRECTION.md`. The 
   and bloom spread the NaN pixel. Fixed; only 14-28 s was rendered again, the rest and the vertical master come from build 38c277d.
   Contact sheets missed it. `scripts/check_master.sh MASTER PREVIEW` compares every frame and finds it; run it on every master.
 - Known: at 4K, small bits of the tie band show at HAEON's shirt collar. `front` on the shirt hides them but also covers the tie, so it was not used.
+
+### SHORTCUT on YouTube (2026-12-30, branch `upload/catalyst-20261230`)
+
+Published with `publish-now`; the publisher confirmed public visibility, thumbnails and both caption tracks. Playback not reviewed.
+The descriptions carry the CC BY credit for the pair dance.
+
+| Video ID | Format | Link |
+|---|---|---|
+| `catalyst-mv` | landscape 4K | https://youtu.be/F3P7Q1XPvLQ |
+| `catalyst-full` | vertical 4K | https://youtu.be/DO3NCuwNNDQ |
