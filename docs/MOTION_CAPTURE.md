@@ -50,6 +50,7 @@ Check hands, shoulders, knees from the side, feet on the floor, and every time l
 **5. Using a clip in a music video.** Put the solved clip in `songs/<song>/motion/<name>.json` and name it on the cue:
 
 - `clip`: file name without `.json`; `clipStart`: seconds into the clip; `clipRate`: playback speed (fit the dance's pulse to the song's beat); `clipOpen`: optional `[[t0, t1, degrees]]` in song time, lifts both arms away from the body where hands brush the thighs.
+- `clipHits`: optional `[[song time, clip time], ...]` instead of `clipRate`: each captured pose lands on its beat, hangs, then snaps on. `clipStyle` adds body accents on those hits (`src/web/src/motion/clipstyle.js`; example: the pair dance in `src/storyboard/catalyst.py`).
 - The clip's first hip position is placed on the cue's `at`, turned by its `yaw`. Face, gaze and singing mouth still come from the cue.
 - `main.js` refuses to start if the clip did not pass the gate, was solved for another VRM or outfit, or is shorter than the cue. Solve one clip per performer and outfit.
 - `scripts/motion_qa.mjs` checks the played frames together with the partner; the cue still has to pass it.

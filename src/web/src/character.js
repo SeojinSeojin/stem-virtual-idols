@@ -120,7 +120,7 @@ export async function loadIdol(url, cfg) {
   vrm.scene.traverse((o) => {
     if (o.isMesh) { o.frustumCulled = false; o.castShadow = true; o.receiveShadow = true; }
   });
-  const sh = cfg.female !== false ? addSafetyShorts(vrm, undefined, undefined, !!cfg.debugShorts) : null;
+  const sh = cfg.female !== false ? addSafetyShorts(vrm, cfg.shorts?.[0], cfg.shorts?.[1], !!cfg.debugShorts) : null;
   const idol = new Idol(vrm, cfg);
   idol.shorts = sh;
   return idol;

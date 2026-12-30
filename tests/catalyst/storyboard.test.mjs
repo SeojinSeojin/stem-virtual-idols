@@ -21,9 +21,9 @@ test('the picture speeds up by the model factor, on the word', async () => {
   const S2 = shotAt(5).split; assert.deepEqual(S2.map((p) => [p.who[0], p.flow.gain]), [['bomi', 1], ['haeon', MODEL.gain]]); assert.equal(S2[0].flow.at, S2[1].flow.at);
 });
 test('captured dance clips passed the gate, belong to the costume on stage and carry their source', () => {
-  const cast = JSON.parse(fs.readFileSync(new URL('../../assets/cast.json', import.meta.url))).members, wear = J('cast.json').wardrobe.changes[0].outfit; let n = 0;
-  for (const [w, L] of Object.entries(sb.choreo)) for (const s of L.filter((q) => q.clip)) { const c = JSON.parse(fs.readFileSync(new URL(`../../${s.clip}`, import.meta.url))); assert.ok(c.qa.passed && !c.qa.failed.length); assert.equal(c.vrm, cast[w].outfits[wear[w]]); assert.ok(/CC BY/.test(c.source.license) && c.source.url && c.source.author); assert.ok(s.clipStart + (s.t1 - s.t0) * s.clipRate <= c.duration); n++; }
-  assert.equal(n, 2);
+  const cast = JSON.parse(fs.readFileSync(new URL('../../assets/cast.json', import.meta.url))).members, W = J('cast.json').wardrobe; let n = 0;
+  for (const [w, L] of Object.entries(sb.choreo)) for (const s of L.filter((q) => q.clip)) { const c = JSON.parse(fs.readFileSync(new URL(`../../${s.clip}`, import.meta.url))); assert.ok(c.qa.passed && !c.qa.failed.length); assert.equal(c.vrm, cast[w].outfits[(s.t0 >= W.changes[0].t ? W.changes[0].outfit : W.default)[w]]); assert.ok(/CC BY|Mixkit Stock Video Free License/.test(c.source.license) && c.source.url && c.source.author); assert.ok((s.clipHits ? s.clipHits.at(-1)[1] : s.clipStart + (s.t1 - s.t0) * s.clipRate) <= c.duration); n++; }
+  assert.equal(n, 4);
 });
 test('a wrong giver is refused', () => assert.throws(() => ownerAt({ id: 'x', owner: 'bomi:R' }, [{ kind: 'handoff', prop: 'x', giver: 'haeon:R', taker: 'bomi:L', tr: 1 }], 2)));
 test('contacts stay inside one shot of both edits', () => { for (const c of sb.contacts) for (const t of [c.tm, c.tr]) assert.ok(t >= c.from && t < c.until && c.kind); });
@@ -47,3 +47,12 @@ test('panels: camera locked on one shot, long enough, one at a time, clear of th
 });
 test('no scientific number is typed into the storyboard', () => assert.doesNotMatch(JSON.stringify([sb.panels, sb.catTags, sb.swev]), /60%|40%|1\.5\b.*K|kJ/));
 test('costumes change on a cut', () => { for (const c of J('cast.json').wardrobe.changes) assert.ok(sb.shots.some((s) => Math.abs(s.t0 - c.t) < 0.02), `${c.t}`); });
+
+test('the race: both dance the same capture, the catalyst GAIN times as fast', () => {
+  const seg = (w) => sb.choreo[w].find((s) => s.clip && s.clip.includes('/race.'));
+  const b = seg('bomi'), h = seg('haeon'); assert.equal(b.t0, h.t0); assert.equal(b.t1, h.t1); assert.equal(b.clipStart, h.clipStart);
+  assert.ok(Math.abs(h.clipRate / b.clipRate - sb.race.length * 4) < 0.02);
+});
+test('owner: no goggles, and no name tags right after the opening titles', () => {
+  assert.equal(sb.goggles, undefined); assert.ok(!sb.roles.some((o) => !o.big && o.t0 < 6));
+});

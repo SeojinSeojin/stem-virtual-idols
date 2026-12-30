@@ -618,9 +618,13 @@ Replaces the look described above. Direction: `docs/SHORTCUT_DIRECTION.md`. **St
 
 - Sets rewritten (`props_catalyst.js`, new `scenery.js`): inside a flask of clear solution, a crystal ridge, five bubbles, the water surface.
   Set materials have their own sun, shadows and water light; the performers' lighting is unchanged.
-- Roles: HAEON is the catalyst, BOMI the scientist (`v2_academy_b` recoloured white, goggles). Capsule, lever and buttons are gone from this song.
+- Roles: HAEON is the catalyst, BOMI the scientist (`v2_academy_b` recoloured white; goggles removed at the owner's request). Capsule, lever and buttons are gone from this song.
 - Engine, all opt-in: split screens (`shot.split`), moves `word`, `heart`, `leanIn`, arms `leadR`; contacts `ownHeart`, `palmOnChest`; clip key
   `clipWrist`; recolour option `front`; `swev` types `flow`, `act`, `burst`.
 - Captured pair dance at 32.3-35.4 s (two clips, gate passed, limits unchanged). Credit is required; see the direction doc.
 - `build_wardrobe.sh --if-missing` ignores `basic` outfits: their absence used to rebuild every approved legacy outfit in place.
 - Reviewed as still frames at preview size only, not by normal-speed playback with sound. No 4K close-up check yet.
+- Third previews (owner notes of 2026-12-30, see the direction doc): no goggles or opening name tags, the 4x race dance (`race.*.json`), hits and
+  attitude for the pair dance (`clipHits`, `clipStyle`, `clipSplay`), palm on the chest. Motion QA PASS (0 blocking), coverage 0 frames.
+- Open: `check_determinism.sh` reaches 61.5 dB (limit 65) when a chunk starts inside the pair dance (33.4 s): about 5 to 66 edge pixels at 640x360.
+  Keep chunk seams out of 32.3-35.4 s (`CHUNK` 14 and 20 both do).

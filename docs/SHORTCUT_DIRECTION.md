@@ -4,8 +4,8 @@ Song `03-catalyst`, BOMI and HAEON only. Source: owner brief, December 2026, and
 Status: **second previews ready, waiting for owner approval. No 4K render before that.**
 
 ## Rules for this song (owner, 2026-12-29)
-- **HAEON is the catalyst, BOMI is the scientist.** Role titles in the opening split screen, name tags later. She wears a white blazer and
-  goggles; he glitters, more when he acts (`act` events). No capsule or other prop stands in for him.
+- **HAEON is the catalyst, BOMI is the scientist.** Role titles in the opening split screen, name tags later. She wears a white blazer, no
+  goggles (owner, 2026-12-30); he glitters, more when he acts (`act` events). No capsule or other prop stands in for him.
 - **They are inside a flask of clear solution** and come up onto its surface for the final chorus. Clean and pretty, never creepy.
 - Sets are pearl, pale sky blue, lavender and faint pink. No orange, yellow or teal sets; no tubes, arches, rails, tunnels or machines.
 - On "낮춰" they go down and stay down; the hands do not come up again (`word` move, `step: "down"`).
@@ -57,3 +57,14 @@ scripts/review_clips.sh 03-catalyst "A_signature_hook 0 9.5" "B_reaction_science
 
 After approval: `scripts/render_full.sh 03-catalyst 3840 2160 full` and `2160 3840 full_portrait`, then Shorts A (opening hook) and
 B (five things), captions, three thumbnails, manifest and report. Publishing needs a separate owner approval.
+
+## Owner notes of 2026-12-30 (they win over the text above)
+- No goggles. No speech-bubble name tags right after the opening titles (the tags at 6 s and 31 s stay).
+- "올려" split screen: both dance the **same captured dance**; he dances it `GAIN` (4) times as fast as she does, like the reaction.
+  Source: Mixkit, https://mixkit.co/free-stock-video/boy-dancing-an-animated-choreography-at-night-51310/ , 5.25-8.35 s, Mixkit Stock Video
+  Free License (no credit needed; rights in the steps themselves not checked). Clips: `motion/race.{bomi,haeon}.json`, gate passed, limits unchanged.
+- The pair dance needs attitude: `clipHits` lands the captured poses on our beats and `clipStyle` adds chest hits, a dip, shoulders and glances
+  (`src/web/src/motion/clipstyle.js`). The feet stay where the capture put them. Closer, lower camera; cuts on the hits.
+- Her palm really rests on his chest in the last "낮춰" (`palmOnChest`, `press` follows his lean).
+- Safety shorts take the colour of the skirt lining (`shortsColor`). The coverage scan counts only the underwear zone, not the legs of the
+  shorts, so look at the hem in fast skirt moves too.

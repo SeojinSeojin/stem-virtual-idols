@@ -47,7 +47,8 @@
     "match": "^Look_N00_007_01_Tops_01_CLOTH",
     "to": "#3aa99b",
     "shade": 0.72,
-    "outline": "#1b5f58"
+    "outline": "#1b5f58",
+    "front": 4
    },
    {
     "match": "^Look_N00_007_01_Accessory_Tie",

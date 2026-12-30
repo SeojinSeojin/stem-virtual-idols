@@ -1,4 +1,5 @@
 import { MotionClip } from './motionclip.js';
+import { hitTime, styleClip } from './motion/clipstyle.js';
 import { hideCoveredSkin, insetSkin, LEGS } from './coveredSkin.js';
 import { drawMemory } from './hud_gc.js';
 // STEM POP renderer: deterministic, frame-addressed. Driven by scripts/render.mjs via window.STEM.
@@ -183,7 +184,7 @@ async function init(cfg) {
     S.wardrobe[id] = {};
     for (const [o, file] of files) {
       if (!file) throw new Error(`wardrobe: member ${char} has no outfit "${o}" in assets/cast.json`);
-      const idol = await loadIdol('/' + file, { id, seed: 11 + k * 17, female: m.gender === 'female', debugShorts: !!cfg.debugShorts });
+      const idol = await loadIdol('/' + file, { id, seed: 11 + k * 17, female: m.gender === 'female', debugShorts: !!cfg.debugShorts, shorts: S.sb.shortsColor?.[`${char}/${o}`] });
       idol.outfit = o; idol.character = char;
       idol.settle = !!S.sb.strictCam;
       if ((S.cast.recolor || {})[`${char}/${o}`]) recolorOutfit(idol.vrm, S.cast.recolor[`${char}/${o}`]);
@@ -209,7 +210,7 @@ async function init(cfg) {
     if (!clip.passed) throw new Error(`clip ${seg.clip} did not pass the motion capture gate`);
     dressAt(seg.t0); const idol = S.idols[id];
     if (clip.data.vrm !== S.castAll.members[idol.character].outfits?.[idol.outfit]) throw new Error(`clip ${seg.clip} was solved for ${clip.data.vrm}, not ${idol.character} ${idol.outfit}`);
-    if (seg.clipStart + (seg.t1 - seg.t0) * (seg.clipRate ?? 1) > clip.duration + 1e-3) throw new Error(`clip ${seg.clip} is shorter than its segment`);
+    if ((seg.clipHits ? seg.clipHits[seg.clipHits.length - 1][1] : seg.clipStart + (seg.t1 - seg.t0) * (seg.clipRate ?? 1)) > clip.duration + 1e-3) throw new Error(`clip ${seg.clip} is shorter than its segment`);
     if (!idol.skinHidden) { hideCoveredSkin(idol.vrm); idol.skinHidden = true; }
   }
   }
@@ -462,7 +463,7 @@ function poseAll(t, dt) {
     if (S.motion.fix && cs.look && S.idols[cs.look]) pose._lookEyes = cs.look; // eye contact targets the eyes, not the head bone
     if (cs.clip && S.sb.clips) pose.clip = namedClip(id, idol, cs, pose, t);
     else if (cs.clip) {
-      const sample = S.clips[cs.clip].sample((cs.clipStart || 0) + (t - cs.t0) * (cs.clipRate ?? 1)), ref = S.clips[cs.clip].sample(cs.clipStart || 0).hips;
+      const sample = S.clips[cs.clip].sample(cs.clipHits ? hitTime(cs.clipHits, t, cs.clipStyle) : (cs.clipStart || 0) + (t - cs.t0) * (cs.clipRate ?? 1)), ref = S.clips[cs.clip].sample(cs.clipStart || 0).hips;
       sample.hips = [sample.hips[0] - ref[0], sample.hips[1], sample.hips[2] - ref[2]];
       sample.expr = pose.expr; sample.look = pose.look;
       if (cs.clipWrist) for (const S2 of ['left', 'right']) if (sample.rot[S2 + 'Hand']) sample.rot[S2 + 'Hand'].slerp(new THREE.Quaternion(), 1 - cs.clipWrist); // straighter wrists where the capture bends them to the limit
@@ -471,6 +472,12 @@ function poseAll(t, dt) {
         const w = smooth((t - a) / 0.15) * (1 - smooth((t - b + 0.15) / 0.15));
         if (w > 0) for (const [S2, k] of [['left', 1], ['right', -1]]) sample.rot[S2 + 'UpperArm'].premultiply(new THREE.Quaternion().setFromAxisAngle(V(0, 0, 1), k * deg * DEG * w));
       }
+      // clipSplay [t0, t1, degrees]: legs a little apart (+) or closer (-) where the feet would cross through each other
+      for (const [a, b, deg] of cs.clipSplay || []) {
+        const w = smooth((t - a) / 0.2) * (1 - smooth((t - b + 0.2) / 0.2));
+        if (w > 0) for (const [S2, k] of [['left', 1], ['right', -1]]) sample.rot[S2 + 'UpperLeg'].premultiply(new THREE.Quaternion().setFromAxisAngle(V(0, 0, 1), k * deg * DEG * w));
+      }
+      if (cs.clipHits && cs.clipStyle) { const g = styleClip(idol, sample, cs.clipHits, cs.clipStyle, t); if (g > 0.5 && S.idols[cs.clipStyle.partner]) sample.look = S.idols[cs.clipStyle.partner].b('head'); }
       pose.clip = { sample, place: { x: cs.at[0], z: cs.at[1], yaw: cs.yaw || 0 }, low: { swingL: sample.contact.left ? -1 : 0.5, swingR: sample.contact.right ? -1 : 0.5 } };
     }
     return pose;

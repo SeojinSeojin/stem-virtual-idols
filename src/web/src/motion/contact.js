@@ -123,6 +123,11 @@ export function breathe(pose, t, w, seed = 0) {
 // ---------------- primitives ----------------
 // Each: { contacts(spec, t) -> declared contacts, apply(spec, ctx, t, pass), metrics(spec, ctx, t) }.
 // ctx = { idols: {id: Idol}, poses: {id: pose} }. All targets are recomputed every pass from the current skeletons.
+// how far the palm goes past the coarse chest capsule to reach the cloth: a number, or [[song time, metres], ...] while the bodies lean
+function pressAt(s, t) {
+  const p = s.press || 0; if (typeof p === 'number') return p; let i = 0; while (i < p.length - 2 && t >= p[i + 1][0]) i++;
+  const [a, x] = p[i], [b, y] = p[i + 1]; return x + (y - x) * Math.max(0, Math.min(1, (t - a) / (b - a)));
+}
 export const PRIMITIVES = {
   // Two members hold hands: shared contact anchor below the near shoulders, palms facing each other, fingers
   // crossing diagonally and wrapping the partner's hand; elbows soft and slightly back.
@@ -403,13 +408,18 @@ export const PRIMITIVES = {
 
   // A's open palm rests on B's chest, fingers up; the two face each other at arm's length or closer.
   palmOnChest: {
-    contacts: (s) => [{ a: s.a, b: s.b, ra: ['hand', 'finger', 'forearm'], rb: ['torso'] }],
+    contacts: (s) => [{ exact: true, a: s.a, b: s.b, ra: ['hand', 'finger', 'forearm'], rb: ['torso'] }],
+    // the chest as a tilted plane: when B leans over, the hand lies along the cloth instead of standing upright into it
+    plane(B, s, t) {
+      const up = wp(B, 'neck').sub(wp(B, 'chest')).normalize(), n = axes(B).fwd; n.addScaledVector(up, -n.dot(up)).normalize();
+      return { up, n, at: PRIMITIVES.ownHeart.spot(B).addScaledVector(up, s.dy ?? -0.02).addScaledVector(n, 0.016 - pressAt(s, t)) };
+    },
     apply(s, { idols, poses }, t) {
-      const { w } = phase(s, t); if (w <= 0) return; const A = idols[s.a], B = idols[s.b], sa = s.sideA || 'R', n = axes(B).fwd, f = UP.clone().addScaledVector(axes(B).left, sa === 'R' ? -0.25 : 0.25).normalize();
-      placeHand(poses[s.a], A, sa, PRIMITIVES.ownHeart.spot(B).addScaledVector(UP, s.dy ?? -0.02).addScaledVector(n, 0.016 - (s.press || 0)).addScaledVector(f, -handLens(A, sa).palm), f, n.clone().negate(), w, HS_.rest);
+      const { w } = phase(s, t); if (w <= 0) return; const A = idols[s.a], B = idols[s.b], sa = s.sideA || 'R', { up, n, at } = this.plane(B, s, t), f = up.clone().addScaledVector(axes(B).left, sa === 'R' ? -0.25 : 0.25).addScaledVector(n, s.lift ?? 0.17).normalize(); // relaxed fingertips, weight in the palm
+      placeHand(poses[s.a], A, sa, at.addScaledVector(f, -handLens(A, sa).palm), f, n.clone().negate(), w, HS_.flat);
       setPole(poses[s.a], A, sa, DOWN.clone().addScaledVector(axes(A).left, sa === 'R' ? -0.4 : 0.4), w);
     },
-    metrics(s, { idols }, t) { return phase(s, t).ph !== 'hold' ? [] : [{ type: 'contactError', what: 'palm-on-chest', value: Math.max(0, handInfo(idols[s.a], s.sideA || 'R').center.distanceTo(PRIMITIVES.ownHeart.spot(idols[s.b]).addScaledVector(axes(idols[s.b]).fwd, -(s.press || 0))) - 0.04), tol: 0.04 }]; },
+    metrics(s, { idols }, t) { return phase(s, t).ph !== 'hold' ? [] : [{ type: 'contactError', what: 'palm-on-chest', value: Math.max(0, handInfo(idols[s.a], s.sideA || 'R').center.distanceTo(this.plane(idols[s.b], s, t).at) - 0.04), tol: 0.04 }]; },
   },
 
   // Close face-to-face: heads tilt to their own right (opposite in world) so the noses pass, a slight forward lean;

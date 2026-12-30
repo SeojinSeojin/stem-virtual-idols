@@ -159,6 +159,7 @@ export function rawOverlaps(idols, ids, contacts) {
       const hf = ['hand', 'finger'];
       if (!self && hf.includes(pa.group) && hf.includes(pb.group) && declared(contacts, A.id, pa, B.id, pb)) continue; // a clasp overlaps by design
       const r = capsuleCapsule(pa, pb);
+      if (!self && declared(contacts, A.id, pa, B.id, pb)?.exact) continue; // the contact places this hand on the cloth itself; it is still measured
       const intended = !self && !!declared(contacts, A.id, pa, B.id, pb);
       const base = self ? (A.selfBaseline && A.selfBaseline[pa.region + '|' + pb.region]) || 0 : 0;
       const allowed = (intended ? 0.012 : 0.004) + base;

@@ -1,14 +1,14 @@
-MOTION QA PASS: 0 blocking, 59 warning, 51 auto-fixed ranges; 1212 frames
+MOTION QA PASS: 0 blocking, 114 warning, 24 auto-fixed ranges; 1212 frames
 warn  0:03.97-0:04.03 haeon angVel leftUpperArm 24.6deg/f>24 [haeon:word] -> bone snaps between frames: lengthen the blend / add an anticipation key (cuts are exempt)
 warn  0:03.97-0:04.03 haeon angVel rightUpperArm 25.2deg/f>24 [haeon:word] -> bone snaps between frames: lengthen the blend / add an anticipation key (cuts are exempt)
 warn  0:03.97-0:04.03 haeon angVel leftLowerArm 25.3deg/f>24 [haeon:word] -> bone snaps between frames: lengthen the blend / add an anticipation key (cuts are exempt)
 warn  0:03.97-0:04.03 haeon angVel rightLowerArm 25.8deg/f>24 [haeon:word] -> bone snaps between frames: lengthen the blend / add an anticipation key (cuts are exempt)
 warn  0:03.97-0:04.03 haeon angVel leftHand 25.3deg/f>24 [haeon:word] -> bone snaps between frames: lengthen the blend / add an anticipation key (cuts are exempt)
 warn  0:03.97-0:04.03 haeon angVel rightHand 25.8deg/f>24 [haeon:word] -> bone snaps between frames: lengthen the blend / add an anticipation key (cuts are exempt)
-warn  0:07.33-0:07.37 haeon angVel leftUpperArm 25.2deg/f>24 [haeon:word] -> bone snaps between frames: lengthen the blend / add an anticipation key (cuts are exempt)
-warn  0:07.33-0:07.37 haeon angVel rightUpperArm 25.6deg/f>24 [haeon:word] -> bone snaps between frames: lengthen the blend / add an anticipation key (cuts are exempt)
-warn  0:07.33-0:07.37 haeon angVel leftLowerArm 25.2deg/f>24 [haeon:word] -> bone snaps between frames: lengthen the blend / add an anticipation key (cuts are exempt)
-warn  0:07.33-0:07.37 haeon angVel rightLowerArm 25.7deg/f>24 [haeon:word] -> bone snaps between frames: lengthen the blend / add an anticipation key (cuts are exempt)
-warn  0:07.33-0:07.37 haeon angVel leftHand 25.2deg/f>24 [haeon:word] -> bone snaps between frames: lengthen the blend / add an anticipation key (cuts are exempt)
-warn  0:07.33-0:07.37 haeon angVel rightHand 25.7deg/f>24 [haeon:word] -> bone snaps between frames: lengthen the blend / add an anticipation key (cuts are exempt)
-... 47 more ranges in the report
+warn  0:04.30-0:04.33 haeon selfPenetration forearmL/fingerR_Thumb1 2.6cm>2.2 [haeon:react] -> own forearmL vs fingerR_Thumb1: lift the hand target off the body / reauthor the gesture
+warn  0:04.30-0:04.33 haeon selfPenetration fingerL_Thumb0/fingerR_Thumb0 0.6cm>0.6 [haeon:react] -> own fingerL_Thumb0 vs fingerR_Thumb0: lift the hand target off the body / reauthor the gesture
+warn  0:04.33-0:04.40 haeon angVel rightUpperArm 27.5deg/f>24 [haeon:react] -> bone snaps between frames: lengthen the blend / add an anticipation key (cuts are exempt)
+warn  0:04.33-0:04.40 haeon angVel rightLowerArm 24.5deg/f>24 [haeon:react] -> bone snaps between frames: lengthen the blend / add an anticipation key (cuts are exempt)
+warn  0:04.37-0:04.43 haeon angVel leftUpperArm 26.4deg/f>24 [haeon:react] -> bone snaps between frames: lengthen the blend / add an anticipation key (cuts are exempt)
+warn  0:04.37-0:04.53 haeon angVel leftLowerArm 29.9deg/f>24 [haeon:react] -> bone snaps between frames: lengthen the blend / add an anticipation key (cuts are exempt)
+... 102 more ranges in the report

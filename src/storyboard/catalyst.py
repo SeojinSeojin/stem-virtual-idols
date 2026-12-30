@@ -94,7 +94,6 @@ screens(0, a1, [("catsol", cam([-1.1, 1.22, 0.4], 8, 4, 2.9, 32, to={"dist": 2.7
 roles.append({"t0": 0, "t1": r(a1), "big": True, "at": {"bomi": [0.03, 0.15, "left"], "haeon": [0.97, 0.15, "right"]}, "atP": {"bomi": [0.05, 0.075, "left"], "haeon": [0.95, 0.56, "right"]}})
 words(a1, a2, "down", "down", {"bomi": (-0.5, 0.4, 0.15), "haeon": (0.5, 0.4, -0.15)}, face="bright", headTo="cam")
 shot(a1, a2, "catsol", cam([0, 1.02, 0.4], -10, 7, 3.9, 35, to={"dist": 3.6, "az": -4}), cam([0, 1.1, 0.4], -8, 7, 4.8, 48, to={"dist": 4.5, "az": -4}))
-roles.append({"t0": r(a1), "t1": r(a2)})
 words(a2, a3, "down", "down", {"bomi": (-0.4, 2.3, 0.1), "haeon": (0.4, 2.3, -0.1)}, face="bright", headTo="cam")
 split(a2, a3, "catsol", "energy", 0, 2.3, at=0.2)
 
@@ -106,11 +105,13 @@ word("bomi", UP - 0.22, b1, "up", over=0.4, face="amazed")
 put("haeon", a3, UP - 0.22, "react", 0.42, 0.5, -0.1, face=[[0, "cool"], [0.5, "playful"]], headTo="cam")
 word("haeon", UP - 0.22, b1, "up", over=0.4, face="playful", mirror=True)
 shot(a3, b1, "catsol", cam([0, 1.42, 0.4], 8, 5, 4.4, 37, to={"dist": 4.0, "az": 2}), cam([0, 1.5, 0.4], 6, 5, 5.6, 50, to={"dist": 5.2, "az": 2}))
-put("bomi", b1, b2, "attend", -1.1, 0.4, 0.2, turn=-0.5, gesture=True, face=[[0, "curious"], [0.8, "amazed"]], headTo=[[0, "cam"], [0.7, [3.0, 1.6, 1.6]]])
-word("haeon", b1, b2, "up", "up", at=[1.1, 0.4], yaw=0.0, cut=True, calm=True, mirror=True, face=[[0, "playful"], [0.9, "laugh"]], headTo="cam")
+# the same captured dance in both halves; with the catalyst it runs GAIN times as fast, like the reaction (docs/SHORTCUT_DIRECTION.md)
+SLOW = 0.415
+for w, x, k, f in (("bomi", -1.1, 1, [[0, "determined"], [0.75, "curious"], [1.2, "amazed"]]), ("haeon", 0.95, GAIN, [[0, "cool"], [0.6, "playful"], [1.3, "laugh"]])):
+    mv(w, b1, b2, "react", at=[x, 0.4], yaw=0.0, cut=True, clip=f"songs/03-catalyst/motion/race.{w}.json", clipStart=0, clipRate=r(SLOW * k), clipWrist=0.9, face=f, clipSplay=[[4.0, 6.6, -3]] if w == "bomi" else [[5.0, 6.3, 2.2]])
 FL = [{"at": r(b1 + 0.1), "gain": 1}, {"at": r(b1 + 0.1), "gain": GAIN}]
-screens(b1, b2, [("catsol", cam([-1.1, 1.3, 0.4], 0, 4, 4.4, 36, to={"dist": 4.2}), HALF[0], ["bomi"], FL[0]), ("catsol", cam([1.1, 1.3, 0.4], 0, 4, 4.4, 36, to={"dist": 4.2}), HALF[1], ["haeon"], FL[1])],
-        [("catsol", cam([-1.1, 1.42, 0.4], 0, 4, 4.6, 46, to={"dist": 4.4}), HALFP[0], ["bomi"], FL[0]), ("catsol", cam([1.1, 1.42, 0.4], 0, 4, 5.6, 46, to={"dist": 5.4}), HALFP[1], ["haeon"], FL[1])])
+screens(b1, b2, [("catsol", cam([-1.1, 1.2, 0.4], 0, 13, 3.9, 36, to={"dist": 3.7}), HALF[0], ["bomi"], FL[0]), ("catsol", cam([1.1, 1.3, 0.4], 0, 4, 4.4, 36, to={"dist": 4.2}), HALF[1], ["haeon"], FL[1])],
+        [("catsol", cam([-1.1, 1.4, 0.4], 0, 16, 5.0, 46, to={"dist": 4.8}), HALFP[0], ["bomi"], FL[0]), ("catsol", cam([1.1, 1.42, 0.4], 0, 4, 5.6, 46, to={"dist": 5.4}), HALFP[1], ["haeon"], FL[1])])
 race.append({"t0": r(b1), "t1": r(b2), "at": r(b1 + 0.1), "k": 0.2})
 
 # ================= CAT-03 · he opens a new pathway and leads her through =================
@@ -208,25 +209,34 @@ roles.append({"t0": r(C2), "t1": r(h2)})
 # ================= CAT-13 · pair dance =================
 i1, i2 = B(34.18), B(35.41)
 flow(h2 + 0.2, GAIN); flow(34.0, 1)
+# the captured steps, landed on our beats: [song time, clip time]. The clip times are the moments where both dancers arrive in a pose
+D1, D2, D3, D4, D5, D6 = B(32.972), 33.274, B(33.576), B(34.18), 34.493, B(34.807)
+HITS = [[h2, 0], [D1, 0.48], [D2, 0.80], [D3, 1.20], [D4, 1.60], [D5, 1.97], [D6, 2.28], [i2, 2.52]]
+POWER = [0.9, 0.6, 1.1, 1.15, 0.7, 1.25]
+STYLE = {"bomi": {"side": -1, "sink": 0.028, "pop": 10, "twist": 8, "dip": 5, "chin": 4, "tilt": 6, "look": -26, "gaze": [1, 1, 0, 1, 0, 0], "power": [0.9, 0.6, 1.0, 1.0, 0.4, 0.55], "drift": 0.4, "partner": "haeon"},
+         "haeon": {"side": 1, "sink": 0.05, "pop": 11, "twist": 11, "dip": 6, "chin": 5, "tilt": 6, "look": 24, "gaze": [1, 0, 0, 1, 1, 0], "power": POWER, "partner": "bomi"}}
+DFACE = {"bomi": [[0, "cool"], [0.65, "playful"], [1.86, "proud"], [2.48, "playful"]], "haeon": [[0, "determined"], [0.65, "cool"], [1.86, "determined"], [2.48, "cool"]]}
 CLIP = SONG / "motion" / "pair.json"       # captured pair dance: { start, x, z, yaw, bomi/haeon: { clip, at, yaw } }
 if CLIP.exists():
     pc = json.loads(CLIP.read_text())
     for w in PAIR:
-        q = pc[w]; mv(w, h2, i2, "react", at=q["at"], yaw=q["yaw"], cut=True, clip=q["clip"], clipStart=pc["start"], clipRate=pc.get("rate", 1), clipWrist=0.9, face=q.get("face", "bright"), **({"clipOpen": q["open"]} if q.get("open") else {}))
+        q = pc[w]; mv(w, h2, i2, "react", at=q["at"], yaw=q["yaw"], cut=True, clip=q["clip"], clipStart=pc["start"], clipHits=[[r(a), b] for a, b in HITS], clipStyle=STYLE[w], clipWrist=0.9, face=DFACE[w], **({"clipOpen": q["open"]} if q.get("open") else {}))
 else:
     for w, s in (("bomi", -1), ("haeon", 1)):
         mv(w, h2, i1, "travel", at=[r(s * 2.05), 0.3], yaw=r(-s * PI / 2), rollIn=True, path=[[r(s * 2.05), 0.3], [r(s * 0.75), 0.3]], cadence=0.38, roll=0.2, face="bright" if s < 0 else "warm", headTo="haeon" if s < 0 else "bomi")
         put(w, i1, i2, "react", s * 0.36, 0.3, -s * 0.7, face="warm", headTo="haeon" if s < 0 else "bomi")
     hold(i1, i2); eyes(i1, i2)
-shot(h2, i1, "cattop", cam([0, 1.3, 0.2], -6, 6, 4.8, 37, to={"dist": 4.4, "az": 2}), cam([0, 1.6, 0.2], -6, 6, 6.2, 50, to={"dist": 5.4, "az": 2}))
-shot(i1, i2, "cattop", cam([0, 1.3, 0.2], 16, 5, 3.9, 35, to={"dist": 3.5, "az": 8}), cam([0, 1.35, 0.2], 14, 5, 4.9, 48, to={"dist": 4.5, "az": 8}))
-INV = {"t0": r(h2 + 0.1), "t1": i2, "at": [r(h2 + 0.35 + 0.4 * k) for k in range(5)]}
+# closer and lower than a stage view; each cut falls on a hit
+shot(h2, D3, "cattop", cam([0, 1.12, 0.2], -14, 4, 3.75, 35, to={"dist": 3.3, "az": -6}), cam([0, 1.3, 0.2], -10, 4, 5.0, 48, to={"dist": 4.4, "az": -4}))
+shot(D3, D6, "cattop", cam([0, 1.28, 0.2], 16, 3, 2.75, 34, to={"dist": 2.4, "az": 8}), cam([0, 1.32, 0.2], 12, 3, 3.5, 46, to={"dist": 3.0, "az": 6}))
+shot(D6, i2, "cattop", cam([0, 1.1, 0.2], -8, 9, 3.5, 35, to={"dist": 3.2, "az": -4}), cam([0, 1.28, 0.2], -6, 9, 4.6, 48, to={"dist": 4.2, "az": -4}))
+INV = {"t0": r(h2 + 0.1), "t1": i2, "at": [r(x) for x in (D1, D3, D4, D5, D6)]}
 
 # ================= CAT-14 · close: neither looks away; then back to back, down =================
 j1, j2, j3 = B(36.571), B(37.663), 39.0
-put("bomi", i2, j1, "react", -0.2, 0.2, E_, face=[[0, "soft"], [0.7, "playful"]], headTo="haeon")
-put("haeon", i2, j1, "leanIn", 0.18, 0.2, W_, calm=True, face=[[0, "cool"], [0.7, "soft"]], headTo="bomi")
-eyes(i2, j1); inter.append({"type": "faceToFace", "a": "bomi", "b": "haeon", "t0": r(i2), "t1": r(j1), "in": 0.5, "out": 0.001}); inter.append({"type": "palmOnChest", "a": "bomi", "b": "haeon", "sideA": "R", "press": 0.075, "t0": r(i2 - 0.1), "t1": r(j1), "in": 0.6, "out": 0.001})  # her palm on his chest
+put("bomi", i2, j1, "react", -0.185, 0.2, E_, face=[[0, "soft"], [0.7, "playful"]], headTo="haeon")
+put("haeon", i2, j1, "leanIn", 0.175, 0.2, W_, calm=True, face=[[0, "cool"], [0.7, "soft"]], headTo="bomi")
+eyes(i2, j1); inter.append({"type": "faceToFace", "a": "bomi", "b": "haeon", "t0": r(i2), "t1": r(j1), "in": 0.5, "out": 0.001}); inter.append({"type": "palmOnChest", "a": "bomi", "b": "haeon", "sideA": "R", "press": [[35.4, 0.034], [35.75, 0.043], [36.56, 0.047]], "t0": r(i2 - 0.35), "t1": r(j1), "in": 0.6, "out": 0.001})  # her palm on his chest
 shot(i2, j1, "cattop", cam([0, 1.45, 0.2], 14, 2, 1.95, 32, to={"dist": 1.6, "az": 3}), cam([0, 1.42, 0.2], 12, 2, 2.0, 42, to={"dist": 1.7, "az": 3}))
 words(j1, j2, "down", "ready", {"bomi": (-0.2, 0.2, W_ + 0.35), "haeon": (0.2, 0.2, E_ - 0.35)}, over=0.75, face="playful", headTo="cam")
 shot(j1, j2, "cattop", cam([0, 1.16, 0.2], -8, 5, 3.0, 34, to={"dist": 2.7, "az": 4}), cam([0, 1.2, 0.2], -6, 5, 3.7, 46, to={"dist": 3.4, "az": 4}))
@@ -246,7 +256,8 @@ swev.sort(key=lambda e: e["t0"])
 BO, HA = ["bomi"], ["haeon"]
 sb = {"song": "03-catalyst", "world": "catalyst", "duration": DUR, "moods": moods, "shots": land, "shotsPortrait": port, "choreo": CHO,
       "start": {w: {"pos": CHO[w][0]["at"], "yaw": CHO[w][0]["yaw"]} for w in CHO}, "props": props, "contacts": contacts, "interactions": inter, "swev": swev,
-      "panels": panels, "catTags": tags, "roles": roles, "race": race, "invRow": INV, "endTitle": {"t0": 38.95}, "goggles": {"outfits": ["v2_academy_b"]},
+      "panels": panels, "catTags": tags, "roles": roles, "race": race, "invRow": INV, "endTitle": {"t0": 38.95},
+      "shortsColor": {"bomi/v2_academy_b": ["#1d3a86", "#16296a"], "bomi/v2_soft_a": ["#a34a38", "#843a30"]},  # safety shorts read as the lining of the skirt
       "singers": {**{str(i): BO for i in range(6)}, **{str(i): HA for i in range(6, 11)}, **{str(i): ["bomi", "haeon"] for i in (11, 12, 13)}},
       "singerSpans": [{"t0": 7.2, "t1": 7.82, "who": ["bomi", "haeon"]}, {"t0": 10.0, "t1": 10.92, "who": ["bomi", "haeon"]}, {"t0": 26.6, "t1": 29.5, "who": BO}],
       "aim": True, "strictCam": True, "exactCuts": True, "motionFx": False, "vignette": 0.06, "motion": {"fix": True}, "soleFit": True, "subInk": 0.92, "closeSkin": True, "shadowTint": "#4a4f86", "title": None}
