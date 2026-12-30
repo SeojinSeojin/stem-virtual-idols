@@ -25,6 +25,7 @@ import { TokenWorld } from './tokenworld.js';
 import { SongWorld, SONG_PANELS } from './songworld.js';
 import { Interact } from './interact.js';
 import { drawOverlays } from './hud_maze.js';
+import { drawCatalyst } from './hud_catalyst.js';
 import { recolorOutfit } from './recolor.js';
 import { aimHead } from './aim.js';
 import { measureMarks } from './handmarks.js';
@@ -299,6 +300,8 @@ function parseMood(m) {
 
 function singers(t, cue) {
   if (!cue) return [];
+  const part = (S.sb.singerSpans || []).find((q) => t >= q.t0 && t < q.t1); // inside one line the voice can change
+  if (part) return part.who;
   const ov = S.sb.singers && S.sb.singers[String(cue.line_id)];
   if (ov) return ov;
   const parts = S.cast.parts;
@@ -677,7 +680,7 @@ function composite(t, info) {
   ctx.restore();
   // vignette
   const vg = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.35, W / 2, H / 2, Math.max(W, H) * 0.75);
-  vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(4,2,14,0.55)');
+  vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, `rgba(4,2,14,${S.sb.vignette ?? 0.55})`);
   ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
   if (ia > 0) {
     ctx.save(); ctx.globalAlpha = ia;
@@ -710,6 +713,7 @@ function composite(t, info) {
     ctx.restore();
   }
   if (S.sb.overlays && !S.cfg.noHud) drawOverlays(ctx, W, H, t, S.sb.overlays, S.songWorld.maze, S.layout);
+  if (S.sb.world === 'catalyst' && !S.cfg.noHud) drawCatalyst(ctx, W, H, t, S.sb, S.layout);
   const cue = cueAt(t);
   const place = (ins && ia > 0.3) ? (teach && !port ? 'br' : 'bc') : (shot.sub || 'bl');
   if (!S.cfg.noHud && S.sb.world === 'memory') drawMemory(ctx,W,H,t,shot,S.songWorld.memoryOrigin);

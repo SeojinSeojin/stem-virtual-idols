@@ -222,7 +222,7 @@ export class Environment {
     this.city.visible = zone !== 'valley'; this.valley.visible = zone === 'valley';
     for (const f of this.anim) f(t);
     // which layers each set shows (city zone)
-    const SETS = { neon: ['platform', 'shard', 'ribbon', 'tower', 'cons', 'shaft', 'bokeh'], pink: ['shard', 'ribbon', 'bokeh', 'platform'],
+    const SETS = { bare: [], neon: ['platform', 'shard', 'ribbon', 'tower', 'cons', 'shaft', 'bokeh'], pink: ['shard', 'ribbon', 'bokeh', 'platform'],
       holo: ['cons', 'bokeh', 'ribbon'], black: ['bokeh'], white: ['shard'],
       stage: ['platform', 'ribbon', 'tower', 'cons', 'shaft', 'bokeh'], classroom: ['bokeh', 'cons'], lab: ['cons', 'bokeh', 'ribbon'], garden: ['bokeh'],
       library: ['bokeh'], theatre: ['bokeh'], prism: ['bokeh', 'cons'], layers: ['cons', 'bokeh'], dawn: ['cons'], iris: ['platform', 'ribbon', 'tower', 'cons', 'shaft', 'bokeh'] };

@@ -1,0 +1,59 @@
+{
+ "note": "Measured from the Demucs stems and the forced alignment. 99.4 BPM, beat about 0.604 s.",
+ "events": [
+  {
+   "t": 0,
+   "type": "hook",
+   "intensity": 0.6,
+   "note": "vocal from 0.34, light accompaniment; BOMI register"
+  },
+  {
+   "t": 8.92,
+   "type": "lift",
+   "intensity": 0.7,
+   "note": "instrumental doubles (RMS .027 to .050)"
+  },
+  {
+   "t": 12.5,
+   "type": "verse",
+   "intensity": 0.65,
+   "note": "정반응/역반응; BOMI"
+  },
+  {
+   "t": 19.09,
+   "type": "rap",
+   "intensity": 0.75,
+   "note": "HAEON register, counting; instrumental thins for one bar at 18.5-20.8"
+  },
+  {
+   "t": 26.6,
+   "type": "high_note",
+   "intensity": 0.85,
+   "note": "line 10 climbs to B-flat4-D5"
+  },
+  {
+   "t": 28.07,
+   "type": "build",
+   "intensity": 0.9,
+   "note": "loudest instrumental bar (RMS .101)"
+  },
+  {
+   "t": 29.8,
+   "type": "final_chorus",
+   "intensity": 1,
+   "note": "two-part vocals. The brief expects a key change; no transposition was measured (vocal centre stays E-flat4), so the staging change follows the final-chorus entry"
+  },
+  {
+   "t": 38.62,
+   "type": "stop",
+   "intensity": 0.8,
+   "note": "instrumental stops, vocal tail alone"
+  },
+  {
+   "t": 39.95,
+   "type": "end",
+   "intensity": 0,
+   "note": "vocal ends; file ends at 40.39"
+  }
+ ]
+}

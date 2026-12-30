@@ -5,6 +5,10 @@
 //   contacts: [{ kind: 'handoff', prop, giver: 'yul:R', taker: 'haeon:R', at: [x,y,z], t0, tm, tr, t1 },
 //              { kind: 'place',   prop, giver: 'haeon:R', at, t0, tm, tr, t1 },
 //              { kind: 'highfive', a: 'haeon:R', b: 'yul:L', at, t0, tm, tr, t1 },
+//              { kind: 'take',    prop, taker: 'haeon:R', at, t0, tm, tr, t1 }   (out of a holder; mirror of 'place')
+//              { kind: 'press',   who, at: rest centre of the button top, depth, fingers: [x,z], ... }
+//              { kind: 'lever',   who, pivot, len, a0, a1, fingers: [x,z], ... }   (pulled from tm to tr)
+//              any contact: from / until limit it to one shot, so a hand never reaches across a cut
 //              { kind: 'touch', who: 'haeon:R', at, normal: [x,y,z], t0, tm, tr, t1 }]
 //
 // One contact has four times: t0 hands start to reach, tm both hands are on the object, tr the giver lets go (ownership
@@ -14,7 +18,7 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { glowTex, textTex } from './songworld.js';
-import { ownerAt, contactWeight } from './ownership.js';
+import { ownerAt, contactWeight, deviceState, leverKnob } from './ownership.js';
 
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
@@ -22,9 +26,9 @@ const smooth = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
 const FONT = "Pretendard, 'Noto Sans CJK KR', 'DejaVu Sans', sans-serif";
 const UP = V(0, 1, 0);
 const HANDS = { // finger curls [thumb, index, middle, ring, little]
-  palm: [0.12, 0.2, 0.22, 0.24, 0.26], side: [0.62, 0.6, 0.64, 0.68, 0.72], open: [0.02, 0.08, 0.08, 0.1, 0.14], flat: [0.05, 0.02, 0.02, 0.03, 0.05], pinch: [0.5, 0.56, 0.62, 0.68, 0.72],
+  palm: [0.12, 0.2, 0.22, 0.24, 0.26], side: [0.62, 0.6, 0.64, 0.68, 0.72], knob: [0.35, 0.5, 0.5, 0.52, 0.55], open: [0.02, 0.08, 0.08, 0.1, 0.14], flat: [0.05, 0.02, 0.02, 0.03, 0.05], pinch: [0.5, 0.56, 0.62, 0.68, 0.72],
 };
-export const SIZE = { crystal: { h: 0.145, r: 0.031 }, token: { h: 0.074, r: 0.037 }, die: { h: 0.045, r: 0.024 } };
+export const SIZE = { capsule: { h: 0.12, r: 0.027 }, crystal: { h: 0.145, r: 0.031 }, token: { h: 0.074, r: 0.037 }, die: { h: 0.045, r: 0.024 } };
 
 let _env = null;
 export function studioEnv(renderer) { if (!_env && renderer) { const g = new THREE.PMREMGenerator(renderer); _env = g.fromScene(new RoomEnvironment(), 0.03).texture; } return _env; }
@@ -45,6 +49,15 @@ export function makeCrystal({ value, scale = 1, ghost = 0, color = '#f0a326', en
   const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: '#ffb84a', transparent: true, opacity: 0.18 * (ghost || 1), depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false })); halo.scale.setScalar(H * 2.0); g.add(halo);
   if (value !== undefined && label) { const l = valueLabel(typeof value === 'string' ? value : NUM(value), '#ffe9b0', 0.075 * Math.max(1, scale * 0.9)); l.position.y = H * 0.5 + 0.045 * Math.max(1, scale); g.add(l); g.userData.label = l; }
   g.userData = { ...g.userData, mat, halo, h: H, r: R }; return g;
+}
+// the catalyst: a glass capsule with a glowing teal core and honey caps; the same object in every scene
+export function makeCapsule(env, scale = 1) {
+  const g = new THREE.Group(), { h, r } = SIZE.capsule, H = h * scale, R = r * scale, caps = new THREE.MeshStandardMaterial({ color: '#E9C46A', metalness: 0.75, roughness: 0.25, envMap: env });
+  g.add(new THREE.Mesh(new THREE.CylinderGeometry(R * 0.62, R * 0.62, H * 0.58, 24), new THREE.MeshBasicMaterial({ color: new THREE.Color('#2A9D8F').multiplyScalar(1.5), toneMapped: false })));
+  g.add(new THREE.Mesh(new THREE.CylinderGeometry(R * 0.94, R * 0.94, H * 0.62, 28, 1, true), new THREE.MeshPhysicalMaterial({ color: '#dffaf4', transparent: true, opacity: 0.32, roughness: 0.04, envMap: env, depthWrite: false })));
+  for (const s of [-1, 1]) { const c = new THREE.Mesh(new THREE.CylinderGeometry(R, R, H * 0.13, 28), caps); c.position.y = s * H * 0.36; g.add(c); const d = new THREE.Mesh(new THREE.SphereGeometry(R, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), caps); d.scale.y = 0.45 * H / R * 0.17 / 0.5; d.position.y = s * H * 0.425; if (s < 0) d.rotation.x = Math.PI; g.add(d); }
+  const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: '#7fe6d6', transparent: true, opacity: 0.2, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false })); halo.scale.setScalar(H * 2); g.add(halo);
+  g.userData = { halo, h: H, r: R, cyl: true }; return g;
 }
 function makeToken(env) {
   const g = new THREE.Group(), m = new THREE.MeshStandardMaterial({ color: '#e9b64c', emissive: '#a8620c', emissiveIntensity: 0.35, metalness: 0.9, roughness: 0.22, envMap: env });
@@ -98,7 +111,7 @@ const HOLD = { // where a held object is carried: [shoulder-relative, right hand
 // Close each finger around a held crystal until it first touches the surface (never into it). The object sits still in the
 // hand frame, so the result depends only on the hand, the grip and the object size: solved once and cached.
 const PROFILE = [[-0.5, 0], [-0.34, 0.62], [0.08, 1], [0.2, 0.86], [0.5, 0]];
-const radiusAt = (o, y) => { const v = y / o.h; for (let i = 1; i < PROFILE.length; i++) if (v <= PROFILE[i][0] && v >= PROFILE[i - 1][0]) { const [a, p] = PROFILE[i - 1], [b, q] = PROFILE[i]; return o.r * (p + (q - p) * (v - a) / (b - a)); } return -1; };
+const radiusAt = (o, y) => { const v = y / o.h; if (o.cyl) return Math.abs(v) < 0.5 ? o.r : -1; for (let i = 1; i < PROFILE.length; i++) if (v <= PROFILE[i][0] && v >= PROFILE[i - 1][0]) { const [a, p] = PROFILE[i - 1], [b, q] = PROFILE[i]; return o.r * (p + (q - p) * (v - a) / (b - a)); } return -1; };
 const FINGERS = ['Thumb', 'Index', 'Middle', 'Ring', 'Little'], FR = 0.0075; // finger radius
 function fingerDepth(idol, side, f, X, o) { // deepest point of one finger inside the object, metres (negative = clearance)
   const S = side === 'L' ? 'left' : 'right', J = (f === 'Thumb' ? ['Proximal', 'Distal'] : ['Proximal', 'Intermediate', 'Distal']).map((j) => idol.b(S + f + j)).filter(Boolean); if (J.length < 2) return -1;
@@ -118,20 +131,20 @@ export class Interact {
     this.sb = sb; this.contacts = sb.contacts || []; this.qa = { transfers: [], maxReachError: 0 }; this.scene = scene;
     const env = studioEnv(renderer);
     this.props = (sb.props || []).map((d) => {
-      const obj = d.kind === 'token' ? makeToken(env) : d.kind === 'die' ? makeDie(env) : makeCrystal({ value: d.label === false ? undefined : d.value, scale: d.scale || 1, env });
-      obj.visible = false; scene.add(obj); return { ...d, obj, size: { h: obj.userData.h, r: obj.userData.r, gripUp: d.gripUp } };
+      const obj = d.kind === 'capsule' ? makeCapsule(env, d.scale || 1) : d.kind === 'token' ? makeToken(env) : d.kind === 'die' ? makeDie(env) : makeCrystal({ value: d.label === false ? undefined : d.value, scale: d.scale || 1, env });
+      obj.visible = false; scene.add(obj); return { ...d, obj, size: { h: obj.userData.h, r: obj.userData.r, cyl: obj.userData.cyl, gripUp: d.gripUp } };
     });
   }
   prop(id) { return this.props.find((p) => p.id === id); }
   handsFor(c) { // [[ 'who:side', role ]]
     if (c.kind === 'handoff') return [[c.giver, 'giver'], [c.taker, 'taker']];
     if (c.kind === 'highfive') return [[c.a, 'a'], [c.b, 'b']];
-    return [[c.giver || c.who, c.kind]];
+    return [[c.giver || c.taker || c.who, c.kind]];
   }
   // partner hand contacts this module creates on purpose, for the collision guard
   declared(t) {
     const H = ['hand', 'finger', 'forearm'];
-    return this.contacts.filter((c) => (c.kind === 'handoff' || c.kind === 'highfive') && t > c.t0 && t < c.t1)
+    return this.contacts.filter((c) => (c.kind === 'handoff' || c.kind === 'highfive') && t > c.t0 && t < c.t1 && t >= (c.from ?? -9) && t < (c.until ?? 1e9))
       .map((c) => ({ a: (c.giver || c.a).split(':')[0], b: (c.taker || c.b).split(':')[0], ra: H, rb: H }));
   }
   dir(c, idols) { // horizontal direction giver -> taker (roots are placed before posing)
@@ -140,13 +153,17 @@ export class Interact {
     return V(B.x - A.x, 0, B.z - A.z).normalize();
   }
   goal(c, role, side, idols, t) {
-    const M = V(...c.at), rot = (v, a) => v.clone().applyAxisAngle(UP, a), o = c.prop && this.prop(c.prop).size;
+    const M = V(...(c.at || c.pivot)), rot = (v, a) => v.clone().applyAxisAngle(UP, a), o = c.prop && this.prop(c.prop).size;
     if (c.kind === 'handoff') {
       const D = this.dir(c, idols), up = 0.012 * Math.sin(Math.PI * clamp((t - c.tm) / (c.tr - c.tm))); M.y += up;
       if (role === 'giver') return { ...wristFor('palm', side, M, rot(D, side === 'R' ? 0.35 : -0.35), o), grip: 'palm' };
       return { ...wristFor('side', side, M, rot(D.clone().negate(), side === 'R' ? 0.45 : -0.45), o), grip: 'side' };
     }
-    if (c.kind === 'place') { const F = V(...c.dir2 || [0, 0, -1]).normalize(); return { ...wristFor('pinch', side, M, F, o), grip: 'pinch' }; }
+    if (c.kind === 'place' || c.kind === 'take') { const F = V(...c.dir2 || [0, 0, -1]).normalize(), gr = c.grip || (c.kind === 'take' ? 'side' : 'pinch'); return { ...wristFor(gr, side, M, F, o), grip: gr }; }
+    if (c.kind === 'press' || c.kind === 'lever') { // palm down on a button top / over a lever knob that moves with the hand
+      const N = V(0, -1, 0), F = V(c.fingers[0], 0, c.fingers[1]).normalize(), K = c.kind === 'lever' ? leverKnob(c, t) : [M.x, M.y - c.depth * deviceState(c, t), M.z];
+      return { p: V(K[0], K[1] + (c.kind === 'lever' ? 0.034 : 0), K[2]).addScaledVector(N, -THICK - 0.003).addScaledVector(F, -REACH), F, N, grip: c.kind === 'lever' ? 'knob' : 'flat' };
+    }
     if (c.kind === 'highfive') { // palms meet at M, fingers up
       const D = this.dir(c, idols).multiplyScalar(role === 'a' ? 1 : -1), F = UP.clone().addScaledVector(D, 0.18).normalize();
       return { p: M.clone().addScaledVector(D, -THICK - 0.004).addScaledVector(F, -REACH), F, N: D, grip: 'flat' };
@@ -165,11 +182,11 @@ export class Interact {
         const { grip } = ownerAt(held, this.contacts, t), H = HOLD[grip], mx = side === 'L' ? -1 : 1, hh = (held.hold && held.hold[grip]) || H.h;
         const yawT = (pose.hipRot[1] + pose.spine[1] + pose.chest[1]) * 0.6;
         const W = (v) => V(v[0] * mx, v[1], v[2]).applyAxisAngle(UP, pose.yaw + yawT);
-        pose[hk] = [hh[0] * mx, hh[1], hh[2]]; pose[pk] = [-0.45 * mx, -0.85, -0.25]; pose[sk] = grip === 'side' && held.kind === 'crystal' ? solveGrip(idol, side, held.size) : HANDS[grip];
+        pose[hk] = [hh[0] * mx, hh[1], hh[2]]; pose[pk] = [-0.45 * mx, -0.85, -0.25]; pose[sk] = grip === 'side' && (held.kind === 'crystal' || held.kind === 'capsule') ? solveGrip(idol, side, held.size) : HANDS[grip];
         q = handQ(idol, side, W(H.F), W(H.N)); qw = 1;
         for (const s of held.toss || []) { const u = clamp((t - s.t0) / (s.t1 - s.t0)); if (u > 0 && u < 1) pose[hk] = [pose[hk][0], pose[hk][1] - 0.06 * Math.sin(2 * Math.PI * u) * (u < 0.5 ? -1 : 0.6), pose[hk][2]]; }
       }
-      const c = this.contacts.find((k) => t > k.t0 && t < k.t1 && t >= (k.from ?? -9) && (!k.prop || (t >= this.prop(k.prop).t0 && t < this.prop(k.prop).t1)) && this.handsFor(k).some(([w]) => w === me));
+      const c = this.contacts.find((k) => t > k.t0 && t < k.t1 && t >= (k.from ?? -9) && t < (k.until ?? 1e9) && (!k.prop || (t >= this.prop(k.prop).t0 && t < this.prop(k.prop).t1)) && this.handsFor(k).some(([w]) => w === me));
       if (c) {
         const role = this.handsFor(c).find(([w]) => w === me)[1], w = contactWeight(c, role, t), g = this.goal(c, role, side, idols, t), gq = handQ(idol, side, g.F, g.N);
         const base = q, k = base ? w : 1; q = base ? base.clone().slerp(gq, w) : gq; qw = base ? 1 : w; void k;
@@ -177,7 +194,7 @@ export class Interact {
         const p = g.p.clone(); if (role === 'taker' && t < c.tm) p.addScaledVector(g.N, -0.045 * (1 - smooth((t - c.t0) / (c.tm - c.t0))));
         pose.hand[side] = { p, w, q, qw };
         pose[pk] = pose[pk].map((v, i) => v + ([side === 'L' ? 0.45 : -0.45, -0.85, -0.2][i] - v) * w);
-        const close = role === 'taker' ? smooth((t - (c.tm - 0.1)) / 0.12) : role === 'giver' || role === 'place' ? 1 - smooth((t - c.tr) / 0.16) : 1;
+        const close = role === 'taker' || role === 'take' ? smooth((t - (c.tm - 0.1)) / 0.12) : role === 'giver' || role === 'place' ? 1 - smooth((t - c.tr) / 0.16) : 1;
         const shape = (g.grip === 'side' && c.prop ? solveGrip(idol, side, this.prop(c.prop).size) : HANDS[g.grip]).map((v, i) => HANDS.open[i] + (v - HANDS.open[i]) * close), s0 = pose[sk] || HANDS.open;
         pose[sk] = s0.map((v, i) => v + (shape[i] - v) * w);
         if (c.lean) { const u = w * c.lean; pose.spine = [pose.spine[0] + 0.5 * u, pose.spine[1], pose.spine[2]]; pose.chest = [pose.chest[0] + 0.3 * u, pose.chest[1], pose.chest[2]]; pose.head = [pose.head[0] - 0.5 * u, pose.head[1], pose.head[2]]; }
@@ -199,8 +216,8 @@ export class Interact {
       const o = ownerAt(p, this.contacts, t); let X = this.objectAt(p, o.owner, o.grip, t, idols);
       const c = o.last || this.contacts.find((k) => k.prop === p.id && t < k.tr && t > k.tr - 0.12);
       if (c && Math.abs(t - c.tr) < 0.12) { // both hands are on the object here: average out the sub-millimetre IK residue
-        const next = c.kind === 'place' ? { owner: c.at, grip: null } : { owner: c.taker, grip: 'side' };
-        const A = this.objectAt(p, c.giver, c.kind === 'place' ? 'pinch' : 'palm', t, idols), B = this.objectAt(p, next.owner, next.grip, t, idols), u = smooth((t - c.tr + 0.12) / 0.24);
+        const pre = c.kind === 'place' ? c.grip || 'pinch' : 'palm', next = c.kind === 'place' ? { owner: c.at, grip: null } : { owner: c.taker, grip: c.grip || 'side' };
+        const A = this.objectAt(p, c.kind === 'take' ? c.at : c.giver, pre, t, idols), B = this.objectAt(p, next.owner, next.grip, t, idols), u = smooth((t - c.tr + 0.12) / 0.24);
         if (Math.abs(t - c.tr) < 0.02) this.qa.transfers.push({ prop: p.id, t: +t.toFixed(3), gapMm: +(A.p.distanceTo(B.p) * 1000).toFixed(1), tiltDeg: +(A.up.angleTo(B.up) * 57.3).toFixed(1) });
         X = { p: A.p.lerp(B.p, u), up: A.up.lerp(B.up, u).normalize(), fwd: A.fwd };
       }
@@ -209,7 +226,7 @@ export class Interact {
       p.obj.quaternion.setFromUnitVectors(UP, X.up);
       if (p.kind === 'die') { let a = 0; for (const s of p.toss || []) a += clamp((t - s.t0) / (s.t1 - s.t0)); p.obj.quaternion.multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(a * Math.PI * 4, a * Math.PI * 2, 0))); }
       if (p.kind === 'token') p.obj.quaternion.multiply(new THREE.Quaternion().setFromAxisAngle(UP, p.spin || 0));
-      if (o.grip === 'side' && p.kind === 'crystal') { const [who, side] = o.owner.split(':'); this.qa.finger = this.qa.finger || {}; for (const f of FINGERS) { const d = +(fingerDepth(idols[who], side, f, X, p.size) * 1000).toFixed(1), k = `${p.id}:${f}`; this.qa.finger[k] = Math.max(this.qa.finger[k] ?? -99, d); } this.qa.curl = { ...this.qa.curl, [p.id]: solveGrip(idols[who], side, p.size) }; }
+      if (o.grip === 'side' && !Array.isArray(o.owner) && (p.kind === 'crystal' || p.kind === 'capsule')) { const [who, side] = o.owner.split(':'); this.qa.finger = this.qa.finger || {}; for (const f of FINGERS) { const d = +(fingerDepth(idols[who], side, f, X, p.size) * 1000).toFixed(1), k = `${p.id}:${f}`; this.qa.finger[k] = Math.max(this.qa.finger[k] ?? -99, d); } this.qa.curl = { ...this.qa.curl, [p.id]: solveGrip(idols[who], side, p.size) }; }
       const f = Math.min(1, (t - p.t0 + 0.034) / (p.fadeIn ?? 0.001), (p.t1 - t) / (p.fadeOut ?? 0.001)); p.obj.scale.setScalar(Math.max(0.01, smooth(f)));
       const hit = c && c.kind === 'handoff' ? Math.exp(-Math.abs(t - c.tr) * 6) : 0;
       if (p.obj.userData.halo) p.obj.userData.halo.material.opacity = (p.kind === 'crystal' || !p.kind ? 0.14 : 0.2) + 0.22 * hit + 0.04 * Math.sin(t * 3);

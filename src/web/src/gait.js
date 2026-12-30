@@ -4,6 +4,7 @@
 // next swing. Everything is a pure function of time: seeking to a frame equals playing up to it.
 //   travel: { path: [[x,z],...], rollIn, rollOut, endYaw, cadence }   the first path point defaults to the current position
 //           rollIn/rollOut: already moving at the segment start / still moving at its end (cut into or out of a walk)
+//           roll: 0..1 how far the foot tips at heel strike and toe-off (1 = released songs; about 0.3 keeps the sole planted)
 //   pivot:  { yawTo }   turn on the spot with small alternating steps
 const smooth = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
 const lerp = (a, b, u) => a + (b - a) * u;
@@ -48,7 +49,7 @@ export function planTravel(s, P, stc, beat) {
   for (let k = s.rollIn ? 0 : 1; k <= n + (s.rollOut ? 2 : 0); k++) {
     const q = plant(k); if (!s.rollOut && k >= n - 1) q.yaw = yaw(s.t1), q.p = (() => { const c = C.at(C.len), sg = q.side === 'L' ? 1 : -1; return [c[0] + Math.cos(q.yaw) * stc * sg, c[1] - Math.sin(q.yaw) * stc * sg]; })();
     const f = prev[q.side], dist = Math.hypot(q.p[0] - f.p[0], q.p[1] - f.p[1]);
-    ev.push({ side: q.side, t0: q.tk - sw, t1: q.tk, from: f.p, to: q.p, y0: f.yaw, y1: f.yaw + wrap(q.yaw - f.yaw), lift: 0.035 + 0.05 * Math.min(1, dist / 0.8), roll: Math.min(1, dist / 0.7) });
+    ev.push({ side: q.side, t0: q.tk - sw, t1: q.tk, from: f.p, to: q.p, y0: f.yaw, y1: f.yaw + wrap(q.yaw - f.yaw), lift: 0.035 + 0.05 * Math.min(1, dist / 0.8), roll: Math.min(1, dist / 0.7) * (s.roll ?? 1) });
     prev[q.side] = q;
   }
   const info = { kind: 'travel', t0: s.t0, rollIn: !!s.rollIn, ev, init: prev0(s, P, plant), root: (t) => C.at(arc(t)), yaw, h, speed: v, stride: v * h, amp: (t) => Math.min(1, (arc(t + 0.05) - arc(t - 0.05)) / 0.1 / Math.max(0.1, v)) * Math.min(1, v * h / 0.5),

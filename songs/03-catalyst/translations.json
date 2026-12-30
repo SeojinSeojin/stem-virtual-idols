@@ -1,0 +1,133 @@
+{
+ "note": "Translations written by the coding agent (Claude). The top subtitle line is always the original lyric verbatim. The sung 'Delta G' is shown as sung; the panel is precise (ΔG°).",
+ "lines": [
+  {
+   "line_id": 0,
+   "korean": "촉매는 활성화 에너지를 낮춰",
+   "english": "A catalyst lowers the activation energy",
+   "highlight_terms": [
+    "활성화 에너지",
+    "activation energy"
+   ]
+  },
+  {
+   "line_id": 1,
+   "korean": "촉매는 반응 속도를 올려",
+   "english": "A catalyst raises the reaction rate",
+   "highlight_terms": [
+    "반응 속도",
+    "reaction rate"
+   ]
+  },
+  {
+   "line_id": 2,
+   "korean": "촉매는 새로운 경로를 열어",
+   "english": "A catalyst opens a new pathway",
+   "highlight_terms": [
+    "새로운 경로",
+    "new pathway"
+   ]
+  },
+  {
+   "line_id": 3,
+   "korean": "촉매는 평형을 바꾸지 않아",
+   "english": "But it never shifts the equilibrium",
+   "highlight_terms": [
+    "평형",
+    "equilibrium"
+   ]
+  },
+  {
+   "line_id": 4,
+   "korean": "정반응도 역반응도 똑같이 빨라져",
+   "english": "Forward and reverse speed up by the same factor",
+   "highlight_terms": [
+    "정반응",
+    "역반응",
+    "Forward",
+    "reverse"
+   ]
+  },
+  {
+   "line_id": 5,
+   "korean": "바뀌는 건 오직 속도뿐",
+   "english": "The only thing that changes is the speed",
+   "highlight_terms": [
+    "속도",
+    "speed"
+   ]
+  },
+  {
+   "line_id": 6,
+   "korean": "하나, 델타 H는 그대로",
+   "english": "One: ΔH stays the same",
+   "highlight_terms": [
+    "델타 H",
+    "ΔH"
+   ]
+  },
+  {
+   "line_id": 7,
+   "korean": "둘, 평형 상수 K는 그대로",
+   "english": "Two: the equilibrium constant K stays the same",
+   "highlight_terms": [
+    "평형 상수 K",
+    "equilibrium constant K"
+   ]
+  },
+  {
+   "line_id": 8,
+   "korean": "셋, 평형 수율은 그대로",
+   "english": "Three: the equilibrium yield stays the same",
+   "highlight_terms": [
+    "평형 수율",
+    "equilibrium yield"
+   ]
+  },
+  {
+   "line_id": 9,
+   "korean": "넷, 델타 G는 그대로",
+   "english": "Four: ΔG stays the same",
+   "highlight_terms": [
+    "델타 G",
+    "ΔG"
+   ]
+  },
+  {
+   "line_id": 10,
+   "korean": "다섯, 촉매 자신도 그대로",
+   "english": "Five: the catalyst itself stays the same",
+   "highlight_terms": [
+    "촉매 자신",
+    "catalyst itself"
+   ]
+  },
+  {
+   "line_id": 11,
+   "korean": "낮추고, 올리고, 열어 주는 촉매",
+   "english": "Lower it, raise it, open the way: catalyst",
+   "highlight_terms": [
+    "촉매",
+    "catalyst"
+   ]
+  },
+  {
+   "line_id": 12,
+   "korean": "바뀌는 건 속도뿐, 나머지는 그대로",
+   "english": "Only the speed changes, the rest stays the same",
+   "highlight_terms": [
+    "속도",
+    "speed"
+   ]
+  },
+  {
+   "line_id": 13,
+   "korean": "촉매는 낮춰, 속도만 올려",
+   "english": "A catalyst lowers the barrier and raises only the speed",
+   "highlight_terms": [
+    "속도",
+    "speed"
+   ]
+  }
+ ]
+}

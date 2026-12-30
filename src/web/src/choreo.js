@@ -57,6 +57,46 @@ const k = (b, o) => ({ b, ...o });
 // steps: [beat, foot, [x(left+), z(fwd+)] relative to routine home, lift]; travel: home shift per cycle
 const st = 0.11; // nominal half stance, scaled per idol at runtime
 export const ROUTINES = {
+  // SHORTCUT signature: DOWN (palms press the barrier down), UP (hands climb past the shoulders: faster), OPEN (the route
+  // opens to both sides), SAME (both hands level, side by side: equal). Two beats each; the second beat is the accent's
+  // follow-through. Weight changes sides on every word and the chest rotates against the hips. `phase` starts it on any word.
+  shortcut8: {
+    n: 8, travel: [0, 0],
+    steps: [[0, 'R', [-0.3, 0.04], 0.07], [1, 'L', [0.0, 0.1], 0.05], [2, 'L', [0.32, 0.02], 0.08], [3, 'R', [0.02, 0.1], 0.05], [4, 'R', [-0.34, 0.16], 0.07], [5, 'L', [0.3, 0.16], 0.05], [6, 'L', [0.14, 0.0], 0.05], [7, 'R', [-0.14, 0.0], 0.04]],
+    keys: [
+      k(0, { l: [0.16, -0.4, 0.8], r: M([0.2, -0.46, 0.76]), ls: 'open', rs: 'open', lp: POLE.down, rp: M(POLE.down), hr: [0, 0.12, 0.05], sp: [0.12, -0.08, 0], ch: [0.12, -0.16, 0.05], hd: [0.12, 0.1, 0.05], hy: -0.1, hx: -0.06 }),
+      k(1, { l: [0.2, -0.56, 0.7], r: M([0.2, -0.56, 0.7]), ls: 'open', rs: 'open', lp: POLE.down, rp: M(POLE.down), hr: [0, -0.06, 0], sp: [0.1, 0, 0], ch: [0.1, 0.06, 0], hd: [0.02, -0.08, -0.05], hy: -0.13, hx: 0.01 }),
+      k(2, { l: [0.36, 0.78, 0.4], r: M([0.4, 0.3, 0.62]), ls: 'open', rs: 'open', lp: POLE.down, rp: M(POLE.down), hr: [0, -0.12, -0.06], sp: [-0.04, 0.08, 0], ch: [-0.12, 0.18, 0.07], hd: [-0.12, 0.12, 0.08], hy: -0.01, hx: 0.06 }),
+      k(3, { l: [0.4, 0.56, 0.58], r: M([0.36, 0.84, 0.32]), ls: 'open', rs: 'open', lp: POLE.down, rp: M(POLE.down), hr: [0, 0.1, 0.05], sp: [-0.04, -0.08, 0], ch: [-0.14, -0.16, -0.06], hd: [-0.14, -0.12, -0.08], hy: 0.0, hx: -0.02 }),
+      k(3.6, { l: [-0.12, -0.12, 0.66], r: M([-0.12, -0.22, 0.6]), ls: 'soft', rs: 'soft', lp: POLE.down, rp: M(POLE.down), sp: [0.06, 0, 0], ch: [0.1, 0, 0], hd: [0.06, 0, 0], hy: -0.08, e: 'flow' }),
+      k(4, { l: [0.84, 0.12, 0.42], r: M([0.84, 0.12, 0.42]), ls: 'open', rs: 'open', lp: POLE.down, rp: M(POLE.down), hr: [0, 0.08, 0], sp: [-0.05, 0, 0], ch: [-0.12, 0.06, 0], hd: [-0.1, 0.1, 0.06], hy: -0.06, hx: -0.03 }),
+      k(5, { l: [0.88, 0.24, 0.3], r: M([0.88, 0.02, 0.36]), ls: 'open', rs: 'open', lp: POLE.down, rp: M(POLE.down), hr: [0, -0.08, 0.04], sp: [-0.05, 0, 0.04], ch: [-0.1, -0.1, 0.08], hd: [-0.06, -0.12, -0.08], hy: -0.05, hx: 0.05, e: 'flow' }),
+      k(6, { l: [0.3, -0.16, 0.78], r: M([0.3, -0.16, 0.78]), ls: 'open', rs: 'open', lp: POLE.down, rp: M(POLE.down), hr: [0, 0.06, 0], sp: [0.05, 0, 0], ch: [0.04, 0.1, 0], hd: [0.02, 0.14, 0.1], hy: -0.07, hx: 0.03 }),
+      k(7, { l: [0.32, -0.2, 0.74], r: M([0.32, -0.2, 0.74]), ls: 'open', rs: 'open', lp: POLE.down, rp: M(POLE.down), hr: [0, -0.06, 0], sp: [0.05, 0, 0], ch: [0.04, -0.1, 0], hd: [0.02, -0.14, -0.1], hy: -0.09, hx: -0.03 }),
+    ],
+  },
+  // the same four words in one beat each (final hook). SAME closes the bar.
+  shortcut4: {
+    n: 4, travel: [0, 0],
+    steps: [[0, 'R', [-0.3, 0.04], 0.07], [1, 'L', [0.3, 0.04], 0.07], [2, 'R', [-0.32, 0.16], 0.06], [3, 'R', [-0.14, 0.02], 0.05]],
+    keys: [
+      k(0, { l: [0.16, -0.4, 0.8], r: M([0.2, -0.46, 0.76]), ls: 'open', rs: 'open', lp: POLE.down, rp: M(POLE.down), hr: [0, 0.12, 0.05], sp: [0.12, -0.08, 0], ch: [0.12, -0.16, 0.05], hd: [0.1, 0.1, 0.05], hy: -0.11, hx: -0.05 }),
+      k(1, { l: [0.36, 0.78, 0.4], r: M([0.4, 0.5, 0.56]), ls: 'open', rs: 'open', lp: POLE.down, rp: M(POLE.down), hr: [0, -0.12, -0.06], sp: [-0.04, 0.08, 0], ch: [-0.12, 0.18, 0.07], hd: [-0.12, 0.12, 0.08], hy: -0.01, hx: 0.05 }),
+      k(2, { l: [0.84, 0.12, 0.42], r: M([0.84, 0.12, 0.42]), ls: 'open', rs: 'open', lp: POLE.down, rp: M(POLE.down), hr: [0, 0.08, 0], sp: [-0.05, 0, 0], ch: [-0.12, 0.06, 0], hd: [-0.1, 0.1, 0.06], hy: -0.06, hx: -0.03 }),
+      k(3, { l: [0.3, -0.16, 0.78], r: M([0.3, -0.16, 0.78]), ls: 'open', rs: 'open', lp: POLE.down, rp: M(POLE.down), hr: [0, 0.06, 0], sp: [0.05, 0, 0], ch: [0.04, 0.1, 0], hd: [0.02, 0.14, 0.1], hy: -0.08, hx: 0.02 }),
+    ],
+  },
+  // counting rap: a hand counts beside the face while the body keeps a side-to-side groove (seg.count = fingers up, 1..5)
+  count4: {
+    n: 4, travel: [0, 0],
+    steps: [[0, 'R', [-0.24, 0.05], 0.06], [1, 'L', [0.03, 0.08], 0.04], [2, 'L', [0.26, 0.05], 0.06], [3, 'R', [-0.03, 0.08], 0.04]],
+    keys: [
+      k(0, { l: [0.3, -0.62, 0.42], r: M([0.36, 0.16, 0.56]), ls: 'soft', rs: 'open', lp: POLE.out, rp: M(POLE.down), hr: [0, 0.12, 0.05], ch: [0.02, -0.18, 0.05], hd: [0.02, 0.12, 0.08], hy: -0.05, hx: -0.05 }),
+      k(1, { l: [0.36, -0.5, 0.52], r: M([0.3, 0.04, 0.62]), ls: 'soft', rs: 'open', lp: POLE.out, rp: M(POLE.down), hr: [0, -0.04, 0], ch: [0.08, 0, 0], hd: [0.08, 0.02, -0.04], hy: -0.08 }),
+      k(2, { l: [0.62, -0.28, 0.6], r: M([0.4, 0.2, 0.52]), ls: 'open', rs: 'open', lp: POLE.down, rp: M(POLE.down), hr: [0, -0.12, -0.05], ch: [-0.02, 0.16, -0.05], hd: [-0.02, -0.12, -0.08], hy: -0.04, hx: 0.06 }),
+      k(3, { l: [0.4, -0.5, 0.5], r: M([0.3, 0.06, 0.6]), ls: 'soft', rs: 'open', lp: POLE.out, rp: M(POLE.down), hr: [0, 0.04, 0], ch: [0.08, 0, 0], hd: [0.08, 0, 0.03], hy: -0.08 }),
+    ],
+  },
   groove8: {
     n: 8, travel: [0, 0],
     steps: [[0, 'R', [-0.38, 0]], [1, 'L', [-0.14, 0]], [2, 'L', [0.38, 0]], [3, 'R', [0.14, 0]], [4, 'R', [-0.12, 0.26]], [5, 'L', [0.12, 0.26]], [6, 'R', [-0.12, 0]], [7, 'L', [0.12, 0]]],
@@ -325,7 +365,8 @@ export class Choreo {
             const sgn = foot === 'L' ? 1 : -1;
             const x = off[0] * this.stS * (s.scale || 1) + (Math.abs(off[0]) < 0.2 ? 0 : 0) , z = off[1] * (s.scale || 1);
             const xx = Math.sign(off[0]) === sgn || off[0] === 0 ? x : x; // offsets already side-specific
-            P.step(tb - sw * 0.55, sw * 0.9, foot, W(xx, z, home), lift ?? 0.06);
+            // seg.cut: the cue starts on a cut, so no step may begin in the previous shot
+            P.step(s.cut ? Math.max(tb - sw * 0.55, s.t0 + 0.001) : tb - sw * 0.55, sw * 0.9, foot, W(xx, z, home), lift ?? 0.06);
           }
           home = W(R.travel[0], R.travel[1] * (s.scale || 1), home);
           P.cur.pos = home.slice();
@@ -478,6 +519,7 @@ export class Choreo {
       const g = lowerGait(seg._gait, t, this.idol.legLen);
       if (seg.ground) { const y = this.ground(seg, ...g.root); g.rootY = y; g.feet.L[1] += y; g.feet.R[1] += y; }
       return g;
+    }
     if (seg && seg._stroll) {
       const G = seg._stroll, l = G.foot(t, 'L'), r = G.foot(t, 'R'), root = G.pos(t), yaw = G.yaw(t), c = G.cyc(t);
       const gL = this.ground(seg, ...l.pos), gR = this.ground(seg, ...r.pos), f = (q, g) => [q.pos[0], g + q.lift, q.pos[1], q.pitch, q.yaw - yaw];
@@ -575,6 +617,7 @@ const DEFAULT_FACE = {
 function evalMove(s, c, ch) {
   const R = ROUTINES[s.move];
   const base = R ? routinePose(R, s, c, ch) : (MOVES[s.move] || MOVES.idle)(c);
+  if (s.count) base.hsR = [s.count > 4 ? 0.02 : 0.95, ...[1, 2, 3, 4].map((i) => (s.count >= i ? 0 : 1))]; // fingers counted from the index
   if (s.expr) base.expr = { ...base.expr, ...s.expr };
   if (s.arms && ARMS[s.arms]) { const A = ARMS[s.arms](c); for (const k of Object.keys(A)) base[k] = A[k]; }
   // Relaxed duet gestures. Guide the upper arm down while keeping the
@@ -609,6 +652,7 @@ const ARMS = {
     const u = smooth(c.lt / 0.7), g = c.low.gait || 0;
     return { hl: [0.18 + 0.05 * u, -0.9 + 0.12 * u, 0.12 + 0.2 * u - 0.06 * g], hr: [-0.18 - 0.05 * u, -0.9 + 0.12 * u, 0.12 + 0.2 * u + 0.06 * g], hsL: HS.soft, hsR: HS.soft, pl: NEAR, pr: M(NEAR) };
   },
+  leadL: c => { const g = c.low.gait || 0; return { hl: [0.36, -0.42 + 0.03 * g, 0.66], hsL: HS.open, pl: POLE.down }; }, // leading someone on: the free hand shows the way
   farewell: c => {
     const u = smooth((c.lt - .18) / .77);
     return { head: [.08, .55 * u, -.05 * u], neck: [0, .21 * u, 0], chest: [.04, .22 * u, 0], spine: [.02, .12 * u, 0] };
@@ -747,6 +791,19 @@ export const MOVES = {
     const other = c.seg.gesture === 'hold' ? H3(rest, [0.02, -0.58, 0.4], g) : rest;
     return P({ hl: left ? hand : other, hr: M(left ? other : hand), pl: NEAR, pr: M(NEAR), hsL: HS.soft, hsR: HS.soft,
       hipX: -0.02 * Math.sign(y), spine: [0.012 * br, 0.1 * y * u, 0], chest: [0.01 * br, 0.16 * y * u, 0], neck: [0, 0.2 * y * u, 0], head: [0.05 + (c.seg.down || 0), 0.42 * y * u, 0.03 * Math.sign(y)] });
+  },
+  // SHORTCUT. One arm shows a direction, then the other one the way back (seg.swap: seconds of each change of side).
+  bothways: (c) => {
+    let u = 0; for (const [i, q] of (c.seg.swap || [0, 0.8]).entries()) { const v = smooth((c.lt - q) / 0.38); u = u * (1 - v) + (i % 2 ? -1 : 1) * v; }
+    const a = Math.max(0, u), b = Math.max(0, -u), lo = [0.24, -0.56, 0.46], hi = [0.78, 0.0, 0.52];
+    return addG(P({ hr: M(H3(lo, hi, a)), hl: H3(lo, hi, b), pl: POLE.down, pr: M(POLE.down), hsL: HS.open, hsR: HS.open, hipX: -0.035 * u, hipRot: [0, -0.06 * u, -0.04 * u],
+      spine: [0.03, -0.08 * u, 0], chest: [-0.03, -0.14 * u, 0], head: [-0.02, -0.16 * u, 0.07 * u] }), groove(c, 0.7));
+  },
+  // closing pose: the outer arm opens high, the inner hand stays low toward the partner (seg.inner: 'L' | 'R')
+  hero: (c) => {
+    const k = smooth(c.lt / 0.45), m = c.seg.inner === 'L' ? 1 : -1, br = Math.sin(c.lt * 2.2) * 0.012, up = H3([0.3, -0.5, 0.5], [0.56, 0.74, 0.3], k), low = [0.3, -0.72, 0.36];
+    return P({ hl: m > 0 ? low : up, hr: M(m > 0 ? up : low), pl: POLE.down, pr: M(POLE.down), hsL: HS.open, hsR: HS.open, hipX: 0.03 * m * k, hipRot: [0, -0.08 * m * k, 0.03 * m * k],
+      spine: [-0.03 * k + br, 0.05 * m * k, 0], chest: [-0.09 * k + br, 0.08 * m * k, -0.04 * m * k], head: [-0.05 * k, 0.05 * m, 0.09 * m * k] });
   },
   // LET ME GO.
   gather: (c) => {

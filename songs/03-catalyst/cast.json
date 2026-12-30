@@ -1,0 +1,86 @@
+{
+ "song": "03-catalyst",
+ "mode": "duo",
+ "members": [
+  "bomi",
+  "haeon"
+ ],
+ "center": "bomi",
+ "voice_analysis": "pYIN on the Demucs vocal stem. Lines 0-5 centre on E-flat4 (311 Hz): BOMI. Lines 6-10 centre on E-flat3 (155 Hz): HAEON, until 26.6 s where the line climbs to B-flat4-D5: BOMI. Lines 11-13 are two-part (E-flat4 with A-flat3): both. Words 7.2-7.8 and 10.0-10.9 s carry a second voice: both.",
+ "parts": {
+  "default": [
+   "bomi",
+   "haeon"
+  ]
+ },
+ "wardrobe": {
+  "default": {
+   "bomi": "v2_street_b",
+   "haeon": "v2_academy_b"
+  },
+  "changes": [
+   {
+    "t": 29.89,
+    "outfit": {
+     "bomi": "v2_soft_a",
+     "haeon": "v2_academy_a"
+    }
+   }
+  ]
+ },
+ "recolor": {
+  "note": "Load-time colourway only; approved VRMs unchanged. BOMI cream + tangerine, HAEON cream + teal.",
+  "haeon/v2_academy_b": [
+   {
+    "match": "^Look_N00_007_01_Accessory_Tie",
+    "to": "#2A9D8F",
+    "shade": 0.75
+   },
+   {
+    "match": "^Look_N00_001_01_Bottoms",
+    "to": "#3f7f7c",
+    "shade": 0.72
+   }
+  ],
+  "haeon/v2_academy_a": [
+   {
+    "match": "^Look_N00_007_01_Tops_01_CLOTH",
+    "to": "#3aa99b",
+    "shade": 0.72,
+    "outline": "#1b5f58"
+   },
+   {
+    "match": "^Look_N00_007_01_Accessory_Tie",
+    "to": "#E9C46A",
+    "shade": 0.75
+   },
+   {
+    "match": "^Look_N00_001_01_Bottoms",
+    "to": "#fff4e2",
+    "shade": 0.84,
+    "gain": 1.12
+   }
+  ],
+  "bomi/v2_soft_a": [
+   {
+    "match": "^Look_N00_002_03_Tops",
+    "to": "#ff9c74",
+    "shade": 0.86,
+    "gain": 1.12,
+    "outline": "#a8492f"
+   },
+   {
+    "match": "^Look_N00_010_01_Onepiece",
+    "to": "#ff9c74",
+    "shade": 0.86,
+    "gain": 1.12,
+    "outline": "#a8492f"
+   },
+   {
+    "match": "^Look_N00_008_01_Shoes",
+    "to": "#fff3e0",
+    "shade": 0.8
+   }
+  ]
+ }
+}

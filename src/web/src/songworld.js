@@ -14,6 +14,7 @@ import { buildNT } from './props_nt.js';
 import { buildGD } from './props_gd.js';
 import { buildRL } from './props_rl.js';
 import { buildMaze } from './props_maze.js';
+import { buildCatalyst } from './props_catalyst.js';
 import { NT_PANELS } from './hud_nt.js';
 import { GD_PANELS } from './hud_gd.js';
 import { RL_PANELS } from './hud_rl.js';
@@ -148,6 +149,7 @@ export class SongWorld {
     else if (this.world === 'gradient') this.impl = buildGD(this);
     else if (this.world === 'rl') this.impl = buildRL(this);
     else if (this.world === 'maze') this.impl = buildMaze(this);
+    else if (this.world === 'catalyst') this.impl = buildCatalyst(this);
     for (const g of Object.values(this.sets)) { g.visible = false; this.root.add(g); }
     // words
     this.words = (sb.words || []).map((w) => ({ ...w, obj: null }));
@@ -230,7 +232,6 @@ export class SongWorld {
 
   // words follow hands: call after the performers are posed for this frame
   post(t, o) {
-    this.impl?.post?.(t, o);
     const { setName, camera, bp = 0, idols } = o;
     if (this.impl && this.impl.post) this.impl.post(t, o);
     for (const w of this.words) {

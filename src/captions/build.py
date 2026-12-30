@@ -26,6 +26,14 @@ def build(song_dir, out_dir):
             if l["line_id"] == rt["line_id"]:
                 l.update(start=rt["start"], end=rt["end"], display_end=rt.get("display_end", rt["end"] + 0.3), words=[], needs_review=True)
 
+    # words: correct single word times found by ear/onset analysis, the other words of the line stay as aligned
+    for w in ov.get("words", []):
+        for l in al:
+            if l["line_id"] == w["line_id"]:
+                l["words"][w["index"]].update({k: w[k] for k in ("start", "end") if k in w})
+                l.update(start=l["words"][0]["start"], end=max(l["end"], l["words"][-1]["end"]))
+                l["display_end"] = max(l["display_end"], l["end"] + 0.15)
+
     cues = []
     for l in al:
         t = tr[l["line_id"]]
