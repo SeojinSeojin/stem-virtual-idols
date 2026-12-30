@@ -380,3 +380,7 @@ Masters: release `rl-beyond-the-maze-v2`, uploaded unchanged (SHA-256 checked by
 ## MBTI Toon v5 YouTube batch
 
 Owner approved EP001–013 on 2026-12-30. The upload branch uses the private v5 masters, designed thumbnails and Korean captions. Use publish-now with mbti-all on upload/mbti-20261230 to resume in order. Check the private publishing manifest for actual visibility.
+
+### MBTI upload retries
+
+The upload branch queues failed items through mbti_queue.py and separate GitHub environment wait timers (mbti-retry-15m and mbti-retry-180m). An individual publisher failure gets three retries. Exit 75 stops further uploads and carries over untouched items with up to ten quota retries. Each retry filters public video checksums from the channel journal. Ambiguous uploads retain the existing recovery gate. The wait job releases the channel lock, uses no YouTube secrets and requires the same branch commit before dispatch. A failed channel check, infrastructure error, cancellation or exhausted retry budget requires inspection. A manual publish-now with mbti-all skips recorded successes. Simulated item, quota, recovery and validation scenarios passed locally.

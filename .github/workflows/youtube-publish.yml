@@ -56,6 +56,9 @@ jobs:
 
   publish:
     needs: verify
+    outputs:
+      retry: ${{ steps.upload.outputs.retry }}
+      delay: ${{ steps.upload.outputs.delay }}
     concurrency:
       group: stem-pop-youtube-channel
       queue: max
@@ -81,6 +84,7 @@ jobs:
       - name: Test publisher
         run: python -m unittest discover -s scripts/publishing -v
       - name: Run publisher
+        id: upload
         env:
           EVENT_SCHEDULE: ${{ github.event.schedule }}
           MODE: ${{ inputs.mode || (vars.PUBLISH_ENABLED == 'true' && 'scheduled' || 'resume-pilot') }}
@@ -99,14 +103,32 @@ jobs:
             echo "Temporary launch window is over"
             exit 0
           fi
-          if [[ "$VIDEO_ID" == mbti-all && "$MODE" == publish-now ]]; then
-            for n in {001..013}; do
-              python scripts/publishing/publish.py publish-now --only "mbti-$n"
-            done
-            exit 0
+          if [[ "$MODE" == publish-now ]]; then
+            exec python scripts/publishing/mbti_queue.py "$VIDEO_ID"
           fi
           args=("$MODE")
           if [[ -n "$VIDEO_ID" ]]; then
             args+=(--only "$VIDEO_ID")
           fi
           python scripts/publishing/publish.py "${args[@]}"
+
+  retry:
+    needs: publish
+    if: >-
+      !cancelled() && startsWith(needs.publish.outputs.retry, 'mbti-retry-') &&
+      (needs.publish.outputs.delay == '15' || needs.publish.outputs.delay == '180')
+    environment: mbti-retry-${{ needs.publish.outputs.delay }}m
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - name: Dispatch only the remaining approved episodes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SELECTION: ${{ needs.publish.outputs.retry }}
+        run: |
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_REF_NAME" --jq .sha)" = "$GITHUB_SHA"
+          gh workflow run youtube-publish.yml --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" \
+            -f mode=publish-now -f video_id="$SELECTION"
