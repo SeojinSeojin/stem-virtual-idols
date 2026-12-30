@@ -32,19 +32,40 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: stem-pop-youtube-channel
-  cancel-in-progress: false
-
 jobs:
+  verify:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/upload/mbti-20261230' && startsWith(inputs.video_id, 'mbti-')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065b
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r config/publishing/requirements.txt
+      - name: Verify channel before joining the publishing queue
+        if: inputs.mode != 'dry-run'
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          YOUTUBE_CHANNEL_ID: ${{ secrets.YOUTUBE_CHANNEL_ID }}
+        run: python scripts/publishing/publish.py check-auth
+
   publish:
+    needs: verify
+    concurrency:
+      group: stem-pop-youtube-channel
+      queue: max
     if: >-
       github.event_name == 'workflow_dispatch' &&
-      github.ref == 'refs/heads/upload/catalyst-20261230' &&
+      github.ref == 'refs/heads/upload/mbti-20261230' &&
       (inputs.mode == 'check-auth' ||
-       ((inputs.mode == 'dry-run' || inputs.mode == 'publish-now' || inputs.mode == 'status') && startsWith(inputs.video_id, 'catalyst-')))
+       ((inputs.mode == 'dry-run' || inputs.mode == 'publish-now' || inputs.mode == 'status') && startsWith(inputs.video_id, 'mbti-')))
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 100
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -76,6 +97,12 @@ jobs:
         run: |
           if [[ "$EVENT_SCHEDULE" == "7 * 4-6 12 *" && "$(date -u +%Y)" != "2026" ]]; then
             echo "Temporary launch window is over"
+            exit 0
+          fi
+          if [[ "$VIDEO_ID" == mbti-all && "$MODE" == publish-now ]]; then
+            for n in {001..013}; do
+              python scripts/publishing/publish.py publish-now --only "mbti-$n"
+            done
             exit 0
           fi
           args=("$MODE")

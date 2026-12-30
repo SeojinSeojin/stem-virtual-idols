@@ -376,3 +376,7 @@ Masters: release `rl-beyond-the-maze-v2`, uploaded unchanged (SHA-256 checked by
 - `publish-calendar` uploads one approved video privately and takes the next free slot of `releases.json`; `publish_after` keeps a Short behind its MV. `status` is a read-only check. `release-now` makes a scheduled upload public at once; the owner asked for that here.
 - Korean and English captions are serving. The MV uses the release thumbnail; the Short uses its own 41.0 s frame, because the release thumbnail is 16:9.
 - Both public pages offer 2160p. Playback has not been reviewed.
+
+## MBTI Toon v5 YouTube batch
+
+Owner approved EP001–013 on 2026-12-30. The upload branch uses the private v5 masters, designed thumbnails and Korean captions. Use publish-now with mbti-all on upload/mbti-20261230 to resume in order. Check the private publishing manifest for actual visibility.

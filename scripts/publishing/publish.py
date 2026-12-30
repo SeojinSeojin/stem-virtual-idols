@@ -36,6 +36,10 @@ def quiz_body(entry, metadata, marker):
 
 
 def video_body(entry, metadata, marker):
+    if entry.get("format") == "mbti":
+        body = quiz_body(entry, metadata, marker)
+        body["snippet"].update(categoryId="23", defaultAudioLanguage="ko")
+        return body
     if entry.get("format") == "quiz":
         return quiz_body(entry, metadata, marker)
     title = metadata["title"]
@@ -257,7 +261,13 @@ def prepare(entry, metadata, work, cache):
     out.mkdir(parents=True, exist_ok=True)
     path = download(entry, cache)
     duration = verify_video(path, entry)
-    counts = "on screen" if entry.get("format") == "quiz" else captions(entry, duration, out)
+    if entry.get("format") == "mbti":
+        spec = entry["korean"]
+        srt = download({"asset": spec["name"], "release": entry["release"], "sha256": spec["sha256"]}, cache)
+        (out / "korean.srt").write_bytes(srt.read_bytes())
+        counts = "Korean"
+    else:
+        counts = "on screen" if entry.get("format") == "quiz" else captions(entry, duration, out)
     selected = thumbnail(path, entry, metadata, duration, out)
     body = video_body(entry, metadata, "stempop-sha256-" + entry["sha256"])
     (out / "metadata.json").write_text(json.dumps(body, ensure_ascii=False, indent=2) + "\n",
@@ -269,14 +279,15 @@ def prepare(entry, metadata, work, cache):
 
 def register_captions(yt, journal, record, out):
     video_id = record["youtube_video_id"]
-    pending = [field for field in TRACKS if record["subtitle_status"].get(field, {}).get("status") != "serving"]
+    tracks = {"korean": ("ko", "한국어")} if (out / "korean.srt").exists() else TRACKS
+    pending = [field for field in tracks if record["subtitle_status"].get(field, {}).get("status") != "serving"]
     repaired = set()
     for attempt in range(12):
         if not pending:
             return
         existing = yt.caption_tracks(video_id)
         for field in pending[:]:
-            language, name = TRACKS[field]
+            language, name = tracks[field]
             saved = record["subtitle_status"].get(field, {})
             matches = [item for item in existing if item["id"] == saved.get("id") or
                        (item["snippet"]["name"] == name and item["snippet"]["language"] == language)]
@@ -488,7 +499,7 @@ def main():
     if args.mode != "dry-run" and any(entry.get("needs_owner_ok") for entry in approved if entry["id"] == args.only):
         raise ValueError(f"{args.only} still needs the owner's approval (docs/QUIZ_UPLOAD_GUIDE.md)")
     if args.mode == "scheduled":
-        approved = [entry for entry in approved if entry.get("format") != "quiz"]  # quizzes go out only by publish-now
+        approved = [entry for entry in approved if entry.get("format") not in ("quiz", "mbti")]  # quizzes go out only by publish-now
     if args.only:
         approved = [entry for entry in approved if entry["id"] == args.only]
     entries = discover(approved)

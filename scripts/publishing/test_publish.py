@@ -78,6 +78,22 @@ class PublishingTests(unittest.TestCase):
                 publish(entry, {}, SimpleNamespace(work=Path("."), cache=Path(".")), yt, journal, None, pilot=True)
         yt.upload.assert_not_called()
 
+    def test_mbti_korean_track_and_category(self):
+        yt = Mock()
+        yt.caption_tracks.return_value = [
+            {"id": "ko", "snippet": {"name": "한국어", "language": "ko", "status": "serving"}}
+        ]
+        record = {"youtube_video_id": "existing", "subtitle_status": {}}
+        with TemporaryDirectory() as folder:
+            (Path(folder) / "korean.srt").touch()
+            register_captions(yt, Mock(), record, Path(folder))
+        yt.upload_caption.assert_not_called()
+        self.assertEqual(set(record["subtitle_status"]), {"korean"})
+        body = video_body({"format": "mbti"}, load("metadata.json")["mbti-001"], "test")
+        self.assertEqual(body["snippet"]["categoryId"], "23")
+        self.assertTrue(body["status"]["containsSyntheticMedia"])
+        self.assertEqual(body["status"]["privacyStatus"], "private")
+
     def test_serving_captions_are_reconciled_without_reinserting(self):
         yt = Mock()
         yt.caption_tracks.return_value = [

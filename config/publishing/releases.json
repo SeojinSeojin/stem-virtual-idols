@@ -1822,6 +1822,435 @@
         0,
         40.366667
       ]
+    },
+    {
+      "id": "mbti-001",
+      "song": "mbti-toon",
+      "kind": "short",
+      "format": "mbti",
+      "version": 5,
+      "release": "mbti-toon-v5-20261230",
+      "asset": "001-4k.mp4",
+      "sha256": "680b96c8b44ba22547cb5d0216a69cbf6ec4156f0d663a90954a49e8628f93cb",
+      "resolution": [
+        2160,
+        3840
+      ],
+      "frames": [
+        [
+          0.5333333333333333,
+          "center",
+          1
+        ]
+      ],
+      "window": [
+        0,
+        22.366666666666667
+      ],
+      "thumbnail_asset": {
+        "name": "001-thumb.jpg",
+        "sha256": "c8fd79b9e9b129505723c3a82b7b12ff6023f6dcbfa7cd471cfa02a15b18e09a"
+      },
+      "korean": {
+        "name": "001-ko.srt",
+        "sha256": "eaab6ca9c6b562aff83e7052e57f973b749139245a134efa869bff58337e8a1e"
+      }
+    },
+    {
+      "id": "mbti-002",
+      "song": "mbti-toon",
+      "kind": "short",
+      "format": "mbti",
+      "version": 5,
+      "release": "mbti-toon-v5-20261230",
+      "asset": "002-4k.mp4",
+      "sha256": "ab4d8a10c41a44f47918b4d4ff818f1170618d25da095391ec433cbc6f59c3eb",
+      "resolution": [
+        2160,
+        3840
+      ],
+      "frames": [
+        [
+          0.7666666666666667,
+          "center",
+          1
+        ]
+      ],
+      "window": [
+        0,
+        23
+      ],
+      "thumbnail_asset": {
+        "name": "002-thumb.jpg",
+        "sha256": "c68c31e6d2d447bae9fd60697299e7138818b265ba59b73297db0dec684fc3cd"
+      },
+      "korean": {
+        "name": "002-ko.srt",
+        "sha256": "55b127a13fd1b749934de0a586c66303523439ea56ce01566a80d1416b13c85c"
+      }
+    },
+    {
+      "id": "mbti-003",
+      "song": "mbti-toon",
+      "kind": "short",
+      "format": "mbti",
+      "version": 5,
+      "release": "mbti-toon-v5-20261230",
+      "asset": "003-4k.mp4",
+      "sha256": "88ef18ac228eae27ebf93fd3a915ac003b9ab46d12b2738e90f5ad52d7e7b537",
+      "resolution": [
+        2160,
+        3840
+      ],
+      "frames": [
+        [
+          0.5333333333333333,
+          "center",
+          1
+        ]
+      ],
+      "window": [
+        0,
+        18.666666666666668
+      ],
+      "thumbnail_asset": {
+        "name": "003-thumb.jpg",
+        "sha256": "85ec7696ac79710d52927dbfad2e79dffc1d7e1f8f3c8a9a0a836e8ba4294bac"
+      },
+      "korean": {
+        "name": "003-ko.srt",
+        "sha256": "83fe4d106c1f70eee1b9489f53bc9f83f76f3ef97d41e77e8c241241290de94f"
+      }
+    },
+    {
+      "id": "mbti-004",
+      "song": "mbti-toon",
+      "kind": "short",
+      "format": "mbti",
+      "version": 5,
+      "release": "mbti-toon-v5-20261230",
+      "asset": "004-4k.mp4",
+      "sha256": "61777fcb852e31e1db386b41dbe2714e00f99f7b6737461f548b473e8f220cbc",
+      "resolution": [
+        2160,
+        3840
+      ],
+      "frames": [
+        [
+          0.5333333333333333,
+          "center",
+          1
+        ]
+      ],
+      "window": [
+        0,
+        20.133333333333333
+      ],
+      "thumbnail_asset": {
+        "name": "004-thumb.jpg",
+        "sha256": "8f51c0c526023e3304d606e76602e6e9a7196d74c5dcd50cded59063aacc024c"
+      },
+      "korean": {
+        "name": "004-ko.srt",
+        "sha256": "c0d2a605baf53b4877dd54d68da17752f75adeac53cef1b46c64cf96c4c4cb6f"
+      }
+    },
+    {
+      "id": "mbti-005",
+      "song": "mbti-toon",
+      "kind": "short",
+      "format": "mbti",
+      "version": 5,
+      "release": "mbti-toon-v5-20261230",
+      "asset": "005-4k.mp4",
+      "sha256": "8013674c3c18a51b4a50a8a58c7e943300385c48bb98d0edbc9ed2a05be201ca",
+      "resolution": [
+        2160,
+        3840
+      ],
+      "frames": [
+        [
+          0.8,
+          "center",
+          1
+        ]
+      ],
+      "window": [
+        0,
+        19.533333333333335
+      ],
+      "thumbnail_asset": {
+        "name": "005-thumb.jpg",
+        "sha256": "f5597f99eb8d4100b8c1945a9a2b45a6a0e631226c364e41e51b371d277d182c"
+      },
+      "korean": {
+        "name": "005-ko.srt",
+        "sha256": "af3ef2e8f000628814b5315b239f76370c8fc87374496a64e0463e008ccab994"
+      }
+    },
+    {
+      "id": "mbti-006",
+      "song": "mbti-toon",
+      "kind": "short",
+      "format": "mbti",
+      "version": 5,
+      "release": "mbti-toon-v5-20261230",
+      "asset": "006-4k.mp4",
+      "sha256": "4eb4de51c55aa9772b92c85ebd964cd47ce64571b33b3beede54cb7369c98792",
+      "resolution": [
+        2160,
+        3840
+      ],
+      "frames": [
+        [
+          0.9,
+          "center",
+          1
+        ]
+      ],
+      "window": [
+        0,
+        27.333333333333332
+      ],
+      "thumbnail_asset": {
+        "name": "006-thumb.jpg",
+        "sha256": "d01a04d48a2e73bf62e85fbf1e36068726f4b00f926ad5e386c02a712fac4298"
+      },
+      "korean": {
+        "name": "006-ko.srt",
+        "sha256": "0f20e18de7d05ab6a807e9e74770854eb88fa0f48100134c75279e69fc0e5229"
+      }
+    },
+    {
+      "id": "mbti-007",
+      "song": "mbti-toon",
+      "kind": "short",
+      "format": "mbti",
+      "version": 5,
+      "release": "mbti-toon-v5-20261230",
+      "asset": "007-4k.mp4",
+      "sha256": "f62f524ee7084d89b7beabbc013bd24246f14aa180feb3437be2f6d611260a66",
+      "resolution": [
+        2160,
+        3840
+      ],
+      "frames": [
+        [
+          0.8333333333333334,
+          "center",
+          1
+        ]
+      ],
+      "window": [
+        0,
+        22.033333333333335
+      ],
+      "thumbnail_asset": {
+        "name": "007-thumb.jpg",
+        "sha256": "037714a1f1b6cc35cbdfa913d18152bf543b37ca7fb87f8ce00666afabbddc91"
+      },
+      "korean": {
+        "name": "007-ko.srt",
+        "sha256": "5757c77749417c6413ffbee49aec34a30653c8efac7900c9391ec806ebdc609a"
+      }
+    },
+    {
+      "id": "mbti-008",
+      "song": "mbti-toon",
+      "kind": "short",
+      "format": "mbti",
+      "version": 5,
+      "release": "mbti-toon-v5-20261230",
+      "asset": "008-4k.mp4",
+      "sha256": "be657b6aeef0923077ac7670b42a83219264417b87d429cdc248d56d3b2fe2b0",
+      "resolution": [
+        2160,
+        3840
+      ],
+      "frames": [
+        [
+          0.7666666666666667,
+          "center",
+          1
+        ]
+      ],
+      "window": [
+        0,
+        24.133333333333333
+      ],
+      "thumbnail_asset": {
+        "name": "008-thumb.jpg",
+        "sha256": "67016bd6e77f88bfccc5e911db0415f40bbe3aab268d7bf0e77d6708fb491e25"
+      },
+      "korean": {
+        "name": "008-ko.srt",
+        "sha256": "89b45e2bf4bc039b207de9076ffda51400ef0458197088490bbe90af8d5e20a8"
+      }
+    },
+    {
+      "id": "mbti-009",
+      "song": "mbti-toon",
+      "kind": "short",
+      "format": "mbti",
+      "version": 5,
+      "release": "mbti-toon-v5-20261230",
+      "asset": "009-4k.mp4",
+      "sha256": "1e9f42712ef9fcdef38428bd918bb948599fd6b27668b8f850c78e4d6f381b6e",
+      "resolution": [
+        2160,
+        3840
+      ],
+      "frames": [
+        [
+          1.2,
+          "center",
+          1
+        ]
+      ],
+      "window": [
+        0,
+        25.433333333333334
+      ],
+      "thumbnail_asset": {
+        "name": "009-thumb.jpg",
+        "sha256": "d521edf718973adcb48ae4dee99e6ab7016dcbafbf3e944213e9043cc20fe3e6"
+      },
+      "korean": {
+        "name": "009-ko.srt",
+        "sha256": "d71dc7ad3deec3779771b6e72b112b5a774b9bf268330ca4550cbde9e8e96104"
+      }
+    },
+    {
+      "id": "mbti-010",
+      "song": "mbti-toon",
+      "kind": "short",
+      "format": "mbti",
+      "version": 5,
+      "release": "mbti-toon-v5-20261230",
+      "asset": "010-4k.mp4",
+      "sha256": "e0ec82aecdcdbced928ded6d6052a3d26528bf84aa5ad9fd7cd7548859988472",
+      "resolution": [
+        2160,
+        3840
+      ],
+      "frames": [
+        [
+          0.7666666666666667,
+          "center",
+          1
+        ]
+      ],
+      "window": [
+        0,
+        27.2
+      ],
+      "thumbnail_asset": {
+        "name": "010-thumb.jpg",
+        "sha256": "ccd44e09849e77d71f3d5214285262e33237d4e0e63490192743dcf8f22b8987"
+      },
+      "korean": {
+        "name": "010-ko.srt",
+        "sha256": "d0c155da515e279518746168766af953086e4483cc9153c4bd8c804afad6fc1b"
+      }
+    },
+    {
+      "id": "mbti-011",
+      "song": "mbti-toon",
+      "kind": "short",
+      "format": "mbti",
+      "version": 5,
+      "release": "mbti-toon-v5-20261230",
+      "asset": "011-4k.mp4",
+      "sha256": "1a78b36bf2f2e6892ad70d5edb19aa8161567372dd62939175ab7a5a2757dabc",
+      "resolution": [
+        2160,
+        3840
+      ],
+      "frames": [
+        [
+          0.7333333333333333,
+          "center",
+          1
+        ]
+      ],
+      "window": [
+        0,
+        21.666666666666668
+      ],
+      "thumbnail_asset": {
+        "name": "011-thumb.jpg",
+        "sha256": "63b302d1c11fdc8681222001379b261ae6bdb2f5a5ec17750afdc6230f462f71"
+      },
+      "korean": {
+        "name": "011-ko.srt",
+        "sha256": "9dbab890b51a477b56563d7dc8b7e19e0023343c9109c7aad9b9c003065e3d66"
+      }
+    },
+    {
+      "id": "mbti-012",
+      "song": "mbti-toon",
+      "kind": "short",
+      "format": "mbti",
+      "version": 5,
+      "release": "mbti-toon-v5-20261230",
+      "asset": "012-4k.mp4",
+      "sha256": "131683dec28f6c9f29b6a8fed3a7344379d6b59b1c972b569399cbfb3e3cf5b7",
+      "resolution": [
+        2160,
+        3840
+      ],
+      "frames": [
+        [
+          0.7333333333333333,
+          "center",
+          1
+        ]
+      ],
+      "window": [
+        0,
+        22.2
+      ],
+      "thumbnail_asset": {
+        "name": "012-thumb.jpg",
+        "sha256": "fd830314b84eabf74de798582774316fab059b30edb02b124e7343c812abd3a9"
+      },
+      "korean": {
+        "name": "012-ko.srt",
+        "sha256": "72151b2acefc5e2bdd4287ade73805fac3eec7997a200228186f1b61c9691cb6"
+      }
+    },
+    {
+      "id": "mbti-013",
+      "song": "mbti-toon",
+      "kind": "short",
+      "format": "mbti",
+      "version": 5,
+      "release": "mbti-toon-v5-20261230",
+      "asset": "013-4k.mp4",
+      "sha256": "d5f0aeddabb9b53adab4d09d7b5cf5a31ecebe877e18d66361d511dad51cd242",
+      "resolution": [
+        2160,
+        3840
+      ],
+      "frames": [
+        [
+          0.7,
+          "center",
+          1
+        ]
+      ],
+      "window": [
+        0,
+        21.066666666666666
+      ],
+      "thumbnail_asset": {
+        "name": "013-thumb.jpg",
+        "sha256": "8532b0f053fa2dec667cdab5ee92939f6988665f41d78210771f0ca39a806ecd"
+      },
+      "korean": {
+        "name": "013-ko.srt",
+        "sha256": "1b02d4dab679a0f8bd84a6f4bd46401bf525a62334bcab09a7c54b1662ebdcff"
+      }
     }
   ],
   "launch_slots": {
