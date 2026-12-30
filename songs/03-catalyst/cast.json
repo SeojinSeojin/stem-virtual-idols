@@ -81,6 +81,23 @@
     "to": "#fff3e0",
     "shade": 0.8
    }
+  ],
+  "bomi/v2_street_b": [
+   {
+    "match": "^Look_N00_010_01_Onepiece_00_CLOTH_01",
+    "to": "#2f5668",
+    "shade": 0.8,
+    "flat": 0.45,
+    "outline": "#16303c",
+    "solid": true
+   },
+   {
+    "match": "^Look_N00_010_01_Onepiece_00_CLOTH_0[23]",
+    "to": "#2f5668",
+    "shade": 0.8,
+    "flat": 0.45,
+    "outline": "#16303c"
+   }
   ]
  }
 }

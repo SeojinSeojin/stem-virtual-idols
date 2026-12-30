@@ -447,7 +447,7 @@ function poseAll(t, dt) {
       const fo = S.cfg.faceOverride[id], f = typeof fo === 'string' ? faceAt(fo, 0) : fo;
       const { tilt, ...ch } = f || {}; pose.expr = ch;
     }
-    pose.expr = { ...(pose.expr || {}), ...mouth(idol, t, cue, sing.includes(id) && !S.cfg.faceOverride && !(at(S.sb.shots, t) || {}).hush), blink: S.cfg.faceOverride ? 0 : blink };
+    pose.expr = { ...(pose.expr || {}), ...mouth(idol, t, cue, sing.includes(id) && !S.cfg.faceOverride && !(at(S.sb.shots, t) || {}).hush), blink: S.cfg.faceOverride || idol.choreo.segs[idol.choreo.segAt(t)].noBlink ? 0 : blink };
     const cs = idol.choreo.segs[idol.choreo.segAt(t)];
     pose.look = cs.look && S.idols[cs.look] ? S.idols[cs.look].b('head') : S.camera;
     if (!cs.look && !cs.lookAt && !sing.includes(id) && sing.length === 1 && S.idols[sing[0]] && sing[0] !== id) pose.look = S.idols[sing[0]].b('head');
@@ -717,7 +717,7 @@ function composite(t, info) {
   const cue = cueAt(t);
   const place = (ins && ia > 0.3) ? (teach && !port ? 'br' : 'bc') : (shot.sub || 'bl');
   if (!S.cfg.noHud && S.sb.world === 'memory') drawMemory(ctx,W,H,t,shot,S.songWorld.memoryOrigin);
-  if (!S.cfg.noHud) drawSubtitle(ctx, W, H, cue, t, place, S.layout);
+  if (!S.cfg.noHud) drawSubtitle(ctx, W, H, cue, t, place, S.layout, S.sb.subInk);
   // transitions: flash / fade at shot boundaries
   for (const tr of S.sb.flashes || []) {
     const d = t - tr.t;
@@ -821,7 +821,7 @@ async function frame(t, opts = {}) {
   if (opts.warm) return;
   renderSelective(info);
   composite(t, info);
-  if (S.ws) {
+  if (S.ws && !opts.prime) {
     const img = S.ctx.getImageData(0, 0, S.W, S.H);
     while (S.ws.bufferedAmount > 64 * 1024 * 1024) await new Promise((r) => setTimeout(r, 2));
     S.ws.send(img.data.buffer);
@@ -832,7 +832,7 @@ function snapshot(type = 'image/jpeg') { return S.out.toDataURL(type, 0.92); }
 
 function qa() { const st = S.qa.shoulderTimes || []; const byMove = {}; st.forEach(([t, id, m]) => { byMove[m] = (byMove[m] || 0) + 1; });
   const q = { ...S.qa, shoulderTimes: undefined, shoulderByMove: byMove, shoulderSample: st.filter((_, i) => i % 15 === 0).slice(0, 40), shoulderBehind: 0, maxElbowFlexDeg: 0 }; for (const idol of Object.values(S.wardrobe || {}).flatMap((w) => Object.values(w))) { q.armLimited += idol.qaArm || 0; q.shoulderBehind += idol.qaShoulder || 0; q.maxElbowFlexDeg = Math.max(q.maxElbowFlexDeg, Math.round((idol.qaFlexMax || 0) * 57.3)); q['shorts_' + idol.character + '_' + idol.outfit] = idol.shorts; if (idol.qaWristMax) q['wrist_' + idol.character] = { bendDeg: Math.round(idol.qaWristMax * 57.3), rollDeg: Math.round(idol.qaRollMax * 57.3), clamped: idol.qaWristClamp || 0 }; } if (S.interact) q.interact = S.interact.qa; if (S.songWorld.impl && S.songWorld.impl.qa) q.maze = S.songWorld.impl.qa; return q; }
-function greenCount() { const d = S.ctx.getImageData(0, 0, S.W, S.H).data; let n = 0; for (let i = 0; i < d.length; i += 4) if (d[i + 1] > 140 && d[i] < 90 && d[i + 2] < 90) n++; return n; }
+function greenCount() { const d = S.ctx.getImageData(0, 0, S.W, S.H).data; let n = 0; for (let i = 0; i < d.length; i += 4) if (d[i + 1] > 140 && d[i] < 90 && d[i + 2] < 90) { n++; S.greenAt = [(i / 4) % S.W, Math.floor(i / 4 / S.W)]; } return n; } // S.greenAt: one of the counted pixels
 // idol-motion validator API (scripts/motion_qa.mjs)
 function motionStart() { S.motion.record = true; S.motion.frameNo = 0; S.motion.report = new S.motion.report.constructor(S.cfg.fps || 30); S.motion.timing = { frames: 0, ms: 0 }; }
 function motionReport(meta = {}) {

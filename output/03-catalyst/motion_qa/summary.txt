@@ -1,0 +1,14 @@
+MOTION QA PASS: 0 blocking, 74 warning, 55 auto-fixed ranges; 1212 frames
+warn  0:00.00-0:00.80 haeon wristDev wristR 23.1°>22 [haeon:react] -> wristDev out of range at wristR: let the guard soft-limit it, change the elbow pole, or use a simpler gesture
+warn  0:00.00-0:00.83 haeon wristTwist wristR 35.4°>30 [haeon:react] -> wristTwist out of range at wristR: let the guard soft-limit it, change the elbow pole, or use a simpler gesture
+warn  0:04.33-0:04.40 bomi angVel rightLowerArm 26.2deg/f>24 [bomi:shortcut8] -> bone snaps between frames: lengthen the blend / add an anticipation key (cuts are exempt)
+warn  0:04.33-0:04.40 bomi angVel rightHand 26.2deg/f>24 [bomi:shortcut8] -> bone snaps between frames: lengthen the blend / add an anticipation key (cuts are exempt)
+warn  0:04.33-0:04.43 bomi angVel leftUpperArm 28.6deg/f>24 [bomi:shortcut8] -> bone snaps between frames: lengthen the blend / add an anticipation key (cuts are exempt)
+warn  0:04.33-0:04.43 bomi angVel leftLowerArm 28.5deg/f>24 [bomi:shortcut8] -> bone snaps between frames: lengthen the blend / add an anticipation key (cuts are exempt)
+warn  0:04.33-0:04.43 bomi angVel leftHand 28.5deg/f>24 [bomi:shortcut8] -> bone snaps between frames: lengthen the blend / add an anticipation key (cuts are exempt)
+warn  0:04.33-0:04.43 haeon angVel leftUpperArm 28.6deg/f>24 [haeon:shortcut8] -> bone snaps between frames: lengthen the blend / add an anticipation key (cuts are exempt)
+warn  0:04.33-0:04.43 haeon angVel leftLowerArm 28.5deg/f>24 [haeon:shortcut8] -> bone snaps between frames: lengthen the blend / add an anticipation key (cuts are exempt)
+warn  0:04.33-0:04.43 haeon angVel leftHand 28.5deg/f>24 [haeon:shortcut8] -> bone snaps between frames: lengthen the blend / add an anticipation key (cuts are exempt)
+warn  0:04.37-0:04.40 haeon angVel rightLowerArm 26.0deg/f>24 [haeon:shortcut8] -> bone snaps between frames: lengthen the blend / add an anticipation key (cuts are exempt)
+warn  0:04.37-0:04.40 haeon angVel rightHand 26.0deg/f>24 [haeon:shortcut8] -> bone snaps between frames: lengthen the blend / add an anticipation key (cuts are exempt)
+... 62 more ranges in the report

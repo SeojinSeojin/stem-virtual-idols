@@ -593,3 +593,20 @@ Playback has not been reviewed.
 | `let-me-go-cycle` | 17.90–25.27 | https://youtu.be/_0u4m-2W72I |
 | `let-me-go-no-free` | 25.27–31.37 | https://youtu.be/6--c9rrrdSw |
 | `let-me-go-leak` | 31.37–38.77 | https://youtu.be/xjMEV9vzS2c |
+
+## SHORTCUT (Catalyst) · previews for owner review (2026-12-29)
+
+Branch `production/catalyst-shortcut`; direction and commands: `docs/SHORTCUT_DIRECTION.md`; private release `catalyst-shortcut-20261229`.
+**No 4K render and no upload before the owner approves the full preview.**
+
+- New: `catalystmath.js` (tested model), `hud_catalyst.js` (panels), `props_catalyst.js` (five sets), `src/storyboard/catalyst.py`.
+- Engine, all opt-in: capsule prop and the contacts `take`, `place`, `press`, `lever`; routines `shortcut8`, `shortcut4`, `count4`; cue flags
+  `cut`, `roll`, `count`, `noBlink`; storyboard keys `singerSpans`, `vignette`, `subInk`; recolour options `flat`, `solid`.
+- Not opt-in: video chunks warm up for 4 s and draw one frame that is not captured (see REPRODUCIBILITY, Determinism).
+- Q1: `v2_street_b` has hip and leg panels in different greys, which reads as a briefs shape on pale trousers, and pinholes along the
+  seams. Here the trousers are petrol with filled seams and `insetLegs`. LET ME GO uses the same outfit without this change.
+- Checks: 57 unit tests; motion QA 1,212 frames, 0 blockers, 74 warning ranges; coverage scans of every second frame in both formats,
+  0 frames with shorts pixels; determinism at least 75 dB; 01-backpropagation stills pixel-identical to the start of this branch.
+- Reviewed as frames and motion strips at preview size, not by normal-speed playback with sound. No 4K close-up check yet.
+- Open: walking feet of 00-reinforcementlearning-beyond-the-maze fail motion QA on this branch's merged engine (17 blockers in 300
+  frames with the fixer off). Not caused by this song and not fixed here.

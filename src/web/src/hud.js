@@ -35,7 +35,7 @@ function drawRich(ctx, text, terms, x, y, color, accent) {
 }
 function measureRich(ctx, text) { return ctx.measureText(text).width; }
 
-export function drawSubtitle(ctx, W, H, cue, t, place = 'bl', layout = 'landscape') {
+export function drawSubtitle(ctx, W, H, cue, t, place = 'bl', layout = 'landscape', ink = 0.55) {
   if (!cue) return;
   const s = layout === 'portrait' ? W / 1080 : H / 1080;
   const fin = clamp((t - cue.start) / 0.18), fout = clamp((cue.end - t) / 0.18);
@@ -64,7 +64,7 @@ export function drawSubtitle(ctx, W, H, cue, t, place = 'bl', layout = 'landscap
   ctx.textBaseline = 'alphabetic';
   // no backing box: legibility from a soft dark halo + thin outline
   ctx.shadowColor = 'rgba(4,2,16,0.85)'; ctx.shadowBlur = 16 * s; ctx.shadowOffsetY = 2 * s;
-  ctx.lineJoin = 'round'; ctx.strokeStyle = 'rgba(6,4,20,0.55)'; ctx.lineWidth = 5 * s;
+  ctx.lineJoin = 'round'; ctx.strokeStyle = `rgba(6,4,20,${ink})`; ctx.lineWidth = (ink > 0.6 ? 7 : 5) * s;
   const terms = cue.highlight_terms || [];
   f(ctx, 700, s, kSize);
   drawRich(ctx, ko, terms, place === 'bc' || place === 'tc' || layout === 'portrait' ? (W - kw) / 2 : place === 'br' ? W - margin - kw : x, yK + dy, COL.white, COL.gold);

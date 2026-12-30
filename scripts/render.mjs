@@ -64,8 +64,8 @@ if (args.scan) {
     if (n < 0) continue;
     const t = n / fps;
     if (n < n0 || (n - n0) % step) { await page.evaluate((t) => window.STEM.frame(t, { warm: true }), t); continue; }
-    const c = await page.evaluate(async (t) => { await window.STEM.frame(t); return window.STEM.greenCount(); }, t);
-    if (c > 0) rows.push([+t.toFixed(3), c]);
+    const c = await page.evaluate(async (t) => { await window.STEM.frame(t); const n = window.STEM.greenCount(); return [n, ...(n ? window.STEM.S.greenAt : [])]; }, t);
+    if (c[0] > 0) rows.push([+t.toFixed(3), ...c]); // [time, pixels, x, y of one of them]
   }
   fs.writeFileSync(args.scan, JSON.stringify({ range: [t0, t1], size: [W, H], step, frames_with_shorts_visible: rows }, null, 1));
   console.log(`scan: ${rows.length} frames with visible shorts pixels -> ${args.scan}`);
@@ -95,7 +95,11 @@ if (args.scan) {
   ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', `${W}x${H}`, '-r', String(fps), '-i', '-',
     ...enc, '-movflags', '+faststart', tmp], { stdio: ['pipe', 'inherit', 'inherit'] });
   const n0 = Math.round(t0 * fps), n1 = Math.round(t1 * fps);
-  for (let n = n0 - Math.round(warm * fps); n < n0; n++) if (n >= 0) await page.evaluate((t) => window.STEM.frame(t, { warm: true }), n / fps);
+  for (let n = n0 - Math.round(+(args.warm ?? 4) * fps); n < n0 - 1; n++) if (n >= 0) await page.evaluate((t) => window.STEM.frame(t, { warm: true }), n / fps);
+  // (hair and cloth springs need about 4 s to forget where they started)
+  // draw one frame that is not captured (n0-1, or n0 itself at the start of the song): the first draw initialises GPU state, so
+  // without it a chunk's first frame differs slightly from the same frame inside a longer render
+  await page.evaluate((t) => window.STEM.frame(t, { prime: true }), Math.max(0, n0 - 1) / fps);
   for (let n = n0; n < n1; n++) {
     await page.evaluate((t) => window.STEM.frame(t), n / fps);
     if ((n - n0) % 60 === 0) console.log(`frame ${n - n0}/${n1 - n0}  ${(((n - n0) / ((Date.now() - tStart) / 1000)) || 0).toFixed(1)} fps`);

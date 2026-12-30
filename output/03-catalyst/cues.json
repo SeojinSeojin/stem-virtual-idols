@@ -1,0 +1,616 @@
+[
+ {
+  "line_id": 0,
+  "section": "hook",
+  "start": 0.34,
+  "end": 2.87,
+  "sung_end": 2.88,
+  "original": "촉매는 낮춰, 활성화 에너지",
+  "korean": "촉매는 활성화 에너지를 낮춰",
+  "english": "A catalyst lowers the activation energy",
+  "highlight_terms": [
+   "활성화 에너지",
+   "activation energy"
+  ],
+  "needs_review": false,
+  "words": [
+   {
+    "word": "촉매는",
+    "start": 0.34,
+    "end": 0.78,
+    "probability": 0.728
+   },
+   {
+    "word": "낮춰,",
+    "start": 0.78,
+    "end": 1.42,
+    "probability": 0.959
+   },
+   {
+    "word": "활성화",
+    "start": 1.46,
+    "end": 1.98,
+    "probability": 0.989
+   },
+   {
+    "word": "에너지",
+    "start": 1.98,
+    "end": 2.88,
+    "probability": 0.982
+   }
+  ],
+  "ko_display": "촉매는 낮춰, 활성화 에너지"
+ },
+ {
+  "line_id": 1,
+  "section": "hook",
+  "start": 3.34,
+  "end": 5.99,
+  "sung_end": 5.68,
+  "original": "촉매는 올려, 반응 속도를",
+  "korean": "촉매는 반응 속도를 올려",
+  "english": "A catalyst raises the reaction rate",
+  "highlight_terms": [
+   "반응 속도",
+   "reaction rate"
+  ],
+  "needs_review": false,
+  "words": [
+   {
+    "word": "촉매는",
+    "start": 3.34,
+    "end": 4.04,
+    "probability": 0.921
+   },
+   {
+    "word": "올려,",
+    "start": 4.04,
+    "end": 4.7,
+    "probability": 0.965
+   },
+   {
+    "word": "반응",
+    "start": 4.7,
+    "end": 5.06,
+    "probability": 0.997
+   },
+   {
+    "word": "속도를",
+    "start": 5.06,
+    "end": 5.68,
+    "probability": 0.942
+   }
+  ],
+  "ko_display": "촉매는 올려, 반응 속도를"
+ },
+ {
+  "line_id": 2,
+  "section": "hook",
+  "start": 6.04,
+  "end": 9.07,
+  "sung_end": 9.0,
+  "original": "촉매는 열어, 새로운 경로",
+  "korean": "촉매는 새로운 경로를 열어",
+  "english": "A catalyst opens a new pathway",
+  "highlight_terms": [
+   "새로운 경로",
+   "new pathway"
+  ],
+  "needs_review": false,
+  "words": [
+   {
+    "word": "촉매는",
+    "start": 6.04,
+    "end": 7.24,
+    "probability": 0.926
+   },
+   {
+    "word": "열어,",
+    "start": 7.24,
+    "end": 7.8,
+    "probability": 0.99
+   },
+   {
+    "word": "새로운",
+    "start": 7.86,
+    "end": 8.24,
+    "probability": 0.989
+   },
+   {
+    "word": "경로",
+    "start": 8.24,
+    "end": 9.0,
+    "probability": 0.749
+   }
+  ],
+  "ko_display": "촉매는 열어, 새로운 경로"
+ },
+ {
+  "line_id": 3,
+  "section": "hook",
+  "start": 9.12,
+  "end": 12.76,
+  "sung_end": 12.62,
+  "original": "촉매는 안 바꿔, 평형은 그대로",
+  "korean": "촉매는 평형을 바꾸지 않아",
+  "english": "But it never shifts the equilibrium",
+  "highlight_terms": [
+   "평형",
+   "equilibrium"
+  ],
+  "needs_review": false,
+  "words": [
+   {
+    "word": "촉매는",
+    "start": 9.12,
+    "end": 9.74,
+    "probability": 0.982
+   },
+   {
+    "word": "안",
+    "start": 9.74,
+    "end": 10.04,
+    "probability": 0.972
+   },
+   {
+    "word": "바꿔,",
+    "start": 10.04,
+    "end": 10.94,
+    "probability": 0.981
+   },
+   {
+    "word": "평형은",
+    "start": 10.94,
+    "end": 11.78,
+    "probability": 0.947
+   },
+   {
+    "word": "그대로",
+    "start": 11.78,
+    "end": 12.62,
+    "probability": 0.996
+   }
+  ],
+  "ko_display": "촉매는 안 바꿔, 평형은 그대로"
+ },
+ {
+  "line_id": 4,
+  "section": "verse_1",
+  "start": 12.8,
+  "end": 16.57,
+  "sung_end": 16.46,
+  "original": "정반응 역반응 똑같이 빨라져",
+  "korean": "정반응도 역반응도 똑같이 빨라져",
+  "english": "Forward and reverse speed up by the same factor",
+  "highlight_terms": [
+   "정반응",
+   "역반응",
+   "Forward",
+   "reverse"
+  ],
+  "needs_review": false,
+  "words": [
+   {
+    "word": "정반응",
+    "start": 12.8,
+    "end": 14.4,
+    "probability": 0.355
+   },
+   {
+    "word": "역반응",
+    "start": 14.4,
+    "end": 15.04,
+    "probability": 0.669
+   },
+   {
+    "word": "똑같이",
+    "start": 15.04,
+    "end": 15.52,
+    "probability": 0.942
+   },
+   {
+    "word": "빨라져",
+    "start": 15.52,
+    "end": 16.46,
+    "probability": 0.93
+   }
+  ],
+  "ko_display": "정반응 역반응 똑같이 빨라져"
+ },
+ {
+  "line_id": 5,
+  "section": "verse_1",
+  "start": 16.62,
+  "end": 19.07,
+  "sung_end": 19.1,
+  "original": "바뀌는 건 오직 속도뿐",
+  "korean": "바뀌는 건 오직 속도뿐",
+  "english": "The only thing that changes is the speed",
+  "highlight_terms": [
+   "속도",
+   "speed"
+  ],
+  "needs_review": false,
+  "words": [
+   {
+    "word": "바뀌는",
+    "start": 16.62,
+    "end": 17.66,
+    "probability": 0.957
+   },
+   {
+    "word": "건",
+    "start": 17.66,
+    "end": 17.94,
+    "probability": 0.931
+   },
+   {
+    "word": "오직",
+    "start": 17.94,
+    "end": 18.34,
+    "probability": 0.994
+   },
+   {
+    "word": "속도뿐",
+    "start": 18.34,
+    "end": 19.1,
+    "probability": 0.865
+   }
+  ],
+  "ko_display": "바뀌는 건 오직 속도뿐"
+ },
+ {
+  "line_id": 6,
+  "section": "verse_2",
+  "start": 19.12,
+  "end": 20.73,
+  "sung_end": 20.46,
+  "original": "하나, 델타 H 그대로",
+  "korean": "하나, 델타 H는 그대로",
+  "english": "One: ΔH stays the same",
+  "highlight_terms": [
+   "델타 H",
+   "ΔH"
+  ],
+  "needs_review": false,
+  "words": [
+   {
+    "word": "하나,",
+    "start": 19.12,
+    "end": 19.3,
+    "probability": 0.756
+   },
+   {
+    "word": "델타",
+    "start": 19.42,
+    "end": 19.88,
+    "probability": 0.529
+   },
+   {
+    "word": "H",
+    "start": 19.88,
+    "end": 20.12,
+    "probability": 0.108
+   },
+   {
+    "word": "그대로",
+    "start": 20.12,
+    "end": 20.46,
+    "probability": 0.54
+   }
+  ],
+  "ko_display": "하나, 델타 H 그대로"
+ },
+ {
+  "line_id": 7,
+  "section": "verse_2",
+  "start": 20.78,
+  "end": 22.35,
+  "sung_end": 22.22,
+  "original": "둘, 평형 상수 K 그대로",
+  "korean": "둘, 평형 상수 K는 그대로",
+  "english": "Two: the equilibrium constant K stays the same",
+  "highlight_terms": [
+   "평형 상수 K",
+   "equilibrium constant K"
+  ],
+  "needs_review": true,
+  "words": [
+   {
+    "word": "둘,",
+    "start": 20.78,
+    "end": 21.06,
+    "probability": 0.762
+   },
+   {
+    "word": "평형",
+    "start": 21.14,
+    "end": 21.46,
+    "probability": 0.104
+   },
+   {
+    "word": "상수",
+    "start": 21.46,
+    "end": 21.66,
+    "probability": 0.075
+   },
+   {
+    "word": "K",
+    "start": 21.66,
+    "end": 21.88,
+    "probability": 0.0
+   },
+   {
+    "word": "그대로",
+    "start": 21.88,
+    "end": 22.22,
+    "probability": 0.039
+   }
+  ],
+  "ko_display": "둘, 평형 상수 K 그대로"
+ },
+ {
+  "line_id": 8,
+  "section": "verse_2",
+  "start": 22.4,
+  "end": 23.99,
+  "sung_end": 23.96,
+  "original": "셋, 평형 수율 그대로",
+  "korean": "셋, 평형 수율은 그대로",
+  "english": "Three: the equilibrium yield stays the same",
+  "highlight_terms": [
+   "평형 수율",
+   "equilibrium yield"
+  ],
+  "needs_review": false,
+  "words": [
+   {
+    "word": "셋,",
+    "start": 22.4,
+    "end": 22.76,
+    "probability": 0.002
+   },
+   {
+    "word": "평형",
+    "start": 22.98,
+    "end": 23.28,
+    "probability": 0.647
+   },
+   {
+    "word": "수율",
+    "start": 23.28,
+    "end": 23.6,
+    "probability": 0.836
+   },
+   {
+    "word": "그대로",
+    "start": 23.6,
+    "end": 23.96,
+    "probability": 0.435
+   }
+  ],
+  "ko_display": "셋, 평형 수율 그대로"
+ },
+ {
+  "line_id": 9,
+  "section": "verse_2",
+  "start": 24.04,
+  "end": 25.63,
+  "sung_end": 25.56,
+  "original": "넷, 델타 G 그대로",
+  "korean": "넷, 델타 G는 그대로",
+  "english": "Four: ΔG stays the same",
+  "highlight_terms": [
+   "델타 G",
+   "ΔG"
+  ],
+  "needs_review": true,
+  "words": [
+   {
+    "word": "넷,",
+    "start": 24.04,
+    "end": 24.4,
+    "probability": 0.041
+   },
+   {
+    "word": "델타",
+    "start": 24.4,
+    "end": 24.8,
+    "probability": 0.023
+   },
+   {
+    "word": "G",
+    "start": 24.86,
+    "end": 24.96,
+    "probability": 0.0
+   },
+   {
+    "word": "그대로",
+    "start": 24.96,
+    "end": 25.56,
+    "probability": 0.524
+   }
+  ],
+  "ko_display": "넷, 델타 G 그대로"
+ },
+ {
+  "line_id": 10,
+  "section": "verse_2",
+  "start": 25.68,
+  "end": 29.75,
+  "sung_end": 29.32,
+  "original": "다섯, 촉매 자신도 그대로",
+  "korean": "다섯, 촉매 자신도 그대로",
+  "english": "Five: the catalyst itself stays the same",
+  "highlight_terms": [
+   "촉매 자신",
+   "catalyst itself"
+  ],
+  "needs_review": false,
+  "words": [
+   {
+    "word": "다섯,",
+    "start": 25.68,
+    "end": 26.06,
+    "probability": 0.026
+   },
+   {
+    "word": "촉매",
+    "start": 26.2,
+    "end": 26.7,
+    "probability": 0.478
+   },
+   {
+    "word": "자신도",
+    "start": 26.7,
+    "end": 28.26,
+    "probability": 0.485
+   },
+   {
+    "word": "그대로",
+    "start": 28.26,
+    "end": 29.32,
+    "probability": 0.919
+   }
+  ],
+  "ko_display": "다섯, 촉매 자신도 그대로"
+ },
+ {
+  "line_id": 11,
+  "section": "final_hook",
+  "start": 29.8,
+  "end": 32.53,
+  "sung_end": 32.42,
+  "original": "낮추고, 올리고, 열어 주는 촉매",
+  "korean": "낮추고, 올리고, 열어 주는 촉매",
+  "english": "Lower it, raise it, open the way: catalyst",
+  "highlight_terms": [
+   "촉매",
+   "catalyst"
+  ],
+  "needs_review": false,
+  "words": [
+   {
+    "word": "낮추고,",
+    "start": 29.8,
+    "end": 30.6,
+    "probability": 0.936
+   },
+   {
+    "word": "올리고,",
+    "start": 30.66,
+    "end": 30.96,
+    "probability": 0.989
+   },
+   {
+    "word": "열어",
+    "start": 31.0,
+    "end": 31.34,
+    "probability": 0.549
+   },
+   {
+    "word": "주는",
+    "start": 31.34,
+    "end": 31.64,
+    "probability": 0.986
+   },
+   {
+    "word": "촉매",
+    "start": 31.64,
+    "end": 32.42,
+    "probability": 0.992
+   }
+  ],
+  "ko_display": "낮추고, 올리고, 열어 주는 촉매"
+ },
+ {
+  "line_id": 12,
+  "section": "final_hook",
+  "start": 32.58,
+  "end": 35.58,
+  "sung_end": 35.4,
+  "original": "바뀌는 건 속도뿐, 나머진 그대로",
+  "korean": "바뀌는 건 속도뿐, 나머지는 그대로",
+  "english": "Only the speed changes, the rest stays the same",
+  "highlight_terms": [
+   "속도",
+   "speed"
+  ],
+  "needs_review": false,
+  "words": [
+   {
+    "word": "바뀌는",
+    "start": 32.58,
+    "end": 33.24,
+    "probability": 0.894
+   },
+   {
+    "word": "건",
+    "start": 33.24,
+    "end": 33.38,
+    "probability": 0.935
+   },
+   {
+    "word": "속도뿐,",
+    "start": 33.38,
+    "end": 34.02,
+    "probability": 0.709
+   },
+   {
+    "word": "나머진",
+    "start": 34.02,
+    "end": 34.6,
+    "probability": 0.829
+   },
+   {
+    "word": "그대로",
+    "start": 34.6,
+    "end": 35.4,
+    "probability": 0.992
+   }
+  ],
+  "ko_display": "바뀌는 건 속도뿐, 나머진 그대로"
+ },
+ {
+  "line_id": 13,
+  "section": "final_hook",
+  "start": 35.68,
+  "end": 40.3,
+  "sung_end": 39.7,
+  "original": "촉매는 낮춰, 속도만 올려",
+  "korean": "촉매는 낮춰, 속도만 올려",
+  "english": "A catalyst lowers the barrier and raises only the speed",
+  "highlight_terms": [
+   "속도",
+   "speed"
+  ],
+  "needs_review": false,
+  "words": [
+   {
+    "word": "촉매는",
+    "start": 35.68,
+    "end": 36.56,
+    "probability": 0.983
+   },
+   {
+    "word": "낮춰,",
+    "start": 36.56,
+    "end": 37.3,
+    "probability": 0.993
+   },
+   {
+    "word": "속도만",
+    "start": 37.36,
+    "end": 39.02,
+    "probability": 0.994
+   },
+   {
+    "word": "올려",
+    "start": 39.02,
+    "end": 39.7,
+    "probability": 0.998
+   }
+  ],
+  "ko_display": "촉매는 낮춰, 속도만 올려"
+ }
+]

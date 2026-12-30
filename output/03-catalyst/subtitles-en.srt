@@ -1,0 +1,55 @@
+1
+00:00:00,340 --> 00:00:02,870
+A catalyst lowers the activation energy
+
+2
+00:00:03,340 --> 00:00:05,990
+A catalyst raises the reaction rate
+
+3
+00:00:06,040 --> 00:00:09,070
+A catalyst opens a new pathway
+
+4
+00:00:09,120 --> 00:00:12,760
+But it never shifts the equilibrium
+
+5
+00:00:12,800 --> 00:00:16,570
+Forward and reverse speed up by the same factor
+
+6
+00:00:16,620 --> 00:00:19,070
+The only thing that changes is the speed
+
+7
+00:00:19,120 --> 00:00:20,730
+One: ΔH stays the same
+
+8
+00:00:20,780 --> 00:00:22,350
+Two: the equilibrium constant K stays the same
+
+9
+00:00:22,400 --> 00:00:23,990
+Three: the equilibrium yield stays the same
+
+10
+00:00:24,040 --> 00:00:25,630
+Four: ΔG stays the same
+
+11
+00:00:25,680 --> 00:00:29,750
+Five: the catalyst itself stays the same
+
+12
+00:00:29,800 --> 00:00:32,530
+Lower it, raise it, open the way: catalyst
+
+13
+00:00:32,580 --> 00:00:35,580
+Only the speed changes, the rest stays the same
+
+14
+00:00:35,680 --> 00:00:40,300
+A catalyst lowers the barrier and raises only the speed
